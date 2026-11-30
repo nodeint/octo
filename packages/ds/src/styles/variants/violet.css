@@ -9,6 +9,7 @@
   --variant-fg: var(--violet-strong-fg);
   --variant-fg-subtle: var(--violet-strong-fg-subtle);
   --variant-fg-muted: var(--violet-strong-fg-muted);
+  --variant-fg-disabled: var(--violet-strong-fg-muted);
 }
 
 [data-paint-static='violet-solid'] {

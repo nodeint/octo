@@ -9,6 +9,7 @@
   --variant-fg: var(--mist-strong-fg);
   --variant-fg-subtle: var(--mist-strong-fg-subtle);
   --variant-fg-muted: var(--mist-strong-fg-muted);
+  --variant-fg-disabled: var(--mist-strong-fg-muted);
 }
 
 [data-paint-static='mist-solid'] {

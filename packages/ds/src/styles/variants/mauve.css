@@ -9,6 +9,7 @@
   --variant-fg: var(--mauve-strong-fg);
   --variant-fg-subtle: var(--mauve-strong-fg-subtle);
   --variant-fg-muted: var(--mauve-strong-fg-muted);
+  --variant-fg-disabled: var(--mauve-strong-fg-muted);
 }
 
 [data-paint-static='mauve-solid'] {

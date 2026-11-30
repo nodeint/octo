@@ -9,6 +9,7 @@
   --variant-fg: var(--pink-strong-fg);
   --variant-fg-subtle: var(--pink-strong-fg-subtle);
   --variant-fg-muted: var(--pink-strong-fg-muted);
+  --variant-fg-disabled: var(--pink-strong-fg-muted);
 }
 
 [data-paint-static='pink-solid'] {

@@ -9,6 +9,7 @@
   --variant-fg: var(--taupe-strong-fg);
   --variant-fg-subtle: var(--taupe-strong-fg-subtle);
   --variant-fg-muted: var(--taupe-strong-fg-muted);
+  --variant-fg-disabled: var(--taupe-strong-fg-muted);
 }
 
 [data-paint-static='taupe-solid'] {

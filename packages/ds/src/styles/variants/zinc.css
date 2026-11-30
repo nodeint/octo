@@ -9,6 +9,7 @@
   --variant-fg: var(--zinc-strong-fg);
   --variant-fg-subtle: var(--zinc-strong-fg-subtle);
   --variant-fg-muted: var(--zinc-strong-fg-muted);
+  --variant-fg-disabled: var(--zinc-strong-fg-muted);
 }
 
 [data-paint-static='zinc-solid'] {

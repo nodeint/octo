@@ -9,6 +9,7 @@
   --variant-fg: var(--fuchsia-strong-fg);
   --variant-fg-subtle: var(--fuchsia-strong-fg-subtle);
   --variant-fg-muted: var(--fuchsia-strong-fg-muted);
+  --variant-fg-disabled: var(--fuchsia-strong-fg-muted);
 }
 
 [data-paint-static='fuchsia-solid'] {

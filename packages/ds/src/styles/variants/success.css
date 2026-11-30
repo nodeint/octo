@@ -9,6 +9,7 @@
   --variant-fg: var(--success-strong-fg);
   --variant-fg-subtle: var(--success-strong-fg-subtle);
   --variant-fg-muted: var(--success-strong-fg-muted);
+  --variant-fg-disabled: var(--success-strong-fg-muted);
 }
 
 [data-paint-static='success-solid'] {

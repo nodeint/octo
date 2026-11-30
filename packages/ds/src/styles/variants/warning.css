@@ -9,6 +9,7 @@
   --variant-fg: var(--warning-strong-fg);
   --variant-fg-subtle: var(--warning-strong-fg-subtle);
   --variant-fg-muted: var(--warning-strong-fg-muted);
+  --variant-fg-disabled: var(--warning-strong-fg-muted);
 }
 
 [data-paint-static='warning-solid'] {

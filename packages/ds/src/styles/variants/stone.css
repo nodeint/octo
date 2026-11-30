@@ -9,6 +9,7 @@
   --variant-fg: var(--stone-strong-fg);
   --variant-fg-subtle: var(--stone-strong-fg-subtle);
   --variant-fg-muted: var(--stone-strong-fg-muted);
+  --variant-fg-disabled: var(--stone-strong-fg-muted);
 }
 
 [data-paint-static='stone-solid'] {

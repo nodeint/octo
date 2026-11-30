@@ -9,6 +9,7 @@
   --variant-fg: var(--lime-strong-fg);
   --variant-fg-subtle: var(--lime-strong-fg-subtle);
   --variant-fg-muted: var(--lime-strong-fg-muted);
+  --variant-fg-disabled: var(--lime-strong-fg-muted);
 }
 
 [data-paint-static='lime-solid'] {

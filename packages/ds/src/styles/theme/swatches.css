@@ -6,8 +6,8 @@
  * Slots per hue: solid · solid-fg · subtle · subtle-fg, and the derived hover · border · surface ·
  * surface-fg · surface-fg-subtle · surface-fg-muted (the strong hue mixed into subtle at 80%, 65%, 50%), fg · subtle-hover · subtle-pressed (the subtle fill one and two ladder steps on), strong-disabled · subtle-disabled ·
  * disabled-border · disabled-fg, muted-fg. variants/*.css aliases the slots; theme/base.css aliases the gray ladder.
- *   light: solid=600, fg=white (or 950 on yellow, lime, amber), subtle=100, subtle-fg=800
- *   dark:  solid=400, fg=950, subtle=900, subtle-fg=200
+ *   light: solid=500, fg=0, fg-subtle=1000, fg-muted=700, solid-disabled=100; subtle=100, subtle-fg=800
+ *   dark:  solid=400, fg=950, fg-subtle=900, fg-muted=600, solid-disabled=800; subtle=900, subtle-fg=200
  * The gray family (slate, gray, neutral, zinc, stone, mauve, olive, mist, taupe) takes subtle=200 (light) and 800 (dark),
  * because 100 is the page background there and the fill would disappear; their subtle-hover and subtle-pressed
  * step from there (300, 400 light; 700, 600 dark). Other hues: 200, 300 light; 800, 700 dark.
@@ -15,7 +15,7 @@
  * (light 300, 400, 500, 600; dark 800, 700, 500, 400). subtle-disabled is the subtle fill at 50%, so it always sits
  * below the fill it dims.
  *
- * teal: the app brand (primary alias). Its four slots are custom OKLCH, not Tailwind teal; its ladder is Tailwind's.
+ * teal: the app brand (primary alias). It follows the same ladder steps as every other hue.
  *
  * Derived slots are declared in both blocks so each resolves against its own mode's solid and subtle, even when
  * .dark sits on a descendant of :root. Hover steps darker in light (-0.06) and lighter in dark (+0.05).
@@ -24,12 +24,12 @@
 
 :root {
   /* red */
-  --red-strong-bg: var(--red-600);
+  --red-strong-bg: var(--red-500);
   --red-strong-fg: var(--red-0);
-  --red-strong-fg-subtle: var(--red-0);
-  --red-strong-fg-muted: var(--red-200);
+  --red-strong-fg-subtle: var(--red-1000);
+  --red-strong-fg-muted: var(--red-700);
   --red-strong-bg-hover: oklch(from var(--red-strong-bg) clamp(0, calc(l - 0.06), 1) c h);
-  --red-strong-bg-disabled: var(--red-300);
+  --red-strong-bg-disabled: var(--red-100);
 
   --red-subtle-bg: var(--red-100);
   --red-subtle-bg-hover: var(--red-200);
@@ -60,12 +60,12 @@
   --red-border-muted: oklch(from var(--red-strong-bg) l c h / 15%);
   
   /* orange */
-  --orange-strong-bg: var(--orange-600);
-  --orange-strong-fg: var(--orange-1000);
+  --orange-strong-bg: var(--orange-500);
+  --orange-strong-fg: var(--orange-0);
   --orange-strong-fg-subtle: var(--orange-1000);
-  --orange-strong-fg-muted: var(--orange-100);
+  --orange-strong-fg-muted: var(--orange-700);
   --orange-strong-bg-hover: oklch(from var(--orange-strong-bg) clamp(0, calc(l - 0.06), 1) c h);
-  --orange-strong-bg-disabled: var(--orange-300);
+  --orange-strong-bg-disabled: var(--orange-100);
   --orange-subtle-bg: var(--orange-100);
   --orange-subtle-fg: var(--orange-800);
   --orange-subtle-fg-subtle: var(--orange-700);
@@ -92,12 +92,12 @@
   --orange-border-muted: oklch(from var(--orange-strong-bg) l c h / 15%);
 
   /* amber */
-  --amber-strong-bg: var(--amber-600);
-  --amber-strong-fg: var(--amber-950);
-  --amber-strong-fg-subtle: var(--amber-950);
-  --amber-strong-fg-muted: var(--amber-50);
+  --amber-strong-bg: var(--amber-500);
+  --amber-strong-fg: var(--amber-0);
+  --amber-strong-fg-subtle: var(--amber-1000);
+  --amber-strong-fg-muted: var(--amber-700);
   --amber-strong-bg-hover: oklch(from var(--amber-strong-bg) clamp(0, calc(l - 0.06), 1) c h);
-  --amber-strong-bg-disabled: var(--amber-300);
+  --amber-strong-bg-disabled: var(--amber-100);
   --amber-subtle-bg: var(--amber-100);
   --amber-subtle-fg: var(--amber-800);
   --amber-subtle-fg-subtle: var(--amber-700);
@@ -124,12 +124,12 @@
   --amber-border-muted: oklch(from var(--amber-strong-bg) l c h / 15%);
 
   /* yellow */
-  --yellow-strong-bg: var(--yellow-600);
-  --yellow-strong-fg: var(--yellow-950);
-  --yellow-strong-fg-subtle: var(--yellow-950);
-  --yellow-strong-fg-muted: var(--yellow-950);
+  --yellow-strong-bg: var(--yellow-500);
+  --yellow-strong-fg: var(--yellow-0);
+  --yellow-strong-fg-subtle: var(--yellow-1000);
+  --yellow-strong-fg-muted: var(--yellow-700);
   --yellow-strong-bg-hover: oklch(from var(--yellow-strong-bg) clamp(0, calc(l - 0.06), 1) c h);
-  --yellow-strong-bg-disabled: var(--yellow-300);
+  --yellow-strong-bg-disabled: var(--yellow-100);
   --yellow-subtle-bg: var(--yellow-100);
   --yellow-subtle-fg: var(--yellow-800);
   --yellow-subtle-fg-subtle: var(--yellow-700);
@@ -156,12 +156,12 @@
   --yellow-border-muted: oklch(from var(--yellow-strong-bg) l c h / 15%);
 
   /* lime */
-  --lime-strong-bg: var(--lime-600);
-  --lime-strong-fg: var(--lime-950);
-  --lime-strong-fg-subtle: var(--lime-950);
-  --lime-strong-fg-muted: var(--lime-0);
+  --lime-strong-bg: var(--lime-500);
+  --lime-strong-fg: var(--lime-0);
+  --lime-strong-fg-subtle: var(--lime-1000);
+  --lime-strong-fg-muted: var(--lime-700);
   --lime-strong-bg-hover: oklch(from var(--lime-strong-bg) clamp(0, calc(l - 0.06), 1) c h);
-  --lime-strong-bg-disabled: var(--lime-300);
+  --lime-strong-bg-disabled: var(--lime-100);
   --lime-subtle-bg: var(--lime-100);
   --lime-subtle-fg: var(--lime-800);
   --lime-subtle-fg-subtle: var(--lime-700);
@@ -188,12 +188,12 @@
   --lime-border-muted: oklch(from var(--lime-strong-bg) l c h / 15%);
 
   /* green */
-  --green-strong-bg: var(--green-600);
-  --green-strong-fg: var(--green-1000);
-  --green-strong-fg-subtle: var(--green-950);
-  --green-strong-fg-muted: var(--green-50);
+  --green-strong-bg: var(--green-500);
+  --green-strong-fg: var(--green-0);
+  --green-strong-fg-subtle: var(--green-1000);
+  --green-strong-fg-muted: var(--green-700);
   --green-strong-bg-hover: oklch(from var(--green-strong-bg) clamp(0, calc(l - 0.06), 1) c h);
-  --green-strong-bg-disabled: var(--green-300);
+  --green-strong-bg-disabled: var(--green-100);
   --green-subtle-bg: var(--green-100);
   --green-subtle-fg: var(--green-800);
   --green-subtle-fg-subtle: var(--green-800);
@@ -220,12 +220,12 @@
   --green-border-muted: oklch(from var(--green-strong-bg) l c h / 15%);
 
   /* emerald */
-  --emerald-strong-bg: var(--emerald-600);
-  --emerald-strong-fg: var(--emerald-1000);
+  --emerald-strong-bg: var(--emerald-500);
+  --emerald-strong-fg: var(--emerald-0);
   --emerald-strong-fg-subtle: var(--emerald-1000);
-  --emerald-strong-fg-muted: var(--emerald-100);
+  --emerald-strong-fg-muted: var(--emerald-700);
   --emerald-strong-bg-hover: oklch(from var(--emerald-strong-bg) clamp(0, calc(l - 0.06), 1) c h);
-  --emerald-strong-bg-disabled: var(--emerald-300);
+  --emerald-strong-bg-disabled: var(--emerald-100);
   --emerald-subtle-bg: var(--emerald-100);
   --emerald-subtle-fg: var(--emerald-800);
   --emerald-subtle-fg-subtle: var(--emerald-700);
@@ -252,15 +252,15 @@
   --emerald-border-muted: oklch(from var(--emerald-strong-bg) l c h / 15%);
 
   /* teal */
-  --teal-strong-bg: oklch(0.508 0.118 165.612);
-  --teal-strong-fg: var(--teal-50);
-  --teal-strong-fg-subtle: var(--teal-100);
-  --teal-strong-fg-muted: var(--teal-200);
+  --teal-strong-bg: var(--teal-500);
+  --teal-strong-fg: var(--teal-0);
+  --teal-strong-fg-subtle: var(--teal-1000);
+  --teal-strong-fg-muted: var(--teal-700);
   --teal-strong-bg-hover: oklch(from var(--teal-strong-bg) clamp(0, calc(l - 0.06), 1) c h);
-  --teal-strong-bg-disabled: oklch(from var(--teal-strong-bg) l c h / 40%);
-  --teal-subtle-bg: oklch(0.93 0.045 166);
+  --teal-strong-bg-disabled: var(--teal-100);
+  --teal-subtle-bg: var(--teal-100);
   --teal-subtle-fg: var(--teal-800);
-  --teal-subtle-fg-subtle: var(--teal-800);
+  --teal-subtle-fg-subtle: var(--teal-700);
   --teal-subtle-fg-muted: var(--teal-600);
   --teal-subtle-bg-active: var(--teal-300);
   --teal-subtle-bg-hover: var(--teal-200);
@@ -284,12 +284,12 @@
   --teal-border-muted: oklch(from var(--teal-strong-bg) l c h / 15%);
 
   /* cyan */
-  --cyan-strong-bg: var(--cyan-600);
-  --cyan-strong-fg: var(--cyan-1000);
+  --cyan-strong-bg: var(--cyan-500);
+  --cyan-strong-fg: var(--cyan-0);
   --cyan-strong-fg-subtle: var(--cyan-1000);
-  --cyan-strong-fg-muted: var(--cyan-100);
+  --cyan-strong-fg-muted: var(--cyan-700);
   --cyan-strong-bg-hover: oklch(from var(--cyan-strong-bg) clamp(0, calc(l - 0.06), 1) c h);
-  --cyan-strong-bg-disabled: var(--cyan-300);
+  --cyan-strong-bg-disabled: var(--cyan-100);
   --cyan-subtle-bg: var(--cyan-100);
   --cyan-subtle-fg: var(--cyan-800);
   --cyan-subtle-fg-subtle: var(--cyan-700);
@@ -316,12 +316,12 @@
   --cyan-border-muted: oklch(from var(--cyan-strong-bg) l c h / 15%);
 
   /* sky */
-  --sky-strong-bg: var(--sky-600);
-  --sky-strong-fg: var(--sky-1000);
+  --sky-strong-bg: var(--sky-500);
+  --sky-strong-fg: var(--sky-0);
   --sky-strong-fg-subtle: var(--sky-1000);
-  --sky-strong-fg-muted: var(--sky-200);
+  --sky-strong-fg-muted: var(--sky-700);
   --sky-strong-bg-hover: oklch(from var(--sky-strong-bg) clamp(0, calc(l - 0.06), 1) c h);
-  --sky-strong-bg-disabled: var(--sky-300);
+  --sky-strong-bg-disabled: var(--sky-100);
   --sky-subtle-bg: var(--sky-100);
   --sky-subtle-fg: var(--sky-800);
   --sky-subtle-fg-subtle: var(--sky-700);
@@ -348,12 +348,12 @@
   --sky-border-muted: oklch(from var(--sky-strong-bg) l c h / 15%);
 
   /* blue */
-  --blue-strong-bg: var(--blue-600);
+  --blue-strong-bg: var(--blue-500);
   --blue-strong-fg: var(--blue-0);
-  --blue-strong-fg-subtle: var(--blue-50);
-  --blue-strong-fg-muted: var(--blue-200);
+  --blue-strong-fg-subtle: var(--blue-1000);
+  --blue-strong-fg-muted: var(--blue-700);
   --blue-strong-bg-hover: oklch(from var(--blue-strong-bg) clamp(0, calc(l - 0.06), 1) c h);
-  --blue-strong-bg-disabled: var(--blue-300);
+  --blue-strong-bg-disabled: var(--blue-100);
   --blue-subtle-bg: var(--blue-100);
   --blue-subtle-fg: var(--blue-800);
   --blue-subtle-fg-subtle: var(--blue-700);
@@ -380,12 +380,12 @@
   --blue-border-muted: oklch(from var(--blue-strong-bg) l c h / 15%);
 
   /* indigo */
-  --indigo-strong-bg: var(--indigo-600);
+  --indigo-strong-bg: var(--indigo-500);
   --indigo-strong-fg: var(--indigo-0);
-  --indigo-strong-fg-subtle: var(--indigo-100);
-  --indigo-strong-fg-muted: var(--indigo-300);
+  --indigo-strong-fg-subtle: var(--indigo-1000);
+  --indigo-strong-fg-muted: var(--indigo-700);
   --indigo-strong-bg-hover: oklch(from var(--indigo-strong-bg) clamp(0, calc(l - 0.06), 1) c h);
-  --indigo-strong-bg-disabled: var(--indigo-300);
+  --indigo-strong-bg-disabled: var(--indigo-100);
   --indigo-subtle-bg: var(--indigo-100);
   --indigo-subtle-fg: var(--indigo-800);
   --indigo-subtle-fg-subtle: var(--indigo-600);
@@ -412,12 +412,12 @@
   --indigo-border-muted: oklch(from var(--indigo-strong-bg) l c h / 15%);
 
   /* violet */
-  --violet-strong-bg: var(--violet-600);
+  --violet-strong-bg: var(--violet-500);
   --violet-strong-fg: var(--violet-0);
-  --violet-strong-fg-subtle: var(--violet-100);
-  --violet-strong-fg-muted: var(--violet-300);
+  --violet-strong-fg-subtle: var(--violet-1000);
+  --violet-strong-fg-muted: var(--violet-700);
   --violet-strong-bg-hover: oklch(from var(--violet-strong-bg) clamp(0, calc(l - 0.06), 1) c h);
-  --violet-strong-bg-disabled: var(--violet-300);
+  --violet-strong-bg-disabled: var(--violet-100);
   --violet-subtle-bg: var(--violet-100);
   --violet-subtle-fg: var(--violet-800);
   --violet-subtle-fg-subtle: var(--violet-600);
@@ -444,12 +444,12 @@
   --violet-border-muted: oklch(from var(--violet-strong-bg) l c h / 15%);
 
   /* purple */
-  --purple-strong-bg: var(--purple-600);
-  --purple-strong-fg: var(--purple-50);
-  --purple-strong-fg-subtle: var(--purple-100);
-  --purple-strong-fg-muted: var(--purple-300);
+  --purple-strong-bg: var(--purple-500);
+  --purple-strong-fg: var(--purple-0);
+  --purple-strong-fg-subtle: var(--purple-1000);
+  --purple-strong-fg-muted: var(--purple-700);
   --purple-strong-bg-hover: oklch(from var(--purple-strong-bg) clamp(0, calc(l - 0.06), 1) c h);
-  --purple-strong-bg-disabled: var(--purple-300);
+  --purple-strong-bg-disabled: var(--purple-100);
   --purple-subtle-bg: var(--purple-100);
   --purple-subtle-fg: var(--purple-800);
   --purple-subtle-fg-subtle: var(--purple-600);
@@ -476,12 +476,12 @@
   --purple-border-muted: oklch(from var(--purple-strong-bg) l c h / 15%);
 
   /* fuchsia */
-  --fuchsia-strong-bg: var(--fuchsia-600);
+  --fuchsia-strong-bg: var(--fuchsia-500);
   --fuchsia-strong-fg: var(--fuchsia-0);
-  --fuchsia-strong-fg-subtle: var(--fuchsia-0);
-  --fuchsia-strong-fg-muted: var(--fuchsia-200);
+  --fuchsia-strong-fg-subtle: var(--fuchsia-1000);
+  --fuchsia-strong-fg-muted: var(--fuchsia-700);
   --fuchsia-strong-bg-hover: oklch(from var(--fuchsia-strong-bg) clamp(0, calc(l - 0.06), 1) c h);
-  --fuchsia-strong-bg-disabled: var(--fuchsia-300);
+  --fuchsia-strong-bg-disabled: var(--fuchsia-100);
   --fuchsia-subtle-bg: var(--fuchsia-100);
   --fuchsia-subtle-fg: var(--fuchsia-800);
   --fuchsia-subtle-fg-subtle: var(--fuchsia-700);
@@ -508,12 +508,12 @@
   --fuchsia-border-muted: oklch(from var(--fuchsia-strong-bg) l c h / 15%);
 
   /* pink */
-  --pink-strong-bg: var(--pink-600);
+  --pink-strong-bg: var(--pink-500);
   --pink-strong-fg: var(--pink-0);
-  --pink-strong-fg-subtle: var(--pink-0);
-  --pink-strong-fg-muted: var(--pink-200);
+  --pink-strong-fg-subtle: var(--pink-1000);
+  --pink-strong-fg-muted: var(--pink-700);
   --pink-strong-bg-hover: oklch(from var(--pink-strong-bg) clamp(0, calc(l - 0.06), 1) c h);
-  --pink-strong-bg-disabled: var(--pink-300);
+  --pink-strong-bg-disabled: var(--pink-100);
   --pink-subtle-bg: var(--pink-100);
   --pink-subtle-fg: var(--pink-800);
   --pink-subtle-fg-subtle: var(--pink-700);
@@ -540,12 +540,12 @@
   --pink-border-muted: oklch(from var(--pink-strong-bg) l c h / 15%);
 
   /* rose */
-  --rose-strong-bg: var(--rose-600);
-  --rose-strong-fg: var(--rose-1000);
+  --rose-strong-bg: var(--rose-500);
+  --rose-strong-fg: var(--rose-0);
   --rose-strong-fg-subtle: var(--rose-1000);
-  --rose-strong-fg-muted: var(--rose-200);
+  --rose-strong-fg-muted: var(--rose-700);
   --rose-strong-bg-hover: oklch(from var(--rose-strong-bg) clamp(0, calc(l - 0.06), 1) c h);
-  --rose-strong-bg-disabled: var(--rose-300);
+  --rose-strong-bg-disabled: var(--rose-100);
   --rose-subtle-bg: var(--rose-100);
   --rose-subtle-fg: var(--rose-800);
   --rose-subtle-fg-subtle: var(--rose-700);
@@ -572,12 +572,12 @@
   --rose-border-muted: oklch(from var(--rose-strong-bg) l c h / 15%);
 
   /* slate */
-  --slate-strong-bg: var(--slate-600);
-  --slate-strong-fg: var(--slate-50);
-  --slate-strong-fg-subtle: var(--slate-300);
-  --slate-strong-fg-muted: var(--slate-300);
+  --slate-strong-bg: var(--slate-500);
+  --slate-strong-fg: var(--slate-0);
+  --slate-strong-fg-subtle: var(--slate-1000);
+  --slate-strong-fg-muted: var(--slate-700);
   --slate-strong-bg-hover: oklch(from var(--slate-strong-bg) clamp(0, calc(l - 0.06), 1) c h);
-  --slate-strong-bg-disabled: var(--slate-300);
+  --slate-strong-bg-disabled: var(--slate-100);
   --slate-subtle-bg: var(--slate-200);
   --slate-subtle-fg: var(--slate-800);
   --slate-subtle-fg-subtle: var(--slate-700);
@@ -604,12 +604,12 @@
   --slate-border-muted: oklch(from var(--slate-strong-bg) l c h / 15%);
 
   /* gray */
-  --gray-strong-bg: var(--gray-600);
-  --gray-strong-fg: var(--gray-50);
-  --gray-strong-fg-subtle: var(--gray-300);
-  --gray-strong-fg-muted: var(--gray-300);
+  --gray-strong-bg: var(--gray-500);
+  --gray-strong-fg: var(--gray-0);
+  --gray-strong-fg-subtle: var(--gray-1000);
+  --gray-strong-fg-muted: var(--gray-700);
   --gray-strong-bg-hover: oklch(from var(--gray-strong-bg) clamp(0, calc(l - 0.06), 1) c h);
-  --gray-strong-bg-disabled: var(--gray-300);
+  --gray-strong-bg-disabled: var(--gray-100);
   --gray-subtle-bg: var(--gray-200);
   --gray-subtle-fg: var(--gray-800);
   --gray-subtle-fg-subtle: var(--gray-700);
@@ -636,12 +636,12 @@
   --gray-border-muted: oklch(from var(--gray-strong-bg) l c h / 15%);
 
   /* neutral */
-  --neutral-strong-bg: var(--neutral-600);
-  --neutral-strong-fg: var(--neutral-50);
-  --neutral-strong-fg-subtle: var(--neutral-300);
-  --neutral-strong-fg-muted: var(--neutral-400);
+  --neutral-strong-bg: var(--neutral-500);
+  --neutral-strong-fg: var(--neutral-0);
+  --neutral-strong-fg-subtle: var(--neutral-1000);
+  --neutral-strong-fg-muted: var(--neutral-700);
   --neutral-strong-bg-hover: oklch(from var(--neutral-strong-bg) clamp(0, calc(l - 0.06), 1) c h);
-  --neutral-strong-bg-disabled: var(--neutral-300);
+  --neutral-strong-bg-disabled: var(--neutral-100);
   --neutral-subtle-bg: var(--neutral-200);
   --neutral-subtle-fg: var(--neutral-800);
   --neutral-subtle-fg-subtle: var(--neutral-700);
@@ -668,12 +668,12 @@
   --neutral-border-muted: oklch(from var(--neutral-strong-bg) l c h / 15%);
 
   /* zinc */
-  --zinc-strong-bg: var(--zinc-600);
-  --zinc-strong-fg: var(--zinc-50);
-  --zinc-strong-fg-subtle: var(--zinc-300);
-  --zinc-strong-fg-muted: var(--zinc-300);
+  --zinc-strong-bg: var(--zinc-500);
+  --zinc-strong-fg: var(--zinc-0);
+  --zinc-strong-fg-subtle: var(--zinc-1000);
+  --zinc-strong-fg-muted: var(--zinc-700);
   --zinc-strong-bg-hover: oklch(from var(--zinc-strong-bg) clamp(0, calc(l - 0.06), 1) c h);
-  --zinc-strong-bg-disabled: var(--zinc-300);
+  --zinc-strong-bg-disabled: var(--zinc-100);
   --zinc-subtle-bg: var(--zinc-200);
   --zinc-subtle-fg: var(--zinc-800);
   --zinc-subtle-fg-subtle: var(--zinc-700);
@@ -700,12 +700,12 @@
   --zinc-border-muted: oklch(from var(--zinc-strong-bg) l c h / 15%);
 
   /* stone */
-  --stone-strong-bg: var(--stone-600);
-  --stone-strong-fg: var(--stone-50);
-  --stone-strong-fg-subtle: var(--stone-300);
-  --stone-strong-fg-muted: var(--stone-300);
+  --stone-strong-bg: var(--stone-500);
+  --stone-strong-fg: var(--stone-0);
+  --stone-strong-fg-subtle: var(--stone-1000);
+  --stone-strong-fg-muted: var(--stone-700);
   --stone-strong-bg-hover: oklch(from var(--stone-strong-bg) clamp(0, calc(l - 0.06), 1) c h);
-  --stone-strong-bg-disabled: var(--stone-300);
+  --stone-strong-bg-disabled: var(--stone-100);
   --stone-subtle-bg: var(--stone-200);
   --stone-subtle-fg: var(--stone-800);
   --stone-subtle-fg-subtle: var(--stone-700);
@@ -732,12 +732,12 @@
   --stone-border-muted: oklch(from var(--stone-strong-bg) l c h / 15%);
 
   /* mauve */
-  --mauve-strong-bg: var(--mauve-600);
-  --mauve-strong-fg: var(--mauve-50);
-  --mauve-strong-fg-subtle: var(--mauve-300);
-  --mauve-strong-fg-muted: var(--mauve-400);
+  --mauve-strong-bg: var(--mauve-500);
+  --mauve-strong-fg: var(--mauve-0);
+  --mauve-strong-fg-subtle: var(--mauve-1000);
+  --mauve-strong-fg-muted: var(--mauve-700);
   --mauve-strong-bg-hover: oklch(from var(--mauve-strong-bg) clamp(0, calc(l - 0.06), 1) c h);
-  --mauve-strong-bg-disabled: var(--mauve-300);
+  --mauve-strong-bg-disabled: var(--mauve-100);
   --mauve-subtle-bg: var(--mauve-200);
   --mauve-subtle-fg: var(--mauve-800);
   --mauve-subtle-fg-subtle: var(--mauve-700);
@@ -764,12 +764,12 @@
   --mauve-border-muted: oklch(from var(--mauve-strong-bg) l c h / 15%);
 
   /* olive */
-  --olive-strong-bg: var(--olive-600);
-  --olive-strong-fg: var(--olive-50);
-  --olive-strong-fg-subtle: var(--olive-300);
-  --olive-strong-fg-muted: var(--olive-300);
+  --olive-strong-bg: var(--olive-500);
+  --olive-strong-fg: var(--olive-0);
+  --olive-strong-fg-subtle: var(--olive-1000);
+  --olive-strong-fg-muted: var(--olive-700);
   --olive-strong-bg-hover: oklch(from var(--olive-strong-bg) clamp(0, calc(l - 0.06), 1) c h);
-  --olive-strong-bg-disabled: var(--olive-300);
+  --olive-strong-bg-disabled: var(--olive-100);
   --olive-subtle-bg: var(--olive-200);
   --olive-subtle-fg: var(--olive-800);
   --olive-subtle-fg-subtle: var(--olive-700);
@@ -796,12 +796,12 @@
   --olive-border-muted: oklch(from var(--olive-strong-bg) l c h / 15%);
 
   /* mist */
-  --mist-strong-bg: var(--mist-600);
-  --mist-strong-fg: var(--mist-50);
-  --mist-strong-fg-subtle: var(--mist-300);
-  --mist-strong-fg-muted: var(--mist-400);
+  --mist-strong-bg: var(--mist-500);
+  --mist-strong-fg: var(--mist-0);
+  --mist-strong-fg-subtle: var(--mist-1000);
+  --mist-strong-fg-muted: var(--mist-700);
   --mist-strong-bg-hover: oklch(from var(--mist-strong-bg) clamp(0, calc(l - 0.06), 1) c h);
-  --mist-strong-bg-disabled: var(--mist-300);
+  --mist-strong-bg-disabled: var(--mist-100);
   --mist-subtle-bg: var(--mist-200);
   --mist-subtle-fg: var(--mist-800);
   --mist-subtle-fg-subtle: var(--mist-700);
@@ -828,12 +828,12 @@
   --mist-border-muted: oklch(from var(--mist-strong-bg) l c h / 15%);
 
   /* taupe */
-  --taupe-strong-bg: var(--taupe-600);
-  --taupe-strong-fg: var(--taupe-50);
-  --taupe-strong-fg-subtle: var(--taupe-300);
-  --taupe-strong-fg-muted: var(--taupe-400);
+  --taupe-strong-bg: var(--taupe-500);
+  --taupe-strong-fg: var(--taupe-0);
+  --taupe-strong-fg-subtle: var(--taupe-1000);
+  --taupe-strong-fg-muted: var(--taupe-700);
   --taupe-strong-bg-hover: oklch(from var(--taupe-strong-bg) clamp(0, calc(l - 0.06), 1) c h);
-  --taupe-strong-bg-disabled: var(--taupe-300);
+  --taupe-strong-bg-disabled: var(--taupe-100);
   --taupe-subtle-bg: var(--taupe-200);
   --taupe-subtle-fg: var(--taupe-800);
   --taupe-subtle-fg-subtle: var(--taupe-700);
@@ -864,14 +864,14 @@
   /* red */
   --red-strong-bg: var(--red-400);
   --red-strong-fg: var(--red-950);
-  --red-strong-fg-subtle: var(--red-950);
-  --red-strong-fg-muted: var(--red-900);
+  --red-strong-fg-subtle: var(--red-900);
+  --red-strong-fg-muted: var(--red-600);
   --red-strong-bg-hover: oklch(from var(--red-strong-bg) clamp(0, calc(l + 0.05), 1) c h);
   --red-strong-bg-disabled: var(--red-800);
   --red-subtle-bg: var(--red-900);
   --red-subtle-fg: var(--red-200);
   --red-subtle-fg-subtle: var(--red-300);
-  --red-subtle-fg-muted: var(--red-400);
+  --red-subtle-fg-muted: var(--red-800);
   --red-subtle-bg-active: var(--red-700);
   --red-subtle-bg-hover: var(--red-800);
   --red-subtle-bg-disabled: color-mix(in oklab, var(--red-subtle-bg) 50%, transparent);
@@ -896,14 +896,14 @@
   /* orange */
   --orange-strong-bg: var(--orange-400);
   --orange-strong-fg: var(--orange-950);
-  --orange-strong-fg-subtle: var(--orange-950);
-  --orange-strong-fg-muted: var(--orange-800);
+  --orange-strong-fg-subtle: var(--orange-900);
+  --orange-strong-fg-muted: var(--orange-600);
   --orange-strong-bg-hover: oklch(from var(--orange-strong-bg) clamp(0, calc(l + 0.05), 1) c h);
   --orange-strong-bg-disabled: var(--orange-800);
   --orange-subtle-bg: var(--orange-900);
   --orange-subtle-fg: var(--orange-200);
   --orange-subtle-fg-subtle: var(--orange-300);
-  --orange-subtle-fg-muted: var(--orange-500);
+  --orange-subtle-fg-muted: var(--orange-800);
   --orange-subtle-bg-active: var(--orange-700);
   --orange-subtle-bg-hover: var(--orange-800);
   --orange-subtle-bg-disabled: color-mix(in oklab, var(--orange-subtle-bg) 50%, transparent);
@@ -929,13 +929,13 @@
   --amber-strong-bg: var(--amber-400);
   --amber-strong-fg: var(--amber-950);
   --amber-strong-fg-subtle: var(--amber-900);
-  --amber-strong-fg-muted: var(--amber-800);
+  --amber-strong-fg-muted: var(--amber-600);
   --amber-strong-bg-hover: oklch(from var(--amber-strong-bg) clamp(0, calc(l + 0.05), 1) c h);
   --amber-strong-bg-disabled: var(--amber-800);
   --amber-subtle-bg: var(--amber-900);
   --amber-subtle-fg: var(--amber-200);
   --amber-subtle-fg-subtle: var(--amber-400);
-  --amber-subtle-fg-muted: var(--amber-500);
+  --amber-subtle-fg-muted: var(--amber-800);
   --amber-subtle-bg-active: var(--amber-700);
   --amber-subtle-bg-hover: var(--amber-800);
   --amber-subtle-bg-disabled: color-mix(in oklab, var(--amber-subtle-bg) 50%, transparent);
@@ -961,13 +961,13 @@
   --yellow-strong-bg: var(--yellow-400);
   --yellow-strong-fg: var(--yellow-950);
   --yellow-strong-fg-subtle: var(--yellow-900);
-  --yellow-strong-fg-muted: var(--yellow-800);
+  --yellow-strong-fg-muted: var(--yellow-600);
   --yellow-strong-bg-hover: oklch(from var(--yellow-strong-bg) clamp(0, calc(l + 0.05), 1) c h);
   --yellow-strong-bg-disabled: var(--yellow-800);
   --yellow-subtle-bg: var(--yellow-900);
   --yellow-subtle-fg: var(--yellow-200);
   --yellow-subtle-fg-subtle: var(--yellow-400);
-  --yellow-subtle-fg-muted: var(--yellow-500);
+  --yellow-subtle-fg-muted: var(--yellow-800);
   --yellow-subtle-bg-active: var(--yellow-700);
   --yellow-subtle-bg-hover: var(--yellow-800);
   --yellow-subtle-bg-disabled: color-mix(in oklab, var(--yellow-subtle-bg) 50%, transparent);
@@ -993,13 +993,13 @@
   --lime-strong-bg: var(--lime-400);
   --lime-strong-fg: var(--lime-950);
   --lime-strong-fg-subtle: var(--lime-900);
-  --lime-strong-fg-muted: var(--lime-700);
+  --lime-strong-fg-muted: var(--lime-600);
   --lime-strong-bg-hover: oklch(from var(--lime-strong-bg) clamp(0, calc(l + 0.05), 1) c h);
   --lime-strong-bg-disabled: var(--lime-800);
   --lime-subtle-bg: var(--lime-900);
   --lime-subtle-fg: var(--lime-200);
   --lime-subtle-fg-subtle: var(--lime-400);
-  --lime-subtle-fg-muted: var(--lime-500);
+  --lime-subtle-fg-muted: var(--lime-800);
   --lime-subtle-bg-active: var(--lime-700);
   --lime-subtle-bg-hover: var(--lime-800);
   --lime-subtle-bg-disabled: color-mix(in oklab, var(--lime-subtle-bg) 50%, transparent);
@@ -1025,13 +1025,13 @@
   --green-strong-bg: var(--green-400);
   --green-strong-fg: var(--green-950);
   --green-strong-fg-subtle: var(--green-900);
-  --green-strong-fg-muted: var(--green-800);
+  --green-strong-fg-muted: var(--green-600);
   --green-strong-bg-hover: oklch(from var(--green-strong-bg) clamp(0, calc(l + 0.05), 1) c h);
   --green-strong-bg-disabled: var(--green-800);
   --green-subtle-bg: var(--green-900);
   --green-subtle-fg: var(--green-200);
   --green-subtle-fg-subtle: var(--green-400);
-  --green-subtle-fg-muted: var(--green-500);
+  --green-subtle-fg-muted: var(--green-800);
   --green-subtle-bg-active: var(--green-700);
   --green-subtle-bg-hover: var(--green-800);
   --green-subtle-bg-disabled: color-mix(in oklab, var(--green-subtle-bg) 50%, transparent);
@@ -1057,13 +1057,13 @@
   --emerald-strong-bg: var(--emerald-400);
   --emerald-strong-fg: var(--emerald-950);
   --emerald-strong-fg-subtle: var(--emerald-900);
-  --emerald-strong-fg-muted: var(--emerald-800);
+  --emerald-strong-fg-muted: var(--emerald-600);
   --emerald-strong-bg-hover: oklch(from var(--emerald-strong-bg) clamp(0, calc(l + 0.05), 1) c h);
   --emerald-strong-bg-disabled: var(--emerald-800);
   --emerald-subtle-bg: var(--emerald-900);
   --emerald-subtle-fg: var(--emerald-200);
   --emerald-subtle-fg-subtle: var(--emerald-400);
-  --emerald-subtle-fg-muted: var(--emerald-500);
+  --emerald-subtle-fg-muted: var(--emerald-800);
   --emerald-subtle-bg-active: var(--emerald-700);
   --emerald-subtle-bg-hover: var(--emerald-800);
   --emerald-subtle-bg-disabled: color-mix(in oklab, var(--emerald-subtle-bg) 50%, transparent);
@@ -1086,16 +1086,16 @@
   --emerald-border-muted: oklch(from var(--emerald-strong-bg) l c h / 15%);
 
   /* teal */
-  --teal-strong-bg: oklch(0.78 0.12 166.5);
-  --teal-strong-bg-hover: oklch(from var(--teal-strong-bg) clamp(0, calc(l + 0.05), 1) c h);
-  --teal-strong-bg-disabled: oklch(from var(--teal-strong-bg) l c h / 40%);
-  --teal-strong-fg: var(--teal-1000);
+  --teal-strong-bg: var(--teal-400);
+  --teal-strong-fg: var(--teal-950);
   --teal-strong-fg-subtle: var(--teal-900);
-  --teal-strong-fg-muted: var(--teal-800);
-  --teal-subtle-bg: oklch(0.33 0.045 166.5);
-  --teal-subtle-fg: var(--teal-300);
+  --teal-strong-fg-muted: var(--teal-600);
+  --teal-strong-bg-hover: oklch(from var(--teal-strong-bg) clamp(0, calc(l + 0.05), 1) c h);
+  --teal-strong-bg-disabled: var(--teal-800);
+  --teal-subtle-bg: var(--teal-900);
+  --teal-subtle-fg: var(--teal-200);
   --teal-subtle-fg-subtle: var(--teal-400);
-  --teal-subtle-fg-muted: var(--teal-600);
+  --teal-subtle-fg-muted: var(--teal-800);
   --teal-subtle-bg-active: var(--teal-700);
   --teal-subtle-bg-hover: var(--teal-800);
   --teal-subtle-bg-disabled: color-mix(in oklab, var(--teal-subtle-bg) 50%, transparent);
@@ -1112,7 +1112,7 @@
   --teal-surface-bg-disabled: oklch(from var(--teal-subtle-bg) l c h / 25%);
   --teal-surface-fg: var(--teal-500);
   --teal-surface-fg-subtle: var(--teal-500);
-  --teal-surface-fg-muted: var(--teal-700);
+  --teal-surface-fg-muted: var(--teal-600);
   --teal-border: oklch(from var(--teal-strong-bg) l c h / 40%);
   --teal-border-subtle: oklch(from var(--teal-strong-bg) l c h / 25%);
   --teal-border-muted: oklch(from var(--teal-strong-bg) l c h / 15%);
@@ -1121,13 +1121,13 @@
   --cyan-strong-bg: var(--cyan-400);
   --cyan-strong-fg: var(--cyan-950);
   --cyan-strong-fg-subtle: var(--cyan-900);
-  --cyan-strong-fg-muted: var(--cyan-800);
+  --cyan-strong-fg-muted: var(--cyan-600);
   --cyan-strong-bg-hover: oklch(from var(--cyan-strong-bg) clamp(0, calc(l + 0.05), 1) c h);
   --cyan-strong-bg-disabled: var(--cyan-800);
   --cyan-subtle-bg: var(--cyan-900);
   --cyan-subtle-fg: var(--cyan-200);
   --cyan-subtle-fg-subtle: var(--cyan-400);
-  --cyan-subtle-fg-muted: var(--cyan-500);
+  --cyan-subtle-fg-muted: var(--cyan-800);
   --cyan-subtle-bg-active: var(--cyan-700);
   --cyan-subtle-bg-hover: var(--cyan-800);
   --cyan-subtle-bg-disabled: color-mix(in oklab, var(--cyan-subtle-bg) 50%, transparent);
@@ -1152,14 +1152,14 @@
   /* sky */
   --sky-strong-bg: var(--sky-400);
   --sky-strong-fg: var(--sky-950);
-  --sky-strong-fg-subtle: var(--sky-950);
-  --sky-strong-fg-muted: var(--sky-800);
+  --sky-strong-fg-subtle: var(--sky-900);
+  --sky-strong-fg-muted: var(--sky-600);
   --sky-strong-bg-hover: oklch(from var(--sky-strong-bg) clamp(0, calc(l + 0.05), 1) c h);
   --sky-strong-bg-disabled: var(--sky-800);
   --sky-subtle-bg: var(--sky-900);
   --sky-subtle-fg: var(--sky-200);
   --sky-subtle-fg-subtle: var(--sky-300);
-  --sky-subtle-fg-muted: var(--sky-500);
+  --sky-subtle-fg-muted: var(--sky-800);
   --sky-subtle-bg-active: var(--sky-700);
   --sky-subtle-bg-hover: var(--sky-800);
   --sky-subtle-bg-disabled: color-mix(in oklab, var(--sky-subtle-bg) 50%, transparent);
@@ -1184,14 +1184,14 @@
   /* blue */
   --blue-strong-bg: var(--blue-400);
   --blue-strong-fg: var(--blue-950);
-  --blue-strong-fg-subtle: var(--blue-950);
-  --blue-strong-fg-muted: var(--blue-800);
+  --blue-strong-fg-subtle: var(--blue-900);
+  --blue-strong-fg-muted: var(--blue-600);
   --blue-strong-bg-hover: oklch(from var(--blue-strong-bg) clamp(0, calc(l + 0.05), 1) c h);
   --blue-strong-bg-disabled: var(--blue-800);
   --blue-subtle-bg: var(--blue-900);
   --blue-subtle-fg: var(--blue-200);
   --blue-subtle-fg-subtle: var(--blue-300);
-  --blue-subtle-fg-muted: var(--blue-400);
+  --blue-subtle-fg-muted: var(--blue-800);
   --blue-subtle-bg-active: var(--blue-700);
   --blue-subtle-bg-hover: var(--blue-800);
   --blue-subtle-bg-disabled: color-mix(in oklab, var(--blue-subtle-bg) 50%, transparent);
@@ -1216,14 +1216,14 @@
   /* indigo */
   --indigo-strong-bg: var(--indigo-400);
   --indigo-strong-fg: var(--indigo-950);
-  --indigo-strong-fg-subtle: var(--indigo-950);
-  --indigo-strong-fg-muted: var(--indigo-800);
+  --indigo-strong-fg-subtle: var(--indigo-900);
+  --indigo-strong-fg-muted: var(--indigo-600);
   --indigo-strong-bg-hover: oklch(from var(--indigo-strong-bg) clamp(0, calc(l + 0.05), 1) c h);
   --indigo-strong-bg-disabled: var(--indigo-800);
   --indigo-subtle-bg: var(--indigo-900);
   --indigo-subtle-fg: var(--indigo-200);
   --indigo-subtle-fg-subtle: var(--indigo-300);
-  --indigo-subtle-fg-muted: var(--indigo-400);
+  --indigo-subtle-fg-muted: var(--indigo-800);
   --indigo-subtle-bg-active: var(--indigo-700);
   --indigo-subtle-bg-hover: var(--indigo-800);
   --indigo-subtle-bg-disabled: color-mix(in oklab, var(--indigo-subtle-bg) 50%, transparent);
@@ -1248,14 +1248,14 @@
   /* violet */
   --violet-strong-bg: var(--violet-400);
   --violet-strong-fg: var(--violet-950);
-  --violet-strong-fg-subtle: var(--violet-950);
-  --violet-strong-fg-muted: var(--violet-800);
+  --violet-strong-fg-subtle: var(--violet-900);
+  --violet-strong-fg-muted: var(--violet-600);
   --violet-strong-bg-hover: oklch(from var(--violet-strong-bg) clamp(0, calc(l + 0.05), 1) c h);
   --violet-strong-bg-disabled: var(--violet-800);
   --violet-subtle-bg: var(--violet-900);
   --violet-subtle-fg: var(--violet-200);
   --violet-subtle-fg-subtle: var(--violet-300);
-  --violet-subtle-fg-muted: var(--violet-400);
+  --violet-subtle-fg-muted: var(--violet-800);
   --violet-subtle-bg-active: var(--violet-700);
   --violet-subtle-bg-hover: var(--violet-800);
   --violet-subtle-bg-disabled: color-mix(in oklab, var(--violet-subtle-bg) 50%, transparent);
@@ -1280,14 +1280,14 @@
   /* purple */
   --purple-strong-bg: var(--purple-400);
   --purple-strong-fg: var(--purple-950);
-  --purple-strong-fg-subtle: var(--purple-950);
-  --purple-strong-fg-muted: var(--purple-800);
+  --purple-strong-fg-subtle: var(--purple-900);
+  --purple-strong-fg-muted: var(--purple-600);
   --purple-strong-bg-hover: oklch(from var(--purple-strong-bg) clamp(0, calc(l + 0.05), 1) c h);
   --purple-strong-bg-disabled: var(--purple-800);
   --purple-subtle-bg: var(--purple-900);
   --purple-subtle-fg: var(--purple-200);
   --purple-subtle-fg-subtle: var(--purple-300);
-  --purple-subtle-fg-muted: var(--purple-400);
+  --purple-subtle-fg-muted: var(--purple-800);
   --purple-subtle-bg-active: var(--purple-700);
   --purple-subtle-bg-hover: var(--purple-800);
   --purple-subtle-bg-disabled: color-mix(in oklab, var(--purple-subtle-bg) 50%, transparent);
@@ -1312,14 +1312,14 @@
   /* fuchsia */
   --fuchsia-strong-bg: var(--fuchsia-400);
   --fuchsia-strong-fg: var(--fuchsia-950);
-  --fuchsia-strong-fg-subtle: var(--fuchsia-950);
-  --fuchsia-strong-fg-muted: var(--fuchsia-800);
+  --fuchsia-strong-fg-subtle: var(--fuchsia-900);
+  --fuchsia-strong-fg-muted: var(--fuchsia-600);
   --fuchsia-strong-bg-hover: oklch(from var(--fuchsia-strong-bg) clamp(0, calc(l + 0.05), 1) c h);
   --fuchsia-strong-bg-disabled: var(--fuchsia-800);
   --fuchsia-subtle-bg: var(--fuchsia-900);
   --fuchsia-subtle-fg: var(--fuchsia-200);
   --fuchsia-subtle-fg-subtle: var(--fuchsia-300);
-  --fuchsia-subtle-fg-muted: var(--fuchsia-400);
+  --fuchsia-subtle-fg-muted: var(--fuchsia-800);
   --fuchsia-subtle-bg-active: var(--fuchsia-700);
   --fuchsia-subtle-bg-hover: var(--fuchsia-800);
   --fuchsia-subtle-bg-disabled: color-mix(in oklab, var(--fuchsia-subtle-bg) 50%, transparent);
@@ -1344,14 +1344,14 @@
   /* pink */
   --pink-strong-bg: var(--pink-400);
   --pink-strong-fg: var(--pink-950);
-  --pink-strong-fg-subtle: var(--pink-950);
-  --pink-strong-fg-muted: var(--pink-900);
+  --pink-strong-fg-subtle: var(--pink-900);
+  --pink-strong-fg-muted: var(--pink-600);
   --pink-strong-bg-hover: oklch(from var(--pink-strong-bg) clamp(0, calc(l + 0.05), 1) c h);
   --pink-strong-bg-disabled: var(--pink-800);
   --pink-subtle-bg: var(--pink-900);
   --pink-subtle-fg: var(--pink-200);
   --pink-subtle-fg-subtle: var(--pink-300);
-  --pink-subtle-fg-muted: var(--pink-400);
+  --pink-subtle-fg-muted: var(--pink-800);
   --pink-subtle-bg-active: var(--pink-700);
   --pink-subtle-bg-hover: var(--pink-800);
   --pink-subtle-bg-disabled: color-mix(in oklab, var(--pink-subtle-bg) 50%, transparent);
@@ -1376,14 +1376,14 @@
   /* rose */
   --rose-strong-bg: var(--rose-400);
   --rose-strong-fg: var(--rose-950);
-  --rose-strong-fg-subtle: var(--rose-950);
-  --rose-strong-fg-muted: var(--rose-900);
+  --rose-strong-fg-subtle: var(--rose-900);
+  --rose-strong-fg-muted: var(--rose-600);
   --rose-strong-bg-hover: oklch(from var(--rose-strong-bg) clamp(0, calc(l + 0.05), 1) c h);
   --rose-strong-bg-disabled: var(--rose-800);
   --rose-subtle-bg: var(--rose-900);
   --rose-subtle-fg: var(--rose-200);
   --rose-subtle-fg-subtle: var(--rose-300);
-  --rose-subtle-fg-muted: var(--rose-400);
+  --rose-subtle-fg-muted: var(--rose-800);
   --rose-subtle-bg-active: var(--rose-700);
   --rose-subtle-bg-hover: var(--rose-800);
   --rose-subtle-bg-disabled: color-mix(in oklab, var(--rose-subtle-bg) 50%, transparent);
@@ -1409,13 +1409,13 @@
   --slate-strong-bg: var(--slate-400);
   --slate-strong-fg: var(--slate-950);
   --slate-strong-fg-subtle: var(--slate-900);
-  --slate-strong-fg-muted: var(--slate-700);
+  --slate-strong-fg-muted: var(--slate-600);
   --slate-strong-bg-hover: oklch(from var(--slate-strong-bg) clamp(0, calc(l + 0.05), 1) c h);
   --slate-strong-bg-disabled: var(--slate-800);
   --slate-subtle-bg: var(--slate-800);
   --slate-subtle-fg: var(--slate-200);
   --slate-subtle-fg-subtle: var(--slate-300);
-  --slate-subtle-fg-muted: var(--slate-400);
+  --slate-subtle-fg-muted: var(--slate-800);
   --slate-subtle-bg-active: var(--slate-600);
   --slate-subtle-bg-hover: var(--slate-700);
   --slate-subtle-bg-disabled: color-mix(in oklab, var(--slate-subtle-bg) 50%, transparent);
@@ -1441,14 +1441,14 @@
   --gray-strong-bg: var(--gray-400);
   --gray-strong-fg: var(--gray-950);
   --gray-strong-fg-subtle: var(--gray-900);
-  --gray-strong-fg-muted: var(--gray-700);
+  --gray-strong-fg-muted: var(--gray-600);
   --gray-strong-bg-hover: oklch(from var(--gray-strong-bg) clamp(0, calc(l + 0.05), 1) c h);
   --gray-strong-bg-disabled: var(--gray-800);
 
   --gray-subtle-bg: var(--gray-800);
   --gray-subtle-fg: var(--gray-200);
   --gray-subtle-fg-subtle: var(--gray-400);
-  --gray-subtle-fg-muted: var(--gray-500);
+  --gray-subtle-fg-muted: var(--gray-800);
   --gray-subtle-bg-active: var(--gray-600);
   --gray-subtle-bg-hover: var(--gray-700);
   --gray-subtle-bg-disabled: color-mix(in oklab, var(--gray-subtle-bg) 50%, transparent);
@@ -1476,14 +1476,14 @@
   /* neutral */
   --neutral-strong-bg: var(--neutral-400);
   --neutral-strong-fg: var(--neutral-950);
-  --neutral-strong-fg-subtle: var(--neutral-800);
-  --neutral-strong-fg-muted: var(--neutral-700);
+  --neutral-strong-fg-subtle: var(--neutral-900);
+  --neutral-strong-fg-muted: var(--neutral-600);
   --neutral-strong-bg-hover: oklch(from var(--neutral-strong-bg) clamp(0, calc(l + 0.05), 1) c h);
   --neutral-strong-bg-disabled: var(--neutral-800);
   --neutral-subtle-bg: var(--neutral-800);
   --neutral-subtle-fg: var(--neutral-200);
   --neutral-subtle-fg-subtle: var(--neutral-400);
-  --neutral-subtle-fg-muted: var(--neutral-500);
+  --neutral-subtle-fg-muted: var(--neutral-800);
   --neutral-subtle-bg-active: var(--neutral-600);
   --neutral-subtle-bg-hover: var(--neutral-700);
   --neutral-subtle-bg-disabled: color-mix(in oklab, var(--neutral-subtle-bg) 50%, transparent);
@@ -1508,14 +1508,14 @@
   /* zinc */
   --zinc-strong-bg: var(--zinc-400);
   --zinc-strong-fg: var(--zinc-950);
-  --zinc-strong-fg-subtle: var(--zinc-800);
-  --zinc-strong-fg-muted: var(--zinc-700);
+  --zinc-strong-fg-subtle: var(--zinc-900);
+  --zinc-strong-fg-muted: var(--zinc-600);
   --zinc-strong-bg-hover: oklch(from var(--zinc-strong-bg) clamp(0, calc(l + 0.05), 1) c h);
   --zinc-strong-bg-disabled: var(--zinc-800);
   --zinc-subtle-bg: var(--zinc-800);
   --zinc-subtle-fg: var(--zinc-200);
   --zinc-subtle-fg-subtle: var(--zinc-400);
-  --zinc-subtle-fg-muted: var(--zinc-500);
+  --zinc-subtle-fg-muted: var(--zinc-800);
   --zinc-subtle-bg-active: var(--zinc-600);
   --zinc-subtle-bg-hover: var(--zinc-700);
   --zinc-subtle-bg-disabled: color-mix(in oklab, var(--zinc-subtle-bg) 50%, transparent);
@@ -1540,14 +1540,14 @@
   /* stone */
   --stone-strong-bg: var(--stone-400);
   --stone-strong-fg: var(--stone-950);
-  --stone-strong-fg-subtle: var(--stone-800);
-  --stone-strong-fg-muted: var(--stone-700);
+  --stone-strong-fg-subtle: var(--stone-900);
+  --stone-strong-fg-muted: var(--stone-600);
   --stone-strong-bg-hover: oklch(from var(--stone-strong-bg) clamp(0, calc(l + 0.05), 1) c h);
   --stone-strong-bg-disabled: var(--stone-800);
   --stone-subtle-bg: var(--stone-800);
   --stone-subtle-fg: var(--stone-200);
   --stone-subtle-fg-subtle: var(--stone-400);
-  --stone-subtle-fg-muted: var(--stone-500);
+  --stone-subtle-fg-muted: var(--stone-800);
   --stone-subtle-bg-active: var(--stone-600);
   --stone-subtle-bg-hover: var(--stone-700);
   --stone-subtle-bg-disabled: color-mix(in oklab, var(--stone-subtle-bg) 50%, transparent);
@@ -1572,14 +1572,14 @@
   /* mauve */
   --mauve-strong-bg: var(--mauve-400);
   --mauve-strong-fg: var(--mauve-950);
-  --mauve-strong-fg-subtle: var(--mauve-800);
-  --mauve-strong-fg-muted: var(--mauve-700);
+  --mauve-strong-fg-subtle: var(--mauve-900);
+  --mauve-strong-fg-muted: var(--mauve-600);
   --mauve-strong-bg-hover: oklch(from var(--mauve-strong-bg) clamp(0, calc(l + 0.05), 1) c h);
   --mauve-strong-bg-disabled: var(--mauve-800);
   --mauve-subtle-bg: var(--mauve-800);
   --mauve-subtle-fg: var(--mauve-200);
   --mauve-subtle-fg-subtle: var(--mauve-400);
-  --mauve-subtle-fg-muted: var(--mauve-500);
+  --mauve-subtle-fg-muted: var(--mauve-800);
   --mauve-subtle-bg-active: var(--mauve-600);
   --mauve-subtle-bg-hover: var(--mauve-700);
   --mauve-subtle-bg-disabled: color-mix(in oklab, var(--mauve-subtle-bg) 50%, transparent);
@@ -1604,14 +1604,14 @@
   /* olive */
   --olive-strong-bg: var(--olive-400);
   --olive-strong-fg: var(--olive-950);
-  --olive-strong-fg-subtle: var(--olive-800);
-  --olive-strong-fg-muted: var(--olive-700);
+  --olive-strong-fg-subtle: var(--olive-900);
+  --olive-strong-fg-muted: var(--olive-600);
   --olive-strong-bg-hover: oklch(from var(--olive-strong-bg) clamp(0, calc(l + 0.05), 1) c h);
   --olive-strong-bg-disabled: var(--olive-800);
   --olive-subtle-bg: var(--olive-800);
   --olive-subtle-fg: var(--olive-200);
   --olive-subtle-fg-subtle: var(--olive-400);
-  --olive-subtle-fg-muted: var(--olive-500);
+  --olive-subtle-fg-muted: var(--olive-800);
   --olive-subtle-bg-active: var(--olive-600);
   --olive-subtle-bg-hover: var(--olive-700);
   --olive-subtle-bg-disabled: color-mix(in oklab, var(--olive-subtle-bg) 50%, transparent);
@@ -1636,14 +1636,14 @@
   /* mist */
   --mist-strong-bg: var(--mist-400);
   --mist-strong-fg: var(--mist-950);
-  --mist-strong-fg-subtle: var(--mist-800);
-  --mist-strong-fg-muted: var(--mist-700);
+  --mist-strong-fg-subtle: var(--mist-900);
+  --mist-strong-fg-muted: var(--mist-600);
   --mist-strong-bg-hover: oklch(from var(--mist-strong-bg) clamp(0, calc(l + 0.05), 1) c h);
   --mist-strong-bg-disabled: var(--mist-800);
   --mist-subtle-bg: var(--mist-800);
   --mist-subtle-fg: var(--mist-200);
   --mist-subtle-fg-subtle: var(--mist-400);
-  --mist-subtle-fg-muted: var(--mist-500);
+  --mist-subtle-fg-muted: var(--mist-800);
   --mist-subtle-bg-active: var(--mist-600);
   --mist-subtle-bg-hover: var(--mist-700);
   --mist-subtle-bg-disabled: color-mix(in oklab, var(--mist-subtle-bg) 50%, transparent);
@@ -1668,14 +1668,14 @@
   /* taupe */
   --taupe-strong-bg: var(--taupe-400);
   --taupe-strong-fg: var(--taupe-950);
-  --taupe-strong-fg-subtle: var(--taupe-800);
-  --taupe-strong-fg-muted: var(--taupe-700);
+  --taupe-strong-fg-subtle: var(--taupe-900);
+  --taupe-strong-fg-muted: var(--taupe-600);
   --taupe-strong-bg-hover: oklch(from var(--taupe-strong-bg) clamp(0, calc(l + 0.05), 1) c h);
   --taupe-strong-bg-disabled: var(--taupe-800);
   --taupe-subtle-bg: var(--taupe-800);
   --taupe-subtle-fg: var(--taupe-200);
   --taupe-subtle-fg-subtle: var(--taupe-400);
-  --taupe-subtle-fg-muted: var(--taupe-500);
+  --taupe-subtle-fg-muted: var(--taupe-800);
   --taupe-subtle-bg-active: var(--taupe-600);
   --taupe-subtle-bg-hover: var(--taupe-700);
   --taupe-subtle-bg-disabled: color-mix(in oklab, var(--taupe-subtle-bg) 50%, transparent);

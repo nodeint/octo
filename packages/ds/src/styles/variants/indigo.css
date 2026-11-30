@@ -9,6 +9,7 @@
   --variant-fg: var(--indigo-strong-fg);
   --variant-fg-subtle: var(--indigo-strong-fg-subtle);
   --variant-fg-muted: var(--indigo-strong-fg-muted);
+  --variant-fg-disabled: var(--indigo-strong-fg-muted);
 }
 
 [data-paint-static='indigo-solid'] {

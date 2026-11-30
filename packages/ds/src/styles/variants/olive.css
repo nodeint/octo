@@ -9,6 +9,7 @@
   --variant-fg: var(--olive-strong-fg);
   --variant-fg-subtle: var(--olive-strong-fg-subtle);
   --variant-fg-muted: var(--olive-strong-fg-muted);
+  --variant-fg-disabled: var(--olive-strong-fg-muted);
 }
 
 [data-paint-static='olive-solid'] {

@@ -9,6 +9,7 @@
   --variant-fg: var(--rose-strong-fg);
   --variant-fg-subtle: var(--rose-strong-fg-subtle);
   --variant-fg-muted: var(--rose-strong-fg-muted);
+  --variant-fg-disabled: var(--rose-strong-fg-muted);
 }
 
 [data-paint-static='rose-solid'] {

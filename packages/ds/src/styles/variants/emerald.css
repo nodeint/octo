@@ -9,6 +9,7 @@
   --variant-fg: var(--emerald-strong-fg);
   --variant-fg-subtle: var(--emerald-strong-fg-subtle);
   --variant-fg-muted: var(--emerald-strong-fg-muted);
+  --variant-fg-disabled: var(--emerald-strong-fg-muted);
 }
 
 [data-paint-static='emerald-solid'] {

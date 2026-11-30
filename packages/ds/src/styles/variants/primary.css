@@ -9,7 +9,7 @@
   --variant-fg: var(--primary-strong-fg);
   --variant-fg-subtle: var(--primary-strong-fg-subtle);
   --variant-fg-muted: var(--primary-strong-fg-muted);
-  --variant-fg-disabled: var(--primary-plain-fg-muted);
+  --variant-fg-disabled: var(--primary-strong-fg-muted);
 }
 
 [data-paint-static='primary-solid'] {

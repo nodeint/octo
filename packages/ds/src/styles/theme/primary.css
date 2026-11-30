@@ -35,7 +35,7 @@
   --primary-surface-fg-subtle: var(--teal-surface-fg-subtle);
   --primary-surface-fg-muted: var(--teal-surface-fg-muted);
 
-  --primary-border: oklch(from var(--primary-strong-bg));
-  --primary-border-subtle: oklch(from var(--primary-strong-bg) l c h / 25%);
-  --primary-border-muted: oklch(from var(--primary-strong-bg) l c h / 15%);
+  --primary-border: var(--teal-border);
+  --primary-border-subtle: var(--teal-border-subtle);
+  --primary-border-muted: var(--teal-border-muted);
 }

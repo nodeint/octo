@@ -9,6 +9,7 @@
   --variant-fg: var(--cyan-strong-fg);
   --variant-fg-subtle: var(--cyan-strong-fg-subtle);
   --variant-fg-muted: var(--cyan-strong-fg-muted);
+  --variant-fg-disabled: var(--cyan-strong-fg-muted);
 }
 
 [data-paint-static='cyan-solid'] {

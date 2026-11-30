@@ -9,6 +9,7 @@
   --variant-fg: var(--info-strong-fg);
   --variant-fg-subtle: var(--info-strong-fg-subtle);
   --variant-fg-muted: var(--info-strong-fg-muted);
+  --variant-fg-disabled: var(--info-strong-fg-muted);
 }
 
 [data-paint-static='info-solid'] {

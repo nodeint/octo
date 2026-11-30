@@ -9,6 +9,7 @@
   --variant-fg: var(--destructive-strong-fg);
   --variant-fg-subtle: var(--destructive-strong-fg-subtle);
   --variant-fg-muted: var(--destructive-strong-fg-muted);
+  --variant-fg-disabled: var(--destructive-strong-fg-muted);
 }
 
 [data-paint-static='destructive-solid'] {
