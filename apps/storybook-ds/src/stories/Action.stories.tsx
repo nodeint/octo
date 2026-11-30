@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Action, Box, Stack } from '@workspace/ds/components';
+import { Action, Stack } from '@workspace/ds/components';
 import { expect, fn, userEvent } from 'storybook/test';
 
 const VARIANTS = ['primary', 'secondary', 'destructive', 'outline', 'plain', 'subtle', 'success', 'warning', 'info'] as const;
@@ -101,18 +101,6 @@ export const Sizes: Story = {
   ),
 };
 
-export const States: Story = {
-  render: () => (
-    <Stack orientation="horizontal" wrap gap="sm">
-      <Action>Rest</Action>
-      <Action disabled>Disabled</Action>
-      <Action variant="outline" aria-pressed="true">Pressed</Action>
-      <Action variant="outline" aria-invalid="true">Invalid</Action>
-      <Action variant="outline" disabled>Disabled outline</Action>
-    </Stack>
-  ),
-};
-
 export const DisabledBlocksActivation: Story = {
   args: { onClick: fn() },
   render: (args) => <Action {...args} disabled>Disabled</Action>,
@@ -133,28 +121,4 @@ export const FocusVisible: Story = {
     await userEvent.tab();
     await expect(canvas.getByRole('button', { name: 'Focused' })).toHaveFocus();
   },
-};
-
-export const Composition: Story = {
-  parameters: { storyWidth: 'lg' },
-  render: () => (
-    <Stack gap="md">
-      <Stack orientation="horizontal" gap="sm">
-        <Action>Save</Action>
-        <Action variant="outline">Cancel</Action>
-        <Action variant="plain">Skip</Action>
-      </Stack>
-      <Box p="md" bordered radius="md">
-        <p>Card content</p>
-        <Stack orientation="horizontal" gap="sm" style={{ justifyContent: 'flex-end' }}>
-          <Action variant="outline">Back</Action>
-          <Action>Next</Action>
-        </Stack>
-      </Box>
-      <Stack orientation="horizontal" align="center" gap="sm">
-        <Action shape="icon" variant="outline" aria-label="Add"><PlusIcon /></Action>
-        <Action variant="secondary"><PlusIcon />Add item</Action>
-      </Stack>
-    </Stack>
-  ),
 };

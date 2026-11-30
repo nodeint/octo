@@ -93,12 +93,6 @@
     outline: var(--focus-width) solid transparent;
   }
 
-  /* After the focus rule on purpose: invalid paint wins while focused, so there is one ring. */
-  &[aria-invalid='true'] {
-    border-color: var(--variant-border-invalid);
-    box-shadow: var(--variant-shadow-invalid);
-  }
-
   &:disabled,
   &[aria-disabled='true'] {
     pointer-events: none;

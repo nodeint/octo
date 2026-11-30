@@ -55,7 +55,7 @@
   --success-subtle-bg-hover: oklch(from var(--success-subtle-bg) clamp(0, calc(l - 0.03), 1) c h);
   --success-subtle-bg-disabled: color-mix(in oklab, var(--success-subtle-bg) 50%, transparent);
   --success-plain-fg: var(--success-strong-bg);
-  --success-plain-fg-subtle: color-mix(in oklch, var(--success-plain-fg) 80%, transparent);
+  --success-plain-fg-subtle: color-mix(in oklch, var(--success-plain-fg) 88%, transparent);
   --success-plain-fg-muted: color-mix(in oklch, var(--success-plain-fg) 60%, transparent);
   --success-plain-bg: var(--success-surface-bg);
   --success-plain-bg-hover: var(--success-subtle-bg-hover);
@@ -117,7 +117,7 @@
   --info-subtle-bg-hover: oklch(from var(--info-subtle-bg) clamp(0, calc(l - 0.03), 1) c h);
   --info-subtle-bg-disabled: color-mix(in oklab, var(--info-subtle-bg) 50%, transparent);
   --info-plain-fg: var(--info-strong-bg);
-  --info-plain-fg-subtle: color-mix(in oklch, var(--info-plain-fg) 80%, transparent);
+  --info-plain-fg-subtle: color-mix(in oklch, var(--info-plain-fg) 88%, transparent);
   --info-plain-fg-muted: color-mix(in oklch, var(--info-plain-fg) 60%, transparent);
   --info-plain-bg: var(--info-surface-bg);
   --info-plain-bg-hover: var(--info-subtle-bg-hover);
