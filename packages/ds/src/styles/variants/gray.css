@@ -15,14 +15,6 @@
   --variant-border-color-disabled: var(--gray-border-muted);
 }
 
-[data-paint-static='gray-solid'] {
-  --variant-bg: var(--gray-strong-bg);
-  --variant-fg: var(--gray-strong-fg);
-  --variant-border-color: var(--gray-border);
-  --variant-border-color-hover: var(--gray-border-subtle);
-  --variant-border-color-disabled: var(--gray-border-muted);
-}
-
 [data-paint='gray-solid-subtle'] {
   --variant-ring: var(--gray-strong-bg);
   --variant-bg: var(--gray-subtle-bg);
@@ -37,14 +29,6 @@
   --variant-border-color-disabled: var(--gray-border-muted);
 }
 
-[data-paint-static='gray-solid-subtle'] {
-  --variant-bg: var(--gray-subtle-bg);
-  --variant-fg: var(--gray-subtle-fg);
-  --variant-border-color: var(--gray-border);
-  --variant-border-color-hover: var(--gray-border-subtle);
-  --variant-border-color-disabled: var(--gray-border-muted);
-}
-
 /* ghost: plain with a background on hover and active. */
 [data-paint='gray-ghost'] {
   --variant-ring: var(--gray-strong-bg);
@@ -54,13 +38,6 @@
   --variant-fg: var(--gray-plain-fg);
   --variant-fg-hover: var(--gray-plain-fg-subtle);
   --variant-fg-disabled: var(--gray-plain-fg-muted);
-  --variant-border-color: var(--gray-border);
-  --variant-border-color-hover: var(--gray-border-subtle);
-  --variant-border-color-disabled: var(--gray-border-muted);
-}
-
-[data-paint-static='gray-ghost'] {
-  --variant-fg: var(--gray-plain-fg);
   --variant-border-color: var(--gray-border);
   --variant-border-color-hover: var(--gray-border-subtle);
   --variant-border-color-disabled: var(--gray-border-muted);
@@ -97,23 +74,9 @@
   --variant-border-color-disabled: var(--gray-border-muted);
 }
 
-[data-paint-static='gray-ghost-subtle'] {
-  --variant-fg: var(--gray-plain-fg-subtle);
-  --variant-border-color: var(--gray-border);
-  --variant-border-color-hover: var(--gray-border-subtle);
-  --variant-border-color-disabled: var(--gray-border-muted);
-}
-
-[data-paint-static='gray-ghost-muted'] {
-  --variant-fg: var(--gray-plain-fg-muted);
-  --variant-border-color: var(--gray-border);
-  --variant-border-color-hover: var(--gray-border-subtle);
-  --variant-border-color-disabled: var(--gray-border-muted);
-}
-
-[data-paint-static='gray-surface'] {
+[data-paint='gray-surface'] {
   --variant-bg: var(--gray-surface-bg);
   --variant-fg: var(--gray-surface-fg);
   --variant-fg-subtle: var(--gray-surface-fg-subtle);
-  --variant-border: var(--gray-border);
+  --variant-border: var(--gray-surface-border);
 }

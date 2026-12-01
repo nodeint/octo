@@ -15,14 +15,6 @@
   --variant-border-color-disabled: var(--lime-border-muted);
 }
 
-[data-paint-static='lime-solid'] {
-  --variant-bg: var(--lime-strong-bg);
-  --variant-fg: var(--lime-strong-fg);
-  --variant-border-color: var(--lime-border);
-  --variant-border-color-hover: var(--lime-border-subtle);
-  --variant-border-color-disabled: var(--lime-border-muted);
-}
-
 [data-paint='lime-solid-subtle'] {
   --variant-ring: var(--lime-strong-bg);
   --variant-bg: var(--lime-subtle-bg);
@@ -37,14 +29,6 @@
   --variant-border-color-disabled: var(--lime-border-muted);
 }
 
-[data-paint-static='lime-solid-subtle'] {
-  --variant-bg: var(--lime-subtle-bg);
-  --variant-fg: var(--lime-subtle-fg);
-  --variant-border-color: var(--lime-border);
-  --variant-border-color-hover: var(--lime-border-subtle);
-  --variant-border-color-disabled: var(--lime-border-muted);
-}
-
 /* ghost: plain with a background on hover and active. */
 [data-paint='lime-ghost'] {
   --variant-ring: var(--lime-strong-bg);
@@ -54,13 +38,6 @@
   --variant-fg: var(--lime-plain-fg);
   --variant-fg-hover: var(--lime-plain-fg-subtle);
   --variant-fg-disabled: var(--lime-plain-fg-muted);
-  --variant-border-color: var(--lime-border);
-  --variant-border-color-hover: var(--lime-border-subtle);
-  --variant-border-color-disabled: var(--lime-border-muted);
-}
-
-[data-paint-static='lime-ghost'] {
-  --variant-fg: var(--lime-plain-fg);
   --variant-border-color: var(--lime-border);
   --variant-border-color-hover: var(--lime-border-subtle);
   --variant-border-color-disabled: var(--lime-border-muted);
@@ -97,23 +74,9 @@
   --variant-border-color-disabled: var(--lime-border-muted);
 }
 
-[data-paint-static='lime-ghost-subtle'] {
-  --variant-fg: var(--lime-plain-fg-subtle);
-  --variant-border-color: var(--lime-border);
-  --variant-border-color-hover: var(--lime-border-subtle);
-  --variant-border-color-disabled: var(--lime-border-muted);
-}
-
-[data-paint-static='lime-ghost-muted'] {
-  --variant-fg: var(--lime-plain-fg-muted);
-  --variant-border-color: var(--lime-border);
-  --variant-border-color-hover: var(--lime-border-subtle);
-  --variant-border-color-disabled: var(--lime-border-muted);
-}
-
-[data-paint-static='lime-surface'] {
+[data-paint='lime-surface'] {
   --variant-bg: var(--lime-surface-bg);
   --variant-fg: var(--lime-surface-fg);
   --variant-fg-subtle: var(--lime-surface-fg-subtle);
-  --variant-border: var(--lime-border);
+  --variant-border: var(--lime-surface-border);
 }

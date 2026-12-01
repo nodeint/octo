@@ -15,14 +15,6 @@
   --variant-border-color-disabled: var(--cyan-border-muted);
 }
 
-[data-paint-static='cyan-solid'] {
-  --variant-bg: var(--cyan-strong-bg);
-  --variant-fg: var(--cyan-strong-fg);
-  --variant-border-color: var(--cyan-border);
-  --variant-border-color-hover: var(--cyan-border-subtle);
-  --variant-border-color-disabled: var(--cyan-border-muted);
-}
-
 [data-paint='cyan-solid-subtle'] {
   --variant-ring: var(--cyan-strong-bg);
   --variant-bg: var(--cyan-subtle-bg);
@@ -37,14 +29,6 @@
   --variant-border-color-disabled: var(--cyan-border-muted);
 }
 
-[data-paint-static='cyan-solid-subtle'] {
-  --variant-bg: var(--cyan-subtle-bg);
-  --variant-fg: var(--cyan-subtle-fg);
-  --variant-border-color: var(--cyan-border);
-  --variant-border-color-hover: var(--cyan-border-subtle);
-  --variant-border-color-disabled: var(--cyan-border-muted);
-}
-
 /* ghost: plain with a background on hover and active. */
 [data-paint='cyan-ghost'] {
   --variant-ring: var(--cyan-strong-bg);
@@ -54,13 +38,6 @@
   --variant-fg: var(--cyan-plain-fg);
   --variant-fg-hover: var(--cyan-plain-fg-subtle);
   --variant-fg-disabled: var(--cyan-plain-fg-muted);
-  --variant-border-color: var(--cyan-border);
-  --variant-border-color-hover: var(--cyan-border-subtle);
-  --variant-border-color-disabled: var(--cyan-border-muted);
-}
-
-[data-paint-static='cyan-ghost'] {
-  --variant-fg: var(--cyan-plain-fg);
   --variant-border-color: var(--cyan-border);
   --variant-border-color-hover: var(--cyan-border-subtle);
   --variant-border-color-disabled: var(--cyan-border-muted);
@@ -97,23 +74,9 @@
   --variant-border-color-disabled: var(--cyan-border-muted);
 }
 
-[data-paint-static='cyan-ghost-subtle'] {
-  --variant-fg: var(--cyan-plain-fg-subtle);
-  --variant-border-color: var(--cyan-border);
-  --variant-border-color-hover: var(--cyan-border-subtle);
-  --variant-border-color-disabled: var(--cyan-border-muted);
-}
-
-[data-paint-static='cyan-ghost-muted'] {
-  --variant-fg: var(--cyan-plain-fg-muted);
-  --variant-border-color: var(--cyan-border);
-  --variant-border-color-hover: var(--cyan-border-subtle);
-  --variant-border-color-disabled: var(--cyan-border-muted);
-}
-
-[data-paint-static='cyan-surface'] {
+[data-paint='cyan-surface'] {
   --variant-bg: var(--cyan-surface-bg);
   --variant-fg: var(--cyan-surface-fg);
   --variant-fg-subtle: var(--cyan-surface-fg-subtle);
-  --variant-border: var(--cyan-border);
+  --variant-border: var(--cyan-surface-border);
 }

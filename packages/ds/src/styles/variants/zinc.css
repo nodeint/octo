@@ -15,14 +15,6 @@
   --variant-border-color-disabled: var(--zinc-border-muted);
 }
 
-[data-paint-static='zinc-solid'] {
-  --variant-bg: var(--zinc-strong-bg);
-  --variant-fg: var(--zinc-strong-fg);
-  --variant-border-color: var(--zinc-border);
-  --variant-border-color-hover: var(--zinc-border-subtle);
-  --variant-border-color-disabled: var(--zinc-border-muted);
-}
-
 [data-paint='zinc-solid-subtle'] {
   --variant-ring: var(--zinc-strong-bg);
   --variant-bg: var(--zinc-subtle-bg);
@@ -37,14 +29,6 @@
   --variant-border-color-disabled: var(--zinc-border-muted);
 }
 
-[data-paint-static='zinc-solid-subtle'] {
-  --variant-bg: var(--zinc-subtle-bg);
-  --variant-fg: var(--zinc-subtle-fg);
-  --variant-border-color: var(--zinc-border);
-  --variant-border-color-hover: var(--zinc-border-subtle);
-  --variant-border-color-disabled: var(--zinc-border-muted);
-}
-
 /* ghost: plain with a background on hover and active. */
 [data-paint='zinc-ghost'] {
   --variant-ring: var(--zinc-strong-bg);
@@ -54,13 +38,6 @@
   --variant-fg: var(--zinc-plain-fg);
   --variant-fg-hover: var(--zinc-plain-fg-subtle);
   --variant-fg-disabled: var(--zinc-plain-fg-muted);
-  --variant-border-color: var(--zinc-border);
-  --variant-border-color-hover: var(--zinc-border-subtle);
-  --variant-border-color-disabled: var(--zinc-border-muted);
-}
-
-[data-paint-static='zinc-ghost'] {
-  --variant-fg: var(--zinc-plain-fg);
   --variant-border-color: var(--zinc-border);
   --variant-border-color-hover: var(--zinc-border-subtle);
   --variant-border-color-disabled: var(--zinc-border-muted);
@@ -97,23 +74,9 @@
   --variant-border-color-disabled: var(--zinc-border-muted);
 }
 
-[data-paint-static='zinc-ghost-subtle'] {
-  --variant-fg: var(--zinc-plain-fg-subtle);
-  --variant-border-color: var(--zinc-border);
-  --variant-border-color-hover: var(--zinc-border-subtle);
-  --variant-border-color-disabled: var(--zinc-border-muted);
-}
-
-[data-paint-static='zinc-ghost-muted'] {
-  --variant-fg: var(--zinc-plain-fg-muted);
-  --variant-border-color: var(--zinc-border);
-  --variant-border-color-hover: var(--zinc-border-subtle);
-  --variant-border-color-disabled: var(--zinc-border-muted);
-}
-
-[data-paint-static='zinc-surface'] {
+[data-paint='zinc-surface'] {
   --variant-bg: var(--zinc-surface-bg);
   --variant-fg: var(--zinc-surface-fg);
   --variant-fg-subtle: var(--zinc-surface-fg-subtle);
-  --variant-border: var(--zinc-border);
+  --variant-border: var(--zinc-surface-border);
 }

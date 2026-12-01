@@ -15,14 +15,6 @@
   --variant-border-color-disabled: var(--pink-border-muted);
 }
 
-[data-paint-static='pink-solid'] {
-  --variant-bg: var(--pink-strong-bg);
-  --variant-fg: var(--pink-strong-fg);
-  --variant-border-color: var(--pink-border);
-  --variant-border-color-hover: var(--pink-border-subtle);
-  --variant-border-color-disabled: var(--pink-border-muted);
-}
-
 [data-paint='pink-solid-subtle'] {
   --variant-ring: var(--pink-strong-bg);
   --variant-bg: var(--pink-subtle-bg);
@@ -37,14 +29,6 @@
   --variant-border-color-disabled: var(--pink-border-muted);
 }
 
-[data-paint-static='pink-solid-subtle'] {
-  --variant-bg: var(--pink-subtle-bg);
-  --variant-fg: var(--pink-subtle-fg);
-  --variant-border-color: var(--pink-border);
-  --variant-border-color-hover: var(--pink-border-subtle);
-  --variant-border-color-disabled: var(--pink-border-muted);
-}
-
 /* ghost: plain with a background on hover and active. */
 [data-paint='pink-ghost'] {
   --variant-ring: var(--pink-strong-bg);
@@ -54,13 +38,6 @@
   --variant-fg: var(--pink-plain-fg);
   --variant-fg-hover: var(--pink-plain-fg-subtle);
   --variant-fg-disabled: var(--pink-plain-fg-muted);
-  --variant-border-color: var(--pink-border);
-  --variant-border-color-hover: var(--pink-border-subtle);
-  --variant-border-color-disabled: var(--pink-border-muted);
-}
-
-[data-paint-static='pink-ghost'] {
-  --variant-fg: var(--pink-plain-fg);
   --variant-border-color: var(--pink-border);
   --variant-border-color-hover: var(--pink-border-subtle);
   --variant-border-color-disabled: var(--pink-border-muted);
@@ -97,23 +74,9 @@
   --variant-border-color-disabled: var(--pink-border-muted);
 }
 
-[data-paint-static='pink-ghost-subtle'] {
-  --variant-fg: var(--pink-plain-fg-subtle);
-  --variant-border-color: var(--pink-border);
-  --variant-border-color-hover: var(--pink-border-subtle);
-  --variant-border-color-disabled: var(--pink-border-muted);
-}
-
-[data-paint-static='pink-ghost-muted'] {
-  --variant-fg: var(--pink-plain-fg-muted);
-  --variant-border-color: var(--pink-border);
-  --variant-border-color-hover: var(--pink-border-subtle);
-  --variant-border-color-disabled: var(--pink-border-muted);
-}
-
-[data-paint-static='pink-surface'] {
+[data-paint='pink-surface'] {
   --variant-bg: var(--pink-surface-bg);
   --variant-fg: var(--pink-surface-fg);
   --variant-fg-subtle: var(--pink-surface-fg-subtle);
-  --variant-border: var(--pink-border);
+  --variant-border: var(--pink-surface-border);
 }

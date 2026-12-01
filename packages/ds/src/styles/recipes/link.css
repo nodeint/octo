@@ -3,6 +3,7 @@
  * It adds no height and no padding, so the text sits on the content edge.
  */
 [data-link] {
+  color: var(--variant-fg);
   display: inline-flex;
   align-items: center;
   gap: var(--control-gap-md);

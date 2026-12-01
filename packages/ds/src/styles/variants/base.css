@@ -14,14 +14,6 @@
   --variant-border-color-disabled: var(--base-border-muted);
 }
 
-[data-paint-static='base-solid'] {
-  --variant-bg: var(--base-strong-bg);
-  --variant-fg: var(--base-strong-fg);
-  --variant-border-color: var(--base-border);
-  --variant-border-color-hover: var(--base-border-subtle);
-  --variant-border-color-disabled: var(--base-border-muted);
-}
-
 [data-paint='base-solid-subtle'] {
   --variant-bg: var(--base-subtle-bg);
   --variant-bg-hover: var(--base-subtle-bg-hover);
@@ -35,14 +27,6 @@
   --variant-border-color-disabled: var(--base-border-muted);
 }
 
-[data-paint-static='base-solid-subtle'] {
-  --variant-bg: var(--base-subtle-bg);
-  --variant-fg: var(--base-subtle-fg);
-  --variant-border-color: var(--base-border);
-  --variant-border-color-hover: var(--base-border-subtle);
-  --variant-border-color-disabled: var(--base-border-muted);
-}
-
 /* ghost: plain with a background on hover and active. */
 [data-paint='base-ghost'] {
   --variant-bg-hover: var(--base-plain-bg-hover);
@@ -50,13 +34,6 @@
   --variant-bg-disabled: var(--base-plain-bg-disabled);
   --variant-fg: var(--base-plain-fg);
   --variant-fg-disabled: var(--base-plain-fg-muted);
-  --variant-border-color: var(--base-border);
-  --variant-border-color-hover: var(--base-border-subtle);
-  --variant-border-color-disabled: var(--base-border-muted);
-}
-
-[data-paint-static='base-ghost'] {
-  --variant-fg: var(--base-plain-fg);
   --variant-border-color: var(--base-border);
   --variant-border-color-hover: var(--base-border-subtle);
   --variant-border-color-disabled: var(--base-border-muted);
@@ -92,16 +69,9 @@
   --variant-border-color-disabled: var(--base-border-muted);
 }
 
-[data-paint-static='base-ghost-subtle'] {
-  --variant-fg: var(--base-plain-fg-subtle);
-  --variant-border-color: var(--base-border);
-  --variant-border-color-hover: var(--base-border-subtle);
-  --variant-border-color-disabled: var(--base-border-muted);
-}
-
-[data-paint-static='base-ghost-muted'] {
-  --variant-fg: var(--base-plain-fg-muted);
-  --variant-border-color: var(--base-border);
-  --variant-border-color-hover: var(--base-border-subtle);
-  --variant-border-color-disabled: var(--base-border-muted);
+[data-paint='base-surface'] {
+  --variant-bg: var(--base-surface-bg);
+  --variant-fg: var(--base-surface-fg);
+  --variant-fg-subtle: var(--base-surface-fg-subtle);
+  --variant-border: var(--base-surface-border);
 }

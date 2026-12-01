@@ -15,14 +15,6 @@
   --variant-border-color-disabled: var(--indigo-border-muted);
 }
 
-[data-paint-static='indigo-solid'] {
-  --variant-bg: var(--indigo-strong-bg);
-  --variant-fg: var(--indigo-strong-fg);
-  --variant-border-color: var(--indigo-border);
-  --variant-border-color-hover: var(--indigo-border-subtle);
-  --variant-border-color-disabled: var(--indigo-border-muted);
-}
-
 [data-paint='indigo-solid-subtle'] {
   --variant-ring: var(--indigo-strong-bg);
   --variant-bg: var(--indigo-subtle-bg);
@@ -37,14 +29,6 @@
   --variant-border-color-disabled: var(--indigo-border-muted);
 }
 
-[data-paint-static='indigo-solid-subtle'] {
-  --variant-bg: var(--indigo-subtle-bg);
-  --variant-fg: var(--indigo-subtle-fg);
-  --variant-border-color: var(--indigo-border);
-  --variant-border-color-hover: var(--indigo-border-subtle);
-  --variant-border-color-disabled: var(--indigo-border-muted);
-}
-
 /* ghost: plain with a background on hover and active. */
 [data-paint='indigo-ghost'] {
   --variant-ring: var(--indigo-strong-bg);
@@ -54,13 +38,6 @@
   --variant-fg: var(--indigo-plain-fg);
   --variant-fg-hover: var(--indigo-plain-fg-subtle);
   --variant-fg-disabled: var(--indigo-plain-fg-muted);
-  --variant-border-color: var(--indigo-border);
-  --variant-border-color-hover: var(--indigo-border-subtle);
-  --variant-border-color-disabled: var(--indigo-border-muted);
-}
-
-[data-paint-static='indigo-ghost'] {
-  --variant-fg: var(--indigo-plain-fg);
   --variant-border-color: var(--indigo-border);
   --variant-border-color-hover: var(--indigo-border-subtle);
   --variant-border-color-disabled: var(--indigo-border-muted);
@@ -97,23 +74,9 @@
   --variant-border-color-disabled: var(--indigo-border-muted);
 }
 
-[data-paint-static='indigo-ghost-subtle'] {
-  --variant-fg: var(--indigo-plain-fg-subtle);
-  --variant-border-color: var(--indigo-border);
-  --variant-border-color-hover: var(--indigo-border-subtle);
-  --variant-border-color-disabled: var(--indigo-border-muted);
-}
-
-[data-paint-static='indigo-ghost-muted'] {
-  --variant-fg: var(--indigo-plain-fg-muted);
-  --variant-border-color: var(--indigo-border);
-  --variant-border-color-hover: var(--indigo-border-subtle);
-  --variant-border-color-disabled: var(--indigo-border-muted);
-}
-
-[data-paint-static='indigo-surface'] {
+[data-paint='indigo-surface'] {
   --variant-bg: var(--indigo-surface-bg);
   --variant-fg: var(--indigo-surface-fg);
   --variant-fg-subtle: var(--indigo-surface-fg-subtle);
-  --variant-border: var(--indigo-border);
+  --variant-border: var(--indigo-surface-border);
 }

@@ -15,14 +15,6 @@
   --variant-border-color-disabled: var(--olive-border-muted);
 }
 
-[data-paint-static='olive-solid'] {
-  --variant-bg: var(--olive-strong-bg);
-  --variant-fg: var(--olive-strong-fg);
-  --variant-border-color: var(--olive-border);
-  --variant-border-color-hover: var(--olive-border-subtle);
-  --variant-border-color-disabled: var(--olive-border-muted);
-}
-
 [data-paint='olive-solid-subtle'] {
   --variant-ring: var(--olive-strong-bg);
   --variant-bg: var(--olive-subtle-bg);
@@ -37,14 +29,6 @@
   --variant-border-color-disabled: var(--olive-border-muted);
 }
 
-[data-paint-static='olive-solid-subtle'] {
-  --variant-bg: var(--olive-subtle-bg);
-  --variant-fg: var(--olive-subtle-fg);
-  --variant-border-color: var(--olive-border);
-  --variant-border-color-hover: var(--olive-border-subtle);
-  --variant-border-color-disabled: var(--olive-border-muted);
-}
-
 /* ghost: plain with a background on hover and active. */
 [data-paint='olive-ghost'] {
   --variant-ring: var(--olive-strong-bg);
@@ -54,13 +38,6 @@
   --variant-fg: var(--olive-plain-fg);
   --variant-fg-hover: var(--olive-plain-fg-subtle);
   --variant-fg-disabled: var(--olive-plain-fg-muted);
-  --variant-border-color: var(--olive-border);
-  --variant-border-color-hover: var(--olive-border-subtle);
-  --variant-border-color-disabled: var(--olive-border-muted);
-}
-
-[data-paint-static='olive-ghost'] {
-  --variant-fg: var(--olive-plain-fg);
   --variant-border-color: var(--olive-border);
   --variant-border-color-hover: var(--olive-border-subtle);
   --variant-border-color-disabled: var(--olive-border-muted);
@@ -97,23 +74,9 @@
   --variant-border-color-disabled: var(--olive-border-muted);
 }
 
-[data-paint-static='olive-ghost-subtle'] {
-  --variant-fg: var(--olive-plain-fg-subtle);
-  --variant-border-color: var(--olive-border);
-  --variant-border-color-hover: var(--olive-border-subtle);
-  --variant-border-color-disabled: var(--olive-border-muted);
-}
-
-[data-paint-static='olive-ghost-muted'] {
-  --variant-fg: var(--olive-plain-fg-muted);
-  --variant-border-color: var(--olive-border);
-  --variant-border-color-hover: var(--olive-border-subtle);
-  --variant-border-color-disabled: var(--olive-border-muted);
-}
-
-[data-paint-static='olive-surface'] {
+[data-paint='olive-surface'] {
   --variant-bg: var(--olive-surface-bg);
   --variant-fg: var(--olive-surface-fg);
   --variant-fg-subtle: var(--olive-surface-fg-subtle);
-  --variant-border: var(--olive-border);
+  --variant-border: var(--olive-surface-border);
 }

@@ -34,12 +34,3 @@
   --variant-border-hover: var(--variant-border-color-hover, var(--variant-border-color));
   --variant-border-disabled: var(--variant-border-color-disabled, var(--variant-border-color));
 }
-
-/* A static paint shows no border until the element opts in; a surface block sets its own border and comes later. */
-[data-paint-static] {
-  --variant-border: transparent;
-}
-
-[data-paint-static][data-bordered] {
-  --variant-border: var(--variant-border-color);
-}

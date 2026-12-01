@@ -69,7 +69,7 @@ function BreadcrumbSeparator({
   return (
     <li
       data-slot="breadcrumb-separator"
-      data-paint-static="base-ghost-subtle"
+      data-paint="base-ghost-subtle"
       role="presentation"
       aria-hidden="true"
       {...props}

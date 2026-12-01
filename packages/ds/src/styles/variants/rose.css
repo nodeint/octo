@@ -15,14 +15,6 @@
   --variant-border-color-disabled: var(--rose-border-muted);
 }
 
-[data-paint-static='rose-solid'] {
-  --variant-bg: var(--rose-strong-bg);
-  --variant-fg: var(--rose-strong-fg);
-  --variant-border-color: var(--rose-border);
-  --variant-border-color-hover: var(--rose-border-subtle);
-  --variant-border-color-disabled: var(--rose-border-muted);
-}
-
 [data-paint='rose-solid-subtle'] {
   --variant-ring: var(--rose-strong-bg);
   --variant-bg: var(--rose-subtle-bg);
@@ -37,14 +29,6 @@
   --variant-border-color-disabled: var(--rose-border-muted);
 }
 
-[data-paint-static='rose-solid-subtle'] {
-  --variant-bg: var(--rose-subtle-bg);
-  --variant-fg: var(--rose-subtle-fg);
-  --variant-border-color: var(--rose-border);
-  --variant-border-color-hover: var(--rose-border-subtle);
-  --variant-border-color-disabled: var(--rose-border-muted);
-}
-
 /* ghost: plain with a background on hover and active. */
 [data-paint='rose-ghost'] {
   --variant-ring: var(--rose-strong-bg);
@@ -54,13 +38,6 @@
   --variant-fg: var(--rose-plain-fg);
   --variant-fg-hover: var(--rose-plain-fg-subtle);
   --variant-fg-disabled: var(--rose-plain-fg-muted);
-  --variant-border-color: var(--rose-border);
-  --variant-border-color-hover: var(--rose-border-subtle);
-  --variant-border-color-disabled: var(--rose-border-muted);
-}
-
-[data-paint-static='rose-ghost'] {
-  --variant-fg: var(--rose-plain-fg);
   --variant-border-color: var(--rose-border);
   --variant-border-color-hover: var(--rose-border-subtle);
   --variant-border-color-disabled: var(--rose-border-muted);
@@ -97,23 +74,9 @@
   --variant-border-color-disabled: var(--rose-border-muted);
 }
 
-[data-paint-static='rose-ghost-subtle'] {
-  --variant-fg: var(--rose-plain-fg-subtle);
-  --variant-border-color: var(--rose-border);
-  --variant-border-color-hover: var(--rose-border-subtle);
-  --variant-border-color-disabled: var(--rose-border-muted);
-}
-
-[data-paint-static='rose-ghost-muted'] {
-  --variant-fg: var(--rose-plain-fg-muted);
-  --variant-border-color: var(--rose-border);
-  --variant-border-color-hover: var(--rose-border-subtle);
-  --variant-border-color-disabled: var(--rose-border-muted);
-}
-
-[data-paint-static='rose-surface'] {
+[data-paint='rose-surface'] {
   --variant-bg: var(--rose-surface-bg);
   --variant-fg: var(--rose-surface-fg);
   --variant-fg-subtle: var(--rose-surface-fg-subtle);
-  --variant-border: var(--rose-border);
+  --variant-border: var(--rose-surface-border);
 }

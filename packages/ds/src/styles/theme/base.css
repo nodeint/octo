@@ -42,13 +42,14 @@
   --base-plain-bg-hover: var(--gray-plain-bg-hover);
   --base-plain-bg-active: var(--gray-plain-bg-active);
   --base-plain-bg-disabled: var(--gray-plain-bg-disabled);
+  
   --base-surface-bg: var(--gray-surface-bg);
-  --base-surface-bg-hover: var(--gray-surface-bg-hover);
-  --base-surface-bg-active: var(--gray-surface-bg-active);
-  --base-surface-bg-disabled: var(--gray-surface-bg-disabled);
+  --base-surface-bg-subtle: var(--gray-surface-bg-subtle);
   --base-surface-fg: var(--gray-surface-fg);
   --base-surface-fg-subtle: var(--gray-surface-fg-subtle);
-  --base-surface-fg-muted: var(--gray-surface-fg-muted);
+  --base-surface-border: var(--gray-surface-border);
+  --base-surface-border-subtle: var(--gray-surface-border-subtle);
+  
   --base-border: var(--gray-border);
   --base-border-subtle: var(--gray-border-subtle);
   --base-border-muted: var(--gray-border-muted);
@@ -90,12 +91,11 @@
   --base-plain-bg-active: var(--gray-plain-bg-active);
   --base-plain-bg-disabled: var(--gray-plain-bg-disabled);
   --base-surface-bg: var(--gray-surface-bg);
-  --base-surface-bg-hover: var(--gray-surface-bg-hover);
-  --base-surface-bg-active: var(--gray-surface-bg-active);
-  --base-surface-bg-disabled: var(--gray-surface-bg-disabled);
+  --base-surface-bg-subtle: var(--gray-surface-bg-subtle);
   --base-surface-fg: var(--gray-surface-fg);
   --base-surface-fg-subtle: var(--gray-surface-fg-subtle);
-  --base-surface-fg-muted: var(--gray-surface-fg-muted);
+  --base-surface-border: var(--gray-surface-border);
+  --base-surface-border-subtle: var(--gray-surface-border-subtle);
   --base-border: var(--gray-border);
   --base-border-subtle: var(--gray-border-subtle);
   --base-border-muted: var(--gray-border-muted);

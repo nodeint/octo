@@ -7,7 +7,7 @@
   --row-description-color: var(--base-surface-fg-subtle);
   --row-meta-color: var(--base-surface-fg-subtle);
   position: relative;
-  border-color: var(--base-border);
+  border-color: var(--base-surface-border);
   background-color: var(--base-surface-bg);
   color: var(--base-surface-fg);
   flex-shrink: 0;

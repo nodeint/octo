@@ -15,14 +15,6 @@
   --variant-border-color-disabled: var(--purple-border-muted);
 }
 
-[data-paint-static='purple-solid'] {
-  --variant-bg: var(--purple-strong-bg);
-  --variant-fg: var(--purple-strong-fg);
-  --variant-border-color: var(--purple-border);
-  --variant-border-color-hover: var(--purple-border-subtle);
-  --variant-border-color-disabled: var(--purple-border-muted);
-}
-
 [data-paint='purple-solid-subtle'] {
   --variant-ring: var(--purple-strong-bg);
   --variant-bg: var(--purple-subtle-bg);
@@ -37,14 +29,6 @@
   --variant-border-color-disabled: var(--purple-border-muted);
 }
 
-[data-paint-static='purple-solid-subtle'] {
-  --variant-bg: var(--purple-subtle-bg);
-  --variant-fg: var(--purple-subtle-fg);
-  --variant-border-color: var(--purple-border);
-  --variant-border-color-hover: var(--purple-border-subtle);
-  --variant-border-color-disabled: var(--purple-border-muted);
-}
-
 /* ghost: plain with a background on hover and active. */
 [data-paint='purple-ghost'] {
   --variant-ring: var(--purple-strong-bg);
@@ -54,13 +38,6 @@
   --variant-fg: var(--purple-plain-fg);
   --variant-fg-hover: var(--purple-plain-fg-subtle);
   --variant-fg-disabled: var(--purple-plain-fg-muted);
-  --variant-border-color: var(--purple-border);
-  --variant-border-color-hover: var(--purple-border-subtle);
-  --variant-border-color-disabled: var(--purple-border-muted);
-}
-
-[data-paint-static='purple-ghost'] {
-  --variant-fg: var(--purple-plain-fg);
   --variant-border-color: var(--purple-border);
   --variant-border-color-hover: var(--purple-border-subtle);
   --variant-border-color-disabled: var(--purple-border-muted);
@@ -97,23 +74,9 @@
   --variant-border-color-disabled: var(--purple-border-muted);
 }
 
-[data-paint-static='purple-ghost-subtle'] {
-  --variant-fg: var(--purple-plain-fg-subtle);
-  --variant-border-color: var(--purple-border);
-  --variant-border-color-hover: var(--purple-border-subtle);
-  --variant-border-color-disabled: var(--purple-border-muted);
-}
-
-[data-paint-static='purple-ghost-muted'] {
-  --variant-fg: var(--purple-plain-fg-muted);
-  --variant-border-color: var(--purple-border);
-  --variant-border-color-hover: var(--purple-border-subtle);
-  --variant-border-color-disabled: var(--purple-border-muted);
-}
-
-[data-paint-static='purple-surface'] {
+[data-paint='purple-surface'] {
   --variant-bg: var(--purple-surface-bg);
   --variant-fg: var(--purple-surface-fg);
   --variant-fg-subtle: var(--purple-surface-fg-subtle);
-  --variant-border: var(--purple-border);
+  --variant-border: var(--purple-surface-border);
 }

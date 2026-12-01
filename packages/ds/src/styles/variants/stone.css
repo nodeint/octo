@@ -15,14 +15,6 @@
   --variant-border-color-disabled: var(--stone-border-muted);
 }
 
-[data-paint-static='stone-solid'] {
-  --variant-bg: var(--stone-strong-bg);
-  --variant-fg: var(--stone-strong-fg);
-  --variant-border-color: var(--stone-border);
-  --variant-border-color-hover: var(--stone-border-subtle);
-  --variant-border-color-disabled: var(--stone-border-muted);
-}
-
 [data-paint='stone-solid-subtle'] {
   --variant-ring: var(--stone-strong-bg);
   --variant-bg: var(--stone-subtle-bg);
@@ -37,14 +29,6 @@
   --variant-border-color-disabled: var(--stone-border-muted);
 }
 
-[data-paint-static='stone-solid-subtle'] {
-  --variant-bg: var(--stone-subtle-bg);
-  --variant-fg: var(--stone-subtle-fg);
-  --variant-border-color: var(--stone-border);
-  --variant-border-color-hover: var(--stone-border-subtle);
-  --variant-border-color-disabled: var(--stone-border-muted);
-}
-
 /* ghost: plain with a background on hover and active. */
 [data-paint='stone-ghost'] {
   --variant-ring: var(--stone-strong-bg);
@@ -54,13 +38,6 @@
   --variant-fg: var(--stone-plain-fg);
   --variant-fg-hover: var(--stone-plain-fg-subtle);
   --variant-fg-disabled: var(--stone-plain-fg-muted);
-  --variant-border-color: var(--stone-border);
-  --variant-border-color-hover: var(--stone-border-subtle);
-  --variant-border-color-disabled: var(--stone-border-muted);
-}
-
-[data-paint-static='stone-ghost'] {
-  --variant-fg: var(--stone-plain-fg);
   --variant-border-color: var(--stone-border);
   --variant-border-color-hover: var(--stone-border-subtle);
   --variant-border-color-disabled: var(--stone-border-muted);
@@ -97,23 +74,9 @@
   --variant-border-color-disabled: var(--stone-border-muted);
 }
 
-[data-paint-static='stone-ghost-subtle'] {
-  --variant-fg: var(--stone-plain-fg-subtle);
-  --variant-border-color: var(--stone-border);
-  --variant-border-color-hover: var(--stone-border-subtle);
-  --variant-border-color-disabled: var(--stone-border-muted);
-}
-
-[data-paint-static='stone-ghost-muted'] {
-  --variant-fg: var(--stone-plain-fg-muted);
-  --variant-border-color: var(--stone-border);
-  --variant-border-color-hover: var(--stone-border-subtle);
-  --variant-border-color-disabled: var(--stone-border-muted);
-}
-
-[data-paint-static='stone-surface'] {
+[data-paint='stone-surface'] {
   --variant-bg: var(--stone-surface-bg);
   --variant-fg: var(--stone-surface-fg);
   --variant-fg-subtle: var(--stone-surface-fg-subtle);
-  --variant-border: var(--stone-border);
+  --variant-border: var(--stone-surface-border);
 }

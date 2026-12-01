@@ -51,7 +51,7 @@ function Alert({
       'row-type': 'content',
       'row-size': 'md',
       variant,
-      'paint-static': paintName({ tone: tone ?? ALERT_TONE[variant], emphasis: 'surface' }),
+      paint: paintName({ tone: tone ?? ALERT_TONE[variant], emphasis: 'surface' }),
     },
   });
 }

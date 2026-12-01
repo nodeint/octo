@@ -15,14 +15,6 @@
   --variant-border-color-disabled: var(--destructive-border-muted);
 }
 
-[data-paint-static='destructive-solid'] {
-  --variant-bg: var(--destructive-strong-bg);
-  --variant-fg: var(--destructive-strong-fg);
-  --variant-border-color: var(--destructive-border);
-  --variant-border-color-hover: var(--destructive-border-subtle);
-  --variant-border-color-disabled: var(--destructive-border-muted);
-}
-
 [data-paint='destructive-solid-subtle'] {
   --variant-ring: var(--destructive-strong-bg);
   --variant-bg: var(--destructive-subtle-bg);
@@ -37,14 +29,6 @@
   --variant-border-color-disabled: var(--destructive-border-muted);
 }
 
-[data-paint-static='destructive-solid-subtle'] {
-  --variant-bg: var(--destructive-subtle-bg);
-  --variant-fg: var(--destructive-subtle-fg);
-  --variant-border-color: var(--destructive-border);
-  --variant-border-color-hover: var(--destructive-border-subtle);
-  --variant-border-color-disabled: var(--destructive-border-muted);
-}
-
 /* ghost: plain with a background on hover and active. */
 [data-paint='destructive-ghost'] {
   --variant-ring: var(--destructive-strong-bg);
@@ -54,13 +38,6 @@
   --variant-fg: var(--destructive-plain-fg);
   --variant-fg-hover: var(--destructive-plain-fg-subtle);
   --variant-fg-disabled: var(--destructive-plain-fg-muted);
-  --variant-border-color: var(--destructive-border);
-  --variant-border-color-hover: var(--destructive-border-subtle);
-  --variant-border-color-disabled: var(--destructive-border-muted);
-}
-
-[data-paint-static='destructive-ghost'] {
-  --variant-fg: var(--destructive-plain-fg);
   --variant-border-color: var(--destructive-border);
   --variant-border-color-hover: var(--destructive-border-subtle);
   --variant-border-color-disabled: var(--destructive-border-muted);
@@ -97,23 +74,9 @@
   --variant-border-color-disabled: var(--destructive-border-muted);
 }
 
-[data-paint-static='destructive-ghost-subtle'] {
-  --variant-fg: var(--destructive-plain-fg-subtle);
-  --variant-border-color: var(--destructive-border);
-  --variant-border-color-hover: var(--destructive-border-subtle);
-  --variant-border-color-disabled: var(--destructive-border-muted);
-}
-
-[data-paint-static='destructive-ghost-muted'] {
-  --variant-fg: var(--destructive-plain-fg-muted);
-  --variant-border-color: var(--destructive-border);
-  --variant-border-color-hover: var(--destructive-border-subtle);
-  --variant-border-color-disabled: var(--destructive-border-muted);
-}
-
-[data-paint-static='destructive-surface'] {
+[data-paint='destructive-surface'] {
   --variant-bg: var(--destructive-surface-bg);
   --variant-fg: var(--destructive-surface-fg);
   --variant-fg-subtle: var(--destructive-surface-fg-subtle);
-  --variant-border: var(--destructive-border);
+  --variant-border: var(--destructive-surface-border);
 }
