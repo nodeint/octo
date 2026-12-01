@@ -7,9 +7,7 @@
   color: var(--variant-fg);
   background-color: var(--variant-bg);
   border-color: var(--variant-border);
-  /* The ring is the paint's border, drawn with box-shadow so it takes no space; `bordered` below replaces it with a real border. */
-  --box-ring: 0 0 0 var(--box-border-width, var(--border-width-thin)) var(--variant-border, transparent);
-  box-shadow: var(--box-elevation, 0 0 #0000), var(--box-ring);
+  box-shadow: var(--box-elevation, 0 0 #0000);
 }
 
 /* cancel the padding of the container around the box; the container declares it as --inset (0 when none does) */
@@ -377,11 +375,11 @@
 }
 
 /*
- * bordered: a real border, so it takes layout space (box-sizing is border-box, so the box keeps its size). It replaces
- * the paint's ring: `all` borders every edge, a side borders that one edge. Unpainted, the color falls back to --border.
+ * bordered: the only way a box draws a border. It is a real border, so it takes layout space (box-sizing is border-box,
+ * so the box keeps its size): `all` borders every edge, a side borders that one edge. A paint colors it with its border
+ * color; unpainted, the color falls back to --border.
  */
 [data-box-bordered] {
-  --box-ring: 0 0 #0000;
   border: 0 var(--box-border-type, solid) var(--variant-border, var(--border));
 
   &[data-box-bordered='all'] {

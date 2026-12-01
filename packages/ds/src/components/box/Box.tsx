@@ -9,11 +9,11 @@ import { cn } from '../../lib/utils';
 type BoxRadius = 'xs' | 'sm' | 'md' | 'lg' | '0';
 type BoxBorderSide = 'top' | 'right' | 'bottom' | 'left';
 
-/** The border width step; `0` removes the border, including the paint's ring. */
+/** The border width step; `0` removes the border. */
 type BoxBorderWidth = '0' | 'thin' | 'thick';
 type BoxBorderType = 'solid' | 'dashed' | 'dotted';
 
-/** `true` draws every edge; a side draws that one edge. Without it the box draws the paint's own ring. */
+/** `true` draws every edge; a side draws that one edge. Without it the box draws no border, whatever its paint. */
 type BoxBordered = true | BoxBorderSide;
 type BoxShadow = 'none' | 'sm' | 'md' | 'lg';
 type BoxGap = 'xxs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl';
@@ -101,11 +101,14 @@ type BoxBaseProps = useRender.ComponentProps<'div'> & BoxPaint & {
   ps?: BoxPaddingSide;
   /** The inline end side. Wins over `px` and `p`. */
   pe?: BoxPaddingSide;
-  /** The edge ring, drawn in the paint's border color (the base border color when unpainted). */
+  /**
+   * The border, drawn in the paint's border color (the base border color when unpainted).
+   * Without it the box has no border.
+   */
   bordered?: BoxBordered;
-  /** The border width. Also sets the width of the paint's ring. Default `thin`. */
+  /** The border width, used by `bordered`. Default `thin`. */
   borderWidth?: BoxBorderWidth;
-  /** The border style; it applies to `bordered`, since the paint's ring is always solid. Default `solid`. */
+  /** The border style, used by `bordered`. Default `solid`. */
   borderType?: BoxBorderType;
 };
 
