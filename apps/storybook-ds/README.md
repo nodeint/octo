@@ -21,3 +21,5 @@ pnpm --filter storybook-ds test:update
 - Private and never published; it only consumes `@workspace/ds` by package name.
 - Stories use plain HTML elements for content, never `@workspace/ui`.
 - Set `title` to `Components/<Component>`.
+- Story files follow the [`storybook-stories`](../../.agents/skills/storybook-stories/SKILL.md) skill.
+  Shared helpers are in `src/support/`.

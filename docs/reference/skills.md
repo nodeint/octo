@@ -12,5 +12,5 @@ To add one, see [Add a skill](../guides/add-skill.md).
 | Group | Role |
 | --- | --- |
 | Workflow skills | One per workflow step: issue triage, product, design, planning, implementation, review, pull request |
-| Code and content skills | Standards for TypeScript, lint, tests, and Markdown; loaded when matching files change |
+| Code and content skills | Standards for TypeScript, lint, tests, Markdown, and Storybook stories; loaded when matching files change |
 | Standalone skills | Tasks outside the workflows, such as creating an issue or releasing |
