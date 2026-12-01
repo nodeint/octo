@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Media, Stack, Text } from '@workspace/ds/components';
 
+import { StarIcon } from '../support/icons';
+
 type MediaTone = NonNullable<React.ComponentProps<typeof Media>['tone']>;
 
 const SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
@@ -17,14 +19,6 @@ const VARIANTS = [
   'subtle'
 ] as const;
 
-
-function Glyph(): React.JSX.Element {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-      <path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" />
-    </svg>
-  );
-}
 
 function picture(color: string): string {
   const svg =
@@ -56,7 +50,7 @@ export const Demo: Story = {
   args: { size: 'md' },
   render: ({ tone: _tone, emphasis: _emphasis, ...args }) => (
     <Media {...args}>
-      <Glyph />
+      <StarIcon />
     </Media>
   ),
 };
@@ -67,7 +61,7 @@ export const Variants: Story = {
       {VARIANTS.map((variant) => (
         <Stack key={variant} gap="xs">
           <Media variant={variant}>
-            <Glyph />
+            <StarIcon />
           </Media>
         </Stack>
       ))}
@@ -100,7 +94,7 @@ export const CustomColors: Story = {
           <Stack orientation="horizontal" key={emphasis} gap="lg">
             {TONES.map((tone) => (
               <Media key={tone} tone={tone} emphasis={emphasis}>
-                <Glyph />
+                <StarIcon />
               </Media>
             ))}
           </Stack>
@@ -116,7 +110,7 @@ export const Sizes: Story = {
       {SIZES.map((size) => (
         <Stack key={size} gap="xs">
           <Media size={size}>
-            <Glyph />
+            <StarIcon />
           </Media>
         </Stack>
       ))}
@@ -129,7 +123,7 @@ export const BesideText: Story = {
   render: () => (
     <Stack orientation="horizontal" gap="md">
       <Media>
-        <Glyph />
+        <StarIcon />
       </Media>
       <Stack gap="xxs">
         <Text variant="label">Database</Text>
@@ -145,7 +139,7 @@ export const Ratios: Story = {
       {RATIOS.map((ratio) => (
         <Stack key={ratio} gap="xs">
           <Media size="xl" ratio={ratio}>
-            <Glyph />
+            <StarIcon />
           </Media>
           <Text variant="description">{ratio}</Text>
         </Stack>
@@ -170,7 +164,7 @@ export const Fill: Story = {
   render: () => (
     <Stack gap="lg" style={{ width: '16rem' }}>
       <Media size="fill">
-        <Glyph />
+        <StarIcon />
       </Media>
       <Media size="fill" ratio="16:9" kind="image">
         <img src={picture('#10b981')} alt="" />

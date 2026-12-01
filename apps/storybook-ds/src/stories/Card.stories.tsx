@@ -12,13 +12,12 @@ import {
   CardMedia,
   CardMediaAction,
   CardTitle,
-  Flex,
   Stack,
   Text,
 } from '@workspace/ds/components';
 import * as React from 'react';
 
-import { storyWidthDecorator } from '../story-width';
+import { CheckIcon, StarIcon } from '../support/icons';
 
 const meta = {
   title: 'Components/Card',
@@ -28,36 +27,11 @@ const meta = {
     size: { control: 'select', options: ['md', 'sm'] },
   },
   parameters: { storyWidth: 'md' },
-  decorators: [storyWidthDecorator],
 } satisfies Meta<typeof Card>;
 
 export default meta;
 
 type Story = StoryObj<typeof meta>;
-
-function Glyph({ filled = false }: { filled?: boolean }): React.JSX.Element {
-  return (
-    <svg viewBox="0 0 24 24" fill={filled ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2" aria-hidden="true">
-      <path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" />
-    </svg>
-  );
-}
-
-function CheckGlyph(): React.JSX.Element {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width="16"
-      height="16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      aria-hidden="true"
-    >
-      <path d="m5 12 5 5 9-10" />
-    </svg>
-  );
-}
 
 function FavoriteAction(): React.JSX.Element {
   const [pressed, setPressed] = React.useState(false);
@@ -70,7 +44,7 @@ function FavoriteAction(): React.JSX.Element {
       aria-pressed={pressed}
       onClick={() => setPressed((value) => !value)}
     >
-      <Glyph filled={pressed} />
+      <StarIcon filled={pressed} />
     </Action>
   );
 }
@@ -141,7 +115,7 @@ export const Small: Story = {
             'Include charts, tables, and key metrics.',
           ].map((text) => (
             <Stack orientation="horizontal" key={text} gap="sm">
-              <CheckGlyph />
+              <CheckIcon />
               <span>{text}</span>
             </Stack>
           ))}

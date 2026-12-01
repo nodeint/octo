@@ -2,12 +2,10 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Box, Flex, Spacer } from '@workspace/ds/components';
 import type * as React from 'react';
 
-import { storyWidthDecorator } from '../story-width';
-
 const JUSTIFY_VALUES = ['flex-start', 'center', 'flex-end', 'space-between'] as const;
 
 /** A tinted block that stands in for content. */
-function Block({ style, ...props }: Omit<React.ComponentProps<typeof Box>, 'variant' | 'tone' | 'emphasis'>): React.JSX.Element {
+function Block({ style, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
   return (
     <Box
       radius="sm"
@@ -43,7 +41,6 @@ const meta = {
     inline: { control: 'boolean' },
   },
   parameters: { storyWidth: 'lg' },
-  decorators: [storyWidthDecorator],
 } satisfies Meta<typeof Flex>;
 
 export default meta;

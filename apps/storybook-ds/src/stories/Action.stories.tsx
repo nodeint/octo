@@ -1,7 +1,11 @@
-import type { Decorator, Meta, StoryObj } from '@storybook/react-vite';
-import { Action, Text } from '@workspace/ds/components';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Action } from '@workspace/ds/components';
 import * as React from 'react';
 import { expect, fn, userEvent, waitFor } from 'storybook/test';
+
+import { PlusIcon } from '../support/icons';
+import { Captioned, Matrix } from '../support/matrix';
+import { browserPointer } from '../support/pointer';
 
 const VARIANTS = ['primary', 'secondary', 'destructive', 'outline', 'plain', 'subtle', 'success', 'warning', 'info'] as const;
 const TONES = ['base', 'primary', 'destructive', 'success', 'warning', 'info'] as const;
@@ -22,67 +26,10 @@ const PRESET_AXES = {
   info: 'info / solid-subtle',
 } as const satisfies Record<(typeof VARIANTS)[number], string>;
 
-function PlusIcon(): React.JSX.Element {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-      <path d="M12 5v14M5 12h14" />
-    </svg>
-  );
-}
-
-/** Even breathing room around every story, so a focus halo or a lone control is never clipped at the image edge. */
-const withPadding: Decorator = (Story) => (
-  <div style={{ padding: '1.5rem' }}>
-    <Story />
-  </div>
-);
-
-/** A labelled grid: the first row holds column headings and the first cell of each row its heading. */
-function Matrix<Row extends string, Column extends string>({ columns, rows, children }: {
-  columns: readonly Column[];
-  rows: readonly Row[];
-  children: (row: Row, column: Column) => React.ReactNode;
-}): React.JSX.Element {
-  return (
-    <div
-      style={{
-        display: 'grid',
-        gridTemplateColumns: `max-content repeat(${columns.length}, max-content)`,
-        columnGap: '1.5rem',
-        rowGap: '1rem',
-        alignItems: 'center',
-        justifyItems: 'start',
-      }}
-    >
-      <span aria-hidden="true" />
-      {columns.map((column) => <Text key={column} variant="caption">{column}</Text>)}
-      {rows.map((row) => (
-        <React.Fragment key={row}>
-          <Text variant="caption">{row}</Text>
-          {columns.map((column) => <React.Fragment key={column}>{children(row, column)}</React.Fragment>)}
-        </React.Fragment>
-      ))}
-    </div>
-  );
-}
-
-type BrowserPointer = typeof import('vitest/browser')['userEvent'];
-
-/**
- * Real browser pointer actions (Playwright). Storybook's `userEvent` is synthetic and never matches `:hover`
- * or `:focus-visible`. `vitest/browser` throws outside Vitest, so this returns `undefined` in the interactive
- * Storybook and the pointer-only checks are skipped there (the same `MODE` guard as `.storybook/preview.tsx`).
- */
-async function browserPointer(): Promise<BrowserPointer | undefined> {
-  if (import.meta.env.MODE !== 'test') return undefined;
-  return (await import('vitest/browser')).userEvent;
-}
-
 const meta = {
   title: 'Components/Action',
   component: Action,
   tags: ['autodocs'],
-  decorators: [withPadding],
   argTypes: {
     variant: {
       control: 'select',
@@ -145,10 +92,9 @@ export const Variants: Story = {
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, max-content)', gap: '1.5rem 2rem', justifyItems: 'start' }}>
       {VARIANTS.map((variant) => (
-        <div key={variant} style={{ display: 'grid', gap: '0.5rem', justifyItems: 'start' }}>
+        <Captioned key={variant} caption={PRESET_AXES[variant]}>
           <Action variant={variant}>{variant}</Action>
-          <Text variant="caption">{PRESET_AXES[variant]}</Text>
-        </div>
+        </Captioned>
       ))}
     </div>
   ),

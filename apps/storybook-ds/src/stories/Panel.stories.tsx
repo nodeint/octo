@@ -18,7 +18,7 @@ import {
 } from '@workspace/ds/components';
 import * as React from 'react';
 
-import { storyWidthDecorator } from '../story-width';
+import { StarIcon } from '../support/icons';
 
 const meta = {
   title: 'Components/Panel',
@@ -31,7 +31,6 @@ const meta = {
     revealScope: { control: 'boolean' },
   },
   parameters: { storyWidth: 'md' },
-  decorators: [storyWidthDecorator],
 } satisfies Meta<typeof Panel>;
 
 export default meta;
@@ -47,14 +46,6 @@ function Cover({ ratio = '16 / 9' }: { ratio?: string }): React.JSX.Element {
   return <div style={{ aspectRatio: ratio, background: COVER }} />;
 }
 
-function Glyph({ filled }: { filled: boolean }): React.JSX.Element {
-  return (
-    <svg viewBox="0 0 24 24" fill={filled ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2" aria-hidden="true">
-      <path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" />
-    </svg>
-  );
-}
-
 function FavoriteAction(): React.JSX.Element {
   const [pressed, setPressed] = React.useState(false);
 
@@ -67,7 +58,7 @@ function FavoriteAction(): React.JSX.Element {
       aria-pressed={pressed}
       onClick={() => setPressed((value) => !value)}
     >
-      <Glyph filled={pressed} />
+      <StarIcon filled={pressed} />
     </Action>
   );
 }

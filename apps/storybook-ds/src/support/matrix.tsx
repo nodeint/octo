@@ -1,0 +1,55 @@
+import { Text } from '@workspace/ds/components';
+import * as React from 'react';
+
+/** A labelled grid: the first row holds column headings and the first cell of each row its heading. */
+export function Matrix<Row extends string, Column extends string>({ columns, rows, children }: {
+  columns: readonly Column[];
+  rows: readonly Row[];
+  children: (row: Row, column: Column) => React.ReactNode;
+}): React.JSX.Element {
+  return (
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: `max-content repeat(${columns.length}, max-content)`,
+        columnGap: '1.5rem',
+        rowGap: '1rem',
+        alignItems: 'center',
+        justifyItems: 'start',
+      }}
+    >
+      <span aria-hidden="true" />
+      {columns.map((column) => <Text key={column} variant="caption">{column}</Text>)}
+      {rows.map((row) => (
+        <MatrixRow key={row} row={row} columns={columns}>{children}</MatrixRow>
+      ))}
+    </div>
+  );
+}
+
+/** One example with its caption underneath. */
+export function Captioned({ caption, children }: {
+  caption: string;
+  children: React.ReactNode;
+}): React.JSX.Element {
+  return (
+    <div style={{ display: 'grid', gap: '0.5rem', justifyItems: 'start' }}>
+      {children}
+      <Text variant="caption">{caption}</Text>
+    </div>
+  );
+}
+
+function MatrixRow<Row extends string, Column extends string>({ row, columns, children }: {
+  row: Row;
+  columns: readonly Column[];
+  children: (row: Row, column: Column) => React.ReactNode;
+}): React.JSX.Element {
+  const cells = columns.map((column) => <React.Fragment key={column}>{children(row, column)}</React.Fragment>);
+  return (
+    <>
+      <Text variant="caption">{row}</Text>
+      {cells}
+    </>
+  );
+}

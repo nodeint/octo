@@ -1,8 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Box, Grid, GRID_COLUMN_COUNTS } from '@workspace/ds/components';
 
-import { storyWidthDecorator } from '../story-width';
-
 function Cell({ children }: { children?: React.ReactNode }): React.JSX.Element {
   return (
     <Box
@@ -36,7 +34,6 @@ const meta = {
     gap: { control: 'select', options: ['xxs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl'] },
   },
   parameters: { storyWidth: 'lg' },
-  decorators: [storyWidthDecorator],
 } satisfies Meta<typeof Grid>;
 
 export default meta;

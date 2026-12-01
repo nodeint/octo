@@ -1,26 +1,14 @@
-import type { Decorator, Meta, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ActionLink, Stack, Text } from '@workspace/ds/components';
 import * as React from 'react';
 import { expect, fn, userEvent, waitFor } from 'storybook/test';
 
+import { ArrowIcon } from '../support/icons';
+import { browserPointer } from '../support/pointer';
+
 const TONES = ['base', 'primary', 'destructive', 'success', 'warning', 'info'] as const;
 const EMPHASES = ['ghost', 'ghost-subtle'] as const;
 const UNDERLINES = ['none', 'hover', 'always'] as const;
-
-/** Even breathing room around every story, so a focus halo is never clipped at the image edge. */
-const withPadding: Decorator = (Story) => (
-  <div style={{ padding: '1.5rem' }}>
-    <Story />
-  </div>
-);
-
-function ArrowIcon(): React.JSX.Element {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-      <path d="M5 12h14M13 6l6 6-6 6" />
-    </svg>
-  );
-}
 
 /** Stands in for a router link (`<Link to>`): a component that receives the props and renders the anchor itself. */
 function RouterLink({ to, ...props }: React.ComponentProps<'a'> & { to: string }): React.JSX.Element {
@@ -31,7 +19,6 @@ const meta = {
   title: 'Components/ActionLink',
   component: ActionLink,
   tags: ['autodocs'],
-  decorators: [withPadding],
   args: { href: '#' },
   argTypes: {
     tone: {
@@ -84,18 +71,6 @@ const meta = {
 export default meta;
 
 type Story = StoryObj<typeof meta>;
-
-type BrowserPointer = typeof import('vitest/browser')['userEvent'];
-
-/**
- * Real browser pointer actions (Playwright). Storybook's `userEvent` is synthetic and never matches `:hover`, `:active`
- * or `:focus-visible`. `vitest/browser` throws outside Vitest, so this returns `undefined` in the interactive
- * Storybook and the pointer-only checks are skipped there (the same `MODE` guard as `.storybook/preview.tsx`).
- */
-async function browserPointer(): Promise<BrowserPointer | undefined> {
-  if (import.meta.env.MODE !== 'test') return undefined;
-  return (await import('vitest/browser')).userEvent;
-}
 
 /** The computed color of a paint slot (`--variant-fg-hover`, ...) as the element sees it. */
 function slotColor(element: HTMLElement, slot: string): string {
@@ -195,7 +170,7 @@ export const UnderlineOnHover: Story = {
 
 /** Hover and active with a real browser pointer: the text follows the paint slots and no fill or border appears. */
 async function checkPointerStates(
-  pointer: BrowserPointer,
+  pointer: NonNullable<Awaited<ReturnType<typeof browserPointer>>>,
   link: HTMLElement,
   shouldChangeOnHover: boolean,
 ): Promise<void> {

@@ -1,8 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Box, type BoxProps, Stack } from '@workspace/ds/components';
 
-import { storyWidthDecorator } from '../story-width';
-
 const PADDING_PROPS = ['p', 'px', 'py', 'pt', 'pb', 'ps', 'pe', 'bleed'] as const;
 
 const RADII = ['0', 'xs', 'sm', 'md', 'lg'] as const;
@@ -80,7 +78,6 @@ const meta = {
       },
     },
   },
-  decorators: [storyWidthDecorator],
 } satisfies Meta<typeof Box>;
 
 export default meta;

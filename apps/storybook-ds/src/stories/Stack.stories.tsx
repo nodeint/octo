@@ -1,8 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Box, Stack } from '@workspace/ds/components';
 
-import { storyWidthDecorator } from '../story-width';
-
 const ALIGNS = ['start', 'center', 'end'] as const;
 const ORIENTATIONS = ['vertical', 'horizontal'] as const;
 const GAPS = ['xxs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl'] as const;
@@ -40,7 +38,6 @@ const meta = {
     borderWidth: { control: 'inline-radio', options: [undefined, '0', 'thin', 'thick'] },
   },
   parameters: { storyWidth: 'md' },
-  decorators: [storyWidthDecorator],
 } satisfies Meta<typeof Stack>;
 
 export default meta;

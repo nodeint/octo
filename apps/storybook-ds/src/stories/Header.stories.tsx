@@ -14,8 +14,6 @@ import {
 } from '@workspace/ds/components';
 import * as React from 'react';
 
-import { storyWidthDecorator } from '../story-width';
-
 const meta = {
   title: 'Components/Header',
   component: Header,
@@ -24,7 +22,6 @@ const meta = {
     size: { control: 'select', options: ['md', 'sm'] },
   },
   parameters: { storyWidth: 'md' },
-  decorators: [storyWidthDecorator],
 } satisfies Meta<typeof Header>;
 
 export default meta;
