@@ -56,9 +56,6 @@
   --box-h-3xl: 48rem;
   --box-h-4xl: 60rem;
 
-  /* Content width: the widest a Section's content runs. A theme sets it to widen or narrow every section. */
-  --content-width: 30rem;
-
   /*
    * Radius: the scale is plain steps. Components read a set, never the scale.
    * surface: cards, panes, menus, dialogs. field: inputs. action: buttons.

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Remove `Section` and its parts, `SectionBodyProps`, `SectionBodyWidth`, `SectionFooterProps`, `SectionFooterAlign` and the
+  `--content-width` token (breaking, no alias).
 - Separate the border from emphasis (breaking, no alias). Emphasis is now `solid`, `solid-subtle`, `ghost`,
   `ghost-subtle` and `ghost-muted`: `soft` is renamed `solid-subtle`, `outline` is no longer an emphasis, and `muted`
   is removed from `ActionEmphasis` (the Button preset `muted` still maps to `ghost-subtle`). Every paint now carries
@@ -14,15 +16,12 @@
 - Add `width` and `height` props to `Box`, and so to `Stack`, `Flex` and `Grid`, with the type `BoxSize`: a step of the
   box size scale, or `full` for 100%. The types reject `width` together with `bleed="x"` or `bleed="all"`, so
   `PaneHeader` and `PaneFooter` no longer accept `width`.
-- Rename `SectionContent` to `SectionBody`, with `SectionBodyProps` and `SectionBodyWidth` (breaking, no alias). Add
-  `SectionFooter`, a full-width action row with an `align` of `start` or `end`.
 - Add the DS `Header` family (`Header`, `HeaderMedia`, `HeaderContent`, `HeaderAction`, `HeaderTitle`,
   `HeaderDescription`). `Header` takes a `size` of `md` or `sm`, and the title and description take `render`. The
-  `Card` and `Section` header parts are built from it. `@workspace/ui` now re-exports DS components by name and does
+  `Card` header parts are built from it. `@workspace/ui` now re-exports DS components by name and does
   not export `Header`.
-- `Card` and `Section` headers share a new `header` recipe. They gain a gap between media, content and actions, and
-  between actions, and they wrap, so a full-width header media sits above the text. Add `CardHeaderMedia` and
-  `SectionHeaderMedia`.
+- `Card` headers share a new `header` recipe. They gain a gap between media, content and actions, and
+  between actions, and they wrap, so a full-width header media sits above the text. Add `CardHeaderMedia`.
 - Move `Card` into the design system; it is still exported from `@workspace/ui`. Only `CardMedia` bleeds to the card
   edge; a bare `img` child no longer does. The media bleed, media action and hover reveal are now panel parts.
 - Move `Media` into the design system; it is still exported from `@workspace/ui`.
