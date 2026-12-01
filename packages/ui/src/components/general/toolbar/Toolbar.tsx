@@ -35,7 +35,8 @@ function Toolbar({
     <ToolbarPrimitive.Root
       data-slot="toolbar"
       data-group-variant={variant}
-      data-paint={paint}
+      data-paint={paint.paint}
+      data-bordered={paint.bordered ? '' : undefined}
       data-group-size={size}
       data-orientation={orientation}
       orientation={orientation}
@@ -82,6 +83,7 @@ function ToolbarButton({
     <ToolbarPrimitive.Button
       data-slot="toolbar-button"
       data-paint={paintName(paint)}
+      data-bordered={paint.bordered ? '' : undefined}
       data-action-size={size}
       data-shape={shape}
       className={cn('action button toolbar-button', className)}
@@ -121,6 +123,7 @@ function ToolbarToggle({
       type="button"
       data-slot="toolbar-toggle"
       data-paint={paintName(paint)}
+      data-bordered={paint.bordered ? '' : undefined}
       data-action-size={size}
       data-shape={shape}
       data-pressed={pressed ? 'true' : undefined}

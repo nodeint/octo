@@ -10,14 +10,20 @@
   --variant-fg-subtle: var(--neutral-strong-fg-subtle);
   --variant-fg-muted: var(--neutral-strong-fg-muted);
   --variant-fg-disabled: var(--neutral-strong-fg-muted);
+  --variant-border-color: var(--neutral-border);
+  --variant-border-color-hover: var(--neutral-border-subtle);
+  --variant-border-color-disabled: var(--neutral-border-muted);
 }
 
 [data-paint-static='neutral-solid'] {
   --variant-bg: var(--neutral-strong-bg);
   --variant-fg: var(--neutral-strong-fg);
+  --variant-border-color: var(--neutral-border);
+  --variant-border-color-hover: var(--neutral-border-subtle);
+  --variant-border-color-disabled: var(--neutral-border-muted);
 }
 
-[data-paint='neutral-soft'] {
+[data-paint='neutral-solid-subtle'] {
   --variant-ring: var(--neutral-strong-bg);
   --variant-bg: var(--neutral-subtle-bg);
   --variant-bg-hover: var(--neutral-subtle-bg-hover);
@@ -26,31 +32,17 @@
   --variant-fg: var(--neutral-subtle-fg);
   --variant-fg-subtle: var(--neutral-subtle-fg-subtle);
   --variant-fg-muted: var(--neutral-subtle-fg-muted);
+  --variant-border-color: var(--neutral-border);
+  --variant-border-color-hover: var(--neutral-border-subtle);
+  --variant-border-color-disabled: var(--neutral-border-muted);
 }
 
-[data-paint-static='neutral-soft'] {
+[data-paint-static='neutral-solid-subtle'] {
   --variant-bg: var(--neutral-subtle-bg);
   --variant-fg: var(--neutral-subtle-fg);
-}
-
-[data-paint='neutral-outline'] {
-  --variant-ring: var(--neutral-strong-bg);
-  --variant-bg: var(--neutral-plain-bg);
-  --variant-bg-hover: var(--neutral-plain-bg-hover);
-  --variant-bg-active: var(--neutral-plain-bg-active);
-  --variant-bg-disabled: var(--neutral-plain-bg-disabled);
-  --variant-fg: var(--neutral-plain-fg);
-  --variant-fg-subtle: var(--neutral-plain-fg-subtle);
-  --variant-fg-muted: var(--neutral-plain-fg-muted);
-  --variant-border: var(--neutral-border);
-  --variant-border-hover: var(--neutral-border-subtle);
-  --variant-border-disabled: var(--neutral-border-muted);
-}
-
-[data-paint-static='neutral-outline'] {
-  --variant-bg: var(--neutral-plain-bg);
-  --variant-fg: var(--neutral-plain-fg);
-  --variant-border: var(--neutral-border);
+  --variant-border-color: var(--neutral-border);
+  --variant-border-color-hover: var(--neutral-border-subtle);
+  --variant-border-color-disabled: var(--neutral-border-muted);
 }
 
 /* ghost: plain with a background on hover and active. */
@@ -62,10 +54,16 @@
   --variant-fg: var(--neutral-plain-fg);
   --variant-fg-hover: var(--neutral-plain-fg-subtle);
   --variant-fg-disabled: var(--neutral-plain-fg-muted);
+  --variant-border-color: var(--neutral-border);
+  --variant-border-color-hover: var(--neutral-border-subtle);
+  --variant-border-color-disabled: var(--neutral-border-muted);
 }
 
 [data-paint-static='neutral-ghost'] {
   --variant-fg: var(--neutral-plain-fg);
+  --variant-border-color: var(--neutral-border);
+  --variant-border-color-hover: var(--neutral-border-subtle);
+  --variant-border-color-disabled: var(--neutral-border-muted);
 }
 
 /* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
@@ -79,10 +77,38 @@
   --variant-fg-muted: var(--neutral-plain-fg-muted);
   --variant-fg-hover: var(--neutral-plain-fg);
   --variant-fg-active: var(--neutral-plain-fg);
+  --variant-border-color: var(--neutral-border);
+  --variant-border-color-hover: var(--neutral-border-subtle);
+  --variant-border-color-disabled: var(--neutral-border-muted);
+}
+
+/* ghost-muted: ghost with muted text at rest; hover and active read as ghost. */
+[data-paint='neutral-ghost-muted'] {
+  --variant-bg-hover: var(--neutral-plain-bg-hover);
+  --variant-bg-active: var(--neutral-plain-bg-active);
+  --variant-bg-disabled: var(--neutral-plain-bg-disabled);
+  --variant-fg: var(--neutral-plain-fg-muted);
+  --variant-fg-subtle: var(--neutral-plain-fg-subtle);
+  --variant-fg-muted: var(--neutral-plain-fg-muted);
+  --variant-fg-hover: var(--neutral-plain-fg);
+  --variant-fg-active: var(--neutral-plain-fg);
+  --variant-border-color: var(--neutral-border);
+  --variant-border-color-hover: var(--neutral-border-subtle);
+  --variant-border-color-disabled: var(--neutral-border-muted);
 }
 
 [data-paint-static='neutral-ghost-subtle'] {
   --variant-fg: var(--neutral-plain-fg-subtle);
+  --variant-border-color: var(--neutral-border);
+  --variant-border-color-hover: var(--neutral-border-subtle);
+  --variant-border-color-disabled: var(--neutral-border-muted);
+}
+
+[data-paint-static='neutral-ghost-muted'] {
+  --variant-fg: var(--neutral-plain-fg-muted);
+  --variant-border-color: var(--neutral-border);
+  --variant-border-color-hover: var(--neutral-border-subtle);
+  --variant-border-color-disabled: var(--neutral-border-muted);
 }
 
 [data-paint='neutral-text-subtle'] {
@@ -90,6 +116,9 @@
   --variant-fg: var(--neutral-plain-fg-subtle);
   --variant-fg-hover: var(--neutral-plain-fg);
   --variant-fg-disabled: var(--neutral-plain-fg-muted);
+  --variant-border-color: var(--neutral-border);
+  --variant-border-color-hover: var(--neutral-border-subtle);
+  --variant-border-color-disabled: var(--neutral-border-muted);
 }
 
 [data-paint-static='neutral-surface'] {

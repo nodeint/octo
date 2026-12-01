@@ -13,8 +13,8 @@ type ItemSize = 'md' | 'sm' | 'xs'
 /** The paint each variant picks. */
 const ITEM_PAINT = {
   default: 'base-ghost',
-  outline: 'base-outline',
-  secondary: 'base-soft',
+  outline: 'base-ghost',
+  secondary: 'base-solid-subtle',
 } as const satisfies Record<ItemVariant, PaintName>;
 
 const ITEM_MEDIA_SIZE = { md: 'lg', sm: 'md', xs: 'xs' } as const satisfies Record<ItemSize, string>;
@@ -119,6 +119,7 @@ function Item({
       size,
       bare,
       paint: ITEM_PAINT[variant],
+      bordered: variant === 'outline' ? true : undefined,
       'media-size': ITEM_MEDIA_SIZE[size],
       'row-size': size,
     },

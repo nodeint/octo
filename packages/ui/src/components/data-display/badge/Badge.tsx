@@ -38,6 +38,7 @@ function Badge({
       slot: 'badge',
       size,
       paint: paintName(paint),
+      bordered: paint.bordered || undefined,
     },
     });
 }

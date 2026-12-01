@@ -37,6 +37,7 @@ function Media({
       data-media-kind={kind}
       data-media-ratio={ratio}
       data-paint={paintName(paint)}
+      data-bordered={paint.bordered ? '' : undefined}
       className={cn('media', className)}
       {...props}
     />

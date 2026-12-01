@@ -1,6 +1,6 @@
-/* A pressed outline toggle fills with accent. Button outline keeps --muted for its own selected state. */
-.toggle[data-paint='base-outline'][aria-pressed='true'],
-.toggle[data-paint='base-outline'][data-pressed] {
+/* A pressed bordered toggle fills with accent. Button outline keeps --muted for its own selected state. */
+.toggle[data-paint='base-ghost'][data-bordered][aria-pressed='true'],
+.toggle[data-paint='base-ghost'][data-bordered][data-pressed] {
   background-color: var(--accent);
 }
 

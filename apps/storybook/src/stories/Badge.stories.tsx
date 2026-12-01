@@ -122,19 +122,19 @@ export const CustomColors: Story = {
   name: 'Custom Colors',
   render: ({ tone: _tone, emphasis: _emphasis, variant: _variant, ...args }) => (
     <Stack orientation="horizontal">
-      <Badge {...args} tone="blue" emphasis="soft">
+      <Badge {...args} tone="blue" emphasis="solid-subtle">
         Blue
       </Badge>
-      <Badge {...args} tone="emerald" emphasis="soft">
+      <Badge {...args} tone="emerald" emphasis="solid-subtle">
         Emerald
       </Badge>
-      <Badge {...args} tone="cyan" emphasis="soft">
+      <Badge {...args} tone="cyan" emphasis="solid-subtle">
         Cyan
       </Badge>
-      <Badge {...args} tone="purple" emphasis="soft">
+      <Badge {...args} tone="purple" emphasis="solid-subtle">
         Purple
       </Badge>
-      <Badge {...args} tone="rose" emphasis="soft">
+      <Badge {...args} tone="rose" emphasis="solid-subtle">
         Rose
       </Badge>
     </Stack>
@@ -163,6 +163,22 @@ export const Rtl: Story = {
         إشارة مرجعية
         <Icon name="star" />
       </Badge>
+    </Stack>
+  ),
+};
+
+export const Border: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story: '`variant="outline"` draws a border; a badge painted with `tone` and `emphasis` draws none.',
+      },
+    },
+  },
+  render: ({ tone: _tone, emphasis: _emphasis, variant: _variant, ...args }) => (
+    <Stack orientation="horizontal">
+      <Badge {...args} variant="outline">outline</Badge>
+      <Badge {...args} tone="blue" emphasis="solid-subtle">no border</Badge>
     </Stack>
   ),
 };

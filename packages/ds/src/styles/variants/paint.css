@@ -1,6 +1,6 @@
 /*
  * Paint axis: data-paint picks one variant, a block that declares its own --variant-* slots from the color tokens.
- * The value is `{tone}-{emphasis}` (`base-outline`), or `field` alone. Each color has its own file in this folder.
+ * The value is `{tone}-{emphasis}` (`base-ghost`), or `field` alone. Each color has its own file in this folder.
  * This file holds what every variant shares: focus, invalid, disabled text and placeholder. A variant declares
  * only --variant-ring, which the halo and the focus border follow.
  */
@@ -23,4 +23,23 @@
   --variant-shadow-focus: 0 0 0 var(--focus-width)
     color-mix(in oklab, var(--variant-ring) var(--state-halo-strength), transparent);
   --variant-shadow-invalid: var(--state-invalid-shadow);
+}
+
+/*
+ * Border: every paint declares its border color slots (--variant-border-color, -hover, -disabled) from the tone's border tokens.
+ * Whether the border shows is the consumer's choice: data-bordered turns the color slots into --variant-border.
+ */
+[data-paint][data-bordered] {
+  --variant-border: var(--variant-border-color);
+  --variant-border-hover: var(--variant-border-color-hover, var(--variant-border-color));
+  --variant-border-disabled: var(--variant-border-color-disabled, var(--variant-border-color));
+}
+
+/* A static paint shows no border until the element opts in; a surface block sets its own border and comes later. */
+[data-paint-static] {
+  --variant-border: transparent;
+}
+
+[data-paint-static][data-bordered] {
+  --variant-border: var(--variant-border-color);
 }

@@ -276,3 +276,20 @@ export const InButtonGroup: Story = {
     </ButtonGroup>
   ),
 };
+
+export const Border: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story: '`variant="outline"` is `ghost` with a border. Its border color comes from the tone\'s border tokens.',
+      },
+    },
+  },
+  render: () => (
+    <Stack orientation="horizontal">
+      <Button variant="outline">Outline</Button>
+      <Button variant="ghost">Ghost</Button>
+      <Button variant="secondary">Secondary</Button>
+    </Stack>
+  ),
+};

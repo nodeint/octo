@@ -6,7 +6,7 @@
 }
 
 /* Update this list when a button gets another soft tone. The label flips to the on-fill color while the fill darkens. Fading both makes them cross at similar lightness and the label blinks out. */
-.button[data-paint='destructive-soft'] {
+.button[data-paint='destructive-solid-subtle'] {
   transition-property: background-color, border-color, box-shadow, transform, opacity;
 }
 

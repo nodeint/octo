@@ -26,7 +26,7 @@ type SwatchTone =
   | 'mist'
   | 'taupe'
 type SurfaceTone = 'base' | 'primary' | 'destructive' | 'success' | 'warning' | 'info' | SwatchTone
-type SurfaceEmphasis = 'solid' | 'soft' | 'ghost' | 'ghost-subtle' | 'outline'
+type SurfaceEmphasis = 'solid' | 'solid-subtle' | 'ghost' | 'ghost-subtle' | 'ghost-muted'
 
 type SurfaceVariant =
   | 'primary'
@@ -49,18 +49,20 @@ type SurfacePaint =
 interface ResolvedSurfacePaint {
   tone: SurfaceTone
   emphasis: SurfaceEmphasis
+  /** Whether the preset draws its border; the paint always carries the border color. */
+  bordered: boolean
 }
 
-const SURFACE_PRESETS: Record<SurfaceVariant, SurfaceAxes> = {
+const SURFACE_PRESETS: Record<SurfaceVariant, SurfaceAxes & { bordered?: true }> = {
   primary: { tone: 'primary', emphasis: 'solid' },
-  secondary: { tone: 'base', emphasis: 'soft' },
-  destructive: { tone: 'destructive', emphasis: 'soft' },
-  outline: { tone: 'base', emphasis: 'outline' },
+  secondary: { tone: 'base', emphasis: 'solid-subtle' },
+  destructive: { tone: 'destructive', emphasis: 'solid-subtle' },
+  outline: { tone: 'base', emphasis: 'ghost', bordered: true },
   plain: { tone: 'base', emphasis: 'ghost' },
   subtle: { tone: 'base', emphasis: 'ghost-subtle' },
-  success: { tone: 'success', emphasis: 'soft' },
-  warning: { tone: 'warning', emphasis: 'soft' },
-  info: { tone: 'info', emphasis: 'soft' },
+  success: { tone: 'success', emphasis: 'solid-subtle' },
+  warning: { tone: 'warning', emphasis: 'solid-subtle' },
+  info: { tone: 'info', emphasis: 'solid-subtle' },
 };
 
 /** Resolve a surface preset or axis pair; `fallback` is the component's default preset. */
@@ -69,9 +71,10 @@ function resolveSurfacePaint(
   fallback: SurfaceVariant,
 ): ResolvedSurfacePaint {
   if (tone !== undefined && emphasis !== undefined) {
-    return { tone, emphasis };
+    return { tone, emphasis, bordered: false };
   }
-  return SURFACE_PRESETS[variant ?? fallback];
+  const preset = SURFACE_PRESETS[variant ?? fallback];
+  return { ...preset, bordered: preset.bordered === true };
 }
 
 export { resolveSurfacePaint };

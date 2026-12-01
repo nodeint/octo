@@ -78,7 +78,7 @@ export const Variants: Story = {
 export const CustomColors: Story = {
   name: 'Custom Colors',
   render: () => {
-    const EMPHASES = ['solid', 'soft', 'outline', 'plain'] as const;
+    const EMPHASES = ['solid', 'solid-subtle', 'ghost', 'ghost-subtle'] as const;
     const TONES = [
       'orange',
       'yellow',

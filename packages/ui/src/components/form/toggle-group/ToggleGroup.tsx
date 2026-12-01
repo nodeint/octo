@@ -35,7 +35,8 @@ function ToggleGroup<Value extends string = string>({
     <ToggleGroupPrimitive
       data-slot="toggle-group"
       data-group-variant={variant}
-      data-paint={paint}
+      data-paint={paint.paint}
+      data-bordered={paint.bordered ? '' : undefined}
       data-group-size={size}
       data-orientation={orientation}
       data-wrap={wrap ? '' : undefined}

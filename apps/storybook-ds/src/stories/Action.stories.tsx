@@ -6,20 +6,20 @@ import { expect, fn, userEvent, waitFor } from 'storybook/test';
 const VARIANTS = ['primary', 'secondary', 'destructive', 'outline', 'plain', 'subtle', 'success', 'warning', 'info'] as const;
 const TONES = ['base', 'primary', 'destructive', 'success', 'warning', 'info'] as const;
 const SWATCH_TONES = ['orange', 'blue', 'violet', 'rose'] as const;
-const EMPHASES = ['solid', 'soft', 'outline', 'ghost', 'ghost-subtle'] as const;
+const EMPHASES = ['solid', 'solid-subtle', 'ghost', 'ghost-subtle', 'ghost-muted'] as const;
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
 
 /** The tone and emphasis each variant preset stands for (see `SURFACE_PRESETS` in the design system). */
 const PRESET_AXES = {
   primary: 'primary / solid',
-  secondary: 'base / soft',
-  destructive: 'destructive / soft',
-  outline: 'base / outline',
+  secondary: 'base / solid-subtle',
+  destructive: 'destructive / solid-subtle',
+  outline: 'base / ghost + bordered',
   plain: 'base / ghost',
   subtle: 'base / ghost-subtle',
-  success: 'success / soft',
-  warning: 'warning / soft',
-  info: 'info / soft',
+  success: 'success / solid-subtle',
+  warning: 'warning / solid-subtle',
+  info: 'info / solid-subtle',
 } as const satisfies Record<(typeof VARIANTS)[number], string>;
 
 function PlusIcon(): React.JSX.Element {

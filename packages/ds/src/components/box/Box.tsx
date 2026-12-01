@@ -13,8 +13,11 @@ type BoxBorderSide = 'top' | 'right' | 'bottom' | 'left';
 type BoxBorderWidth = '0' | 'thin' | 'thick';
 type BoxBorderType = 'solid' | 'dashed' | 'dotted';
 
-/** `true` draws every edge; a side draws that one edge. Without it the box draws no border, whatever its paint. */
-type BoxBordered = true | BoxBorderSide;
+/**
+ * `true` draws every edge; a side draws that one edge; `false` removes the border a preset draws.
+ * Without it the box draws no border, except a preset that carries one (`variant="outline"`).
+ */
+type BoxBordered = boolean | BoxBorderSide;
 type BoxShadow = 'none' | 'sm' | 'md' | 'lg';
 type BoxGap = 'xxs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl';
 
@@ -103,7 +106,7 @@ type BoxBaseProps = useRender.ComponentProps<'div'> & BoxPaint & {
   pe?: BoxPaddingSide;
   /**
    * The border, drawn in the paint's border color (the base border color when unpainted).
-   * Without it the box has no border.
+   * Without it the box has no border, except a preset that carries one (`variant="outline"`); `false` removes that one.
    */
   bordered?: BoxBordered;
   /** The border width, used by `bordered`. Default `thin`. */
@@ -146,9 +149,11 @@ function Box({
   render,
   ...props
 }: BoxProps): React.JSX.Element {
-  const paint = variant === undefined && tone === undefined
+  const resolved = variant === undefined && tone === undefined
     ? undefined
-    : paintName(resolveSurfacePaint({ variant, tone, emphasis }, 'primary'));
+    : resolveSurfacePaint({ variant, tone, emphasis }, 'primary');
+  const paint = resolved === undefined ? undefined : paintName(resolved);
+  const edge = bordered ?? (resolved?.bordered === true ? true : undefined);
   return useRender({
     defaultTagName: 'div',
     props: mergeProps<'div'>(
@@ -180,7 +185,7 @@ function Box({
       'box-pb': pb,
       'box-ps': ps,
       'box-pe': pe,
-      'box-bordered': bordered === true ? 'all' : bordered,
+      'box-bordered': edge === true ? 'all' : edge || undefined,
       'box-border-width': borderWidth,
       'box-border-type': borderType,
     },

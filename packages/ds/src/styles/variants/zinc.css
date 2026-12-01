@@ -10,14 +10,20 @@
   --variant-fg-subtle: var(--zinc-strong-fg-subtle);
   --variant-fg-muted: var(--zinc-strong-fg-muted);
   --variant-fg-disabled: var(--zinc-strong-fg-muted);
+  --variant-border-color: var(--zinc-border);
+  --variant-border-color-hover: var(--zinc-border-subtle);
+  --variant-border-color-disabled: var(--zinc-border-muted);
 }
 
 [data-paint-static='zinc-solid'] {
   --variant-bg: var(--zinc-strong-bg);
   --variant-fg: var(--zinc-strong-fg);
+  --variant-border-color: var(--zinc-border);
+  --variant-border-color-hover: var(--zinc-border-subtle);
+  --variant-border-color-disabled: var(--zinc-border-muted);
 }
 
-[data-paint='zinc-soft'] {
+[data-paint='zinc-solid-subtle'] {
   --variant-ring: var(--zinc-strong-bg);
   --variant-bg: var(--zinc-subtle-bg);
   --variant-bg-hover: var(--zinc-subtle-bg-hover);
@@ -26,31 +32,17 @@
   --variant-fg: var(--zinc-subtle-fg);
   --variant-fg-subtle: var(--zinc-subtle-fg-subtle);
   --variant-fg-muted: var(--zinc-subtle-fg-muted);
+  --variant-border-color: var(--zinc-border);
+  --variant-border-color-hover: var(--zinc-border-subtle);
+  --variant-border-color-disabled: var(--zinc-border-muted);
 }
 
-[data-paint-static='zinc-soft'] {
+[data-paint-static='zinc-solid-subtle'] {
   --variant-bg: var(--zinc-subtle-bg);
   --variant-fg: var(--zinc-subtle-fg);
-}
-
-[data-paint='zinc-outline'] {
-  --variant-ring: var(--zinc-strong-bg);
-  --variant-bg: var(--zinc-plain-bg);
-  --variant-bg-hover: var(--zinc-plain-bg-hover);
-  --variant-bg-active: var(--zinc-plain-bg-active);
-  --variant-bg-disabled: var(--zinc-plain-bg-disabled);
-  --variant-fg: var(--zinc-plain-fg);
-  --variant-fg-subtle: var(--zinc-plain-fg-subtle);
-  --variant-fg-muted: var(--zinc-plain-fg-muted);
-  --variant-border: var(--zinc-border);
-  --variant-border-hover: var(--zinc-border-subtle);
-  --variant-border-disabled: var(--zinc-border-muted);
-}
-
-[data-paint-static='zinc-outline'] {
-  --variant-bg: var(--zinc-plain-bg);
-  --variant-fg: var(--zinc-plain-fg);
-  --variant-border: var(--zinc-border);
+  --variant-border-color: var(--zinc-border);
+  --variant-border-color-hover: var(--zinc-border-subtle);
+  --variant-border-color-disabled: var(--zinc-border-muted);
 }
 
 /* ghost: plain with a background on hover and active. */
@@ -62,10 +54,16 @@
   --variant-fg: var(--zinc-plain-fg);
   --variant-fg-hover: var(--zinc-plain-fg-subtle);
   --variant-fg-disabled: var(--zinc-plain-fg-muted);
+  --variant-border-color: var(--zinc-border);
+  --variant-border-color-hover: var(--zinc-border-subtle);
+  --variant-border-color-disabled: var(--zinc-border-muted);
 }
 
 [data-paint-static='zinc-ghost'] {
   --variant-fg: var(--zinc-plain-fg);
+  --variant-border-color: var(--zinc-border);
+  --variant-border-color-hover: var(--zinc-border-subtle);
+  --variant-border-color-disabled: var(--zinc-border-muted);
 }
 
 /* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
@@ -79,10 +77,38 @@
   --variant-fg-muted: var(--zinc-plain-fg-muted);
   --variant-fg-hover: var(--zinc-plain-fg);
   --variant-fg-active: var(--zinc-plain-fg);
+  --variant-border-color: var(--zinc-border);
+  --variant-border-color-hover: var(--zinc-border-subtle);
+  --variant-border-color-disabled: var(--zinc-border-muted);
+}
+
+/* ghost-muted: ghost with muted text at rest; hover and active read as ghost. */
+[data-paint='zinc-ghost-muted'] {
+  --variant-bg-hover: var(--zinc-plain-bg-hover);
+  --variant-bg-active: var(--zinc-plain-bg-active);
+  --variant-bg-disabled: var(--zinc-plain-bg-disabled);
+  --variant-fg: var(--zinc-plain-fg-muted);
+  --variant-fg-subtle: var(--zinc-plain-fg-subtle);
+  --variant-fg-muted: var(--zinc-plain-fg-muted);
+  --variant-fg-hover: var(--zinc-plain-fg);
+  --variant-fg-active: var(--zinc-plain-fg);
+  --variant-border-color: var(--zinc-border);
+  --variant-border-color-hover: var(--zinc-border-subtle);
+  --variant-border-color-disabled: var(--zinc-border-muted);
 }
 
 [data-paint-static='zinc-ghost-subtle'] {
   --variant-fg: var(--zinc-plain-fg-subtle);
+  --variant-border-color: var(--zinc-border);
+  --variant-border-color-hover: var(--zinc-border-subtle);
+  --variant-border-color-disabled: var(--zinc-border-muted);
+}
+
+[data-paint-static='zinc-ghost-muted'] {
+  --variant-fg: var(--zinc-plain-fg-muted);
+  --variant-border-color: var(--zinc-border);
+  --variant-border-color-hover: var(--zinc-border-subtle);
+  --variant-border-color-disabled: var(--zinc-border-muted);
 }
 
 [data-paint='zinc-text-subtle'] {
@@ -90,6 +116,9 @@
   --variant-fg: var(--zinc-plain-fg-subtle);
   --variant-fg-hover: var(--zinc-plain-fg);
   --variant-fg-disabled: var(--zinc-plain-fg-muted);
+  --variant-border-color: var(--zinc-border);
+  --variant-border-color-hover: var(--zinc-border-subtle);
+  --variant-border-color-disabled: var(--zinc-border-muted);
 }
 
 [data-paint-static='zinc-surface'] {

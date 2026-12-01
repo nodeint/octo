@@ -41,7 +41,8 @@ function InputGroup({
       data-slot="input-group"
       data-group-variant={variant}
       data-group-size={size}
-      data-paint={paint}
+      data-paint={paint.paint}
+      data-bordered={paint.bordered ? '' : undefined}
       role="group"
       className={cn('group input-group state-ring-group', className)}
       {...props}

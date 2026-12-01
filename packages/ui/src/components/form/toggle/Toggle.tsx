@@ -31,6 +31,7 @@ function Toggle({
       {...props}
       data-slot="toggle"
       data-paint={paintName(paint)}
+      data-bordered={paint.bordered ? '' : undefined}
       data-action-size={size}
       data-shape={shape}
       data-fill-icon={fillIcon ? '' : undefined}

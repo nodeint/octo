@@ -25,6 +25,7 @@ function Pane({
       data-slot="pane"
       tone={paint.tone}
       emphasis={paint.emphasis}
+      bordered={paint.bordered || undefined}
       className={cn('pane', className)}
       {...props}
     />

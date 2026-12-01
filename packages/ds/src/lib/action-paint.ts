@@ -4,7 +4,7 @@
  * The CSS sets live in styles/variants/.
  */
 type ActionTone = 'base' | 'primary' | 'destructive'
-type ActionEmphasis = 'solid' | 'soft' | 'outline' | 'ghost' | 'ghost-subtle' | 'link' | 'muted'
+type ActionEmphasis = 'solid' | 'solid-subtle' | 'ghost' | 'ghost-subtle' | 'ghost-muted' | 'link'
 
 type ButtonVariant =
   | 'default'
@@ -15,13 +15,13 @@ type ButtonVariant =
   | 'destructive'
   | 'link'
 type ToggleVariant = 'ghost' | 'outline'
-type ToggleEmphasis = ToggleVariant
+type ToggleEmphasis = 'ghost'
 
 /** The only exposed tone and emphasis pairs. */
 type ButtonAxes =
   | { tone: 'primary', emphasis: 'solid' | 'link' }
-  | { tone: 'base', emphasis: 'soft' | 'outline' | 'ghost' | 'ghost-subtle' | 'muted' }
-  | { tone: 'destructive', emphasis: 'soft' }
+  | { tone: 'base', emphasis: 'solid-subtle' | 'ghost' | 'ghost-subtle' | 'ghost-muted' }
+  | { tone: 'destructive', emphasis: 'solid-subtle' }
 
 type ButtonPaint =
   | { variant?: ButtonVariant, tone?: never, emphasis?: never }
@@ -40,15 +40,17 @@ interface LoosePaint {
 interface ResolvedPaint {
   tone: ActionTone
   emphasis: ActionEmphasis
+  /** Whether the preset draws its border; the paint always carries the border color. */
+  bordered: boolean
 }
 
-const BUTTON_PRESETS: Record<ButtonVariant, ButtonAxes> = {
+const BUTTON_PRESETS: Record<ButtonVariant, ButtonAxes & { bordered?: true }> = {
   default: { tone: 'primary', emphasis: 'solid' },
-  secondary: { tone: 'base', emphasis: 'soft' },
-  outline: { tone: 'base', emphasis: 'outline' },
+  secondary: { tone: 'base', emphasis: 'solid-subtle' },
+  outline: { tone: 'base', emphasis: 'ghost', bordered: true },
   ghost: { tone: 'base', emphasis: 'ghost' },
   muted: { tone: 'base', emphasis: 'ghost-subtle' },
-  destructive: { tone: 'destructive', emphasis: 'soft' },
+  destructive: { tone: 'destructive', emphasis: 'solid-subtle' },
   link: { tone: 'primary', emphasis: 'link' },
 };
 
@@ -58,9 +60,10 @@ function resolveButtonPaint(
   fallback: ButtonVariant,
 ): ResolvedPaint {
   if (tone !== undefined && emphasis !== undefined) {
-    return { tone, emphasis };
+    return { tone, emphasis, bordered: false };
   }
-  return BUTTON_PRESETS[variant ?? fallback];
+  const preset = BUTTON_PRESETS[variant ?? fallback];
+  return { ...preset, bordered: preset.bordered === true };
 }
 
 /** Resolve a toggle preset or emphasis; tone is always base. */
@@ -68,7 +71,7 @@ function resolveTogglePaint(
   { variant, emphasis }: { variant?: ToggleVariant, emphasis?: ToggleEmphasis },
   fallback: ToggleVariant,
 ): ResolvedPaint {
-  return { tone: 'base', emphasis: emphasis ?? variant ?? fallback };
+  return { tone: 'base', emphasis: 'ghost', bordered: emphasis === undefined && (variant ?? fallback) === 'outline' };
 }
 
 /** Apply a forwarder's default preset unless the caller chose a preset or an axis pair. */

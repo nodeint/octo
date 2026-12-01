@@ -44,6 +44,7 @@ function DropdownMenuTrigger({
       nativeButton={nativeButton}
       {...(nativeButton && {
         'data-paint': paintName(paint),
+        'data-bordered': paint.bordered ? '' : undefined,
         'data-action-size': size,
         'data-shape': shape,
       })}

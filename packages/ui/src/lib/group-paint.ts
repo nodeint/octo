@@ -8,15 +8,21 @@ import { FIELD_PAINT, type PaintName } from '@workspace/ds';
 type GroupVariant = 'outline' | 'secondary' | 'ghost'
 type GroupFieldVariant = GroupVariant | 'field'
 
-const GROUP_PRESETS: Record<GroupFieldVariant, PaintName> = {
-  outline: 'base-outline',
-  secondary: 'base-soft',
-  ghost: 'base-ghost',
-  field: FIELD_PAINT,
+interface GroupPaint {
+  readonly paint: PaintName
+  /** The `data-bordered` flag of the group root. */
+  readonly bordered: boolean
+}
+
+const GROUP_PRESETS: Record<GroupFieldVariant, GroupPaint> = {
+  outline: { paint: 'base-ghost', bordered: true },
+  secondary: { paint: 'base-solid-subtle', bordered: false },
+  ghost: { paint: 'base-ghost', bordered: false },
+  field: { paint: FIELD_PAINT, bordered: false },
 };
 
-/** Resolve a group variant preset to the `data-paint` value its root carries. */
-function resolveGroupPaint(variant: GroupFieldVariant): PaintName {
+/** Resolve a group variant preset to the `data-paint` value and `data-bordered` flag its root carries. */
+function resolveGroupPaint(variant: GroupFieldVariant): Readonly<GroupPaint> {
   return GROUP_PRESETS[variant];
 }
 

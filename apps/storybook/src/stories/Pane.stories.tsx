@@ -41,9 +41,28 @@ export const ScrollingBody: Story = {
 export const Painted: Story = {
   parameters: { docs: { description: { story: '`tone` with `emphasis` replace the glass sidebar surface.' } } },
   render: () => (
-    <Pane tone="info" emphasis="soft" style={{ height: '8rem' }}>
-      <Text>A pane painted with the info tone, soft emphasis.</Text>
+    <Pane tone="info" emphasis="solid-subtle" style={{ height: '8rem' }}>
+      <Text>A pane painted with the info tone, solid-subtle emphasis.</Text>
     </Pane>
+  ),
+};
+
+export const Border: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story: 'The default `outline` preset draws a border; `bordered={false}` removes it. A painted pane takes its tone\'s border color with `bordered`.',
+      },
+    },
+  },
+  render: () => (
+    <div style={{ display: 'grid', gap: '1rem' }}>
+      <Pane style={{ height: '5rem' }}><Text>outline preset: bordered</Text></Pane>
+      <Pane bordered={false} style={{ height: '5rem' }}><Text>outline preset, bordered=false: no border</Text></Pane>
+      <Pane tone="info" emphasis="solid-subtle" bordered style={{ height: '5rem' }}>
+        <Text>info solid-subtle, bordered: info border color</Text>
+      </Pane>
+    </div>
   ),
 };
 

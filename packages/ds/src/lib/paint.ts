@@ -3,7 +3,7 @@ import type { SurfaceEmphasis, SurfaceTone } from './surface-paint';
 
 /**
  * Name of a paint: the value of `data-paint`, which picks one block in styles/variants/.
- * The name is `{tone}-{emphasis}` (`base-outline`, `blue-surface`). `field` stands alone: it has one emphasis.
+ * The name is `{tone}-{emphasis}` (`base-ghost`, `blue-surface`). `field` stands alone: it has one emphasis.
  * The type allows every pair; the blocks that exist are the ones in styles/variants/, one file per tone.
  */
 type PaintName = 'field' | `${ActionTone | SurfaceTone}-${ActionEmphasis | SurfaceEmphasis | 'surface'}`;

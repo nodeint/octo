@@ -12,7 +12,7 @@ const SIZES = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl', 'full'] as con
 const SWATCH_TONES = ['blue', 'emerald', 'violet', 'rose', 'orange'] as const;
 
 const TONES = ['base', 'primary', 'destructive', 'success', 'warning', 'info'] as const;
-const EMPHASES = ['solid', 'soft', 'outline', 'ghost', 'ghost-subtle'] as const;
+const EMPHASES = ['solid', 'solid-subtle', 'ghost', 'ghost-subtle', 'ghost-muted'] as const;
 const VARIANTS = [
   'primary',
   'secondary',
@@ -190,7 +190,7 @@ export const Border: Story = {
     docs: {
       description: {
         story:
-          '`bordered` draws every edge; pass one side (`top`, `right`, `bottom` or `left`) to draw only that edge. `borderWidth` takes `0`, `thin` or `thick`; `borderType` takes `solid`, `dashed` or `dotted`. Both apply only to `bordered`: a paint never draws a border by itself, so `outline` without `bordered` has none. A painted box takes the paint\'s border color; an unpainted one takes the base border color.',
+          '`bordered` draws every edge; pass one side (`top`, `right`, `bottom` or `left`) to draw only that edge. `borderWidth` takes `0`, `thin` or `thick`; `borderType` takes `solid`, `dashed` or `dotted`. Both apply only to `bordered`: a paint never draws a border by itself, except the `outline` preset, which carries one; `bordered={false}` removes it. A painted box takes the paint\'s border color; an unpainted one takes the base border color.',
       },
     },
   },
@@ -206,8 +206,9 @@ export const Border: Story = {
       <Sample bordered borderType="dotted" borderWidth="thick" radius="md" label="dotted thick" />
       <Sample bordered="bottom" borderType="dashed" label="bottom dashed" />
       <Sample bordered borderWidth="0" radius="md" label='bordered borderWidth="0"' />
-      <Sample variant="outline" radius="md" label="outline without bordered: no border" />
-      <Sample variant="outline" bordered radius="md" label="outline bordered: paint border color" />
+      <Sample variant="outline" bordered={false} radius="md" label="outline, bordered={false}: border removed" />
+      <Sample variant="outline" radius="md" label="outline: border from the preset" />
+      <Sample tone="blue" emphasis="ghost" bordered radius="md" label="blue ghost bordered: paint border color" />
       <Sample variant="primary" bordered borderWidth="thick" radius="md" label="primary bordered thick" />
     </Stack>
   ),

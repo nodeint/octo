@@ -27,6 +27,7 @@ function Button({
       {...props}
       data-slot="button"
       data-paint={paintName(paint)}
+      data-bordered={paint.bordered ? '' : undefined}
       data-action-size={size}
       data-shape={shape}
       className={cn('action', 'button', className)}

@@ -35,7 +35,8 @@ function ButtonGroup({
       data-slot="button-group"
       data-orientation={orientation}
       data-group-variant={variant}
-      data-paint={paint}
+      data-paint={paint.paint}
+      data-bordered={paint.bordered ? '' : undefined}
       data-group-size={size}
       className={cn('group button-group', className)}
       {...props}

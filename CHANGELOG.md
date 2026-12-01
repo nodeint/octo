@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Separate the border from emphasis (breaking, no alias). Emphasis is now `solid`, `solid-subtle`, `ghost`,
+  `ghost-subtle` and `ghost-muted`: `soft` is renamed `solid-subtle`, `outline` is no longer an emphasis, and `muted`
+  is removed from `ActionEmphasis` (the Button preset `muted` still maps to `ghost-subtle`). Every paint now carries
+  its tone's border color; `variant="outline"` is `ghost` with a border, and `Box` draws a border only through
+  `bordered` (the paint ring is removed; `bordered={false}` removes the border of an `outline` preset).
 - Replace the `--panel-w-*`, `--panel-h-*` and `--box-size-*` tokens with one size scale on two axes, `--box-w-*` and
   `--box-h-*`, from `xs` (8rem) to `4xl` (60rem) (breaking, no alias). Floating, modal, tooltip, empty, menu and
   attachment min-width keep their sizes. The vertical attachment widens from 6 and 7rem to 8rem, and `ScrollArea`

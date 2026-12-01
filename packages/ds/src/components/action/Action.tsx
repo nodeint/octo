@@ -39,6 +39,7 @@ function Action({
   render,
   ...props
 }: ActionProps): React.JSX.Element {
+  const paint = resolveSurfacePaint({ variant, tone, emphasis }, 'primary');
   return useRender({
     defaultTagName: 'button',
     props: mergeProps<'button'>(
@@ -47,7 +48,8 @@ function Action({
     ),
     state: {
       'slot': 'action',
-      'paint': paintName(resolveSurfacePaint({ variant, tone, emphasis }, 'primary')),
+      'paint': paintName(paint),
+      'bordered': paint.bordered || undefined,
       'action-size': size,
       'shape': shape,
     },

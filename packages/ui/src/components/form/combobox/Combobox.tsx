@@ -44,6 +44,7 @@ function ComboboxTrigger({
     <ComboboxPrimitive.Trigger
       data-slot="combobox-trigger"
       data-paint={paintName(paint)}
+      data-bordered={paint.bordered ? '' : undefined}
       data-action-size={size}
       data-shape={shape}
       className={cn('action', 'button', className)}
