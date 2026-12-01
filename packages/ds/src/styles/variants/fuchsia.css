@@ -111,16 +111,6 @@
   --variant-border-color-disabled: var(--fuchsia-border-muted);
 }
 
-[data-paint='fuchsia-text-subtle'] {
-  --variant-ring: var(--fuchsia-strong-bg);
-  --variant-fg: var(--fuchsia-plain-fg-subtle);
-  --variant-fg-hover: var(--fuchsia-plain-fg);
-  --variant-fg-disabled: var(--fuchsia-plain-fg-muted);
-  --variant-border-color: var(--fuchsia-border);
-  --variant-border-color-hover: var(--fuchsia-border-subtle);
-  --variant-border-color-disabled: var(--fuchsia-border-muted);
-}
-
 [data-paint-static='fuchsia-surface'] {
   --variant-bg: var(--fuchsia-surface-bg);
   --variant-fg: var(--fuchsia-surface-fg);

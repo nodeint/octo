@@ -111,16 +111,6 @@
   --variant-border-color-disabled: var(--orange-border-muted);
 }
 
-[data-paint='orange-text-subtle'] {
-  --variant-ring: var(--orange-strong-bg);
-  --variant-fg: var(--orange-plain-fg-subtle);
-  --variant-fg-hover: var(--orange-plain-fg);
-  --variant-fg-disabled: var(--orange-plain-fg-muted);
-  --variant-border-color: var(--orange-border);
-  --variant-border-color-hover: var(--orange-border-subtle);
-  --variant-border-color-disabled: var(--orange-border-muted);
-}
-
 [data-paint-static='orange-surface'] {
   --variant-bg: var(--orange-surface-bg);
   --variant-fg: var(--orange-surface-fg);

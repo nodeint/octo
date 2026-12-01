@@ -194,7 +194,7 @@ An exception applies only while a migration is in progress. A new exception need
 - Paint is one attribute, `data-paint`, whose value names a variant: `{tone}-{emphasis}` (`base-ghost`,
   `blue-surface`), or `field` alone. Tones are `base`, `primary`, `destructive`, `success`, `warning`, `info`, and
   the 21 swatch hues from `theme/swatches.css`. Emphasis is `solid`, `solid-subtle`, `ghost`, `ghost-subtle` and
-  `ghost-muted` for every tone, plus `surface` for every tone except `primary` and `text-subtle`.
+  `ghost-muted` for every tone, plus `surface` for every tone except `primary`.
   A border is not an emphasis: every paint declares `--variant-border-color` (and `-hover`, `-disabled`) from the
   tone's border tokens, and `data-bordered` makes the element show it. `variant="outline"` is `base-ghost` with
   `data-bordered`.

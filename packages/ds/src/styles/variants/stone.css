@@ -111,16 +111,6 @@
   --variant-border-color-disabled: var(--stone-border-muted);
 }
 
-[data-paint='stone-text-subtle'] {
-  --variant-ring: var(--stone-strong-bg);
-  --variant-fg: var(--stone-plain-fg-subtle);
-  --variant-fg-hover: var(--stone-plain-fg);
-  --variant-fg-disabled: var(--stone-plain-fg-muted);
-  --variant-border-color: var(--stone-border);
-  --variant-border-color-hover: var(--stone-border-subtle);
-  --variant-border-color-disabled: var(--stone-border-muted);
-}
-
 [data-paint-static='stone-surface'] {
   --variant-bg: var(--stone-surface-bg);
   --variant-fg: var(--stone-surface-fg);

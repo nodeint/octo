@@ -1,6 +1,4 @@
-import { mergeProps } from '@base-ui/react/merge-props';
-import { useRender } from '@base-ui/react/use-render';
-import { Stack, type StackProps } from '@workspace/ds';
+import { ActionLink, type ActionLinkProps, Stack, type StackProps } from '@workspace/ds';
 import * as React from 'react';
 
 import { cn } from '../../../lib/utils';
@@ -41,26 +39,15 @@ function BreadcrumbItem(props: StackProps): React.JSX.Element {
   );
 }
 
-function BreadcrumbLink({
-  className,
-  render,
-  ...props
-}: useRender.ComponentProps<'a'>): React.JSX.Element {
-  return useRender({
-    defaultTagName: 'a',
-    props: mergeProps<'a'>(
-      {
-        className: cn(className),
-      },
-      props
-    ),
-    render,
-    state: {
-      slot: 'breadcrumb-link',
-      paint: 'base-text-subtle',
-      link: true
-    },
-  });
+function BreadcrumbLink(props: ActionLinkProps): React.JSX.Element {
+  return (
+    <ActionLink
+      data-slot="breadcrumb-link"
+      tone="base"
+      emphasis="ghost-subtle"
+      {...props}
+    />
+  );
 }
 
 function BreadcrumbPage({ className, ...props }: React.ComponentProps<'span'>): React.JSX.Element {
