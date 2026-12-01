@@ -1,0 +1,34 @@
+.separator {
+  --separator-thickness: var(--border-width-thin);
+  --separator-style: solid;
+  --separator-color: var(--border-surface);
+
+  flex-shrink: 0;
+  margin: 0;
+  border: 0 var(--separator-style) var(--separator-color);
+  background: none;
+
+  &[data-thickness='thick'] {
+    --separator-thickness: var(--border-width-thick);
+  }
+
+  &[data-line-style='dashed'] {
+    --separator-style: dashed;
+  }
+
+  &[data-line-style='dotted'] {
+    --separator-style: dotted;
+  }
+
+  &[data-orientation='horizontal'] {
+    width: auto;
+    height: 0;
+    border-block-start-width: var(--separator-thickness);
+  }
+
+  &[data-orientation='vertical'] {
+    width: 0;
+    align-self: stretch;
+    border-inline-start-width: var(--separator-thickness);
+  }
+}

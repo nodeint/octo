@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Move `Separator` from `@workspace/ui` to `@workspace/ds`; `@workspace/ui` still re-exports it. `Separator` also takes `thickness` (`thin`, `thick`) and `lineStyle` (`solid`, `dashed`, `dotted`).
 - Add `autoHide` to `ScrollArea`: `false` keeps the scrollbar visible instead of showing it only on hover or while
   scrolling.
 - Remove `Section` and its parts, `SectionBodyProps`, `SectionBodyWidth`, `SectionFooterProps`, `SectionFooterAlign` and

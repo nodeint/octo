@@ -28,7 +28,6 @@ export * from './components/general/collapsible-toolbar/CollapsibleToolbar';
 export * from './components/general/toolbar/Toolbar';
 export * from './components/layout/collapsible/Collapsible';
 export * from './components/layout/pane/Pane';
-export * from './components/layout/separator/Separator';
 export * from './components/navigation/breadcrumb/Breadcrumb';
 export * from './components/navigation/tabs/Tabs';
 export * from './components/overlay/alert-dialog/AlertDialog';
@@ -90,6 +89,9 @@ export type {
   ScrollAreaOrientation,
   ScrollAreaProps,
   ScrollAreaScrollbar,
+  SeparatorLineStyle,
+  SeparatorProps,
+  SeparatorThickness,
   StackAlign,
   StackOrientation,
   StackProps,
@@ -126,6 +128,7 @@ export {
   PanelScrollArea,
   ScrollArea,
   ScrollBar,
+  Separator,
   Spacer,
   Stack,
   Text,

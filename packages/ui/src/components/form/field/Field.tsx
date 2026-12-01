@@ -1,9 +1,9 @@
 'use client';
 
+import { Separator } from '@workspace/ds';
 import type { ReactNode } from 'react';
 
 import { cn } from '../../../lib/utils';
-import { Separator } from '../../layout/separator/Separator';
 import { Label } from '../../typography/label/Label';
 
 type FieldOrientation = 'vertical' | 'horizontal' | 'responsive'

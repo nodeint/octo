@@ -8,5 +8,6 @@ export * from './components/header/Header';
 export * from './components/media/Media';
 export * from './components/panel/Panel';
 export * from './components/scroll-area/ScrollArea';
+export * from './components/separator/Separator';
 export * from './components/stack/Stack';
 export * from './components/text/Text';

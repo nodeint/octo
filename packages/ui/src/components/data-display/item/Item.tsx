@@ -1,10 +1,9 @@
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
-import type { PaintName } from '@workspace/ds';
+import { type PaintName, Separator } from '@workspace/ds';
 import * as React from 'react';
 
 import { cn } from '../../../lib/utils';
-import { Separator } from '../../layout/separator/Separator';
 
 type ItemVariant = 'default' | 'outline' | 'secondary'
 type ItemSize = 'md' | 'sm' | 'xs'
