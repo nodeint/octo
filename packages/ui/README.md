@@ -194,7 +194,7 @@ An exception applies only while a migration is in progress. A new exception need
 - Paint is one attribute, `data-paint`, whose value names a variant: `{tone}-{emphasis}` (`base-ghost`,
   `blue-surface`), or `field` alone. Tones are `base`, `primary`, `destructive`, `success`, `warning`, `info`, and
   the 21 swatch hues from `theme/swatches.css`. Emphasis is `solid`, `solid-subtle`, `ghost`, `ghost-subtle` and
-  `ghost-muted` for every tone, plus `surface` for every tone except `primary`, `text-subtle` and `link`.
+  `ghost-muted` for every tone, plus `surface` for every tone except `primary` and `text-subtle`.
   A border is not an emphasis: every paint declares `--variant-border-color` (and `-hover`, `-disabled`) from the
   tone's border tokens, and `data-bordered` makes the element show it. `variant="outline"` is `base-ghost` with
   `data-bordered`.
@@ -204,7 +204,7 @@ An exception applies only while a migration is in progress. A new exception need
   name exactly (`[data-paint='blue-ghost']`) and declares every `--variant-*` slot itself from the color tokens;
   there is no shared role layer. `paint.css` holds the slots every variant shares: focus, invalid, disabled text,
   placeholder. A selector outside `variants/` that depends on a variant lists it by exact name
-  (`Button.css`: `destructive-solid-subtle`, `primary-link`); update that list when a variant is added.
+  (`Button.css`: `destructive-solid-subtle`); update that list when a variant is added.
   `pnpm lint:paint` fails when blocks of one emphasis declare different slot sets.
   To add a color, copy a tone file, rename the blocks, and import it in `styles/index.css`.
   `Alert` is not an action: it sets `data-paint` to `{variant}-surface`, a static callout.
@@ -212,7 +212,7 @@ An exception applies only while a migration is in progress. A new exception need
   `--field-*` now holds only size slots. `--group-field-*` still overrides paint inside a group.
   Recipes and components read `--variant-*` and never name a tone.
   `Button` and its forwarders keep `variant` as a preset for one approved pair; a caller passes `variant`,
-  or `tone` with `emphasis`, never both. Only the six mapped pairs are exposed (`lib/action-paint.ts`).
+  or `tone` with `emphasis`, never both. Only the five mapped pairs are exposed (`lib/action-paint.ts`).
   `Toggle` and `ToolbarToggle` take `variant` (`ghost` or `outline`) or `emphasis` (`ghost`) alone;
   their tone is fixed to `base`.
 - Put an appearance axis in its own file under `src/styles/appearance/`. The appearance layer sits above components,

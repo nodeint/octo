@@ -6,6 +6,7 @@
  */
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
+  ActionLink,
   Box,
   Button,
   Collapsible,
@@ -82,7 +83,7 @@ export const Basic: Story = {
       <CollapsibleContent>
         <Stack p="md" align='start'>
           <Text>This panel can be expanded or collapsed to reveal additional content.</Text>
-          <Button variant='link'>Learn More</Button>
+          <ActionLink href="#">Learn More</ActionLink>
         </Stack>
       </CollapsibleContent>
     </Collapsible>
@@ -144,10 +145,10 @@ const FILE_TREE: FileTreeItem[] = [
 function FileTreeNode({ item }: { item: FileTreeItem }): React.JSX.Element {
   if (!('items' in item)) {
     return (
-      <Button variant="link" size="sm" style={{ justifyContent: 'flex-start' }}>
+      <ActionLink href="#" underline="none">
         <Icon name="file" />
         {item.name}
-      </Button>
+      </ActionLink>
     );
   }
   return (

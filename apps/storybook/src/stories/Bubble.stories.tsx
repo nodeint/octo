@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { BubbleAlign, BubbleVariant } from '@workspace/ui';
 import {
+  ActionLink,
   Bubble,
   BubbleContent,
   BubbleGroup,
-  Button,
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
@@ -212,7 +212,7 @@ export const ShowMore: Story = {
                 <div key={line}>{line}</div>
               ))}
             </CollapsibleContent>
-            <CollapsibleTrigger render={<Button variant="link" size="sm" />}>
+            <CollapsibleTrigger render={<ActionLink render={<button type="button" />} />}>
               Show more
               <Icon name="chevron-down" />
             </CollapsibleTrigger>

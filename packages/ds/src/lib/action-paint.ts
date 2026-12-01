@@ -4,7 +4,7 @@
  * The CSS sets live in styles/variants/.
  */
 type ActionTone = 'base' | 'primary' | 'destructive'
-type ActionEmphasis = 'solid' | 'solid-subtle' | 'ghost' | 'ghost-subtle' | 'ghost-muted' | 'link'
+type ActionEmphasis = 'solid' | 'solid-subtle' | 'ghost' | 'ghost-subtle' | 'ghost-muted'
 
 type ButtonVariant =
   | 'default'
@@ -13,13 +13,12 @@ type ButtonVariant =
   | 'ghost'
   | 'muted'
   | 'destructive'
-  | 'link'
 type ToggleVariant = 'ghost' | 'outline'
 type ToggleEmphasis = 'ghost'
 
 /** The only exposed tone and emphasis pairs. */
 type ButtonAxes =
-  | { tone: 'primary', emphasis: 'solid' | 'link' }
+  | { tone: 'primary', emphasis: 'solid' }
   | { tone: 'base', emphasis: 'solid-subtle' | 'ghost' | 'ghost-subtle' | 'ghost-muted' }
   | { tone: 'destructive', emphasis: 'solid-subtle' }
 
@@ -51,7 +50,6 @@ const BUTTON_PRESETS: Record<ButtonVariant, ButtonAxes & { bordered?: true }> = 
   ghost: { tone: 'base', emphasis: 'ghost' },
   muted: { tone: 'base', emphasis: 'ghost-subtle' },
   destructive: { tone: 'destructive', emphasis: 'solid-subtle' },
-  link: { tone: 'primary', emphasis: 'link' },
 };
 
 /** Resolve a button preset or axis pair; `fallback` is the component's default preset. */

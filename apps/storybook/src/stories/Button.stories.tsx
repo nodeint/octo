@@ -26,7 +26,6 @@ const VARIANTS = [
   'ghost',
   'muted',
   'destructive',
-  'link',
 ] as const satisfies readonly ButtonVariant[];
 
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const satisfies readonly ButtonSize[];
@@ -112,10 +111,6 @@ export const Ghost: Story = {
 
 export const Destructive: Story = {
   args: { variant: 'destructive', children: 'Destructive' },
-};
-
-export const Link: Story = {
-  args: { variant: 'link', children: 'Link' },
 };
 
 export const IconOnly: Story = {
