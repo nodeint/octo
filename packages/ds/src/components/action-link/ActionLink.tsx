@@ -1,8 +1,7 @@
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 
-import { paintName } from '../../lib/paint';
-import type { SurfaceTone } from '../../lib/surface-paint';
+import { paintName, type SurfaceTone } from '../../lib/paint';
 
 type ActionLinkUnderline = 'none' | 'hover' | 'always';
 type ActionLinkEmphasis = 'ghost' | 'ghost-subtle';

@@ -1,8 +1,7 @@
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 
-import { paintName } from '../../lib/paint';
-import { resolveSurfacePaint, type SurfacePaint } from '../../lib/surface-paint';
+import { paintName, resolveSurfacePaint, type SurfacePaint } from '../../lib/paint';
 import { cn } from '../../lib/utils';
 
 /** A corner step; `0` squares the corner, including one that `radius` or a side would round. */

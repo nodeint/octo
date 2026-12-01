@@ -198,8 +198,8 @@ An exception applies only while a migration is in progress. A new exception need
   A border is not an emphasis: every paint declares `--variant-border-color` (and `-hover`, `-disabled`) from the
   tone's border tokens, and `data-bordered` makes the element show it. `variant="outline"` is `base-ghost` with
   `data-bordered`.
-  `lib/paint.ts` (`paintName`) joins the pair; `lib/action-paint.ts`, `surface-paint.ts` and `group-paint.ts`
-  resolve it from the public props.
+  `ds/src/lib/paint.ts` joins the pair (`paintName`) and resolves it from the public props
+  (`resolveButtonPaint`, `resolveSurfacePaint`); `lib/group-paint.ts` does the same for groups.
   Each tone has one file in `styles/variants/` (`blue.css`, `base.css`, ...). Each block there matches one
   name exactly (`[data-paint='blue-ghost']`) and declares every `--variant-*` slot itself from the color tokens;
   there is no shared role layer. `paint.css` holds the slots every variant shares: focus, invalid, disabled text,
@@ -212,7 +212,7 @@ An exception applies only while a migration is in progress. A new exception need
   `--field-*` now holds only size slots. `--group-field-*` still overrides paint inside a group.
   Recipes and components read `--variant-*` and never name a tone.
   `Button` and its forwarders keep `variant` as a preset for one approved pair; a caller passes `variant`,
-  or `tone` with `emphasis`, never both. Only the five mapped pairs are exposed (`lib/action-paint.ts`).
+  or `tone` with `emphasis`, never both. Only the five mapped pairs are exposed (`ds/src/lib/paint.ts`).
   `Toggle` and `ToolbarToggle` take `variant` (`ghost` or `outline`) or `emphasis` (`ghost`) alone;
   their tone is fixed to `base`.
 - Put an appearance axis in its own file under `src/styles/appearance/`. The appearance layer sits above components,
