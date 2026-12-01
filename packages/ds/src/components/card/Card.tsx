@@ -8,7 +8,7 @@ import {
   HeaderTitle,
 } from '../header/Header';
 import type { MediaProps } from '../media/Media';
-import { Panel, PanelBody, PanelFooter, PanelHeader, PanelMedia, PanelMediaAction } from '../panel/Panel';
+import { Panel, PanelBody, PanelFigure, PanelFigureAction,PanelFooter, PanelHeader } from '../panel/Panel';
 
 type CardSize = 'md' | 'sm'
 
@@ -27,7 +27,7 @@ function Card({
       data-size={size}
       size={size}
       transition
-      mediaBleed
+      figureBleed
       revealScope
       data-box-surface="card"
       data-box-bordered="all"
@@ -99,7 +99,7 @@ function CardDescription({ className, ...props }: React.ComponentProps<'div'>): 
 
 function CardMedia({ className, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
   return (
-    <PanelMedia
+    <PanelFigure
       data-slot="card-media"
       className={className}
       {...props}
@@ -109,7 +109,7 @@ function CardMedia({ className, ...props }: React.ComponentProps<'div'>): React.
 
 function CardMediaAction({ className, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
   return (
-    <PanelMediaAction
+    <PanelFigureAction
       data-slot="card-media-action"
       className={className}
       {...props}
@@ -127,7 +127,7 @@ function CardContent({ className, ...props }: React.ComponentProps<'div'>): Reac
   );
 }
 
-function CardFooter({ className, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
+function CardFooter({ className, ...props }: React.ComponentProps<typeof PanelFooter>): React.JSX.Element {
   return (
     <PanelFooter
       data-slot="card-footer"

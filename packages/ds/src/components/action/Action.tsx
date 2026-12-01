@@ -1,6 +1,7 @@
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 
+import type { FlexItem } from '../../lib/flex';
 import { paintName, resolveSurfacePaint, type SurfacePaint } from '../../lib/paint';
 import { cn } from '../../lib/utils';
 
@@ -15,6 +16,8 @@ type ActionProps = useRender.ComponentProps<'button'> & SurfacePaint & {
   size?: ActionSize;
   /** `icon` is a square of the control height; it needs an `aria-label`. Default `default`. */
   shape?: ActionShape;
+  /** The flex item sizing of the action inside a flex container. */
+  flex?: FlexItem;
 };
 
 /**
@@ -34,6 +37,7 @@ function Action({
   emphasis,
   size = 'md',
   shape = 'default',
+  flex,
   className,
   render,
   ...props
@@ -51,6 +55,7 @@ function Action({
       'bordered': paint.bordered || undefined,
       'action-size': size,
       'shape': shape,
+      'flex': flex,
     },
     render,
   });

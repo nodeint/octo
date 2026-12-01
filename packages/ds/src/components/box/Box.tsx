@@ -1,6 +1,7 @@
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 
+import type { FlexItem } from '../../lib/flex';
 import { paintName, resolveSurfacePaint, type SurfacePaint } from '../../lib/paint';
 import { cn } from '../../lib/utils';
 
@@ -83,6 +84,8 @@ type BoxBaseProps = useRender.ComponentProps<'div'> & BoxPaint & {
   /** The background token. Also sets `--surface` for descendants. */
   /** The elevation step; `none` clears an inherited elevation. */
   shadow?: BoxShadow;
+  /** The flex item sizing of the box inside a flex container. */
+  flex?: FlexItem;
   /** The space between children. Takes effect on a flex or grid box, such as Stack and Grid. */
   gap?: BoxGap;
   /**
@@ -133,6 +136,7 @@ function Box({
   radiusBottomStart,
   radiusBottomEnd,
   shadow,
+  flex,
   gap,
   p,
   px,
@@ -176,6 +180,7 @@ function Box({
       'box-radius-bottom-start': radiusBottomStart,
       'box-radius-bottom-end': radiusBottomEnd,
       'box-shadow': shadow,
+      'flex': flex,
       'box-gap': gap,
       'box-p': p,
       'box-px': px,

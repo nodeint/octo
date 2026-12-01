@@ -94,10 +94,8 @@ export const Demo: Story = {
         </Stack>
       </CardContent>
       <CardFooter>
-        <Stack gap="sm">
-          <Action>Login</Action>
-          <Action variant="outline">Login with Google</Action>
-        </Stack>
+        <Action flex="1">Login</Action>
+        <Action flex="1" variant="outline">Login with Google</Action>
       </CardFooter>
     </Card>
   ),
@@ -149,38 +147,10 @@ export const Small: Story = {
           ))}
         </Stack>
       </CardContent>
-      <CardFooter>
-        <Flex direction='column'>
-          <Action size="sm">Set up scheduled reports</Action>
-          <Action variant="outline" size="sm">See what&apos;s new</Action>
-        </Flex>
+      <CardFooter orientation='vertical'>
+        <Action size="sm">Set up scheduled reports</Action>
+        <Action variant="outline" size="sm">See what&apos;s new</Action>
       </CardFooter>
-    </Card>
-  ),
-};
-
-export const HeaderOnly: Story = {
-  render: (args) => (
-    <Card {...args}>
-      <CardHeader>
-        <CardHeaderContent>
-          <CardTitle>Notifications</CardTitle>
-          <CardDescription>Choose what you want to be notified about.</CardDescription>
-        </CardHeaderContent>
-        <CardHeaderAction>
-          <Action size="xs" variant="secondary">New</Action>
-        </CardHeaderAction>
-      </CardHeader>
-    </Card>
-  ),
-};
-
-export const ContentOnly: Story = {
-  render: (args) => (
-    <Card {...args}>
-      <CardContent>
-        <p>A card with only content and no header or footer.</p>
-      </CardContent>
     </Card>
   ),
 };
@@ -207,7 +177,7 @@ export const WithFooterActions: Story = {
   ),
 };
 
-const COVER = 'linear-gradient(135deg, var(--primary-strong) 0%, var(--muted) 100%)';
+const COVER = 'linear-gradient(135deg, var(--primary-strong-bg) 0%, var(--muted) 100%)';
 
 export const WithMedia: Story = {
   render: (args) => (

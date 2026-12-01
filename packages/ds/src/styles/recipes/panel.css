@@ -1,16 +1,16 @@
 /*
- * Panel: the flex column with an inset and a gap that card, dialog, alert dialog and drawer share, plus the
- * footer band that bleeds past the inset. A component adds the classes and picks a size.
+ * Panel: the flex column with an inset that card, dialog, alert dialog and drawer share, plus the
+ * header and footer bands that bleed past the inset. Parts do not use a gap: a bordered or filled header and footer pad
+ * themselves, and the body and scroll area pad their own block axis with --panel-gap. A component adds the classes and picks a size.
  *
  * Input tokens a component may set on its own root:
  *   --panel-padding       replaces the shell padding (default: the inset), for a re-padded panel
- *   --panel-stack-gap     replaces the gap between parts (default: --panel-gap)
  *
- * Parts: panel-header, panel-footer, panel-scroll-area, panel-media and panel-media-action (inside panel-media). Every .panel sets the body type.
+ * Parts: panel-header (data-panel-header-bordered draws its rule, data-panel-header-filled its fill), panel-footer (data-panel-footer-bordered draws its rule, data-panel-footer-filled its fill), panel-scroll-area, panel-figure and panel-figure-action (inside panel-figure). Every .panel sets the body type.
  *
  * Opt-in hooks a component may set on its own root:
  *   data-panel-transition      transitions color, background-color, border-color and box-shadow
- *   data-panel-media-bleed     direct panel-media children bleed to the edge (first/last also take the corners)
+ *   data-panel-figure-bleed     direct panel-figure children bleed to the edge; data-panel-figure-placement leading|trailing moves it to the start or end of the content
  *   data-panel-reveal-scope    hovering or focusing inside it reveals a data-reveal='hover-keep-pressed' media action
  *
  * Size set: data-panel-size picks --panel-inset, --panel-gap and --panel-radius (one scale for every panel). Without the attribute a panel is md.
@@ -25,13 +25,12 @@
 .panel {
   --inset: var(--panel-inset);
   /* Initialized on every panel: custom properties inherit, so a panel override must not reach a nested panel. */
-  --panel-stack-gap: var(--panel-gap);
   --panel-padding: var(--inset);
   --panel-inset: var(--inset-md);
   --panel-gap: var(--gap-md);
   --panel-radius: var(--radius-surface-md);
 
-  /* Shell: parts stack with the gap, and --inset tells bleed regions how far to reach. */
+  /* Shell: parts stack without a gap, and --inset tells bleed regions how far to reach. */
   display: flex;
   flex-direction: column;
   padding: var(--panel-padding);
@@ -41,7 +40,6 @@
   overflow: hidden;
   border-radius: var(--panel-radius);
   color: var(--variant-fg);
-  gap: var(--panel-stack-gap);
 
   &[data-panel-transition] {
     transition-property: color, background-color, border-color, box-shadow;
@@ -68,72 +66,152 @@
   }
 }
 
-/* Footer band: top rule on the muted fill, bleeds to the bottom and sides, pads itself. */
+/* Footer band: with data-panel-footer-bordered or -filled it bleeds to the bottom and sides and pads itself. */
 .panel-footer {
   display: flex;
-  margin-inline: calc(var(--inset) * -1);
-  margin-block-end: calc(var(--inset) * -1);
-  padding: var(--panel-inset);
-  border-top: var(--border-width-thin) solid var(--border-surface);
-  border-bottom-left-radius: var(--panel-radius);
-  border-bottom-right-radius: var(--panel-radius);
-  background-color: var(--muted);
-}
 
-/* Header band: a header with the `border-b` class bleeds to the top and sides and pads itself. */
-.panel-header {
-  &.border-b {
+  &:is([data-panel-footer-bordered], [data-panel-footer-filled]) {
     margin-inline: calc(var(--inset) * -1);
-    margin-block-start: calc(var(--inset) * -1);
+    margin-block-end: calc(var(--inset) * -1);
     padding: var(--panel-inset);
-    border-bottom: var(--border-width-thin) solid var(--border-surface);
+    border-bottom-left-radius: var(--panel-radius);
+    border-bottom-right-radius: var(--panel-radius);
+  }
+
+  &[data-panel-footer-bordered] {
+    border-top: var(--border-width-thin) solid var(--border-surface);
+  }
+
+  &[data-panel-footer-filled] {
+    background-color: var(--muted);
   }
 }
 
-.panel-media {
+/* Header band: a header with data-panel-header-bordered or -filled bleeds to the top and sides and pads itself. */
+.panel-header {
+  &:is([data-panel-header-bordered], [data-panel-header-filled]) {
+    margin-inline: calc(var(--inset) * -1);
+    margin-block-start: calc(var(--inset) * -1);
+    padding: var(--panel-inset);
+  }
+
+  &[data-panel-header-bordered] {
+    border-bottom: var(--border-width-thin) solid var(--border-surface);
+  }
+
+  &[data-panel-header-filled] {
+    background-color: var(--muted);
+  }
+}
+
+.panel-figure {
   position: relative;
 
-  & > .panel-media-action {
+  & > .panel-figure-action {
     position: absolute;
     top: var(--panel-inset);
     inset-inline-end: var(--panel-inset);
   }
 }
 
-/* Media bleed: only under a root with the hook, a direct panel-media reaches the sides; first and last also the ends. */
-[data-panel-media-bleed] {
-  & > .panel-media {
+/*
+ * Figure bleed: only under a root with the hook, a direct panel-figure reaches the sides.
+ * data-panel-figure-placement moves the figure to an end of the content with `order` and picks the edge it reaches:
+ *   leading   first in the panel, takes the top edge and corners
+ *   trailing  last of the content, takes the bottom edge and corners; a footer stays below it, so with a footer
+ *             the figure reaches the sides only and the footer takes the bottom edge and sits flush against it
+ * Without a placement the figure stays where it is in the source; the first child takes the top, the last the bottom.
+ */
+[data-panel-figure-bleed] {
+  & > .panel-figure {
     margin-inline: calc(var(--inset) * -1);
   }
 
-  & > .panel-media:first-child {
+  & > .panel-figure[data-panel-figure-placement='leading'],
+  & > .panel-figure:not([data-panel-figure-placement]):first-child {
     margin-block-start: calc(var(--inset) * -1);
     border-top-left-radius: var(--panel-radius);
     border-top-right-radius: var(--panel-radius);
   }
 
-  & > .panel-media:last-child {
+  & > .panel-figure:not([data-panel-figure-placement]):last-child,
+  &:not(:has(> .panel-footer)) > .panel-figure[data-panel-figure-placement='trailing'] {
     margin-block-end: calc(var(--inset) * -1);
     border-bottom-left-radius: var(--panel-radius);
     border-bottom-right-radius: var(--panel-radius);
   }
 }
 
+.panel-figure {
+  &[data-panel-figure-placement='leading'] {
+    order: -1;
+  }
+
+  &[data-panel-figure-placement='trailing'] {
+    order: 1;
+  }
+}
+
+/*
+ * Figure neighbours: with no gap, a plain header or footer (not a bordered or filled band) pads itself on the side
+ * that touches a figure. A leading figure (or an unplaced one before it) sits above the header; a trailing figure
+ * (or an unplaced one after it) sits below it. A header band touching a leading figure stops bleeding to the top,
+ * or it would overlap the figure. A plain header directly above a footer pads its end the same way.
+ */
+.panel {
+  &:has(> .panel-figure[data-panel-figure-placement='leading']) > .panel-header,
+  & > .panel-figure:not([data-panel-figure-placement]) + .panel-header {
+    &:not([data-panel-header-bordered], [data-panel-header-filled]) {
+      padding-block-start: var(--panel-gap);
+    }
+
+    &:is([data-panel-header-bordered], [data-panel-header-filled]) {
+      margin-block-start: 0;
+    }
+  }
+
+  &:has(> .panel-figure[data-panel-figure-placement='trailing']) > .panel-header:not([data-panel-header-bordered], [data-panel-header-filled]),
+  & > .panel-header:not([data-panel-header-bordered], [data-panel-header-filled]):has(+ .panel-figure:not([data-panel-figure-placement])) {
+    padding-block-end: var(--panel-gap);
+  }
+
+  /* A plain header directly above a footer: the footer band bleeds to its rule, so the header pads its own end. */
+  & > .panel-header:not([data-panel-header-bordered], [data-panel-header-filled]):has(+ .panel-footer) {
+    padding-block-end: var(--panel-gap);
+  }
+
+  &:has(> .panel-figure[data-panel-figure-placement='trailing']) > .panel-footer:not([data-panel-footer-bordered], [data-panel-footer-filled]),
+  & > .panel-figure:not([data-panel-figure-placement]) + .panel-footer:not([data-panel-footer-bordered], [data-panel-footer-filled]) {
+    padding-block-start: var(--panel-gap);
+  }
+}
+
+/* The footer is the floor of the panel: it sits below a trailing figure, whatever its place in the source. */
+.panel-footer {
+  order: 2;
+}
+
 /*
  * Scroll region: bleeds to the sides (data-box-bleed='x') so the scrollbar sits on the panel edge. ScrollArea is
  * width: 100%, which a negative margin would only shift; auto lets the flex column stretch it to the edges.
- * The content is padded with the inset again.
+ * The content is padded with the inset again on x and the gap on y.
  */
+/* The body and the scroll content pad the block axis by default, where a gap used to space the parts. */
+.panel-body {
+  padding-block: var(--panel-gap);
+}
+
 .panel-scroll-area {
   width: auto;
 
   & > .scroll-area-viewport > * {
     padding-inline: var(--inset);
+    padding-block: var(--panel-gap);
   }
 }
 
 /* Hover reveal that keeps a pressed child (a set favorite) visible. */
-.panel-media-action[data-reveal='hover-keep-pressed'] {
+.panel-figure-action[data-reveal='hover-keep-pressed'] {
   & > :not([aria-pressed='true']) {
     pointer-events: none;
     opacity: 0;

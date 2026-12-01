@@ -2,7 +2,7 @@
  * Header: the strip of media, content and actions at the top of a section or card, and the title and description
  * type it owns. A component adds the classes and may set the input tokens on its own root or any ancestor.
  *   header               the strip: a wrapping row; a header holding a fill media puts it on its own line
- *   header-media         the leading media (a Media); it never shrinks
+ *   header-media         the leading media (a Media); it never shrinks. data-header-media-placement='top' puts it on its own line
  *   header-content       the text column; takes the free space
  *   header-actions       the trailing actions
  *   header-title         the title
@@ -54,6 +54,14 @@
 .header-media {
   flex-shrink: 0;
   align-self: flex-start;
+
+  /*
+   * Top placement: the margin fills the rest of the line, so the media keeps its size and the content wraps below it.
+   * A fill media already takes the whole line (width 100%), so the margin is zero.
+   */
+  &[data-header-media-placement='top'] {
+    margin-inline-end: calc(100% - var(--media-width, var(--media-size, 0px)));
+  }
 }
 
 .header-content {

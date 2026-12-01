@@ -3,10 +3,14 @@ import { useRender } from '@base-ui/react/use-render';
 import * as React from 'react';
 
 import { cn } from '../../lib/utils';
-import type { HeaderProps } from '../header/Header';
-import { Header } from '../header/Header';
+import type { BoxProps } from '../box/Box';
+import { Box } from '../box/Box';
+import type { HeaderMediaProps, HeaderProps } from '../header/Header';
+import { Header, HeaderMedia } from '../header/Header';
 import type { ScrollAreaProps } from '../scroll-area/ScrollArea';
 import { ScrollArea } from '../scroll-area/ScrollArea';
+import type { StackProps } from '../stack/Stack';
+import { Stack } from '../stack/Stack';
 
 /** One scale for every panel: inset, gap and corner radius (`recipes/panel.css`). */
 type PanelSize = 'xs' | 'sm' | 'md' | 'lg';
@@ -18,16 +22,16 @@ type PanelProps = useRender.ComponentProps<'div'> & {
   size?: PanelSize;
   /** Transitions color, background, border and shadow. */
   transition?: boolean;
-  /** Direct `PanelMedia` children bleed to the edge; the first and last also take the corners. */
-  mediaBleed?: boolean;
-  /** Hovering or focusing inside reveals a `data-reveal="hover-keep-pressed"` `PanelMediaAction`. */
+  /** Direct `PanelFigure` children bleed to the sides; a `placement` or the first and last child also take an end. */
+  figureBleed?: boolean;
+  /** Hovering or focusing inside reveals a `data-reveal="hover-keep-pressed"` `PanelFigureAction`. */
   revealScope?: boolean;
 };
 
 function Panel({
   size = 'md',
   transition,
-  mediaBleed,
+  figureBleed,
   revealScope,
   className,
   render,
@@ -42,7 +46,7 @@ function Panel({
     state: {
       'panel-size': size,
       'panel-transition': transition,
-      'panel-media-bleed': mediaBleed,
+      'panel-figure-bleed': figureBleed,
       'panel-reveal-scope': revealScope,
     },
     render,
@@ -50,26 +54,38 @@ function Panel({
   return <PanelSizeContext.Provider value={size}>{element}</PanelSizeContext.Provider>;
 }
 
-/** A header whose type set follows the panel size. With the `border-b` class it bleeds to the top and sides. */
-function PanelHeader({ className, ...props }: HeaderProps): React.JSX.Element {
+type PanelHeaderMediaProps = HeaderMediaProps;
+
+type PanelHeaderProps = HeaderProps & {
+  /** Draws the bottom rule and bleeds the header to the top and sides. Off by default. */
+  bordered?: boolean;
+  /** Paints the muted fill and bleeds the header to the top and sides. Off by default. */
+  filled?: boolean;
+};
+
+/** A header whose type set follows the panel size. With `bordered` or `filled` it bleeds to the top and sides. */
+function PanelHeader({ bordered, filled, className, ...props }: PanelHeaderProps): React.JSX.Element {
   const size = React.useContext(PanelSizeContext);
   return (
     <Header
       size={size === 'md' || size === 'lg' ? 'md' : 'sm'}
       data-slot="panel-header"
+      data-panel-header-bordered={bordered ? '' : undefined}
+      data-panel-header-filled={filled ? '' : undefined}
       className={cn('panel-header', className)}
       {...props}
     />
   );
 }
 
-/** The content region between header and footer. It adds no layout: the panel gap spaces it from its siblings. */
-function PanelBody({ className, render, ...props }: useRender.ComponentProps<'div'>): React.JSX.Element {
-  return useRender({
-    defaultTagName: 'div',
-    props: { 'data-slot': 'panel-body', ...props, className },
-    render,
-  });
+/** The header media. It adds no panel styling: `Header` owns the layout, so a `fill` size puts it above the title. */
+function PanelHeaderMedia(props: PanelHeaderMediaProps): React.JSX.Element {
+  return <HeaderMedia data-slot="panel-header-media" {...props} />;
+}
+
+/** A `Box` for the content between header and footer. It pads its block axis with the panel gap. */
+function PanelBody({ className, ...props }: BoxProps): React.JSX.Element {
+  return <Box data-slot="panel-body" className={cn('panel-body', className)} {...props} />;
 }
 
 type PanelScrollAreaProps = ScrollAreaProps;
@@ -89,36 +105,83 @@ function PanelScrollArea({ className, ...props }: PanelScrollAreaProps): React.J
   );
 }
 
-function PanelMedia({ className, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
+/**
+ * Where a figure sits in the content, whatever its place in the source. `leading` is first. `trailing` is last but
+ * stays above a `PanelFooter`, which is always the floor of the panel.
+ */
+type PanelFigurePlacement = 'leading' | 'trailing';
+
+type PanelFigureProps = React.ComponentProps<'div'> & {
+  /**
+   * Moves the figure to the start or end of the content and, with `figureBleed`, takes that edge and its corners.
+   * A trailing figure reaches the bottom edge only when there is no footer.
+   * Without a placement the figure stays in source order.
+   */
+  placement?: PanelFigurePlacement;
+};
+
+function PanelFigure({ placement, className, ...props }: PanelFigureProps): React.JSX.Element {
   return (
     <div
-      data-slot="panel-media"
-      className={cn('panel-media', className)}
+      data-slot="panel-figure"
+      data-panel-figure-placement={placement}
+      className={cn('panel-figure', className)}
       {...props}
     />
   );
 }
 
-function PanelMediaAction({ className, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
+function PanelFigureAction({ className, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
   return (
     <div
-      data-slot="panel-media-action"
-      className={cn('panel-media-action', className)}
+      data-slot="panel-figure-action"
+      className={cn('panel-figure-action', className)}
       {...props}
     />
   );
 }
 
-/** The muted band that bleeds past the inset to the bottom and sides. */
-function PanelFooter({ className, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
+type PanelFooterProps = StackProps & {
+  /** Draws the top rule. Defaults to `true`. */
+  bordered?: boolean;
+  /** Paints the muted fill. Defaults to `true`. */
+  filled?: boolean;
+};
+
+/**
+ * A horizontal `Stack` band that bleeds past the inset to the bottom and sides. It has a rule and a muted fill
+ * unless turned off.
+ */
+function PanelFooter({ bordered = true, filled = true, className, ...props }: PanelFooterProps): React.JSX.Element {
   return (
-    <div
+    <Stack
+      orientation="horizontal"
       data-slot="panel-footer"
+      data-panel-footer-bordered={bordered ? '' : undefined}
+      data-panel-footer-filled={filled ? '' : undefined}
       className={cn('panel-footer', className)}
       {...props}
     />
   );
 }
 
-export { Panel, PanelBody, PanelFooter, PanelHeader, PanelMedia, PanelMediaAction,PanelScrollArea };
-export type { PanelProps, PanelScrollAreaProps, PanelSize };
+export {
+  Panel,
+  PanelBody,
+  PanelFigure,
+  PanelFigureAction,
+  PanelFooter,
+  PanelHeader,
+  PanelHeaderMedia,
+  PanelScrollArea,
+};
+export type {
+  PanelFigurePlacement,
+  PanelFigureProps,
+  PanelFooterProps,
+  PanelHeaderMediaProps,
+  PanelHeaderProps,
+  PanelProps,
+  PanelScrollAreaProps,
+  PanelSize,
+};

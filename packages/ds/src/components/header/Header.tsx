@@ -12,7 +12,12 @@ type HeaderProps = React.ComponentProps<'div'> & {
   size?: HeaderSize;
 };
 
-type HeaderMediaProps = MediaProps;
+/** `start` sits beside the content. `top` takes its own line above it and keeps its size. */
+type HeaderMediaPlacement = 'start' | 'top';
+
+type HeaderMediaProps = MediaProps & {
+  placement?: HeaderMediaPlacement;
+};
 type HeaderContentProps = React.ComponentProps<'div'>;
 type HeaderActionProps = React.ComponentProps<'div'>;
 type HeaderTitleProps = useRender.ComponentProps<'div'>;
@@ -29,10 +34,11 @@ function Header({ className, size = 'md', ...props }: HeaderProps): React.JSX.El
   );
 }
 
-function HeaderMedia({ className, ...props }: HeaderMediaProps): React.JSX.Element {
+function HeaderMedia({ placement = 'start', className, ...props }: HeaderMediaProps): React.JSX.Element {
   return (
     <Media
       data-slot="header-media"
+      data-header-media-placement={placement === 'top' ? 'top' : undefined}
       className={cn('header-media', className)}
       {...props}
     />
@@ -80,6 +86,7 @@ export type {
   HeaderActionProps,
   HeaderContentProps,
   HeaderDescriptionProps,
+  HeaderMediaPlacement,
   HeaderMediaProps,
   HeaderProps,
   HeaderSize,
