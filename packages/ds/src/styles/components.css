@@ -98,6 +98,22 @@
   /* Attachment: vertical width */
   --attachment-vertical-width: var(--box-w-xs);
   --attachment-vertical-content-width: var(--box-w-xs); /* a theme can widen the content case */
+
+  /* Field: the paint of a text field (input, textarea, select and combobox trigger); read by field-control.css */
+  --field-bg: var(--card);
+  --field-bg-hover: var(--card);
+  --field-bg-focus: var(--card);
+  --field-bg-disabled: var(--disabled);
+  --field-fg: currentcolor;
+  --field-fg-hover: currentcolor;
+  --field-fg-disabled: var(--variant-fg-muted);
+  --field-fg-placeholder: var(--placeholder);
+  --field-border: var(--border);
+  --field-border-disabled: var(--disabled-border);
+  --field-border-focus: var(--state-focus-border);
+  --field-border-invalid: var(--state-invalid-border);
+  --field-shadow-focus: var(--state-focus-shadow);
+  --field-shadow-invalid: var(--state-invalid-shadow);
 }
 
 .dark {
@@ -115,6 +131,10 @@
   /* Checkbox */
   --checkbox-background: var(--muted);
   --checkbox-checked-disabled-background: var(--primary-strong-bg);
+
+  /* Field */
+  --field-bg-hover: var(--secondary);
+  --field-bg-focus: var(--secondary);
 
   /* Avatar */
   --avatar-blend-mode: lighten;

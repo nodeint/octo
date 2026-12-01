@@ -46,7 +46,6 @@ function SelectTrigger({
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
       data-field-size={size}
-      data-paint="field"
       data-width={width}
       className={cn('field-control', 'select-trigger', className)}
       {...props}

@@ -94,7 +94,7 @@
   /* field: paints like a standalone Input or Select (styles/recipes/field-control.css), so a group sits level with them. */
   &[data-group-variant='field'] {
     --input-group-divider: var(--border);
-    --input-group-bg: var(--variant-bg);
+    --input-group-bg: var(--field-bg);
     --input-group-border: var(--border);
     --input-group-bg-disabled: var(--disabled);
     --input-group-border-disabled: var(--disabled-border);
@@ -103,15 +103,15 @@
     --group-field-border-hover: var(--border);
     --group-field-fg-active: currentcolor;
     --group-field-border-active: var(--border);
-    --group-field-bg-active: var(--variant-bg);
+    --group-field-bg-active: var(--field-bg);
 
     /* Hover and focus fill, as a bare Input has them. The focus border and halo come from state-ring-group. Focus comes last and wins. */
     &:hover:not([data-disabled], :has(> .field-control:disabled)) {
-      background-color: var(--variant-bg-hover);
+      background-color: var(--field-bg-hover);
     }
 
     &:has(> .field-control:focus):not([data-disabled], :has(> .field-control:disabled)) {
-      background-color: var(--variant-bg-focus);
+      background-color: var(--field-bg-focus);
     }
   }
 

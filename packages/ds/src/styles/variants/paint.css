@@ -1,6 +1,6 @@
 /*
  * Paint axis: data-paint picks one variant, a block that declares its own --variant-* slots from the color tokens.
- * The value is `{tone}-{emphasis}` (`base-ghost`), or `field` alone. Each color has its own file in this folder.
+ * The value is `{tone}-{emphasis}` (`base-ghost`). Each color has its own file in this folder.
  * This file holds what every variant shares: focus, invalid, disabled text and placeholder. A variant declares
  * only --variant-ring, which the halo and the focus border follow.
  */

@@ -125,7 +125,6 @@ function ComboboxChips({
     <ComboboxPrimitive.Chips
       data-slot="combobox-chips"
       data-field-size="md"
-      data-paint="field"
       className={cn('field-control', 'state-ring-group', 'combobox-chips', className)}
       {...props}
     />

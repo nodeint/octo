@@ -1,10 +1,10 @@
 /*
  * Behavior shared by the text fields (input, textarea, select trigger, combobox trigger and chips). Each component adds
- * `field-control` beside its own class and sets data-paint="field", so no selector here
+ * `field-control` beside its own class, so no selector here
  * names a specific field. Size, padding and radius stay in the component files. The class is not `field`: that one is
  * the Field wrapper (Field.css).
  *
- * Color is painted from --variant-* (styles/variants/). They resolve on each element, so a field inside a
+ * Color is painted from the --field-* paint (components.css). It resolves on each element, so a field inside a
  * group still reads its group's --group-field-* first. The field reads these slots:
  *   bg / fg / border                 at rest
  *   bg-hover, fg-hover               pointer hover; the select and combobox triggers read them
@@ -18,9 +18,9 @@
   width: 100%;
   border-style: solid;
   border-width: var(--group-field-border-width, var(--border-width-thin));
-  border-color: var(--group-field-border, var(--variant-border));
-  background-color: var(--group-field-bg, var(--variant-bg));
-  color: var(--group-field-fg, var(--variant-fg));
+  border-color: var(--group-field-border, var(--field-border));
+  background-color: var(--group-field-bg, var(--field-bg));
+  color: var(--group-field-fg, var(--field-fg));
   font-size: var(--role-field-size);
   line-height: var(--role-field-leading);
   font-weight: var(--role-field-weight);
@@ -30,11 +30,11 @@
 
   /* A hovered <label> also puts :hover on the control it labels; the pointer is on the label, not the field, so skip the paint. */
   &:hover:not(:root:has(label:hover) *) {
-    background-color: var(--group-field-bg-hover, var(--variant-bg-hover));
+    background-color: var(--group-field-bg-hover, var(--field-bg-hover));
   }
 
   &:focus {
-    background-color: var(--group-field-bg-focus, var(--variant-bg-focus));
+    background-color: var(--group-field-bg-focus, var(--field-bg-focus));
   }
 
   @media (pointer: coarse) {
@@ -44,29 +44,29 @@
   }
 
   &::placeholder {
-    color: var(--variant-fg-placeholder);
+    color: var(--field-fg-placeholder);
   }
 
   /* Focus: focus border plus a soft halo, matching invalid. The transparent outline still shows in forced-colors mode. */
   &:focus-visible {
-    border-color: var(--variant-border-focus);
-    box-shadow: var(--group-field-shadow-focus, var(--variant-shadow-focus));
+    border-color: var(--field-border-focus);
+    box-shadow: var(--group-field-shadow-focus, var(--field-shadow-focus));
     outline: var(--focus-width) solid transparent;
   }
 
   /* After the focus rule on purpose: invalid paint wins while focused, so there is one ring. */
   &[aria-invalid='true'] {
-    border-color: var(--variant-border-invalid);
-    box-shadow: var(--group-field-shadow-invalid, var(--variant-shadow-invalid));
-    caret-color: var(--variant-border-invalid);
+    border-color: var(--field-border-invalid);
+    box-shadow: var(--group-field-shadow-invalid, var(--field-shadow-invalid));
+    caret-color: var(--field-border-invalid);
   }
 
   &:disabled,
   &[data-disabled] {
-    background-color: var(--group-field-bg-disabled, var(--variant-bg-disabled));
+    background-color: var(--group-field-bg-disabled, var(--field-bg-disabled));
     pointer-events: none;
-    border-color: var(--group-field-border-disabled, var(--variant-border-disabled));
-    color: var(--variant-fg-disabled);
+    border-color: var(--group-field-border-disabled, var(--field-border-disabled));
+    color: var(--field-fg-disabled);
   }
 
   /*

@@ -60,12 +60,12 @@
   gap: var(--group-field-gap, var(--field-gap));
   border-style: solid;
   border-width: var(--group-field-border-width, var(--border-width-thin));
-  border-color: var(--group-field-border, var(--variant-border));
+  border-color: var(--group-field-border, var(--field-border));
   /* One row is a stadium like the other fields. Wrapped rows keep a rounded rectangle instead of a growing pill. */
   border-radius: var(--group-field-radius, min(var(--field-radius), calc(var(--field-height) / 2)));
-  background-color: var(--group-field-bg, var(--variant-bg));
+  background-color: var(--group-field-bg, var(--field-bg));
   background-clip: padding-box;
-  color: var(--group-field-fg, var(--variant-fg));
+  color: var(--group-field-fg, var(--field-fg));
   font-size: var(--role-body-size);
   line-height: var(--role-body-leading);
   outline: none;

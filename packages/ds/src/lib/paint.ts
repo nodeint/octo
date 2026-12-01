@@ -172,13 +172,10 @@ function resolvePreset<V extends string, T, E>(
 
 /**
  * Name of a paint: the value of `data-paint`, which picks one block in styles/variants/.
- * The name is `{tone}-{emphasis}` (`base-ghost`, `blue-surface`). `field` stands alone: it has one emphasis.
+ * The name is `{tone}-{emphasis}` (`base-ghost`, `blue-surface`).
  * The type allows every pair; the blocks that exist are the ones in styles/variants/, one file per tone.
  */
-type PaintName = 'field' | `${ActionTone | SurfaceTone}-${ActionEmphasis | SurfaceEmphasis | 'surface'}`;
-
-/** The `data-paint` value of the field paint. */
-const FIELD_PAINT: PaintName = 'field';
+type PaintName = `${ActionTone | SurfaceTone}-${ActionEmphasis | SurfaceEmphasis | 'surface'}`;
 
 /** Join a resolved tone and emphasis into the `data-paint` value. */
 function paintName(paint: {
@@ -189,7 +186,6 @@ function paintName(paint: {
 }
 
 export {
-  FIELD_PAINT,
   paintName,
   resolveButtonPaint,
   resolveSurfacePaint,
