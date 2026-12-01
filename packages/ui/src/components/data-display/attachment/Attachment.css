@@ -4,7 +4,12 @@
  */
 .attachment {
   --row-align: center;
+  --row-description-color: var(--base-surface-fg-subtle);
+  --row-meta-color: var(--base-surface-fg-subtle);
   position: relative;
+  border-color: var(--base-border);
+  background-color: var(--base-surface-bg);
+  color: var(--base-surface-fg);
   flex-shrink: 0;
   width: fit-content;
   max-width: 100%;
