@@ -45,7 +45,7 @@
 .modal-content {
   background-color: var(--modal-background, var(--dialog));
   color: var(--variant-fg);
-  box-shadow: var(--modal-shadow, 0 0 0 var(--border-width-thin) var(--border-surface));
+  box-shadow: var(--modal-shadow, 0 0 0 var(--border-width-thin) var(--base-surface-border));
   outline: none;
 }
 

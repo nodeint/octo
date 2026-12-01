@@ -29,7 +29,7 @@
   border-radius: var(--floating-radius, var(--floating-size-radius, var(--radius-surface-md)));
   background-color: var(--popover);
   color: var(--variant-fg);
-  box-shadow: 0 0 0 var(--border-width-thin) var(--border-surface);
+  box-shadow: 0 0 0 var(--border-width-thin) var(--base-surface-border);
   outline: none;
   transform-origin: var(--transform-origin);
   animation-duration: var(--motion-duration-fast);

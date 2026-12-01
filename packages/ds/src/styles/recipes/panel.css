@@ -79,7 +79,7 @@
   }
 
   &[data-panel-footer-bordered] {
-    border-top: var(--border-width-thin) solid var(--border-surface);
+    border-top: var(--border-width-thin) solid var(--base-surface-border);
   }
 
   &[data-panel-footer-filled] {
@@ -96,7 +96,7 @@
   }
 
   &[data-panel-header-bordered] {
-    border-bottom: var(--border-width-thin) solid var(--border-surface);
+    border-bottom: var(--border-width-thin) solid var(--base-surface-border);
   }
 
   &[data-panel-header-filled] {

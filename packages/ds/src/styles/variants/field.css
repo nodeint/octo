@@ -3,16 +3,12 @@
  * focus fill for the select and combobox triggers. The one variant with its own `.dark` fill.
  */
 [data-paint='field'] {
-  --variant-ring: var(--ring);
-
   --variant-bg: var(--card);
   --variant-bg-hover: var(--card);
   --variant-bg-focus: var(--card);
   --variant-bg-disabled: var(--disabled);
 
   --variant-fg: currentcolor;
-  --variant-fg-subtle: var(--variant-fg-muted);
-  --variant-fg-muted: var(--variant-fg-subtle);
   --variant-fg-hover: currentcolor;
   --variant-fg-focus: currentcolor;
 

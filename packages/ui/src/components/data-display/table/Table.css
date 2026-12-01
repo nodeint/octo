@@ -13,7 +13,7 @@
 }
 
 .table-header tr {
-  border-bottom: var(--border-width-thin) solid var(--border-surface);
+  border-bottom: var(--border-width-thin) solid var(--base-surface-border);
 }
 
 .table-body tr:last-child {
@@ -21,7 +21,7 @@
 }
 
 .table-footer {
-  border-top: var(--border-width-thin) solid var(--border-surface);
+  border-top: var(--border-width-thin) solid var(--base-surface-border);
   background-color: var(--muted);
   font-size: var(--role-label-size);
   line-height: var(--role-label-leading);
@@ -33,7 +33,7 @@
 }
 
 .table-row {
-  border-bottom: var(--border-width-thin) solid var(--border-surface);
+  border-bottom: var(--border-width-thin) solid var(--base-surface-border);
   transition-property: color, background-color;
   transition-duration: var(--motion-duration-fast);
   transition-timing-function: var(--default-transition-timing-function);
