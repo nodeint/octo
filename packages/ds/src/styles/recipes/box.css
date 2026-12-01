@@ -4,19 +4,12 @@
  */
 
 .box {
-  /*
-   * The border color is set on the box itself, so a nested box never inherits an ancestor's paint: an unpainted box
-   * takes --border, a painted one takes its own paint's border color. `[data-box-bordered]` sets the same pair for an
-   * element that is not a `.box` (Card).
-   */
-  --box-border-color: var(--border);
-  color: var(--variant-fg);
-  background-color: var(--variant-bg);
-  border-color: var(--box-border-color);
-  box-shadow: var(--box-elevation, 0 0 #0000);
-
   &[data-paint] {
     --box-border-color: var(--variant-border-color);
+    color: var(--variant-fg);
+    background-color: var(--variant-bg);
+    border-color: var(--box-border-color);
+    box-shadow: var(--box-elevation, 0 0 #0000);
   }
 }
 
