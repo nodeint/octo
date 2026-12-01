@@ -1,5 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Box, type BoxProps, Stack } from '@workspace/ds/components';
+import { Box, type BoxProps, Stack, Text } from '@workspace/ds/components';
+
+import { Captioned } from '../support/matrix';
+import { SEMANTIC_TONES, SWATCH_TONES } from '../support/tones';
 
 const PADDING_PROPS = ['p', 'px', 'py', 'pt', 'pb', 'ps', 'pe', 'bleed'] as const;
 
@@ -7,9 +10,8 @@ const RADII = ['0', 'xs', 'sm', 'md', 'lg'] as const;
 const PADDINGS = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
 const GAPS = ['xxs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl'] as const;
 const SIZES = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl', 'full'] as const;
-const SWATCH_TONES = ['blue', 'emerald', 'violet', 'rose', 'orange'] as const;
-
-const TONES = ['base', 'primary', 'destructive', 'success', 'warning', 'info'] as const;
+const WIDTHS = SIZES;
+const HEIGHTS = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl'] as const;
 const EMPHASES = ['solid', 'solid-subtle', 'ghost', 'ghost-subtle', 'ghost-muted'] as const;
 const VARIANTS = [
   'primary',
@@ -41,40 +43,45 @@ const meta = {
   component: Box,
   tags: ['autodocs'],
   argTypes: {
-    variant: { control: 'select', options: [undefined, ...VARIANTS] },
-    tone: { control: 'select', options: [undefined, ...TONES, ...SWATCH_TONES] },
-    emphasis: { control: 'select', options: [undefined, ...EMPHASES] },
-    width: { control: 'select', options: [undefined, ...SIZES] },
-    height: { control: 'select', options: [undefined, ...SIZES] },
-    radius: { control: 'select', options: [undefined, ...RADII] },
-    radiusTop: { control: 'select', options: [undefined, ...RADII] },
-    radiusBottom: { control: 'select', options: [undefined, ...RADII] },
-    radiusStart: { control: 'select', options: [undefined, ...RADII] },
-    radiusEnd: { control: 'select', options: [undefined, ...RADII] },
-    radiusTopStart: { control: 'select', options: [undefined, ...RADII] },
-    radiusTopEnd: { control: 'select', options: [undefined, ...RADII] },
-    radiusBottomStart: { control: 'select', options: [undefined, ...RADII] },
-    radiusBottomEnd: { control: 'select', options: [undefined, ...RADII] },
-    bordered: { control: 'select', options: [undefined, true, 'top', 'right', 'bottom', 'left'] },
-    borderWidth: { control: 'inline-radio', options: [undefined, '0', 'thin', 'thick'] },
-    borderType: { control: 'inline-radio', options: [undefined, 'solid', 'dashed', 'dotted'] },
-    shadow: { control: 'inline-radio', options: [undefined, 'none', 'sm', 'md', 'lg'] },
-    gap: { control: 'select', options: [undefined, ...GAPS] },
-    p: { control: 'select', options: [undefined, ...PADDINGS, 'inset'] },
-    px: { control: 'select', options: [undefined, ...PADDINGS, '0', 'inset'] },
-    py: { control: 'select', options: [undefined, ...PADDINGS, '0', 'inset'] },
-    pt: { control: 'select', options: [undefined, ...PADDINGS, '0', 'inset'] },
-    pb: { control: 'select', options: [undefined, ...PADDINGS, '0', 'inset'] },
-    ps: { control: 'select', options: [undefined, ...PADDINGS, '0', 'inset'] },
-    pe: { control: 'select', options: [undefined, ...PADDINGS, '0', 'inset'] },
-    bleed: { control: 'inline-radio', options: [undefined, 'x', 'y', 'all', 'top', 'bottom', 'start', 'end'] },
+    variant: { control: 'select', options: [undefined, ...VARIANTS] , description: 'A preset tone and emphasis pair.' },
+    tone: { control: 'select', options: [undefined, ...SEMANTIC_TONES, ...SWATCH_TONES] , description: 'Which colors. Pass it with `emphasis`.' },
+    emphasis: { control: 'select', options: [undefined, ...EMPHASES] , description: 'How the colors are painted. Pass it with `tone`.' },
+    width: { control: 'select', options: [undefined, ...SIZES] , description: 'A step of the `--box-w-*` scale, or `full`.' },
+    height: { control: 'select', options: [undefined, ...SIZES] , description: 'A step of the `--box-h-*` scale, or `full`.' },
+    radius: { control: 'select', options: [undefined, ...RADII] , description: 'Rounds every corner.' },
+    radiusTop: { control: 'select', options: [undefined, ...RADII] , description: 'Rounds the top corners.' },
+    radiusBottom: { control: 'select', options: [undefined, ...RADII] , description: 'Rounds the bottom corners.' },
+    radiusStart: { control: 'select', options: [undefined, ...RADII] , description: 'Rounds the start corners.' },
+    radiusEnd: { control: 'select', options: [undefined, ...RADII] , description: 'Rounds the end corners.' },
+    radiusTopStart: { control: 'select', options: [undefined, ...RADII] , description: 'Rounds the top-start corner.' },
+    radiusTopEnd: { control: 'select', options: [undefined, ...RADII] , description: 'Rounds the top-end corner.' },
+    radiusBottomStart: { control: 'select', options: [undefined, ...RADII] , description: 'Rounds the bottom-start corner.' },
+    radiusBottomEnd: { control: 'select', options: [undefined, ...RADII] , description: 'Rounds the bottom-end corner.' },
+    bordered: { control: 'select', options: [undefined, true, 'top', 'right', 'bottom', 'left'] , description: 'Draws every edge, or one side.' },
+    borderWidth: { control: 'inline-radio', options: [undefined, '0', 'thin', 'thick'] , description: 'The border width; applies only to `bordered`.' },
+    borderType: { control: 'inline-radio', options: [undefined, 'solid', 'dashed', 'dotted'] , description: 'The border line style; applies only to `bordered`.' },
+    shadow: { control: 'inline-radio', options: [undefined, 'none', 'sm', 'md', 'lg'] , description: 'The elevation step.' },
+    flex: {
+      control: false,
+      options: [undefined, 'grow', '1', '2', '3', '4'],
+      description: 'The flex item sizing of the box inside a flex container: `grow`, or a weight from 1 to 4. The Demo is not in a flex container, so see the `FlexItems` story.',
+    },
+    gap: { control: false, options: [undefined, ...GAPS] , description: 'The space between children of a flex or grid box. The Demo is a single child in a block box, so see the `Gaps` story.' },
+    p: { control: 'select', options: [undefined, ...PADDINGS, 'inset'] , description: 'Padding on every side.' },
+    px: { control: 'select', options: [undefined, ...PADDINGS, '0', 'inset'] , description: 'Inline padding.' },
+    py: { control: 'select', options: [undefined, ...PADDINGS, '0', 'inset'] , description: 'Block padding.' },
+    pt: { control: 'select', options: [undefined, ...PADDINGS, '0', 'inset'] , description: 'Top padding.' },
+    pb: { control: 'select', options: [undefined, ...PADDINGS, '0', 'inset'] , description: 'Bottom padding.' },
+    ps: { control: 'select', options: [undefined, ...PADDINGS, '0', 'inset'] , description: 'Start padding.' },
+    pe: { control: 'select', options: [undefined, ...PADDINGS, '0', 'inset'] , description: 'End padding.' },
+    bleed: { control: 'inline-radio', options: [undefined, 'x', 'y', 'all', 'top', 'bottom', 'start', 'end'] , description: 'Cancels the container inset on a side or axis.' },
   },
   parameters: {
-    storyWidth: 'md',
     docs: {
       description: {
         component:
-          '`gap` applies only to a flex or grid box, so a plain Box ignores it. Use Stack or Grid to space children.',
+          'The base surface and spacing primitive: paint, border, radius, shadow, padding and size on one element. '
+          + 'Use Stack, Flex or Grid to lay out children. `gap` applies only to a flex or grid box, so a plain Box ignores it.',
       },
     },
   },
@@ -85,13 +92,18 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Demo: Story = {
+  parameters: {
+    storyWidth: 'md',
+    docs: { description: { story: 'A painted, bordered box, with controls for its paint, radius, shadow and padding.' } },
+  },
   args: { variant: 'outline', bordered: true, radius: 'md', shadow: 'sm', p: 'md' },
   render: (args) => <Sample {...args} label="A box with paint, radius and shadow." />,
 };
 
-export const Paint: Story = {
+export const Variants: Story = {
   parameters: {
-    docs: { description: { story: '`variant` picks one approved pair of tone and emphasis, as on Badge. Without `variant`, `tone` and `emphasis` the box is not painted. A paint sets colors only; add `bordered` to draw a border in the paint\'s border color.' } },
+    storyWidth: 'md',
+    docs: { description: { story: '`variant` picks one approved tone and emphasis pair, and `bordered` adds a border in the paint color.' } },
   },
   render: () => (
     <Stack>
@@ -107,13 +119,13 @@ export const ToneAndEmphasis: Story = {
     docs: {
       description: {
         story:
-          '`tone` with `emphasis` paints a box. Every emphasis takes every tone: the semantic tones are shown here, and the 21 swatch tones take the same emphases.',
+          'Every semantic tone with every emphasis, set with `tone` and `emphasis`.',
       },
     },
   },
   render: () => (
     <Stack gap="xs">
-      {TONES.map((tone) => (
+      {SEMANTIC_TONES.map((tone) => (
         <Stack key={tone} orientation="horizontal" gap="xs">
           {EMPHASES.map((emphasis) => (
             <Sample
@@ -132,73 +144,94 @@ export const ToneAndEmphasis: Story = {
   ),
 };
 
+const SWATCH_GROUP_SIZE = 7;
+const SWATCH_GROUPS = Array.from({ length: Math.ceil(SWATCH_TONES.length / SWATCH_GROUP_SIZE) }, (_, index) =>
+  SWATCH_TONES.slice(index * SWATCH_GROUP_SIZE, (index + 1) * SWATCH_GROUP_SIZE)
+);
+
+function SwatchRow({ tone }: { tone: (typeof SWATCH_TONES)[number] }): React.JSX.Element {
+  return (
+    <Stack orientation="horizontal" gap="xs">
+      {EMPHASES.map((emphasis) => (
+        <Sample key={emphasis} tone={tone} emphasis={emphasis} radius="sm" style={{ flex: 1, fontSize: '0.5rem' }}>
+          <span>{tone}<br />{emphasis}</span>
+        </Sample>
+      ))}
+    </Stack>
+  );
+}
+
 export const SwatchTones: Story = {
-  parameters: {
-    storyWidth: 'lg',
-    docs: {
-      description: {
-        story:
-          'Beyond the semantic tones, every swatch tone (a subset is shown) takes every emphasis.',
-      },
-    },
-  },
+  parameters: { docs: { description: { story: 'Every swatch tone takes every emphasis.' } } },
   render: () => (
-    <Stack gap="xs">
-      {SWATCH_TONES.map((tone) => (
-        <Stack key={tone} orientation="horizontal" gap="xs">
-          {EMPHASES.map((emphasis) => (
-            <Sample key={emphasis} tone={tone} emphasis={emphasis} radius="sm" style={{ flex: 1, fontSize: '0.625rem' }}>
-              <span>{tone}<br />{emphasis}</span>
-            </Sample>
-          ))}
+    <Stack orientation="horizontal" gap="lg" align="start">
+      {SWATCH_GROUPS.map((group) => (
+        <Stack key={group.join()} gap="xs" style={{ width: '19rem' }}>
+          {group.map((tone) => <SwatchRow key={tone} tone={tone} />)}
         </Stack>
       ))}
     </Stack>
   ),
 };
+const RADIUS_PROPS = [
+  'radius', 'radiusTop', 'radiusBottom', 'radiusStart', 'radiusEnd',
+  'radiusTopStart', 'radiusTopEnd', 'radiusBottomStart', 'radiusBottomEnd',
+] as const;
+const RADIUS_STEPS = ['0', 'xs', 'sm', 'md', 'lg'] as const;
 
-export const Radius: Story = {
+export const Radii: Story = {
   parameters: {
     docs: {
       description: {
-        story:
-          '`radius` rounds every corner. `radiusTop`, `radiusBottom`, `radiusStart` and `radiusEnd` round a side; `radiusTopStart`, `radiusTopEnd`, `radiusBottomStart` and `radiusBottomEnd` round one corner. A corner beats a side, a side beats `radius`; `0` squares it.',
+        story: 'Every radius prop (all corners, each side and each corner) with every step of the scale, plus combined props where a corner beats a side and a side beats `radius`.',
       },
     },
   },
   render: () => (
-    <Stack>
-      {(['xs', 'sm', 'md', 'lg'] as const).map((radius) => (
-        <Sample key={radius} radius={radius} bordered label={`radius="${radius}"`} />
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 17rem)', gap: '1.5rem' }}>
+      {RADIUS_PROPS.map((prop) => (
+        <Stack key={prop} gap="xs">
+          <Stack orientation="horizontal" gap="xs" wrap>
+            {RADIUS_STEPS.map((step) => (
+              <Box key={step} {...{ [prop]: step }} bordered p="sm" variant="secondary" style={{ minWidth: '2.5rem', textAlign: 'center' }}>
+                {step}
+              </Box>
+            ))}
+          </Stack>
+          <Text variant="caption">{prop}</Text>
+        </Stack>
       ))}
-      <Sample radiusTop="lg" bordered label='radiusTop="lg"' />
-      <Sample radiusBottom="lg" bordered label='radiusBottom="lg"' />
-      <Sample radiusStart="lg" bordered label='radiusStart="lg"' />
-      <Sample radiusEnd="lg" bordered label='radiusEnd="lg"' />
-      <Sample radiusTopStart="lg" radiusBottomEnd="lg" bordered label='radiusTopStart="lg" radiusBottomEnd="lg"' />
-      <Sample radius="lg" radiusTopStart="0" bordered label='radius="lg" radiusTopStart="0"' />
-      <Sample radius="0" bordered label='radius="0"' />
-    </Stack>
+      <Stack gap="xs">
+        <Stack orientation="horizontal" gap="xs" wrap>
+          <Box radiusTopStart="lg" radiusBottomEnd="lg" bordered p="sm" variant="secondary">two corners</Box>
+          <Box radius="lg" radiusTopStart="0" bordered p="sm" variant="secondary">corner beats radius</Box>
+          <Box radiusTop="lg" radiusTopEnd="0" bordered p="sm" variant="secondary">corner beats side</Box>
+        </Stack>
+        <Text variant="caption">combined props</Text>
+      </Stack>
+    </div>
   ),
 };
-
-export const Border: Story = {
+export const Borders: Story = {
   parameters: {
+    storyWidth: 'md',
     docs: {
       description: {
-        story:
-          '`bordered` draws every edge; pass one side (`top`, `right`, `bottom` or `left`) to draw only that edge. `borderWidth` takes `0`, `thin` or `thick`; `borderType` takes `solid`, `dashed` or `dotted`. Both apply only to `bordered`: a paint never draws a border by itself, except the `outline` preset, which carries one; `bordered={false}` removes it. A painted box takes the paint\'s border color; an unpainted one takes the base border color.',
+        story: '`bordered` draws every edge or one side, `borderWidth` and `borderType` style it, and `outline` carries a border that `bordered={false}` removes.',
       },
     },
   },
   render: () => (
     <Stack>
+      <Sample radius="md" label="bordered unset: no border" />
       <Sample bordered radius="md" label="bordered" />
       <Sample bordered="top" label='bordered="top"' />
       <Sample bordered="bottom" label='bordered="bottom"' />
       <Sample bordered="left" label='bordered="left"' />
       <Sample bordered="right" label='bordered="right"' />
+      <Sample bordered borderWidth="thin" radius="md" label="thin" />
       <Sample bordered borderWidth="thick" radius="md" label="thick" />
+      <Sample bordered borderType="solid" radius="md" label="solid" />
       <Sample bordered borderType="dashed" radius="md" label="dashed" />
       <Sample bordered borderType="dotted" borderWidth="thick" radius="md" label="dotted thick" />
       <Sample bordered="bottom" borderType="dashed" label="bottom dashed" />
@@ -211,11 +244,12 @@ export const Border: Story = {
   ),
 };
 
-export const Shadow: Story = {
+export const Shadows: Story = {
   parameters: {
+    storyWidth: 'md',
     docs: {
       description: {
-        story: '`shadow` sets the elevation step. `none` clears an elevation inherited from a parent.',
+        story: '`shadow` sets the elevation step, and `none` clears an elevation inherited from a parent.',
       },
     },
   },
@@ -228,33 +262,120 @@ export const Shadow: Story = {
   ),
 };
 
-export const Padding: Story = {
+const PADDING_STEPS = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
+const SIDE_PADDING_PROPS = ['px', 'py', 'pt', 'pb', 'ps', 'pe'] as const;
+
+export const Paddings: Story = {
   parameters: {
     docs: {
       description: {
-        story:
-          '`p` sets every side at one step. A side wins over its axis. To pad sides unevenly, set axes or sides instead of `p`: adding an axis or side drops the padding `p` gives the other sides.',
+        story: '`p` pads every side at one step, each axis and side prop takes the same steps plus `0`, and a side overrides its axis.',
       },
     },
   },
   render: () => (
-    <Stack>
-      {(['xs', 'sm', 'md', 'lg', 'xl'] as const).map((p) => (
-        <Sample key={p} p={p} bordered label={`p="${p}"`} />
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 14rem)', gap: '1rem 1.5rem', alignItems: 'start' }}>
+      <Captioned caption="p">
+        <Stack gap="xs">
+          {PADDING_STEPS.map((p) => <Sample key={p} p={p} bordered label={`p="${p}"`} />)}
+        </Stack>
+      </Captioned>
+      {SIDE_PADDING_PROPS.map((prop) => (
+        <Captioned key={prop} caption={`${prop}, other sides unpadded`}>
+          <Stack gap="xs">
+            {[...PADDING_STEPS, '0'].map((step) => (
+              <Box key={step} {...{ [prop]: step }} bordered style={{ minHeight: '1.5rem' }}>
+                <span>{`${prop}="${step}"`}</span>
+              </Box>
+            ))}
+          </Stack>
+        </Captioned>
       ))}
-      <Sample px="lg" py="xs" bordered label='px="lg" py="xs"' />
-      <Sample px="lg" ps="0" bordered label='px="lg" ps="0"' />
-      <Sample py="md" pb="0" bordered label='py="md" pb="0"' />
+      <Captioned caption="combined props">
+        <Stack gap="xs">
+          <Sample px="lg" py="xs" bordered label='px="lg" py="xs"' />
+          <Sample px="lg" ps="0" bordered label='px="lg" ps="0"' />
+          <Sample py="md" pb="0" bordered label='py="md" pb="0"' />
+        </Stack>
+      </Captioned>
+    </div>
+  ),
+};
+
+export const Widths: Story = {
+  parameters: {
+    docs: { description: { story: '`width` takes a step of the `--box-w-*` scale, or `full` for 100% of the width.' } },
+  },
+  render: () => (
+    <Stack style={{ width: '60rem' }}>
+      {WIDTHS.map((width) => (
+        <Sample key={width} width={width} variant="secondary" radius="sm" label={`width="${width}"`} />
+      ))}
     </Stack>
   ),
 };
 
-export const Bleed: Story = {
+export const Heights: Story = {
   parameters: {
     docs: {
       description: {
         story:
-          'The container declares `--inset` with its padding; `bleed` cancels it. `p="inset"` pads a bleeding box with the full inset, edge to edge. `px="inset"` keeps its content aligned with the container text.',
+          '`height` takes a step of the `--box-h-*` scale, shown at half size so `4xl` fits, or `full` for 100% of a parent with a set height.',
+      },
+    },
+  },
+  render: () => (
+    <Stack gap="lg">
+      <Captioned caption="steps, shown at half size">
+        <div style={{ zoom: 0.5, display: 'flex', alignItems: 'flex-end', gap: '1rem' }}>
+          {HEIGHTS.map((height) => (
+            <Sample key={height} height={height} width="xs" variant="secondary" radius="sm" label={`height="${height}"`} />
+          ))}
+        </div>
+      </Captioned>
+      <Captioned caption='height="full" inside a parent that is 8rem high'>
+        <div style={{ height: '8rem', width: '8rem' }}>
+          <Sample height="full" width="full" variant="secondary" radius="sm" label='height="full"' />
+        </div>
+      </Captioned>
+    </Stack>
+  ),
+};
+export const Gaps: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          '`gap` spaces the children of a flex or grid box and does nothing on a plain box; every step is shown on a flex box.',
+      },
+    },
+  },
+  render: () => {
+    const examples = [
+      { caption: 'plain: gap ignored', gap: 'md' as const, display: undefined },
+      ...GAPS.map((gap) => ({ caption: `flex, gap="${gap}"`, gap, display: 'flex' })),
+      { caption: 'grid, gap="md"', gap: 'md' as const, display: 'grid' },
+    ];
+    return (
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 16rem)', gap: '1.5rem' }}>
+        {examples.map(({ caption, gap, display }) => (
+          <Captioned key={caption} caption={caption}>
+            <Box bordered radius="md" p="sm" gap={gap} style={{ display, width: '100%' }}>
+              <Sample variant="secondary" radius="sm" label="1" />
+              <Sample variant="secondary" radius="sm" label="2" />
+            </Box>
+          </Captioned>
+        ))}
+      </div>
+    );
+  },
+};
+export const Bleed: Story = {
+  parameters: {
+    storyWidth: 'md',
+    docs: {
+      description: {
+        story: 'The container declares `--inset` with its padding, `bleed` cancels it, and `p="inset"` or `px="inset"` pads the bleeding box back.',
       },
     },
   },
@@ -269,12 +390,40 @@ export const Bleed: Story = {
   ),
 };
 
-export const BleedDirections: Story = {
+const INSET_PROPS = ['p', ...SIDE_PADDING_PROPS] as const;
+
+export const InheritedInset: Story = {
   parameters: {
+    storyWidth: 'md',
     docs: {
       description: {
-        story:
-          'Each direction in its own padded container, so the negative margins do not overlap. `x`, `y` and `all` take both sides of an axis or every side; `top`, `bottom`, `start` and `end` take one side.',
+        story: '`inset` pads with the `--inset` of the surrounding container, here a box with `p="lg"`; on the axis and side props `0` pads nothing, and `p` compares unset with `inset`.',
+      },
+    },
+  },
+  render: () => (
+    <Sample bordered radius="md" p="lg">
+      <Stack gap="xs">
+        {INSET_PROPS.map((prop) => (
+          <Stack key={prop} orientation="horizontal" gap="xs">
+            {(prop === 'p' ? [undefined, 'inset'] : ['0', 'inset']).map((step) => (
+              <Box key={step ?? 'unset'} {...(step === undefined ? {} : { [prop]: step })} variant="secondary" style={{ flex: 1, minHeight: '1.5rem' }}>
+                <span>{step === undefined ? `${prop} unset` : `${prop}="${step}"`}</span>
+              </Box>
+            ))}
+          </Stack>
+        ))}
+      </Stack>
+    </Sample>
+  ),
+};
+
+export const BleedDirections: Story = {
+  parameters: {
+    storyWidth: 'md',
+    docs: {
+      description: {
+        story: 'Each `bleed` direction in its own padded container, so the negative margins do not overlap.',
       },
     },
   },
@@ -289,54 +438,20 @@ export const BleedDirections: Story = {
   ),
 };
 
-export const Size: Story = {
+export const FlexItems: Story = {
   parameters: {
-    storyWidth: 'lg',
-    docs: {
-      description: {
-        story:
-          '`width` and `height` take a step of the `--box-w-*` and `--box-h-*` scales, or `full` for 100%. `width` cannot combine with a `bleed` over the inline axis (`x` or `all`): the types allow only one of them.',
-      },
-    },
+    storyWidth: 'md',
+    docs: { description: { story: '`flex` sizes a box inside a flex container: `grow` from its content, or a weight from 1 to 4 of the free space.' } },
   },
   render: () => (
-    <Stack>
-      {(['xs', 'sm', 'md', 'lg'] as const).map((width) => (
-        <Sample key={width} width={width} variant="secondary" radius="sm" label={`width="${width}"`} />
-      ))}
-      <Sample width="full" variant="secondary" radius="sm" label='width="full"' />
-      <Stack orientation="horizontal" align="end">
-        {(['xs', 'sm'] as const).map((height) => (
-          <Sample key={height} height={height} width="xs" variant="secondary" radius="sm" label={`height="${height}"`} />
-        ))}
-      </Stack>
-    </Stack>
-  ),
-};
-
-export const Gap: Story = {
-  parameters: {
-    docs: {
-      description: {
-        story:
-          '`gap` takes effect only on a flex or grid box. The first box is plain, so its children are not spaced; the others set `display` themselves. Prefer Stack or Grid, which do this for you.',
-      },
-    },
-  },
-  render: () => (
-    <Stack gap="lg">
-      {[
-        { label: 'plain: gap ignored', display: undefined },
-        { label: 'flex', display: 'flex' },
-        { label: 'grid', display: 'grid' },
-      ].map(({ label, display }) => (
-        <div key={label}>
-          <span style={{ fontSize: '0.75rem' }}>{label}</span>
-          <Box bordered radius="md" p="sm" gap="md" style={{ display }}>
-            <Sample variant="secondary" radius="sm" label="1" />
-            <Sample variant="secondary" radius="sm" label="2" />
-          </Box>
-        </div>
+    <Stack gap="md">
+      {(['grow', '1', '2', '3', '4'] as const).map((flex) => (
+        <Captioned key={flex} caption={`flex="${flex}" beside a flex="1" box`}>
+          <div style={{ display: 'flex', gap: '0.5rem', width: '100%' }}>
+            <Sample flex={flex} variant="secondary" radius="sm" label={flex} />
+            <Sample flex="1" variant="secondary" radius="sm" label="1" />
+          </div>
+        </Captioned>
       ))}
     </Stack>
   ),
@@ -344,6 +459,7 @@ export const Gap: Story = {
 
 export const Render: Story = {
   parameters: {
+    storyWidth: 'md',
     docs: {
       description: {
         story:
@@ -362,6 +478,7 @@ export const Render: Story = {
 
 export const Composition: Story = {
   parameters: {
+    storyWidth: 'md',
     docs: {
       description: {
         story:

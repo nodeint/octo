@@ -6,10 +6,9 @@ import { expect, fn, userEvent, waitFor } from 'storybook/test';
 import { PlusIcon } from '../support/icons';
 import { Captioned, Matrix } from '../support/matrix';
 import { browserPointer } from '../support/pointer';
+import { SEMANTIC_TONES, SWATCH_TONES } from '../support/tones';
 
 const VARIANTS = ['primary', 'secondary', 'destructive', 'outline', 'plain', 'subtle', 'success', 'warning', 'info'] as const;
-const TONES = ['base', 'primary', 'destructive', 'success', 'warning', 'info'] as const;
-const SWATCH_TONES = ['orange', 'blue', 'violet', 'rose'] as const;
 const EMPHASES = ['solid', 'solid-subtle', 'ghost', 'ghost-subtle', 'ghost-muted'] as const;
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
 
@@ -39,7 +38,7 @@ const meta = {
     },
     tone: {
       control: 'select',
-      options: [...TONES, ...SWATCH_TONES],
+      options: [...SEMANTIC_TONES, ...SWATCH_TONES],
       description: 'Which colors. Pass it with `emphasis`; the swatch tones (orange, blue, ...) are also accepted.',
     },
     emphasis: {
@@ -47,15 +46,31 @@ const meta = {
       options: EMPHASES,
       description: 'How the colors are painted. Pass it with `tone`.',
     },
-    size: { control: 'inline-radio', options: SIZES, table: { defaultValue: { summary: 'md' } } },
-    shape: { control: 'inline-radio', options: ['default', 'icon'], table: { defaultValue: { summary: 'default' } } },
-    disabled: { control: 'boolean' },
+    size: {
+      control: 'inline-radio',
+      options: SIZES,
+      description: 'The control height, padding, gap, radius and text step.',
+      table: { defaultValue: { summary: 'md' } },
+    },
+    shape: {
+      control: 'inline-radio',
+      options: ['default', 'icon'],
+      description: '`icon` is a square of the control height; it needs an `aria-label`.',
+      table: { defaultValue: { summary: 'default' } },
+    },
+    disabled: { control: 'boolean', description: 'Native `disabled`: blocks activation and focus.' },
+    flex: {
+      control: false,
+      options: [undefined, 'grow', '1', '2', '3', '4'],
+      description: 'The flex item sizing of the action inside a flex container: `grow`, or a weight from 1 to 4. The Demo is not in a flex container, so see the `FlexItems` story.',
+    },
   },
   parameters: {
     docs: {
       description: {
         component: [
-          'A native `<button type="button">` styled only by the `action` recipe. Hover and active come from the recipe;',
+          'A native `<button type="button">` styled only by the `action` recipe. Use it for commands; use ActionLink',
+          'for navigation. Hover and active come from the recipe;',
           'the `Hover` story checks them with a real browser pointer.',
           '',
           'Accessibility contract:',
@@ -80,7 +95,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Demo: Story = {
   parameters: {
-    docs: { description: { story: 'The default action. Use the controls to change the paint, size and shape.' } },
+    docs: { description: { story: 'The default action, with controls for its paint, size and shape.' } },
   },
   args: { children: 'Action', variant: 'primary', size: 'md', shape: 'default' },
 };
@@ -105,7 +120,7 @@ export const ToneAndEmphasis: Story = {
     docs: { description: { story: 'Every semantic tone with every emphasis: the tone sets the colors, the emphasis sets how they are painted.' } },
   },
   render: () => (
-    <Matrix columns={EMPHASES} rows={TONES}>
+    <Matrix columns={EMPHASES} rows={SEMANTIC_TONES}>
       {(tone, emphasis) => (
         <Action tone={tone} emphasis={emphasis}>Action</Action>
       )}
@@ -118,7 +133,7 @@ export const SwatchTones: Story = {
     docs: { description: { story: 'The swatch tones take the same emphases as the semantic tones.' } },
   },
   render: () => (
-    <Matrix columns={EMPHASES} rows={SWATCH_TONES}>
+    <Matrix columns={EMPHASES} rows={SWATCH_TONES} parts={2}>
       {(tone, emphasis) => (
         <Action tone={tone} emphasis={emphasis}>Action</Action>
       )}
@@ -141,6 +156,25 @@ export const Sizes: Story = {
   ),
 };
 
+export const FlexItems: Story = {
+  parameters: {
+    storyWidth: 'md',
+    docs: { description: { story: '`flex` sizes an action inside a flex container: `grow` from its content, or a weight from 1 to 4 of the free space.' } },
+  },
+  render: () => (
+    <div style={{ display: 'grid', gap: '0.75rem', width: '100%' }}>
+      {(['grow', '1', '2', '3', '4'] as const).map((flex) => (
+        <Captioned key={flex} caption={`flex="${flex}" beside a flex="1" action`}>
+          <div style={{ display: 'flex', gap: '0.5rem', width: '100%' }}>
+            <Action flex={flex}>{flex}</Action>
+            <Action flex="1" variant="outline">1</Action>
+          </div>
+        </Captioned>
+      ))}
+    </div>
+  ),
+};
+
 export const Disabled: Story = {
   parameters: {
     docs: { description: { story: 'Native `disabled` beside the enabled action, for every variant.' } },
@@ -152,52 +186,6 @@ export const Disabled: Story = {
       )}
     </Matrix>
   ),
-};
-
-export const ClickRunsHandler: Story = {
-  parameters: {
-    docs: { description: { story: 'An enabled action runs `onClick` once per click.' } },
-  },
-  args: { onClick: fn(), children: 'Click me' },
-  play: async ({ canvas, args }) => {
-    await userEvent.click(canvas.getByRole('button', { name: 'Click me' }));
-    await expect(args.onClick).toHaveBeenCalledTimes(1);
-  },
-};
-
-export const DisabledBlocksActivation: Story = {
-  parameters: {
-    docs: { description: { story: 'Native `disabled` blocks pointer, Enter and Space, and the action cannot take focus.' } },
-  },
-  args: { onClick: fn() },
-  render: (args) => <Action {...args} disabled>Disabled</Action>,
-  play: async ({ canvas, args }) => {
-    const button = canvas.getByRole('button', { name: 'Disabled' });
-    await expect(button).toBeDisabled();
-    await expect(getComputedStyle(button).pointerEvents).toBe('none');
-    // Skip the pointer-events check so the click is still dispatched; a disabled button must swallow it.
-    await userEvent.setup({ pointerEventsCheck: 0 }).click(button);
-    // Focus it explicitly so Enter and Space reach the button, not the body.
-    button.focus();
-    await userEvent.keyboard('{Enter}');
-    await userEvent.keyboard(' ');
-    await expect(args.onClick).not.toHaveBeenCalled();
-    await expect(button).not.toHaveFocus();
-  },
-};
-
-export const AriaDisabledStillActivates: Story = {
-  parameters: {
-    docs: { description: { story: '`aria-disabled` only paints the state; the keyboard still runs `onClick`. Use `disabled`.' } },
-  },
-  args: { onClick: fn() },
-  render: (args) => <Action {...args} aria-disabled="true">Looks disabled</Action>,
-  play: async ({ canvas, args }) => {
-    const button = canvas.getByRole('button', { name: 'Looks disabled' });
-    button.focus();
-    await userEvent.keyboard('{Enter}');
-    await expect(args.onClick).toHaveBeenCalledTimes(1);
-  },
 };
 
 function ToggleAction(): React.JSX.Element {
@@ -222,6 +210,44 @@ export const Toggle: Story = {
   },
 };
 
+export const Hover: Story = {
+  parameters: {
+    docs: { description: { story: 'Hover changes the background, and the hover check runs only under Vitest because it needs a real browser pointer.' } },
+  },
+  render: () => <Action variant="outline">Hover me</Action>,
+  play: async ({ canvas }) => {
+    // A real pointer is needed for :hover. Outside Vitest there is none, so the check is skipped.
+    const pointer = await browserPointer();
+    if (!pointer) return;
+    const button = canvas.getByRole('button', { name: 'Hover me' });
+    const restBackground = getComputedStyle(button).backgroundColor;
+    await pointer.hover(button);
+    await waitFor(() => expect(getComputedStyle(button).backgroundColor).not.toBe(restBackground));
+    await pointer.unhover(button);
+  },
+};
+
+export const FocusVisible: Story = {
+  parameters: {
+    docs: { description: { story: 'Keyboard focus shows a border and a soft halo, and the halo check runs only under Vitest because it needs a real Tab.' } },
+  },
+  render: () => <Action variant="outline">Focused</Action>,
+  play: async ({ canvas }) => {
+    const button = canvas.getByRole('button', { name: 'Focused' });
+    // A real Tab, so the browser matches :focus-visible. Outside Vitest there is none, so fall back to focus().
+    const pointer = await browserPointer();
+    if (pointer) {
+      await pointer.tab();
+    } else {
+      button.focus();
+    }
+    await expect(button).toHaveFocus();
+    if (!pointer) return;
+    // box-shadow transitions in, so wait for the halo to appear.
+    await waitFor(() => expect(getComputedStyle(button).boxShadow).not.toBe('none'));
+  },
+};
+
 export const IconOnly: Story = {
   parameters: {
     docs: { description: { story: 'An icon-only action uses `shape="icon"` and names itself with `aria-label`.' } },
@@ -229,26 +255,6 @@ export const IconOnly: Story = {
   render: () => <Action shape="icon" aria-label="Add item"><PlusIcon /></Action>,
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: 'Add item' })).toHaveAttribute('data-shape', 'icon');
-  },
-};
-
-export const DoesNotSubmitForm: Story = {
-  parameters: {
-    docs: { description: { story: 'The default `type="button"` keeps an action inside a form from submitting it.' } },
-  },
-  args: { children: 'Inside a form' },
-  render: (args) => (
-    <form onSubmit={(event) => event.preventDefault()}>
-      <Action {...args} />
-    </form>
-  ),
-  play: async ({ canvas, canvasElement }) => {
-    const submitted = fn();
-    canvasElement.querySelector('form')?.addEventListener('submit', submitted);
-    const button = canvas.getByRole('button', { name: 'Inside a form' });
-    await expect(button).toHaveAttribute('type', 'button');
-    await userEvent.click(button);
-    await expect(submitted).not.toHaveBeenCalled();
   },
 };
 
@@ -283,40 +289,72 @@ export const LongLabel: Story = {
   render: () => <Action variant="outline">A label that is much longer than a typical action</Action>,
 };
 
-export const Hover: Story = {
+export const ClickRunsHandler: Story = {
+  tags: ['!autodocs'],
   parameters: {
-    docs: { description: { story: 'Hover changes the background. Checked with a real browser pointer, so it runs only under Vitest.' } },
+    docs: { description: { story: 'An enabled action runs `onClick` once per click.' } },
   },
-  render: () => <Action variant="outline">Hover me</Action>,
-  play: async ({ canvas }) => {
-    // A real pointer is needed for :hover. Outside Vitest there is none, so the check is skipped.
-    const pointer = await browserPointer();
-    if (!pointer) return;
-    const button = canvas.getByRole('button', { name: 'Hover me' });
-    const restBackground = getComputedStyle(button).backgroundColor;
-    await pointer.hover(button);
-    await waitFor(() => expect(getComputedStyle(button).backgroundColor).not.toBe(restBackground));
-    await pointer.unhover(button);
+  args: { onClick: fn(), children: 'Click me' },
+  play: async ({ canvas, args }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Click me' }));
+    await expect(args.onClick).toHaveBeenCalledTimes(1);
   },
 };
 
-export const FocusVisible: Story = {
+export const DisabledBlocksActivation: Story = {
+  tags: ['!autodocs'],
   parameters: {
-    docs: { description: { story: 'Keyboard focus shows a border and a soft halo.' } },
+    docs: { description: { story: 'Native `disabled` blocks pointer, Enter and Space, and the action cannot take focus.' } },
   },
-  render: () => <Action variant="outline">Focused</Action>,
-  play: async ({ canvas }) => {
-    const button = canvas.getByRole('button', { name: 'Focused' });
-    // A real Tab, so the browser matches :focus-visible. Outside Vitest there is none, so fall back to focus().
-    const pointer = await browserPointer();
-    if (pointer) {
-      await pointer.tab();
-    } else {
-      button.focus();
-    }
-    await expect(button).toHaveFocus();
-    if (!pointer) return;
-    // box-shadow transitions in, so wait for the halo to appear.
-    await waitFor(() => expect(getComputedStyle(button).boxShadow).not.toBe('none'));
+  args: { onClick: fn() },
+  render: (args) => <Action {...args} disabled>Disabled</Action>,
+  play: async ({ canvas, args }) => {
+    const button = canvas.getByRole('button', { name: 'Disabled' });
+    await expect(button).toBeDisabled();
+    await expect(getComputedStyle(button).pointerEvents).toBe('none');
+    // Skip the pointer-events check so the click is still dispatched; a disabled button must swallow it.
+    await userEvent.setup({ pointerEventsCheck: 0 }).click(button);
+    // Focus it explicitly so Enter and Space reach the button, not the body.
+    button.focus();
+    await userEvent.keyboard('{Enter}');
+    await userEvent.keyboard(' ');
+    await expect(args.onClick).not.toHaveBeenCalled();
+    await expect(button).not.toHaveFocus();
+  },
+};
+
+export const AriaDisabledStillActivates: Story = {
+  tags: ['!autodocs'],
+  parameters: {
+    docs: { description: { story: '`aria-disabled` only paints the state and the keyboard still runs `onClick`, so use `disabled` to block activation.' } },
+  },
+  args: { onClick: fn() },
+  render: (args) => <Action {...args} aria-disabled="true">Looks disabled</Action>,
+  play: async ({ canvas, args }) => {
+    const button = canvas.getByRole('button', { name: 'Looks disabled' });
+    button.focus();
+    await userEvent.keyboard('{Enter}');
+    await expect(args.onClick).toHaveBeenCalledTimes(1);
+  },
+};
+
+export const DoesNotSubmitForm: Story = {
+  tags: ['!autodocs'],
+  parameters: {
+    docs: { description: { story: 'The default `type="button"` keeps an action inside a form from submitting it.' } },
+  },
+  args: { children: 'Inside a form' },
+  render: (args) => (
+    <form onSubmit={(event) => event.preventDefault()}>
+      <Action {...args} />
+    </form>
+  ),
+  play: async ({ canvas, canvasElement }) => {
+    const submitted = fn();
+    canvasElement.querySelector('form')?.addEventListener('submit', submitted);
+    const button = canvas.getByRole('button', { name: 'Inside a form' });
+    await expect(button).toHaveAttribute('type', 'button');
+    await userEvent.click(button);
+    await expect(submitted).not.toHaveBeenCalled();
   },
 };

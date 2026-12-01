@@ -1,5 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Box, Stack } from '@workspace/ds/components';
+import { Box, Stack, Text } from '@workspace/ds/components';
+
+import { hiddenBoxArgTypes } from '../support/argtypes';
+import { Captioned, Matrix } from '../support/matrix';
 
 const ALIGNS = ['start', 'center', 'end'] as const;
 const ORIENTATIONS = ['vertical', 'horizontal'] as const;
@@ -25,19 +28,41 @@ const meta = {
   component: Stack,
   tags: ['autodocs'],
   argTypes: {
-    orientation: { control: 'inline-radio', options: ORIENTATIONS },
-    gap: { control: 'select', options: GAPS },
-    wrap: { control: 'boolean' },
-    align: { control: 'inline-radio', options: [undefined, ...ALIGNS] },
+    ...hiddenBoxArgTypes,
+    orientation: {
+      control: 'inline-radio',
+      options: ORIENTATIONS,
+      description: 'The axis the children run along. Default `vertical`.',
+    },
+    gap: { control: 'select', options: GAPS, description: 'The space between children. Default `sm`.' },
+    wrap: { control: 'boolean', description: 'Lets children wrap onto the next line when they do not fit.' },
+    align: {
+      control: 'inline-radio',
+      options: [undefined, ...ALIGNS],
+      description: 'Alignment along the cross axis. Defaults to stretch when vertical and center when horizontal.',
+    },
     variant: {
       control: 'select',
       options: [undefined, 'primary', 'secondary', 'destructive', 'outline', 'plain', 'subtle', 'success', 'warning', 'info'],
+      description: 'A Box paint preset.',
     },
-    radius: { control: 'select', options: [undefined, 'xs', 'sm', 'md', 'lg'] },
-    bordered: { control: 'boolean' },
-    borderWidth: { control: 'inline-radio', options: [undefined, '0', 'thin', 'thick'] },
+    radius: { control: 'select', options: [undefined, 'xs', 'sm', 'md', 'lg'], description: 'A Box corner radius.' },
+    bordered: { control: 'boolean', description: 'A Box border.' },
+    borderWidth: {
+      control: 'inline-radio',
+      options: [undefined, '0', 'thin', 'thick'],
+      description: 'A Box border width.',
+    },
   },
-  parameters: { storyWidth: 'md' },
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'A row or column of children with one gap, built on Box. Use it for most simple layouts. '
+          + 'Use Flex for full control of justification, or Grid for equal columns.',
+      },
+    },
+  },
 } satisfies Meta<typeof Stack>;
 
 export default meta;
@@ -46,6 +71,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Demo: Story = {
   args: { gap: 'sm' },
+  parameters: { storyWidth: 'md', docs: { description: { story: 'Three blocks stacked vertically, with controls for the stack.' } } },
   render: (args) => (
     <Stack {...args}>
       <Block>1</Block>
@@ -55,116 +81,120 @@ export const Demo: Story = {
   ),
 };
 
-export const Align: Story = {
-  parameters: { storyWidth: 'lg' },
+export const Orientations: Story = {
+  parameters: { docs: { description: { story: 'The two orientations: `vertical` (default) and `horizontal`.' } } },
   render: () => (
-    <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'flex-start' }}>
-      {ALIGNS.map((align) => (
-        <Stack key={align} align={align} style={{ flex: 1 }}>
-          <Block width="4rem">{align}</Block>
-          <Block width="6rem" />
-          <Block width="2rem" />
-        </Stack>
+    <Stack orientation="horizontal" gap="xl" align="start">
+      {ORIENTATIONS.map((orientation) => (
+        <Captioned key={orientation} caption={`orientation="${orientation}"`}>
+          <Stack orientation={orientation} gap="sm">
+            <Block width="4rem">1</Block>
+            <Block width="4rem">2</Block>
+            <Block width="4rem">3</Block>
+          </Stack>
+        </Captioned>
       ))}
-    </div>
+    </Stack>
+  ),
+};
+
+export const Alignments: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story: 'Every `align` value in both orientations, where children center on the cross axis unless `align` says otherwise.',
+      },
+    },
+  },
+  render: () => (
+    <Matrix rows={ORIENTATIONS} columns={ALIGNS}>
+      {(orientation, align) => (
+        <Stack orientation={orientation} align={align}>
+          <Block width="4rem">{align}</Block>
+          <Block width="6rem" height={orientation === 'vertical' ? '2rem' : '3.5rem'} />
+          <Block width="2rem" height={orientation === 'vertical' ? '2rem' : '1.5rem'} />
+        </Stack>
+      )}
+    </Matrix>
   ),
 };
 
 export const Gaps: Story = {
-  parameters: { storyWidth: 'lg' },
-  render: () => (
-    <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'flex-start' }}>
-      {GAPS.map((gap) => (
-        <Stack key={gap} gap={gap} style={{ flex: 1 }}>
-          <Block>{gap}</Block>
-          <Block />
-          <Block />
-        </Stack>
-      ))}
-    </div>
-  ),
-};
-
-export const Nested: Story = {
+  parameters: {
+    docs: { description: { story: 'Every gap step, smallest first, in both orientations.' } },
+  },
   render: () => (
     <Stack gap="lg">
-      <Stack gap="xs">
-        <Block>a</Block>
-        <Block>b</Block>
-      </Stack>
-      <Stack gap="xs">
-        <Block>c</Block>
-        <Block>d</Block>
-      </Stack>
-    </Stack>
-  ),
-};
-
-export const Horizontal: Story = {
-  args: { orientation: 'horizontal', gap: 'sm' },
-  render: (args) => (
-    <Stack {...args}>
-      <Block width="4rem">1</Block>
-      <Block width="4rem">2</Block>
-      <Block width="4rem">3</Block>
-    </Stack>
-  ),
-};
-
-export const HorizontalAlign: Story = {
-  parameters: {
-    docs: { description: { story: 'Children are centered on the cross axis unless `align` says otherwise.' } },
-  },
-  render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-      {ALIGNS.map((align) => (
-        <Stack key={align} orientation="horizontal" align={align}>
-          <Block width="4rem" height="2rem">{align}</Block>
-          <Block width="4rem" height="3.5rem" />
-          <Block width="4rem" height="1.5rem" />
+      {ORIENTATIONS.map((orientation) => (
+        <Stack key={orientation} gap="xs">
+          <Text variant="caption">{orientation}</Text>
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: orientation === 'vertical' ? 'row' : 'column',
+              gap: '1.5rem',
+              alignItems: 'flex-start',
+            }}
+          >
+            {GAPS.map((gap) => (
+              <Stack key={gap} orientation={orientation} gap={gap}>
+                <Block width="2.5rem">{gap}</Block>
+                <Block width="2.5rem" />
+                <Block width="2.5rem" />
+              </Stack>
+            ))}
+          </div>
         </Stack>
       ))}
-    </div>
+    </Stack>
   ),
 };
 
-export const HorizontalGaps: Story = {
-  render: () => (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-      {GAPS.map((gap) => (
-        <Stack key={gap} orientation="horizontal" gap={gap}>
-          <Block width="2.5rem">{gap}</Block>
-          <Block width="2.5rem" />
-          <Block width="2.5rem" />
-        </Stack>
-      ))}
-    </div>
-  ),
-};
-
-export const HorizontalWrapping: Story = {
+export const Wrapping: Story = {
   parameters: {
-    docs: { description: { story: 'Children wrap onto the next line when they do not fit the width. Set `wrap` to allow it.' } },
+    storyWidth: 'lg',
+    docs: { description: { story: 'Children wrap onto the next line when `wrap` is set and they do not fit the width.' } },
   },
   render: () => (
-    <Stack orientation="horizontal" wrap>
-      {Array.from({ length: 6 }, (_, i) => (
-        <Block key={i} width="7rem">{i + 1}</Block>
+    <Stack gap="lg">
+      {[true, false].map((wrap) => (
+        <Captioned key={String(wrap)} caption={wrap ? 'wrap' : 'wrap unset: the blocks shrink to stay on one line'}>
+          <Stack orientation="horizontal" wrap={wrap} style={{ width: '24rem' }}>
+            {Array.from({ length: 4 }, (_, i) => (
+              <Block key={i} width="7rem">{i + 1}</Block>
+            ))}
+          </Stack>
+        </Captioned>
       ))}
     </Stack>
   ),
 };
 
-export const MixedOrientation: Story = {
+export const Nesting: Story = {
+  parameters: {
+    docs: { description: { story: 'Stacks nest: a vertical stack of vertical groups, and a vertical stack of horizontal rows.' } },
+  },
   render: () => (
-    <Stack gap="md">
-      <Stack orientation="horizontal" gap="xs">
-        <Block width="4rem">a</Block>
-        <Block width="4rem">b</Block>
+    <Stack gap="lg">
+      <Stack gap="lg">
+        <Stack gap="xs">
+          <Block>a</Block>
+          <Block>b</Block>
+        </Stack>
+        <Stack gap="xs">
+          <Block>c</Block>
+          <Block>d</Block>
+        </Stack>
       </Stack>
-      <Stack orientation="horizontal" gap="xs">
-        <Block width="4rem">c</Block>
-        <Block width="4rem">d</Block>
+      <Stack gap="md">
+        <Stack orientation="horizontal" gap="xs">
+          <Block width="4rem">a</Block>
+          <Block width="4rem">b</Block>
+        </Stack>
+        <Stack orientation="horizontal" gap="xs">
+          <Block width="4rem">c</Block>
+          <Block width="4rem">d</Block>
+        </Stack>
       </Stack>
     </Stack>
   ),

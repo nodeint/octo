@@ -4,9 +4,11 @@ import * as React from 'react';
 import { expect, fn, userEvent, waitFor } from 'storybook/test';
 
 import { ArrowIcon } from '../support/icons';
+import { Matrix } from '../support/matrix';
 import { browserPointer } from '../support/pointer';
+import { SEMANTIC_TONES, SWATCH_TONES } from '../support/tones';
 
-const TONES = ['base', 'primary', 'destructive', 'success', 'warning', 'info'] as const;
+const TONES = [...SEMANTIC_TONES, ...SWATCH_TONES] as const;
 const EMPHASES = ['ghost', 'ghost-subtle'] as const;
 const UNDERLINES = ['none', 'hover', 'always'] as const;
 
@@ -51,7 +53,8 @@ const meta = {
     docs: {
       description: {
         component: [
-          'An `<a>` that shares `Action`\'s paint but never draws a border or a background.',
+          'An `<a>` that shares `Action`\'s paint but never draws a border or a background. Use it for navigation;',
+          'use Action for commands.',
           'Pass `render` to swap in a router link.',
           '',
           'Accessibility contract:',
@@ -110,34 +113,16 @@ export const Demo: Story = {
 
 export const ToneAndEmphasis: Story = {
   parameters: {
-    docs: { description: { story: 'Every tone in both emphases. A link never draws a fill or a border.' } },
+    docs: { description: { story: 'Every tone in both emphases, and a link never draws a fill or a border.' } },
   },
   render: () => (
-    <div
-      style={{
-        display: 'grid',
-        gridTemplateColumns: `max-content repeat(${EMPHASES.length}, max-content)`,
-        columnGap: '1.5rem',
-        rowGap: '1rem',
-        alignItems: 'center',
-        justifyItems: 'start',
-      }}
-    >
-      <span aria-hidden="true" />
-      {EMPHASES.map((emphasis) => <Text key={emphasis} variant="caption">{emphasis}</Text>)}
-      {TONES.map((tone) => (
-        <React.Fragment key={tone}>
-          <Text variant="caption">{tone}</Text>
-          {EMPHASES.map((emphasis) => (
-            <ActionLink key={emphasis} href="#" tone={tone} emphasis={emphasis}>Link text</ActionLink>
-          ))}
-        </React.Fragment>
-      ))}
-    </div>
+    <Matrix columns={EMPHASES} rows={TONES} parts={2}>
+      {(tone, emphasis) => <ActionLink href="#" tone={tone} emphasis={emphasis}>Link text</ActionLink>}
+    </Matrix>
   ),
 };
 
-export const Underline: Story = {
+export const Underlines: Story = {
   parameters: {
     docs: { description: { story: '`none`, `hover` (default) and `always`.' } },
   },
@@ -152,7 +137,7 @@ export const Underline: Story = {
 
 export const UnderlineOnHover: Story = {
   parameters: {
-    docs: { description: { story: 'The underline appears on hover. Checked with a real browser pointer, so the hover part runs only under Vitest.' } },
+    docs: { description: { story: 'The underline appears on hover, and the hover part of the check runs only under Vitest because it needs a real browser pointer.' } },
   },
   args: { children: 'Hover me', href: '#', underline: 'hover' },
   play: async ({ canvas }) => {
@@ -168,63 +153,9 @@ export const UnderlineOnHover: Story = {
   },
 };
 
-/** Hover and active with a real browser pointer: the text follows the paint slots and no fill or border appears. */
-async function checkPointerStates(
-  pointer: NonNullable<Awaited<ReturnType<typeof browserPointer>>>,
-  link: HTMLElement,
-  shouldChangeOnHover: boolean,
-): Promise<void> {
-  const restColor = getComputedStyle(link).color;
-
-  const hoverColor = slotColor(link, '--variant-fg-hover');
-  await pointer.hover(link);
-  await waitFor(() => expect(getComputedStyle(link).color).toBe(hoverColor));
-  await expectNoFillNoBorder(link);
-  if (shouldChangeOnHover) await expect(hoverColor).not.toBe(restColor);
-
-  const activeColor = slotColor(link, '--variant-fg-active');
-  await pointer.pointer({ target: link, keys: '[MouseLeft>]' });
-  await waitFor(() => expect(getComputedStyle(link).color).toBe(activeColor));
-  await expectNoFillNoBorder(link);
-  await pointer.pointer({ keys: '[/MouseLeft]' });
-  await pointer.unhover(link);
-}
-
-export const NoFillNoBorder: Story = {
-  parameters: {
-    docs: { description: { story: 'Rest, hover, active, keyboard focus and disabled never add a background or a border; hover and active only change the text color.' } },
-  },
-  render: () => (
-    <Stack orientation="horizontal" gap="md">
-      <ActionLink href="#" emphasis="ghost" tone="primary" onClick={(event) => event.preventDefault()}>Ghost</ActionLink>
-      <ActionLink href="#" emphasis="ghost-subtle" tone="base" onClick={(event) => event.preventDefault()}>Subtle</ActionLink>
-      <ActionLink href="#" emphasis="ghost" aria-disabled="true">Disabled</ActionLink>
-    </Stack>
-  ),
-  play: async ({ canvas }) => {
-    for (const name of ['Ghost', 'Subtle']) {
-      await expectNoFillNoBorder(canvas.getByRole('link', { name }));
-    }
-    const disabled = canvas.getByRole('link', { name: 'Disabled' });
-    await expectNoFillNoBorder(disabled);
-    await expect(getComputedStyle(disabled).color).toBe(slotColor(disabled, '--variant-fg-disabled'));
-
-    const pointer = await browserPointer();
-    if (!pointer) return;
-    for (const name of ['Ghost', 'Subtle']) {
-      await checkPointerStates(pointer, canvas.getByRole('link', { name }), name === 'Subtle');
-    }
-    // Keyboard focus on a link the pointer passes: a real Tab continues from the last clicked link.
-    await pointer.tab();
-    const focused = document.activeElement;
-    await expect(focused).toBeInstanceOf(HTMLAnchorElement);
-    if (focused instanceof HTMLElement) await expectNoFillNoBorder(focused);
-  },
-};
-
 export const FocusVisible: Story = {
   parameters: {
-    docs: { description: { story: 'Keyboard focus shows a soft halo and no border. Checked with a real Tab, so it runs only under Vitest.' } },
+    docs: { description: { story: 'Keyboard focus shows a soft halo and no border, and the check runs only under Vitest because it needs a real Tab.' } },
   },
   render: () => <ActionLink href="#">Focused</ActionLink>,
   play: async ({ canvas }) => {
@@ -240,39 +171,9 @@ export const FocusVisible: Story = {
   },
 };
 
-export const DisabledBlocksPointer: Story = {
-  parameters: {
-    docs: { description: { story: '`aria-disabled="true"` paints the disabled color and blocks the pointer. It does not stop Enter from following the link.' } },
-  },
-  args: { onClick: fn() },
-  render: (args) => <ActionLink {...args} href="#" aria-disabled="true">Disabled</ActionLink>,
-  play: async ({ canvas, args }) => {
-    const link = canvas.getByRole('link', { name: 'Disabled' });
-    await expect(getComputedStyle(link).pointerEvents).toBe('none');
-    await expect(getComputedStyle(link).color).toBe(slotColor(link, '--variant-fg-disabled'));
-    // user-event refuses to click an element with pointer-events: none, like a real pointer.
-    await expect(userEvent.click(link)).rejects.toThrow(/pointer-events/);
-    await expect(args.onClick).not.toHaveBeenCalled();
-  },
-};
-
-export const RenderSwap: Story = {
-  parameters: {
-    docs: { description: { story: '`render` swaps the element, here to a router-style link component, and keeps the paint and data attributes.' } },
-  },
-  render: () => <ActionLink render={<RouterLink to="/x" />}>Router link</ActionLink>,
-  play: async ({ canvas }) => {
-    const element = canvas.getByRole('link', { name: 'Router link' });
-    await expect(element).toHaveAttribute('data-router-link');
-    await expect(element).toHaveAttribute('href', '/x');
-    await expect(element).toHaveAttribute('data-slot', 'action-link');
-    await expect(element).toHaveAttribute('data-paint', 'primary-ghost');
-  },
-};
-
 export const WithIcon: Story = {
   parameters: {
-    docs: { description: { story: 'An inline svg next to the label. The icon is decorative, so it is `aria-hidden`.' } },
+    docs: { description: { story: 'An inline svg next to the label, which is decorative and so `aria-hidden`.' } },
   },
   render: () => <ActionLink href="#">Read more <ArrowIcon /></ActionLink>,
   play: async ({ canvas }) => {
@@ -304,9 +205,23 @@ export const ExternalLink: Story = {
   },
 };
 
+export const RenderSwap: Story = {
+  parameters: {
+    docs: { description: { story: '`render` swaps the element, here to a router-style link component, and keeps the paint and data attributes.' } },
+  },
+  render: () => <ActionLink render={<RouterLink to="/x" />}>Router link</ActionLink>,
+  play: async ({ canvas }) => {
+    const element = canvas.getByRole('link', { name: 'Router link' });
+    await expect(element).toHaveAttribute('data-router-link');
+    await expect(element).toHaveAttribute('href', '/x');
+    await expect(element).toHaveAttribute('data-slot', 'action-link');
+    await expect(element).toHaveAttribute('data-paint', 'primary-ghost');
+  },
+};
+
 export const InlineInText: Story = {
   parameters: {
-    docs: { description: { story: 'A link inside a sentence takes the surrounding text size and sits on the baseline. The link is `inline-flex`, so it does not wrap across lines: keep the label short.' } },
+    docs: { description: { story: 'A link inside a sentence takes the surrounding text size and baseline, and stays on one line because it is `inline-flex`.' } },
   },
   render: () => (
     <Text render={<p />} variant="body" style={{ maxWidth: '24rem' }}>
@@ -330,4 +245,76 @@ export const LongLabel: Story = {
     docs: { description: { story: 'A link does not wrap its label; it grows with the text.' } },
   },
   render: () => <ActionLink href="#">A label that is much longer than a typical link</ActionLink>,
+};
+
+/** Hover and active with a real browser pointer: the text follows the paint slots and no fill or border appears. */
+async function checkPointerStates(
+  pointer: NonNullable<Awaited<ReturnType<typeof browserPointer>>>,
+  link: HTMLElement,
+  shouldChangeOnHover: boolean,
+): Promise<void> {
+  const restColor = getComputedStyle(link).color;
+
+  const hoverColor = slotColor(link, '--variant-fg-hover');
+  await pointer.hover(link);
+  await waitFor(() => expect(getComputedStyle(link).color).toBe(hoverColor));
+  await expectNoFillNoBorder(link);
+  if (shouldChangeOnHover) await expect(hoverColor).not.toBe(restColor);
+
+  const activeColor = slotColor(link, '--variant-fg-active');
+  await pointer.pointer({ target: link, keys: '[MouseLeft>]' });
+  await waitFor(() => expect(getComputedStyle(link).color).toBe(activeColor));
+  await expectNoFillNoBorder(link);
+  await pointer.pointer({ keys: '[/MouseLeft]' });
+  await pointer.unhover(link);
+}
+
+export const NoFillNoBorder: Story = {
+  tags: ['!autodocs'],
+  parameters: {
+    docs: { description: { story: 'No state adds a background or a border, and the hover, active and focus parts of the check run only under Vitest because they need a real pointer.' } },
+  },
+  render: () => (
+    <Stack orientation="horizontal" gap="md">
+      <ActionLink href="#" emphasis="ghost" tone="primary" onClick={(event) => event.preventDefault()}>Ghost</ActionLink>
+      <ActionLink href="#" emphasis="ghost-subtle" tone="base" onClick={(event) => event.preventDefault()}>Subtle</ActionLink>
+      <ActionLink href="#" emphasis="ghost" aria-disabled="true">Disabled</ActionLink>
+    </Stack>
+  ),
+  play: async ({ canvas }) => {
+    for (const name of ['Ghost', 'Subtle']) {
+      await expectNoFillNoBorder(canvas.getByRole('link', { name }));
+    }
+    const disabled = canvas.getByRole('link', { name: 'Disabled' });
+    await expectNoFillNoBorder(disabled);
+    await expect(getComputedStyle(disabled).color).toBe(slotColor(disabled, '--variant-fg-disabled'));
+
+    const pointer = await browserPointer();
+    if (!pointer) return;
+    for (const name of ['Ghost', 'Subtle']) {
+      await checkPointerStates(pointer, canvas.getByRole('link', { name }), name === 'Subtle');
+    }
+    // Keyboard focus on a link the pointer passes: a real Tab continues from the last clicked link.
+    await pointer.tab();
+    const focused = document.activeElement;
+    await expect(focused).toBeInstanceOf(HTMLAnchorElement);
+    if (focused instanceof HTMLElement) await expectNoFillNoBorder(focused);
+  },
+};
+
+export const DisabledBlocksPointer: Story = {
+  tags: ['!autodocs'],
+  parameters: {
+    docs: { description: { story: '`aria-disabled="true"` paints the disabled color and blocks the pointer but does not stop Enter from following the link.' } },
+  },
+  args: { onClick: fn() },
+  render: (args) => <ActionLink {...args} href="#" aria-disabled="true">Disabled</ActionLink>,
+  play: async ({ canvas, args }) => {
+    const link = canvas.getByRole('link', { name: 'Disabled' });
+    await expect(getComputedStyle(link).pointerEvents).toBe('none');
+    await expect(getComputedStyle(link).color).toBe(slotColor(link, '--variant-fg-disabled'));
+    // user-event refuses to click an element with pointer-events: none, like a real pointer.
+    await expect(userEvent.click(link)).rejects.toThrow(/pointer-events/);
+    await expect(args.onClick).not.toHaveBeenCalled();
+  },
 };

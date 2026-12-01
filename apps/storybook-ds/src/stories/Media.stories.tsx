@@ -2,8 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Media, Stack, Text } from '@workspace/ds/components';
 
 import { StarIcon } from '../support/icons';
-
-type MediaTone = NonNullable<React.ComponentProps<typeof Media>['tone']>;
+import { Captioned, Matrix } from '../support/matrix';
+import { SEMANTIC_TONES, SWATCH_TONES } from '../support/tones';
 
 const SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
 const RATIOS = ['1:1', '4:3', '3:4', '16:9', '9:16'] as const;
@@ -16,16 +16,17 @@ const VARIANTS = [
   'warning',
   'info',
   'plain',
-  'subtle'
+  'subtle',
 ] as const;
-
+const TONES = [...SEMANTIC_TONES, ...SWATCH_TONES] as const;
+const EMPHASES = ['solid', 'solid-subtle', 'ghost', 'ghost-subtle', 'ghost-muted'] as const;
 
 function picture(color: string): string {
   const svg =
-    '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">' +
-    `<rect width="160" height="160" fill="${color}"/>` +
-    '<circle cx="110" cy="50" r="18" fill="#fff" fill-opacity=".7"/>' +
-    '<path d="M0 160 55 80l40 50 25-30 40 60z" fill="#fff" fill-opacity=".5"/></svg>';
+    '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">'
+    + `<rect width="160" height="160" fill="${color}"/>`
+    + '<circle cx="110" cy="50" r="18" fill="#fff" fill-opacity=".7"/>'
+    + '<path d="M0 160 55 80l40 50 25-30 40 60z" fill="#fff" fill-opacity=".5"/></svg>';
 
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 }
@@ -35,10 +36,29 @@ const meta = {
   component: Media,
   tags: ['autodocs'],
   argTypes: {
-    size: { control: 'inline-radio', options: [...SIZES, 'fill'] },
-    ratio: { control: 'inline-radio', options: RATIOS },
-    kind: { control: 'inline-radio', options: ['default', 'image'] },
-    variant: { control: 'select', options: VARIANTS },
+    size: {
+      control: 'inline-radio',
+      options: [...SIZES, 'fill'],
+      description: 'The step of the mark. `fill` is as wide as its container and square.',
+    },
+    ratio: { control: 'inline-radio', options: RATIOS, description: 'Width to height. Default `1:1`.' },
+    kind: {
+      control: 'inline-radio',
+      options: ['default', 'image'],
+      description: '`image` fills the step and clips its `img`; `default` hugs its content.',
+    },
+    variant: { control: 'select', options: VARIANTS, description: 'A preset tone and emphasis pair.' },
+    tone: { control: 'select', options: [undefined, ...TONES], description: 'Which colors. Pass it with `emphasis`.' },
+    emphasis: { control: 'select', options: [undefined, ...EMPHASES], description: 'How the colors are painted.' },
+  },
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'A small square or ratio-shaped mark that holds an icon or an image, such as an avatar or a logo. '
+          + 'Use it beside text or in a Header or Card. Use a plain `img` when the picture needs no frame.',
+      },
+    },
   },
 } satisfies Meta<typeof Media>;
 
@@ -48,78 +68,98 @@ type Story = StoryObj<typeof meta>;
 
 export const Demo: Story = {
   args: { size: 'md' },
-  render: ({ tone: _tone, emphasis: _emphasis, ...args }) => (
+  parameters: {
+    storyWidth: 'md',
+    docs: { description: { story: 'A mark holding an icon, or an image when `kind` is `image`, with controls for its size, ratio and paint.' } },
+  },
+  render: (args) => (
     <Media {...args}>
-      <StarIcon />
+      {args.kind === 'image' ? <img src={picture('#6366f1')} alt="" /> : <StarIcon />}
     </Media>
   ),
 };
 
-export const Variants: Story = {
+export const Sizes: Story = {
+  parameters: { docs: { description: { story: 'Every size step, smallest first.' } } },
   render: () => (
-    <Stack orientation="horizontal" gap="lg">
-      {VARIANTS.map((variant) => (
-        <Stack key={variant} gap="xs">
-          <Media variant={variant}>
+    <Stack orientation="horizontal" gap="lg" align="end">
+      {SIZES.map((size) => (
+        <Captioned key={size} caption={size}>
+          <Media size={size}>
             <StarIcon />
           </Media>
-        </Stack>
+        </Captioned>
       ))}
     </Stack>
   ),
 };
 
-export const CustomColors: Story = {
-  name: 'Custom Colors',
-  render: () => {
-    const EMPHASES = ['solid', 'solid-subtle', 'ghost', 'ghost-subtle'] as const;
-    const TONES = [
-      'orange',
-      'yellow',
-      'lime',
-      'emerald',
-      'cyan',
-      'blue',
-      'indigo',
-      'violet',
-      'purple',
-      'fuchsia',
-      'pink',
-      'rose',
-      'gray',
-    ] as const satisfies readonly MediaTone[];
-    return (
-      <Stack gap="lg">
-        {EMPHASES.map((emphasis) => (
-          <Stack orientation="horizontal" key={emphasis} gap="lg">
-            {TONES.map((tone) => (
-              <Media key={tone} tone={tone} emphasis={emphasis}>
-                <StarIcon />
-              </Media>
-            ))}
-          </Stack>
-        ))}
-      </Stack>
-    );
-  }
-};
-
-export const Sizes: Story = {
+export const Variants: Story = {
+  parameters: { docs: { description: { story: 'Every variant preset, captioned with its name.' } } },
   render: () => (
-    <Stack orientation="horizontal" gap="lg">
-      {SIZES.map((size) => (
-        <Stack key={size} gap="xs">
-          <Media size={size}>
+    <Stack orientation="horizontal" gap="lg" wrap>
+      {VARIANTS.map((variant) => (
+        <Captioned key={variant} caption={variant}>
+          <Media variant={variant}>
             <StarIcon />
           </Media>
-        </Stack>
+        </Captioned>
       ))}
+    </Stack>
+  ),
+};
+
+export const ToneAndEmphasis: Story = {
+  parameters: { docs: { description: { story: 'Every semantic and swatch tone with every emphasis, set with `tone` and `emphasis`.' } } },
+  render: () => (
+    <Matrix rows={TONES} columns={EMPHASES} parts={2}>
+      {(tone, emphasis) => (
+        <Media tone={tone} emphasis={emphasis}>
+          <StarIcon />
+        </Media>
+      )}
+    </Matrix>
+  ),
+};
+
+export const Ratios: Story = {
+  parameters: { docs: { description: { story: 'Every ratio as an icon mark and as an image, captioned with the ratio.' } } },
+  render: () => (
+    <Matrix rows={['icon', 'image'] as const} columns={RATIOS}>
+      {(row, ratio) => row === 'icon'
+        ? (
+          <Media size="xl" ratio={ratio}>
+            <StarIcon />
+          </Media>
+        )
+        : (
+          <Media size="xl" kind="image" ratio={ratio}>
+            <img src={picture('#6366f1')} alt="" />
+          </Media>
+        )}
+    </Matrix>
+  ),
+};
+
+export const Fill: Story = {
+  parameters: {
+    storyWidth: 'md',
+    docs: { description: { story: '`size="fill"` is as wide as its container, as an icon mark and as an image.' } },
+  },
+  render: () => (
+    <Stack gap="lg">
+      <Media size="fill">
+        <StarIcon />
+      </Media>
+      <Media size="fill" ratio="16:9" kind="image">
+        <img src={picture('#10b981')} alt="" />
+      </Media>
     </Stack>
   ),
 };
 
 export const BesideText: Story = {
-  name: 'Beside Text',
+  parameters: { docs: { description: { story: 'A small mark beside a label and a description.' } } },
   render: () => (
     <Stack orientation="horizontal" gap="md">
       <Media>
@@ -129,46 +169,6 @@ export const BesideText: Story = {
         <Text variant="label">Database</Text>
         <Text variant="description">A small mark beside text.</Text>
       </Stack>
-    </Stack>
-  ),
-};
-
-export const Ratios: Story = {
-  render: () => (
-    <Stack orientation="horizontal" gap="lg" align="end">
-      {RATIOS.map((ratio) => (
-        <Stack key={ratio} gap="xs">
-          <Media size="xl" ratio={ratio}>
-            <StarIcon />
-          </Media>
-          <Text variant="description">{ratio}</Text>
-        </Stack>
-      ))}
-    </Stack>
-  ),
-};
-
-export const Image: Story = {
-  render: () => (
-    <Stack orientation="horizontal" gap="lg" align="end">
-      {RATIOS.map((ratio) => (
-        <Media key={ratio} size="xl" kind="image" ratio={ratio}>
-          <img src={picture('#6366f1')} alt="" />
-        </Media>
-      ))}
-    </Stack>
-  ),
-};
-
-export const Fill: Story = {
-  render: () => (
-    <Stack gap="lg" style={{ width: '16rem' }}>
-      <Media size="fill">
-        <StarIcon />
-      </Media>
-      <Media size="fill" ratio="16:9" kind="image">
-        <img src={picture('#10b981')} alt="" />
-      </Media>
     </Stack>
   ),
 };

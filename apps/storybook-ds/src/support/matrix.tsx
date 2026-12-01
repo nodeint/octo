@@ -1,8 +1,28 @@
 import { Text } from '@workspace/ds/components';
 import * as React from 'react';
 
-/** A labelled grid: the first row holds column headings and the first cell of each row its heading. */
-export function Matrix<Row extends string, Column extends string>({ columns, rows, children }: {
+/**
+ * A labelled grid: the first row holds column headings and the first cell of each row its heading.
+ * `parts` splits a long list of rows into that many grids side by side, so the story stays inside the screenshot.
+ */
+export function Matrix<Row extends string, Column extends string>({ columns, rows, parts = 1, children }: {
+  columns: readonly Column[];
+  rows: readonly Row[];
+  parts?: number;
+  children: (row: Row, column: Column) => React.ReactNode;
+}): React.JSX.Element {
+  const size = Math.ceil(rows.length / parts);
+  const groups = Array.from({ length: parts }, (_, index) => rows.slice(index * size, (index + 1) * size));
+  return (
+    <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'flex-start' }}>
+      {groups.map((group) => (
+        <MatrixGrid key={group.join()} columns={columns} rows={group}>{children}</MatrixGrid>
+      ))}
+    </div>
+  );
+}
+
+function MatrixGrid<Row extends string, Column extends string>({ columns, rows, children }: {
   columns: readonly Column[];
   rows: readonly Row[];
   children: (row: Row, column: Column) => React.ReactNode;

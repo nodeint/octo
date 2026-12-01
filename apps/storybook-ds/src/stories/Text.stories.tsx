@@ -2,6 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Stack, Text, type TextRole } from '@workspace/ds/components';
 import { expect } from 'storybook/test';
 
+import { Captioned } from '../support/matrix';
+
 const ROLES = [
   'display', 'title-lg', 'title-md', 'title-sm', 'subtitle', 'body-lg', 'body', 'body-sm',
   'label', 'label-sm', 'action', 'action-sm', 'description', 'caption', 'code', 'field',
@@ -36,17 +38,26 @@ const meta = {
   component: Text,
   tags: ['autodocs'],
   argTypes: {
-    variant: { control: 'select', options: [undefined, ...ROLES] },
-    align: { control: 'inline-radio', options: [undefined, ...ALIGNS] },
-    overflow: { control: 'select', options: [undefined, ...OVERFLOWS] },
-    italic: { control: 'boolean' },
-    numeric: { control: 'boolean' },
+    variant: {
+      control: 'select',
+      options: [undefined, ...ROLES],
+      description: 'The text role: size, weight, leading, family, and color come from it. Left unset, the text inherits.',
+    },
+    align: { control: 'inline-radio', options: [undefined, ...ALIGNS], description: 'Text alignment.' },
+    overflow: {
+      control: 'select',
+      options: [undefined, ...OVERFLOWS],
+      description: 'How long text behaves when it does not fit.',
+    },
+    italic: { control: 'boolean', description: 'Italic text.' },
+    numeric: { control: 'boolean', description: 'Tabular figures for columns of numbers.' },
   },
   parameters: {
     docs: {
       description: {
         component: [
-          'Typography for one run of text. `variant` picks a type role (size, weight, leading, family and,',
+          'Typography for one run of text. Use it for any text that should follow the type roles; use a plain element',
+          'when the text should inherit everything. `variant` picks a type role (size, weight, leading, family and,',
           'for some roles, color).',
           '',
           '- Without `variant` the text inherits its font and color from the parent.',
@@ -85,6 +96,7 @@ function resolveToken(element: HTMLElement, property: 'font-size' | 'font-weight
 }
 
 export const Demo: Story = {
+  parameters: { docs: { description: { story: 'Text with the body role and controls for its role, alignment and overflow, where the check asserts the rendered element.' } } },
   args: { variant: 'body', children: 'Text sets the type role of a run of text.' },
   play: async ({ canvas }) => {
     const text = canvas.getByText('Text sets the type role of a run of text.');
@@ -96,6 +108,7 @@ export const Demo: Story = {
 };
 
 export const Roles: Story = {
+  parameters: { docs: { description: { story: 'Every type role, grouped by use, where the check compares each role with its tokens.' } } },
   render: () => (
     <Stack gap="lg">
       {ROLE_GROUPS.map((group) => (
@@ -119,74 +132,8 @@ export const Roles: Story = {
   },
 };
 
-const ELEMENTS = [
-  ['h1', 'display'], ['h2', 'title-lg'], ['h3', 'title-md'], ['h4', 'title-sm'], ['h5', 'label'], ['h6', 'label-sm'],
-  ['p', 'body'], ['label', 'label'], ['code', 'code'],
-] as const;
-
-export const SemanticElements: Story = {
-  render: () => (
-    <Stack gap="xs">
-      <Text variant="display" render={<h1 data-testid="el-h1" />}>Heading one</Text>
-      <Text variant="title-lg" render={<h2 data-testid="el-h2" />}>Heading two</Text>
-      <Text variant="title-md" render={<h3 data-testid="el-h3" />}>Heading three</Text>
-      <Text variant="title-sm" render={<h4 data-testid="el-h4" />}>Heading four</Text>
-      <Text variant="label" render={<h5 data-testid="el-h5" />}>Heading five</Text>
-      <Text variant="label-sm" render={<h6 data-testid="el-h6" />}>Heading six</Text>
-      <Text variant="body" render={<p data-testid="el-p" />}>A paragraph of body text.</Text>
-      <Text variant="label" render={<label data-testid="el-label" htmlFor="el-label-input" />}>A label</Text>
-      <input id="el-label-input" style={{ border: '1px solid currentColor', borderRadius: '4px', padding: '0.25rem 0.5rem', width: '12rem' }} />
-      <Text variant="code" render={<code data-testid="el-code" />}>const answer = 42;</Text>
-    </Stack>
-  ),
-  play: async ({ canvas }) => {
-    for (const [tag, variant] of ELEMENTS) {
-      const element = canvas.getByTestId(`el-${tag}`);
-      await expect(element.tagName).toBe(tag.toUpperCase());
-      await expect(element).toHaveClass('text');
-      await expect(element).toHaveAttribute('data-slot', 'text');
-      await expect(element).toHaveAttribute('data-variant', variant);
-    }
-    await expect(canvas.getByLabelText('A label')).toHaveAttribute('id', 'el-label-input');
-  },
-};
-
-export const Colors: Story = {
-  render: () => (
-    <Stack gap="xs">
-      <Text variant="body" data-testid="color-body">Body inherits the parent color</Text>
-      <Text variant="label-sm" data-testid="color-label-sm">Label small is muted</Text>
-      <Text variant="description" data-testid="color-description">Description is subtle</Text>
-      <Text variant="caption" data-testid="color-caption">Caption is subtle</Text>
-    </Stack>
-  ),
-  play: async ({ canvas }) => {
-    const slot = (id: string, name: string): string =>
-      resolveColor(getComputedStyle(canvas.getByTestId(id)).getPropertyValue(name));
-    const color = (id: string): string => getComputedStyle(canvas.getByTestId(id)).color;
-    await expect(color('color-label-sm')).toBe(slot('color-label-sm', '--variant-fg-muted'));
-    await expect(color('color-description')).toBe(slot('color-description', '--variant-fg-subtle'));
-    await expect(color('color-caption')).toBe(slot('color-caption', '--variant-fg-subtle'));
-    const parent = canvas.getByTestId('color-body').parentElement;
-    await expect(parent).not.toBeNull();
-    await expect(color('color-body')).toBe(parent ? getComputedStyle(parent).color : '');
-  },
-};
-
-export const Inherit: Story = {
-  render: () => (
-    <div data-testid="inherit-parent" style={{ fontSize: '22px', color: 'rgb(200, 30, 60)' }}>
-      <Text data-testid="inherit-text">Without a variant the text inherits</Text>
-    </div>
-  ),
-  play: async ({ canvas }) => {
-    const style = getComputedStyle(canvas.getByTestId('inherit-text'));
-    await expect(style.fontSize).toBe('22px');
-    await expect(style.color).toBe('rgb(200, 30, 60)');
-  },
-};
-
-export const Align: Story = {
+export const Alignments: Story = {
+  parameters: { docs: { description: { story: 'Every `align` value in left-to-right and right-to-left text.' } } },
   render: () => (
     <Stack gap="md">
       {(['ltr', 'rtl'] as const).map((dir) => (
@@ -209,9 +156,10 @@ export const Align: Story = {
   },
 };
 
-export const Overflow: Story = {
+export const Overflows: Story = {
+  parameters: { docs: { description: { story: 'Every `overflow` mode in a bounded width: truncate, clamp, break, pre and no-wrap.' } } },
   render: () => (
-    <Stack gap="md">
+    <Stack gap="md" style={{ paddingInlineEnd: '12rem' }}>
       {OVERFLOWS.map((overflow) => (
         <div key={overflow} style={{ width: '14rem' }}>
           <Text variant="label-sm" render={<div />}>{overflow}</Text>
@@ -252,7 +200,14 @@ export const Overflow: Story = {
 };
 
 export const Italic: Story = {
+  parameters: { docs: { description: { story: 'Italic text next to upright text.' } } },
   args: { italic: true, children: 'Italic text' },
+  render: (args) => (
+    <Stack gap="xs">
+      <Captioned caption="italic"><Text {...args} /></Captioned>
+      <Captioned caption="italic unset"><Text>Upright text</Text></Captioned>
+    </Stack>
+  ),
   play: async ({ canvas }) => {
     const text = canvas.getByText('Italic text');
     await expect(text).toHaveAttribute('data-italic');
@@ -263,6 +218,7 @@ export const Italic: Story = {
 const FIGURES = ['1,111.11', '8,888.88', '1.00', '1,000,000.00'];
 
 export const Numeric: Story = {
+  parameters: { docs: { description: { story: 'Tabular figures keep the digits of a column aligned; the default figures do not.' } } },
   render: () => (
     <Stack orientation="horizontal" gap="xl">
       {[false, true].map((numeric) => (
@@ -289,5 +245,75 @@ export const Numeric: Story = {
     }
     const equal = canvas.getByTestId('num-1,111.11').getBoundingClientRect().width;
     await expect(canvas.getByTestId('num-8,888.88').getBoundingClientRect().width).toBeCloseTo(equal, 1);
+  },
+};
+
+export const Colors: Story = {
+  parameters: { docs: { description: { story: 'Which roles set a color: `label-sm` is muted, `description` and `caption` are subtle, the rest inherit.' } } },
+  render: () => (
+    <Stack gap="xs">
+      <Text variant="body" data-testid="color-body">Body inherits the parent color</Text>
+      <Text variant="label-sm" data-testid="color-label-sm">Label small is muted</Text>
+      <Text variant="description" data-testid="color-description">Description is subtle</Text>
+      <Text variant="caption" data-testid="color-caption">Caption is subtle</Text>
+    </Stack>
+  ),
+  play: async ({ canvas }) => {
+    const slot = (id: string, name: string): string =>
+      resolveColor(getComputedStyle(canvas.getByTestId(id)).getPropertyValue(name));
+    const color = (id: string): string => getComputedStyle(canvas.getByTestId(id)).color;
+    await expect(color('color-label-sm')).toBe(slot('color-label-sm', '--variant-fg-muted'));
+    await expect(color('color-description')).toBe(slot('color-description', '--variant-fg-subtle'));
+    await expect(color('color-caption')).toBe(slot('color-caption', '--variant-fg-subtle'));
+    const parent = canvas.getByTestId('color-body').parentElement;
+    await expect(parent).not.toBeNull();
+    await expect(color('color-body')).toBe(parent ? getComputedStyle(parent).color : '');
+  },
+};
+
+export const Inherit: Story = {
+  parameters: { docs: { description: { story: 'Without a `variant` the text inherits its font size and color from the parent.' } } },
+  render: () => (
+    <div data-testid="inherit-parent" style={{ fontSize: '22px', color: 'rgb(200, 30, 60)' }}>
+      <Text data-testid="inherit-text">Without a variant the text inherits</Text>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const style = getComputedStyle(canvas.getByTestId('inherit-text'));
+    await expect(style.fontSize).toBe('22px');
+    await expect(style.color).toBe('rgb(200, 30, 60)');
+  },
+};
+
+const ELEMENTS = [
+  ['h1', 'display'], ['h2', 'title-lg'], ['h3', 'title-md'], ['h4', 'title-sm'], ['h5', 'label'], ['h6', 'label-sm'],
+  ['p', 'body'], ['label', 'label'], ['code', 'code'],
+] as const;
+
+export const SemanticElements: Story = {
+  parameters: { docs: { description: { story: '`render` swaps the element so the text keeps its role and gets the right meaning, and the check asserts each tag.' } } },
+  render: () => (
+    <Stack gap="xs">
+      <Text variant="display" render={<h1 data-testid="el-h1" />}>Heading one</Text>
+      <Text variant="title-lg" render={<h2 data-testid="el-h2" />}>Heading two</Text>
+      <Text variant="title-md" render={<h3 data-testid="el-h3" />}>Heading three</Text>
+      <Text variant="title-sm" render={<h4 data-testid="el-h4" />}>Heading four</Text>
+      <Text variant="label" render={<h5 data-testid="el-h5" />}>Heading five</Text>
+      <Text variant="label-sm" render={<h6 data-testid="el-h6" />}>Heading six</Text>
+      <Text variant="body" render={<p data-testid="el-p" />}>A paragraph of body text.</Text>
+      <Text variant="label" render={<label data-testid="el-label" htmlFor="el-label-input" />}>A label</Text>
+      <input id="el-label-input" style={{ border: '1px solid currentColor', borderRadius: '4px', padding: '0.25rem 0.5rem', width: '12rem' }} />
+      <Text variant="code" render={<code data-testid="el-code" />}>const answer = 42;</Text>
+    </Stack>
+  ),
+  play: async ({ canvas }) => {
+    for (const [tag, variant] of ELEMENTS) {
+      const element = canvas.getByTestId(`el-${tag}`);
+      await expect(element.tagName).toBe(tag.toUpperCase());
+      await expect(element).toHaveClass('text');
+      await expect(element).toHaveAttribute('data-slot', 'text');
+      await expect(element).toHaveAttribute('data-variant', variant);
+    }
+    await expect(canvas.getByLabelText('A label')).toHaveAttribute('id', 'el-label-input');
   },
 };
