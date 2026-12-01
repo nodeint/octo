@@ -28,7 +28,6 @@ export * from './components/general/collapsible-toolbar/CollapsibleToolbar';
 export * from './components/general/toolbar/Toolbar';
 export * from './components/layout/collapsible/Collapsible';
 export * from './components/layout/pane/Pane';
-export * from './components/layout/scroll-area/ScrollArea';
 export * from './components/layout/separator/Separator';
 export * from './components/navigation/breadcrumb/Breadcrumb';
 export * from './components/navigation/tabs/Tabs';
@@ -84,6 +83,13 @@ export type {
   MediaRatio,
   MediaSize,
   MediaVariant,
+  PanelProps,
+  PanelScrollAreaProps,
+  PanelSize,
+  ScrollAreaAnchor,
+  ScrollAreaOrientation,
+  ScrollAreaProps,
+  ScrollAreaScrollbar,
   SectionBodyProps,
   SectionBodyWidth,
   SectionFooterAlign,
@@ -115,6 +121,15 @@ export {
   Grid,
   GRID_COLUMN_COUNTS,
   Media,
+  Panel,
+  PanelBody,
+  PanelFooter,
+  PanelHeader,
+  PanelMedia,
+  PanelMediaAction,
+  PanelScrollArea,
+  ScrollArea,
+  ScrollBar,
   Section,
   SectionBody,
   SectionDescription,

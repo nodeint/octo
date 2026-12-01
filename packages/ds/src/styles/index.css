@@ -60,6 +60,7 @@
 
 /* Components */
 @import "./components.css" layer(components);
+@import "../components/scroll-area/ScrollArea.css" layer(components);
 @import "../components/section/Section.css" layer(components);
 @import "../components/flex/Flex.css" layer(components);
 @import "../components/grid/Grid.css" layer(components);

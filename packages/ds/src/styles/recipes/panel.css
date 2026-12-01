@@ -6,7 +6,7 @@
  *   --panel-padding       replaces the shell padding (default: the inset), for a re-padded panel
  *   --panel-stack-gap     replaces the gap between parts (default: --panel-gap)
  *
- * Parts: panel-header, panel-footer, panel-media and panel-media-action (inside panel-media). Every .panel sets the body type.
+ * Parts: panel-header, panel-footer, panel-scroll-area, panel-media and panel-media-action (inside panel-media). Every .panel sets the body type.
  *
  * Opt-in hooks a component may set on its own root:
  *   data-panel-transition      transitions color, background-color, border-color and box-shadow
@@ -116,6 +116,19 @@
     margin-block-end: calc(var(--inset) * -1);
     border-bottom-left-radius: var(--panel-radius);
     border-bottom-right-radius: var(--panel-radius);
+  }
+}
+
+/*
+ * Scroll region: bleeds to the sides (data-box-bleed='x') so the scrollbar sits on the panel edge. ScrollArea is
+ * width: 100%, which a negative margin would only shift; auto lets the flex column stretch it to the edges.
+ * The content is padded with the inset again.
+ */
+.panel-scroll-area {
+  width: auto;
+
+  & > .scroll-area-viewport > * {
+    padding-inline: var(--inset);
   }
 }
 

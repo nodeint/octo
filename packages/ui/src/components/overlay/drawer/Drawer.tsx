@@ -1,4 +1,5 @@
 import { Drawer as DrawerPrimitive } from '@base-ui/react/drawer';
+import { Panel, PanelFooter } from '@workspace/ds';
 import * as React from 'react';
 
 import { cn } from '../../../lib/utils';
@@ -71,7 +72,8 @@ function DrawerContent({
           data-slot="drawer-content"
           data-row-type="header"
           data-side={side}
-          className={cn('panel modal-content modal-side drawer-content', className)}
+          render={<Panel />}
+          className={cn('modal-content modal-side drawer-content', className)}
           {...props}
         >
           {children}
@@ -106,9 +108,9 @@ function DrawerHeader({ className, ...props }: React.ComponentProps<'div'>): Rea
 
 function DrawerFooter({ className, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
   return (
-    <div
+    <PanelFooter
       data-slot="drawer-footer"
-      className={cn('panel-footer modal-footer drawer-footer', className)}
+      className={cn('modal-footer drawer-footer', className)}
       {...props}
     />
   );

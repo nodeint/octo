@@ -1,8 +1,7 @@
-import { Box, type BoxBleed, type BoxProps, Flex, type FlexProps, resolveSurfacePaint } from '@workspace/ds';
+import { Box, type BoxBleed, type BoxProps, Flex, type FlexProps, resolveSurfacePaint, ScrollArea, type ScrollAreaProps } from '@workspace/ds';
 import type * as React from 'react';
 
 import { cn } from '../../../lib/utils';
-import { ScrollArea, type ScrollAreaProps } from '../scroll-area/ScrollArea';
 import { Separator } from '../separator/Separator';
 
 /** `variant`, or `tone` with `emphasis`, is the Box paint; without any the pane paints `base` and `outline`. */

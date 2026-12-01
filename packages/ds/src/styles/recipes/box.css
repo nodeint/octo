@@ -4,12 +4,12 @@
  */
 
 .box {
+  box-shadow: var(--box-elevation, 0 0 #0000);
   &[data-paint] {
     --box-border-color: var(--variant-border-color);
     color: var(--variant-fg);
     background-color: var(--variant-bg);
     border-color: var(--box-border-color);
-    box-shadow: var(--box-elevation, 0 0 #0000);
   }
 }
 

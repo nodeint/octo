@@ -1,10 +1,9 @@
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog';
-import { Box } from '@workspace/ds';
+import { Box, Panel, PanelFooter, ScrollArea } from '@workspace/ds';
 import * as React from 'react';
 
 import { cn } from '../../../lib/utils';
 import { Button } from '../../general/button/Button';
-import { ScrollArea } from '../../layout/scroll-area/ScrollArea';
 import { Icon } from '../../typography/icon/Icon';
 
 /** Tells DialogBody whether the panel has a fixed height, so the body is the part that scrolls. */
@@ -65,7 +64,8 @@ function DialogContent({
         data-row-type="header"
         data-size={size}
         data-fill={fill ? '' : undefined}
-        className={cn('panel modal-content modal-centered dialog-content', className)}
+        render={<Panel />}
+        className={cn('modal-content modal-centered dialog-content', className)}
         {...props}
       >
         <DialogFillContext.Provider value={fill}>{children}</DialogFillContext.Provider>
@@ -145,17 +145,17 @@ function DialogFooter({
   layout?: DialogFooterLayout
 }): React.JSX.Element {
   return (
-    <div
+    <PanelFooter
       data-slot="dialog-footer"
       data-layout={layout}
-      className={cn('panel-footer modal-footer dialog-footer', className)}
+      className={cn('modal-footer dialog-footer', className)}
       {...props}
     >
       {children}
       {showCloseButton ? <DialogPrimitive.Close render={<Button variant="outline" />}>
         Close
       </DialogPrimitive.Close> : null}
-    </div>
+    </PanelFooter>
   );
 }
 

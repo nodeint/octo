@@ -18,7 +18,7 @@ function SectionHeader({ className, ...props }: React.ComponentProps<'div'>): Re
   return (
     <Header
       data-slot="section-header"
-      className={cn('section-header', className)}
+      className={className}
       {...props}
     />
   );
@@ -28,7 +28,7 @@ function SectionHeaderMedia({ className, ...props }: MediaProps): React.JSX.Elem
   return (
     <HeaderMedia
       data-slot="section-header-media"
-      className={cn('section-header-media', className)}
+      className={className}
       {...props}
     />
   );
@@ -38,7 +38,7 @@ function SectionHeaderContent({ className, ...props }: React.ComponentProps<'div
   return (
     <HeaderContent
       data-slot="section-header-content"
-      className={cn('section-header-content', className)}
+      className={className}
       {...props}
     />
   );
@@ -48,7 +48,7 @@ function SectionHeaderAction({ className, ...props }: React.ComponentProps<'div'
   return (
     <HeaderAction
       data-slot="section-header-action"
-      className={cn('section-header-action', className)}
+      className={className}
       {...props}
     />
   );
@@ -59,7 +59,7 @@ function SectionTitle({ className, ...props }: React.ComponentProps<'h2'>): Reac
     <HeaderTitle
       render={<h2 />}
       data-slot="section-title"
-      className={cn('section-title', className)}
+      className={className}
       {...props}
     />
   );
@@ -70,7 +70,7 @@ function SectionDescription({ className, ...props }: React.ComponentProps<'p'>):
     <HeaderDescription
       render={<p />}
       data-slot="section-description"
-      className={cn('section-description', className)}
+      className={className}
       {...props}
     />
   );

@@ -1,7 +1,7 @@
 'use client';
 
 import { AlertDialog as AlertDialogPrimitive } from '@base-ui/react/alert-dialog';
-import { type ButtonPaint, toButtonPaint } from '@workspace/ds';
+import { type ButtonPaint, Panel, PanelFooter, toButtonPaint } from '@workspace/ds';
 import * as React from 'react';
 
 import { cn } from '../../../lib/utils';
@@ -52,8 +52,9 @@ function AlertDialogContent({
         data-slot="alert-dialog-content"
         data-row-type="header"
         data-size={size}
+        render={<Panel />}
         className={cn(
-          'panel modal-content modal-centered alert-dialog-content',
+          'modal-content modal-centered alert-dialog-content',
           className
         )}
         {...props}
@@ -83,10 +84,10 @@ function AlertDialogFooter({
   ...props
 }: React.ComponentProps<'div'>): React.JSX.Element {
   return (
-    <div
+    <PanelFooter
       data-slot="alert-dialog-footer"
       className={cn(
-        'panel-footer modal-footer alert-dialog-footer',
+        'modal-footer alert-dialog-footer',
         className
       )}
       {...props}
