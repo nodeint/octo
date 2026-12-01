@@ -25,6 +25,11 @@ type ScrollAreaProps = ScrollAreaPrimitive.Root.Props & {
   orientation?: ScrollAreaOrientation;
   /** Whether the scrollbar is drawn. */
   scrollbar?: ScrollAreaScrollbar;
+  /**
+   * Hides the scrollbar until the user scrolls or points at it. Default `true`; `false` keeps it visible.
+   * Has no effect with `scrollbar="hidden"`, which renders no scrollbar.
+   */
+  autoHide?: boolean;
 };
 
 function ScrollArea({
@@ -35,12 +40,14 @@ function ScrollArea({
   maxHeight,
   orientation = 'vertical',
   scrollbar = 'auto',
+  autoHide = true,
   ...props
 }: ScrollAreaProps): React.JSX.Element {
   return (
     <ScrollAreaPrimitive.Root
       data-slot="scroll-area"
       data-orientation={orientation}
+      data-auto-hide={autoHide ? undefined : 'false'}
       className={cn('scroll-area', className)}
       {...props}
     >

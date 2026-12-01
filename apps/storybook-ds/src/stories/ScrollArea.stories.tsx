@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { ScrollArea } from '@workspace/ds/components';
+import { Box, ScrollArea, Stack, Text } from '@workspace/ds/components';
 import * as React from 'react';
-import { expect, waitFor } from 'storybook/test';
+import { expect, userEvent, waitFor } from 'storybook/test';
 
 import { Captioned } from '../support/matrix';
 import { browserPointer } from '../support/pointer';
@@ -11,20 +11,106 @@ const ORIENTATIONS = ['vertical', 'horizontal'] as const;
 const SCROLLBARS = ['auto', 'hidden'] as const;
 const ANCHORS = ['auto', 'none'] as const;
 
+const HALF = 2;
+const PREPENDED_ROWS = 3;
+const ANCHOR_ROWS = 12;
+
 const SCROLLBAR_SELECTOR = '[data-slot="scroll-area-scrollbar"]';
 
-function Rows({ count = 30 }: { count?: number }): React.JSX.Element {
+const ACTIVITIES = [
+  ['Deploy to production', 'Ava Chen, 2 minutes ago'],
+  ['Review requested on the billing migration and the follow-up cleanup of unused invoice tables', 'Noah Patel, 14 minutes ago'],
+  ['Build passed', 'CI, 31 minutes ago'],
+  ['Comment on onboarding checklist', 'Mia Okafor, 1 hour ago'],
+  ['Release 2.4.0 drafted', 'Liam Novak, 2 hours ago'],
+  ['Invite accepted', 'Sofia Rossi, 3 hours ago'],
+  ['Pipeline retried', 'CI, 5 hours ago'],
+  ['Issue closed: login redirect', 'Ethan Kim, yesterday'],
+  ['Branch merged into next', 'Zoe Martin, yesterday'],
+  ['Dashboard filters updated', 'Lucas Silva, 2 days ago'],
+] as const;
+
+const TAGS = [
+  'All activity', 'Deployments', 'Reviews', 'Comments', 'Releases', 'Invites', 'Pipelines', 'Issues', 'Merges',
+  'Mentions', 'Assigned to me',
+] as const;
+
+function ActivityList({ count = 24, first = 0 }: { count?: number; first?: number }): React.JSX.Element {
   return (
-    <ul style={{ margin: 0, padding: '0 0.75rem', listStyle: 'none' }}>
-      {Array.from({ length: count }, (_, index) => <li key={index} style={{ padding: '0.25rem 0' }}>Row {index + 1}</li>)}
-    </ul>
+    <Stack gap="sm" p="md">
+      {Array.from({ length: count }, (_, index) => {
+        const id = first + index;
+        const [title, meta] = ACTIVITIES[((id % ACTIVITIES.length) + ACTIVITIES.length) % ACTIVITIES.length];
+        return (
+          <Stack key={id} gap="xxs">
+            <Text variant="label">{title}</Text>
+            <Text variant="description">{meta}</Text>
+          </Stack>
+        );
+      })}
+    </Stack>
   );
 }
 
-function Chips({ count = 16 }: { count?: number }): React.JSX.Element {
+function TagStrip({ count = TAGS.length }: { count?: number }): React.JSX.Element {
   return (
-    <div style={{ display: 'flex', gap: '0.5rem', padding: '0.5rem 0.75rem', width: 'max-content' }}>
-      {Array.from({ length: count }, (_, index) => <span key={index}>Chip {index + 1}</span>)}
+    <Stack orientation="horizontal" gap="sm" p="sm" style={{ width: 'max-content' }}>
+      {TAGS.slice(0, count).map((tag) => (
+        <Box key={tag} bordered radius="md" px="sm" py="xs"><Text variant="label">{tag}</Text></Box>
+      ))}
+    </Stack>
+  );
+}
+
+function Frame({ children }: { children: React.ReactNode }): React.JSX.Element {
+  return <Box bordered radius="md" style={{ overflow: 'hidden', width: '100%' }}>{children}</Box>;
+}
+
+function Grid2({ children }: { children: React.ReactNode }): React.JSX.Element {
+  return <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '1.5rem', alignItems: 'start' }}>{children}</div>;
+}
+
+async function scrollToMiddle(viewport: HTMLElement, axis: 'vertical' | 'horizontal'): Promise<void> {
+  const isVertical = axis === 'vertical';
+  const range = isVertical
+    ? viewport.scrollHeight - viewport.clientHeight
+    : viewport.scrollWidth - viewport.clientWidth;
+  const target = Math.round(range / HALF);
+  if (isVertical) viewport.scrollTo({ top: target });
+  else viewport.scrollTo({ left: target });
+  await waitFor(() => expect(isVertical ? viewport.scrollTop : viewport.scrollLeft).toBeGreaterThan(0));
+}
+
+function viewportOf(root: HTMLElement): HTMLElement {
+  const viewport = root.querySelector('[data-slot="scroll-area-viewport"]');
+  if (!(viewport instanceof HTMLElement)) throw new Error('The scroll area did not render.');
+  return viewport;
+}
+
+function scrollbarOf(root: HTMLElement): HTMLElement | null {
+  const scrollbar = root.querySelector(SCROLLBAR_SELECTOR);
+  return scrollbar instanceof HTMLElement ? scrollbar : null;
+}
+
+async function waitForRest(root: HTMLElement, opacity: string): Promise<void> {
+  await waitFor(() => {
+    const scrollbar = scrollbarOf(root);
+    if (!scrollbar) throw new Error('The scrollbar did not render.');
+    if (scrollbar.hasAttribute('data-scrolling')) throw new Error('Still scrolling.');
+    if (getComputedStyle(scrollbar).opacity !== opacity) throw new Error('Still transitioning.');
+  }, { timeout: 3000 });
+}
+
+function Anchored({ anchor }: { anchor: 'auto' | 'none' }): React.JSX.Element {
+  const [prepended, setPrepended] = React.useState(0);
+  return (
+    <div data-testid={`anchor-${anchor}`}>
+      <button type="button" hidden data-testid={`prepend-${anchor}`} onClick={() => setPrepended(PREPENDED_ROWS)} />
+      <Frame>
+        <ScrollArea maxHeight="sm" anchor={anchor} autoHide={false}>
+          <ActivityList count={ANCHOR_ROWS + prepended} first={-prepended} />
+        </ScrollArea>
+      </Frame>
     </div>
   );
 }
@@ -57,6 +143,11 @@ const meta = {
       description: 'Whether the scrollbar is drawn. `hidden` keeps the scrolling.',
       table: { defaultValue: { summary: 'auto' } },
     },
+    autoHide: {
+      control: 'boolean',
+      description: 'Hides the scrollbar until the user scrolls or points at it. `false` keeps it visible.',
+      table: { defaultValue: { summary: 'true' } },
+    },
     anchor: {
       control: 'inline-radio',
       options: ANCHORS,
@@ -67,6 +158,8 @@ const meta = {
   parameters: {
     storyWidth: 'md',
     docs: {
+      // Runs each story's `play` on the docs page, so the areas are scrolled to the middle and show their thumbs.
+      story: { autoplay: true },
       description: {
         component: [
           'A scrollable region with an overlay scrollbar that shows on hover or while scrolling.',
@@ -84,30 +177,49 @@ type Story = StoryObj<typeof meta>;
 
 export const Demo: Story = {
   parameters: {
-    docs: { description: { story: 'A vertical list capped by `maxHeight`; use the controls to change the cap and the axis.' } },
+    docs: { description: { story: 'A framed activity list capped by `maxHeight`; use the controls to change the cap, the axis and the auto-hide. Its hover check runs only under Vitest.' } },
   },
-  args: { maxHeight: 'sm', orientation: 'vertical', scrollbar: 'auto', anchor: 'auto' },
+  args: { maxHeight: 'sm', orientation: 'vertical', scrollbar: 'auto', anchor: 'auto', autoHide: true },
   render: (args) => (
-    <ScrollArea {...args}>
-      {args.orientation === 'horizontal' ? <Chips /> : <Rows />}
-    </ScrollArea>
+    <Frame>
+      <ScrollArea {...args}>
+        {args.orientation === 'horizontal' ? <TagStrip /> : <ActivityList />}
+      </ScrollArea>
+    </Frame>
   ),
+  play: async ({ canvasElement, args }) => {
+    const viewport = viewportOf(canvasElement);
+    await scrollToMiddle(viewport, args.orientation === 'horizontal' ? 'horizontal' : 'vertical');
+    const pointer = await browserPointer();
+    if (!pointer) return;
+    await waitFor(() => expect(scrollbarOf(canvasElement)).not.toBeNull());
+    const scrollbar = scrollbarOf(canvasElement);
+    if (!scrollbar) return;
+    await pointer.hover(scrollbar);
+    await waitFor(() => expect(getComputedStyle(scrollbar).opacity).toBe('1'));
+  },
 };
 
 export const Orientations: Story = {
   parameters: {
-    docs: { description: { story: 'The vertical area scrolls rows; the horizontal area scrolls a strip of chips.' } },
+    storyWidth: 'lg',
+    docs: { description: { story: 'The vertical area scrolls an activity list; the horizontal area scrolls a strip of filter tags.' } },
   },
   render: () => (
-    <div style={{ display: 'grid', gap: '1.5rem' }}>
+    <Grid2>
       <Captioned caption="vertical">
-        <ScrollArea maxHeight="sm"><Rows /></ScrollArea>
+        <Frame><ScrollArea maxHeight="sm" autoHide={false}><ActivityList /></ScrollArea></Frame>
       </Captioned>
       <Captioned caption="horizontal">
-        <ScrollArea orientation="horizontal"><Chips /></ScrollArea>
+        <Frame><ScrollArea orientation="horizontal" autoHide={false}><TagStrip /></ScrollArea></Frame>
       </Captioned>
-    </div>
+    </Grid2>
   ),
+  play: async ({ canvasElement }) => {
+    const [vertical, horizontal] = Array.from(canvasElement.querySelectorAll<HTMLElement>('[data-slot="scroll-area-viewport"]'));
+    await scrollToMiddle(vertical, 'vertical');
+    await scrollToMiddle(horizontal, 'horizontal');
+  },
 };
 
 export const MaxHeights: Story = {
@@ -116,16 +228,19 @@ export const MaxHeights: Story = {
     docs: { description: { story: 'Each step of the height cap, smallest first.' } },
   },
   render: () => (
-    <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'flex-start' }}>
+    <Grid2>
       {MAX_HEIGHTS.map((maxHeight) => (
-        <div key={maxHeight} style={{ width: '6rem' }}>
-          <Captioned caption={maxHeight}>
-            <ScrollArea maxHeight={maxHeight} style={{ width: '100%' }}><Rows count={40} /></ScrollArea>
-          </Captioned>
-        </div>
+        <Captioned key={maxHeight} caption={maxHeight}>
+          <Frame><ScrollArea maxHeight={maxHeight} autoHide={false}><ActivityList count={40} /></ScrollArea></Frame>
+        </Captioned>
       ))}
-    </div>
+    </Grid2>
   ),
+  play: async ({ canvasElement }) => {
+    for (const viewport of canvasElement.querySelectorAll<HTMLElement>('[data-slot="scroll-area-viewport"]')) {
+      await scrollToMiddle(viewport, 'vertical');
+    }
+  },
 };
 
 export const Scrollbars: Story = {
@@ -133,76 +248,96 @@ export const Scrollbars: Story = {
     storyWidth: 'lg',
     docs: {
       description: {
-        story: 'The `auto` area draws a scrollbar, shown here under a pointer that runs only under Vitest; the `hidden` area scrolls without one.',
+        story: 'The `auto` area draws a scrollbar, revealed here by a pointer that runs only under Vitest; the `hidden` area scrolls without one.',
       },
     },
   },
   render: () => (
-    <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'flex-start' }}>
+    <Grid2>
       {SCROLLBARS.map((scrollbar) => (
-        <div key={scrollbar} style={{ width: '9rem' }} data-testid={`scrollbar-${scrollbar}`}>
+        <div key={scrollbar} data-testid={`scrollbar-${scrollbar}`}>
           <Captioned caption={scrollbar}>
-            <ScrollArea maxHeight="sm" scrollbar={scrollbar} style={{ width: '100%' }}><Rows /></ScrollArea>
+            <Frame><ScrollArea maxHeight="sm" scrollbar={scrollbar}><ActivityList /></ScrollArea></Frame>
           </Captioned>
         </div>
       ))}
-    </div>
+    </Grid2>
   ),
   play: async ({ canvas }) => {
     const hiddenArea = canvas.getByTestId('scrollbar-hidden');
+    const autoArea = canvas.getByTestId('scrollbar-auto');
+    await scrollToMiddle(viewportOf(hiddenArea), 'vertical');
+    await scrollToMiddle(viewportOf(autoArea), 'vertical');
     await expect(hiddenArea.querySelector(SCROLLBAR_SELECTOR)).toBeNull();
     // A real pointer is needed for :hover. Outside Vitest there is none, so the hover check is skipped.
     const pointer = await browserPointer();
     if (!pointer) return;
-    const autoArea = canvas.getByTestId('scrollbar-auto');
-    await waitFor(() => expect(autoArea.querySelector(SCROLLBAR_SELECTOR)).not.toBeNull());
-    const scrollbar = autoArea.querySelector(SCROLLBAR_SELECTOR);
-    if (!(scrollbar instanceof HTMLElement)) throw new Error('The auto scrollbar did not render.');
+    await waitFor(() => expect(scrollbarOf(autoArea)).not.toBeNull());
+    const scrollbar = scrollbarOf(autoArea);
+    if (!scrollbar) throw new Error('The auto scrollbar did not render.');
+    // Scrolling reveals the scrollbar too, so wait for it to settle hidden before hovering.
+    await waitForRest(autoArea, '0');
+    await pointer.hover(viewportOf(autoArea));
     await pointer.hover(scrollbar);
     await waitFor(() => expect(getComputedStyle(scrollbar).opacity).toBe('1'));
+  },
+};
+
+export const AutoHide: Story = {
+  parameters: {
+    storyWidth: 'lg',
+    docs: { description: { story: 'With `autoHide` the scrollbar is hidden at rest; with `autoHide={false}` it stays visible.' } },
+  },
+  render: () => (
+    <Grid2>
+      {[true, false].map((autoHide) => (
+        <div key={String(autoHide)} data-testid={`auto-hide-${autoHide}`}>
+          <Captioned caption={`autoHide={${autoHide}}`}>
+            <Frame><ScrollArea maxHeight="sm" autoHide={autoHide}><ActivityList /></ScrollArea></Frame>
+          </Captioned>
+        </div>
+      ))}
+    </Grid2>
+  ),
+  play: async ({ canvas }) => {
+    const shown = canvas.getByTestId('auto-hide-true');
+    const kept = canvas.getByTestId('auto-hide-false');
+    await scrollToMiddle(viewportOf(shown), 'vertical');
+    await scrollToMiddle(viewportOf(kept), 'vertical');
+    await waitForRest(shown, '0');
+    await waitForRest(kept, '1');
   },
 };
 
 export const Anchors: Story = {
   parameters: {
+    storyWidth: 'lg',
     docs: {
       description: {
-        story: 'Both areas look the same at rest; `anchor` only changes how the offset behaves when content above the viewport resizes.',
+        story: '`anchor="auto"` shifts the offset when rows are prepended above the viewport, and `anchor="none"` keeps it.',
       },
     },
   },
   render: () => (
-    <div style={{ display: 'grid', gap: '1.5rem' }}>
+    <Grid2>
       {ANCHORS.map((anchor) => (
-        <Captioned key={anchor} caption={anchor}>
-          <ScrollArea maxHeight="sm" anchor={anchor}><Rows count={12} /></ScrollArea>
-        </Captioned>
+        <Captioned key={anchor} caption={anchor}><Anchored anchor={anchor} /></Captioned>
       ))}
-    </div>
+    </Grid2>
   ),
-};
-
-export const ScrollbarHover: Story = {
-  parameters: {
-    docs: {
-      description: {
-        story: 'Pointing at the scrollbar reveals it, and scrolling reveals it the same way; the hover check runs only under Vitest because it needs a real browser pointer.',
-      },
-    },
-  },
-  render: () => <ScrollArea maxHeight="sm"><Rows /></ScrollArea>,
-  play: async ({ canvasElement }) => {
-    const pointer = await browserPointer();
-    if (!pointer) return;
-    await waitFor(() => expect(canvasElement.querySelector(SCROLLBAR_SELECTOR)).not.toBeNull());
-    const viewport = canvasElement.querySelector('[data-slot="scroll-area-viewport"]');
-    const scrollbar = canvasElement.querySelector(SCROLLBAR_SELECTOR);
-    if (!(viewport instanceof HTMLElement) || !(scrollbar instanceof HTMLElement)) {
-      throw new Error('The scroll area did not render.');
-    }
-    await pointer.hover(viewport);
-    await pointer.hover(scrollbar);
-    await waitFor(() => expect(getComputedStyle(scrollbar).opacity).toBe('1'));
+  play: async ({ canvas }) => {
+    const auto = canvas.getByTestId('anchor-auto');
+    const none = canvas.getByTestId('anchor-none');
+    const autoViewport = viewportOf(auto);
+    const noneViewport = viewportOf(none);
+    await scrollToMiddle(autoViewport, 'vertical');
+    await scrollToMiddle(noneViewport, 'vertical');
+    const autoBefore = autoViewport.scrollTop;
+    const noneBefore = noneViewport.scrollTop;
+    await userEvent.click(canvas.getByTestId('prepend-auto'));
+    await userEvent.click(canvas.getByTestId('prepend-none'));
+    await waitFor(() => expect(autoViewport.scrollTop).toBeGreaterThan(autoBefore));
+    await expect(noneViewport.scrollTop).toBe(noneBefore);
   },
 };
 
@@ -214,12 +349,11 @@ export const FocusVisible: Story = {
       },
     },
   },
-  render: () => <ScrollArea maxHeight="sm"><Rows /></ScrollArea>,
+  render: () => <Frame><ScrollArea maxHeight="sm" autoHide={false}><ActivityList /></ScrollArea></Frame>,
   play: async ({ canvasElement }) => {
     const pointer = await browserPointer();
     if (!pointer) return;
-    const viewport = canvasElement.querySelector('[data-slot="scroll-area-viewport"]');
-    if (!(viewport instanceof HTMLElement)) throw new Error('The scroll area did not render.');
+    const viewport = viewportOf(canvasElement);
     await waitFor(() => expect(viewport.tabIndex).toBe(0));
     await pointer.tab();
     await expect(viewport).toHaveFocus();
@@ -237,10 +371,9 @@ export const ShortContent: Story = {
       },
     },
   },
-  render: () => <ScrollArea maxHeight="lg"><Rows count={3} /></ScrollArea>,
+  render: () => <Frame><ScrollArea maxHeight="lg"><ActivityList count={3} /></ScrollArea></Frame>,
   play: async ({ canvasElement }) => {
-    const viewport = canvasElement.querySelector('[data-slot="scroll-area-viewport"]');
-    if (!(viewport instanceof HTMLElement)) throw new Error('The scroll area did not render.');
+    const viewport = viewportOf(canvasElement);
     await expect(viewport.tabIndex).toBeLessThan(0);
     const pointer = await browserPointer();
     if (!pointer) return;

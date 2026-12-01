@@ -2,8 +2,10 @@
 
 ## Unreleased
 
-- Remove `Section` and its parts, `SectionBodyProps`, `SectionBodyWidth`, `SectionFooterProps`, `SectionFooterAlign` and the
-  `--content-width` token (breaking, no alias).
+- Add `autoHide` to `ScrollArea`: `false` keeps the scrollbar visible instead of showing it only on hover or while
+  scrolling.
+- Remove `Section` and its parts, `SectionBodyProps`, `SectionBodyWidth`, `SectionFooterProps`, `SectionFooterAlign` and
+  the `--content-width` token (breaking, no alias).
 - Separate the border from emphasis (breaking, no alias). Emphasis is now `solid`, `solid-subtle`, `ghost`,
   `ghost-subtle` and `ghost-muted`: `soft` is renamed `solid-subtle`, `outline` is no longer an emphasis, and `muted`
   is removed from `ActionEmphasis` (the Button preset `muted` still maps to `ghost-subtle`). Every paint now carries

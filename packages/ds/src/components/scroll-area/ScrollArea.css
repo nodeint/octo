@@ -72,6 +72,10 @@
   opacity: 1;
 }
 
+.scroll-area[data-auto-hide='false'] > .scroll-area-scrollbar {
+  opacity: 1;
+}
+
 .scroll-area-scrollbar[data-orientation='horizontal'] {
   height: var(--scrollbar-size);
   flex-direction: column;
