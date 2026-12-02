@@ -14,7 +14,7 @@ type FlexJustify =
   | 'space-evenly'
 type FlexWrap = 'nowrap' | 'wrap' | 'wrap-reverse'
 
-type FlexProps = BoxProps & {
+type FlexProps<Element extends React.ElementType = 'div'> = BoxProps<Element> & {
   /** The main axis. Defaults to `row`. */
   direction?: FlexDirection
   /** Alignment of the children along the cross axis. */
@@ -33,7 +33,7 @@ type FlexProps = BoxProps & {
   inline?: boolean
 }
 
-function Flex({
+function FlexRoot({
   className,
   style,
   direction,
@@ -60,6 +60,11 @@ function Flex({
     />
   );
 }
+
+/** Like `Box`, `Flex` types its props from the tag it renders: `<Flex<'ul'> render={<ul />}>`. */
+type FlexComponent = <Element extends React.ElementType = 'div'>(props: FlexProps<Element>) => React.JSX.Element;
+
+const Flex = FlexRoot as FlexComponent;
 
 /** Flexible space between flex items: it grows to fill what is left and pushes its siblings apart. */
 function Spacer({ className, ...props }: React.ComponentProps<'div'>): React.JSX.Element {

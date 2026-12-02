@@ -12,7 +12,6 @@ export * from './components/data-display/trace/Trace';
 export * from './components/form/checkbox/Checkbox';
 export * from './components/form/combobox/Combobox';
 export * from './components/form/editable-text/EditableText';
-export * from './components/form/field/Field';
 export * from './components/form/input-group/InputGroup';
 export * from './components/form/radio-group/RadioGroup';
 export * from './components/form/select/Select';
@@ -38,7 +37,6 @@ export * from './components/overlay/tooltip/Tooltip';
 export * from './components/typography/highlighted-text/HighlightedText';
 export * from './components/typography/icon/Icon';
 export * from './components/typography/kbd/Kbd';
-export * from './components/typography/label/Label';
 export type { ColorName, IconName } from './constants';
 export { COLOR_NAMES } from './constants';
 export { useIsMobile } from './hooks/use-is-mobile';
@@ -75,6 +73,8 @@ export type {
   DialogFooterLayout,
   DialogFooterProps,
   DialogSize,
+  FieldLegendVariant,
+  FieldOrientation,
   FlexAlign,
   FlexDirection,
   FlexJustify,
@@ -149,10 +149,21 @@ export {
   DialogPortal,
   DialogTitle,
   DialogTrigger,
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  FieldLegend,
+  FieldSeparator,
+  FieldSet,
+  FieldTitle,
   Flex,
   Grid,
   GRID_COLUMN_COUNTS,
   Input,
+  Label,
   Media,
   Panel,
   PanelBody,

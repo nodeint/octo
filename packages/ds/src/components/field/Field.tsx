@@ -1,19 +1,36 @@
 'use client';
 
-import { Separator } from '@workspace/ds';
 import type { ReactNode } from 'react';
 
-import { cn } from '../../../lib/utils';
-import { Label } from '../../typography/label/Label';
+import type { OmitFromUnion } from '../../lib/paint';
+import { cn } from '../../lib/utils';
+import { Label } from '../label/Label';
+import { Separator } from '../separator/Separator';
+import type { StackProps } from '../stack/Stack';
+import { Stack } from '../stack/Stack';
 
 type FieldOrientation = 'vertical' | 'horizontal' | 'responsive'
 type FieldLegendVariant = 'legend' | 'label'
 
-function FieldSet({ className, ...props }: React.ComponentProps<'fieldset'>): React.JSX.Element {
+/** `Field` and `FieldGroup` fill their container, so they take no `bleed` and no `width`. */
+type FieldStackProps<Element extends React.ElementType = 'div'> = OmitFromUnion<
+  StackProps<Element>,
+  'bleed' | 'width'
+>
+
+/**
+ * The native props of a `fieldset` (`disabled`, `form`, `name`) next to the Stack props.
+ * `render` stays a `fieldset`.
+ */
+type FieldSetProps = OmitFromUnion<FieldStackProps<'fieldset'>, 'render'>;
+
+function FieldSet({ className, ...props }: FieldSetProps): React.JSX.Element {
   return (
-    <fieldset
+    <Stack<'fieldset'>
+      gap="md"
+      render={<fieldset />}
       data-slot="field-set"
-      className={cn('stack field-set', className)}
+      className={cn('field-set', className)}
       {...props}
     />
   );
@@ -34,11 +51,13 @@ function FieldLegend({
   );
 }
 
-function FieldGroup({ className, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
+function FieldGroup({ className, ...props }: FieldStackProps): React.JSX.Element {
   return (
-    <div
+    <Stack
+      gap="lg"
+      width="full"
       data-slot="field-group"
-      className={cn('stack field-group', className)}
+      className={cn('field-group', className)}
       {...props}
     />
   );
@@ -48,23 +67,26 @@ function Field({
   className,
   orientation = 'vertical',
   ...props
-}: React.ComponentProps<'div'> & {
+}: OmitFromUnion<FieldStackProps, 'orientation'> & {
   orientation?: FieldOrientation
 }): React.JSX.Element {
   return (
-    <div
+    <Stack
+      width="full"
       role="group"
       data-slot="field"
-      data-orientation={orientation}
+      data-field-orientation={orientation}
+      orientation={orientation === 'horizontal' ? 'horizontal' : 'vertical'}
       className={cn('field', className)}
       {...props}
     />
   );
 }
 
-function FieldContent({ className, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
+function FieldContent({ className, ...props }: StackProps): React.JSX.Element {
   return (
-    <div
+    <Stack
+      gap="xs"
       data-slot="field-content"
       className={cn('field-content', className)}
       {...props}
@@ -85,9 +107,10 @@ function FieldLabel({
   );
 }
 
-function FieldTitle({ className, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
+function FieldTitle({ className, ...props }: StackProps): React.JSX.Element {
   return (
-    <div
+    <Stack
+      orientation="horizontal"
       data-slot="field-label"
       className={cn('field-title', className)}
       {...props}
@@ -109,24 +132,27 @@ function FieldSeparator({
   children,
   className,
   ...props
-}: React.ComponentProps<'div'> & {
+}: FieldStackProps & {
   children?: React.ReactNode
 }): React.JSX.Element {
   return (
-    <div
+    <Stack
+      orientation="horizontal"
       data-slot="field-separator"
-      data-content={!!children}
       className={cn('field-separator', className)}
       {...props}
     >
       <Separator />
-      {children ? <span
-          className="field-separator-content"
-          data-slot="field-separator-content"
-        >
-          {children}
-        </span> : null}
-    </div>
+      {children ? <>
+          <span
+            className="field-separator-content"
+            data-slot="field-separator-content"
+          >
+            {children}
+          </span>
+          <Separator />
+        </> : null}
+    </Stack>
   );
 }
 
@@ -138,11 +164,11 @@ function fieldMessageEntry(error: FieldMessage): [string | undefined, FieldMessa
 
 function FieldErrorList({ errors }: { errors: FieldMessage[] }) {
   return (
-    <ul className="field-error-list">
+    <Stack render={<ul />} gap="xs" className="field-error-list">
       {errors.map((error, index) =>
         error?.message && <li key={index}>{error.message}</li>
       )}
-    </ul>
+    </Stack>
   );
 }
 
@@ -205,4 +231,4 @@ export {
   FieldSet,
   FieldTitle,
 };
-export type { FieldLegendVariant,FieldOrientation };
+export type { FieldLegendVariant, FieldOrientation, FieldSetProps, FieldStackProps };

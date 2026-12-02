@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Move `Field` (with `FieldSet`, `FieldGroup`, `FieldLabel` and the rest) and `Label` into the design system; both are
+  still exported from `@workspace/ui`. Their stylesheets are imported by `@workspace/ds/styles.css`, so `ui` no
+  longer imports them. The `Field` story moves to `storybook-ds`.
 - Move `Dialog` into the design system; it is still exported from `@workspace/ui`. It has no stylesheet of its own and
   is built from `Panel`, `PanelHeader*`, `PanelBody`, `PanelScrollArea` and `PanelFooter`. `DialogHeader` now wraps
   `DialogHeaderMedia`, `DialogHeaderContent` and `DialogHeaderAction`; the `leading` prop is removed. `DialogClose` is

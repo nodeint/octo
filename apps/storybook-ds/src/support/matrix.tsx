@@ -1,4 +1,4 @@
-import { Text } from '@workspace/ds/components';
+import { Box, Stack, Text } from '@workspace/ds/components';
 import * as React from 'react';
 
 /**
@@ -71,5 +71,21 @@ function MatrixRow<Row extends string, Column extends string>({ row, columns, ch
       <Text variant="caption">{row}</Text>
       {cells}
     </>
+  );
+}
+
+/**
+ * One example in a dashed frame with its caption above. Use it for content that is itself made of text, such as a
+ * form field, where `Captioned` would put the caption below and make it read as part of the content.
+ */
+export function Framed({ caption, children }: {
+  caption: string;
+  children: React.ReactNode;
+}): React.JSX.Element {
+  return (
+    <Stack gap="xs">
+      <Text variant="caption">{caption}</Text>
+      <Box bordered borderType="dashed" radius="md" p="md">{children}</Box>
+    </Stack>
   );
 }

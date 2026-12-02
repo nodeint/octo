@@ -54,7 +54,7 @@ type BoxBleedWidth =
   | { bleed?: Exclude<BoxBleed, BoxBleedWithoutWidth>; width?: BoxSize }
   | { bleed?: BoxBleed; width?: undefined };
 
-type BoxBaseProps = useRender.ComponentProps<'div'> & BoxPaint & {
+type BoxBaseProps<Element extends React.ElementType = 'div'> = useRender.ComponentProps<Element> & BoxPaint & {
   /**
    * Extends the box to the edges of the container that pads it, by a negative margin of `--inset`.
    * The container declares `--inset` with the same value as its padding; without one the bleed is 0.
@@ -117,9 +117,13 @@ type BoxBaseProps = useRender.ComponentProps<'div'> & BoxPaint & {
   borderType?: BoxBorderType;
 };
 
-type BoxProps = BoxBaseProps & BoxBleedWidth;
+/**
+ * `Element` is the tag the box renders (`div` by default). It types the native props of that tag, so
+ * `<Box<'fieldset'> render={<fieldset />} disabled>` accepts `disabled`. `render` still swaps the element at run time.
+ */
+type BoxProps<Element extends React.ElementType = 'div'> = BoxBaseProps<Element> & BoxBleedWidth;
 
-function Box({
+function BoxRoot({
   variant,
   tone,
   emphasis,
@@ -196,6 +200,14 @@ function Box({
     render,
   });
 }
+
+/**
+ * `Box` types its props from the tag it renders. The implementation cannot narrow that,
+ * so the signature is declared here.
+ */
+type BoxComponent = <Element extends React.ElementType = 'div'>(props: BoxProps<Element>) => React.JSX.Element;
+
+const Box = BoxRoot as BoxComponent;
 
 export { Box };
 export type {

@@ -4,7 +4,7 @@ import { Box, type BoxProps } from '../box/Box';
 type StackAlign = 'start' | 'center' | 'end';
 type StackOrientation = 'vertical' | 'horizontal';
 
-type StackProps = BoxProps & {
+type StackProps<Element extends React.ElementType = 'div'> = BoxProps<Element> & {
   /** The axis the children run along. Defaults to `vertical`. */
   orientation?: StackOrientation;
   /**
@@ -15,7 +15,7 @@ type StackProps = BoxProps & {
   wrap?: boolean;
 };
 
-function Stack(
+function StackRoot(
   { className, gap = 'sm', orientation = 'vertical', align, wrap, ...props }: StackProps,
 ): React.JSX.Element {
   return (
@@ -30,6 +30,14 @@ function Stack(
     />
   );
 }
+
+/**
+ * Like `Box`, `Stack` types its props from the tag it renders:
+ * `<Stack<'fieldset'> render={<fieldset />} disabled>`.
+ */
+type StackComponent = <Element extends React.ElementType = 'div'>(props: StackProps<Element>) => React.JSX.Element;
+
+const Stack = StackRoot as StackComponent;
 
 export { Stack };
 export type { StackAlign, StackOrientation, StackProps };
