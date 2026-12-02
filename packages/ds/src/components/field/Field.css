@@ -3,36 +3,17 @@
  * - slots: field-set, field-group, field, field-content, field-label, field-description, field-error
  * - field[data-field-orientation=vertical|horizontal|responsive]; Stack's data-orientation is vertical or horizontal,
  *   and `responsive` reads vertical until the group is wide enough.
- * - field[data-disabled=true], field[data-invalid=true]
+ * - field[data-disabled], field[data-invalid]: set by Base UI from the `disabled` and `invalid` props
  * - field-group is a container (field-group) so the responsive orientation reads its width.
  * Direct-child [role=checkbox|radio]: depth is the control and label contract.
  */
 .field-legend {
   margin-block-end: var(--space-xs);
-  font-size: var(--role-label-size);
-  line-height: var(--role-label-leading);
-  font-weight: var(--role-label-weight);
-}
-
-.field-legend[data-variant='label'] {
-  font-size: var(--role-body-size);
-  line-height: var(--role-body-leading);
-  font-weight: var(--role-body-weight);
-}
-
-.field-legend[data-variant='legend'] {
-  font-size: var(--role-body-lg-size);
-  line-height: var(--role-body-lg-leading);
-  font-weight: var(--role-body-lg-weight);
 }
 
 .field-group {
   container-type: inline-size;
   container-name: field-group;
-}
-
-.field[data-invalid='true'] {
-  color: var(--destructive-strong-bg);
 }
 
 /* field-content present: align to the start; the label flexes */
@@ -79,8 +60,13 @@
   }
 }
 
-/* disabled: a host attribute, not group-data on children */
-.field[data-disabled='true'] :is([data-slot='field-label'], .field-title) {
+/* Base UI puts the field state (data-invalid, data-disabled) on the label itself. */
+.field-label[data-invalid] {
+  color: var(--destructive-fg);
+}
+
+.field-label[data-disabled],
+.field[data-disabled] .field-title {
   color: var(--variant-fg-muted);
 }
 
@@ -92,39 +78,32 @@
   width: fit-content;
 }
 
-.field-label:has([data-checked]) {
+.field-choice-card:has([data-checked]) {
   border-color: var(--primary-fg);
   background-color: var(--primary-subtle-bg);
 }
 
-.field-label:has([data-slot='field']) {
+.field-choice-card {
   flex-direction: column;
   width: 100%;
   border: var(--border-width-thin) solid var(--base-border);
   border-radius: var(--radius-surface-md);
 }
 
-.field-label > [data-slot='field'] {
+.field-choice-card > [data-slot='field'] {
   padding: var(--space-sm);
 }
 
 .field-title {
   width: fit-content;
-  font-size: var(--role-label-size);
-  line-height: var(--role-label-leading);
-  font-weight: var(--role-label-weight);
 }
 
 .field-description {
   text-align: start;
-  font-size: var(--role-description-size);
-  line-height: var(--role-description-leading);
-  font-weight: var(--role-description-weight);
-  color: var(--variant-fg-subtle);
 }
 
 /* A description under a legend sits close to it. Under a label, wrap both in FieldContent. */
-[data-variant='legend'] + .field-description {
+[data-legend-variant='legend'] + .field-description {
   margin-block-start: calc(var(--space-xs) * -1);
 }
 
@@ -136,19 +115,6 @@
 .field-separator > [data-slot='separator'] {
   flex: 1 1 0%;
   min-width: var(--space-lg);
-}
-
-.field-separator-content {
-  text-align: center;
-  font-size: var(--role-body-size);
-  line-height: var(--role-body-leading);
-  color: var(--variant-fg-muted);
-}
-
-.field-error {
-  font-size: var(--role-body-size);
-  line-height: var(--role-body-leading);
-  color: var(--destructive-strong-bg);
 }
 
 .field-error-list {

@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   Action,
   Field,
+  FieldChoiceCard,
   FieldContent,
   FieldDescription,
   FieldError,
@@ -10,6 +11,7 @@ import {
   FieldLegend,
   FieldSeparator,
   FieldSet,
+  FieldSetDescription,
   FieldTitle,
   Input,
   Label,
@@ -106,13 +108,13 @@ export const HorizontalLayout: Story = {
         </Field>
       </Framed>
       <Framed caption="With error">
-        <Field orientation="horizontal" data-invalid="true">
+        <Field orientation="horizontal" invalid>
           <FieldContent>
             <FieldLabel htmlFor="field-horizontal-error">Email</FieldLabel>
             <FieldDescription>We only use it to send receipts.</FieldDescription>
             <FieldError>Enter a valid email address.</FieldError>
           </FieldContent>
-          <Input id="field-horizontal-error" type="email" aria-invalid defaultValue="not-an-email" />
+          <Input id="field-horizontal-error" type="email" defaultValue="not-an-email" />
         </Field>
       </Framed>
     </FieldGroup>
@@ -179,7 +181,7 @@ export const Descriptions: Story = {
       <Framed caption="Under a legend">
         <FieldSet>
           <FieldLegend>Address</FieldLegend>
-          <FieldDescription>We need it to deliver your order.</FieldDescription>
+          <FieldSetDescription>We need it to deliver your order.</FieldSetDescription>
         </FieldSet>
       </Framed>
     </FieldGroup>
@@ -196,7 +198,7 @@ export const Legends: Story = {
         <Framed key={variant} caption={variant}>
           <FieldSet>
             <FieldLegend variant={variant}>Notifications</FieldLegend>
-            <FieldDescription>Choose how we reach you.</FieldDescription>
+            <FieldSetDescription>Choose how we reach you.</FieldSetDescription>
           </FieldSet>
         </Framed>
       ))}
@@ -233,7 +235,7 @@ export const Titles: Story = {
 
 export const States: Story = {
   parameters: {
-    docs: { description: { story: 'A field at rest, disabled and invalid. Set `data-disabled` or `data-invalid` on the Field.' } },
+    docs: { description: { story: 'A field at rest, disabled and invalid. Set `disabled` or `invalid` on the Field; its controls and label follow.' } },
   },
   render: () => (
     <FieldGroup gap="lg">
@@ -245,16 +247,16 @@ export const States: Story = {
         </Field>
       </Framed>
       <Framed caption="Disabled">
-        <Field data-disabled="true">
+        <Field disabled>
           <FieldLabel htmlFor="field-state-disabled">Email</FieldLabel>
-          <Input id="field-state-disabled" type="email" defaultValue="m@example.com" disabled />
+          <Input id="field-state-disabled" type="email" defaultValue="m@example.com" />
           <FieldDescription>Enter the email for your account.</FieldDescription>
         </Field>
       </Framed>
       <Framed caption="Invalid">
-        <Field data-invalid="true">
+        <Field invalid>
           <FieldLabel htmlFor="field-state-invalid">Email</FieldLabel>
-          <Input id="field-state-invalid" type="email" aria-invalid defaultValue="not-an-email" />
+          <Input id="field-state-invalid" type="email" defaultValue="not-an-email" />
           <FieldDescription>Enter the email for your account.</FieldDescription>
           <FieldError>Enter a valid email address.</FieldError>
         </Field>
@@ -275,19 +277,19 @@ export const Errors: Story = {
   render: () => (
     <FieldGroup gap="lg">
       <Framed caption="Children">
-        <FieldError>Custom message.</FieldError>
+        <Field invalid><FieldError>Custom message.</FieldError></Field>
       </Framed>
       <Framed caption="One error">
-        <FieldError errors={[{ message: 'This field is required.' }]} />
+        <Field invalid><FieldError errors={[{ message: 'This field is required.' }]} /></Field>
       </Framed>
       <Framed caption="Several errors">
-        <FieldError errors={[{ message: 'Too short.' }, { message: 'Needs a number.' }]} />
+        <Field invalid><FieldError errors={[{ message: 'Too short.' }, { message: 'Needs a number.' }]} /></Field>
       </Framed>
       <Framed caption="Duplicate errors collapse">
-        <FieldError errors={[{ message: 'This field is required.' }, { message: 'This field is required.' }]} />
+        <Field invalid><FieldError errors={[{ message: 'This field is required.' }, { message: 'This field is required.' }]} /></Field>
       </Framed>
       <Framed caption="Empty list renders nothing">
-        <FieldError errors={[]} />
+        <Field invalid><FieldError errors={[]} /></Field>
       </Framed>
     </FieldGroup>
   ),
@@ -386,17 +388,17 @@ export const ChoiceCards: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'A FieldLabel that wraps a whole Field becomes a bordered card; the checked one takes the primary paint.',
+        story: 'A FieldChoiceCard wraps a whole Field in one label and shows it as a bordered card; the checked one takes the primary paint.',
       },
     },
   },
   render: () => (
     <FieldSet>
       <FieldLegend variant="label">Plan</FieldLegend>
-      <FieldDescription>Select the plan for your team.</FieldDescription>
+      <FieldSetDescription>Select the plan for your team.</FieldSetDescription>
       <Stack gap="sm">
         {PLANS.map((plan) => (
-          <FieldLabel key={plan.value} htmlFor={`field-plan-${plan.value}`}>
+          <FieldChoiceCard key={plan.value} htmlFor={`field-plan-${plan.value}`}>
             <Field orientation="horizontal">
               <FieldContent>
                 <FieldTitle>{plan.title}</FieldTitle>
@@ -410,7 +412,7 @@ export const ChoiceCards: Story = {
                 defaultChecked={plan.value === 'plus'}
               />
             </Field>
-          </FieldLabel>
+          </FieldChoiceCard>
         ))}
       </Stack>
     </FieldSet>
@@ -430,7 +432,7 @@ export const Grouping: Story = {
     <FieldGroup>
       <FieldSet>
         <FieldLegend>Address Information</FieldLegend>
-        <FieldDescription>We need your address to deliver your order.</FieldDescription>
+        <FieldSetDescription>We need your address to deliver your order.</FieldSetDescription>
         <FieldGroup>
           <Field>
             <FieldLabel htmlFor="field-group-street">Street Address</FieldLabel>
@@ -462,7 +464,7 @@ export const Composition: Story = {
       <FieldGroup>
         <FieldSet>
           <FieldLegend>Payment Method</FieldLegend>
-          <FieldDescription>All transactions are secure and encrypted.</FieldDescription>
+          <FieldSetDescription>All transactions are secure and encrypted.</FieldSetDescription>
           <FieldGroup>
             <Field>
               <FieldLabel htmlFor="field-form-name">Name on Card</FieldLabel>
@@ -478,7 +480,7 @@ export const Composition: Story = {
         <FieldSeparator />
         <FieldSet>
           <FieldLegend>Billing Address</FieldLegend>
-          <FieldDescription>The billing address associated with your payment method.</FieldDescription>
+          <FieldSetDescription>The billing address associated with your payment method.</FieldSetDescription>
           <Field orientation="horizontal">
             <input id="field-form-same" type="checkbox" defaultChecked />
             <FieldLabel htmlFor="field-form-same">Same as shipping address</FieldLabel>
@@ -528,13 +530,40 @@ export const Rtl: Story = {
     docs: { description: { story: 'The label, description and error follow the inline direction.' } },
   },
   render: () => (
-    <Field dir="rtl" data-invalid="true">
+    <Field dir="rtl" invalid>
       <FieldLabel htmlFor="field-rtl">البريد الإلكتروني</FieldLabel>
-      <Input id="field-rtl" type="email" dir="rtl" aria-invalid defaultValue="خطأ" />
+      <Input id="field-rtl" type="email" dir="rtl" defaultValue="خطأ" />
       <FieldDescription>أدخل البريد الإلكتروني لحسابك.</FieldDescription>
       <FieldError>أدخل عنوان بريد إلكتروني صالحًا.</FieldError>
     </Field>
   ),
+};
+
+export const ErrorFollowsInvalid: Story = {
+  tags: ['!autodocs'],
+  parameters: {
+    docs: { description: { story: 'FieldError shows only while its Field is invalid; the control takes the invalid paint from the same Field.' } },
+  },
+  render: () => (
+    <Stack gap="md">
+      <Field>
+        <FieldLabel htmlFor="field-follow-valid">Valid</FieldLabel>
+        <Input id="field-follow-valid" />
+        <FieldError>Hidden while valid.</FieldError>
+      </Field>
+      <Field invalid>
+        <FieldLabel htmlFor="field-follow-invalid">Invalid</FieldLabel>
+        <Input id="field-follow-invalid" />
+        <FieldError>Shown while invalid.</FieldError>
+      </Field>
+    </Stack>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.queryByText('Hidden while valid.')).toBeNull();
+    await expect(canvas.getByRole('alert')).toHaveTextContent('Shown while invalid.');
+    await expect(canvas.getByLabelText('Invalid')).toHaveAttribute('aria-invalid', 'true');
+    await expect(canvas.getByLabelText('Valid')).not.toHaveAttribute('aria-invalid');
+  },
 };
 
 export const LabelFocusesControl: Story = {
@@ -543,9 +572,9 @@ export const LabelFocusesControl: Story = {
     docs: { description: { story: 'Clicking a FieldLabel focuses the control it points at, and an invalid Field exposes its error as an alert.' } },
   },
   render: () => (
-    <Field data-invalid="true">
+    <Field invalid>
       <FieldLabel htmlFor="field-check">Email</FieldLabel>
-      <Input id="field-check" type="email" aria-invalid />
+      <Input id="field-check" type="email" />
       <FieldError>Enter a valid email address.</FieldError>
     </Field>
   ),

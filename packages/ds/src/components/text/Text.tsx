@@ -1,6 +1,7 @@
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 
+import { paintName, type SurfaceTone } from '../../lib/paint';
 import { cn } from '../../lib/utils';
 
 type TextRole =
@@ -23,16 +24,27 @@ type TextRole =
 
 type TextAlign = 'start' | 'center' | 'end';
 
+/** How strong the text color is within its tone: `strong` is the main text color. */
+type TextToneLevel = 'strong' | 'subtle' | 'muted';
+
 type TextOverflow = 'truncate' | 'clamp-1' | 'clamp-2' | 'clamp-3' | 'break' | 'pre' | 'no-wrap';
 
 /**
  * Renders a `span` by default. Pass `render` with `<p />`, `<h1 />`…`<h6 />`, `<label />` or `<code />`
- * when the meaning needs it.
+ * when the meaning needs it. `Element` is the tag the text renders and types its native props, so
+ * `<Text<'label'> render={<label />} htmlFor="id">` accepts `htmlFor`.
  */
-type TextProps = useRender.ComponentProps<'span'> & {
+type TextProps<Element extends React.ElementType = 'span'> = useRender.ComponentProps<Element> & {
   /** The text role: size, weight, leading, family, and color come from it. Left unset, the text inherits. */
   variant?: TextRole;
   align?: TextAlign;
+  /**
+   * The color family of the text. Left unset, the text keeps the color it inherits (or its role's color).
+   * Without `toneLevel` the text takes the tone's `strong` level.
+   */
+  tone?: SurfaceTone;
+  /** The color level within the tone, or within the inherited paint when `tone` is unset. */
+  toneLevel?: TextToneLevel;
   /** How long text behaves when it does not fit. */
   overflow?: TextOverflow;
   italic?: boolean;
@@ -40,10 +52,12 @@ type TextProps = useRender.ComponentProps<'span'> & {
   numeric?: boolean;
 };
 
-function Text({
+function TextRoot({
   className,
   variant,
   align,
+  tone,
+  toneLevel,
   overflow,
   italic = false,
   numeric = false,
@@ -52,11 +66,26 @@ function Text({
 }: TextProps): React.JSX.Element {
   return useRender({
     defaultTagName: 'span',
-    props: mergeProps<'span'>({ className: cn('text', className) } as React.ComponentProps<'span'>, props),
-    state: { slot: 'text', variant, align, overflow, italic, numeric },
+    props: mergeProps<'span'>(
+      {
+        className: cn('text', className),
+        'data-tone-level': toneLevel,
+        ...(tone === undefined ? {} : { 'data-paint': paintName({ tone, emphasis: 'ghost' }) }),
+      } as React.ComponentProps<'span'>,
+      props,
+    ),
+    state: { slot: 'text', variant, align, tone, overflow, italic, numeric },
     render,
   });
 }
 
+/**
+ * `Text` types its props from the tag it renders. The implementation cannot narrow that,
+ * so the signature is declared here.
+ */
+type TextComponent = <Element extends React.ElementType = 'span'>(props: TextProps<Element>) => React.JSX.Element;
+
+const Text = TextRoot as TextComponent;
+
 export { Text };
-export type { TextAlign, TextOverflow, TextProps, TextRole };
+export type { TextAlign, TextOverflow, TextProps, TextRole, TextToneLevel };

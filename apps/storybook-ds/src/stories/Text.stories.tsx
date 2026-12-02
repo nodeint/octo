@@ -49,6 +49,16 @@ const meta = {
       options: [undefined, ...OVERFLOWS],
       description: 'How long text behaves when it does not fit.',
     },
+    tone: {
+      control: 'select',
+      options: [undefined, 'base', 'primary', 'destructive', 'success', 'warning', 'info'],
+      description: 'The color family of the text. Left unset, the text keeps the color it inherits.',
+    },
+    toneLevel: {
+      control: 'inline-radio',
+      options: [undefined, 'strong', 'subtle', 'muted'],
+      description: 'The color level within the tone, or within the inherited paint when `tone` is unset.',
+    },
     italic: { control: 'boolean', description: 'Italic text.' },
     numeric: { control: 'boolean', description: 'Tabular figures for columns of numbers.' },
   },
@@ -268,6 +278,39 @@ export const Colors: Story = {
     const parent = canvas.getByTestId('color-body').parentElement;
     await expect(parent).not.toBeNull();
     await expect(color('color-body')).toBe(parent ? getComputedStyle(parent).color : '');
+  },
+};
+
+const TONES = ['base', 'primary', 'destructive', 'success', 'warning', 'info'] as const;
+const TONE_LEVELS = ['strong', 'subtle', 'muted'] as const;
+
+export const Tones: Story = {
+  parameters: { docs: { description: { story: 'Every `tone` at every `toneLevel`, where the check compares each color with the tone slot it reads.' } } },
+  render: () => (
+    <Stack gap="xs">
+      {TONES.map((tone) => (
+        <Stack key={tone} orientation="horizontal" gap="lg">
+          {TONE_LEVELS.map((level) => (
+            <Text key={level} tone={tone} toneLevel={level} data-testid={`tone-${tone}-${level}`}>{tone} {level}</Text>
+          ))}
+        </Stack>
+      ))}
+      <Text toneLevel="muted" data-testid="level-only">toneLevel alone keeps the inherited paint</Text>
+    </Stack>
+  ),
+  play: async ({ canvas }) => {
+    const slotName = { strong: '--tone-fg', subtle: '--tone-fg-subtle', muted: '--tone-fg-muted' } as const;
+    for (const tone of TONES) {
+      for (const level of TONE_LEVELS) {
+        const text = canvas.getByTestId(`tone-${tone}-${level}`);
+        await expect(text).toHaveAttribute('data-paint', `${tone}-ghost`);
+        const style = getComputedStyle(text);
+        await expect(style.color).toBe(resolveColor(style.getPropertyValue(slotName[level])));
+      }
+    }
+    const levelOnly = canvas.getByTestId('level-only');
+    await expect(levelOnly).not.toHaveAttribute('data-paint');
+    await expect(getComputedStyle(levelOnly).color).toBe(resolveColor(getComputedStyle(levelOnly).getPropertyValue('--variant-fg-muted')));
   },
 };
 

@@ -13,7 +13,7 @@
   opacity: var(--opacity-dim);
 }
 
-.field[data-disabled='true'] .label {
+.field[data-disabled] .label {
   cursor: not-allowed;
   color: var(--variant-fg-muted);
 }

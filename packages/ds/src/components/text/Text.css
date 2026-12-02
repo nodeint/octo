@@ -110,6 +110,23 @@
   }
 }
 
+/* Tone and level come after the roles so they win over a role's own color. A tone's slots exist only under its data-paint. */
+.text[data-tone] {
+  color: var(--tone-fg);
+}
+
+.text[data-tone-level='strong'] {
+  color: var(--tone-fg, var(--variant-fg));
+}
+
+.text[data-tone-level='subtle'] {
+  color: var(--tone-fg-subtle, var(--variant-fg-subtle));
+}
+
+.text[data-tone-level='muted'] {
+  color: var(--tone-fg-muted, var(--variant-fg-muted));
+}
+
 .text[data-align='start'] {
   text-align: start;
 }

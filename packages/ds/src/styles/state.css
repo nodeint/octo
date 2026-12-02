@@ -11,9 +11,9 @@
 :root,
 .dark {
   --state-focus-border: var(--ring);
-  --state-invalid-border: var(--destructive-strong-bg);
   --state-halo-strength: 40%;
   --state-focus-halo: color-mix(in oklab, var(--state-focus-border) var(--state-halo-strength), transparent);
+  --state-invalid-border: var(--destructive-border);
   --state-invalid-halo: color-mix(in oklab, var(--state-invalid-border) var(--state-halo-strength), transparent);
 }
 
