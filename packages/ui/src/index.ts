@@ -30,7 +30,6 @@ export * from './components/layout/pane/Pane';
 export * from './components/navigation/breadcrumb/Breadcrumb';
 export * from './components/navigation/tabs/Tabs';
 export * from './components/overlay/context-menu/ContextMenu';
-export * from './components/overlay/dialog/Dialog';
 export * from './components/overlay/drawer/Drawer';
 export * from './components/overlay/dropdown-menu/DropdownMenu';
 export type { OverlayWidth } from './components/overlay/overlay-width';
@@ -71,6 +70,11 @@ export type {
   BoxShadow,
   CardProps,
   CardSize,
+  DialogCloseProps,
+  DialogContentProps,
+  DialogFooterLayout,
+  DialogFooterProps,
+  DialogSize,
   FlexAlign,
   FlexDirection,
   FlexJustify,
@@ -131,6 +135,20 @@ export {
   CardMedia,
   CardMediaAction,
   CardTitle,
+  Dialog,
+  DialogBody,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogHeaderAction,
+  DialogHeaderContent,
+  DialogHeaderMedia,
+  DialogOverlay,
+  DialogPortal,
+  DialogTitle,
+  DialogTrigger,
   Flex,
   Grid,
   GRID_COLUMN_COUNTS,

@@ -5,6 +5,7 @@ import {
   DialogContent,
   DialogDescription,
   DialogHeader,
+  DialogHeaderContent,
   DialogTitle,
   DialogTrigger,
   Drawer,
@@ -294,10 +295,12 @@ export const DialogStory: Story = {
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Searched the web for cache keys</DialogTitle>
-              <DialogDescription>
-                Three results were used in the response.
-              </DialogDescription>
+              <DialogHeaderContent>
+                <DialogTitle>Searched the web for cache keys</DialogTitle>
+                <DialogDescription>
+                  Three results were used in the response.
+                </DialogDescription>
+              </DialogHeaderContent>
             </DialogHeader>
             <Trace>
               {results.map((result) => (

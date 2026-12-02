@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Move `Dialog` into the design system; it is still exported from `@workspace/ui`. It has no stylesheet of its own and
+  is built from `Panel`, `PanelHeader*`, `PanelBody`, `PanelScrollArea` and `PanelFooter`. `DialogHeader` now wraps
+  `DialogHeaderMedia`, `DialogHeaderContent` and `DialogHeaderAction`; the `leading` prop is removed. `DialogClose` is
+  an `Action` that closes the dialog (`outline` unless a paint is given), so it takes `Action` sizes and paints, and
+  the footer's `showCloseButton` is removed. `fill` becomes `scroll="inside"`, and `scroll="outside"` scrolls
+  the viewport behind a dialog that keeps its full height. `size="full"` covers the whole screen at every width, inside
+  the safe area; its default scroll is `inside`. The corner close action is an `Action`.
 - `Media` defaults to the `subtle` paint instead of `secondary`: no tile behind the content at rest. The `secondary`
   tile had the same color as the card and dialog surface in dark mode, so it was invisible there.
 - Move `AlertDialog` into the design system; it is still exported from `@workspace/ui`. It has no stylesheet of its

@@ -14,6 +14,7 @@ import {
   DialogContent,
   DialogDescription,
   DialogHeader,
+  DialogHeaderContent,
   DialogTitle,
   DialogTrigger,
   Icon,
@@ -322,11 +323,13 @@ export const Trigger: Story = {
       </Attachment>
       <DialogContent size="sm">
         <DialogHeader>
-          <DialogTitle>research-summary.pdf</DialogTitle>
-          <DialogDescription>
-            The attachment trigger fills the card and opens the dialog, while the actions stay independently
-            clickable above it.
-          </DialogDescription>
+          <DialogHeaderContent>
+            <DialogTitle>research-summary.pdf</DialogTitle>
+            <DialogDescription>
+              The attachment trigger fills the card and opens the dialog, while the actions stay independently
+              clickable above it.
+            </DialogDescription>
+          </DialogHeaderContent>
         </DialogHeader>
       </DialogContent>
     </Dialog>

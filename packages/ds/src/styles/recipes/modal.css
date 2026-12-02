@@ -6,7 +6,10 @@
  * of the screen, `modal-side` (with `modal-side-viewport` around it and `modal-side-overlay` on the scrim) for a panel
  * on a screen edge. `modal-side` reads data-side (top, right, bottom, left).
  *
- * Width: a centered modal reads data-size (sm, md, lg, xl) from the --box-w-* scale, from 40rem up. A component
+ * Scroll: `data-scroll='inside'` fixes the height so a scroll area inside scrolls; `data-scroll='outside'` puts the panel
+ * in a `modal-viewport` that scrolls instead.
+ *
+ * Width: a centered modal reads data-size (sm, md, lg, xl) from the --box-w-* scale, from 40rem up; `full` covers the screen at every width. A component
  * passes data-size and never sets a width itself; a size it does not offer is simply never passed.
  *
  * Input tokens a component may set on its own root:
@@ -71,6 +74,18 @@
     animation-fill-mode: forwards;
   }
 
+  /* Inside a .modal-viewport the panel is in the flow: the viewport scrolls and centers it. */
+  &[data-scroll='outside'] {
+    position: relative;
+    top: auto;
+    left: auto;
+    translate: none;
+    width: 100%;
+    /* The gap to the screen edge is a margin, not viewport padding: a scroll container's end padding is not always
+       part of its scrollable overflow, which left a tall panel flush with the bottom. */
+    margin-block: var(--space-md);
+  }
+
   @media (min-width: 40rem) {
     &[data-size='sm'] {
       max-width: var(--box-w-lg);
@@ -87,6 +102,48 @@
     &[data-size='xl'] {
       max-width: var(--box-w-4xl);
     }
+  }
+
+  /*
+   * Full screen: the panel takes the whole screen, less the safe area (notch, home bar), with square corners and no
+   * gap. Inside scroll fixes its height to the screen; outside scroll keeps that as its least height.
+   */
+  &[data-size='full'] {
+    --modal-safe-x: calc(env(safe-area-inset-left, 0px) + env(safe-area-inset-right, 0px));
+    --modal-safe-y: calc(env(safe-area-inset-top, 0px) + env(safe-area-inset-bottom, 0px));
+    width: calc(100% - var(--modal-safe-x));
+    max-width: none;
+    border-radius: 0;
+
+    &[data-scroll='inside'] {
+      height: calc(100dvh - var(--modal-safe-y));
+      max-height: none;
+    }
+
+    &[data-scroll='outside'] {
+      min-height: calc(100dvh - var(--modal-safe-y));
+      margin-block: 0;
+    }
+  }
+}
+
+/* Scrolls a tall centered modal on the page edge, above the scrim. The panel inside sets its own width and block margin. */
+.modal-viewport {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-floating);
+  display: grid;
+  /* The row is the panel's full height. An auto row would shrink to the viewport, and the panel's overflow clips it. */
+  grid-template-rows: max-content;
+  /* `safe` centers a short panel and starts a tall one at the top, so it can always be scrolled to. */
+  align-content: safe center;
+  justify-items: center;
+  padding-inline: var(--space-md);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  &[data-size='full'] {
+    padding-inline: 0;
   }
 }
 
@@ -225,6 +282,14 @@
     align-items: stretch;
     justify-content: flex-start;
   }
+}
+
+/* An inside-scroll modal has a fixed height: the header and footer stay put, and the scroll area between them takes the rest. */
+.modal-content[data-scroll='inside'] {
+  height: 85vh;
+  max-height: 85vh;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .modal-close-button {

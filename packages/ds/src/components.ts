@@ -3,6 +3,7 @@ export * from './components/action-link/ActionLink';
 export * from './components/alert-dialog/AlertDialog';
 export * from './components/box/Box';
 export * from './components/card/Card';
+export * from './components/dialog/Dialog';
 export * from './components/flex/Flex';
 export * from './components/grid/Grid';
 export * from './components/header/Header';
