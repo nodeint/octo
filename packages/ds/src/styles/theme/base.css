@@ -1,57 +1,56 @@
 /*
- * Base scale and the surface, border, and text roles built on it. Aliases only; raw oklch stays in swatches.css.
- *
- * Scale: --base-0 (lightest) to --base-1000 (darkest): the Tailwind ladder plus a hue-tinted near-white and near-black. A step keeps its lightness in light
- * and dark; the roles below pick a different step per mode. The steps alias one gray-family swatch, so the tint is
- * defined in swatches.css only. data-appearance-base rebinds the whole scale to another gray hue (appearance/base.css).
+ * Base scale and the surface, border, and text roles built on it. --base-1 … --base-12 alias one gray-family Radix ladder
+ * (gray by default); data-appearance-base rebinds the 12 steps to another (appearance/base.css). Every slot aliases a step.
+ * Step roles: 1-2 background, 3-5 component fill, 6-8 border, 9-10 solid, 11-12 text. The page is step 2; a card is one
+ * step lighter in light (1) and darker in dark (3).
  *
  * Roles: a neutral surface has no fg of its own: text on it reads the fg-* ladder.
  * Only a solid emphasis fill keeps an on-fill pair: primary, primary-subtle, and the statuses.
+ * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
  */
-:root {
-  --base-0: var(--gray-0);
-  --base-50: var(--gray-50);
-  --base-100: var(--gray-100);
-  --base-200: var(--gray-200);
-  --base-300: var(--gray-300);
-  --base-400: var(--gray-400);
-  --base-500: var(--gray-500);
-  --base-600: var(--gray-600);
-  --base-700: var(--gray-700);
-  --base-800: var(--gray-800);
-  --base-900: var(--gray-900);
-  --base-950: var(--gray-950);
-  --base-1000: var(--gray-1000);
-}
-
 :root,
 .dark {
-  --base-strong-bg: var(--gray-strong-bg);
-  --base-strong-fg: var(--gray-strong-fg);
-  --base-strong-fg-subtle: var(--gray-strong-fg-subtle);
-  --base-strong-fg-muted: var(--gray-strong-fg-muted);
-  --base-strong-bg-hover: var(--gray-strong-bg-hover);
-  --base-strong-bg-disabled: var(--gray-strong-bg-disabled);
-  --base-subtle-bg: var(--gray-subtle-bg);
-  --base-subtle-fg: var(--gray-subtle-fg);
-  --base-subtle-fg-subtle: var(--gray-subtle-fg-subtle);
-  --base-subtle-fg-muted: var(--gray-subtle-fg-muted);
-  --base-subtle-bg-active: var(--gray-subtle-bg-active);
-  --base-subtle-bg-hover: var(--gray-subtle-bg-hover);
-  --base-subtle-bg-disabled: var(--gray-subtle-bg-disabled);
-  --base-fg: var(--gray-fg);
-  --base-fg-subtle: var(--gray-fg-subtle);
-  --base-fg-muted: var(--gray-fg-muted);
-  --base-bg: var(--gray-bg);
-  --base-bg-secondary: var(--gray-bg-secondary);
-  --base-bg-accent: var(--gray-bg-accent);
-  --base-bg-muted: var(--gray-bg-muted);
-  --base-bg-hover: var(--gray-bg-hover);
-  --base-bg-active: var(--gray-bg-active);
-  --base-bg-disabled: var(--gray-bg-disabled);
-  
-  
-  --base-border: var(--gray-border);
-  --base-border-subtle: var(--gray-border-subtle);
-  --base-border-muted: var(--gray-border-muted);
+  --base-1: var(--gray-1);
+  --base-2: var(--gray-2);
+  --base-3: var(--gray-3);
+  --base-4: var(--gray-4);
+  --base-5: var(--gray-5);
+  --base-6: var(--gray-6);
+  --base-7: var(--gray-7);
+  --base-8: var(--gray-8);
+  --base-9: var(--gray-9);
+  --base-10: var(--gray-10);
+  --base-11: var(--gray-11);
+  --base-12: var(--gray-12);
+  --base-contrast: #fff;
+
+  --base-strong-bg: var(--base-9);
+  --base-strong-bg-hover: var(--base-10);
+  --base-strong-bg-disabled: color-mix(in oklab, var(--base-9) 50%, transparent);
+  --base-strong-fg: var(--base-contrast);
+  --base-strong-fg-subtle: var(--base-contrast);
+  --base-strong-fg-muted: color-mix(in oklab, var(--base-contrast) 50%, transparent);
+
+  --base-subtle-bg: var(--base-3);
+  --base-subtle-bg-hover: var(--base-4);
+  --base-subtle-bg-active: var(--base-5);
+  --base-subtle-bg-disabled: color-mix(in oklab, var(--base-subtle-bg) 50%, transparent);
+  --base-subtle-fg: var(--base-11);
+  --base-subtle-fg-subtle: var(--base-11);
+  --base-subtle-fg-muted: var(--base-10);
+
+  --base-fg: var(--base-12);
+  --base-fg-subtle: var(--base-11);
+  --base-fg-muted: var(--base-10);
+  --base-bg: var(--base-2);
+  --base-bg-secondary: var(--base-3);
+  --base-bg-accent: var(--base-4);
+  --base-bg-muted: var(--base-5);
+  --base-bg-hover: var(--base-4);
+  --base-bg-active: var(--base-5);
+  --base-bg-disabled: color-mix(in oklab, var(--base-2) 50%, transparent);
+
+  --base-border: var(--base-7);
+  --base-border-subtle: var(--base-6);
+  --base-border-muted: var(--base-4);
 }

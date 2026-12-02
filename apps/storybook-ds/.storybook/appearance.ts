@@ -17,8 +17,9 @@ export const APPEARANCE_AXES = [
     label: 'Primary',
     dataset: 'appearancePrimary',
     options: [
-      DEFAULT_OPTION, 'teal', 'blue', 'indigo', 'violet', 'purple', 'rose',
-      'pink', 'orange', 'green', 'emerald', 'cyan', 'sky',
+      DEFAULT_OPTION, 'teal', 'tomato', 'red', 'ruby', 'crimson', 'pink', 'plum', 'purple', 'violet', 'iris',
+      'indigo', 'blue', 'sky', 'cyan', 'jade', 'green', 'grass', 'lime', 'mint', 'yellow', 'amber', 'orange',
+      'bronze', 'gold', 'brown',
     ],
   },
   {
@@ -26,7 +27,7 @@ export const APPEARANCE_AXES = [
     label: 'Base',
     dataset: 'appearanceBase',
     options: [
-      DEFAULT_OPTION, 'slate', 'gray', 'neutral', 'zinc', 'stone', 'mauve', 'olive', 'mist', 'taupe',
+      DEFAULT_OPTION, 'gray', 'mauve', 'slate', 'sage', 'olive', 'sand',
     ],
   },
   {

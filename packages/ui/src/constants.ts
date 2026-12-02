@@ -320,41 +320,46 @@ export const ICON_MAP: Record<IconName, LucideIcon> = {
 };
 
 /**
- * Closed named color swatches — must match `styles/theme/palette.css`
+ * Closed named color swatches — must match `styles/theme/radix.css`
  * (4 slots per hue: solid · solid-fg · subtle · subtle-fg).
  *
- * Grow explicitly: add hue in palette.css and swatches.css + here in the same PR.
+ * Grow explicitly: add hue in radix.css and variants/tone.css + here in the same PR.
  * Consumers store {@link ColorName} ids only — no raw hex in product data.
  */
 
 export const COLOR_NAMES = [
+    'tomato',
     'red',
+    'ruby',
+    'crimson',
+    'pink',
+    'plum',
+    'purple',
+    'violet',
+    'iris',
+    'indigo',
+    'blue',
+    'cyan',
+    'teal',
+    'jade',
+    'green',
+    'grass',
+    'bronze',
+    'gold',
+    'brown',
     'orange',
     'amber',
     'yellow',
     'lime',
-    'green',
-    'emerald',
-    'teal',
-    'cyan',
+    'mint',
     'sky',
-    'blue',
-    'indigo',
-    'violet',
-    'purple',
-    'fuchsia',
-    'pink',
-    'rose',
-    'slate',
     'gray',
-    'neutral',
-    'zinc',
-    'stone',
     'mauve',
+    'slate',
+    'sage',
     'olive',
-    'mist',
-    'taupe',
+    'sand',
 ] as const;
 
-/** Named swatch id (Tailwind-aligned palette + app teal brand). */
+/** Named swatch id (Radix Colors hue, incl. the app teal brand). */
 export type ColorName = (typeof COLOR_NAMES)[number];

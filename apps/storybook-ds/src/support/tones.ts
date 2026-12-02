@@ -7,6 +7,7 @@ export const SEMANTIC_TONES = ['base', 'primary', 'destructive', 'success', 'war
 
 /** The swatch tones, in the order of the design system's `SwatchTone` type. */
 export const SWATCH_TONES = [
-  'orange', 'yellow', 'lime', 'emerald', 'cyan', 'blue', 'indigo', 'violet', 'purple', 'fuchsia', 'pink', 'rose',
-  'slate', 'gray', 'neutral', 'zinc', 'stone', 'mauve', 'olive', 'mist', 'taupe',
+  'tomato', 'ruby', 'crimson', 'pink', 'plum', 'purple', 'violet', 'iris', 'indigo', 'blue', 'cyan', 'jade',
+  'grass', 'bronze', 'gold', 'brown', 'orange', 'yellow', 'lime', 'mint', 'gray', 'mauve', 'slate', 'sage',
+  'olive', 'sand',
 ] as const satisfies readonly SwatchTone[];

@@ -1,114 +1,184 @@
 /*
- * Status color roles: destructive, success, warning, info. Each role aliases a swatch (red, green, amber, sky),
- * so values and the light/dark switch live in swatches.css; this file holds no color of its own.
- * Slots match primary.css: strong (solid fill + on-fill `*-fg`), subtle, plain, surface, and border.
+ * Status color roles: destructive (red), success (green), warning (amber), info (sky). Each role aliases the 12 steps of a
+ * Radix ladder (radix.css), then the same slots as primary.css and base.css alias those steps.
+ * --<role>-contrast is the text on the solid (step 9) fill: white on red and green, dark on amber and sky (light fills).
+ * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
  */
-:root {
-  --destructive-strong-bg: var(--red-strong-bg);
-  --destructive-strong-bg-hover: var(--red-strong-bg-hover);
-  --destructive-strong-bg-disabled: var(--red-strong-bg-disabled);
-  --destructive-strong-fg: var(--red-strong-fg);
-  --destructive-strong-fg-subtle: var(--red-strong-fg-subtle);
-  --destructive-strong-fg-muted: var(--red-strong-fg-muted);
-  --destructive-subtle-bg: var(--red-subtle-bg);
-  --destructive-subtle-bg-hover: var(--red-subtle-bg-hover);
-  --destructive-subtle-bg-active: var(--red-subtle-bg-active);
-  --destructive-subtle-bg-disabled: var(--red-subtle-bg-disabled);
-  --destructive-subtle-fg: var(--red-subtle-fg);
-  --destructive-subtle-fg-subtle: var(--red-subtle-fg-subtle);
-  --destructive-subtle-fg-muted: var(--red-subtle-fg-muted);
-  --destructive-fg: var(--red-fg);
-  --destructive-fg-subtle: var(--red-fg-subtle);
-  --destructive-fg-muted: var(--red-fg-muted);
-  --destructive-bg: var(--red-bg);
-  --destructive-bg-secondary: var(--red-bg-secondary);
-  --destructive-bg-accent: var(--red-bg-accent);
-  --destructive-bg-muted: var(--red-bg-muted);
-  --destructive-bg-hover: var(--red-bg-hover);
-  --destructive-bg-active: var(--red-bg-active);
-  --destructive-bg-disabled: var(--red-bg-disabled);
-  --destructive-border: var(--red-border);
-  --destructive-border-subtle: var(--red-border-subtle);
-  --destructive-border-muted: var(--red-border-muted);
+:root,
+.dark {
+  --destructive-1: var(--red-1);
+  --destructive-2: var(--red-2);
+  --destructive-3: var(--red-3);
+  --destructive-4: var(--red-4);
+  --destructive-5: var(--red-5);
+  --destructive-6: var(--red-6);
+  --destructive-7: var(--red-7);
+  --destructive-8: var(--red-8);
+  --destructive-9: var(--red-9);
+  --destructive-10: var(--red-10);
+  --destructive-11: var(--red-11);
+  --destructive-12: var(--red-12);
+  --destructive-contrast: #fff;
 
-  --success-strong-bg: var(--green-strong-bg);
-  --success-strong-bg-hover: var(--green-strong-bg-hover);
-  --success-strong-bg-disabled: var(--green-strong-bg-disabled);
-  --success-strong-fg: var(--green-strong-fg);
-  --success-strong-fg-subtle: var(--green-strong-fg-subtle);
-  --success-strong-fg-muted: var(--green-strong-fg-muted);
-  --success-subtle-bg: var(--green-subtle-bg);
-  --success-subtle-bg-hover: var(--green-subtle-bg-hover);
-  --success-subtle-bg-active: var(--green-subtle-bg-active);
-  --success-subtle-bg-disabled: var(--green-subtle-bg-disabled);
-  --success-subtle-fg: var(--green-subtle-fg);
-  --success-subtle-fg-subtle: var(--green-subtle-fg-subtle);
-  --success-subtle-fg-muted: var(--green-subtle-fg-muted);
-  --success-fg: var(--green-fg);
-  --success-fg-subtle: var(--green-fg-subtle);
-  --success-fg-muted: var(--green-fg-muted);
-  --success-bg: var(--green-bg);
-  --success-bg-secondary: var(--green-bg-secondary);
-  --success-bg-accent: var(--green-bg-accent);
-  --success-bg-muted: var(--green-bg-muted);
-  --success-bg-hover: var(--green-bg-hover);
-  --success-bg-active: var(--green-bg-active);
-  --success-bg-disabled: var(--green-bg-disabled);
-  --success-border: var(--green-border);
-  --success-border-subtle: var(--green-border-subtle);
-  --success-border-muted: var(--green-border-muted);
+  --destructive-strong-bg: var(--destructive-9);
+  --destructive-strong-bg-hover: var(--destructive-10);
+  --destructive-strong-bg-disabled: color-mix(in oklab, var(--destructive-9) 50%, transparent);
+  --destructive-strong-fg: var(--destructive-contrast);
+  --destructive-strong-fg-subtle: var(--destructive-contrast);
+  --destructive-strong-fg-muted: color-mix(in oklab, var(--destructive-contrast) 50%, transparent);
 
-  --warning-strong-bg: var(--amber-strong-bg);
-  --warning-strong-bg-hover: var(--amber-strong-bg-hover);
-  --warning-strong-bg-disabled: var(--amber-strong-bg-disabled);
-  --warning-strong-fg: var(--amber-strong-fg);
-  --warning-strong-fg-subtle: var(--amber-strong-fg-subtle);
-  --warning-strong-fg-muted: var(--amber-strong-fg-muted);
-  --warning-subtle-bg: var(--amber-subtle-bg);
-  --warning-subtle-bg-hover: var(--amber-subtle-bg-hover);
-  --warning-subtle-bg-active: var(--amber-subtle-bg-active);
-  --warning-subtle-bg-disabled: var(--amber-subtle-bg-disabled);
-  --warning-subtle-fg: var(--amber-subtle-fg);
-  --warning-subtle-fg-subtle: var(--amber-subtle-fg-subtle);
-  --warning-subtle-fg-muted: var(--amber-subtle-fg-muted);
-  --warning-fg: var(--amber-fg);
-  --warning-fg-subtle: var(--amber-fg-subtle);
-  --warning-fg-muted: var(--amber-fg-muted);
-  --warning-bg: var(--amber-bg);
-  --warning-bg-secondary: var(--amber-bg-secondary);
-  --warning-bg-accent: var(--amber-bg-accent);
-  --warning-bg-muted: var(--amber-bg-muted);
-  --warning-bg-hover: var(--amber-bg-hover);
-  --warning-bg-active: var(--amber-bg-active);
-  --warning-bg-disabled: var(--amber-bg-disabled);
-  --warning-border: var(--amber-border);
-  --warning-border-subtle: var(--amber-border-subtle);
-  --warning-border-muted: var(--amber-border-muted);
+  --destructive-subtle-bg: var(--destructive-3);
+  --destructive-subtle-bg-hover: var(--destructive-4);
+  --destructive-subtle-bg-active: var(--destructive-5);
+  --destructive-subtle-bg-disabled: color-mix(in oklab, var(--destructive-subtle-bg) 50%, transparent);
+  --destructive-subtle-fg: var(--destructive-11);
+  --destructive-subtle-fg-subtle: var(--destructive-11);
+  --destructive-subtle-fg-muted: var(--destructive-10);
 
-  --info-strong-bg: var(--sky-strong-bg);
-  --info-strong-bg-hover: var(--sky-strong-bg-hover);
-  --info-strong-bg-disabled: var(--sky-strong-bg-disabled);
-  --info-strong-fg: var(--sky-strong-fg);
-  --info-strong-fg-subtle: var(--sky-strong-fg-subtle);
-  --info-strong-fg-muted: var(--sky-strong-fg-muted);
-  --info-subtle-bg: var(--sky-subtle-bg);
-  --info-subtle-bg-hover: var(--sky-subtle-bg-hover);
-  --info-subtle-bg-active: var(--sky-subtle-bg-active);
-  --info-subtle-bg-disabled: var(--sky-subtle-bg-disabled);
-  --info-subtle-fg: var(--sky-subtle-fg);
-  --info-subtle-fg-subtle: var(--sky-subtle-fg-subtle);
-  --info-subtle-fg-muted: var(--sky-subtle-fg-muted);
-  --info-fg: var(--sky-fg);
-  --info-fg-subtle: var(--sky-fg-subtle);
-  --info-fg-muted: var(--sky-fg-muted);
-  --info-bg: var(--sky-bg);
-  --info-bg-secondary: var(--sky-bg-secondary);
-  --info-bg-accent: var(--sky-bg-accent);
-  --info-bg-muted: var(--sky-bg-muted);
-  --info-bg-hover: var(--sky-bg-hover);
-  --info-bg-active: var(--sky-bg-active);
-  --info-bg-disabled: var(--sky-bg-disabled);
-  --info-border: var(--sky-border);
-  --info-border-subtle: var(--sky-border-subtle);
-  --info-border-muted: var(--sky-border-muted);
+  --destructive-fg: var(--destructive-12);
+  --destructive-fg-subtle: var(--destructive-11);
+  --destructive-fg-muted: var(--destructive-10);
+  --destructive-bg: var(--destructive-2);
+  --destructive-bg-secondary: var(--destructive-3);
+  --destructive-bg-accent: var(--destructive-4);
+  --destructive-bg-muted: var(--destructive-5);
+  --destructive-bg-hover: var(--destructive-4);
+  --destructive-bg-active: var(--destructive-5);
+  --destructive-bg-disabled: color-mix(in oklab, var(--destructive-2) 50%, transparent);
+
+  --destructive-border: var(--destructive-7);
+  --destructive-border-subtle: var(--destructive-6);
+  --destructive-border-muted: var(--destructive-4);
+
+  --success-1: var(--green-1);
+  --success-2: var(--green-2);
+  --success-3: var(--green-3);
+  --success-4: var(--green-4);
+  --success-5: var(--green-5);
+  --success-6: var(--green-6);
+  --success-7: var(--green-7);
+  --success-8: var(--green-8);
+  --success-9: var(--green-9);
+  --success-10: var(--green-10);
+  --success-11: var(--green-11);
+  --success-12: var(--green-12);
+  --success-contrast: #fff;
+
+  --success-strong-bg: var(--success-9);
+  --success-strong-bg-hover: var(--success-10);
+  --success-strong-bg-disabled: color-mix(in oklab, var(--success-9) 50%, transparent);
+  --success-strong-fg: var(--success-contrast);
+  --success-strong-fg-subtle: var(--success-contrast);
+  --success-strong-fg-muted: color-mix(in oklab, var(--success-contrast) 50%, transparent);
+
+  --success-subtle-bg: var(--success-3);
+  --success-subtle-bg-hover: var(--success-4);
+  --success-subtle-bg-active: var(--success-5);
+  --success-subtle-bg-disabled: color-mix(in oklab, var(--success-subtle-bg) 50%, transparent);
+  --success-subtle-fg: var(--success-11);
+  --success-subtle-fg-subtle: var(--success-11);
+  --success-subtle-fg-muted: var(--success-10);
+
+  --success-fg: var(--success-12);
+  --success-fg-subtle: var(--success-11);
+  --success-fg-muted: var(--success-10);
+  --success-bg: var(--success-2);
+  --success-bg-secondary: var(--success-3);
+  --success-bg-accent: var(--success-4);
+  --success-bg-muted: var(--success-5);
+  --success-bg-hover: var(--success-4);
+  --success-bg-active: var(--success-5);
+  --success-bg-disabled: color-mix(in oklab, var(--success-2) 50%, transparent);
+
+  --success-border: var(--success-7);
+  --success-border-subtle: var(--success-6);
+  --success-border-muted: var(--success-4);
+
+  --warning-1: var(--amber-1);
+  --warning-2: var(--amber-2);
+  --warning-3: var(--amber-3);
+  --warning-4: var(--amber-4);
+  --warning-5: var(--amber-5);
+  --warning-6: var(--amber-6);
+  --warning-7: var(--amber-7);
+  --warning-8: var(--amber-8);
+  --warning-9: var(--amber-9);
+  --warning-10: var(--amber-10);
+  --warning-11: var(--amber-11);
+  --warning-12: var(--amber-12);
+  --warning-contrast: #1c2024;
+
+  --warning-strong-bg: var(--warning-9);
+  --warning-strong-bg-hover: var(--warning-10);
+  --warning-strong-bg-disabled: color-mix(in oklab, var(--warning-9) 50%, transparent);
+  --warning-strong-fg: var(--warning-contrast);
+  --warning-strong-fg-subtle: var(--warning-contrast);
+  --warning-strong-fg-muted: color-mix(in oklab, var(--warning-contrast) 50%, transparent);
+
+  --warning-subtle-bg: var(--warning-3);
+  --warning-subtle-bg-hover: var(--warning-4);
+  --warning-subtle-bg-active: var(--warning-5);
+  --warning-subtle-bg-disabled: color-mix(in oklab, var(--warning-subtle-bg) 50%, transparent);
+  --warning-subtle-fg: var(--warning-11);
+  --warning-subtle-fg-subtle: var(--warning-11);
+  --warning-subtle-fg-muted: var(--warning-10);
+
+  --warning-fg: var(--warning-12);
+  --warning-fg-subtle: var(--warning-11);
+  --warning-fg-muted: var(--warning-10);
+  --warning-bg: var(--warning-2);
+  --warning-bg-secondary: var(--warning-3);
+  --warning-bg-accent: var(--warning-4);
+  --warning-bg-muted: var(--warning-5);
+  --warning-bg-hover: var(--warning-4);
+  --warning-bg-active: var(--warning-5);
+  --warning-bg-disabled: color-mix(in oklab, var(--warning-2) 50%, transparent);
+
+  --warning-border: var(--warning-7);
+  --warning-border-subtle: var(--warning-6);
+  --warning-border-muted: var(--warning-4);
+
+  --info-1: var(--sky-1);
+  --info-2: var(--sky-2);
+  --info-3: var(--sky-3);
+  --info-4: var(--sky-4);
+  --info-5: var(--sky-5);
+  --info-6: var(--sky-6);
+  --info-7: var(--sky-7);
+  --info-8: var(--sky-8);
+  --info-9: var(--sky-9);
+  --info-10: var(--sky-10);
+  --info-11: var(--sky-11);
+  --info-12: var(--sky-12);
+  --info-contrast: #1c2024;
+
+  --info-strong-bg: var(--info-9);
+  --info-strong-bg-hover: var(--info-10);
+  --info-strong-bg-disabled: color-mix(in oklab, var(--info-9) 50%, transparent);
+  --info-strong-fg: var(--info-contrast);
+  --info-strong-fg-subtle: var(--info-contrast);
+  --info-strong-fg-muted: color-mix(in oklab, var(--info-contrast) 50%, transparent);
+
+  --info-subtle-bg: var(--info-3);
+  --info-subtle-bg-hover: var(--info-4);
+  --info-subtle-bg-active: var(--info-5);
+  --info-subtle-bg-disabled: color-mix(in oklab, var(--info-subtle-bg) 50%, transparent);
+  --info-subtle-fg: var(--info-11);
+  --info-subtle-fg-subtle: var(--info-11);
+  --info-subtle-fg-muted: var(--info-10);
+
+  --info-fg: var(--info-12);
+  --info-fg-subtle: var(--info-11);
+  --info-fg-muted: var(--info-10);
+  --info-bg: var(--info-2);
+  --info-bg-secondary: var(--info-3);
+  --info-bg-accent: var(--info-4);
+  --info-bg-muted: var(--info-5);
+  --info-bg-hover: var(--info-4);
+  --info-bg-active: var(--info-5);
+  --info-bg-disabled: color-mix(in oklab, var(--info-2) 50%, transparent);
+
+  --info-border: var(--info-7);
+  --info-border-subtle: var(--info-6);
+  --info-border-muted: var(--info-4);
 }

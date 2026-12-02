@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Replace the Tailwind color palette with Radix Colors (breaking, no alias). `@workspace/ds` now depends on
+  `@radix-ui/colors`; `theme/palette.css`, `theme/swatches.css` and the per-hue `variants/*.css` are removed in favor
+  of `theme/radix.css` and `variants/tone.css`. `ColorName`, `COLOR_NAMES`, `SwatchTone` and the `tone` values are now
+  Radix hues: `emerald`, `rose`, `fuchsia`, `neutral`, `zinc`, `stone`, `mist` and `taupe` are gone; `tomato`, `ruby`,
+  `crimson`, `plum`, `iris`, `jade`, `grass`, `bronze`, `gold`, `brown`, `mint`, `sage` and `sand` are new.
+  `data-appearance-base` takes `gray`, `mauve`, `slate`, `sage`, `olive` or `sand`. Role slots such as
+  `--primary-strong-bg` keep their names; the `--base-0` … `--base-1000` scale is now `--base-1` … `--base-12`.
 - Move `Input` from `@workspace/ui` to `@workspace/ds`; `@workspace/ui` still re-exports it.
 - Move `Separator` from `@workspace/ui` to `@workspace/ds`; `@workspace/ui` still re-exports it. `Separator` also takes `thickness` (`thin`, `thick`) and `lineStyle` (`solid`, `dashed`, `dotted`).
 - Add `autoHide` to `ScrollArea`: `false` keeps the scrollbar visible instead of showing it only on hover or while

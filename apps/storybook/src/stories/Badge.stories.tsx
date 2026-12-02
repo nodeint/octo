@@ -125,8 +125,8 @@ export const CustomColors: Story = {
       <Badge {...args} tone="blue" emphasis="solid-subtle">
         Blue
       </Badge>
-      <Badge {...args} tone="emerald" emphasis="solid-subtle">
-        Emerald
+      <Badge {...args} tone="jade" emphasis="solid-subtle">
+        Jade
       </Badge>
       <Badge {...args} tone="cyan" emphasis="solid-subtle">
         Cyan
@@ -134,8 +134,8 @@ export const CustomColors: Story = {
       <Badge {...args} tone="purple" emphasis="solid-subtle">
         Purple
       </Badge>
-      <Badge {...args} tone="rose" emphasis="solid-subtle">
-        Rose
+      <Badge {...args} tone="ruby" emphasis="solid-subtle">
+        Ruby
       </Badge>
     </Stack>
   ),

@@ -20,9 +20,9 @@
  */
 
 :root {
-  --card: var(--base-0);
-  --dialog: var(--base-0);
-  --popover: var(--base-0);
+  --card: var(--base-1);
+  --dialog: var(--base-1);
+  --popover: var(--base-1);
 
   /* Switch: track and thumb, per switch size */
   --switch-track-height-md: 1.25rem;
@@ -117,9 +117,9 @@
 }
 
 .dark {
-  --card: var(--base-900);
-  --dialog: var(--base-900);
-  --popover: var(--base-900);
+  --card: var(--base-3);
+  --dialog: var(--base-3);
+  --popover: var(--base-3);
 
   /* Switch */
   --switch-thumb-checked-background: var(--primary-strong-fg);

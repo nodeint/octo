@@ -33,7 +33,7 @@ A stylesheet is a recipe when all of these hold:
 2. Shared. At least two components add the recipe's classes. One component with variants is component CSS.
 3. Reads like component CSS. It reads theme roles, layout and component tokens, the documented `--group-*` and
    `--variant-*` hooks and its own private hooks (for example `--menu-gap`), and no raw color step from
-   `theme/palette.css`, `theme/swatches.css` or `theme/base.css`. It declares no theme values: no `:root` or `.dark` block.
+   `theme/radix.css` or a raw `--<hue>-N` step. It declares no theme values: no `:root` or `.dark` block.
    A private hook it declares takes its value from a token.
    The exception is the sets a recipe owns: `[data-action-size]` in `action.css`,
    `[data-field-size]` in `field-control.css`, and `[data-group-size]` in `group.css` declare component tokens
@@ -174,9 +174,9 @@ An exception applies only while a migration is in progress. A new exception need
 - Tokens live in three axes: `theme/` (color and elevation), `layout/` (size, space, radius, border widths, motion,
   z-index, opacity), and `typography.css`. An axis file reads only its own axis, except `typography.css`,
   which reads the `--variant-fg-*` text colors from `theme/`.
-- `theme/palette.css`, `theme/swatches.css` and `theme/base.css` are raw color scales.
-  The other `theme/` files build roles on them; components, recipes, `base.css`, and `utilities.css`
-  read the roles, never a raw step.
+- `theme/radix.css` holds the raw Radix ladders, `--<hue>-1` … `--<hue>-12`, with a separate dark set.
+  `theme/base.css`, `primary.css` and `status.css` alias a ladder into a role; components, recipes, `base.css`, and
+  `utilities.css` read the roles, never a raw step.
 - `components.css` holds per-part tokens: switch, radio, checkbox, slider, avatar, scrollbar, tooltip, floating,
   tab, and sidebar. It may read any axis.
 - The paint variants live in `styles/variants/`, in the theme layer after the tokens.
@@ -193,7 +193,7 @@ An exception applies only while a migration is in progress. A new exception need
   A group overrides only the tokens that differ, on its own root, with a comment that gives the reason.
 - Paint is one attribute, `data-paint`, whose value names a variant: `{tone}-{emphasis}` (`base-ghost`,
   `blue-surface`), or `field` alone. Tones are `base`, `primary`, `destructive`, `success`, `warning`, `info`, and
-  the 21 swatch hues from `theme/swatches.css`. Emphasis is `solid`, `solid-subtle`, `ghost`, `ghost-subtle` and
+  the 26 Radix hues from `theme/radix.css`. Emphasis is `solid`, `solid-subtle`, `ghost`, `ghost-subtle` and
   `ghost-muted` for every tone, plus `surface` for every tone except `primary`.
   A border is not an emphasis: every paint declares `--variant-border-color` (and `-hover`, `-disabled`) from the
   tone's border tokens, and `data-bordered` makes the element show it. `variant="outline"` is `base-ghost` with

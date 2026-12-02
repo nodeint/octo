@@ -56,7 +56,8 @@
         "scripts/*.mjs"
       ],
       "ignoreDependencies": [
-        "@fontsource-variable/inter"
+        "@fontsource-variable/inter",
+        "@radix-ui/colors"
       ]
     }
   }

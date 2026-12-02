@@ -1,37 +1,54 @@
 /*
- * Primary color role. It aliases a swatch, and a data-appearance-primary rebind swaps the swatch.
- * Only a solid fill keeps an on-fill pair: `--primary-strong-fg`.
- * --primary-strong-bg-hover aliases the swatch's -hover slot, which already steps down in light and up in dark.
+ * Primary color role, read straight from a Radix ladder (radix.css). --primary-1 … --primary-12 alias the hue's steps,
+ * and every slot below aliases one of them, so a data-appearance-primary rebind only swaps the 12 steps and the contrast.
+ * Step roles: 1-2 background, 3-5 component fill, 6-8 border, 9-10 solid, 11-12 text.
+ * --primary-contrast is the text on a solid (step 9) fill: Radix ships none, so it is declared per hue (white, or dark
+ * on sky, mint, lime, yellow, and amber, whose step 9 is light). Contrast is judged by APCA (Lc), as Radix designs it.
+ * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
  */
-:root {
-  --primary-strong-bg: var(--teal-strong-bg);
-  --primary-strong-bg-hover: var(--teal-strong-bg-hover);
-  --primary-strong-bg-disabled: var(--teal-strong-bg-disabled);
-  --primary-strong-fg: var(--teal-strong-fg);
-  --primary-strong-fg-subtle: var(--teal-strong-fg-subtle);
-  --primary-strong-fg-muted: var(--teal-strong-fg-muted);
+:root,
+.dark {
+  --primary-1: var(--teal-1);
+  --primary-2: var(--teal-2);
+  --primary-3: var(--teal-3);
+  --primary-4: var(--teal-4);
+  --primary-5: var(--teal-5);
+  --primary-6: var(--teal-6);
+  --primary-7: var(--teal-7);
+  --primary-8: var(--teal-8);
+  --primary-9: var(--teal-9);
+  --primary-10: var(--teal-10);
+  --primary-11: var(--teal-11);
+  --primary-12: var(--teal-12);
+  --primary-contrast: #fff;
 
-  --primary-subtle-bg: var(--teal-subtle-bg);
-  --primary-subtle-bg-hover: var(--teal-subtle-bg-hover);
-  --primary-subtle-bg-active: var(--teal-subtle-bg-active);
-  --primary-subtle-bg-disabled: var(--teal-subtle-bg-disabled);
-  --primary-subtle-fg: var(--teal-subtle-fg);
-  --primary-subtle-fg-subtle: var(--teal-subtle-fg-subtle);
-  --primary-subtle-fg-muted: var(--teal-subtle-fg-muted);
+  --primary-strong-bg: var(--primary-9);
+  --primary-strong-bg-hover: var(--primary-10);
+  --primary-strong-bg-disabled: color-mix(in oklab, var(--primary-9) 50%, transparent);
+  --primary-strong-fg: var(--primary-contrast);
+  --primary-strong-fg-subtle: var(--primary-contrast);
+  --primary-strong-fg-muted: color-mix(in oklab, var(--primary-contrast) 50%, transparent);
 
-  --primary-fg: var(--teal-fg);
-  --primary-fg-subtle: var(--teal-fg-subtle);
-  --primary-fg-muted: var(--teal-fg-muted);
-  --primary-bg: var(--teal-bg);
-  --primary-bg-secondary: var(--teal-bg-secondary);
-  --primary-bg-accent: var(--teal-bg-accent);
-  --primary-bg-muted: var(--teal-bg-muted);
-  --primary-bg-hover: var(--teal-bg-hover);
-  --primary-bg-active: var(--teal-bg-active);
-  --primary-bg-disabled: var(--teal-bg-disabled);
+  --primary-subtle-bg: var(--primary-3);
+  --primary-subtle-bg-hover: var(--primary-4);
+  --primary-subtle-bg-active: var(--primary-5);
+  --primary-subtle-bg-disabled: color-mix(in oklab, var(--primary-subtle-bg) 50%, transparent);
+  --primary-subtle-fg: var(--primary-11);
+  --primary-subtle-fg-subtle: var(--primary-11);
+  --primary-subtle-fg-muted: var(--primary-10);
 
+  --primary-fg: var(--primary-11);
+  --primary-fg-subtle: var(--primary-11);
+  --primary-fg-muted: var(--primary-10);
+  --primary-bg: var(--primary-2);
+  --primary-bg-secondary: var(--primary-3);
+  --primary-bg-accent: var(--primary-4);
+  --primary-bg-muted: var(--primary-5);
+  --primary-bg-hover: var(--primary-4);
+  --primary-bg-active: var(--primary-5);
+  --primary-bg-disabled: color-mix(in oklab, var(--primary-2) 50%, transparent);
 
-  --primary-border: var(--teal-border);
-  --primary-border-subtle: var(--teal-border-subtle);
-  --primary-border-muted: var(--teal-border-muted);
+  --primary-border: var(--primary-7);
+  --primary-border-subtle: var(--primary-6);
+  --primary-border-muted: var(--primary-4);
 }
