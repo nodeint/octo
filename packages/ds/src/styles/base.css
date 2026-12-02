@@ -9,10 +9,7 @@
   --ring: var(--primary-strong-bg);
   --placeholder: color-mix(in oklab, currentColor 50%, transparent);
 
-  --variant-ring: var(--state-focus-border);
 
-  --variant-shadow-focus: 0 0 0 var(--focus-width) color-mix(in oklab, var(--variant-ring) var(--state-halo-strength), transparent);
-  --variant-shadow-invalid: var(--state-invalid-shadow);
 }
 
 *,

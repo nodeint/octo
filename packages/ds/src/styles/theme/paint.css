@@ -12,6 +12,10 @@
   --variant-fg-hover: var(--tone-fg);
   --variant-fg-active: var(--tone-fg);
   --variant-fg-disabled: var(--tone-fg-muted);
+
+  --variant-ring: var(--tone-fg);
+  --variant-shadow-focus: 0 0 0 var(--focus-width) color-mix(in oklab, var(--variant-ring) var(--state-halo-strength), transparent);
+  --variant-shadow-invalid: var(--state-invalid-shadow);
 }
 
 [data-paint$='-solid'] {
