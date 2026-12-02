@@ -1,0 +1,7 @@
+/*
+ * Black and white alpha ladders: --black-a1 … --black-a12 and --white-a1 … --white-a12 (@radix-ui/colors).
+ * Translucent overlays (scrims, shadows, highlights), not surfaces. They do not change between light and dark,
+ * and no step reaches full opacity (a12 is 95%).
+ */
+@import "@radix-ui/colors/black-alpha.css";
+@import "@radix-ui/colors/white-alpha.css";

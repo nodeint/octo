@@ -1,6 +1,7 @@
 /*
  * Swatches: one file per Radix hue. Each imports its light and dark ladder and maps the steps onto semantic roles.
  */
+@import "./alpha.css";
 @import "./amber.css";
 @import "./blue.css";
 @import "./bronze.css";
