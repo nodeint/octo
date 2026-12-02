@@ -5,6 +5,7 @@ export * from './components/card/Card';
 export * from './components/flex/Flex';
 export * from './components/grid/Grid';
 export * from './components/header/Header';
+export * from './components/input/Input';
 export * from './components/media/Media';
 export * from './components/panel/Panel';
 export * from './components/scroll-area/ScrollArea';

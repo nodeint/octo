@@ -1,11 +1,10 @@
 'use client';
 
 import { Combobox as ComboboxPrimitive } from '@base-ui/react';
-import { paintName, resolveButtonPaint } from '@workspace/ds';
+import { Input, paintName, resolveButtonPaint } from '@workspace/ds';
 import * as React from 'react';
 
 import { cn } from '../../../lib/utils';
-import { Input } from '../../form/input/Input';
 import {
   InputGroup,
   InputGroupAddon,

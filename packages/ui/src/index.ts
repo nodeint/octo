@@ -13,7 +13,6 @@ export * from './components/form/checkbox/Checkbox';
 export * from './components/form/combobox/Combobox';
 export * from './components/form/editable-text/EditableText';
 export * from './components/form/field/Field';
-export * from './components/form/input/Input';
 export * from './components/form/input-group/InputGroup';
 export * from './components/form/radio-group/RadioGroup';
 export * from './components/form/select/Select';
@@ -77,6 +76,7 @@ export type {
   GridColumns,
   GridProps,
   GridResponsiveColumns,
+  InputProps,
   MediaKind,
   MediaProps,
   MediaRatio,
@@ -118,6 +118,7 @@ export {
   Flex,
   Grid,
   GRID_COLUMN_COUNTS,
+  Input,
   Media,
   Panel,
   PanelBody,

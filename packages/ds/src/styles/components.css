@@ -100,7 +100,7 @@
   --attachment-vertical-content-width: var(--box-w-xs); /* a theme can widen the content case */
 
   /* Field: the paint of a text field (input, textarea, select and combobox trigger); read by field-control.css */
-  --field-bg: var(--card);
+  --field-bg: var(--background);
   --field-bg-hover: var(--card);
   --field-bg-focus: var(--card);
   --field-bg-disabled: var(--disabled);
