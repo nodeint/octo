@@ -1,0 +1,92 @@
+/*
+ * grass semantic roles. Maps the Radix ladder --grass-1 … --grass-12 (@radix-ui/colors) onto surface, border, and text roles;
+ * the steps are not redeclared here. --grass-contrast is the text on a solid (step 9) fill.
+ * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
+ */
+@import "@radix-ui/colors/grass.css";
+@import "@radix-ui/colors/grass-dark.css";
+
+:root,
+.dark {
+  --grass-contrast: #fff;
+
+  --grass-strong-bg: var(--grass-9);
+  --grass-strong-bg-hover: var(--grass-10);
+  --grass-strong-bg-disabled: color-mix(in oklab, var(--grass-9) 50%, transparent);
+  --grass-strong-fg: var(--grass-contrast);
+  --grass-strong-fg-subtle: var(--grass-contrast);
+  --grass-strong-fg-muted: color-mix(in oklab, var(--grass-contrast) 50%, transparent);
+
+  --grass-subtle-bg: var(--grass-3);
+  --grass-subtle-bg-hover: var(--grass-4);
+  --grass-subtle-bg-active: var(--grass-5);
+  --grass-subtle-bg-disabled: color-mix(in oklab, var(--grass-subtle-bg) 50%, transparent);
+  --grass-subtle-fg: var(--grass-11);
+  --grass-subtle-fg-subtle: var(--grass-11);
+  --grass-subtle-fg-muted: var(--grass-10);
+
+  --grass-fg: var(--grass-11);
+  --grass-fg-subtle: color-mix(in oklab, var(--grass-fg) 80%, transparent);
+  --grass-fg-muted: color-mix(in oklab, var(--grass-fg) 60%, transparent);
+  --grass-bg: var(--grass-2);
+  --grass-bg-secondary: var(--grass-3);
+  --grass-bg-accent: var(--grass-4);
+  --grass-bg-muted: var(--grass-5);
+  --grass-bg-hover: var(--grass-4);
+  --grass-bg-active: var(--grass-5);
+  --grass-bg-disabled: color-mix(in oklab, var(--grass-2) 50%, transparent);
+
+  --grass-border: var(--grass-7);
+  --grass-border-subtle: var(--grass-6);
+  --grass-border-muted: var(--grass-4);
+}
+
+/* Paint: every emphasis for grass reads only the roles above. Slots a variant does not declare follow paint.css. */
+[data-paint^='grass-'] {
+  --variant-border-color: var(--grass-border);
+  --variant-border-color-hover: var(--grass-border-subtle);
+  --variant-border-color-disabled: var(--grass-border-muted);
+}
+
+[data-paint='grass-solid'] {
+  --variant-bg: var(--grass-strong-bg);
+  --variant-bg-hover: var(--grass-strong-bg-hover);
+  --variant-bg-active: var(--grass-strong-bg);
+  --variant-bg-disabled: var(--grass-strong-bg-disabled);
+  --variant-fg: var(--grass-strong-fg);
+}
+
+[data-paint='grass-solid-subtle'] {
+  --variant-bg: var(--grass-subtle-bg);
+  --variant-bg-hover: var(--grass-subtle-bg-hover);
+  --variant-bg-active: var(--grass-subtle-bg-active);
+  --variant-bg-disabled: var(--grass-subtle-bg-disabled);
+  --variant-fg: var(--grass-subtle-fg);
+  --variant-fg-subtle: var(--grass-subtle-fg-subtle);
+  --variant-fg-muted: var(--grass-subtle-fg-muted);
+}
+
+/* ghost: plain with a background on hover and active. */
+[data-paint='grass-ghost'] {
+  --variant-bg-hover: var(--grass-bg-hover);
+  --variant-bg-active: var(--grass-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--grass-fg);
+}
+
+/* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
+[data-paint='grass-ghost-subtle'] {
+  --variant-bg-hover: var(--grass-bg-hover);
+  --variant-bg-active: var(--grass-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--grass-fg-subtle);
+  --variant-fg-hover: var(--grass-fg);
+  --variant-fg-active: var(--grass-fg);
+}
+
+[data-paint='grass-surface'] {
+  --variant-bg: var(--grass-bg);
+  --variant-fg: var(--grass-fg);
+  --variant-fg-subtle: var(--grass-fg-subtle);
+  --variant-border: var(--grass-border);
+}

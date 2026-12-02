@@ -9,7 +9,7 @@ import { browserPointer } from '../support/pointer';
 import { SEMANTIC_TONES, SWATCH_TONES } from '../support/tones';
 
 const VARIANTS = ['primary', 'secondary', 'destructive', 'outline', 'plain', 'subtle', 'success', 'warning', 'info'] as const;
-const EMPHASES = ['solid', 'solid-subtle', 'ghost', 'ghost-subtle', 'ghost-muted'] as const;
+const EMPHASES = ['solid', 'solid-subtle', 'ghost', 'ghost-subtle'] as const;
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
 
 /** The tone and emphasis each variant preset stands for (see `SURFACE_PRESETS` in the design system). */

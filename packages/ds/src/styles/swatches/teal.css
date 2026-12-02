@@ -1,0 +1,92 @@
+/*
+ * teal semantic roles. Maps the Radix ladder --teal-1 … --teal-12 (@radix-ui/colors) onto surface, border, and text roles;
+ * the steps are not redeclared here. --teal-contrast is the text on a solid (step 9) fill.
+ * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
+ */
+@import "@radix-ui/colors/teal.css";
+@import "@radix-ui/colors/teal-dark.css";
+
+:root,
+.dark {
+  --teal-contrast: #fff;
+
+  --teal-strong-bg: var(--teal-9);
+  --teal-strong-bg-hover: var(--teal-10);
+  --teal-strong-bg-disabled: color-mix(in oklab, var(--teal-9) 50%, transparent);
+  --teal-strong-fg: var(--teal-contrast);
+  --teal-strong-fg-subtle: var(--teal-contrast);
+  --teal-strong-fg-muted: color-mix(in oklab, var(--teal-contrast) 50%, transparent);
+
+  --teal-subtle-bg: var(--teal-3);
+  --teal-subtle-bg-hover: var(--teal-4);
+  --teal-subtle-bg-active: var(--teal-5);
+  --teal-subtle-bg-disabled: color-mix(in oklab, var(--teal-subtle-bg) 50%, transparent);
+  --teal-subtle-fg: var(--teal-11);
+  --teal-subtle-fg-subtle: var(--teal-11);
+  --teal-subtle-fg-muted: var(--teal-10);
+
+  --teal-fg: var(--teal-11);
+  --teal-fg-subtle: color-mix(in oklab, var(--teal-fg) 80%, transparent);
+  --teal-fg-muted: color-mix(in oklab, var(--teal-fg) 60%, transparent);
+  --teal-bg: var(--teal-2);
+  --teal-bg-secondary: var(--teal-3);
+  --teal-bg-accent: var(--teal-4);
+  --teal-bg-muted: var(--teal-5);
+  --teal-bg-hover: var(--teal-4);
+  --teal-bg-active: var(--teal-5);
+  --teal-bg-disabled: color-mix(in oklab, var(--teal-2) 50%, transparent);
+
+  --teal-border: var(--teal-7);
+  --teal-border-subtle: var(--teal-6);
+  --teal-border-muted: var(--teal-4);
+}
+
+/* Paint: every emphasis for teal reads only the roles above. Slots a variant does not declare follow paint.css. */
+[data-paint^='teal-'] {
+  --variant-border-color: var(--teal-border);
+  --variant-border-color-hover: var(--teal-border-subtle);
+  --variant-border-color-disabled: var(--teal-border-muted);
+}
+
+[data-paint='teal-solid'] {
+  --variant-bg: var(--teal-strong-bg);
+  --variant-bg-hover: var(--teal-strong-bg-hover);
+  --variant-bg-active: var(--teal-strong-bg);
+  --variant-bg-disabled: var(--teal-strong-bg-disabled);
+  --variant-fg: var(--teal-strong-fg);
+}
+
+[data-paint='teal-solid-subtle'] {
+  --variant-bg: var(--teal-subtle-bg);
+  --variant-bg-hover: var(--teal-subtle-bg-hover);
+  --variant-bg-active: var(--teal-subtle-bg-active);
+  --variant-bg-disabled: var(--teal-subtle-bg-disabled);
+  --variant-fg: var(--teal-subtle-fg);
+  --variant-fg-subtle: var(--teal-subtle-fg-subtle);
+  --variant-fg-muted: var(--teal-subtle-fg-muted);
+}
+
+/* ghost: plain with a background on hover and active. */
+[data-paint='teal-ghost'] {
+  --variant-bg-hover: var(--teal-bg-hover);
+  --variant-bg-active: var(--teal-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--teal-fg);
+}
+
+/* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
+[data-paint='teal-ghost-subtle'] {
+  --variant-bg-hover: var(--teal-bg-hover);
+  --variant-bg-active: var(--teal-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--teal-fg-subtle);
+  --variant-fg-hover: var(--teal-fg);
+  --variant-fg-active: var(--teal-fg);
+}
+
+[data-paint='teal-surface'] {
+  --variant-bg: var(--teal-bg);
+  --variant-fg: var(--teal-fg);
+  --variant-fg-subtle: var(--teal-fg-subtle);
+  --variant-border: var(--teal-border);
+}

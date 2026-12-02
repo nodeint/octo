@@ -1,0 +1,92 @@
+/*
+ * yellow semantic roles. Maps the Radix ladder --yellow-1 … --yellow-12 (@radix-ui/colors) onto surface, border, and text roles;
+ * the steps are not redeclared here. --yellow-contrast is the text on a solid (step 9) fill.
+ * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
+ */
+@import "@radix-ui/colors/yellow.css";
+@import "@radix-ui/colors/yellow-dark.css";
+
+:root,
+.dark {
+  --yellow-contrast: #1c2024;
+
+  --yellow-strong-bg: var(--yellow-9);
+  --yellow-strong-bg-hover: var(--yellow-10);
+  --yellow-strong-bg-disabled: color-mix(in oklab, var(--yellow-9) 50%, transparent);
+  --yellow-strong-fg: var(--yellow-contrast);
+  --yellow-strong-fg-subtle: var(--yellow-contrast);
+  --yellow-strong-fg-muted: color-mix(in oklab, var(--yellow-contrast) 50%, transparent);
+
+  --yellow-subtle-bg: var(--yellow-3);
+  --yellow-subtle-bg-hover: var(--yellow-4);
+  --yellow-subtle-bg-active: var(--yellow-5);
+  --yellow-subtle-bg-disabled: color-mix(in oklab, var(--yellow-subtle-bg) 50%, transparent);
+  --yellow-subtle-fg: var(--yellow-11);
+  --yellow-subtle-fg-subtle: var(--yellow-11);
+  --yellow-subtle-fg-muted: var(--yellow-10);
+
+  --yellow-fg: var(--yellow-11);
+  --yellow-fg-subtle: color-mix(in oklab, var(--yellow-fg) 80%, transparent);
+  --yellow-fg-muted: color-mix(in oklab, var(--yellow-fg) 60%, transparent);
+  --yellow-bg: var(--yellow-2);
+  --yellow-bg-secondary: var(--yellow-3);
+  --yellow-bg-accent: var(--yellow-4);
+  --yellow-bg-muted: var(--yellow-5);
+  --yellow-bg-hover: var(--yellow-4);
+  --yellow-bg-active: var(--yellow-5);
+  --yellow-bg-disabled: color-mix(in oklab, var(--yellow-2) 50%, transparent);
+
+  --yellow-border: var(--yellow-7);
+  --yellow-border-subtle: var(--yellow-6);
+  --yellow-border-muted: var(--yellow-4);
+}
+
+/* Paint: every emphasis for yellow reads only the roles above. Slots a variant does not declare follow paint.css. */
+[data-paint^='yellow-'] {
+  --variant-border-color: var(--yellow-border);
+  --variant-border-color-hover: var(--yellow-border-subtle);
+  --variant-border-color-disabled: var(--yellow-border-muted);
+}
+
+[data-paint='yellow-solid'] {
+  --variant-bg: var(--yellow-strong-bg);
+  --variant-bg-hover: var(--yellow-strong-bg-hover);
+  --variant-bg-active: var(--yellow-strong-bg);
+  --variant-bg-disabled: var(--yellow-strong-bg-disabled);
+  --variant-fg: var(--yellow-strong-fg);
+}
+
+[data-paint='yellow-solid-subtle'] {
+  --variant-bg: var(--yellow-subtle-bg);
+  --variant-bg-hover: var(--yellow-subtle-bg-hover);
+  --variant-bg-active: var(--yellow-subtle-bg-active);
+  --variant-bg-disabled: var(--yellow-subtle-bg-disabled);
+  --variant-fg: var(--yellow-subtle-fg);
+  --variant-fg-subtle: var(--yellow-subtle-fg-subtle);
+  --variant-fg-muted: var(--yellow-subtle-fg-muted);
+}
+
+/* ghost: plain with a background on hover and active. */
+[data-paint='yellow-ghost'] {
+  --variant-bg-hover: var(--yellow-bg-hover);
+  --variant-bg-active: var(--yellow-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--yellow-fg);
+}
+
+/* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
+[data-paint='yellow-ghost-subtle'] {
+  --variant-bg-hover: var(--yellow-bg-hover);
+  --variant-bg-active: var(--yellow-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--yellow-fg-subtle);
+  --variant-fg-hover: var(--yellow-fg);
+  --variant-fg-active: var(--yellow-fg);
+}
+
+[data-paint='yellow-surface'] {
+  --variant-bg: var(--yellow-bg);
+  --variant-fg: var(--yellow-fg);
+  --variant-fg-subtle: var(--yellow-fg-subtle);
+  --variant-border: var(--yellow-border);
+}

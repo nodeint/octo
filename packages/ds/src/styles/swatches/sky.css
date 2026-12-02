@@ -1,0 +1,93 @@
+/*
+ * sky semantic roles. Maps the Radix ladder --sky-1 … --sky-12 (@radix-ui/colors) onto surface, border, and text roles;
+ * the steps are not redeclared here. --sky-contrast is the text on a solid (step 9) fill.
+ * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
+ */
+@import "@radix-ui/colors/sky.css";
+@import "@radix-ui/colors/sky-dark.css";
+
+:root,
+.dark {
+  --sky-contrast: #1c2024;
+
+  --sky-strong-bg: var(--sky-9);
+  --sky-strong-bg-hover: var(--sky-10);
+  --sky-strong-bg-disabled: color-mix(in oklab, var(--sky-9) 50%, transparent);
+  --sky-strong-fg: var(--sky-contrast);
+  --sky-strong-fg-subtle: var(--sky-contrast);
+  --sky-strong-fg-muted: color-mix(in oklab, var(--sky-contrast) 50%, transparent);
+
+  --sky-subtle-bg: var(--sky-3);
+  --sky-subtle-bg-hover: var(--sky-4);
+  --sky-subtle-bg-active: var(--sky-5);
+  --sky-subtle-bg-disabled: color-mix(in oklab, var(--sky-subtle-bg) 50%, transparent);
+  --sky-subtle-fg: var(--sky-11);
+  --sky-subtle-fg-subtle: var(--sky-11);
+  --sky-subtle-fg-muted: var(--sky-10);
+
+  --sky-fg: var(--sky-11);
+  --sky-fg-subtle: color-mix(in oklab, var(--sky-fg) 80%, transparent);
+  --sky-fg-muted: color-mix(in oklab, var(--sky-fg) 60%, transparent);
+
+  --sky-bg: var(--sky-2);
+  --sky-bg-secondary: var(--sky-3);
+  --sky-bg-accent: var(--sky-4);
+  --sky-bg-muted: var(--sky-5);
+  --sky-bg-hover: var(--sky-4);
+  --sky-bg-active: var(--sky-5);
+  --sky-bg-disabled: color-mix(in oklab, var(--sky-2) 50%, transparent);
+
+  --sky-border: var(--sky-7);
+  --sky-border-subtle: var(--sky-6);
+  --sky-border-muted: var(--sky-4);
+}
+
+/* Paint: every emphasis for sky reads only the roles above. Slots a variant does not declare follow paint.css. */
+[data-paint^='sky-'] {
+  --variant-border-color: var(--sky-border);
+  --variant-border-color-hover: var(--sky-border-subtle);
+  --variant-border-color-disabled: var(--sky-border-muted);
+}
+
+[data-paint='sky-solid'] {
+  --variant-bg: var(--sky-strong-bg);
+  --variant-bg-hover: var(--sky-strong-bg-hover);
+  --variant-bg-active: var(--sky-strong-bg);
+  --variant-bg-disabled: var(--sky-strong-bg-disabled);
+  --variant-fg: var(--sky-strong-fg);
+}
+
+[data-paint='sky-solid-subtle'] {
+  --variant-bg: var(--sky-subtle-bg);
+  --variant-bg-hover: var(--sky-subtle-bg-hover);
+  --variant-bg-active: var(--sky-subtle-bg-active);
+  --variant-bg-disabled: var(--sky-subtle-bg-disabled);
+  --variant-fg: var(--sky-subtle-fg);
+  --variant-fg-subtle: var(--sky-subtle-fg-subtle);
+  --variant-fg-muted: var(--sky-subtle-fg-muted);
+}
+
+/* ghost: plain with a background on hover and active. */
+[data-paint='sky-ghost'] {
+  --variant-bg-hover: var(--sky-bg-hover);
+  --variant-bg-active: var(--sky-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--sky-fg);
+}
+
+/* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
+[data-paint='sky-ghost-subtle'] {
+  --variant-bg-hover: var(--sky-bg-hover);
+  --variant-bg-active: var(--sky-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--sky-fg-subtle);
+  --variant-fg-hover: var(--sky-fg);
+  --variant-fg-active: var(--sky-fg);
+}
+
+[data-paint='sky-surface'] {
+  --variant-bg: var(--sky-bg);
+  --variant-fg: var(--sky-fg);
+  --variant-fg-subtle: var(--sky-fg-subtle);
+  --variant-border: var(--sky-border);
+}

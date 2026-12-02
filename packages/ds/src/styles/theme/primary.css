@@ -20,35 +20,85 @@
   --primary-10: var(--teal-10);
   --primary-11: var(--teal-11);
   --primary-12: var(--teal-12);
-  --primary-contrast: #fff;
+  --primary-contrast: var(--teal-contrast);
 
-  --primary-strong-bg: var(--primary-9);
-  --primary-strong-bg-hover: var(--primary-10);
-  --primary-strong-bg-disabled: color-mix(in oklab, var(--primary-9) 50%, transparent);
-  --primary-strong-fg: var(--primary-contrast);
-  --primary-strong-fg-subtle: var(--primary-contrast);
-  --primary-strong-fg-muted: color-mix(in oklab, var(--primary-contrast) 50%, transparent);
+  --primary-strong-bg: var(--teal-strong-bg);
+  --primary-strong-bg-hover: var(--teal-strong-bg-hover);
+  --primary-strong-bg-disabled: var(--teal-strong-bg-disabled);
+  --primary-strong-fg: var(--teal-strong-fg);
+  --primary-strong-fg-subtle: var(--teal-strong-fg-subtle);
+  --primary-strong-fg-muted: var(--teal-strong-fg-muted);
 
-  --primary-subtle-bg: var(--primary-3);
-  --primary-subtle-bg-hover: var(--primary-4);
-  --primary-subtle-bg-active: var(--primary-5);
-  --primary-subtle-bg-disabled: color-mix(in oklab, var(--primary-subtle-bg) 50%, transparent);
-  --primary-subtle-fg: var(--primary-11);
-  --primary-subtle-fg-subtle: var(--primary-11);
-  --primary-subtle-fg-muted: var(--primary-10);
+  --primary-subtle-bg: var(--teal-subtle-bg);
+  --primary-subtle-bg-hover: var(--teal-subtle-bg-hover);
+  --primary-subtle-bg-active: var(--teal-subtle-bg-active);
+  --primary-subtle-bg-disabled: var(--teal-subtle-bg-disabled);
+  --primary-subtle-fg: var(--teal-subtle-fg);
+  --primary-subtle-fg-subtle: var(--teal-subtle-fg-subtle);
+  --primary-subtle-fg-muted: var(--teal-subtle-fg-muted);
 
-  --primary-fg: var(--primary-11);
-  --primary-fg-subtle: var(--primary-11);
-  --primary-fg-muted: var(--primary-10);
-  --primary-bg: var(--primary-2);
-  --primary-bg-secondary: var(--primary-3);
-  --primary-bg-accent: var(--primary-4);
-  --primary-bg-muted: var(--primary-5);
-  --primary-bg-hover: var(--primary-4);
-  --primary-bg-active: var(--primary-5);
-  --primary-bg-disabled: color-mix(in oklab, var(--primary-2) 50%, transparent);
+  --primary-fg: var(--teal-fg);
+  --primary-fg-subtle: var(--teal-fg-subtle);
+  --primary-fg-muted: var(--teal-fg-muted);
+  --primary-bg: var(--teal-bg);
+  --primary-bg-secondary: var(--teal-bg-secondary);
+  --primary-bg-accent: var(--teal-bg-accent);
+  --primary-bg-muted: var(--teal-bg-muted);
+  --primary-bg-hover: var(--teal-bg-hover);
+  --primary-bg-active: var(--teal-bg-active);
+  --primary-bg-disabled: var(--teal-bg-disabled);
 
-  --primary-border: var(--primary-7);
-  --primary-border-subtle: var(--primary-6);
-  --primary-border-muted: var(--primary-4);
+  --primary-border: var(--teal-border);
+  --primary-border-subtle: var(--teal-border-subtle);
+  --primary-border-muted: var(--teal-border-muted);
+}
+
+/* Paint: every emphasis for primary reads only the roles above. Slots a variant does not declare follow paint.css. */
+[data-paint^='primary-'] {
+  --variant-border-color: var(--primary-border);
+  --variant-border-color-hover: var(--primary-border-subtle);
+  --variant-border-color-disabled: var(--primary-border-muted);
+}
+
+[data-paint='primary-solid'] {
+  --variant-bg: var(--primary-strong-bg);
+  --variant-bg-hover: var(--primary-strong-bg-hover);
+  --variant-bg-active: var(--primary-strong-bg);
+  --variant-bg-disabled: var(--primary-strong-bg-disabled);
+  --variant-fg: var(--primary-strong-fg);
+}
+
+[data-paint='primary-solid-subtle'] {
+  --variant-bg: var(--primary-subtle-bg);
+  --variant-bg-hover: var(--primary-subtle-bg-hover);
+  --variant-bg-active: var(--primary-subtle-bg-active);
+  --variant-bg-disabled: var(--primary-subtle-bg-disabled);
+  --variant-fg: var(--primary-subtle-fg);
+  --variant-fg-subtle: var(--primary-subtle-fg-subtle);
+  --variant-fg-muted: var(--primary-subtle-fg-muted);
+}
+
+/* ghost: plain with a background on hover and active. */
+[data-paint='primary-ghost'] {
+  --variant-bg-hover: var(--primary-bg-hover);
+  --variant-bg-active: var(--primary-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--primary-fg);
+}
+
+/* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
+[data-paint='primary-ghost-subtle'] {
+  --variant-bg-hover: var(--primary-bg-hover);
+  --variant-bg-active: var(--primary-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--primary-fg-subtle);
+  --variant-fg-hover: var(--primary-fg);
+  --variant-fg-active: var(--primary-fg);
+}
+
+[data-paint='primary-surface'] {
+  --variant-bg: var(--primary-bg);
+  --variant-fg: var(--primary-fg);
+  --variant-fg-subtle: var(--primary-fg-subtle);
+  --variant-border: var(--primary-border);
 }

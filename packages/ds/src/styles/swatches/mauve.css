@@ -1,0 +1,92 @@
+/*
+ * mauve semantic roles. Maps the Radix ladder --mauve-1 … --mauve-12 (@radix-ui/colors) onto surface, border, and text roles;
+ * the steps are not redeclared here. --mauve-contrast is the text on a solid (step 9) fill.
+ * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
+ */
+@import "@radix-ui/colors/mauve.css";
+@import "@radix-ui/colors/mauve-dark.css";
+
+:root,
+.dark {
+  --mauve-contrast: #fff;
+
+  --mauve-strong-bg: var(--mauve-9);
+  --mauve-strong-bg-hover: var(--mauve-10);
+  --mauve-strong-bg-disabled: color-mix(in oklab, var(--mauve-9) 50%, transparent);
+  --mauve-strong-fg: var(--mauve-contrast);
+  --mauve-strong-fg-subtle: var(--mauve-contrast);
+  --mauve-strong-fg-muted: color-mix(in oklab, var(--mauve-contrast) 50%, transparent);
+
+  --mauve-subtle-bg: var(--mauve-3);
+  --mauve-subtle-bg-hover: var(--mauve-4);
+  --mauve-subtle-bg-active: var(--mauve-5);
+  --mauve-subtle-bg-disabled: color-mix(in oklab, var(--mauve-subtle-bg) 50%, transparent);
+  --mauve-subtle-fg: var(--mauve-11);
+  --mauve-subtle-fg-subtle: var(--mauve-11);
+  --mauve-subtle-fg-muted: var(--mauve-10);
+
+  --mauve-fg: var(--mauve-12);
+  --mauve-fg-subtle: color-mix(in oklab, var(--mauve-fg) 80%, transparent);
+  --mauve-fg-muted: color-mix(in oklab, var(--mauve-fg) 60%, transparent);
+  --mauve-bg: var(--mauve-2);
+  --mauve-bg-secondary: var(--mauve-3);
+  --mauve-bg-accent: var(--mauve-4);
+  --mauve-bg-muted: var(--mauve-5);
+  --mauve-bg-hover: var(--mauve-4);
+  --mauve-bg-active: var(--mauve-5);
+  --mauve-bg-disabled: color-mix(in oklab, var(--mauve-2) 50%, transparent);
+
+  --mauve-border: var(--mauve-7);
+  --mauve-border-subtle: var(--mauve-6);
+  --mauve-border-muted: var(--mauve-4);
+}
+
+/* Paint: every emphasis for mauve reads only the roles above. Slots a variant does not declare follow paint.css. */
+[data-paint^='mauve-'] {
+  --variant-border-color: var(--mauve-border);
+  --variant-border-color-hover: var(--mauve-border-subtle);
+  --variant-border-color-disabled: var(--mauve-border-muted);
+}
+
+[data-paint='mauve-solid'] {
+  --variant-bg: var(--mauve-strong-bg);
+  --variant-bg-hover: var(--mauve-strong-bg-hover);
+  --variant-bg-active: var(--mauve-strong-bg);
+  --variant-bg-disabled: var(--mauve-strong-bg-disabled);
+  --variant-fg: var(--mauve-strong-fg);
+}
+
+[data-paint='mauve-solid-subtle'] {
+  --variant-bg: var(--mauve-subtle-bg);
+  --variant-bg-hover: var(--mauve-subtle-bg-hover);
+  --variant-bg-active: var(--mauve-subtle-bg-active);
+  --variant-bg-disabled: var(--mauve-subtle-bg-disabled);
+  --variant-fg: var(--mauve-subtle-fg);
+  --variant-fg-subtle: var(--mauve-subtle-fg-subtle);
+  --variant-fg-muted: var(--mauve-subtle-fg-muted);
+}
+
+/* ghost: plain with a background on hover and active. */
+[data-paint='mauve-ghost'] {
+  --variant-bg-hover: var(--mauve-bg-hover);
+  --variant-bg-active: var(--mauve-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--mauve-fg);
+}
+
+/* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
+[data-paint='mauve-ghost-subtle'] {
+  --variant-bg-hover: var(--mauve-bg-hover);
+  --variant-bg-active: var(--mauve-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--mauve-fg-subtle);
+  --variant-fg-hover: var(--mauve-fg);
+  --variant-fg-active: var(--mauve-fg);
+}
+
+[data-paint='mauve-surface'] {
+  --variant-bg: var(--mauve-bg);
+  --variant-fg: var(--mauve-fg);
+  --variant-fg-subtle: var(--mauve-fg-subtle);
+  --variant-border: var(--mauve-border);
+}

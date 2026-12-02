@@ -1,0 +1,92 @@
+/*
+ * pink semantic roles. Maps the Radix ladder --pink-1 … --pink-12 (@radix-ui/colors) onto surface, border, and text roles;
+ * the steps are not redeclared here. --pink-contrast is the text on a solid (step 9) fill.
+ * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
+ */
+@import "@radix-ui/colors/pink.css";
+@import "@radix-ui/colors/pink-dark.css";
+
+:root,
+.dark {
+  --pink-contrast: #fff;
+
+  --pink-strong-bg: var(--pink-9);
+  --pink-strong-bg-hover: var(--pink-10);
+  --pink-strong-bg-disabled: color-mix(in oklab, var(--pink-9) 50%, transparent);
+  --pink-strong-fg: var(--pink-contrast);
+  --pink-strong-fg-subtle: var(--pink-contrast);
+  --pink-strong-fg-muted: color-mix(in oklab, var(--pink-contrast) 50%, transparent);
+
+  --pink-subtle-bg: var(--pink-3);
+  --pink-subtle-bg-hover: var(--pink-4);
+  --pink-subtle-bg-active: var(--pink-5);
+  --pink-subtle-bg-disabled: color-mix(in oklab, var(--pink-subtle-bg) 50%, transparent);
+  --pink-subtle-fg: var(--pink-11);
+  --pink-subtle-fg-subtle: var(--pink-11);
+  --pink-subtle-fg-muted: var(--pink-10);
+
+  --pink-fg: var(--pink-11);
+  --pink-fg-subtle: color-mix(in oklab, var(--pink-fg) 80%, transparent);
+  --pink-fg-muted: color-mix(in oklab, var(--pink-fg) 60%, transparent);
+  --pink-bg: var(--pink-2);
+  --pink-bg-secondary: var(--pink-3);
+  --pink-bg-accent: var(--pink-4);
+  --pink-bg-muted: var(--pink-5);
+  --pink-bg-hover: var(--pink-4);
+  --pink-bg-active: var(--pink-5);
+  --pink-bg-disabled: color-mix(in oklab, var(--pink-2) 50%, transparent);
+
+  --pink-border: var(--pink-7);
+  --pink-border-subtle: var(--pink-6);
+  --pink-border-muted: var(--pink-4);
+}
+
+/* Paint: every emphasis for pink reads only the roles above. Slots a variant does not declare follow paint.css. */
+[data-paint^='pink-'] {
+  --variant-border-color: var(--pink-border);
+  --variant-border-color-hover: var(--pink-border-subtle);
+  --variant-border-color-disabled: var(--pink-border-muted);
+}
+
+[data-paint='pink-solid'] {
+  --variant-bg: var(--pink-strong-bg);
+  --variant-bg-hover: var(--pink-strong-bg-hover);
+  --variant-bg-active: var(--pink-strong-bg);
+  --variant-bg-disabled: var(--pink-strong-bg-disabled);
+  --variant-fg: var(--pink-strong-fg);
+}
+
+[data-paint='pink-solid-subtle'] {
+  --variant-bg: var(--pink-subtle-bg);
+  --variant-bg-hover: var(--pink-subtle-bg-hover);
+  --variant-bg-active: var(--pink-subtle-bg-active);
+  --variant-bg-disabled: var(--pink-subtle-bg-disabled);
+  --variant-fg: var(--pink-subtle-fg);
+  --variant-fg-subtle: var(--pink-subtle-fg-subtle);
+  --variant-fg-muted: var(--pink-subtle-fg-muted);
+}
+
+/* ghost: plain with a background on hover and active. */
+[data-paint='pink-ghost'] {
+  --variant-bg-hover: var(--pink-bg-hover);
+  --variant-bg-active: var(--pink-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--pink-fg);
+}
+
+/* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
+[data-paint='pink-ghost-subtle'] {
+  --variant-bg-hover: var(--pink-bg-hover);
+  --variant-bg-active: var(--pink-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--pink-fg-subtle);
+  --variant-fg-hover: var(--pink-fg);
+  --variant-fg-active: var(--pink-fg);
+}
+
+[data-paint='pink-surface'] {
+  --variant-bg: var(--pink-bg);
+  --variant-fg: var(--pink-fg);
+  --variant-fg-subtle: var(--pink-fg-subtle);
+  --variant-border: var(--pink-border);
+}

@@ -1,0 +1,92 @@
+/*
+ * violet semantic roles. Maps the Radix ladder --violet-1 … --violet-12 (@radix-ui/colors) onto surface, border, and text roles;
+ * the steps are not redeclared here. --violet-contrast is the text on a solid (step 9) fill.
+ * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
+ */
+@import "@radix-ui/colors/violet.css";
+@import "@radix-ui/colors/violet-dark.css";
+
+:root,
+.dark {
+  --violet-contrast: #fff;
+
+  --violet-strong-bg: var(--violet-9);
+  --violet-strong-bg-hover: var(--violet-10);
+  --violet-strong-bg-disabled: color-mix(in oklab, var(--violet-9) 50%, transparent);
+  --violet-strong-fg: var(--violet-contrast);
+  --violet-strong-fg-subtle: var(--violet-contrast);
+  --violet-strong-fg-muted: color-mix(in oklab, var(--violet-contrast) 50%, transparent);
+
+  --violet-subtle-bg: var(--violet-3);
+  --violet-subtle-bg-hover: var(--violet-4);
+  --violet-subtle-bg-active: var(--violet-5);
+  --violet-subtle-bg-disabled: color-mix(in oklab, var(--violet-subtle-bg) 50%, transparent);
+  --violet-subtle-fg: var(--violet-11);
+  --violet-subtle-fg-subtle: var(--violet-11);
+  --violet-subtle-fg-muted: var(--violet-10);
+
+  --violet-fg: var(--violet-11);
+  --violet-fg-subtle: color-mix(in oklab, var(--violet-fg) 80%, transparent);
+  --violet-fg-muted: color-mix(in oklab, var(--violet-fg) 60%, transparent);
+  --violet-bg: var(--violet-2);
+  --violet-bg-secondary: var(--violet-3);
+  --violet-bg-accent: var(--violet-4);
+  --violet-bg-muted: var(--violet-5);
+  --violet-bg-hover: var(--violet-4);
+  --violet-bg-active: var(--violet-5);
+  --violet-bg-disabled: color-mix(in oklab, var(--violet-2) 50%, transparent);
+
+  --violet-border: var(--violet-7);
+  --violet-border-subtle: var(--violet-6);
+  --violet-border-muted: var(--violet-4);
+}
+
+/* Paint: every emphasis for violet reads only the roles above. Slots a variant does not declare follow paint.css. */
+[data-paint^='violet-'] {
+  --variant-border-color: var(--violet-border);
+  --variant-border-color-hover: var(--violet-border-subtle);
+  --variant-border-color-disabled: var(--violet-border-muted);
+}
+
+[data-paint='violet-solid'] {
+  --variant-bg: var(--violet-strong-bg);
+  --variant-bg-hover: var(--violet-strong-bg-hover);
+  --variant-bg-active: var(--violet-strong-bg);
+  --variant-bg-disabled: var(--violet-strong-bg-disabled);
+  --variant-fg: var(--violet-strong-fg);
+}
+
+[data-paint='violet-solid-subtle'] {
+  --variant-bg: var(--violet-subtle-bg);
+  --variant-bg-hover: var(--violet-subtle-bg-hover);
+  --variant-bg-active: var(--violet-subtle-bg-active);
+  --variant-bg-disabled: var(--violet-subtle-bg-disabled);
+  --variant-fg: var(--violet-subtle-fg);
+  --variant-fg-subtle: var(--violet-subtle-fg-subtle);
+  --variant-fg-muted: var(--violet-subtle-fg-muted);
+}
+
+/* ghost: plain with a background on hover and active. */
+[data-paint='violet-ghost'] {
+  --variant-bg-hover: var(--violet-bg-hover);
+  --variant-bg-active: var(--violet-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--violet-fg);
+}
+
+/* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
+[data-paint='violet-ghost-subtle'] {
+  --variant-bg-hover: var(--violet-bg-hover);
+  --variant-bg-active: var(--violet-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--violet-fg-subtle);
+  --variant-fg-hover: var(--violet-fg);
+  --variant-fg-active: var(--violet-fg);
+}
+
+[data-paint='violet-surface'] {
+  --variant-bg: var(--violet-bg);
+  --variant-fg: var(--violet-fg);
+  --variant-fg-subtle: var(--violet-fg-subtle);
+  --variant-border: var(--violet-border);
+}

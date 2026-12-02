@@ -1,0 +1,92 @@
+/*
+ * sage semantic roles. Maps the Radix ladder --sage-1 … --sage-12 (@radix-ui/colors) onto surface, border, and text roles;
+ * the steps are not redeclared here. --sage-contrast is the text on a solid (step 9) fill.
+ * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
+ */
+@import "@radix-ui/colors/sage.css";
+@import "@radix-ui/colors/sage-dark.css";
+
+:root,
+.dark {
+  --sage-contrast: #fff;
+
+  --sage-strong-bg: var(--sage-9);
+  --sage-strong-bg-hover: var(--sage-10);
+  --sage-strong-bg-disabled: color-mix(in oklab, var(--sage-9) 50%, transparent);
+  --sage-strong-fg: var(--sage-contrast);
+  --sage-strong-fg-subtle: var(--sage-contrast);
+  --sage-strong-fg-muted: color-mix(in oklab, var(--sage-contrast) 50%, transparent);
+
+  --sage-subtle-bg: var(--sage-3);
+  --sage-subtle-bg-hover: var(--sage-4);
+  --sage-subtle-bg-active: var(--sage-5);
+  --sage-subtle-bg-disabled: color-mix(in oklab, var(--sage-subtle-bg) 50%, transparent);
+  --sage-subtle-fg: var(--sage-11);
+  --sage-subtle-fg-subtle: var(--sage-11);
+  --sage-subtle-fg-muted: var(--sage-10);
+
+  --sage-fg: var(--sage-12);
+  --sage-fg-subtle: color-mix(in oklab, var(--sage-fg) 80%, transparent);
+  --sage-fg-muted: color-mix(in oklab, var(--sage-fg) 60%, transparent);
+  --sage-bg: var(--sage-2);
+  --sage-bg-secondary: var(--sage-3);
+  --sage-bg-accent: var(--sage-4);
+  --sage-bg-muted: var(--sage-5);
+  --sage-bg-hover: var(--sage-4);
+  --sage-bg-active: var(--sage-5);
+  --sage-bg-disabled: color-mix(in oklab, var(--sage-2) 50%, transparent);
+
+  --sage-border: var(--sage-7);
+  --sage-border-subtle: var(--sage-6);
+  --sage-border-muted: var(--sage-4);
+}
+
+/* Paint: every emphasis for sage reads only the roles above. Slots a variant does not declare follow paint.css. */
+[data-paint^='sage-'] {
+  --variant-border-color: var(--sage-border);
+  --variant-border-color-hover: var(--sage-border-subtle);
+  --variant-border-color-disabled: var(--sage-border-muted);
+}
+
+[data-paint='sage-solid'] {
+  --variant-bg: var(--sage-strong-bg);
+  --variant-bg-hover: var(--sage-strong-bg-hover);
+  --variant-bg-active: var(--sage-strong-bg);
+  --variant-bg-disabled: var(--sage-strong-bg-disabled);
+  --variant-fg: var(--sage-strong-fg);
+}
+
+[data-paint='sage-solid-subtle'] {
+  --variant-bg: var(--sage-subtle-bg);
+  --variant-bg-hover: var(--sage-subtle-bg-hover);
+  --variant-bg-active: var(--sage-subtle-bg-active);
+  --variant-bg-disabled: var(--sage-subtle-bg-disabled);
+  --variant-fg: var(--sage-subtle-fg);
+  --variant-fg-subtle: var(--sage-subtle-fg-subtle);
+  --variant-fg-muted: var(--sage-subtle-fg-muted);
+}
+
+/* ghost: plain with a background on hover and active. */
+[data-paint='sage-ghost'] {
+  --variant-bg-hover: var(--sage-bg-hover);
+  --variant-bg-active: var(--sage-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--sage-fg);
+}
+
+/* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
+[data-paint='sage-ghost-subtle'] {
+  --variant-bg-hover: var(--sage-bg-hover);
+  --variant-bg-active: var(--sage-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--sage-fg-subtle);
+  --variant-fg-hover: var(--sage-fg);
+  --variant-fg-active: var(--sage-fg);
+}
+
+[data-paint='sage-surface'] {
+  --variant-bg: var(--sage-bg);
+  --variant-fg: var(--sage-fg);
+  --variant-fg-subtle: var(--sage-fg-subtle);
+  --variant-border: var(--sage-border);
+}

@@ -1,0 +1,92 @@
+/*
+ * red semantic roles. Maps the Radix ladder --red-1 … --red-12 (@radix-ui/colors) onto surface, border, and text roles;
+ * the steps are not redeclared here. --red-contrast is the text on a solid (step 9) fill.
+ * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
+ */
+@import "@radix-ui/colors/red.css";
+@import "@radix-ui/colors/red-dark.css";
+
+:root,
+.dark {
+  --red-contrast: #fff;
+
+  --red-strong-bg: var(--red-9);
+  --red-strong-bg-hover: var(--red-10);
+  --red-strong-bg-disabled: color-mix(in oklab, var(--red-9) 50%, transparent);
+  --red-strong-fg: var(--red-contrast);
+  --red-strong-fg-subtle: var(--red-contrast);
+  --red-strong-fg-muted: color-mix(in oklab, var(--red-contrast) 50%, transparent);
+
+  --red-subtle-bg: var(--red-3);
+  --red-subtle-bg-hover: var(--red-4);
+  --red-subtle-bg-active: var(--red-5);
+  --red-subtle-bg-disabled: color-mix(in oklab, var(--red-subtle-bg) 50%, transparent);
+  --red-subtle-fg: var(--red-11);
+  --red-subtle-fg-subtle: var(--red-11);
+  --red-subtle-fg-muted: var(--red-10);
+
+  --red-fg: var(--red-11);
+  --red-fg-subtle: color-mix(in oklab, var(--red-fg) 80%, transparent);
+  --red-fg-muted: color-mix(in oklab, var(--red-fg) 60%, transparent);
+  --red-bg: var(--red-2);
+  --red-bg-secondary: var(--red-3);
+  --red-bg-accent: var(--red-4);
+  --red-bg-muted: var(--red-5);
+  --red-bg-hover: var(--red-4);
+  --red-bg-active: var(--red-5);
+  --red-bg-disabled: color-mix(in oklab, var(--red-2) 50%, transparent);
+
+  --red-border: var(--red-7);
+  --red-border-subtle: var(--red-6);
+  --red-border-muted: var(--red-4);
+}
+
+/* Paint: every emphasis for red reads only the roles above. Slots a variant does not declare follow paint.css. */
+[data-paint^='red-'] {
+  --variant-border-color: var(--red-border);
+  --variant-border-color-hover: var(--red-border-subtle);
+  --variant-border-color-disabled: var(--red-border-muted);
+}
+
+[data-paint='red-solid'] {
+  --variant-bg: var(--red-strong-bg);
+  --variant-bg-hover: var(--red-strong-bg-hover);
+  --variant-bg-active: var(--red-strong-bg);
+  --variant-bg-disabled: var(--red-strong-bg-disabled);
+  --variant-fg: var(--red-strong-fg);
+}
+
+[data-paint='red-solid-subtle'] {
+  --variant-bg: var(--red-subtle-bg);
+  --variant-bg-hover: var(--red-subtle-bg-hover);
+  --variant-bg-active: var(--red-subtle-bg-active);
+  --variant-bg-disabled: var(--red-subtle-bg-disabled);
+  --variant-fg: var(--red-subtle-fg);
+  --variant-fg-subtle: var(--red-subtle-fg-subtle);
+  --variant-fg-muted: var(--red-subtle-fg-muted);
+}
+
+/* ghost: plain with a background on hover and active. */
+[data-paint='red-ghost'] {
+  --variant-bg-hover: var(--red-bg-hover);
+  --variant-bg-active: var(--red-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--red-fg);
+}
+
+/* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
+[data-paint='red-ghost-subtle'] {
+  --variant-bg-hover: var(--red-bg-hover);
+  --variant-bg-active: var(--red-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--red-fg-subtle);
+  --variant-fg-hover: var(--red-fg);
+  --variant-fg-active: var(--red-fg);
+}
+
+[data-paint='red-surface'] {
+  --variant-bg: var(--red-bg);
+  --variant-fg: var(--red-fg);
+  --variant-fg-subtle: var(--red-fg-subtle);
+  --variant-border: var(--red-border);
+}

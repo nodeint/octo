@@ -6,7 +6,7 @@
 
 // Action
 type ActionTone = 'base' | 'primary' | 'destructive'
-type ActionEmphasis = 'solid' | 'solid-subtle' | 'ghost' | 'ghost-subtle' | 'ghost-muted'
+type ActionEmphasis = 'solid' | 'solid-subtle' | 'ghost' | 'ghost-subtle'
 
 type ButtonVariant =
   | 'default'
@@ -21,7 +21,7 @@ type ToggleEmphasis = 'ghost'
 /** The only exposed tone and emphasis pairs. */
 type ButtonAxes =
   | { tone: 'primary', emphasis: 'solid' }
-  | { tone: 'base', emphasis: 'solid-subtle' | 'ghost' | 'ghost-subtle' | 'ghost-muted' }
+  | { tone: 'base', emphasis: 'solid-subtle' | 'ghost' | 'ghost-subtle' }
   | { tone: 'destructive', emphasis: 'solid-subtle' }
 
 type ButtonPaint =
@@ -112,7 +112,7 @@ type SwatchTone =
   | 'olive'
   | 'sand'
 type SurfaceTone = 'base' | 'primary' | 'destructive' | 'success' | 'warning' | 'info' | SwatchTone
-type SurfaceEmphasis = 'solid' | 'solid-subtle' | 'ghost' | 'ghost-subtle' | 'ghost-muted'
+type SurfaceEmphasis = 'solid' | 'solid-subtle' | 'ghost' | 'ghost-subtle'
 
 type SurfaceVariant =
   | 'primary'

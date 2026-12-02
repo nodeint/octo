@@ -1,0 +1,86 @@
+/*
+ * info semantic roles. Aliases the sky swatch (swatches/sky.css) slots directly; the steps and the contrast stay in the swatch.
+ * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
+ */
+:root,
+.dark {
+  --info-strong-bg: var(--sky-strong-bg);
+  --info-strong-bg-hover: var(--sky-strong-bg-hover);
+  --info-strong-bg-disabled: var(--sky-strong-bg-disabled);
+  --info-strong-fg: var(--sky-strong-fg);
+  --info-strong-fg-subtle: var(--sky-strong-fg-subtle);
+  --info-strong-fg-muted: var(--sky-strong-fg-muted);
+
+  --info-subtle-bg: var(--sky-subtle-bg);
+  --info-subtle-bg-hover: var(--sky-subtle-bg-hover);
+  --info-subtle-bg-active: var(--sky-subtle-bg-active);
+  --info-subtle-bg-disabled: var(--sky-subtle-bg-disabled);
+  --info-subtle-fg: var(--sky-subtle-fg);
+  --info-subtle-fg-subtle: var(--sky-subtle-fg-subtle);
+  --info-subtle-fg-muted: var(--sky-subtle-fg-muted);
+
+  --info-fg: var(--sky-fg);
+  --info-fg-subtle: var(--sky-fg-subtle);
+  --info-fg-muted: var(--sky-fg-muted);
+  --info-bg: var(--sky-bg);
+  --info-bg-secondary: var(--sky-bg-secondary);
+  --info-bg-accent: var(--sky-bg-accent);
+  --info-bg-muted: var(--sky-bg-muted);
+  --info-bg-hover: var(--sky-bg-hover);
+  --info-bg-active: var(--sky-bg-active);
+  --info-bg-disabled: var(--sky-bg-disabled);
+
+  --info-border: var(--sky-border);
+  --info-border-subtle: var(--sky-border-subtle);
+  --info-border-muted: var(--sky-border-muted);
+}
+
+/* Paint: every emphasis for info reads only the roles above. Slots a variant does not declare follow paint.css. */
+[data-paint^='info-'] {
+  --variant-border-color: var(--info-border);
+  --variant-border-color-hover: var(--info-border-subtle);
+  --variant-border-color-disabled: var(--info-border-muted);
+}
+
+[data-paint='info-solid'] {
+  --variant-bg: var(--info-strong-bg);
+  --variant-bg-hover: var(--info-strong-bg-hover);
+  --variant-bg-active: var(--info-strong-bg);
+  --variant-bg-disabled: var(--info-strong-bg-disabled);
+  --variant-fg: var(--info-strong-fg);
+}
+
+[data-paint='info-solid-subtle'] {
+  --variant-bg: var(--info-subtle-bg);
+  --variant-bg-hover: var(--info-subtle-bg-hover);
+  --variant-bg-active: var(--info-subtle-bg-active);
+  --variant-bg-disabled: var(--info-subtle-bg-disabled);
+  --variant-fg: var(--info-subtle-fg);
+  --variant-fg-subtle: var(--info-subtle-fg-subtle);
+  --variant-fg-muted: var(--info-subtle-fg-muted);
+}
+
+/* ghost: plain with a background on hover and active. */
+[data-paint='info-ghost'] {
+  --variant-bg-hover: var(--info-bg-hover);
+  --variant-bg-active: var(--info-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--info-fg);
+}
+
+/* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
+[data-paint='info-ghost-subtle'] {
+  --variant-bg-hover: var(--info-bg-hover);
+  --variant-bg-active: var(--info-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--info-fg-subtle);
+  --variant-fg-hover: var(--info-fg);
+  --variant-fg-active: var(--info-fg);
+}
+
+[data-paint='info-surface'] {
+  --variant-bg: var(--info-bg);
+  --variant-fg: var(--info-fg);
+  --variant-fg-subtle: var(--info-fg-subtle);
+  --variant-border: var(--info-border);
+}

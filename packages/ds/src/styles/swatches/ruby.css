@@ -1,0 +1,92 @@
+/*
+ * ruby semantic roles. Maps the Radix ladder --ruby-1 … --ruby-12 (@radix-ui/colors) onto surface, border, and text roles;
+ * the steps are not redeclared here. --ruby-contrast is the text on a solid (step 9) fill.
+ * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
+ */
+@import "@radix-ui/colors/ruby.css";
+@import "@radix-ui/colors/ruby-dark.css";
+
+:root,
+.dark {
+  --ruby-contrast: #fff;
+
+  --ruby-strong-bg: var(--ruby-9);
+  --ruby-strong-bg-hover: var(--ruby-10);
+  --ruby-strong-bg-disabled: color-mix(in oklab, var(--ruby-9) 50%, transparent);
+  --ruby-strong-fg: var(--ruby-contrast);
+  --ruby-strong-fg-subtle: var(--ruby-contrast);
+  --ruby-strong-fg-muted: color-mix(in oklab, var(--ruby-contrast) 50%, transparent);
+
+  --ruby-subtle-bg: var(--ruby-3);
+  --ruby-subtle-bg-hover: var(--ruby-4);
+  --ruby-subtle-bg-active: var(--ruby-5);
+  --ruby-subtle-bg-disabled: color-mix(in oklab, var(--ruby-subtle-bg) 50%, transparent);
+  --ruby-subtle-fg: var(--ruby-11);
+  --ruby-subtle-fg-subtle: var(--ruby-11);
+  --ruby-subtle-fg-muted: var(--ruby-10);
+
+  --ruby-fg: var(--ruby-11);
+  --ruby-fg-subtle: color-mix(in oklab, var(--ruby-fg) 80%, transparent);
+  --ruby-fg-muted: color-mix(in oklab, var(--ruby-fg) 60%, transparent);
+  --ruby-bg: var(--ruby-2);
+  --ruby-bg-secondary: var(--ruby-3);
+  --ruby-bg-accent: var(--ruby-4);
+  --ruby-bg-muted: var(--ruby-5);
+  --ruby-bg-hover: var(--ruby-4);
+  --ruby-bg-active: var(--ruby-5);
+  --ruby-bg-disabled: color-mix(in oklab, var(--ruby-2) 50%, transparent);
+
+  --ruby-border: var(--ruby-7);
+  --ruby-border-subtle: var(--ruby-6);
+  --ruby-border-muted: var(--ruby-4);
+}
+
+/* Paint: every emphasis for ruby reads only the roles above. Slots a variant does not declare follow paint.css. */
+[data-paint^='ruby-'] {
+  --variant-border-color: var(--ruby-border);
+  --variant-border-color-hover: var(--ruby-border-subtle);
+  --variant-border-color-disabled: var(--ruby-border-muted);
+}
+
+[data-paint='ruby-solid'] {
+  --variant-bg: var(--ruby-strong-bg);
+  --variant-bg-hover: var(--ruby-strong-bg-hover);
+  --variant-bg-active: var(--ruby-strong-bg);
+  --variant-bg-disabled: var(--ruby-strong-bg-disabled);
+  --variant-fg: var(--ruby-strong-fg);
+}
+
+[data-paint='ruby-solid-subtle'] {
+  --variant-bg: var(--ruby-subtle-bg);
+  --variant-bg-hover: var(--ruby-subtle-bg-hover);
+  --variant-bg-active: var(--ruby-subtle-bg-active);
+  --variant-bg-disabled: var(--ruby-subtle-bg-disabled);
+  --variant-fg: var(--ruby-subtle-fg);
+  --variant-fg-subtle: var(--ruby-subtle-fg-subtle);
+  --variant-fg-muted: var(--ruby-subtle-fg-muted);
+}
+
+/* ghost: plain with a background on hover and active. */
+[data-paint='ruby-ghost'] {
+  --variant-bg-hover: var(--ruby-bg-hover);
+  --variant-bg-active: var(--ruby-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--ruby-fg);
+}
+
+/* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
+[data-paint='ruby-ghost-subtle'] {
+  --variant-bg-hover: var(--ruby-bg-hover);
+  --variant-bg-active: var(--ruby-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--ruby-fg-subtle);
+  --variant-fg-hover: var(--ruby-fg);
+  --variant-fg-active: var(--ruby-fg);
+}
+
+[data-paint='ruby-surface'] {
+  --variant-bg: var(--ruby-bg);
+  --variant-fg: var(--ruby-fg);
+  --variant-fg-subtle: var(--ruby-fg-subtle);
+  --variant-border: var(--ruby-border);
+}

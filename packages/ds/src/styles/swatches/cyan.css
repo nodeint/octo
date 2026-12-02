@@ -1,0 +1,92 @@
+/*
+ * cyan semantic roles. Maps the Radix ladder --cyan-1 … --cyan-12 (@radix-ui/colors) onto surface, border, and text roles;
+ * the steps are not redeclared here. --cyan-contrast is the text on a solid (step 9) fill.
+ * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
+ */
+@import "@radix-ui/colors/cyan.css";
+@import "@radix-ui/colors/cyan-dark.css";
+
+:root,
+.dark {
+  --cyan-contrast: #fff;
+
+  --cyan-strong-bg: var(--cyan-9);
+  --cyan-strong-bg-hover: var(--cyan-10);
+  --cyan-strong-bg-disabled: color-mix(in oklab, var(--cyan-9) 50%, transparent);
+  --cyan-strong-fg: var(--cyan-contrast);
+  --cyan-strong-fg-subtle: var(--cyan-contrast);
+  --cyan-strong-fg-muted: color-mix(in oklab, var(--cyan-contrast) 50%, transparent);
+
+  --cyan-subtle-bg: var(--cyan-3);
+  --cyan-subtle-bg-hover: var(--cyan-4);
+  --cyan-subtle-bg-active: var(--cyan-5);
+  --cyan-subtle-bg-disabled: color-mix(in oklab, var(--cyan-subtle-bg) 50%, transparent);
+  --cyan-subtle-fg: var(--cyan-11);
+  --cyan-subtle-fg-subtle: var(--cyan-11);
+  --cyan-subtle-fg-muted: var(--cyan-10);
+
+  --cyan-fg: var(--cyan-11);
+  --cyan-fg-subtle: color-mix(in oklab, var(--cyan-fg) 80%, transparent);
+  --cyan-fg-muted: color-mix(in oklab, var(--cyan-fg) 60%, transparent);
+  --cyan-bg: var(--cyan-2);
+  --cyan-bg-secondary: var(--cyan-3);
+  --cyan-bg-accent: var(--cyan-4);
+  --cyan-bg-muted: var(--cyan-5);
+  --cyan-bg-hover: var(--cyan-4);
+  --cyan-bg-active: var(--cyan-5);
+  --cyan-bg-disabled: color-mix(in oklab, var(--cyan-2) 50%, transparent);
+
+  --cyan-border: var(--cyan-7);
+  --cyan-border-subtle: var(--cyan-6);
+  --cyan-border-muted: var(--cyan-4);
+}
+
+/* Paint: every emphasis for cyan reads only the roles above. Slots a variant does not declare follow paint.css. */
+[data-paint^='cyan-'] {
+  --variant-border-color: var(--cyan-border);
+  --variant-border-color-hover: var(--cyan-border-subtle);
+  --variant-border-color-disabled: var(--cyan-border-muted);
+}
+
+[data-paint='cyan-solid'] {
+  --variant-bg: var(--cyan-strong-bg);
+  --variant-bg-hover: var(--cyan-strong-bg-hover);
+  --variant-bg-active: var(--cyan-strong-bg);
+  --variant-bg-disabled: var(--cyan-strong-bg-disabled);
+  --variant-fg: var(--cyan-strong-fg);
+}
+
+[data-paint='cyan-solid-subtle'] {
+  --variant-bg: var(--cyan-subtle-bg);
+  --variant-bg-hover: var(--cyan-subtle-bg-hover);
+  --variant-bg-active: var(--cyan-subtle-bg-active);
+  --variant-bg-disabled: var(--cyan-subtle-bg-disabled);
+  --variant-fg: var(--cyan-subtle-fg);
+  --variant-fg-subtle: var(--cyan-subtle-fg-subtle);
+  --variant-fg-muted: var(--cyan-subtle-fg-muted);
+}
+
+/* ghost: plain with a background on hover and active. */
+[data-paint='cyan-ghost'] {
+  --variant-bg-hover: var(--cyan-bg-hover);
+  --variant-bg-active: var(--cyan-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--cyan-fg);
+}
+
+/* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
+[data-paint='cyan-ghost-subtle'] {
+  --variant-bg-hover: var(--cyan-bg-hover);
+  --variant-bg-active: var(--cyan-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--cyan-fg-subtle);
+  --variant-fg-hover: var(--cyan-fg);
+  --variant-fg-active: var(--cyan-fg);
+}
+
+[data-paint='cyan-surface'] {
+  --variant-bg: var(--cyan-bg);
+  --variant-fg: var(--cyan-fg);
+  --variant-fg-subtle: var(--cyan-fg-subtle);
+  --variant-border: var(--cyan-border);
+}

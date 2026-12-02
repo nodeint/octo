@@ -1,0 +1,92 @@
+/*
+ * tomato semantic roles. Maps the Radix ladder --tomato-1 … --tomato-12 (@radix-ui/colors) onto surface, border, and text roles;
+ * the steps are not redeclared here. --tomato-contrast is the text on a solid (step 9) fill.
+ * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
+ */
+@import "@radix-ui/colors/tomato.css";
+@import "@radix-ui/colors/tomato-dark.css";
+
+:root,
+.dark {
+  --tomato-contrast: #fff;
+
+  --tomato-strong-bg: var(--tomato-9);
+  --tomato-strong-bg-hover: var(--tomato-10);
+  --tomato-strong-bg-disabled: color-mix(in oklab, var(--tomato-9) 50%, transparent);
+  --tomato-strong-fg: var(--tomato-contrast);
+  --tomato-strong-fg-subtle: var(--tomato-contrast);
+  --tomato-strong-fg-muted: color-mix(in oklab, var(--tomato-contrast) 50%, transparent);
+
+  --tomato-subtle-bg: var(--tomato-3);
+  --tomato-subtle-bg-hover: var(--tomato-4);
+  --tomato-subtle-bg-active: var(--tomato-5);
+  --tomato-subtle-bg-disabled: color-mix(in oklab, var(--tomato-subtle-bg) 50%, transparent);
+  --tomato-subtle-fg: var(--tomato-11);
+  --tomato-subtle-fg-subtle: var(--tomato-11);
+  --tomato-subtle-fg-muted: var(--tomato-10);
+
+  --tomato-fg: var(--tomato-11);
+  --tomato-fg-subtle: color-mix(in oklab, var(--tomato-fg) 80%, transparent);
+  --tomato-fg-muted: color-mix(in oklab, var(--tomato-fg) 60%, transparent);
+  --tomato-bg: var(--tomato-2);
+  --tomato-bg-secondary: var(--tomato-3);
+  --tomato-bg-accent: var(--tomato-4);
+  --tomato-bg-muted: var(--tomato-5);
+  --tomato-bg-hover: var(--tomato-4);
+  --tomato-bg-active: var(--tomato-5);
+  --tomato-bg-disabled: color-mix(in oklab, var(--tomato-2) 50%, transparent);
+
+  --tomato-border: var(--tomato-7);
+  --tomato-border-subtle: var(--tomato-6);
+  --tomato-border-muted: var(--tomato-4);
+}
+
+/* Paint: every emphasis for tomato reads only the roles above. Slots a variant does not declare follow paint.css. */
+[data-paint^='tomato-'] {
+  --variant-border-color: var(--tomato-border);
+  --variant-border-color-hover: var(--tomato-border-subtle);
+  --variant-border-color-disabled: var(--tomato-border-muted);
+}
+
+[data-paint='tomato-solid'] {
+  --variant-bg: var(--tomato-strong-bg);
+  --variant-bg-hover: var(--tomato-strong-bg-hover);
+  --variant-bg-active: var(--tomato-strong-bg);
+  --variant-bg-disabled: var(--tomato-strong-bg-disabled);
+  --variant-fg: var(--tomato-strong-fg);
+}
+
+[data-paint='tomato-solid-subtle'] {
+  --variant-bg: var(--tomato-subtle-bg);
+  --variant-bg-hover: var(--tomato-subtle-bg-hover);
+  --variant-bg-active: var(--tomato-subtle-bg-active);
+  --variant-bg-disabled: var(--tomato-subtle-bg-disabled);
+  --variant-fg: var(--tomato-subtle-fg);
+  --variant-fg-subtle: var(--tomato-subtle-fg-subtle);
+  --variant-fg-muted: var(--tomato-subtle-fg-muted);
+}
+
+/* ghost: plain with a background on hover and active. */
+[data-paint='tomato-ghost'] {
+  --variant-bg-hover: var(--tomato-bg-hover);
+  --variant-bg-active: var(--tomato-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--tomato-fg);
+}
+
+/* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
+[data-paint='tomato-ghost-subtle'] {
+  --variant-bg-hover: var(--tomato-bg-hover);
+  --variant-bg-active: var(--tomato-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--tomato-fg-subtle);
+  --variant-fg-hover: var(--tomato-fg);
+  --variant-fg-active: var(--tomato-fg);
+}
+
+[data-paint='tomato-surface'] {
+  --variant-bg: var(--tomato-bg);
+  --variant-fg: var(--tomato-fg);
+  --variant-fg-subtle: var(--tomato-fg-subtle);
+  --variant-border: var(--tomato-border);
+}

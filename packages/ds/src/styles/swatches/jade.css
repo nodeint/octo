@@ -1,0 +1,92 @@
+/*
+ * jade semantic roles. Maps the Radix ladder --jade-1 … --jade-12 (@radix-ui/colors) onto surface, border, and text roles;
+ * the steps are not redeclared here. --jade-contrast is the text on a solid (step 9) fill.
+ * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
+ */
+@import "@radix-ui/colors/jade.css";
+@import "@radix-ui/colors/jade-dark.css";
+
+:root,
+.dark {
+  --jade-contrast: #fff;
+
+  --jade-strong-bg: var(--jade-9);
+  --jade-strong-bg-hover: var(--jade-10);
+  --jade-strong-bg-disabled: color-mix(in oklab, var(--jade-9) 50%, transparent);
+  --jade-strong-fg: var(--jade-contrast);
+  --jade-strong-fg-subtle: var(--jade-contrast);
+  --jade-strong-fg-muted: color-mix(in oklab, var(--jade-contrast) 50%, transparent);
+
+  --jade-subtle-bg: var(--jade-3);
+  --jade-subtle-bg-hover: var(--jade-4);
+  --jade-subtle-bg-active: var(--jade-5);
+  --jade-subtle-bg-disabled: color-mix(in oklab, var(--jade-subtle-bg) 50%, transparent);
+  --jade-subtle-fg: var(--jade-11);
+  --jade-subtle-fg-subtle: var(--jade-11);
+  --jade-subtle-fg-muted: var(--jade-10);
+
+  --jade-fg: var(--jade-11);
+  --jade-fg-subtle: color-mix(in oklab, var(--jade-fg) 80%, transparent);
+  --jade-fg-muted: color-mix(in oklab, var(--jade-fg) 60%, transparent);
+  --jade-bg: var(--jade-2);
+  --jade-bg-secondary: var(--jade-3);
+  --jade-bg-accent: var(--jade-4);
+  --jade-bg-muted: var(--jade-5);
+  --jade-bg-hover: var(--jade-4);
+  --jade-bg-active: var(--jade-5);
+  --jade-bg-disabled: color-mix(in oklab, var(--jade-2) 50%, transparent);
+
+  --jade-border: var(--jade-7);
+  --jade-border-subtle: var(--jade-6);
+  --jade-border-muted: var(--jade-4);
+}
+
+/* Paint: every emphasis for jade reads only the roles above. Slots a variant does not declare follow paint.css. */
+[data-paint^='jade-'] {
+  --variant-border-color: var(--jade-border);
+  --variant-border-color-hover: var(--jade-border-subtle);
+  --variant-border-color-disabled: var(--jade-border-muted);
+}
+
+[data-paint='jade-solid'] {
+  --variant-bg: var(--jade-strong-bg);
+  --variant-bg-hover: var(--jade-strong-bg-hover);
+  --variant-bg-active: var(--jade-strong-bg);
+  --variant-bg-disabled: var(--jade-strong-bg-disabled);
+  --variant-fg: var(--jade-strong-fg);
+}
+
+[data-paint='jade-solid-subtle'] {
+  --variant-bg: var(--jade-subtle-bg);
+  --variant-bg-hover: var(--jade-subtle-bg-hover);
+  --variant-bg-active: var(--jade-subtle-bg-active);
+  --variant-bg-disabled: var(--jade-subtle-bg-disabled);
+  --variant-fg: var(--jade-subtle-fg);
+  --variant-fg-subtle: var(--jade-subtle-fg-subtle);
+  --variant-fg-muted: var(--jade-subtle-fg-muted);
+}
+
+/* ghost: plain with a background on hover and active. */
+[data-paint='jade-ghost'] {
+  --variant-bg-hover: var(--jade-bg-hover);
+  --variant-bg-active: var(--jade-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--jade-fg);
+}
+
+/* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
+[data-paint='jade-ghost-subtle'] {
+  --variant-bg-hover: var(--jade-bg-hover);
+  --variant-bg-active: var(--jade-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--jade-fg-subtle);
+  --variant-fg-hover: var(--jade-fg);
+  --variant-fg-active: var(--jade-fg);
+}
+
+[data-paint='jade-surface'] {
+  --variant-bg: var(--jade-bg);
+  --variant-fg: var(--jade-fg);
+  --variant-fg-subtle: var(--jade-fg-subtle);
+  --variant-border: var(--jade-border);
+}

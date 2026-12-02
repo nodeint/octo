@@ -26,9 +26,12 @@ const TOKEN_FILES = [
   'theme/swatches.css',
   'theme/base.css',
   'theme/primary.css',
-  'theme/status.css',
-  'theme/state.css',
-  'theme/shadow.css',
+  'theme/destructive.css',
+  'theme/success.css',
+  'theme/warning.css',
+  'theme/info.css',
+  'state.css',
+  'shadow.css',
   'components.css',
 ];
 

@@ -1,11 +1,11 @@
 /*
  * Theme axis: color and elevation. The only axis with a `.dark` block.
- * The Radix ladders come first, then the base scale and roles, then the effects built on them.
+ * The swatches (swatches/) are imported before this axis, then the base scale and roles, then the effects built on them.
  * The appearance/ files are imported after this axis so live maps win.
  */
-@import "./radix.css";
 @import "./base.css";
 @import "./primary.css";
-@import "./status.css";
-@import "./state.css";
-@import "./shadow.css";
+@import "./destructive.css";
+@import "./success.css";
+@import "./warning.css";
+@import "./info.css";

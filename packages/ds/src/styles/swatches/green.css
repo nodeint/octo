@@ -1,0 +1,92 @@
+/*
+ * green semantic roles. Maps the Radix ladder --green-1 … --green-12 (@radix-ui/colors) onto surface, border, and text roles;
+ * the steps are not redeclared here. --green-contrast is the text on a solid (step 9) fill.
+ * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
+ */
+@import "@radix-ui/colors/green.css";
+@import "@radix-ui/colors/green-dark.css";
+
+:root,
+.dark {
+  --green-contrast: #fff;
+
+  --green-strong-bg: var(--green-9);
+  --green-strong-bg-hover: var(--green-10);
+  --green-strong-bg-disabled: color-mix(in oklab, var(--green-9) 50%, transparent);
+  --green-strong-fg: var(--green-contrast);
+  --green-strong-fg-subtle: var(--green-contrast);
+  --green-strong-fg-muted: color-mix(in oklab, var(--green-contrast) 50%, transparent);
+
+  --green-subtle-bg: var(--green-3);
+  --green-subtle-bg-hover: var(--green-4);
+  --green-subtle-bg-active: var(--green-5);
+  --green-subtle-bg-disabled: color-mix(in oklab, var(--green-subtle-bg) 50%, transparent);
+  --green-subtle-fg: var(--green-11);
+  --green-subtle-fg-subtle: var(--green-11);
+  --green-subtle-fg-muted: var(--green-10);
+
+  --green-fg: var(--green-11);
+  --green-fg-subtle: color-mix(in oklab, var(--green-fg) 80%, transparent);
+  --green-fg-muted: color-mix(in oklab, var(--green-fg) 60%, transparent);
+  --green-bg: var(--green-2);
+  --green-bg-secondary: var(--green-3);
+  --green-bg-accent: var(--green-4);
+  --green-bg-muted: var(--green-5);
+  --green-bg-hover: var(--green-4);
+  --green-bg-active: var(--green-5);
+  --green-bg-disabled: color-mix(in oklab, var(--green-2) 50%, transparent);
+
+  --green-border: var(--green-7);
+  --green-border-subtle: var(--green-6);
+  --green-border-muted: var(--green-4);
+}
+
+/* Paint: every emphasis for green reads only the roles above. Slots a variant does not declare follow paint.css. */
+[data-paint^='green-'] {
+  --variant-border-color: var(--green-border);
+  --variant-border-color-hover: var(--green-border-subtle);
+  --variant-border-color-disabled: var(--green-border-muted);
+}
+
+[data-paint='green-solid'] {
+  --variant-bg: var(--green-strong-bg);
+  --variant-bg-hover: var(--green-strong-bg-hover);
+  --variant-bg-active: var(--green-strong-bg);
+  --variant-bg-disabled: var(--green-strong-bg-disabled);
+  --variant-fg: var(--green-strong-fg);
+}
+
+[data-paint='green-solid-subtle'] {
+  --variant-bg: var(--green-subtle-bg);
+  --variant-bg-hover: var(--green-subtle-bg-hover);
+  --variant-bg-active: var(--green-subtle-bg-active);
+  --variant-bg-disabled: var(--green-subtle-bg-disabled);
+  --variant-fg: var(--green-subtle-fg);
+  --variant-fg-subtle: var(--green-subtle-fg-subtle);
+  --variant-fg-muted: var(--green-subtle-fg-muted);
+}
+
+/* ghost: plain with a background on hover and active. */
+[data-paint='green-ghost'] {
+  --variant-bg-hover: var(--green-bg-hover);
+  --variant-bg-active: var(--green-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--green-fg);
+}
+
+/* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
+[data-paint='green-ghost-subtle'] {
+  --variant-bg-hover: var(--green-bg-hover);
+  --variant-bg-active: var(--green-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--green-fg-subtle);
+  --variant-fg-hover: var(--green-fg);
+  --variant-fg-active: var(--green-fg);
+}
+
+[data-paint='green-surface'] {
+  --variant-bg: var(--green-bg);
+  --variant-fg: var(--green-fg);
+  --variant-fg-subtle: var(--green-fg-subtle);
+  --variant-border: var(--green-border);
+}

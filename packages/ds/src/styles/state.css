@@ -1,6 +1,6 @@
 /*
  * Interaction state roles: the focus ring and the invalid ring colors. One source for every control, so a change
- * to the ring lands everywhere. Aliases only; the colors come from --ring (base.css) and --destructive-strong-bg (status.css).
+ * to the ring lands everywhere. Aliases only; the colors come from --ring (base.css) and --destructive-strong-bg (destructive.css).
  *   state-focus-border, state-invalid-border     border color while focused or invalid
  *   state-halo-strength                          share of that color in the halo around the control
  *   state-focus-halo, state-invalid-halo         the halo color
@@ -17,7 +17,7 @@
   --state-invalid-halo: color-mix(in oklab, var(--state-invalid-border) var(--state-halo-strength), transparent);
 }
 
-/* The halo shapes behind the state-* colors (theme/state.css); the width is a layout token, so they live here. */
+/* The halo shapes behind the state-* colors (state.css); the width is a layout token, so they live here. */
 :root,
 .dark {
   --focus-width: 0.1875rem;

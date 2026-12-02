@@ -1,0 +1,86 @@
+/*
+ * destructive semantic roles. Aliases the red swatch (swatches/red.css) slots directly; the steps and the contrast stay in the swatch.
+ * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
+ */
+:root,
+.dark {
+  --destructive-strong-bg: var(--red-strong-bg);
+  --destructive-strong-bg-hover: var(--red-strong-bg-hover);
+  --destructive-strong-bg-disabled: var(--red-strong-bg-disabled);
+  --destructive-strong-fg: var(--red-strong-fg);
+  --destructive-strong-fg-subtle: var(--red-strong-fg-subtle);
+  --destructive-strong-fg-muted: var(--red-strong-fg-muted);
+
+  --destructive-subtle-bg: var(--red-subtle-bg);
+  --destructive-subtle-bg-hover: var(--red-subtle-bg-hover);
+  --destructive-subtle-bg-active: var(--red-subtle-bg-active);
+  --destructive-subtle-bg-disabled: var(--red-subtle-bg-disabled);
+  --destructive-subtle-fg: var(--red-subtle-fg);
+  --destructive-subtle-fg-subtle: var(--red-subtle-fg-subtle);
+  --destructive-subtle-fg-muted: var(--red-subtle-fg-muted);
+
+  --destructive-fg: var(--red-fg);
+  --destructive-fg-subtle: var(--red-fg-subtle);
+  --destructive-fg-muted: var(--red-fg-muted);
+  --destructive-bg: var(--red-bg);
+  --destructive-bg-secondary: var(--red-bg-secondary);
+  --destructive-bg-accent: var(--red-bg-accent);
+  --destructive-bg-muted: var(--red-bg-muted);
+  --destructive-bg-hover: var(--red-bg-hover);
+  --destructive-bg-active: var(--red-bg-active);
+  --destructive-bg-disabled: var(--red-bg-disabled);
+
+  --destructive-border: var(--red-border);
+  --destructive-border-subtle: var(--red-border-subtle);
+  --destructive-border-muted: var(--red-border-muted);
+}
+
+/* Paint: every emphasis for destructive reads only the roles above. Slots a variant does not declare follow paint.css. */
+[data-paint^='destructive-'] {
+  --variant-border-color: var(--destructive-border);
+  --variant-border-color-hover: var(--destructive-border-subtle);
+  --variant-border-color-disabled: var(--destructive-border-muted);
+}
+
+[data-paint='destructive-solid'] {
+  --variant-bg: var(--destructive-strong-bg);
+  --variant-bg-hover: var(--destructive-strong-bg-hover);
+  --variant-bg-active: var(--destructive-strong-bg);
+  --variant-bg-disabled: var(--destructive-strong-bg-disabled);
+  --variant-fg: var(--destructive-strong-fg);
+}
+
+[data-paint='destructive-solid-subtle'] {
+  --variant-bg: var(--destructive-subtle-bg);
+  --variant-bg-hover: var(--destructive-subtle-bg-hover);
+  --variant-bg-active: var(--destructive-subtle-bg-active);
+  --variant-bg-disabled: var(--destructive-subtle-bg-disabled);
+  --variant-fg: var(--destructive-subtle-fg);
+  --variant-fg-subtle: var(--destructive-subtle-fg-subtle);
+  --variant-fg-muted: var(--destructive-subtle-fg-muted);
+}
+
+/* ghost: plain with a background on hover and active. */
+[data-paint='destructive-ghost'] {
+  --variant-bg-hover: var(--destructive-bg-hover);
+  --variant-bg-active: var(--destructive-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--destructive-fg);
+}
+
+/* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
+[data-paint='destructive-ghost-subtle'] {
+  --variant-bg-hover: var(--destructive-bg-hover);
+  --variant-bg-active: var(--destructive-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--destructive-fg-subtle);
+  --variant-fg-hover: var(--destructive-fg);
+  --variant-fg-active: var(--destructive-fg);
+}
+
+[data-paint='destructive-surface'] {
+  --variant-bg: var(--destructive-bg);
+  --variant-fg: var(--destructive-fg);
+  --variant-fg-subtle: var(--destructive-fg-subtle);
+  --variant-border: var(--destructive-border);
+}

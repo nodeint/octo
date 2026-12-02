@@ -22,8 +22,9 @@
 /* Theme */
 @import "./theme/index.css" layer(theme);
 @import "./typography.css" layer(theme);
-@import "./variants/paint.css" layer(theme);
-@import "./variants/tone.css" layer(theme);
+@import "./swatches/index.css" layer(theme);
+@import "./state.css" layer(theme);
+@import "./shadow.css" layer(theme);
 
 /* Layer */
 @import "./layout/index.css" layer(layout);

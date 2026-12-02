@@ -1,0 +1,92 @@
+/*
+ * orange semantic roles. Maps the Radix ladder --orange-1 … --orange-12 (@radix-ui/colors) onto surface, border, and text roles;
+ * the steps are not redeclared here. --orange-contrast is the text on a solid (step 9) fill.
+ * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
+ */
+@import "@radix-ui/colors/orange.css";
+@import "@radix-ui/colors/orange-dark.css";
+
+:root,
+.dark {
+  --orange-contrast: #fff;
+
+  --orange-strong-bg: var(--orange-9);
+  --orange-strong-bg-hover: var(--orange-10);
+  --orange-strong-bg-disabled: color-mix(in oklab, var(--orange-9) 50%, transparent);
+  --orange-strong-fg: var(--orange-contrast);
+  --orange-strong-fg-subtle: var(--orange-contrast);
+  --orange-strong-fg-muted: color-mix(in oklab, var(--orange-contrast) 50%, transparent);
+
+  --orange-subtle-bg: var(--orange-3);
+  --orange-subtle-bg-hover: var(--orange-4);
+  --orange-subtle-bg-active: var(--orange-5);
+  --orange-subtle-bg-disabled: color-mix(in oklab, var(--orange-subtle-bg) 50%, transparent);
+  --orange-subtle-fg: var(--orange-11);
+  --orange-subtle-fg-subtle: var(--orange-11);
+  --orange-subtle-fg-muted: var(--orange-10);
+
+  --orange-fg: var(--orange-11);
+  --orange-fg-subtle: color-mix(in oklab, var(--orange-fg) 80%, transparent);
+  --orange-fg-muted: color-mix(in oklab, var(--orange-fg) 60%, transparent);
+  --orange-bg: var(--orange-2);
+  --orange-bg-secondary: var(--orange-3);
+  --orange-bg-accent: var(--orange-4);
+  --orange-bg-muted: var(--orange-5);
+  --orange-bg-hover: var(--orange-4);
+  --orange-bg-active: var(--orange-5);
+  --orange-bg-disabled: color-mix(in oklab, var(--orange-2) 50%, transparent);
+
+  --orange-border: var(--orange-7);
+  --orange-border-subtle: var(--orange-6);
+  --orange-border-muted: var(--orange-4);
+}
+
+/* Paint: every emphasis for orange reads only the roles above. Slots a variant does not declare follow paint.css. */
+[data-paint^='orange-'] {
+  --variant-border-color: var(--orange-border);
+  --variant-border-color-hover: var(--orange-border-subtle);
+  --variant-border-color-disabled: var(--orange-border-muted);
+}
+
+[data-paint='orange-solid'] {
+  --variant-bg: var(--orange-strong-bg);
+  --variant-bg-hover: var(--orange-strong-bg-hover);
+  --variant-bg-active: var(--orange-strong-bg);
+  --variant-bg-disabled: var(--orange-strong-bg-disabled);
+  --variant-fg: var(--orange-strong-fg);
+}
+
+[data-paint='orange-solid-subtle'] {
+  --variant-bg: var(--orange-subtle-bg);
+  --variant-bg-hover: var(--orange-subtle-bg-hover);
+  --variant-bg-active: var(--orange-subtle-bg-active);
+  --variant-bg-disabled: var(--orange-subtle-bg-disabled);
+  --variant-fg: var(--orange-subtle-fg);
+  --variant-fg-subtle: var(--orange-subtle-fg-subtle);
+  --variant-fg-muted: var(--orange-subtle-fg-muted);
+}
+
+/* ghost: plain with a background on hover and active. */
+[data-paint='orange-ghost'] {
+  --variant-bg-hover: var(--orange-bg-hover);
+  --variant-bg-active: var(--orange-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--orange-fg);
+}
+
+/* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
+[data-paint='orange-ghost-subtle'] {
+  --variant-bg-hover: var(--orange-bg-hover);
+  --variant-bg-active: var(--orange-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--orange-fg-subtle);
+  --variant-fg-hover: var(--orange-fg);
+  --variant-fg-active: var(--orange-fg);
+}
+
+[data-paint='orange-surface'] {
+  --variant-bg: var(--orange-bg);
+  --variant-fg: var(--orange-fg);
+  --variant-fg-subtle: var(--orange-fg-subtle);
+  --variant-border: var(--orange-border);
+}

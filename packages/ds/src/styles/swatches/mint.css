@@ -1,0 +1,92 @@
+/*
+ * mint semantic roles. Maps the Radix ladder --mint-1 … --mint-12 (@radix-ui/colors) onto surface, border, and text roles;
+ * the steps are not redeclared here. --mint-contrast is the text on a solid (step 9) fill.
+ * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
+ */
+@import "@radix-ui/colors/mint.css";
+@import "@radix-ui/colors/mint-dark.css";
+
+:root,
+.dark {
+  --mint-contrast: #1c2024;
+
+  --mint-strong-bg: var(--mint-9);
+  --mint-strong-bg-hover: var(--mint-10);
+  --mint-strong-bg-disabled: color-mix(in oklab, var(--mint-9) 50%, transparent);
+  --mint-strong-fg: var(--mint-contrast);
+  --mint-strong-fg-subtle: var(--mint-contrast);
+  --mint-strong-fg-muted: color-mix(in oklab, var(--mint-contrast) 50%, transparent);
+
+  --mint-subtle-bg: var(--mint-3);
+  --mint-subtle-bg-hover: var(--mint-4);
+  --mint-subtle-bg-active: var(--mint-5);
+  --mint-subtle-bg-disabled: color-mix(in oklab, var(--mint-subtle-bg) 50%, transparent);
+  --mint-subtle-fg: var(--mint-11);
+  --mint-subtle-fg-subtle: var(--mint-11);
+  --mint-subtle-fg-muted: var(--mint-10);
+
+  --mint-fg: var(--mint-11);
+  --mint-fg-subtle: color-mix(in oklab, var(--mint-fg) 80%, transparent);
+  --mint-fg-muted: color-mix(in oklab, var(--mint-fg) 60%, transparent);
+  --mint-bg: var(--mint-2);
+  --mint-bg-secondary: var(--mint-3);
+  --mint-bg-accent: var(--mint-4);
+  --mint-bg-muted: var(--mint-5);
+  --mint-bg-hover: var(--mint-4);
+  --mint-bg-active: var(--mint-5);
+  --mint-bg-disabled: color-mix(in oklab, var(--mint-2) 50%, transparent);
+
+  --mint-border: var(--mint-7);
+  --mint-border-subtle: var(--mint-6);
+  --mint-border-muted: var(--mint-4);
+}
+
+/* Paint: every emphasis for mint reads only the roles above. Slots a variant does not declare follow paint.css. */
+[data-paint^='mint-'] {
+  --variant-border-color: var(--mint-border);
+  --variant-border-color-hover: var(--mint-border-subtle);
+  --variant-border-color-disabled: var(--mint-border-muted);
+}
+
+[data-paint='mint-solid'] {
+  --variant-bg: var(--mint-strong-bg);
+  --variant-bg-hover: var(--mint-strong-bg-hover);
+  --variant-bg-active: var(--mint-strong-bg);
+  --variant-bg-disabled: var(--mint-strong-bg-disabled);
+  --variant-fg: var(--mint-strong-fg);
+}
+
+[data-paint='mint-solid-subtle'] {
+  --variant-bg: var(--mint-subtle-bg);
+  --variant-bg-hover: var(--mint-subtle-bg-hover);
+  --variant-bg-active: var(--mint-subtle-bg-active);
+  --variant-bg-disabled: var(--mint-subtle-bg-disabled);
+  --variant-fg: var(--mint-subtle-fg);
+  --variant-fg-subtle: var(--mint-subtle-fg-subtle);
+  --variant-fg-muted: var(--mint-subtle-fg-muted);
+}
+
+/* ghost: plain with a background on hover and active. */
+[data-paint='mint-ghost'] {
+  --variant-bg-hover: var(--mint-bg-hover);
+  --variant-bg-active: var(--mint-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--mint-fg);
+}
+
+/* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
+[data-paint='mint-ghost-subtle'] {
+  --variant-bg-hover: var(--mint-bg-hover);
+  --variant-bg-active: var(--mint-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--mint-fg-subtle);
+  --variant-fg-hover: var(--mint-fg);
+  --variant-fg-active: var(--mint-fg);
+}
+
+[data-paint='mint-surface'] {
+  --variant-bg: var(--mint-bg);
+  --variant-fg: var(--mint-fg);
+  --variant-fg-subtle: var(--mint-fg-subtle);
+  --variant-border: var(--mint-border);
+}

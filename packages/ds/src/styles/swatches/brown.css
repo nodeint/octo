@@ -1,0 +1,92 @@
+/*
+ * brown semantic roles. Maps the Radix ladder --brown-1 … --brown-12 (@radix-ui/colors) onto surface, border, and text roles;
+ * the steps are not redeclared here. --brown-contrast is the text on a solid (step 9) fill.
+ * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
+ */
+@import "@radix-ui/colors/brown.css";
+@import "@radix-ui/colors/brown-dark.css";
+
+:root,
+.dark {
+  --brown-contrast: #fff;
+
+  --brown-strong-bg: var(--brown-9);
+  --brown-strong-bg-hover: var(--brown-10);
+  --brown-strong-bg-disabled: color-mix(in oklab, var(--brown-9) 50%, transparent);
+  --brown-strong-fg: var(--brown-contrast);
+  --brown-strong-fg-subtle: var(--brown-contrast);
+  --brown-strong-fg-muted: color-mix(in oklab, var(--brown-contrast) 50%, transparent);
+
+  --brown-subtle-bg: var(--brown-3);
+  --brown-subtle-bg-hover: var(--brown-4);
+  --brown-subtle-bg-active: var(--brown-5);
+  --brown-subtle-bg-disabled: color-mix(in oklab, var(--brown-subtle-bg) 50%, transparent);
+  --brown-subtle-fg: var(--brown-11);
+  --brown-subtle-fg-subtle: var(--brown-11);
+  --brown-subtle-fg-muted: var(--brown-10);
+
+  --brown-fg: var(--brown-11);
+  --brown-fg-subtle: color-mix(in oklab, var(--brown-fg) 80%, transparent);
+  --brown-fg-muted: color-mix(in oklab, var(--brown-fg) 60%, transparent);
+  --brown-bg: var(--brown-2);
+  --brown-bg-secondary: var(--brown-3);
+  --brown-bg-accent: var(--brown-4);
+  --brown-bg-muted: var(--brown-5);
+  --brown-bg-hover: var(--brown-4);
+  --brown-bg-active: var(--brown-5);
+  --brown-bg-disabled: color-mix(in oklab, var(--brown-2) 50%, transparent);
+
+  --brown-border: var(--brown-7);
+  --brown-border-subtle: var(--brown-6);
+  --brown-border-muted: var(--brown-4);
+}
+
+/* Paint: every emphasis for brown reads only the roles above. Slots a variant does not declare follow paint.css. */
+[data-paint^='brown-'] {
+  --variant-border-color: var(--brown-border);
+  --variant-border-color-hover: var(--brown-border-subtle);
+  --variant-border-color-disabled: var(--brown-border-muted);
+}
+
+[data-paint='brown-solid'] {
+  --variant-bg: var(--brown-strong-bg);
+  --variant-bg-hover: var(--brown-strong-bg-hover);
+  --variant-bg-active: var(--brown-strong-bg);
+  --variant-bg-disabled: var(--brown-strong-bg-disabled);
+  --variant-fg: var(--brown-strong-fg);
+}
+
+[data-paint='brown-solid-subtle'] {
+  --variant-bg: var(--brown-subtle-bg);
+  --variant-bg-hover: var(--brown-subtle-bg-hover);
+  --variant-bg-active: var(--brown-subtle-bg-active);
+  --variant-bg-disabled: var(--brown-subtle-bg-disabled);
+  --variant-fg: var(--brown-subtle-fg);
+  --variant-fg-subtle: var(--brown-subtle-fg-subtle);
+  --variant-fg-muted: var(--brown-subtle-fg-muted);
+}
+
+/* ghost: plain with a background on hover and active. */
+[data-paint='brown-ghost'] {
+  --variant-bg-hover: var(--brown-bg-hover);
+  --variant-bg-active: var(--brown-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--brown-fg);
+}
+
+/* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
+[data-paint='brown-ghost-subtle'] {
+  --variant-bg-hover: var(--brown-bg-hover);
+  --variant-bg-active: var(--brown-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--brown-fg-subtle);
+  --variant-fg-hover: var(--brown-fg);
+  --variant-fg-active: var(--brown-fg);
+}
+
+[data-paint='brown-surface'] {
+  --variant-bg: var(--brown-bg);
+  --variant-fg: var(--brown-fg);
+  --variant-fg-subtle: var(--brown-fg-subtle);
+  --variant-border: var(--brown-border);
+}

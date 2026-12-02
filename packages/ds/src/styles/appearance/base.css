@@ -1,6 +1,6 @@
 /*
  * Base axis: data-appearance-base = a gray-family Radix hue id | omit (gray).
- * Rebinds the 12 base steps and the on-solid contrast, so every surface, border, and text role retints with it.
+ * Rebinds the 12 base steps and every role to that hue; theme/base.css declares the gray default these override.
  */
 
 :root[data-appearance-base='gray'],
@@ -17,6 +17,33 @@
   --base-10: var(--gray-10);
   --base-11: var(--gray-11);
   --base-12: var(--gray-12);
+  --base-contrast: var(--gray-contrast);
+  --base-strong-bg: var(--gray-strong-bg);
+  --base-strong-bg-hover: var(--gray-strong-bg-hover);
+  --base-strong-bg-disabled: var(--gray-strong-bg-disabled);
+  --base-strong-fg: var(--gray-strong-fg);
+  --base-strong-fg-subtle: var(--gray-strong-fg-subtle);
+  --base-strong-fg-muted: var(--gray-strong-fg-muted);
+  --base-subtle-bg: var(--gray-subtle-bg);
+  --base-subtle-bg-hover: var(--gray-subtle-bg-hover);
+  --base-subtle-bg-active: var(--gray-subtle-bg-active);
+  --base-subtle-bg-disabled: var(--gray-subtle-bg-disabled);
+  --base-subtle-fg: var(--gray-subtle-fg);
+  --base-subtle-fg-subtle: var(--gray-subtle-fg-subtle);
+  --base-subtle-fg-muted: var(--gray-subtle-fg-muted);
+  --base-fg: var(--gray-fg);
+  --base-fg-subtle: var(--gray-fg-subtle);
+  --base-fg-muted: var(--gray-fg-muted);
+  --base-bg: var(--gray-bg);
+  --base-bg-secondary: var(--gray-bg-secondary);
+  --base-bg-accent: var(--gray-bg-accent);
+  --base-bg-muted: var(--gray-bg-muted);
+  --base-bg-hover: var(--gray-bg-hover);
+  --base-bg-active: var(--gray-bg-active);
+  --base-bg-disabled: var(--gray-bg-disabled);
+  --base-border: var(--gray-border);
+  --base-border-subtle: var(--gray-border-subtle);
+  --base-border-muted: var(--gray-border-muted);
 }
 
 :root[data-appearance-base='mauve'],
@@ -33,6 +60,33 @@
   --base-10: var(--mauve-10);
   --base-11: var(--mauve-11);
   --base-12: var(--mauve-12);
+  --base-contrast: var(--mauve-contrast);
+  --base-strong-bg: var(--mauve-strong-bg);
+  --base-strong-bg-hover: var(--mauve-strong-bg-hover);
+  --base-strong-bg-disabled: var(--mauve-strong-bg-disabled);
+  --base-strong-fg: var(--mauve-strong-fg);
+  --base-strong-fg-subtle: var(--mauve-strong-fg-subtle);
+  --base-strong-fg-muted: var(--mauve-strong-fg-muted);
+  --base-subtle-bg: var(--mauve-subtle-bg);
+  --base-subtle-bg-hover: var(--mauve-subtle-bg-hover);
+  --base-subtle-bg-active: var(--mauve-subtle-bg-active);
+  --base-subtle-bg-disabled: var(--mauve-subtle-bg-disabled);
+  --base-subtle-fg: var(--mauve-subtle-fg);
+  --base-subtle-fg-subtle: var(--mauve-subtle-fg-subtle);
+  --base-subtle-fg-muted: var(--mauve-subtle-fg-muted);
+  --base-fg: var(--mauve-fg);
+  --base-fg-subtle: var(--mauve-fg-subtle);
+  --base-fg-muted: var(--mauve-fg-muted);
+  --base-bg: var(--mauve-bg);
+  --base-bg-secondary: var(--mauve-bg-secondary);
+  --base-bg-accent: var(--mauve-bg-accent);
+  --base-bg-muted: var(--mauve-bg-muted);
+  --base-bg-hover: var(--mauve-bg-hover);
+  --base-bg-active: var(--mauve-bg-active);
+  --base-bg-disabled: var(--mauve-bg-disabled);
+  --base-border: var(--mauve-border);
+  --base-border-subtle: var(--mauve-border-subtle);
+  --base-border-muted: var(--mauve-border-muted);
 }
 
 :root[data-appearance-base='slate'],
@@ -49,6 +103,33 @@
   --base-10: var(--slate-10);
   --base-11: var(--slate-11);
   --base-12: var(--slate-12);
+  --base-contrast: var(--slate-contrast);
+  --base-strong-bg: var(--slate-strong-bg);
+  --base-strong-bg-hover: var(--slate-strong-bg-hover);
+  --base-strong-bg-disabled: var(--slate-strong-bg-disabled);
+  --base-strong-fg: var(--slate-strong-fg);
+  --base-strong-fg-subtle: var(--slate-strong-fg-subtle);
+  --base-strong-fg-muted: var(--slate-strong-fg-muted);
+  --base-subtle-bg: var(--slate-subtle-bg);
+  --base-subtle-bg-hover: var(--slate-subtle-bg-hover);
+  --base-subtle-bg-active: var(--slate-subtle-bg-active);
+  --base-subtle-bg-disabled: var(--slate-subtle-bg-disabled);
+  --base-subtle-fg: var(--slate-subtle-fg);
+  --base-subtle-fg-subtle: var(--slate-subtle-fg-subtle);
+  --base-subtle-fg-muted: var(--slate-subtle-fg-muted);
+  --base-fg: var(--slate-fg);
+  --base-fg-subtle: var(--slate-fg-subtle);
+  --base-fg-muted: var(--slate-fg-muted);
+  --base-bg: var(--slate-bg);
+  --base-bg-secondary: var(--slate-bg-secondary);
+  --base-bg-accent: var(--slate-bg-accent);
+  --base-bg-muted: var(--slate-bg-muted);
+  --base-bg-hover: var(--slate-bg-hover);
+  --base-bg-active: var(--slate-bg-active);
+  --base-bg-disabled: var(--slate-bg-disabled);
+  --base-border: var(--slate-border);
+  --base-border-subtle: var(--slate-border-subtle);
+  --base-border-muted: var(--slate-border-muted);
 }
 
 :root[data-appearance-base='sage'],
@@ -65,6 +146,33 @@
   --base-10: var(--sage-10);
   --base-11: var(--sage-11);
   --base-12: var(--sage-12);
+  --base-contrast: var(--sage-contrast);
+  --base-strong-bg: var(--sage-strong-bg);
+  --base-strong-bg-hover: var(--sage-strong-bg-hover);
+  --base-strong-bg-disabled: var(--sage-strong-bg-disabled);
+  --base-strong-fg: var(--sage-strong-fg);
+  --base-strong-fg-subtle: var(--sage-strong-fg-subtle);
+  --base-strong-fg-muted: var(--sage-strong-fg-muted);
+  --base-subtle-bg: var(--sage-subtle-bg);
+  --base-subtle-bg-hover: var(--sage-subtle-bg-hover);
+  --base-subtle-bg-active: var(--sage-subtle-bg-active);
+  --base-subtle-bg-disabled: var(--sage-subtle-bg-disabled);
+  --base-subtle-fg: var(--sage-subtle-fg);
+  --base-subtle-fg-subtle: var(--sage-subtle-fg-subtle);
+  --base-subtle-fg-muted: var(--sage-subtle-fg-muted);
+  --base-fg: var(--sage-fg);
+  --base-fg-subtle: var(--sage-fg-subtle);
+  --base-fg-muted: var(--sage-fg-muted);
+  --base-bg: var(--sage-bg);
+  --base-bg-secondary: var(--sage-bg-secondary);
+  --base-bg-accent: var(--sage-bg-accent);
+  --base-bg-muted: var(--sage-bg-muted);
+  --base-bg-hover: var(--sage-bg-hover);
+  --base-bg-active: var(--sage-bg-active);
+  --base-bg-disabled: var(--sage-bg-disabled);
+  --base-border: var(--sage-border);
+  --base-border-subtle: var(--sage-border-subtle);
+  --base-border-muted: var(--sage-border-muted);
 }
 
 :root[data-appearance-base='olive'],
@@ -81,6 +189,33 @@
   --base-10: var(--olive-10);
   --base-11: var(--olive-11);
   --base-12: var(--olive-12);
+  --base-contrast: var(--olive-contrast);
+  --base-strong-bg: var(--olive-strong-bg);
+  --base-strong-bg-hover: var(--olive-strong-bg-hover);
+  --base-strong-bg-disabled: var(--olive-strong-bg-disabled);
+  --base-strong-fg: var(--olive-strong-fg);
+  --base-strong-fg-subtle: var(--olive-strong-fg-subtle);
+  --base-strong-fg-muted: var(--olive-strong-fg-muted);
+  --base-subtle-bg: var(--olive-subtle-bg);
+  --base-subtle-bg-hover: var(--olive-subtle-bg-hover);
+  --base-subtle-bg-active: var(--olive-subtle-bg-active);
+  --base-subtle-bg-disabled: var(--olive-subtle-bg-disabled);
+  --base-subtle-fg: var(--olive-subtle-fg);
+  --base-subtle-fg-subtle: var(--olive-subtle-fg-subtle);
+  --base-subtle-fg-muted: var(--olive-subtle-fg-muted);
+  --base-fg: var(--olive-fg);
+  --base-fg-subtle: var(--olive-fg-subtle);
+  --base-fg-muted: var(--olive-fg-muted);
+  --base-bg: var(--olive-bg);
+  --base-bg-secondary: var(--olive-bg-secondary);
+  --base-bg-accent: var(--olive-bg-accent);
+  --base-bg-muted: var(--olive-bg-muted);
+  --base-bg-hover: var(--olive-bg-hover);
+  --base-bg-active: var(--olive-bg-active);
+  --base-bg-disabled: var(--olive-bg-disabled);
+  --base-border: var(--olive-border);
+  --base-border-subtle: var(--olive-border-subtle);
+  --base-border-muted: var(--olive-border-muted);
 }
 
 :root[data-appearance-base='sand'],
@@ -97,4 +232,31 @@
   --base-10: var(--sand-10);
   --base-11: var(--sand-11);
   --base-12: var(--sand-12);
+  --base-contrast: var(--sand-contrast);
+  --base-strong-bg: var(--sand-strong-bg);
+  --base-strong-bg-hover: var(--sand-strong-bg-hover);
+  --base-strong-bg-disabled: var(--sand-strong-bg-disabled);
+  --base-strong-fg: var(--sand-strong-fg);
+  --base-strong-fg-subtle: var(--sand-strong-fg-subtle);
+  --base-strong-fg-muted: var(--sand-strong-fg-muted);
+  --base-subtle-bg: var(--sand-subtle-bg);
+  --base-subtle-bg-hover: var(--sand-subtle-bg-hover);
+  --base-subtle-bg-active: var(--sand-subtle-bg-active);
+  --base-subtle-bg-disabled: var(--sand-subtle-bg-disabled);
+  --base-subtle-fg: var(--sand-subtle-fg);
+  --base-subtle-fg-subtle: var(--sand-subtle-fg-subtle);
+  --base-subtle-fg-muted: var(--sand-subtle-fg-muted);
+  --base-fg: var(--sand-fg);
+  --base-fg-subtle: var(--sand-fg-subtle);
+  --base-fg-muted: var(--sand-fg-muted);
+  --base-bg: var(--sand-bg);
+  --base-bg-secondary: var(--sand-bg-secondary);
+  --base-bg-accent: var(--sand-bg-accent);
+  --base-bg-muted: var(--sand-bg-muted);
+  --base-bg-hover: var(--sand-bg-hover);
+  --base-bg-active: var(--sand-bg-active);
+  --base-bg-disabled: var(--sand-bg-disabled);
+  --base-border: var(--sand-border);
+  --base-border-subtle: var(--sand-border-subtle);
+  --base-border-muted: var(--sand-border-muted);
 }

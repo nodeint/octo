@@ -1,0 +1,86 @@
+/*
+ * success semantic roles. Aliases the green swatch (swatches/green.css) slots directly; the steps and the contrast stay in the swatch.
+ * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
+ */
+:root,
+.dark {
+  --success-strong-bg: var(--green-strong-bg);
+  --success-strong-bg-hover: var(--green-strong-bg-hover);
+  --success-strong-bg-disabled: var(--green-strong-bg-disabled);
+  --success-strong-fg: var(--green-strong-fg);
+  --success-strong-fg-subtle: var(--green-strong-fg-subtle);
+  --success-strong-fg-muted: var(--green-strong-fg-muted);
+
+  --success-subtle-bg: var(--green-subtle-bg);
+  --success-subtle-bg-hover: var(--green-subtle-bg-hover);
+  --success-subtle-bg-active: var(--green-subtle-bg-active);
+  --success-subtle-bg-disabled: var(--green-subtle-bg-disabled);
+  --success-subtle-fg: var(--green-subtle-fg);
+  --success-subtle-fg-subtle: var(--green-subtle-fg-subtle);
+  --success-subtle-fg-muted: var(--green-subtle-fg-muted);
+
+  --success-fg: var(--green-fg);
+  --success-fg-subtle: var(--green-fg-subtle);
+  --success-fg-muted: var(--green-fg-muted);
+  --success-bg: var(--green-bg);
+  --success-bg-secondary: var(--green-bg-secondary);
+  --success-bg-accent: var(--green-bg-accent);
+  --success-bg-muted: var(--green-bg-muted);
+  --success-bg-hover: var(--green-bg-hover);
+  --success-bg-active: var(--green-bg-active);
+  --success-bg-disabled: var(--green-bg-disabled);
+
+  --success-border: var(--green-border);
+  --success-border-subtle: var(--green-border-subtle);
+  --success-border-muted: var(--green-border-muted);
+}
+
+/* Paint: every emphasis for success reads only the roles above. Slots a variant does not declare follow paint.css. */
+[data-paint^='success-'] {
+  --variant-border-color: var(--success-border);
+  --variant-border-color-hover: var(--success-border-subtle);
+  --variant-border-color-disabled: var(--success-border-muted);
+}
+
+[data-paint='success-solid'] {
+  --variant-bg: var(--success-strong-bg);
+  --variant-bg-hover: var(--success-strong-bg-hover);
+  --variant-bg-active: var(--success-strong-bg);
+  --variant-bg-disabled: var(--success-strong-bg-disabled);
+  --variant-fg: var(--success-strong-fg);
+}
+
+[data-paint='success-solid-subtle'] {
+  --variant-bg: var(--success-subtle-bg);
+  --variant-bg-hover: var(--success-subtle-bg-hover);
+  --variant-bg-active: var(--success-subtle-bg-active);
+  --variant-bg-disabled: var(--success-subtle-bg-disabled);
+  --variant-fg: var(--success-subtle-fg);
+  --variant-fg-subtle: var(--success-subtle-fg-subtle);
+  --variant-fg-muted: var(--success-subtle-fg-muted);
+}
+
+/* ghost: plain with a background on hover and active. */
+[data-paint='success-ghost'] {
+  --variant-bg-hover: var(--success-bg-hover);
+  --variant-bg-active: var(--success-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--success-fg);
+}
+
+/* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
+[data-paint='success-ghost-subtle'] {
+  --variant-bg-hover: var(--success-bg-hover);
+  --variant-bg-active: var(--success-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--success-fg-subtle);
+  --variant-fg-hover: var(--success-fg);
+  --variant-fg-active: var(--success-fg);
+}
+
+[data-paint='success-surface'] {
+  --variant-bg: var(--success-bg);
+  --variant-fg: var(--success-fg);
+  --variant-fg-subtle: var(--success-fg-subtle);
+  --variant-border: var(--success-border);
+}

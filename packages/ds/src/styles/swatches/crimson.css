@@ -1,0 +1,92 @@
+/*
+ * crimson semantic roles. Maps the Radix ladder --crimson-1 … --crimson-12 (@radix-ui/colors) onto surface, border, and text roles;
+ * the steps are not redeclared here. --crimson-contrast is the text on a solid (step 9) fill.
+ * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
+ */
+@import "@radix-ui/colors/crimson.css";
+@import "@radix-ui/colors/crimson-dark.css";
+
+:root,
+.dark {
+  --crimson-contrast: #fff;
+
+  --crimson-strong-bg: var(--crimson-9);
+  --crimson-strong-bg-hover: var(--crimson-10);
+  --crimson-strong-bg-disabled: color-mix(in oklab, var(--crimson-9) 50%, transparent);
+  --crimson-strong-fg: var(--crimson-contrast);
+  --crimson-strong-fg-subtle: var(--crimson-contrast);
+  --crimson-strong-fg-muted: color-mix(in oklab, var(--crimson-contrast) 50%, transparent);
+
+  --crimson-subtle-bg: var(--crimson-3);
+  --crimson-subtle-bg-hover: var(--crimson-4);
+  --crimson-subtle-bg-active: var(--crimson-5);
+  --crimson-subtle-bg-disabled: color-mix(in oklab, var(--crimson-subtle-bg) 50%, transparent);
+  --crimson-subtle-fg: var(--crimson-11);
+  --crimson-subtle-fg-subtle: var(--crimson-11);
+  --crimson-subtle-fg-muted: var(--crimson-10);
+
+  --crimson-fg: var(--crimson-11);
+  --crimson-fg-subtle: color-mix(in oklab, var(--crimson-fg) 80%, transparent);
+  --crimson-fg-muted: color-mix(in oklab, var(--crimson-fg) 60%, transparent);
+  --crimson-bg: var(--crimson-2);
+  --crimson-bg-secondary: var(--crimson-3);
+  --crimson-bg-accent: var(--crimson-4);
+  --crimson-bg-muted: var(--crimson-5);
+  --crimson-bg-hover: var(--crimson-4);
+  --crimson-bg-active: var(--crimson-5);
+  --crimson-bg-disabled: color-mix(in oklab, var(--crimson-2) 50%, transparent);
+
+  --crimson-border: var(--crimson-7);
+  --crimson-border-subtle: var(--crimson-6);
+  --crimson-border-muted: var(--crimson-4);
+}
+
+/* Paint: every emphasis for crimson reads only the roles above. Slots a variant does not declare follow paint.css. */
+[data-paint^='crimson-'] {
+  --variant-border-color: var(--crimson-border);
+  --variant-border-color-hover: var(--crimson-border-subtle);
+  --variant-border-color-disabled: var(--crimson-border-muted);
+}
+
+[data-paint='crimson-solid'] {
+  --variant-bg: var(--crimson-strong-bg);
+  --variant-bg-hover: var(--crimson-strong-bg-hover);
+  --variant-bg-active: var(--crimson-strong-bg);
+  --variant-bg-disabled: var(--crimson-strong-bg-disabled);
+  --variant-fg: var(--crimson-strong-fg);
+}
+
+[data-paint='crimson-solid-subtle'] {
+  --variant-bg: var(--crimson-subtle-bg);
+  --variant-bg-hover: var(--crimson-subtle-bg-hover);
+  --variant-bg-active: var(--crimson-subtle-bg-active);
+  --variant-bg-disabled: var(--crimson-subtle-bg-disabled);
+  --variant-fg: var(--crimson-subtle-fg);
+  --variant-fg-subtle: var(--crimson-subtle-fg-subtle);
+  --variant-fg-muted: var(--crimson-subtle-fg-muted);
+}
+
+/* ghost: plain with a background on hover and active. */
+[data-paint='crimson-ghost'] {
+  --variant-bg-hover: var(--crimson-bg-hover);
+  --variant-bg-active: var(--crimson-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--crimson-fg);
+}
+
+/* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
+[data-paint='crimson-ghost-subtle'] {
+  --variant-bg-hover: var(--crimson-bg-hover);
+  --variant-bg-active: var(--crimson-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--crimson-fg-subtle);
+  --variant-fg-hover: var(--crimson-fg);
+  --variant-fg-active: var(--crimson-fg);
+}
+
+[data-paint='crimson-surface'] {
+  --variant-bg: var(--crimson-bg);
+  --variant-fg: var(--crimson-fg);
+  --variant-fg-subtle: var(--crimson-fg-subtle);
+  --variant-border: var(--crimson-border);
+}

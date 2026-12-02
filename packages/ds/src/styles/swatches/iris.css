@@ -1,0 +1,92 @@
+/*
+ * iris semantic roles. Maps the Radix ladder --iris-1 … --iris-12 (@radix-ui/colors) onto surface, border, and text roles;
+ * the steps are not redeclared here. --iris-contrast is the text on a solid (step 9) fill.
+ * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
+ */
+@import "@radix-ui/colors/iris.css";
+@import "@radix-ui/colors/iris-dark.css";
+
+:root,
+.dark {
+  --iris-contrast: #fff;
+
+  --iris-strong-bg: var(--iris-9);
+  --iris-strong-bg-hover: var(--iris-10);
+  --iris-strong-bg-disabled: color-mix(in oklab, var(--iris-9) 50%, transparent);
+  --iris-strong-fg: var(--iris-contrast);
+  --iris-strong-fg-subtle: var(--iris-contrast);
+  --iris-strong-fg-muted: color-mix(in oklab, var(--iris-contrast) 50%, transparent);
+
+  --iris-subtle-bg: var(--iris-3);
+  --iris-subtle-bg-hover: var(--iris-4);
+  --iris-subtle-bg-active: var(--iris-5);
+  --iris-subtle-bg-disabled: color-mix(in oklab, var(--iris-subtle-bg) 50%, transparent);
+  --iris-subtle-fg: var(--iris-11);
+  --iris-subtle-fg-subtle: var(--iris-11);
+  --iris-subtle-fg-muted: var(--iris-10);
+
+  --iris-fg: var(--iris-11);
+  --iris-fg-subtle: color-mix(in oklab, var(--iris-fg) 80%, transparent);
+  --iris-fg-muted: color-mix(in oklab, var(--iris-fg) 60%, transparent);
+  --iris-bg: var(--iris-2);
+  --iris-bg-secondary: var(--iris-3);
+  --iris-bg-accent: var(--iris-4);
+  --iris-bg-muted: var(--iris-5);
+  --iris-bg-hover: var(--iris-4);
+  --iris-bg-active: var(--iris-5);
+  --iris-bg-disabled: color-mix(in oklab, var(--iris-2) 50%, transparent);
+
+  --iris-border: var(--iris-7);
+  --iris-border-subtle: var(--iris-6);
+  --iris-border-muted: var(--iris-4);
+}
+
+/* Paint: every emphasis for iris reads only the roles above. Slots a variant does not declare follow paint.css. */
+[data-paint^='iris-'] {
+  --variant-border-color: var(--iris-border);
+  --variant-border-color-hover: var(--iris-border-subtle);
+  --variant-border-color-disabled: var(--iris-border-muted);
+}
+
+[data-paint='iris-solid'] {
+  --variant-bg: var(--iris-strong-bg);
+  --variant-bg-hover: var(--iris-strong-bg-hover);
+  --variant-bg-active: var(--iris-strong-bg);
+  --variant-bg-disabled: var(--iris-strong-bg-disabled);
+  --variant-fg: var(--iris-strong-fg);
+}
+
+[data-paint='iris-solid-subtle'] {
+  --variant-bg: var(--iris-subtle-bg);
+  --variant-bg-hover: var(--iris-subtle-bg-hover);
+  --variant-bg-active: var(--iris-subtle-bg-active);
+  --variant-bg-disabled: var(--iris-subtle-bg-disabled);
+  --variant-fg: var(--iris-subtle-fg);
+  --variant-fg-subtle: var(--iris-subtle-fg-subtle);
+  --variant-fg-muted: var(--iris-subtle-fg-muted);
+}
+
+/* ghost: plain with a background on hover and active. */
+[data-paint='iris-ghost'] {
+  --variant-bg-hover: var(--iris-bg-hover);
+  --variant-bg-active: var(--iris-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--iris-fg);
+}
+
+/* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
+[data-paint='iris-ghost-subtle'] {
+  --variant-bg-hover: var(--iris-bg-hover);
+  --variant-bg-active: var(--iris-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--iris-fg-subtle);
+  --variant-fg-hover: var(--iris-fg);
+  --variant-fg-active: var(--iris-fg);
+}
+
+[data-paint='iris-surface'] {
+  --variant-bg: var(--iris-bg);
+  --variant-fg: var(--iris-fg);
+  --variant-fg-subtle: var(--iris-fg-subtle);
+  --variant-border: var(--iris-border);
+}

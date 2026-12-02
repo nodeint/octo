@@ -1,0 +1,92 @@
+/*
+ * gold semantic roles. Maps the Radix ladder --gold-1 … --gold-12 (@radix-ui/colors) onto surface, border, and text roles;
+ * the steps are not redeclared here. --gold-contrast is the text on a solid (step 9) fill.
+ * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
+ */
+@import "@radix-ui/colors/gold.css";
+@import "@radix-ui/colors/gold-dark.css";
+
+:root,
+.dark {
+  --gold-contrast: #fff;
+
+  --gold-strong-bg: var(--gold-9);
+  --gold-strong-bg-hover: var(--gold-10);
+  --gold-strong-bg-disabled: color-mix(in oklab, var(--gold-9) 50%, transparent);
+  --gold-strong-fg: var(--gold-contrast);
+  --gold-strong-fg-subtle: var(--gold-contrast);
+  --gold-strong-fg-muted: color-mix(in oklab, var(--gold-contrast) 50%, transparent);
+
+  --gold-subtle-bg: var(--gold-3);
+  --gold-subtle-bg-hover: var(--gold-4);
+  --gold-subtle-bg-active: var(--gold-5);
+  --gold-subtle-bg-disabled: color-mix(in oklab, var(--gold-subtle-bg) 50%, transparent);
+  --gold-subtle-fg: var(--gold-11);
+  --gold-subtle-fg-subtle: var(--gold-11);
+  --gold-subtle-fg-muted: var(--gold-10);
+
+  --gold-fg: var(--gold-11);
+  --gold-fg-subtle: color-mix(in oklab, var(--gold-fg) 80%, transparent);
+  --gold-fg-muted: color-mix(in oklab, var(--gold-fg) 60%, transparent);
+  --gold-bg: var(--gold-2);
+  --gold-bg-secondary: var(--gold-3);
+  --gold-bg-accent: var(--gold-4);
+  --gold-bg-muted: var(--gold-5);
+  --gold-bg-hover: var(--gold-4);
+  --gold-bg-active: var(--gold-5);
+  --gold-bg-disabled: color-mix(in oklab, var(--gold-2) 50%, transparent);
+
+  --gold-border: var(--gold-7);
+  --gold-border-subtle: var(--gold-6);
+  --gold-border-muted: var(--gold-4);
+}
+
+/* Paint: every emphasis for gold reads only the roles above. Slots a variant does not declare follow paint.css. */
+[data-paint^='gold-'] {
+  --variant-border-color: var(--gold-border);
+  --variant-border-color-hover: var(--gold-border-subtle);
+  --variant-border-color-disabled: var(--gold-border-muted);
+}
+
+[data-paint='gold-solid'] {
+  --variant-bg: var(--gold-strong-bg);
+  --variant-bg-hover: var(--gold-strong-bg-hover);
+  --variant-bg-active: var(--gold-strong-bg);
+  --variant-bg-disabled: var(--gold-strong-bg-disabled);
+  --variant-fg: var(--gold-strong-fg);
+}
+
+[data-paint='gold-solid-subtle'] {
+  --variant-bg: var(--gold-subtle-bg);
+  --variant-bg-hover: var(--gold-subtle-bg-hover);
+  --variant-bg-active: var(--gold-subtle-bg-active);
+  --variant-bg-disabled: var(--gold-subtle-bg-disabled);
+  --variant-fg: var(--gold-subtle-fg);
+  --variant-fg-subtle: var(--gold-subtle-fg-subtle);
+  --variant-fg-muted: var(--gold-subtle-fg-muted);
+}
+
+/* ghost: plain with a background on hover and active. */
+[data-paint='gold-ghost'] {
+  --variant-bg-hover: var(--gold-bg-hover);
+  --variant-bg-active: var(--gold-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--gold-fg);
+}
+
+/* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
+[data-paint='gold-ghost-subtle'] {
+  --variant-bg-hover: var(--gold-bg-hover);
+  --variant-bg-active: var(--gold-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--gold-fg-subtle);
+  --variant-fg-hover: var(--gold-fg);
+  --variant-fg-active: var(--gold-fg);
+}
+
+[data-paint='gold-surface'] {
+  --variant-bg: var(--gold-bg);
+  --variant-fg: var(--gold-fg);
+  --variant-fg-subtle: var(--gold-fg-subtle);
+  --variant-border: var(--gold-border);
+}
