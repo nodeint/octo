@@ -14,16 +14,12 @@
   --yellow-strong-bg-hover: var(--yellow-10);
   --yellow-strong-bg-disabled: color-mix(in oklab, var(--yellow-9) 50%, transparent);
   --yellow-strong-fg: var(--yellow-contrast);
-  --yellow-strong-fg-subtle: var(--yellow-contrast);
-  --yellow-strong-fg-muted: color-mix(in oklab, var(--yellow-contrast) 50%, transparent);
+  --yellow-strong-fg-disabled: color-mix(in oklab, var(--yellow-contrast) 50%, transparent);
 
   --yellow-subtle-bg: var(--yellow-3);
   --yellow-subtle-bg-hover: var(--yellow-4);
   --yellow-subtle-bg-active: var(--yellow-5);
   --yellow-subtle-bg-disabled: color-mix(in oklab, var(--yellow-subtle-bg) 50%, transparent);
-  --yellow-subtle-fg: var(--yellow-11);
-  --yellow-subtle-fg-subtle: var(--yellow-11);
-  --yellow-subtle-fg-muted: var(--yellow-10);
 
   --yellow-fg: var(--yellow-11);
   --yellow-fg-subtle: color-mix(in oklab, var(--yellow-fg) 80%, transparent);
@@ -41,52 +37,31 @@
   --yellow-border-muted: var(--yellow-4);
 }
 
-/* Paint: every emphasis for yellow reads only the roles above. Slots a variant does not declare follow paint.css. */
+/* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='yellow-'] {
-  --variant-border-color: var(--yellow-border);
-  --variant-border-color-hover: var(--yellow-border-subtle);
-  --variant-border-color-disabled: var(--yellow-border-muted);
-}
+  --tone-strong-bg: var(--yellow-strong-bg);
+  --tone-strong-bg-hover: var(--yellow-strong-bg-hover);
+  --tone-strong-bg-disabled: var(--yellow-strong-bg-disabled);
+  --tone-strong-fg: var(--yellow-strong-fg);
+  --tone-strong-fg-disabled: var(--yellow-strong-fg-disabled);
 
-[data-paint='yellow-solid'] {
-  --variant-bg: var(--yellow-strong-bg);
-  --variant-bg-hover: var(--yellow-strong-bg-hover);
-  --variant-bg-active: var(--yellow-strong-bg);
-  --variant-bg-disabled: var(--yellow-strong-bg-disabled);
-  --variant-fg: var(--yellow-strong-fg);
-}
+  --tone-subtle-bg: var(--yellow-subtle-bg);
+  --tone-subtle-bg-hover: var(--yellow-subtle-bg-hover);
+  --tone-subtle-bg-active: var(--yellow-subtle-bg-active);
+  --tone-subtle-bg-disabled: var(--yellow-subtle-bg-disabled);
 
-[data-paint='yellow-solid-subtle'] {
-  --variant-bg: var(--yellow-subtle-bg);
-  --variant-bg-hover: var(--yellow-subtle-bg-hover);
-  --variant-bg-active: var(--yellow-subtle-bg-active);
-  --variant-bg-disabled: var(--yellow-subtle-bg-disabled);
-  --variant-fg: var(--yellow-subtle-fg);
-  --variant-fg-subtle: var(--yellow-subtle-fg-subtle);
-  --variant-fg-muted: var(--yellow-subtle-fg-muted);
-}
+  --tone-fg: var(--yellow-fg);
+  --tone-fg-subtle: var(--yellow-fg-subtle);
+  --tone-fg-muted: var(--yellow-fg-muted);
+  --tone-bg: var(--yellow-bg);
+  --tone-bg-secondary: var(--yellow-bg-secondary);
+  --tone-bg-accent: var(--yellow-bg-accent);
+  --tone-bg-muted: var(--yellow-bg-muted);
+  --tone-bg-hover: var(--yellow-bg-hover);
+  --tone-bg-active: var(--yellow-bg-active);
+  --tone-bg-disabled: var(--yellow-bg-disabled);
 
-/* ghost: plain with a background on hover and active. */
-[data-paint='yellow-ghost'] {
-  --variant-bg-hover: var(--yellow-bg-hover);
-  --variant-bg-active: var(--yellow-bg-active);
-  --variant-bg-disabled: transparent;
-  --variant-fg: var(--yellow-fg);
-}
-
-/* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
-[data-paint='yellow-ghost-subtle'] {
-  --variant-bg-hover: var(--yellow-bg-hover);
-  --variant-bg-active: var(--yellow-bg-active);
-  --variant-bg-disabled: transparent;
-  --variant-fg: var(--yellow-fg-subtle);
-  --variant-fg-hover: var(--yellow-fg);
-  --variant-fg-active: var(--yellow-fg);
-}
-
-[data-paint='yellow-surface'] {
-  --variant-bg: var(--yellow-bg);
-  --variant-fg: var(--yellow-fg);
-  --variant-fg-subtle: var(--yellow-fg-subtle);
-  --variant-border: var(--yellow-border);
+  --tone-border: var(--yellow-border);
+  --tone-border-subtle: var(--yellow-border-subtle);
+  --tone-border-muted: var(--yellow-border-muted);
 }

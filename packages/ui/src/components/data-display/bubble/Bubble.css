@@ -68,7 +68,7 @@
 
 .bubble[data-variant='tinted'] > .bubble-content {
   background-color: var(--primary-subtle-bg);
-  color: var(--primary-subtle-fg);
+  color: var(--primary-fg);
 }
 
 .bubble[data-variant='outline'] > .bubble-content {
@@ -86,7 +86,7 @@
 
 .bubble[data-variant='destructive'] > .bubble-content {
   background-color: var(--destructive-subtle-bg);
-  color: var(--destructive-subtle-fg);
+  color: var(--destructive-fg);
 }
 
 .bubble-group {

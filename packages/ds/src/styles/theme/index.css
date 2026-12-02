@@ -3,6 +3,7 @@
  * The swatches (swatches/) are imported before this axis, then the base scale and roles, then the effects built on them.
  * The appearance/ files are imported after this axis so live maps win.
  */
+@import "./paint.css";
 @import "./base.css";
 @import "./primary.css";
 @import "./destructive.css";

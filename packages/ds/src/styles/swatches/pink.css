@@ -14,16 +14,12 @@
   --pink-strong-bg-hover: var(--pink-10);
   --pink-strong-bg-disabled: color-mix(in oklab, var(--pink-9) 50%, transparent);
   --pink-strong-fg: var(--pink-contrast);
-  --pink-strong-fg-subtle: var(--pink-contrast);
-  --pink-strong-fg-muted: color-mix(in oklab, var(--pink-contrast) 50%, transparent);
+  --pink-strong-fg-disabled: color-mix(in oklab, var(--pink-contrast) 50%, transparent);
 
   --pink-subtle-bg: var(--pink-3);
   --pink-subtle-bg-hover: var(--pink-4);
   --pink-subtle-bg-active: var(--pink-5);
   --pink-subtle-bg-disabled: color-mix(in oklab, var(--pink-subtle-bg) 50%, transparent);
-  --pink-subtle-fg: var(--pink-11);
-  --pink-subtle-fg-subtle: var(--pink-11);
-  --pink-subtle-fg-muted: var(--pink-10);
 
   --pink-fg: var(--pink-11);
   --pink-fg-subtle: color-mix(in oklab, var(--pink-fg) 80%, transparent);
@@ -41,52 +37,31 @@
   --pink-border-muted: var(--pink-4);
 }
 
-/* Paint: every emphasis for pink reads only the roles above. Slots a variant does not declare follow paint.css. */
+/* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='pink-'] {
-  --variant-border-color: var(--pink-border);
-  --variant-border-color-hover: var(--pink-border-subtle);
-  --variant-border-color-disabled: var(--pink-border-muted);
-}
+  --tone-strong-bg: var(--pink-strong-bg);
+  --tone-strong-bg-hover: var(--pink-strong-bg-hover);
+  --tone-strong-bg-disabled: var(--pink-strong-bg-disabled);
+  --tone-strong-fg: var(--pink-strong-fg);
+  --tone-strong-fg-disabled: var(--pink-strong-fg-disabled);
 
-[data-paint='pink-solid'] {
-  --variant-bg: var(--pink-strong-bg);
-  --variant-bg-hover: var(--pink-strong-bg-hover);
-  --variant-bg-active: var(--pink-strong-bg);
-  --variant-bg-disabled: var(--pink-strong-bg-disabled);
-  --variant-fg: var(--pink-strong-fg);
-}
+  --tone-subtle-bg: var(--pink-subtle-bg);
+  --tone-subtle-bg-hover: var(--pink-subtle-bg-hover);
+  --tone-subtle-bg-active: var(--pink-subtle-bg-active);
+  --tone-subtle-bg-disabled: var(--pink-subtle-bg-disabled);
 
-[data-paint='pink-solid-subtle'] {
-  --variant-bg: var(--pink-subtle-bg);
-  --variant-bg-hover: var(--pink-subtle-bg-hover);
-  --variant-bg-active: var(--pink-subtle-bg-active);
-  --variant-bg-disabled: var(--pink-subtle-bg-disabled);
-  --variant-fg: var(--pink-subtle-fg);
-  --variant-fg-subtle: var(--pink-subtle-fg-subtle);
-  --variant-fg-muted: var(--pink-subtle-fg-muted);
-}
+  --tone-fg: var(--pink-fg);
+  --tone-fg-subtle: var(--pink-fg-subtle);
+  --tone-fg-muted: var(--pink-fg-muted);
+  --tone-bg: var(--pink-bg);
+  --tone-bg-secondary: var(--pink-bg-secondary);
+  --tone-bg-accent: var(--pink-bg-accent);
+  --tone-bg-muted: var(--pink-bg-muted);
+  --tone-bg-hover: var(--pink-bg-hover);
+  --tone-bg-active: var(--pink-bg-active);
+  --tone-bg-disabled: var(--pink-bg-disabled);
 
-/* ghost: plain with a background on hover and active. */
-[data-paint='pink-ghost'] {
-  --variant-bg-hover: var(--pink-bg-hover);
-  --variant-bg-active: var(--pink-bg-active);
-  --variant-bg-disabled: transparent;
-  --variant-fg: var(--pink-fg);
-}
-
-/* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
-[data-paint='pink-ghost-subtle'] {
-  --variant-bg-hover: var(--pink-bg-hover);
-  --variant-bg-active: var(--pink-bg-active);
-  --variant-bg-disabled: transparent;
-  --variant-fg: var(--pink-fg-subtle);
-  --variant-fg-hover: var(--pink-fg);
-  --variant-fg-active: var(--pink-fg);
-}
-
-[data-paint='pink-surface'] {
-  --variant-bg: var(--pink-bg);
-  --variant-fg: var(--pink-fg);
-  --variant-fg-subtle: var(--pink-fg-subtle);
-  --variant-border: var(--pink-border);
+  --tone-border: var(--pink-border);
+  --tone-border-subtle: var(--pink-border-subtle);
+  --tone-border-muted: var(--pink-border-muted);
 }

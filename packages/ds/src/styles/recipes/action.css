@@ -21,12 +21,19 @@
   transition-duration: var(--default-transition-duration);
   transition-timing-function: var(--default-transition-timing-function);
   background-color: var(--group-action-bg, var(--variant-bg));
-  border-color: var(--group-action-border, var(--variant-border));
+  border-color: var(--group-action-border, var(--action-border-color, transparent));
   color: var(--group-action-fg, var(--variant-fg));
   outline-color: var(--variant-ring);
   font-size: var(--action-font-size, var(--role-action-size));
   line-height: var(--action-leading, var(--role-action-leading));
   font-weight: var(--action-font-weight, var(--role-action-weight));
+
+  /* bordered: the border is always laid out (transparent) so size never changes; this only gives it the paint's color. */
+  &[data-bordered] {
+    --action-border-color: var(--variant-border-color);
+    --action-border-color-hover: var(--variant-border-color-hover);
+    --action-border-color-disabled: var(--variant-border-color-disabled);
+  }
 
   /* The row shape. A group's --group-action-* values resize it. */
   &[data-shape='default'][data-action-size] {
@@ -68,13 +75,13 @@
 
   &:hover {
     background-color: var(--group-action-bg-hover, var(--variant-bg-hover));
-    border-color: var(--group-action-border-hover, var(--variant-border-hover));
+    border-color: var(--group-action-border-hover, var(--action-border-color-hover, transparent));
     color: var(--group-action-fg-hover, var(--variant-fg-hover));
   }
 
   &:active {
     background-color: var(--group-action-bg-active, var(--variant-bg-active));
-    border-color: var(--group-action-border-active, var(--variant-border-active));
+    border-color: var(--group-action-border-active, var(--action-border-color-hover, transparent));
     color: var(--group-action-fg-active, var(--variant-fg-active));
   }
 
@@ -82,7 +89,7 @@
   &[aria-pressed='true'],
   &[data-pressed] {
     background-color: var(--group-action-bg-active, var(--variant-bg-active));
-    border-color: var(--group-action-border-active, var(--variant-border-active));
+    border-color: var(--group-action-border-active, var(--action-border-color-hover, transparent));
     color: var(--group-action-fg-active, var(--variant-fg-active));
   }
 
@@ -97,7 +104,7 @@
   &[aria-disabled='true'] {
     pointer-events: none;
     background-color: var(--group-action-bg-disabled, var(--variant-bg-disabled));
-    border-color: var(--group-action-border-disabled, var(--variant-border-disabled));
+    border-color: var(--group-action-border-disabled, var(--action-border-color-disabled, transparent));
     color: var(--variant-fg-disabled);
   }
 

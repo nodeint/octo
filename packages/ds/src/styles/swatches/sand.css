@@ -14,16 +14,12 @@
   --sand-strong-bg-hover: var(--sand-10);
   --sand-strong-bg-disabled: color-mix(in oklab, var(--sand-9) 50%, transparent);
   --sand-strong-fg: var(--sand-contrast);
-  --sand-strong-fg-subtle: var(--sand-contrast);
-  --sand-strong-fg-muted: color-mix(in oklab, var(--sand-contrast) 50%, transparent);
+  --sand-strong-fg-disabled: color-mix(in oklab, var(--sand-contrast) 50%, transparent);
 
   --sand-subtle-bg: var(--sand-3);
   --sand-subtle-bg-hover: var(--sand-4);
   --sand-subtle-bg-active: var(--sand-5);
   --sand-subtle-bg-disabled: color-mix(in oklab, var(--sand-subtle-bg) 50%, transparent);
-  --sand-subtle-fg: var(--sand-11);
-  --sand-subtle-fg-subtle: var(--sand-11);
-  --sand-subtle-fg-muted: var(--sand-10);
 
   --sand-fg: var(--sand-12);
   --sand-fg-subtle: color-mix(in oklab, var(--sand-fg) 80%, transparent);
@@ -41,52 +37,31 @@
   --sand-border-muted: var(--sand-4);
 }
 
-/* Paint: every emphasis for sand reads only the roles above. Slots a variant does not declare follow paint.css. */
+/* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='sand-'] {
-  --variant-border-color: var(--sand-border);
-  --variant-border-color-hover: var(--sand-border-subtle);
-  --variant-border-color-disabled: var(--sand-border-muted);
-}
+  --tone-strong-bg: var(--sand-strong-bg);
+  --tone-strong-bg-hover: var(--sand-strong-bg-hover);
+  --tone-strong-bg-disabled: var(--sand-strong-bg-disabled);
+  --tone-strong-fg: var(--sand-strong-fg);
+  --tone-strong-fg-disabled: var(--sand-strong-fg-disabled);
 
-[data-paint='sand-solid'] {
-  --variant-bg: var(--sand-strong-bg);
-  --variant-bg-hover: var(--sand-strong-bg-hover);
-  --variant-bg-active: var(--sand-strong-bg);
-  --variant-bg-disabled: var(--sand-strong-bg-disabled);
-  --variant-fg: var(--sand-strong-fg);
-}
+  --tone-subtle-bg: var(--sand-subtle-bg);
+  --tone-subtle-bg-hover: var(--sand-subtle-bg-hover);
+  --tone-subtle-bg-active: var(--sand-subtle-bg-active);
+  --tone-subtle-bg-disabled: var(--sand-subtle-bg-disabled);
 
-[data-paint='sand-solid-subtle'] {
-  --variant-bg: var(--sand-subtle-bg);
-  --variant-bg-hover: var(--sand-subtle-bg-hover);
-  --variant-bg-active: var(--sand-subtle-bg-active);
-  --variant-bg-disabled: var(--sand-subtle-bg-disabled);
-  --variant-fg: var(--sand-subtle-fg);
-  --variant-fg-subtle: var(--sand-subtle-fg-subtle);
-  --variant-fg-muted: var(--sand-subtle-fg-muted);
-}
+  --tone-fg: var(--sand-fg);
+  --tone-fg-subtle: var(--sand-fg-subtle);
+  --tone-fg-muted: var(--sand-fg-muted);
+  --tone-bg: var(--sand-bg);
+  --tone-bg-secondary: var(--sand-bg-secondary);
+  --tone-bg-accent: var(--sand-bg-accent);
+  --tone-bg-muted: var(--sand-bg-muted);
+  --tone-bg-hover: var(--sand-bg-hover);
+  --tone-bg-active: var(--sand-bg-active);
+  --tone-bg-disabled: var(--sand-bg-disabled);
 
-/* ghost: plain with a background on hover and active. */
-[data-paint='sand-ghost'] {
-  --variant-bg-hover: var(--sand-bg-hover);
-  --variant-bg-active: var(--sand-bg-active);
-  --variant-bg-disabled: transparent;
-  --variant-fg: var(--sand-fg);
-}
-
-/* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
-[data-paint='sand-ghost-subtle'] {
-  --variant-bg-hover: var(--sand-bg-hover);
-  --variant-bg-active: var(--sand-bg-active);
-  --variant-bg-disabled: transparent;
-  --variant-fg: var(--sand-fg-subtle);
-  --variant-fg-hover: var(--sand-fg);
-  --variant-fg-active: var(--sand-fg);
-}
-
-[data-paint='sand-surface'] {
-  --variant-bg: var(--sand-bg);
-  --variant-fg: var(--sand-fg);
-  --variant-fg-subtle: var(--sand-fg-subtle);
-  --variant-border: var(--sand-border);
+  --tone-border: var(--sand-border);
+  --tone-border-subtle: var(--sand-border-subtle);
+  --tone-border-muted: var(--sand-border-muted);
 }

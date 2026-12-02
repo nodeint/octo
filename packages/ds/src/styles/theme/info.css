@@ -8,16 +8,12 @@
   --info-strong-bg-hover: var(--sky-strong-bg-hover);
   --info-strong-bg-disabled: var(--sky-strong-bg-disabled);
   --info-strong-fg: var(--sky-strong-fg);
-  --info-strong-fg-subtle: var(--sky-strong-fg-subtle);
-  --info-strong-fg-muted: var(--sky-strong-fg-muted);
+  --info-strong-fg-disabled: var(--sky-strong-fg-disabled);
 
   --info-subtle-bg: var(--sky-subtle-bg);
   --info-subtle-bg-hover: var(--sky-subtle-bg-hover);
   --info-subtle-bg-active: var(--sky-subtle-bg-active);
   --info-subtle-bg-disabled: var(--sky-subtle-bg-disabled);
-  --info-subtle-fg: var(--sky-subtle-fg);
-  --info-subtle-fg-subtle: var(--sky-subtle-fg-subtle);
-  --info-subtle-fg-muted: var(--sky-subtle-fg-muted);
 
   --info-fg: var(--sky-fg);
   --info-fg-subtle: var(--sky-fg-subtle);
@@ -35,52 +31,31 @@
   --info-border-muted: var(--sky-border-muted);
 }
 
-/* Paint: every emphasis for info reads only the roles above. Slots a variant does not declare follow paint.css. */
+/* Tone: the shared paint emphasis (paint.css) reads these slots, so a theme only maps its own roles onto them. */
 [data-paint^='info-'] {
-  --variant-border-color: var(--info-border);
-  --variant-border-color-hover: var(--info-border-subtle);
-  --variant-border-color-disabled: var(--info-border-muted);
-}
+  --tone-strong-bg: var(--info-strong-bg);
+  --tone-strong-bg-hover: var(--info-strong-bg-hover);
+  --tone-strong-bg-disabled: var(--info-strong-bg-disabled);
+  --tone-strong-fg: var(--info-strong-fg);
+  --tone-strong-fg-disabled: var(--info-strong-fg-disabled);
 
-[data-paint='info-solid'] {
-  --variant-bg: var(--info-strong-bg);
-  --variant-bg-hover: var(--info-strong-bg-hover);
-  --variant-bg-active: var(--info-strong-bg);
-  --variant-bg-disabled: var(--info-strong-bg-disabled);
-  --variant-fg: var(--info-strong-fg);
-}
+  --tone-subtle-bg: var(--info-subtle-bg);
+  --tone-subtle-bg-hover: var(--info-subtle-bg-hover);
+  --tone-subtle-bg-active: var(--info-subtle-bg-active);
+  --tone-subtle-bg-disabled: var(--info-subtle-bg-disabled);
 
-[data-paint='info-solid-subtle'] {
-  --variant-bg: var(--info-subtle-bg);
-  --variant-bg-hover: var(--info-subtle-bg-hover);
-  --variant-bg-active: var(--info-subtle-bg-active);
-  --variant-bg-disabled: var(--info-subtle-bg-disabled);
-  --variant-fg: var(--info-subtle-fg);
-  --variant-fg-subtle: var(--info-subtle-fg-subtle);
-  --variant-fg-muted: var(--info-subtle-fg-muted);
-}
+  --tone-fg: var(--info-fg);
+  --tone-fg-subtle: var(--info-fg-subtle);
+  --tone-fg-muted: var(--info-fg-muted);
+  --tone-bg: var(--info-bg);
+  --tone-bg-secondary: var(--info-bg-secondary);
+  --tone-bg-accent: var(--info-bg-accent);
+  --tone-bg-muted: var(--info-bg-muted);
+  --tone-bg-hover: var(--info-bg-hover);
+  --tone-bg-active: var(--info-bg-active);
+  --tone-bg-disabled: var(--info-bg-disabled);
 
-/* ghost: plain with a background on hover and active. */
-[data-paint='info-ghost'] {
-  --variant-bg-hover: var(--info-bg-hover);
-  --variant-bg-active: var(--info-bg-active);
-  --variant-bg-disabled: transparent;
-  --variant-fg: var(--info-fg);
-}
-
-/* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
-[data-paint='info-ghost-subtle'] {
-  --variant-bg-hover: var(--info-bg-hover);
-  --variant-bg-active: var(--info-bg-active);
-  --variant-bg-disabled: transparent;
-  --variant-fg: var(--info-fg-subtle);
-  --variant-fg-hover: var(--info-fg);
-  --variant-fg-active: var(--info-fg);
-}
-
-[data-paint='info-surface'] {
-  --variant-bg: var(--info-bg);
-  --variant-fg: var(--info-fg);
-  --variant-fg-subtle: var(--info-fg-subtle);
-  --variant-border: var(--info-border);
+  --tone-border: var(--info-border);
+  --tone-border-subtle: var(--info-border-subtle);
+  --tone-border-muted: var(--info-border-muted);
 }

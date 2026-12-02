@@ -10,10 +10,6 @@
   --placeholder: color-mix(in oklab, currentColor 50%, transparent);
 
   --variant-ring: var(--state-focus-border);
-  --variant-fg: var(--base-fg);
-  --variant-fg-subtle: var(--base-fg-subtle);
-  --variant-fg-muted: var(--base-fg-muted);
-  --variant-fg-disabled: color-mix(in oklab, var(--variant-fg) 50%, transparent);
 
   --variant-shadow-focus: 0 0 0 var(--focus-width) color-mix(in oklab, var(--variant-ring) var(--state-halo-strength), transparent);
   --variant-shadow-invalid: var(--state-invalid-shadow);

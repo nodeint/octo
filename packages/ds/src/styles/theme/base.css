@@ -28,16 +28,12 @@
   --base-strong-bg-hover: var(--gray-strong-bg-hover);
   --base-strong-bg-disabled: var(--gray-strong-bg-disabled);
   --base-strong-fg: var(--gray-strong-fg);
-  --base-strong-fg-subtle: var(--gray-strong-fg-subtle);
-  --base-strong-fg-muted: var(--gray-strong-fg-muted);
+  --base-strong-fg-disabled: var(--gray-strong-fg-disabled);
 
   --base-subtle-bg: var(--gray-subtle-bg);
   --base-subtle-bg-hover: var(--gray-subtle-bg-hover);
   --base-subtle-bg-active: var(--gray-subtle-bg-active);
   --base-subtle-bg-disabled: var(--gray-subtle-bg-disabled);
-  --base-subtle-fg: var(--gray-subtle-fg);
-  --base-subtle-fg-subtle: var(--gray-subtle-fg-subtle);
-  --base-subtle-fg-muted: var(--gray-subtle-fg-muted);
 
   --base-fg: var(--gray-fg);
   --base-fg-subtle: var(--gray-fg-subtle);
@@ -55,52 +51,31 @@
   --base-border-muted: var(--gray-border-muted);
 }
 
-/* Paint: every emphasis for base reads only the roles above. Slots a variant does not declare follow paint.css. */
+/* Tone: the shared paint emphasis (paint.css) reads these slots, so a theme only maps its own roles onto them. */
 [data-paint^='base-'] {
-  --variant-border-color: var(--base-border);
-  --variant-border-color-hover: var(--base-border-subtle);
-  --variant-border-color-disabled: var(--base-border-muted);
-}
+  --tone-strong-bg: var(--base-strong-bg);
+  --tone-strong-bg-hover: var(--base-strong-bg-hover);
+  --tone-strong-bg-disabled: var(--base-strong-bg-disabled);
+  --tone-strong-fg: var(--base-strong-fg);
+  --tone-strong-fg-disabled: var(--base-strong-fg-disabled);
 
-[data-paint='base-solid'] {
-  --variant-bg: var(--base-strong-bg);
-  --variant-bg-hover: var(--base-strong-bg-hover);
-  --variant-bg-active: var(--base-strong-bg);
-  --variant-bg-disabled: var(--base-strong-bg-disabled);
-  --variant-fg: var(--base-strong-fg);
-}
+  --tone-subtle-bg: var(--base-subtle-bg);
+  --tone-subtle-bg-hover: var(--base-subtle-bg-hover);
+  --tone-subtle-bg-active: var(--base-subtle-bg-active);
+  --tone-subtle-bg-disabled: var(--base-subtle-bg-disabled);
 
-[data-paint='base-solid-subtle'] {
-  --variant-bg: var(--base-subtle-bg);
-  --variant-bg-hover: var(--base-subtle-bg-hover);
-  --variant-bg-active: var(--base-subtle-bg-active);
-  --variant-bg-disabled: var(--base-subtle-bg-disabled);
-  --variant-fg: var(--base-subtle-fg);
-  --variant-fg-subtle: var(--base-subtle-fg-subtle);
-  --variant-fg-muted: var(--base-subtle-fg-muted);
-}
+  --tone-fg: var(--base-fg);
+  --tone-fg-subtle: var(--base-fg-subtle);
+  --tone-fg-muted: var(--base-fg-muted);
+  --tone-bg: var(--base-bg);
+  --tone-bg-secondary: var(--base-bg-secondary);
+  --tone-bg-accent: var(--base-bg-accent);
+  --tone-bg-muted: var(--base-bg-muted);
+  --tone-bg-hover: var(--base-bg-hover);
+  --tone-bg-active: var(--base-bg-active);
+  --tone-bg-disabled: var(--base-bg-disabled);
 
-/* ghost: plain with a background on hover and active. */
-[data-paint='base-ghost'] {
-  --variant-bg-hover: var(--base-bg-hover);
-  --variant-bg-active: var(--base-bg-active);
-  --variant-bg-disabled: transparent;
-  --variant-fg: var(--base-fg);
-}
-
-/* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
-[data-paint='base-ghost-subtle'] {
-  --variant-bg-hover: var(--base-bg-hover);
-  --variant-bg-active: var(--base-bg-active);
-  --variant-bg-disabled: transparent;
-  --variant-fg: var(--base-fg-subtle);
-  --variant-fg-hover: var(--base-fg);
-  --variant-fg-active: var(--base-fg);
-}
-
-[data-paint='base-surface'] {
-  --variant-bg: var(--base-bg);
-  --variant-fg: var(--base-fg);
-  --variant-fg-subtle: var(--base-fg-subtle);
-  --variant-border: var(--base-border);
+  --tone-border: var(--base-border);
+  --tone-border-subtle: var(--base-border-subtle);
+  --tone-border-muted: var(--base-border-muted);
 }

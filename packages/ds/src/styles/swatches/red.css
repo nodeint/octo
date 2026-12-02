@@ -14,16 +14,12 @@
   --red-strong-bg-hover: var(--red-10);
   --red-strong-bg-disabled: color-mix(in oklab, var(--red-9) 50%, transparent);
   --red-strong-fg: var(--red-contrast);
-  --red-strong-fg-subtle: var(--red-contrast);
-  --red-strong-fg-muted: color-mix(in oklab, var(--red-contrast) 50%, transparent);
+  --red-strong-fg-disabled: color-mix(in oklab, var(--red-contrast) 50%, transparent);
 
   --red-subtle-bg: var(--red-3);
   --red-subtle-bg-hover: var(--red-4);
   --red-subtle-bg-active: var(--red-5);
   --red-subtle-bg-disabled: color-mix(in oklab, var(--red-subtle-bg) 50%, transparent);
-  --red-subtle-fg: var(--red-11);
-  --red-subtle-fg-subtle: var(--red-11);
-  --red-subtle-fg-muted: var(--red-10);
 
   --red-fg: var(--red-11);
   --red-fg-subtle: color-mix(in oklab, var(--red-fg) 80%, transparent);
@@ -41,52 +37,31 @@
   --red-border-muted: var(--red-4);
 }
 
-/* Paint: every emphasis for red reads only the roles above. Slots a variant does not declare follow paint.css. */
+/* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='red-'] {
-  --variant-border-color: var(--red-border);
-  --variant-border-color-hover: var(--red-border-subtle);
-  --variant-border-color-disabled: var(--red-border-muted);
-}
+  --tone-strong-bg: var(--red-strong-bg);
+  --tone-strong-bg-hover: var(--red-strong-bg-hover);
+  --tone-strong-bg-disabled: var(--red-strong-bg-disabled);
+  --tone-strong-fg: var(--red-strong-fg);
+  --tone-strong-fg-disabled: var(--red-strong-fg-disabled);
 
-[data-paint='red-solid'] {
-  --variant-bg: var(--red-strong-bg);
-  --variant-bg-hover: var(--red-strong-bg-hover);
-  --variant-bg-active: var(--red-strong-bg);
-  --variant-bg-disabled: var(--red-strong-bg-disabled);
-  --variant-fg: var(--red-strong-fg);
-}
+  --tone-subtle-bg: var(--red-subtle-bg);
+  --tone-subtle-bg-hover: var(--red-subtle-bg-hover);
+  --tone-subtle-bg-active: var(--red-subtle-bg-active);
+  --tone-subtle-bg-disabled: var(--red-subtle-bg-disabled);
 
-[data-paint='red-solid-subtle'] {
-  --variant-bg: var(--red-subtle-bg);
-  --variant-bg-hover: var(--red-subtle-bg-hover);
-  --variant-bg-active: var(--red-subtle-bg-active);
-  --variant-bg-disabled: var(--red-subtle-bg-disabled);
-  --variant-fg: var(--red-subtle-fg);
-  --variant-fg-subtle: var(--red-subtle-fg-subtle);
-  --variant-fg-muted: var(--red-subtle-fg-muted);
-}
+  --tone-fg: var(--red-fg);
+  --tone-fg-subtle: var(--red-fg-subtle);
+  --tone-fg-muted: var(--red-fg-muted);
+  --tone-bg: var(--red-bg);
+  --tone-bg-secondary: var(--red-bg-secondary);
+  --tone-bg-accent: var(--red-bg-accent);
+  --tone-bg-muted: var(--red-bg-muted);
+  --tone-bg-hover: var(--red-bg-hover);
+  --tone-bg-active: var(--red-bg-active);
+  --tone-bg-disabled: var(--red-bg-disabled);
 
-/* ghost: plain with a background on hover and active. */
-[data-paint='red-ghost'] {
-  --variant-bg-hover: var(--red-bg-hover);
-  --variant-bg-active: var(--red-bg-active);
-  --variant-bg-disabled: transparent;
-  --variant-fg: var(--red-fg);
-}
-
-/* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
-[data-paint='red-ghost-subtle'] {
-  --variant-bg-hover: var(--red-bg-hover);
-  --variant-bg-active: var(--red-bg-active);
-  --variant-bg-disabled: transparent;
-  --variant-fg: var(--red-fg-subtle);
-  --variant-fg-hover: var(--red-fg);
-  --variant-fg-active: var(--red-fg);
-}
-
-[data-paint='red-surface'] {
-  --variant-bg: var(--red-bg);
-  --variant-fg: var(--red-fg);
-  --variant-fg-subtle: var(--red-fg-subtle);
-  --variant-border: var(--red-border);
+  --tone-border: var(--red-border);
+  --tone-border-subtle: var(--red-border-subtle);
+  --tone-border-muted: var(--red-border-muted);
 }

@@ -14,16 +14,12 @@
   --mint-strong-bg-hover: var(--mint-10);
   --mint-strong-bg-disabled: color-mix(in oklab, var(--mint-9) 50%, transparent);
   --mint-strong-fg: var(--mint-contrast);
-  --mint-strong-fg-subtle: var(--mint-contrast);
-  --mint-strong-fg-muted: color-mix(in oklab, var(--mint-contrast) 50%, transparent);
+  --mint-strong-fg-disabled: color-mix(in oklab, var(--mint-contrast) 50%, transparent);
 
   --mint-subtle-bg: var(--mint-3);
   --mint-subtle-bg-hover: var(--mint-4);
   --mint-subtle-bg-active: var(--mint-5);
   --mint-subtle-bg-disabled: color-mix(in oklab, var(--mint-subtle-bg) 50%, transparent);
-  --mint-subtle-fg: var(--mint-11);
-  --mint-subtle-fg-subtle: var(--mint-11);
-  --mint-subtle-fg-muted: var(--mint-10);
 
   --mint-fg: var(--mint-11);
   --mint-fg-subtle: color-mix(in oklab, var(--mint-fg) 80%, transparent);
@@ -41,52 +37,31 @@
   --mint-border-muted: var(--mint-4);
 }
 
-/* Paint: every emphasis for mint reads only the roles above. Slots a variant does not declare follow paint.css. */
+/* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='mint-'] {
-  --variant-border-color: var(--mint-border);
-  --variant-border-color-hover: var(--mint-border-subtle);
-  --variant-border-color-disabled: var(--mint-border-muted);
-}
+  --tone-strong-bg: var(--mint-strong-bg);
+  --tone-strong-bg-hover: var(--mint-strong-bg-hover);
+  --tone-strong-bg-disabled: var(--mint-strong-bg-disabled);
+  --tone-strong-fg: var(--mint-strong-fg);
+  --tone-strong-fg-disabled: var(--mint-strong-fg-disabled);
 
-[data-paint='mint-solid'] {
-  --variant-bg: var(--mint-strong-bg);
-  --variant-bg-hover: var(--mint-strong-bg-hover);
-  --variant-bg-active: var(--mint-strong-bg);
-  --variant-bg-disabled: var(--mint-strong-bg-disabled);
-  --variant-fg: var(--mint-strong-fg);
-}
+  --tone-subtle-bg: var(--mint-subtle-bg);
+  --tone-subtle-bg-hover: var(--mint-subtle-bg-hover);
+  --tone-subtle-bg-active: var(--mint-subtle-bg-active);
+  --tone-subtle-bg-disabled: var(--mint-subtle-bg-disabled);
 
-[data-paint='mint-solid-subtle'] {
-  --variant-bg: var(--mint-subtle-bg);
-  --variant-bg-hover: var(--mint-subtle-bg-hover);
-  --variant-bg-active: var(--mint-subtle-bg-active);
-  --variant-bg-disabled: var(--mint-subtle-bg-disabled);
-  --variant-fg: var(--mint-subtle-fg);
-  --variant-fg-subtle: var(--mint-subtle-fg-subtle);
-  --variant-fg-muted: var(--mint-subtle-fg-muted);
-}
+  --tone-fg: var(--mint-fg);
+  --tone-fg-subtle: var(--mint-fg-subtle);
+  --tone-fg-muted: var(--mint-fg-muted);
+  --tone-bg: var(--mint-bg);
+  --tone-bg-secondary: var(--mint-bg-secondary);
+  --tone-bg-accent: var(--mint-bg-accent);
+  --tone-bg-muted: var(--mint-bg-muted);
+  --tone-bg-hover: var(--mint-bg-hover);
+  --tone-bg-active: var(--mint-bg-active);
+  --tone-bg-disabled: var(--mint-bg-disabled);
 
-/* ghost: plain with a background on hover and active. */
-[data-paint='mint-ghost'] {
-  --variant-bg-hover: var(--mint-bg-hover);
-  --variant-bg-active: var(--mint-bg-active);
-  --variant-bg-disabled: transparent;
-  --variant-fg: var(--mint-fg);
-}
-
-/* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
-[data-paint='mint-ghost-subtle'] {
-  --variant-bg-hover: var(--mint-bg-hover);
-  --variant-bg-active: var(--mint-bg-active);
-  --variant-bg-disabled: transparent;
-  --variant-fg: var(--mint-fg-subtle);
-  --variant-fg-hover: var(--mint-fg);
-  --variant-fg-active: var(--mint-fg);
-}
-
-[data-paint='mint-surface'] {
-  --variant-bg: var(--mint-bg);
-  --variant-fg: var(--mint-fg);
-  --variant-fg-subtle: var(--mint-fg-subtle);
-  --variant-border: var(--mint-border);
+  --tone-border: var(--mint-border);
+  --tone-border-subtle: var(--mint-border-subtle);
+  --tone-border-muted: var(--mint-border-muted);
 }

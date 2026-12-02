@@ -14,16 +14,12 @@
   --blue-strong-bg-hover: var(--blue-10);
   --blue-strong-bg-disabled: color-mix(in oklab, var(--blue-9) 50%, transparent);
   --blue-strong-fg: var(--blue-contrast);
-  --blue-strong-fg-subtle: var(--blue-contrast);
-  --blue-strong-fg-muted: color-mix(in oklab, var(--blue-contrast) 50%, transparent);
+  --blue-strong-fg-disabled: color-mix(in oklab, var(--blue-contrast) 50%, transparent);
 
   --blue-subtle-bg: var(--blue-3);
   --blue-subtle-bg-hover: var(--blue-4);
   --blue-subtle-bg-active: var(--blue-5);
   --blue-subtle-bg-disabled: color-mix(in oklab, var(--blue-subtle-bg) 50%, transparent);
-  --blue-subtle-fg: var(--blue-11);
-  --blue-subtle-fg-subtle: var(--blue-11);
-  --blue-subtle-fg-muted: var(--blue-10);
 
   --blue-fg: var(--blue-11);
   --blue-fg-subtle: color-mix(in oklab, var(--blue-fg) 80%, transparent);
@@ -41,52 +37,31 @@
   --blue-border-muted: var(--blue-4);
 }
 
-/* Paint: every emphasis for blue reads only the roles above. Slots a variant does not declare follow paint.css. */
+/* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='blue-'] {
-  --variant-border-color: var(--blue-border);
-  --variant-border-color-hover: var(--blue-border-subtle);
-  --variant-border-color-disabled: var(--blue-border-muted);
-}
+  --tone-strong-bg: var(--blue-strong-bg);
+  --tone-strong-bg-hover: var(--blue-strong-bg-hover);
+  --tone-strong-bg-disabled: var(--blue-strong-bg-disabled);
+  --tone-strong-fg: var(--blue-strong-fg);
+  --tone-strong-fg-disabled: var(--blue-strong-fg-disabled);
 
-[data-paint='blue-solid'] {
-  --variant-bg: var(--blue-strong-bg);
-  --variant-bg-hover: var(--blue-strong-bg-hover);
-  --variant-bg-active: var(--blue-strong-bg);
-  --variant-bg-disabled: var(--blue-strong-bg-disabled);
-  --variant-fg: var(--blue-strong-fg);
-}
+  --tone-subtle-bg: var(--blue-subtle-bg);
+  --tone-subtle-bg-hover: var(--blue-subtle-bg-hover);
+  --tone-subtle-bg-active: var(--blue-subtle-bg-active);
+  --tone-subtle-bg-disabled: var(--blue-subtle-bg-disabled);
 
-[data-paint='blue-solid-subtle'] {
-  --variant-bg: var(--blue-subtle-bg);
-  --variant-bg-hover: var(--blue-subtle-bg-hover);
-  --variant-bg-active: var(--blue-subtle-bg-active);
-  --variant-bg-disabled: var(--blue-subtle-bg-disabled);
-  --variant-fg: var(--blue-subtle-fg);
-  --variant-fg-subtle: var(--blue-subtle-fg-subtle);
-  --variant-fg-muted: var(--blue-subtle-fg-muted);
-}
+  --tone-fg: var(--blue-fg);
+  --tone-fg-subtle: var(--blue-fg-subtle);
+  --tone-fg-muted: var(--blue-fg-muted);
+  --tone-bg: var(--blue-bg);
+  --tone-bg-secondary: var(--blue-bg-secondary);
+  --tone-bg-accent: var(--blue-bg-accent);
+  --tone-bg-muted: var(--blue-bg-muted);
+  --tone-bg-hover: var(--blue-bg-hover);
+  --tone-bg-active: var(--blue-bg-active);
+  --tone-bg-disabled: var(--blue-bg-disabled);
 
-/* ghost: plain with a background on hover and active. */
-[data-paint='blue-ghost'] {
-  --variant-bg-hover: var(--blue-bg-hover);
-  --variant-bg-active: var(--blue-bg-active);
-  --variant-bg-disabled: transparent;
-  --variant-fg: var(--blue-fg);
-}
-
-/* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
-[data-paint='blue-ghost-subtle'] {
-  --variant-bg-hover: var(--blue-bg-hover);
-  --variant-bg-active: var(--blue-bg-active);
-  --variant-bg-disabled: transparent;
-  --variant-fg: var(--blue-fg-subtle);
-  --variant-fg-hover: var(--blue-fg);
-  --variant-fg-active: var(--blue-fg);
-}
-
-[data-paint='blue-surface'] {
-  --variant-bg: var(--blue-bg);
-  --variant-fg: var(--blue-fg);
-  --variant-fg-subtle: var(--blue-fg-subtle);
-  --variant-border: var(--blue-border);
+  --tone-border: var(--blue-border);
+  --tone-border-subtle: var(--blue-border-subtle);
+  --tone-border-muted: var(--blue-border-muted);
 }

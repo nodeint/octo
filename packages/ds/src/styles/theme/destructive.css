@@ -8,16 +8,12 @@
   --destructive-strong-bg-hover: var(--red-strong-bg-hover);
   --destructive-strong-bg-disabled: var(--red-strong-bg-disabled);
   --destructive-strong-fg: var(--red-strong-fg);
-  --destructive-strong-fg-subtle: var(--red-strong-fg-subtle);
-  --destructive-strong-fg-muted: var(--red-strong-fg-muted);
+  --destructive-strong-fg-disabled: var(--red-strong-fg-disabled);
 
   --destructive-subtle-bg: var(--red-subtle-bg);
   --destructive-subtle-bg-hover: var(--red-subtle-bg-hover);
   --destructive-subtle-bg-active: var(--red-subtle-bg-active);
   --destructive-subtle-bg-disabled: var(--red-subtle-bg-disabled);
-  --destructive-subtle-fg: var(--red-subtle-fg);
-  --destructive-subtle-fg-subtle: var(--red-subtle-fg-subtle);
-  --destructive-subtle-fg-muted: var(--red-subtle-fg-muted);
 
   --destructive-fg: var(--red-fg);
   --destructive-fg-subtle: var(--red-fg-subtle);
@@ -35,52 +31,31 @@
   --destructive-border-muted: var(--red-border-muted);
 }
 
-/* Paint: every emphasis for destructive reads only the roles above. Slots a variant does not declare follow paint.css. */
+/* Tone: the shared paint emphasis (paint.css) reads these slots, so a theme only maps its own roles onto them. */
 [data-paint^='destructive-'] {
-  --variant-border-color: var(--destructive-border);
-  --variant-border-color-hover: var(--destructive-border-subtle);
-  --variant-border-color-disabled: var(--destructive-border-muted);
-}
+  --tone-strong-bg: var(--destructive-strong-bg);
+  --tone-strong-bg-hover: var(--destructive-strong-bg-hover);
+  --tone-strong-bg-disabled: var(--destructive-strong-bg-disabled);
+  --tone-strong-fg: var(--destructive-strong-fg);
+  --tone-strong-fg-disabled: var(--destructive-strong-fg-disabled);
 
-[data-paint='destructive-solid'] {
-  --variant-bg: var(--destructive-strong-bg);
-  --variant-bg-hover: var(--destructive-strong-bg-hover);
-  --variant-bg-active: var(--destructive-strong-bg);
-  --variant-bg-disabled: var(--destructive-strong-bg-disabled);
-  --variant-fg: var(--destructive-strong-fg);
-}
+  --tone-subtle-bg: var(--destructive-subtle-bg);
+  --tone-subtle-bg-hover: var(--destructive-subtle-bg-hover);
+  --tone-subtle-bg-active: var(--destructive-subtle-bg-active);
+  --tone-subtle-bg-disabled: var(--destructive-subtle-bg-disabled);
 
-[data-paint='destructive-solid-subtle'] {
-  --variant-bg: var(--destructive-subtle-bg);
-  --variant-bg-hover: var(--destructive-subtle-bg-hover);
-  --variant-bg-active: var(--destructive-subtle-bg-active);
-  --variant-bg-disabled: var(--destructive-subtle-bg-disabled);
-  --variant-fg: var(--destructive-subtle-fg);
-  --variant-fg-subtle: var(--destructive-subtle-fg-subtle);
-  --variant-fg-muted: var(--destructive-subtle-fg-muted);
-}
+  --tone-fg: var(--destructive-fg);
+  --tone-fg-subtle: var(--destructive-fg-subtle);
+  --tone-fg-muted: var(--destructive-fg-muted);
+  --tone-bg: var(--destructive-bg);
+  --tone-bg-secondary: var(--destructive-bg-secondary);
+  --tone-bg-accent: var(--destructive-bg-accent);
+  --tone-bg-muted: var(--destructive-bg-muted);
+  --tone-bg-hover: var(--destructive-bg-hover);
+  --tone-bg-active: var(--destructive-bg-active);
+  --tone-bg-disabled: var(--destructive-bg-disabled);
 
-/* ghost: plain with a background on hover and active. */
-[data-paint='destructive-ghost'] {
-  --variant-bg-hover: var(--destructive-bg-hover);
-  --variant-bg-active: var(--destructive-bg-active);
-  --variant-bg-disabled: transparent;
-  --variant-fg: var(--destructive-fg);
-}
-
-/* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
-[data-paint='destructive-ghost-subtle'] {
-  --variant-bg-hover: var(--destructive-bg-hover);
-  --variant-bg-active: var(--destructive-bg-active);
-  --variant-bg-disabled: transparent;
-  --variant-fg: var(--destructive-fg-subtle);
-  --variant-fg-hover: var(--destructive-fg);
-  --variant-fg-active: var(--destructive-fg);
-}
-
-[data-paint='destructive-surface'] {
-  --variant-bg: var(--destructive-bg);
-  --variant-fg: var(--destructive-fg);
-  --variant-fg-subtle: var(--destructive-fg-subtle);
-  --variant-border: var(--destructive-border);
+  --tone-border: var(--destructive-border);
+  --tone-border-subtle: var(--destructive-border-subtle);
+  --tone-border-muted: var(--destructive-border-muted);
 }

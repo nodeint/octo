@@ -42,12 +42,12 @@
 
 .attachment[data-state='error'] .attachment .media {
   --media-background: var(--destructive-subtle-bg);
-  --media-fg: var(--destructive-subtle-fg);
+  --media-fg: var(--destructive-fg);
 }
 
 .attachment[data-state='error'] {
-  --row-description-color: var(--destructive-subtle-fg);
-  --row-meta-color: var(--destructive-subtle-fg);
+  --row-description-color: var(--destructive-fg);
+  --row-meta-color: var(--destructive-fg);
 }
 
 .attachment[data-orientation='vertical'] .attachment-actions {

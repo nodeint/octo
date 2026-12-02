@@ -75,7 +75,7 @@
 
   &[data-variant='destructive']:focus {
     background-color: var(--destructive-subtle-bg);
-    color: var(--destructive-subtle-fg);
+    color: var(--destructive-fg);
   }
 
   /* Glyph and shortcut follow the row colour, including the focused state. */

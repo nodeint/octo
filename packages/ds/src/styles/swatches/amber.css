@@ -14,20 +14,17 @@
   --amber-strong-bg-hover: var(--amber-10);
   --amber-strong-bg-disabled: color-mix(in oklab, var(--amber-9) 50%, transparent);
   --amber-strong-fg: var(--amber-contrast);
-  --amber-strong-fg-subtle: var(--amber-contrast);
-  --amber-strong-fg-muted: color-mix(in oklab, var(--amber-contrast) 50%, transparent);
+  --amber-strong-fg-disabled: color-mix(in oklab, var(--amber-contrast) 50%, transparent);
 
   --amber-subtle-bg: var(--amber-3);
   --amber-subtle-bg-hover: var(--amber-4);
   --amber-subtle-bg-active: var(--amber-5);
   --amber-subtle-bg-disabled: color-mix(in oklab, var(--amber-subtle-bg) 50%, transparent);
-  --amber-subtle-fg: var(--amber-11);
-  --amber-subtle-fg-subtle: var(--amber-11);
-  --amber-subtle-fg-muted: var(--amber-10);
 
   --amber-fg: var(--amber-11);
   --amber-fg-subtle: color-mix(in oklab, var(--amber-fg) 80%, transparent);
   --amber-fg-muted: color-mix(in oklab, var(--amber-fg) 60%, transparent);
+  
   --amber-bg: var(--amber-2);
   --amber-bg-secondary: var(--amber-3);
   --amber-bg-accent: var(--amber-4);
@@ -41,52 +38,31 @@
   --amber-border-muted: var(--amber-4);
 }
 
-/* Paint: every emphasis for amber reads only the roles above. Slots a variant does not declare follow paint.css. */
+/* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='amber-'] {
-  --variant-border-color: var(--amber-border);
-  --variant-border-color-hover: var(--amber-border-subtle);
-  --variant-border-color-disabled: var(--amber-border-muted);
-}
+  --tone-strong-bg: var(--amber-strong-bg);
+  --tone-strong-bg-hover: var(--amber-strong-bg-hover);
+  --tone-strong-bg-disabled: var(--amber-strong-bg-disabled);
+  --tone-strong-fg: var(--amber-strong-fg);
+  --tone-strong-fg-disabled: var(--amber-strong-fg-disabled);
 
-[data-paint='amber-solid'] {
-  --variant-bg: var(--amber-strong-bg);
-  --variant-bg-hover: var(--amber-strong-bg-hover);
-  --variant-bg-active: var(--amber-strong-bg);
-  --variant-bg-disabled: var(--amber-strong-bg-disabled);
-  --variant-fg: var(--amber-strong-fg);
-}
+  --tone-subtle-bg: var(--amber-subtle-bg);
+  --tone-subtle-bg-hover: var(--amber-subtle-bg-hover);
+  --tone-subtle-bg-active: var(--amber-subtle-bg-active);
+  --tone-subtle-bg-disabled: var(--amber-subtle-bg-disabled);
 
-[data-paint='amber-solid-subtle'] {
-  --variant-bg: var(--amber-subtle-bg);
-  --variant-bg-hover: var(--amber-subtle-bg-hover);
-  --variant-bg-active: var(--amber-subtle-bg-active);
-  --variant-bg-disabled: var(--amber-subtle-bg-disabled);
-  --variant-fg: var(--amber-subtle-fg);
-  --variant-fg-subtle: var(--amber-subtle-fg-subtle);
-  --variant-fg-muted: var(--amber-subtle-fg-muted);
-}
+  --tone-fg: var(--amber-fg);
+  --tone-fg-subtle: var(--amber-fg-subtle);
+  --tone-fg-muted: var(--amber-fg-muted);
+  --tone-bg: var(--amber-bg);
+  --tone-bg-secondary: var(--amber-bg-secondary);
+  --tone-bg-accent: var(--amber-bg-accent);
+  --tone-bg-muted: var(--amber-bg-muted);
+  --tone-bg-hover: var(--amber-bg-hover);
+  --tone-bg-active: var(--amber-bg-active);
+  --tone-bg-disabled: var(--amber-bg-disabled);
 
-/* ghost: plain with a background on hover and active. */
-[data-paint='amber-ghost'] {
-  --variant-bg-hover: var(--amber-bg-hover);
-  --variant-bg-active: var(--amber-bg-active);
-  --variant-bg-disabled: transparent;
-  --variant-fg: var(--amber-fg);
-}
-
-/* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
-[data-paint='amber-ghost-subtle'] {
-  --variant-bg-hover: var(--amber-bg-hover);
-  --variant-bg-active: var(--amber-bg-active);
-  --variant-bg-disabled: transparent;
-  --variant-fg: var(--amber-fg-subtle);
-  --variant-fg-hover: var(--amber-fg);
-  --variant-fg-active: var(--amber-fg);
-}
-
-[data-paint='amber-surface'] {
-  --variant-bg: var(--amber-bg);
-  --variant-fg: var(--amber-fg);
-  --variant-fg-subtle: var(--amber-fg-subtle);
-  --variant-border: var(--amber-border);
+  --tone-border: var(--amber-border);
+  --tone-border-subtle: var(--amber-border-subtle);
+  --tone-border-muted: var(--amber-border-muted);
 }

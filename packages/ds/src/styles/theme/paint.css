@@ -1,0 +1,55 @@
+/*
+ * Shared paint emphasis. A theme (primary, destructive, ...) maps its roles onto the --tone-* slots for
+ * [data-paint^='<theme>-'] in its own file; data-paint='<theme>-<emphasis>' then reads only --tone-* here.
+ * Emphasis: solid, solid-subtle, ghost, ghost-subtle, surface. Slots a variant does not declare follow base.css.
+ */
+[data-paint*='-'] {
+  --variant-border-color: var(--tone-border);
+  --variant-border-color-hover: var(--tone-border-subtle);
+  --variant-border-color-disabled: var(--tone-border-muted);
+
+  --variant-fg: var(--tone-fg);
+  --variant-fg-hover: var(--tone-fg);
+  --variant-fg-active: var(--tone-fg);
+  --variant-fg-disabled: var(--tone-fg-muted);
+}
+
+[data-paint$='-solid'] {
+  --variant-bg: var(--tone-strong-bg);
+  --variant-bg-hover: var(--tone-strong-bg-hover);
+  --variant-bg-active: var(--tone-strong-bg);
+  --variant-bg-disabled: var(--tone-strong-bg-disabled);
+  --variant-fg: var(--tone-strong-fg);
+  --variant-fg-hover: var(--tone-strong-fg);
+  --variant-fg-active: var(--tone-strong-fg);
+}
+
+[data-paint$='-solid-subtle'] {
+  --variant-bg: var(--tone-subtle-bg);
+  --variant-bg-hover: var(--tone-subtle-bg-hover);
+  --variant-bg-active: var(--tone-subtle-bg-active);
+  --variant-bg-disabled: var(--tone-subtle-bg-disabled);
+
+}
+
+/* ghost: plain with a background on hover and active. */
+[data-paint$='-ghost'] {
+  --variant-bg-hover: var(--tone-bg-hover);
+  --variant-bg-active: var(--tone-bg-active);
+  --variant-bg-disabled: transparent;
+}
+
+/* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
+[data-paint$='-ghost-subtle'] {
+  --variant-bg-hover: var(--tone-bg-hover);
+  --variant-bg-active: var(--tone-bg-active);
+  --variant-bg-disabled: transparent;
+  --variant-fg: var(--tone-fg-subtle);
+}
+
+[data-paint$='-surface'] {
+  --variant-bg: var(--tone-bg);
+  --variant-fg: var(--tone-fg);
+  --variant-fg-subtle: var(--tone-fg-subtle);
+  --variant-border: var(--tone-border);
+}

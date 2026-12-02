@@ -117,7 +117,7 @@
 }
 
 .field-label:has([data-checked]) {
-  border-color: var(--primary-subtle-fg);
+  border-color: var(--primary-fg);
   background-color: var(--primary-subtle-bg);
 }
 

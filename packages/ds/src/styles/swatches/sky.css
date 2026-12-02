@@ -14,16 +14,12 @@
   --sky-strong-bg-hover: var(--sky-10);
   --sky-strong-bg-disabled: color-mix(in oklab, var(--sky-9) 50%, transparent);
   --sky-strong-fg: var(--sky-contrast);
-  --sky-strong-fg-subtle: var(--sky-contrast);
-  --sky-strong-fg-muted: color-mix(in oklab, var(--sky-contrast) 50%, transparent);
+  --sky-strong-fg-disabled: color-mix(in oklab, var(--sky-contrast) 50%, transparent);
 
   --sky-subtle-bg: var(--sky-3);
   --sky-subtle-bg-hover: var(--sky-4);
   --sky-subtle-bg-active: var(--sky-5);
   --sky-subtle-bg-disabled: color-mix(in oklab, var(--sky-subtle-bg) 50%, transparent);
-  --sky-subtle-fg: var(--sky-11);
-  --sky-subtle-fg-subtle: var(--sky-11);
-  --sky-subtle-fg-muted: var(--sky-10);
 
   --sky-fg: var(--sky-11);
   --sky-fg-subtle: color-mix(in oklab, var(--sky-fg) 80%, transparent);
@@ -42,52 +38,31 @@
   --sky-border-muted: var(--sky-4);
 }
 
-/* Paint: every emphasis for sky reads only the roles above. Slots a variant does not declare follow paint.css. */
+/* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='sky-'] {
-  --variant-border-color: var(--sky-border);
-  --variant-border-color-hover: var(--sky-border-subtle);
-  --variant-border-color-disabled: var(--sky-border-muted);
-}
+  --tone-strong-bg: var(--sky-strong-bg);
+  --tone-strong-bg-hover: var(--sky-strong-bg-hover);
+  --tone-strong-bg-disabled: var(--sky-strong-bg-disabled);
+  --tone-strong-fg: var(--sky-strong-fg);
+  --tone-strong-fg-disabled: var(--sky-strong-fg-disabled);
 
-[data-paint='sky-solid'] {
-  --variant-bg: var(--sky-strong-bg);
-  --variant-bg-hover: var(--sky-strong-bg-hover);
-  --variant-bg-active: var(--sky-strong-bg);
-  --variant-bg-disabled: var(--sky-strong-bg-disabled);
-  --variant-fg: var(--sky-strong-fg);
-}
+  --tone-subtle-bg: var(--sky-subtle-bg);
+  --tone-subtle-bg-hover: var(--sky-subtle-bg-hover);
+  --tone-subtle-bg-active: var(--sky-subtle-bg-active);
+  --tone-subtle-bg-disabled: var(--sky-subtle-bg-disabled);
 
-[data-paint='sky-solid-subtle'] {
-  --variant-bg: var(--sky-subtle-bg);
-  --variant-bg-hover: var(--sky-subtle-bg-hover);
-  --variant-bg-active: var(--sky-subtle-bg-active);
-  --variant-bg-disabled: var(--sky-subtle-bg-disabled);
-  --variant-fg: var(--sky-subtle-fg);
-  --variant-fg-subtle: var(--sky-subtle-fg-subtle);
-  --variant-fg-muted: var(--sky-subtle-fg-muted);
-}
+  --tone-fg: var(--sky-fg);
+  --tone-fg-subtle: var(--sky-fg-subtle);
+  --tone-fg-muted: var(--sky-fg-muted);
+  --tone-bg: var(--sky-bg);
+  --tone-bg-secondary: var(--sky-bg-secondary);
+  --tone-bg-accent: var(--sky-bg-accent);
+  --tone-bg-muted: var(--sky-bg-muted);
+  --tone-bg-hover: var(--sky-bg-hover);
+  --tone-bg-active: var(--sky-bg-active);
+  --tone-bg-disabled: var(--sky-bg-disabled);
 
-/* ghost: plain with a background on hover and active. */
-[data-paint='sky-ghost'] {
-  --variant-bg-hover: var(--sky-bg-hover);
-  --variant-bg-active: var(--sky-bg-active);
-  --variant-bg-disabled: transparent;
-  --variant-fg: var(--sky-fg);
-}
-
-/* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
-[data-paint='sky-ghost-subtle'] {
-  --variant-bg-hover: var(--sky-bg-hover);
-  --variant-bg-active: var(--sky-bg-active);
-  --variant-bg-disabled: transparent;
-  --variant-fg: var(--sky-fg-subtle);
-  --variant-fg-hover: var(--sky-fg);
-  --variant-fg-active: var(--sky-fg);
-}
-
-[data-paint='sky-surface'] {
-  --variant-bg: var(--sky-bg);
-  --variant-fg: var(--sky-fg);
-  --variant-fg-subtle: var(--sky-fg-subtle);
-  --variant-border: var(--sky-border);
+  --tone-border: var(--sky-border);
+  --tone-border-subtle: var(--sky-border-subtle);
+  --tone-border-muted: var(--sky-border-muted);
 }

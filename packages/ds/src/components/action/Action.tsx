@@ -18,6 +18,11 @@ type ActionProps = useRender.ComponentProps<'button'> & SurfacePaint & {
   shape?: ActionShape;
   /** The flex item sizing of the action inside a flex container. */
   flex?: FlexItem;
+  /**
+   * Draws the border in the paint's border color. Without it the action follows its preset
+   * (`variant="outline"` draws it); `false` removes the border a preset draws.
+   */
+  bordered?: boolean;
 };
 
 /**
@@ -38,6 +43,7 @@ function Action({
   size = 'md',
   shape = 'default',
   flex,
+  bordered,
   className,
   render,
   ...props
@@ -52,7 +58,7 @@ function Action({
     state: {
       'slot': 'action',
       'paint': paintName(paint),
-      'bordered': paint.bordered || undefined,
+      'bordered': (bordered ?? paint.bordered) || undefined,
       'action-size': size,
       'shape': shape,
       'flex': flex,
