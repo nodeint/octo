@@ -30,7 +30,7 @@
   font-size: var(--role-body-size);
   line-height: var(--role-body-leading);
   font-weight: var(--role-body-weight);
-  box-shadow: 0 0 0 var(--border-width-thin) var(--base-surface-border);
+  box-shadow: 0 0 0 var(--border-width-thin) var(--base-border);
 }
 
 .bubble-content:is(button, a) {
@@ -57,12 +57,12 @@
 }
 
 .bubble[data-variant='secondary'] > .bubble-content {
-  background-color: var(--secondary);
+  background-color: var(--base-bg-secondary);
   color: var(--variant-fg);
 }
 
 .bubble[data-variant='muted'] > .bubble-content {
-  background-color: var(--muted);
+  background-color: var(--base-bg-muted);
   color: var(--variant-fg);
 }
 
@@ -74,7 +74,7 @@
 .bubble[data-variant='outline'] > .bubble-content {
   background-color: var(--card);
   color: var(--variant-fg);
-  box-shadow: 0 0 0 var(--border-width-thin) var(--border);
+  box-shadow: 0 0 0 var(--border-width-thin) var(--base-border);
 }
 
 .bubble[data-variant='ghost'] > .bubble-content {

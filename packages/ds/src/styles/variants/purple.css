@@ -27,41 +27,41 @@
 
 /* ghost: plain with a background on hover and active. */
 [data-paint='purple-ghost'] {
-  --variant-bg-hover: var(--purple-plain-bg-hover);
-  --variant-bg-active: var(--purple-plain-bg-active);
-  --variant-bg-disabled: var(--purple-plain-bg-disabled);
-  --variant-fg: var(--purple-plain-fg);
-  --variant-fg-disabled: var(--purple-plain-fg-muted);
+  --variant-bg-hover: var(--purple-bg-hover);
+  --variant-bg-active: var(--purple-bg-active);
+  --variant-bg-disabled: var(--purple-bg-disabled);
+  --variant-fg: var(--purple-fg);
+  --variant-fg-disabled: var(--purple-fg-muted);
 }
 
 /* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
 [data-paint='purple-ghost-subtle'] {
-  --variant-bg-hover: var(--purple-plain-bg-hover);
-  --variant-bg-active: var(--purple-plain-bg-active);
-  --variant-bg-disabled: var(--purple-plain-bg-disabled);
-  --variant-fg: var(--purple-plain-fg-subtle);
-  --variant-fg-hover: var(--purple-plain-fg);
-  --variant-fg-active: var(--purple-plain-fg);
+  --variant-bg-hover: var(--purple-bg-hover);
+  --variant-bg-active: var(--purple-bg-active);
+  --variant-bg-disabled: var(--purple-bg-disabled);
+  --variant-fg: var(--purple-fg-subtle);
+  --variant-fg-hover: var(--purple-fg);
+  --variant-fg-active: var(--purple-fg);
 }
 
 /* ghost-muted: ghost with muted text at rest; hover and active read as ghost. */
 [data-paint='purple-ghost-muted'] {
-  --variant-bg-hover: var(--purple-plain-bg-hover);
-  --variant-bg-active: var(--purple-plain-bg-active);
-  --variant-bg-disabled: var(--purple-plain-bg-disabled);
-  --variant-fg: var(--purple-plain-fg-muted);
-  --variant-fg-hover: var(--purple-plain-fg);
-  --variant-fg-active: var(--purple-plain-fg);
+  --variant-bg-hover: var(--purple-bg-hover);
+  --variant-bg-active: var(--purple-bg-active);
+  --variant-bg-disabled: var(--purple-bg-disabled);
+  --variant-fg: var(--purple-fg-muted);
+  --variant-fg-hover: var(--purple-fg);
+  --variant-fg-active: var(--purple-fg);
 }
 
 [data-paint='purple-surface'] {
-  --variant-bg: var(--purple-surface-bg);
-  --variant-fg: var(--purple-surface-fg);
-  --variant-border: var(--purple-surface-border);
+  --variant-bg: var(--purple-bg-secondary);
+  --variant-fg: var(--purple-fg);
+  --variant-border: var(--purple-border);
 }
 
 [data-paint='purple-surface-subtle'] {
-  --variant-bg: var(--purple-surface-bg-accent);
-  --variant-fg: var(--purple-surface-fg-accent);
-  --variant-border: var(--purple-surface-border-accent);
+  --variant-bg: var(--purple-bg-accent);
+  --variant-fg: var(--purple-fg-subtle);
+  --variant-border: var(--purple-border-subtle);
 }

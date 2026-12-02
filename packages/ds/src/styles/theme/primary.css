@@ -19,20 +19,17 @@
   --primary-subtle-fg-subtle: var(--teal-subtle-fg-subtle);
   --primary-subtle-fg-muted: var(--teal-subtle-fg-muted);
 
-  --primary-plain-fg: var(--teal-plain-fg);
-  --primary-plain-fg-subtle: var(--teal-plain-fg-subtle);
-  --primary-plain-fg-muted: var(--teal-plain-fg-muted);
-  --primary-plain-bg: var(--teal-plain-bg);
-  --primary-plain-bg-hover: var(--teal-plain-bg-hover);
-  --primary-plain-bg-active: var(--teal-plain-bg-active);
-  --primary-plain-bg-disabled: var(--teal-plain-bg-disabled);
+  --primary-fg: var(--teal-fg);
+  --primary-fg-subtle: var(--teal-fg-subtle);
+  --primary-fg-muted: var(--teal-fg-muted);
+  --primary-bg: var(--teal-bg);
+  --primary-bg-secondary: var(--teal-bg-secondary);
+  --primary-bg-accent: var(--teal-bg-accent);
+  --primary-bg-muted: var(--teal-bg-muted);
+  --primary-bg-hover: var(--teal-bg-hover);
+  --primary-bg-active: var(--teal-bg-active);
+  --primary-bg-disabled: var(--teal-bg-disabled);
 
-  --primary-surface-bg: var(--teal-surface-bg);
-  --primary-surface-bg-accent: var(--teal-surface-bg-accent);
-  --primary-surface-fg: var(--teal-surface-fg);
-  --primary-surface-fg-accent: var(--teal-surface-fg-accent);
-  --primary-surface-border: var(--teal-surface-border);
-  --primary-surface-border-accent: var(--teal-surface-border-accent);
 
   --primary-border: var(--teal-border);
   --primary-border-subtle: var(--teal-border-subtle);

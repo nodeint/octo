@@ -27,41 +27,41 @@
 
 /* ghost: plain with a background on hover and active. */
 [data-paint='indigo-ghost'] {
-  --variant-bg-hover: var(--indigo-plain-bg-hover);
-  --variant-bg-active: var(--indigo-plain-bg-active);
-  --variant-bg-disabled: var(--indigo-plain-bg-disabled);
-  --variant-fg: var(--indigo-plain-fg);
-  --variant-fg-disabled: var(--indigo-plain-fg-muted);
+  --variant-bg-hover: var(--indigo-bg-hover);
+  --variant-bg-active: var(--indigo-bg-active);
+  --variant-bg-disabled: var(--indigo-bg-disabled);
+  --variant-fg: var(--indigo-fg);
+  --variant-fg-disabled: var(--indigo-fg-muted);
 }
 
 /* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
 [data-paint='indigo-ghost-subtle'] {
-  --variant-bg-hover: var(--indigo-plain-bg-hover);
-  --variant-bg-active: var(--indigo-plain-bg-active);
-  --variant-bg-disabled: var(--indigo-plain-bg-disabled);
-  --variant-fg: var(--indigo-plain-fg-subtle);
-  --variant-fg-hover: var(--indigo-plain-fg);
-  --variant-fg-active: var(--indigo-plain-fg);
+  --variant-bg-hover: var(--indigo-bg-hover);
+  --variant-bg-active: var(--indigo-bg-active);
+  --variant-bg-disabled: var(--indigo-bg-disabled);
+  --variant-fg: var(--indigo-fg-subtle);
+  --variant-fg-hover: var(--indigo-fg);
+  --variant-fg-active: var(--indigo-fg);
 }
 
 /* ghost-muted: ghost with muted text at rest; hover and active read as ghost. */
 [data-paint='indigo-ghost-muted'] {
-  --variant-bg-hover: var(--indigo-plain-bg-hover);
-  --variant-bg-active: var(--indigo-plain-bg-active);
-  --variant-bg-disabled: var(--indigo-plain-bg-disabled);
-  --variant-fg: var(--indigo-plain-fg-muted);
-  --variant-fg-hover: var(--indigo-plain-fg);
-  --variant-fg-active: var(--indigo-plain-fg);
+  --variant-bg-hover: var(--indigo-bg-hover);
+  --variant-bg-active: var(--indigo-bg-active);
+  --variant-bg-disabled: var(--indigo-bg-disabled);
+  --variant-fg: var(--indigo-fg-muted);
+  --variant-fg-hover: var(--indigo-fg);
+  --variant-fg-active: var(--indigo-fg);
 }
 
 [data-paint='indigo-surface'] {
-  --variant-bg: var(--indigo-surface-bg);
-  --variant-fg: var(--indigo-surface-fg);
-  --variant-border: var(--indigo-surface-border);
+  --variant-bg: var(--indigo-bg-secondary);
+  --variant-fg: var(--indigo-fg);
+  --variant-border: var(--indigo-border);
 }
 
 [data-paint='indigo-surface-subtle'] {
-  --variant-bg: var(--indigo-surface-bg-accent);
-  --variant-fg: var(--indigo-surface-fg-accent);
-  --variant-border: var(--indigo-surface-border-accent);
+  --variant-bg: var(--indigo-bg-accent);
+  --variant-fg: var(--indigo-fg-subtle);
+  --variant-border: var(--indigo-border-subtle);
 }

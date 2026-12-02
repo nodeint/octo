@@ -27,41 +27,41 @@
 
 /* ghost: plain with a background on hover and active. */
 [data-paint='gray-ghost'] {
-  --variant-bg-hover: var(--gray-plain-bg-hover);
-  --variant-bg-active: var(--gray-plain-bg-active);
-  --variant-bg-disabled: var(--gray-plain-bg-disabled);
-  --variant-fg: var(--gray-plain-fg);
-  --variant-fg-disabled: var(--gray-plain-fg-muted);
+  --variant-bg-hover: var(--gray-bg-hover);
+  --variant-bg-active: var(--gray-bg-active);
+  --variant-bg-disabled: var(--gray-bg-disabled);
+  --variant-fg: var(--gray-fg);
+  --variant-fg-disabled: var(--gray-fg-muted);
 }
 
 /* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
 [data-paint='gray-ghost-subtle'] {
-  --variant-bg-hover: var(--gray-plain-bg-hover);
-  --variant-bg-active: var(--gray-plain-bg-active);
-  --variant-bg-disabled: var(--gray-plain-bg-disabled);
-  --variant-fg: var(--gray-plain-fg-subtle);
-  --variant-fg-hover: var(--gray-plain-fg);
-  --variant-fg-active: var(--gray-plain-fg);
+  --variant-bg-hover: var(--gray-bg-hover);
+  --variant-bg-active: var(--gray-bg-active);
+  --variant-bg-disabled: var(--gray-bg-disabled);
+  --variant-fg: var(--gray-fg-subtle);
+  --variant-fg-hover: var(--gray-fg);
+  --variant-fg-active: var(--gray-fg);
 }
 
 /* ghost-muted: ghost with muted text at rest; hover and active read as ghost. */
 [data-paint='gray-ghost-muted'] {
-  --variant-bg-hover: var(--gray-plain-bg-hover);
-  --variant-bg-active: var(--gray-plain-bg-active);
-  --variant-bg-disabled: var(--gray-plain-bg-disabled);
-  --variant-fg: var(--gray-plain-fg-muted);
-  --variant-fg-hover: var(--gray-plain-fg);
-  --variant-fg-active: var(--gray-plain-fg);
+  --variant-bg-hover: var(--gray-bg-hover);
+  --variant-bg-active: var(--gray-bg-active);
+  --variant-bg-disabled: var(--gray-bg-disabled);
+  --variant-fg: var(--gray-fg-muted);
+  --variant-fg-hover: var(--gray-fg);
+  --variant-fg-active: var(--gray-fg);
 }
 
 [data-paint='gray-surface'] {
-  --variant-bg: var(--gray-surface-bg);
-  --variant-fg: var(--gray-surface-fg);
-  --variant-border: var(--gray-surface-border);
+  --variant-bg: var(--gray-bg-secondary);
+  --variant-fg: var(--gray-fg);
+  --variant-border: var(--gray-border);
 }
 
 [data-paint='gray-surface-subtle'] {
-  --variant-bg: var(--gray-surface-bg-accent);
-  --variant-fg: var(--gray-surface-fg-accent);
-  --variant-border: var(--gray-surface-border-accent);
+  --variant-bg: var(--gray-bg-accent);
+  --variant-fg: var(--gray-fg-subtle);
+  --variant-border: var(--gray-border-subtle);
 }

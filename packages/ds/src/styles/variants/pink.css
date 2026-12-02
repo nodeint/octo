@@ -27,41 +27,41 @@
 
 /* ghost: plain with a background on hover and active. */
 [data-paint='pink-ghost'] {
-  --variant-bg-hover: var(--pink-plain-bg-hover);
-  --variant-bg-active: var(--pink-plain-bg-active);
-  --variant-bg-disabled: var(--pink-plain-bg-disabled);
-  --variant-fg: var(--pink-plain-fg);
-  --variant-fg-disabled: var(--pink-plain-fg-muted);
+  --variant-bg-hover: var(--pink-bg-hover);
+  --variant-bg-active: var(--pink-bg-active);
+  --variant-bg-disabled: var(--pink-bg-disabled);
+  --variant-fg: var(--pink-fg);
+  --variant-fg-disabled: var(--pink-fg-muted);
 }
 
 /* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
 [data-paint='pink-ghost-subtle'] {
-  --variant-bg-hover: var(--pink-plain-bg-hover);
-  --variant-bg-active: var(--pink-plain-bg-active);
-  --variant-bg-disabled: var(--pink-plain-bg-disabled);
-  --variant-fg: var(--pink-plain-fg-subtle);
-  --variant-fg-hover: var(--pink-plain-fg);
-  --variant-fg-active: var(--pink-plain-fg);
+  --variant-bg-hover: var(--pink-bg-hover);
+  --variant-bg-active: var(--pink-bg-active);
+  --variant-bg-disabled: var(--pink-bg-disabled);
+  --variant-fg: var(--pink-fg-subtle);
+  --variant-fg-hover: var(--pink-fg);
+  --variant-fg-active: var(--pink-fg);
 }
 
 /* ghost-muted: ghost with muted text at rest; hover and active read as ghost. */
 [data-paint='pink-ghost-muted'] {
-  --variant-bg-hover: var(--pink-plain-bg-hover);
-  --variant-bg-active: var(--pink-plain-bg-active);
-  --variant-bg-disabled: var(--pink-plain-bg-disabled);
-  --variant-fg: var(--pink-plain-fg-muted);
-  --variant-fg-hover: var(--pink-plain-fg);
-  --variant-fg-active: var(--pink-plain-fg);
+  --variant-bg-hover: var(--pink-bg-hover);
+  --variant-bg-active: var(--pink-bg-active);
+  --variant-bg-disabled: var(--pink-bg-disabled);
+  --variant-fg: var(--pink-fg-muted);
+  --variant-fg-hover: var(--pink-fg);
+  --variant-fg-active: var(--pink-fg);
 }
 
 [data-paint='pink-surface'] {
-  --variant-bg: var(--pink-surface-bg);
-  --variant-fg: var(--pink-surface-fg);
-  --variant-border: var(--pink-surface-border);
+  --variant-bg: var(--pink-bg-secondary);
+  --variant-fg: var(--pink-fg);
+  --variant-border: var(--pink-border);
 }
 
 [data-paint='pink-surface-subtle'] {
-  --variant-bg: var(--pink-surface-bg-accent);
-  --variant-fg: var(--pink-surface-fg-accent);
-  --variant-border: var(--pink-surface-border-accent);
+  --variant-bg: var(--pink-bg-accent);
+  --variant-fg: var(--pink-fg-subtle);
+  --variant-border: var(--pink-border-subtle);
 }

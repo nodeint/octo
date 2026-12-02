@@ -34,8 +34,8 @@
   --switch-thumb-inset: var(--space-xxs); /* 2 */
   --switch-radius: var(--radius-round);
   --switch-thumb-radius: var(--radius-round);
-  --switch-thumb-checked-background: var(--background);
-  --switch-thumb-unchecked-background: var(--background);
+  --switch-thumb-checked-background: var(--base-bg);
+  --switch-thumb-unchecked-background: var(--base-bg);
 
   /* Radio: the box and the dot inside a selected radio */
   --radio-size: 1rem;
@@ -48,7 +48,7 @@
   --checkbox-size: 1.25rem;
   --checkbox-radius: var(--radius-xs);
   --checkbox-background: transparent;
-  --checkbox-checked-disabled-background: var(--disabled);
+  --checkbox-checked-disabled-background: var(--base-bg-disabled);
 
   /* Slider: track thickness, thumb size, and corner radii */
   --slider-thumb-size: 1rem;
@@ -68,7 +68,7 @@
   --scrollbar-size: 0.625rem;
   --scrollbar-inset: 1px; /* gap between the thumb and the track edge */
   --scrollbar-thumb-radius: var(--radius-round);
-  --scrollbar-thumb: var(--border);
+  --scrollbar-thumb: var(--base-border);
 
   /* Tooltip: its own padding (not a floating step) and the arrow */
   --tooltip-pad-y: var(--inset-xs);
@@ -85,7 +85,7 @@
   --tab-indicator-thickness: var(--space-xxs); /* 2 */
   --tab-indicator-offset: -0.3125rem;
   --tab-trigger-shrink: var(--border-width-thin); /* 1, the tab's own border */
-  --tab-active-background: var(--background);
+  --tab-active-background: var(--base-bg);
   --tab-active-border-color: transparent;
   --tab-active-focus-border-color: var(--state-focus-border);
   --tab-line-active-border-color: transparent;
@@ -100,16 +100,16 @@
   --attachment-vertical-content-width: var(--box-w-xs); /* a theme can widen the content case */
 
   /* Field: the paint of a text field (input, textarea, select and combobox trigger); read by field-control.css */
-  --field-bg: var(--background);
+  --field-bg: var(--base-bg);
   --field-bg-hover: var(--card);
   --field-bg-focus: var(--card);
-  --field-bg-disabled: var(--disabled);
+  --field-bg-disabled: var(--base-bg-disabled);
   --field-fg: currentcolor;
   --field-fg-hover: currentcolor;
   --field-fg-disabled: var(--variant-fg-muted);
   --field-fg-placeholder: var(--placeholder);
-  --field-border: var(--border);
-  --field-border-disabled: var(--disabled-border);
+  --field-border: var(--base-border);
+  --field-border-disabled: var(--base-border-muted);
   --field-border-focus: var(--state-focus-border);
   --field-border-invalid: var(--state-invalid-border);
   --field-shadow-focus: var(--state-focus-shadow);
@@ -126,23 +126,23 @@
   --switch-thumb-unchecked-background: var(--variant-fg);
 
   /* Radio */
-  --radio-background: var(--muted);
+  --radio-background: var(--base-bg-muted);
 
   /* Checkbox */
-  --checkbox-background: var(--muted);
+  --checkbox-background: var(--base-bg-muted);
   --checkbox-checked-disabled-background: var(--primary-strong-bg);
 
   /* Field */
-  --field-bg-hover: var(--secondary);
-  --field-bg-focus: var(--secondary);
+  --field-bg-hover: var(--base-bg-secondary);
+  --field-bg-focus: var(--base-bg-secondary);
 
   /* Avatar */
   --avatar-blend-mode: lighten;
 
   /* Tab */
-  --tab-active-background: var(--muted);
-  --tab-active-border-color: var(--border);
-  --tab-active-focus-border-color: var(--border);
+  --tab-active-background: var(--base-bg-muted);
+  --tab-active-border-color: var(--base-border);
+  --tab-active-focus-border-color: var(--base-border);
   --tab-line-active-border-color: transparent;
   --tab-line-active-focus-border-color: transparent;
 }

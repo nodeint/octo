@@ -10,15 +10,15 @@
   --placeholder: color-mix(in oklab, currentColor 50%, transparent);
 
   --variant-ring: var(--state-focus-border);
-  --variant-fg: var(--base-plain-fg);
-  --variant-fg-subtle: var(--base-plain-fg-subtle);
-  --variant-fg-muted: var(--base-plain-fg-muted);
+  --variant-fg: var(--base-fg);
+  --variant-fg-subtle: var(--base-fg-subtle);
+  --variant-fg-muted: var(--base-fg-muted);
 }
 
 *,
 ::before,
 ::after {
-  border-color: var(--border);
+  border-color: var(--base-border);
   outline-color: color-mix(in oklab, var(--ring) 50%, transparent);
 }
 
@@ -27,7 +27,7 @@ html {
 }
 
 body {
-  background-color: var(--background);
+  background-color: var(--base-bg);
   color: var(--variant-fg);
   font-size: var(--role-body-size);
   line-height: var(--role-body-leading);

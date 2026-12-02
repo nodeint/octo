@@ -116,7 +116,7 @@
   align-items: center;
   gap: var(--group-action-gap);
   padding-inline: var(--group-action-px);
-  border: var(--border-width-thin) solid var(--group-action-border, var(--border));
+  border: var(--border-width-thin) solid var(--group-action-border, var(--base-border));
   border-radius: var(--group-action-radius, var(--radius-action-md));
   font-size: var(--role-label-size);
   line-height: var(--role-label-leading);
@@ -134,7 +134,7 @@
 .button-group-separator {
   position: relative;
   align-self: stretch;
-  background-color: var(--border);
+  background-color: var(--base-border);
 }
 
 .button-group-separator[data-orientation='horizontal'] {

@@ -28,12 +28,12 @@
   &:disabled {
     pointer-events: none;
     color: var(--variant-fg-muted);
-    border-color: var(--choice-control-border-disabled, var(--disabled-border));
+    border-color: var(--choice-control-border-disabled, var(--base-border-muted));
   }
 
   &[data-disabled] {
     pointer-events: none;
-    border-color: var(--choice-control-border-disabled, var(--disabled-border));
+    border-color: var(--choice-control-border-disabled, var(--base-border-muted));
     color: var(--variant-fg-muted);
   }
 

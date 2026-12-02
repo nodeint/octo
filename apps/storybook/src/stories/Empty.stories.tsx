@@ -81,7 +81,7 @@ export const Demo: Story = {
 
 export const Outline: Story = {
   render: () => (
-    <div style={{ border: '1px dashed var(--border, currentColor)', borderRadius: '0.75rem' }}>
+    <div style={{ border: '1px dashed var(--base-border, currentColor)', borderRadius: '0.75rem' }}>
       <Empty variant="plain">
         <Media size="md">
           <Icon name="cloud" />

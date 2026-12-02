@@ -1,7 +1,7 @@
 .separator {
   --separator-thickness: var(--border-width-thin);
   --separator-style: solid;
-  --separator-color: var(--base-surface-border);
+  --separator-color: var(--base-border);
 
   flex-shrink: 0;
   margin: 0;

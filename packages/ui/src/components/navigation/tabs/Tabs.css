@@ -22,7 +22,7 @@
 }
 
 .tabs-list[data-variant='default'] {
-  background-color: var(--muted);
+  background-color: var(--base-bg-muted);
 }
 
 .tabs-list[data-variant='line'] {

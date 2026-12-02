@@ -7,7 +7,7 @@
 }
 
 [data-slot='tooltip-content'] .kbd {
-  --chip-bg: color-mix(in srgb, var(--background) 15%, transparent);
+  --chip-bg: color-mix(in srgb, var(--base-bg) 15%, transparent);
   --chip-fg: inherit;
 }
 

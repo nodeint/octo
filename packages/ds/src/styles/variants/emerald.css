@@ -27,41 +27,41 @@
 
 /* ghost: plain with a background on hover and active. */
 [data-paint='emerald-ghost'] {
-  --variant-bg-hover: var(--emerald-plain-bg-hover);
-  --variant-bg-active: var(--emerald-plain-bg-active);
-  --variant-bg-disabled: var(--emerald-plain-bg-disabled);
-  --variant-fg: var(--emerald-plain-fg);
-  --variant-fg-disabled: var(--emerald-plain-fg-muted);
+  --variant-bg-hover: var(--emerald-bg-hover);
+  --variant-bg-active: var(--emerald-bg-active);
+  --variant-bg-disabled: var(--emerald-bg-disabled);
+  --variant-fg: var(--emerald-fg);
+  --variant-fg-disabled: var(--emerald-fg-muted);
 }
 
 /* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
 [data-paint='emerald-ghost-subtle'] {
-  --variant-bg-hover: var(--emerald-plain-bg-hover);
-  --variant-bg-active: var(--emerald-plain-bg-active);
-  --variant-bg-disabled: var(--emerald-plain-bg-disabled);
-  --variant-fg: var(--emerald-plain-fg-subtle);
-  --variant-fg-hover: var(--emerald-plain-fg);
-  --variant-fg-active: var(--emerald-plain-fg);
+  --variant-bg-hover: var(--emerald-bg-hover);
+  --variant-bg-active: var(--emerald-bg-active);
+  --variant-bg-disabled: var(--emerald-bg-disabled);
+  --variant-fg: var(--emerald-fg-subtle);
+  --variant-fg-hover: var(--emerald-fg);
+  --variant-fg-active: var(--emerald-fg);
 }
 
 /* ghost-muted: ghost with muted text at rest; hover and active read as ghost. */
 [data-paint='emerald-ghost-muted'] {
-  --variant-bg-hover: var(--emerald-plain-bg-hover);
-  --variant-bg-active: var(--emerald-plain-bg-active);
-  --variant-bg-disabled: var(--emerald-plain-bg-disabled);
-  --variant-fg: var(--emerald-plain-fg-muted);
-  --variant-fg-hover: var(--emerald-plain-fg);
-  --variant-fg-active: var(--emerald-plain-fg);
+  --variant-bg-hover: var(--emerald-bg-hover);
+  --variant-bg-active: var(--emerald-bg-active);
+  --variant-bg-disabled: var(--emerald-bg-disabled);
+  --variant-fg: var(--emerald-fg-muted);
+  --variant-fg-hover: var(--emerald-fg);
+  --variant-fg-active: var(--emerald-fg);
 }
 
 [data-paint='emerald-surface'] {
-  --variant-bg: var(--emerald-surface-bg);
-  --variant-fg: var(--emerald-surface-fg);
-  --variant-border: var(--emerald-surface-border);
+  --variant-bg: var(--emerald-bg-secondary);
+  --variant-fg: var(--emerald-fg);
+  --variant-border: var(--emerald-border);
 }
 
 [data-paint='emerald-surface-subtle'] {
-  --variant-bg: var(--emerald-surface-bg-accent);
-  --variant-fg: var(--emerald-surface-fg-accent);
-  --variant-border: var(--emerald-surface-border-accent);
+  --variant-bg: var(--emerald-bg-accent);
+  --variant-fg: var(--emerald-fg-subtle);
+  --variant-border: var(--emerald-border-subtle);
 }

@@ -27,41 +27,41 @@
 
 /* ghost: plain with a background on hover and active. */
 [data-paint='lime-ghost'] {
-  --variant-bg-hover: var(--lime-plain-bg-hover);
-  --variant-bg-active: var(--lime-plain-bg-active);
-  --variant-bg-disabled: var(--lime-plain-bg-disabled);
-  --variant-fg: var(--lime-plain-fg);
-  --variant-fg-disabled: var(--lime-plain-fg-muted);
+  --variant-bg-hover: var(--lime-bg-hover);
+  --variant-bg-active: var(--lime-bg-active);
+  --variant-bg-disabled: var(--lime-bg-disabled);
+  --variant-fg: var(--lime-fg);
+  --variant-fg-disabled: var(--lime-fg-muted);
 }
 
 /* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
 [data-paint='lime-ghost-subtle'] {
-  --variant-bg-hover: var(--lime-plain-bg-hover);
-  --variant-bg-active: var(--lime-plain-bg-active);
-  --variant-bg-disabled: var(--lime-plain-bg-disabled);
-  --variant-fg: var(--lime-plain-fg-subtle);
-  --variant-fg-hover: var(--lime-plain-fg);
-  --variant-fg-active: var(--lime-plain-fg);
+  --variant-bg-hover: var(--lime-bg-hover);
+  --variant-bg-active: var(--lime-bg-active);
+  --variant-bg-disabled: var(--lime-bg-disabled);
+  --variant-fg: var(--lime-fg-subtle);
+  --variant-fg-hover: var(--lime-fg);
+  --variant-fg-active: var(--lime-fg);
 }
 
 /* ghost-muted: ghost with muted text at rest; hover and active read as ghost. */
 [data-paint='lime-ghost-muted'] {
-  --variant-bg-hover: var(--lime-plain-bg-hover);
-  --variant-bg-active: var(--lime-plain-bg-active);
-  --variant-bg-disabled: var(--lime-plain-bg-disabled);
-  --variant-fg: var(--lime-plain-fg-muted);
-  --variant-fg-hover: var(--lime-plain-fg);
-  --variant-fg-active: var(--lime-plain-fg);
+  --variant-bg-hover: var(--lime-bg-hover);
+  --variant-bg-active: var(--lime-bg-active);
+  --variant-bg-disabled: var(--lime-bg-disabled);
+  --variant-fg: var(--lime-fg-muted);
+  --variant-fg-hover: var(--lime-fg);
+  --variant-fg-active: var(--lime-fg);
 }
 
 [data-paint='lime-surface'] {
-  --variant-bg: var(--lime-surface-bg);
-  --variant-fg: var(--lime-surface-fg);
-  --variant-border: var(--lime-surface-border);
+  --variant-bg: var(--lime-bg-secondary);
+  --variant-fg: var(--lime-fg);
+  --variant-border: var(--lime-border);
 }
 
 [data-paint='lime-surface-subtle'] {
-  --variant-bg: var(--lime-surface-bg-accent);
-  --variant-fg: var(--lime-surface-fg-accent);
-  --variant-border: var(--lime-surface-border-accent);
+  --variant-bg: var(--lime-bg-accent);
+  --variant-fg: var(--lime-fg-subtle);
+  --variant-border: var(--lime-border-subtle);
 }

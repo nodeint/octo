@@ -76,15 +76,15 @@
    * the group zeroes them for its fields above.
    */
   &[data-group-variant='outline'] {
-    --input-group-divider: var(--border);
+    --input-group-divider: var(--base-border);
     --input-group-bg: transparent;
-    --input-group-border: var(--border);
+    --input-group-border: var(--base-border);
     --input-group-bg-disabled: transparent;
-    --input-group-border-disabled: var(--border);
+    --input-group-border-disabled: var(--base-border);
   }
 
   &[data-group-variant='ghost'] {
-    --input-group-divider: var(--border);
+    --input-group-divider: var(--base-border);
     --input-group-bg: transparent;
     --input-group-border: transparent;
     --input-group-bg-disabled: transparent;
@@ -93,16 +93,16 @@
 
   /* field: paints like a standalone Input or Select (styles/recipes/field-control.css), so a group sits level with them. */
   &[data-group-variant='field'] {
-    --input-group-divider: var(--border);
+    --input-group-divider: var(--base-border);
     --input-group-bg: var(--field-bg);
-    --input-group-border: var(--border);
-    --input-group-bg-disabled: var(--disabled);
-    --input-group-border-disabled: var(--disabled-border);
+    --input-group-border: var(--base-border);
+    --input-group-bg-disabled: var(--base-bg-disabled);
+    --input-group-border-disabled: var(--base-border-muted);
     --group-field-fg: currentcolor;
     --group-field-fg-hover: currentcolor;
-    --group-field-border-hover: var(--border);
+    --group-field-border-hover: var(--base-border);
     --group-field-fg-active: currentcolor;
-    --group-field-border-active: var(--border);
+    --group-field-border-active: var(--base-border);
     --group-field-bg-active: var(--field-bg);
 
     /* Hover and focus fill, as a bare Input has them. The focus border and halo come from state-ring-group. Focus comes last and wins. */

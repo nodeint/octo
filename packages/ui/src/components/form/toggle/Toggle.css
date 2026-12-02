@@ -1,7 +1,7 @@
-/* A pressed bordered toggle fills with accent. Button outline keeps --muted for its own selected state. */
+/* A pressed bordered toggle fills with accent. Button outline keeps --base-bg-muted for its own selected state. */
 .toggle[data-paint='base-ghost'][data-bordered][aria-pressed='true'],
 .toggle[data-paint='base-ghost'][data-bordered][data-pressed] {
-  background-color: var(--accent);
+  background-color: var(--base-bg-accent);
 }
 
 /* sizes: group-only hooks and row height; the border, padding and gap live in styles/recipes/action.css */

@@ -27,41 +27,41 @@
 
 /* ghost: plain with a background on hover and active. */
 [data-paint='base-ghost'] {
-  --variant-bg-hover: var(--base-plain-bg-hover);
-  --variant-bg-active: var(--base-plain-bg-active);
-  --variant-bg-disabled: var(--base-plain-bg-disabled);
-  --variant-fg: var(--base-plain-fg);
-  --variant-fg-disabled: var(--base-plain-fg-muted);
+  --variant-bg-hover: var(--base-bg-hover);
+  --variant-bg-active: var(--base-bg-active);
+  --variant-bg-disabled: var(--base-bg-disabled);
+  --variant-fg: var(--base-fg);
+  --variant-fg-disabled: var(--base-fg-muted);
 }
 
 /* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
 [data-paint='base-ghost-subtle'] {
-  --variant-bg-hover: var(--base-plain-bg-hover);
-  --variant-bg-active: var(--base-plain-bg-active);
-  --variant-bg-disabled: var(--base-plain-bg-disabled);
-  --variant-fg: var(--base-plain-fg-subtle);
-  --variant-fg-hover: var(--base-plain-fg);
-  --variant-fg-active: var(--base-plain-fg);
+  --variant-bg-hover: var(--base-bg-hover);
+  --variant-bg-active: var(--base-bg-active);
+  --variant-bg-disabled: var(--base-bg-disabled);
+  --variant-fg: var(--base-fg-subtle);
+  --variant-fg-hover: var(--base-fg);
+  --variant-fg-active: var(--base-fg);
 }
 
 /* ghost-muted: ghost with muted text at rest; hover and active read as ghost. */
 [data-paint='base-ghost-muted'] {
-  --variant-bg-hover: var(--base-plain-bg-hover);
-  --variant-bg-active: var(--base-plain-bg-active);
-  --variant-bg-disabled: var(--base-plain-bg-disabled);
-  --variant-fg: var(--base-plain-fg-muted);
-  --variant-fg-hover: var(--base-plain-fg);
-  --variant-fg-active: var(--base-plain-fg);
+  --variant-bg-hover: var(--base-bg-hover);
+  --variant-bg-active: var(--base-bg-active);
+  --variant-bg-disabled: var(--base-bg-disabled);
+  --variant-fg: var(--base-fg-muted);
+  --variant-fg-hover: var(--base-fg);
+  --variant-fg-active: var(--base-fg);
 }
 
 [data-paint='base-surface'] {
-  --variant-bg: var(--base-surface-bg);
-  --variant-fg: var(--base-surface-fg);
-  --variant-border: var(--base-surface-border);
+  --variant-bg: var(--base-bg-secondary);
+  --variant-fg: var(--base-fg);
+  --variant-border: var(--base-border);
 }
 
 [data-paint='base-surface-subtle'] {
-  --variant-bg: var(--base-surface-bg-accent);
-  --variant-fg: var(--base-surface-fg-accent);
-  --variant-border: var(--base-surface-border-accent);
+  --variant-bg: var(--base-bg-accent);
+  --variant-fg: var(--base-fg-subtle);
+  --variant-border: var(--base-border-subtle);
 }

@@ -21,7 +21,7 @@
   user-select: none;
 
   &:is(:hover, :focus, [data-highlighted]) {
-    background-color: var(--accent);
+    background-color: var(--base-bg-accent);
     color: var(--variant-fg);
   }
 
@@ -53,7 +53,7 @@
 
 .menu-sub-trigger {
   &:is([data-popup-open], [data-open]) {
-    background-color: var(--accent);
+    background-color: var(--base-bg-accent);
     color: var(--variant-fg);
   }
 }
@@ -131,7 +131,7 @@
   flex-shrink: 0;
   height: 1px;
   margin-inline: calc(var(--floating-inset) * -1);
-  background-color: var(--border);
+  background-color: var(--base-border);
 
   /* Bleeds to the menu edges by default; `inset` keeps it inside the menu padding. */
   &[data-inset] {

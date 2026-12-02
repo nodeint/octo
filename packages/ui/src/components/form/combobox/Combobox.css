@@ -19,8 +19,8 @@
   /* width 100% (input-group) plus the side margin would overflow the popup; auto fills what the margin leaves. */
   width: auto;
   height: var(--control-height-md);
-  border-color: var(--border);
-  background-color: var(--muted);
+  border-color: var(--base-border);
+  background-color: var(--base-bg-muted);
   box-shadow: none;
 }
 

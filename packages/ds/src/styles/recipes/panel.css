@@ -79,11 +79,11 @@
   }
 
   &[data-panel-footer-bordered] {
-    border-top: var(--border-width-thin) solid var(--base-surface-border);
+    border-top: var(--border-width-thin) solid var(--base-border);
   }
 
   &[data-panel-footer-filled] {
-    background-color: var(--muted);
+    background-color: var(--base-bg-muted);
   }
 }
 
@@ -96,11 +96,11 @@
   }
 
   &[data-panel-header-bordered] {
-    border-bottom: var(--border-width-thin) solid var(--base-surface-border);
+    border-bottom: var(--border-width-thin) solid var(--base-border);
   }
 
   &[data-panel-header-filled] {
-    background-color: var(--muted);
+    background-color: var(--base-bg-muted);
   }
 }
 

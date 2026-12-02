@@ -108,7 +108,7 @@
 
 .toolbar-separator {
   flex-shrink: 0;
-  background-color: var(--border);
+  background-color: var(--base-border);
 
   /* Perpendicular to the toolbar axis; Base UI sets the orientation. It stretches across the rail, which has no inset. */
   &[data-orientation='vertical'] {

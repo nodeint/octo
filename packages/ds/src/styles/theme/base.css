@@ -22,51 +22,9 @@
   --base-900: var(--gray-900);
   --base-950: var(--gray-950);
   --base-1000: var(--gray-1000);
-  --base-strong-bg: var(--gray-strong-bg);
-  --base-strong-fg: var(--gray-strong-fg);
-  --base-strong-fg-subtle: var(--gray-strong-fg-subtle);
-  --base-strong-fg-muted: var(--gray-strong-fg-muted);
-  --base-strong-bg-hover: var(--gray-strong-bg-hover);
-  --base-strong-bg-disabled: var(--gray-strong-bg-disabled);
-  --base-subtle-bg: var(--gray-subtle-bg);
-  --base-subtle-fg: var(--gray-subtle-fg);
-  --base-subtle-fg-subtle: var(--gray-subtle-fg-subtle);
-  --base-subtle-fg-muted: var(--gray-subtle-fg-muted);
-  --base-subtle-bg-active: var(--gray-subtle-bg-active);
-  --base-subtle-bg-hover: var(--gray-subtle-bg-hover);
-  --base-subtle-bg-disabled: var(--gray-subtle-bg-disabled);
-  --base-plain-fg: var(--gray-plain-fg);
-  --base-plain-fg-subtle: var(--gray-plain-fg-subtle);
-  --base-plain-fg-muted: var(--gray-plain-fg-muted);
-  --base-plain-bg: var(--gray-plain-bg);
-  --base-plain-bg-hover: var(--gray-plain-bg-hover);
-  --base-plain-bg-active: var(--gray-plain-bg-active);
-  --base-plain-bg-disabled: var(--gray-plain-bg-disabled);
-  
-  --base-surface-bg: var(--gray-surface-bg);
-  --base-surface-bg-accent: var(--gray-surface-bg-accent);
-  --base-surface-fg: var(--gray-surface-fg);
-  --base-surface-fg-accent: var(--gray-surface-fg-accent);
-  --base-surface-border: var(--gray-surface-border);
-  --base-surface-border-accent: var(--gray-surface-border-accent);
-  
-  --base-border: var(--gray-border);
-  --base-border-subtle: var(--gray-border-subtle);
-  --base-border-muted: var(--gray-border-muted);
-
-  --background: var(--base-50);
-  --secondary: var(--base-100);
-  --accent: var(--base-200);
-  --muted: var(--base-300);
-
-  --disabled: var(--base-300);
-  --disabled-border: var(--base-400);
-
-  --overlay: oklch(0 0 0 / 10%);
-
-  --border: var(--base-300);
 }
 
+:root,
 .dark {
   --base-strong-bg: var(--gray-strong-bg);
   --base-strong-fg: var(--gray-strong-fg);
@@ -81,32 +39,19 @@
   --base-subtle-bg-active: var(--gray-subtle-bg-active);
   --base-subtle-bg-hover: var(--gray-subtle-bg-hover);
   --base-subtle-bg-disabled: var(--gray-subtle-bg-disabled);
-  --base-plain-fg: var(--gray-plain-fg);
-  --base-plain-fg-subtle: var(--gray-plain-fg-subtle);
-  --base-plain-fg-muted: var(--gray-plain-fg-muted);
-  --base-plain-bg: var(--gray-plain-bg);
-  --base-plain-bg-hover: var(--gray-plain-bg-hover);
-  --base-plain-bg-active: var(--gray-plain-bg-active);
-  --base-plain-bg-disabled: var(--gray-plain-bg-disabled);
-  --base-surface-bg: var(--gray-surface-bg);
-  --base-surface-bg-accent: var(--gray-surface-bg-accent);
-  --base-surface-fg: var(--gray-surface-fg);
-  --base-surface-fg-accent: var(--gray-surface-fg-accent);
-  --base-surface-border: var(--gray-surface-border);
-  --base-surface-border-accent: var(--gray-surface-border-accent);
+  --base-fg: var(--gray-fg);
+  --base-fg-subtle: var(--gray-fg-subtle);
+  --base-fg-muted: var(--gray-fg-muted);
+  --base-bg: var(--gray-bg);
+  --base-bg-secondary: var(--gray-bg-secondary);
+  --base-bg-accent: var(--gray-bg-accent);
+  --base-bg-muted: var(--gray-bg-muted);
+  --base-bg-hover: var(--gray-bg-hover);
+  --base-bg-active: var(--gray-bg-active);
+  --base-bg-disabled: var(--gray-bg-disabled);
+  
+  
   --base-border: var(--gray-border);
   --base-border-subtle: var(--gray-border-subtle);
   --base-border-muted: var(--gray-border-muted);
-
-  --background: var(--base-950);
-
-
-  --secondary: var(--base-800);
-  --muted: var(--base-800);
-  --accent: var(--base-600);
-
-  --disabled: var(--base-800);
-  --disabled-border: var(--base-700);
-
-  --border: var(--base-500);
 }

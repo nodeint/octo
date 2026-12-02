@@ -27,41 +27,41 @@
 
 /* ghost: plain with a background on hover and active. */
 [data-paint='cyan-ghost'] {
-  --variant-bg-hover: var(--cyan-plain-bg-hover);
-  --variant-bg-active: var(--cyan-plain-bg-active);
-  --variant-bg-disabled: var(--cyan-plain-bg-disabled);
-  --variant-fg: var(--cyan-plain-fg);
-  --variant-fg-disabled: var(--cyan-plain-fg-muted);
+  --variant-bg-hover: var(--cyan-bg-hover);
+  --variant-bg-active: var(--cyan-bg-active);
+  --variant-bg-disabled: var(--cyan-bg-disabled);
+  --variant-fg: var(--cyan-fg);
+  --variant-fg-disabled: var(--cyan-fg-muted);
 }
 
 /* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
 [data-paint='cyan-ghost-subtle'] {
-  --variant-bg-hover: var(--cyan-plain-bg-hover);
-  --variant-bg-active: var(--cyan-plain-bg-active);
-  --variant-bg-disabled: var(--cyan-plain-bg-disabled);
-  --variant-fg: var(--cyan-plain-fg-subtle);
-  --variant-fg-hover: var(--cyan-plain-fg);
-  --variant-fg-active: var(--cyan-plain-fg);
+  --variant-bg-hover: var(--cyan-bg-hover);
+  --variant-bg-active: var(--cyan-bg-active);
+  --variant-bg-disabled: var(--cyan-bg-disabled);
+  --variant-fg: var(--cyan-fg-subtle);
+  --variant-fg-hover: var(--cyan-fg);
+  --variant-fg-active: var(--cyan-fg);
 }
 
 /* ghost-muted: ghost with muted text at rest; hover and active read as ghost. */
 [data-paint='cyan-ghost-muted'] {
-  --variant-bg-hover: var(--cyan-plain-bg-hover);
-  --variant-bg-active: var(--cyan-plain-bg-active);
-  --variant-bg-disabled: var(--cyan-plain-bg-disabled);
-  --variant-fg: var(--cyan-plain-fg-muted);
-  --variant-fg-hover: var(--cyan-plain-fg);
-  --variant-fg-active: var(--cyan-plain-fg);
+  --variant-bg-hover: var(--cyan-bg-hover);
+  --variant-bg-active: var(--cyan-bg-active);
+  --variant-bg-disabled: var(--cyan-bg-disabled);
+  --variant-fg: var(--cyan-fg-muted);
+  --variant-fg-hover: var(--cyan-fg);
+  --variant-fg-active: var(--cyan-fg);
 }
 
 [data-paint='cyan-surface'] {
-  --variant-bg: var(--cyan-surface-bg);
-  --variant-fg: var(--cyan-surface-fg);
-  --variant-border: var(--cyan-surface-border);
+  --variant-bg: var(--cyan-bg-secondary);
+  --variant-fg: var(--cyan-fg);
+  --variant-border: var(--cyan-border);
 }
 
 [data-paint='cyan-surface-subtle'] {
-  --variant-bg: var(--cyan-surface-bg-accent);
-  --variant-fg: var(--cyan-surface-fg-accent);
-  --variant-border: var(--cyan-surface-border-accent);
+  --variant-bg: var(--cyan-bg-accent);
+  --variant-fg: var(--cyan-fg-subtle);
+  --variant-border: var(--cyan-border-subtle);
 }

@@ -42,13 +42,13 @@
   margin: 0;
   margin-inline-start: var(--field-gap);
   padding-inline: var(--space-xs);
-  border: 1px solid var(--base-surface-border-accent);
+  border: 1px solid var(--base-border-subtle);
   border-radius: max(0px, calc(var(--group-field-radius, var(--field-radius)) - var(--border-width-thin) - var(--file-inset)));
-  background-color: var(--base-surface-bg-accent);
+  background-color: var(--base-bg-secondary);
   font-size: var(--role-label-sm-size);
   line-height: var(--role-label-sm-leading);
   font-weight: var(--role-label-sm-weight);
-  color: var(--base-surface-fg-accent);
+  color: var(--base-fg-subtle);
 }
 
 .input:hover:not(:disabled)::file-selector-button {

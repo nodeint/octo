@@ -380,10 +380,10 @@
 /*
  * bordered: the only way a box draws a border. It is a real border, so it takes layout space (box-sizing is border-box,
  * so the box keeps its size): `all` borders every edge, a side borders that one edge. A paint colors it with its border
- * color; unpainted, the color falls back to --border.
+ * color; unpainted, the color falls back to --base-border.
  */
 [data-box-bordered] {
-  --box-border-color: var(--border);
+  --box-border-color: var(--base-border);
   border: 0 var(--box-border-type, solid) var(--box-border-color);
 
   &[data-paint] {

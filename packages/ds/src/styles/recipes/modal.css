@@ -45,7 +45,7 @@
 .modal-content {
   background-color: var(--modal-background, var(--dialog));
   color: var(--variant-fg);
-  box-shadow: var(--modal-shadow, 0 0 0 var(--border-width-thin) var(--base-surface-border));
+  box-shadow: var(--modal-shadow, 0 0 0 var(--border-width-thin) var(--base-border));
   outline: none;
 }
 
@@ -170,12 +170,12 @@
 
   &[data-side='top'] {
     --modal-side-offscreen-y: -100%;
-    border-bottom: var(--border-width-thin) solid var(--border);
+    border-bottom: var(--border-width-thin) solid var(--base-border);
   }
 
   &[data-side='bottom'] {
     --modal-side-offscreen-y: 100%;
-    border-top: var(--border-width-thin) solid var(--border);
+    border-top: var(--border-width-thin) solid var(--base-border);
   }
 
   &[data-side='left'],
@@ -186,12 +186,12 @@
 
   &[data-side='left'] {
     --modal-side-offscreen-x: -100%;
-    border-right: var(--border-width-thin) solid var(--border);
+    border-right: var(--border-width-thin) solid var(--base-border);
   }
 
   &[data-side='right'] {
     --modal-side-offscreen-x: 100%;
-    border-left: var(--border-width-thin) solid var(--border);
+    border-left: var(--border-width-thin) solid var(--base-border);
   }
 
   @media (min-width: 40rem) {

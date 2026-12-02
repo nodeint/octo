@@ -27,41 +27,41 @@
 
 /* ghost: plain with a background on hover and active. */
 [data-paint='fuchsia-ghost'] {
-  --variant-bg-hover: var(--fuchsia-plain-bg-hover);
-  --variant-bg-active: var(--fuchsia-plain-bg-active);
-  --variant-bg-disabled: var(--fuchsia-plain-bg-disabled);
-  --variant-fg: var(--fuchsia-plain-fg);
-  --variant-fg-disabled: var(--fuchsia-plain-fg-muted);
+  --variant-bg-hover: var(--fuchsia-bg-hover);
+  --variant-bg-active: var(--fuchsia-bg-active);
+  --variant-bg-disabled: var(--fuchsia-bg-disabled);
+  --variant-fg: var(--fuchsia-fg);
+  --variant-fg-disabled: var(--fuchsia-fg-muted);
 }
 
 /* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
 [data-paint='fuchsia-ghost-subtle'] {
-  --variant-bg-hover: var(--fuchsia-plain-bg-hover);
-  --variant-bg-active: var(--fuchsia-plain-bg-active);
-  --variant-bg-disabled: var(--fuchsia-plain-bg-disabled);
-  --variant-fg: var(--fuchsia-plain-fg-subtle);
-  --variant-fg-hover: var(--fuchsia-plain-fg);
-  --variant-fg-active: var(--fuchsia-plain-fg);
+  --variant-bg-hover: var(--fuchsia-bg-hover);
+  --variant-bg-active: var(--fuchsia-bg-active);
+  --variant-bg-disabled: var(--fuchsia-bg-disabled);
+  --variant-fg: var(--fuchsia-fg-subtle);
+  --variant-fg-hover: var(--fuchsia-fg);
+  --variant-fg-active: var(--fuchsia-fg);
 }
 
 /* ghost-muted: ghost with muted text at rest; hover and active read as ghost. */
 [data-paint='fuchsia-ghost-muted'] {
-  --variant-bg-hover: var(--fuchsia-plain-bg-hover);
-  --variant-bg-active: var(--fuchsia-plain-bg-active);
-  --variant-bg-disabled: var(--fuchsia-plain-bg-disabled);
-  --variant-fg: var(--fuchsia-plain-fg-muted);
-  --variant-fg-hover: var(--fuchsia-plain-fg);
-  --variant-fg-active: var(--fuchsia-plain-fg);
+  --variant-bg-hover: var(--fuchsia-bg-hover);
+  --variant-bg-active: var(--fuchsia-bg-active);
+  --variant-bg-disabled: var(--fuchsia-bg-disabled);
+  --variant-fg: var(--fuchsia-fg-muted);
+  --variant-fg-hover: var(--fuchsia-fg);
+  --variant-fg-active: var(--fuchsia-fg);
 }
 
 [data-paint='fuchsia-surface'] {
-  --variant-bg: var(--fuchsia-surface-bg);
-  --variant-fg: var(--fuchsia-surface-fg);
-  --variant-border: var(--fuchsia-surface-border);
+  --variant-bg: var(--fuchsia-bg-secondary);
+  --variant-fg: var(--fuchsia-fg);
+  --variant-border: var(--fuchsia-border);
 }
 
 [data-paint='fuchsia-surface-subtle'] {
-  --variant-bg: var(--fuchsia-surface-bg-accent);
-  --variant-fg: var(--fuchsia-surface-fg-accent);
-  --variant-border: var(--fuchsia-surface-border-accent);
+  --variant-bg: var(--fuchsia-bg-accent);
+  --variant-fg: var(--fuchsia-fg-subtle);
+  --variant-border: var(--fuchsia-border-subtle);
 }

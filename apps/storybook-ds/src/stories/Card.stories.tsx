@@ -60,7 +60,7 @@ function FavoriteAction(): React.JSX.Element {
   );
 }
 
-const COVER = 'linear-gradient(135deg, var(--primary-strong-bg) 0%, var(--muted) 100%)';
+const COVER = 'linear-gradient(135deg, var(--primary-strong-bg) 0%, var(--base-bg-muted) 100%)';
 
 export const Demo: Story = {
   parameters: { docs: { description: { story: 'A sign-in card with a header action, content and a footer, with a control for its size.' } } },

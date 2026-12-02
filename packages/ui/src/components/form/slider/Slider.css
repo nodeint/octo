@@ -26,7 +26,7 @@
   width: 100%;
   height: var(--slider-track-height);
   border-radius: var(--slider-track-radius);
-  background-color: var(--muted);
+  background-color: var(--base-bg-muted);
 }
 
 .slider-indicator {
@@ -45,7 +45,7 @@
   transition-duration: var(--default-transition-duration);
   transition-timing-function: var(--default-transition-timing-function);
   border-radius: var(--slider-thumb-radius);
-  background-color: var(--background);
+  background-color: var(--base-bg);
 }
 
 /* Focus lands on the range input nested in the thumb div, so the thumb itself is never :focus-visible. */

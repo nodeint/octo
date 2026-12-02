@@ -14,7 +14,7 @@
 }
 
 .switch[data-unchecked] {
-  background-color: var(--border);
+  background-color: var(--base-border);
 }
 
 /* Track and thumb come from the switch part tokens, not the control height. */
@@ -32,7 +32,7 @@
   pointer-events: none;
   display: block;
   border-radius: var(--switch-thumb-radius);
-  background-color: var(--background);
+  background-color: var(--base-bg);
   transition-property: transform, translate;
   transition-duration: var(--default-transition-duration);
   transition-timing-function: var(--default-transition-timing-function);

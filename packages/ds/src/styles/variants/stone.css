@@ -27,41 +27,41 @@
 
 /* ghost: plain with a background on hover and active. */
 [data-paint='stone-ghost'] {
-  --variant-bg-hover: var(--stone-plain-bg-hover);
-  --variant-bg-active: var(--stone-plain-bg-active);
-  --variant-bg-disabled: var(--stone-plain-bg-disabled);
-  --variant-fg: var(--stone-plain-fg);
-  --variant-fg-disabled: var(--stone-plain-fg-muted);
+  --variant-bg-hover: var(--stone-bg-hover);
+  --variant-bg-active: var(--stone-bg-active);
+  --variant-bg-disabled: var(--stone-bg-disabled);
+  --variant-fg: var(--stone-fg);
+  --variant-fg-disabled: var(--stone-fg-muted);
 }
 
 /* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
 [data-paint='stone-ghost-subtle'] {
-  --variant-bg-hover: var(--stone-plain-bg-hover);
-  --variant-bg-active: var(--stone-plain-bg-active);
-  --variant-bg-disabled: var(--stone-plain-bg-disabled);
-  --variant-fg: var(--stone-plain-fg-subtle);
-  --variant-fg-hover: var(--stone-plain-fg);
-  --variant-fg-active: var(--stone-plain-fg);
+  --variant-bg-hover: var(--stone-bg-hover);
+  --variant-bg-active: var(--stone-bg-active);
+  --variant-bg-disabled: var(--stone-bg-disabled);
+  --variant-fg: var(--stone-fg-subtle);
+  --variant-fg-hover: var(--stone-fg);
+  --variant-fg-active: var(--stone-fg);
 }
 
 /* ghost-muted: ghost with muted text at rest; hover and active read as ghost. */
 [data-paint='stone-ghost-muted'] {
-  --variant-bg-hover: var(--stone-plain-bg-hover);
-  --variant-bg-active: var(--stone-plain-bg-active);
-  --variant-bg-disabled: var(--stone-plain-bg-disabled);
-  --variant-fg: var(--stone-plain-fg-muted);
-  --variant-fg-hover: var(--stone-plain-fg);
-  --variant-fg-active: var(--stone-plain-fg);
+  --variant-bg-hover: var(--stone-bg-hover);
+  --variant-bg-active: var(--stone-bg-active);
+  --variant-bg-disabled: var(--stone-bg-disabled);
+  --variant-fg: var(--stone-fg-muted);
+  --variant-fg-hover: var(--stone-fg);
+  --variant-fg-active: var(--stone-fg);
 }
 
 [data-paint='stone-surface'] {
-  --variant-bg: var(--stone-surface-bg);
-  --variant-fg: var(--stone-surface-fg);
-  --variant-border: var(--stone-surface-border);
+  --variant-bg: var(--stone-bg-secondary);
+  --variant-fg: var(--stone-fg);
+  --variant-border: var(--stone-border);
 }
 
 [data-paint='stone-surface-subtle'] {
-  --variant-bg: var(--stone-surface-bg-accent);
-  --variant-fg: var(--stone-surface-fg-accent);
-  --variant-border: var(--stone-surface-border-accent);
+  --variant-bg: var(--stone-bg-accent);
+  --variant-fg: var(--stone-fg-subtle);
+  --variant-border: var(--stone-border-subtle);
 }

@@ -7,7 +7,7 @@
   padding: var(--stack-inset);
   text-align: center;
   text-wrap: balance;
-  border: var(--border-width-thin) dashed var(--border);
+  border: var(--border-width-thin) dashed var(--base-border);
   border-radius: var(--stack-radius);
 }
 

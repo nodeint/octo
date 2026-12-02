@@ -13,7 +13,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  border: var(--border-width-thin) solid var(--border);
+  border: var(--border-width-thin) solid var(--base-border);
   border-radius: var(--avatar-radius);
   mix-blend-mode: var(--avatar-blend-mode);
 }
@@ -43,7 +43,7 @@
   width: 100%;
   height: 100%;
   border-radius: var(--avatar-radius);
-  background-color: var(--muted);
+  background-color: var(--base-bg-muted);
   font-size: var(--role-description-size);
   line-height: var(--role-description-leading);
   color: var(--variant-fg-subtle);
@@ -65,7 +65,7 @@
   border-radius: var(--avatar-badge-radius);
   background-color: var(--primary-strong-bg);
   color: var(--primary-strong-fg);
-  box-shadow: 0 0 0 var(--border-width-thick) var(--background);
+  box-shadow: 0 0 0 var(--border-width-thick) var(--base-bg);
   user-select: none;
 }
 
@@ -99,7 +99,7 @@
 }
 
 .avatar-group .avatar {
-  box-shadow: 0 0 0 var(--border-width-thick) var(--background);
+  box-shadow: 0 0 0 var(--border-width-thick) var(--base-bg);
 }
 
 .avatar-group-count {
@@ -111,11 +111,11 @@
   width: var(--control-height-md);
   height: var(--control-height-md);
   border-radius: var(--avatar-count-radius);
-  background-color: var(--muted);
+  background-color: var(--base-bg-muted);
   font-size: var(--role-description-size);
   line-height: var(--role-description-leading);
   color: var(--variant-fg-subtle);
-  box-shadow: 0 0 0 var(--border-width-thick) var(--background);
+  box-shadow: 0 0 0 var(--border-width-thick) var(--base-bg);
 }
 
 .avatar-group-count > svg {

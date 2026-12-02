@@ -8,7 +8,7 @@
   height: var(--checkbox-size);
   border-width: var(--border-width-thin);
   border-style: solid;
-  --choice-control-border: var(--border);
+  --choice-control-border: var(--base-border);
   border-radius: var(--checkbox-radius);
   background-color: var(--checkbox-background);
 }
@@ -30,7 +30,7 @@
 }
 
 .checkbox:disabled {
-  background-color: var(--disabled);
+  background-color: var(--base-bg-disabled);
 }
 
 /* A checked, disabled box keeps the checked paint in dark and the disabled paint in light. */

@@ -63,7 +63,7 @@ type Story = StoryObj<typeof meta>;
 /** A panel paints nothing itself; the surface and border come from the box axes, as a card sets them. */
 const SURFACE = { 'data-box-surface': 'card', 'data-box-bordered': 'all' };
 
-const COVER = 'linear-gradient(135deg, var(--primary-strong-bg) 0%, var(--muted) 100%)';
+const COVER = 'linear-gradient(135deg, var(--primary-strong-bg) 0%, var(--base-bg-muted) 100%)';
 
 function Cover({ ratio = '16 / 9' }: { ratio?: string }): React.JSX.Element {
   return <div style={{ aspectRatio: ratio, background: COVER }} />;
@@ -128,7 +128,7 @@ function TransitionPanel({ transition, ...args }: React.ComponentProps<typeof Pa
       {...args}
       transition={transition}
       data-testid={`transition-${String(transition)}`}
-      style={{ boxShadow: raised ? '0 0.5rem 1rem rgb(0 0 0 / 0.2)' : 'none', backgroundColor: raised ? 'var(--muted)' : undefined }}
+      style={{ boxShadow: raised ? '0 0.5rem 1rem rgb(0 0 0 / 0.2)' : 'none', backgroundColor: raised ? 'var(--base-bg-muted)' : undefined }}
     >
       <PanelBody>
         <Action size="sm" variant="outline" aria-pressed={raised} onClick={() => setRaised((value) => !value)}>
