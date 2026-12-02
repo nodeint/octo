@@ -431,6 +431,10 @@
 }
 
 [data-box-gap] {
+  &[data-box-gap='0'] {
+    gap: 0;
+  }
+
   &[data-box-gap='xxs'] {
     gap: var(--gap-xxs);
   }

@@ -12,6 +12,7 @@ export * from './components/input/Input';
 export * from './components/label/Label';
 export * from './components/media/Media';
 export * from './components/panel/Panel';
+export * from './components/radio-group/RadioGroup';
 export * from './components/scroll-area/ScrollArea';
 export * from './components/separator/Separator';
 export * from './components/stack/Stack';

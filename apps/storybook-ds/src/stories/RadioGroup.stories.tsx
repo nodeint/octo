@@ -2,18 +2,18 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   Field,
+  FieldChoiceCard,
   FieldContent,
   FieldDescription,
   FieldLabel,
   FieldLegend,
   FieldSet,
+  FieldSetDescription,
   FieldTitle,
   Label,
   RadioGroup,
   RadioGroupItem,
-} from '@workspace/ui';
-
-import { storyWidthDecorator } from '../story-width';
+} from '@workspace/ds/components';
 
 const DENSITIES = [
   { value: 'default', label: 'Default', description: 'Standard spacing for most use cases.' },
@@ -46,7 +46,7 @@ const RTL_DENSITIES = [
 ] as const;
 
 const meta = {
-  title: 'Form/RadioGroup',
+  title: 'Components/RadioGroup',
   component: RadioGroup,
   tags: ['autodocs'],
   argTypes: {
@@ -55,7 +55,6 @@ const meta = {
     readOnly: { control: 'boolean' },
   },
   parameters: { storyWidth: 'md' },
-  decorators: [storyWidthDecorator],
 } satisfies Meta<typeof RadioGroup>;
 
 export default meta;
@@ -98,7 +97,7 @@ export const ChoiceCard: Story = {
   render: () => (
     <RadioGroup defaultValue="plus">
       {PLANS.map((plan) => (
-        <FieldLabel key={plan.value} htmlFor={`radio-plan-${plan.value}`}>
+        <FieldChoiceCard key={plan.value} htmlFor={`radio-plan-${plan.value}`}>
           <Field orientation="horizontal">
             <FieldContent>
               <FieldTitle>{plan.title}</FieldTitle>
@@ -106,7 +105,7 @@ export const ChoiceCard: Story = {
             </FieldContent>
             <RadioGroupItem value={plan.value} id={`radio-plan-${plan.value}`} />
           </Field>
-        </FieldLabel>
+        </FieldChoiceCard>
       ))}
     </RadioGroup>
   ),
@@ -116,7 +115,7 @@ export const Fieldset: Story = {
   render: () => (
     <FieldSet>
       <FieldLegend variant="label">Subscription Plan</FieldLegend>
-      <FieldDescription>Yearly and lifetime plans offer significant savings.</FieldDescription>
+      <FieldSetDescription>Yearly and lifetime plans offer significant savings.</FieldSetDescription>
       <RadioGroup defaultValue="monthly">
         {BILLING.map((item) => (
           <Field key={item.value} orientation="horizontal">
@@ -152,7 +151,7 @@ export const Invalid: Story = {
   render: () => (
     <FieldSet>
       <FieldLegend variant="label">Notification Preferences</FieldLegend>
-      <FieldDescription>Choose how you want to receive notifications.</FieldDescription>
+      <FieldSetDescription>Choose how you want to receive notifications.</FieldSetDescription>
       <RadioGroup defaultValue="email">
         {NOTIFICATIONS.map((item) => (
           <Field key={item.value} orientation="horizontal" data-invalid>

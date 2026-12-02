@@ -6,6 +6,7 @@ import type { ReactNode } from 'react';
 
 import type { OmitFromUnion } from '../../lib/paint';
 import { cn } from '../../lib/utils';
+import { Box, type BoxProps } from '../box/Box';
 import { Separator } from '../separator/Separator';
 import type { StackProps } from '../stack/Stack';
 import { Stack } from '../stack/Stack';
@@ -26,20 +27,18 @@ type FieldStackProps<Element extends React.ElementType = 'div'> = OmitFromUnion<
  */
 type FieldSetProps = OmitFromUnion<FieldStackProps<'fieldset'>, 'render'>;
 
-function FieldSet({ className, ...props }: FieldSetProps): React.JSX.Element {
+function FieldSet(props: FieldSetProps): React.JSX.Element {
   return (
     <Stack<'fieldset'>
-      gap="md"
+      gap="lg"
       render={<FieldsetPrimitive.Root />}
       data-slot="field-set"
-      className={cn('field-set', className)}
       {...props}
     />
   );
 }
 
 function FieldLegend({
-  className,
   variant = 'legend',
   ...props
 }: Omit<TextProps, 'variant' | 'render'> & { variant?: FieldLegendVariant }): React.JSX.Element {
@@ -49,7 +48,6 @@ function FieldLegend({
       render={<FieldsetPrimitive.Legend />}
       data-slot="field-legend"
       data-legend-variant={variant}
-      className={cn('field-legend', className)}
       {...props}
     />
   );
@@ -127,13 +125,19 @@ function FieldLabel({
  * A bordered card that is one `<label>` around a whole `Field`, so a click anywhere on it picks the control inside.
  * It is not a `FieldLabel`: Base UI labels must sit inside a `Field`, and the card wraps one.
  */
-function FieldChoiceCard({ className, ...props }: Omit<TextProps<'label'>, 'variant' | 'render'>): React.JSX.Element {
+function FieldChoiceCard({
+  className,
+  ...props
+}: OmitFromUnion<BoxProps<'label'>, 'render' | 'bleed' | 'width'>): React.JSX.Element {
   return (
-    <Text<'label'>
-      variant="body"
+    <Box<'label'>
       render={<label />}
+      p="sm"
+      bordered
+      radius="md"
+      width="full"
       data-slot="field-choice-card"
-      className={cn('label', 'field-choice-card', className)}
+      className={cn('field-choice-card', className)}
       {...props}
     />
   );
@@ -268,7 +272,7 @@ function FieldError({
               render={<FieldPrimitive.Error match />}
               role="alert"
               data-slot="field-error"
-              className={cn('field-error', className)}
+              className={className}
               {...props}
             >
               {content}

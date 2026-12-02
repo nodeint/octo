@@ -13,7 +13,6 @@ export * from './components/form/checkbox/Checkbox';
 export * from './components/form/combobox/Combobox';
 export * from './components/form/editable-text/EditableText';
 export * from './components/form/input-group/InputGroup';
-export * from './components/form/radio-group/RadioGroup';
 export * from './components/form/select/Select';
 export * from './components/form/slider/Slider';
 export * from './components/form/switch/Switch';
@@ -177,6 +176,8 @@ export {
   PanelHeaderMedia,
   PanelHeaderTitle,
   PanelScrollArea,
+  RadioGroup,
+  RadioGroupItem,
   ScrollArea,
   ScrollBar,
   Separator,

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Move `RadioGroup` and `RadioGroupItem` into the design system; both are still exported from `@workspace/ui`. Its
+  stylesheet is imported by `@workspace/ds/styles.css`, so `ui` no longer imports it. The story moves to `storybook-ds`.
 - Move `Field` (with `FieldSet`, `FieldGroup`, `FieldLabel` and the rest) and `Label` into the design system; both are
   still exported from `@workspace/ui`. Their stylesheets are imported by `@workspace/ds/styles.css`, so `ui` no
   longer imports them. The `Field` story moves to `storybook-ds`.

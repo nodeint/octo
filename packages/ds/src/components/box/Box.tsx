@@ -19,7 +19,8 @@ type BoxBorderType = 'solid' | 'dashed' | 'dotted';
  */
 type BoxBordered = boolean | BoxBorderSide;
 type BoxShadow = 'none' | 'sm' | 'md' | 'lg';
-type BoxGap = 'xxs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl';
+/** A step of the gap scale; `0` removes the gap. */
+type BoxGap = 0 | '0' | 'xxs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl';
 
 type BoxPadding = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 

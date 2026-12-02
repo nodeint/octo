@@ -6,14 +6,3 @@
   font-weight: var(--role-body-weight);
   user-select: none;
 }
-
-/* A label that follows a disabled `.peer` control. */
-:where(.peer):disabled ~ .label {
-  cursor: not-allowed;
-  opacity: var(--opacity-dim);
-}
-
-.field[data-disabled] .label {
-  cursor: not-allowed;
-  color: var(--variant-fg-muted);
-}

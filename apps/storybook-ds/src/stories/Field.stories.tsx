@@ -15,6 +15,8 @@ import {
   FieldTitle,
   Input,
   Label,
+  RadioGroup,
+  RadioGroupItem,
   Stack,
 } from '@workspace/ds/components';
 import { expect, userEvent } from 'storybook/test';
@@ -396,7 +398,7 @@ export const ChoiceCards: Story = {
     <FieldSet>
       <FieldLegend variant="label">Plan</FieldLegend>
       <FieldSetDescription>Select the plan for your team.</FieldSetDescription>
-      <Stack gap="sm">
+      <RadioGroup defaultValue="plus">
         {PLANS.map((plan) => (
           <FieldChoiceCard key={plan.value} htmlFor={`field-plan-${plan.value}`}>
             <Field orientation="horizontal">
@@ -404,17 +406,11 @@ export const ChoiceCards: Story = {
                 <FieldTitle>{plan.title}</FieldTitle>
                 <FieldDescription>{plan.description}</FieldDescription>
               </FieldContent>
-              <input
-                id={`field-plan-${plan.value}`}
-                type="radio"
-                name="field-plan"
-                value={plan.value}
-                defaultChecked={plan.value === 'plus'}
-              />
+              <RadioGroupItem value={plan.value} id={`field-plan-${plan.value}`} />
             </Field>
           </FieldChoiceCard>
         ))}
-      </Stack>
+      </RadioGroup>
     </FieldSet>
   ),
 };

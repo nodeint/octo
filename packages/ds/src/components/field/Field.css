@@ -7,9 +7,6 @@
  * - field-group is a container (field-group) so the responsive orientation reads its width.
  * Direct-child [role=checkbox|radio]: depth is the control and label contract.
  */
-.field-legend {
-  margin-block-end: var(--space-xs);
-}
 
 .field-group {
   container-type: inline-size;
@@ -74,28 +71,14 @@
   flex: 1 1 0%;
 }
 
+.field-title,
 .field-label {
   width: fit-content;
 }
 
 .field-choice-card:has([data-checked]) {
-  border-color: var(--primary-fg);
+  --box-border-color: var(--primary-border);
   background-color: var(--primary-subtle-bg);
-}
-
-.field-choice-card {
-  flex-direction: column;
-  width: 100%;
-  border: var(--border-width-thin) solid var(--base-border);
-  border-radius: var(--radius-surface-md);
-}
-
-.field-choice-card > [data-slot='field'] {
-  padding: var(--space-sm);
-}
-
-.field-title {
-  width: fit-content;
 }
 
 .field-description {
