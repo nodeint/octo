@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- `Media` defaults to the `subtle` paint instead of `secondary`: no tile behind the content at rest. The `secondary`
+  tile had the same color as the card and dialog surface in dark mode, so it was invisible there.
+- Move `AlertDialog` into the design system; it is still exported from `@workspace/ui`. It has no stylesheet of its
+  own and is built from `Panel`, `PanelHeader*` and `PanelFooter`: the header is no longer centered on a phone, a `sm`
+  footer stacks its actions like a `md` one, and the media sits beside the text. `AlertDialogHeader` now wraps
+  `AlertDialogHeaderMedia` and `AlertDialogHeaderContent`, which holds the title and description. `AlertDialogAction`
+  and `AlertDialogCancel` are `Action`s, so they take `Action` sizes and paints, not `Button` ones.
+- Add `PanelHeaderContent`, `PanelHeaderAction`, `PanelHeaderTitle` and `PanelHeaderDescription`, so a panel header
+  is built from the `Panel` family alone; `Header` still owns their layout and type. `Card` now builds on them.
 - Replace the Tailwind color palette with Radix Colors (breaking, no alias). `@workspace/ds` now depends on
   `@radix-ui/colors`; `theme/palette.css`, `theme/swatches.css` and the per-hue `variants/*.css` are removed in favor
   of `theme/radix.css` and `variants/tone.css`. `ColorName`, `COLOR_NAMES`, `SwatchTone` and the `tone` values are now

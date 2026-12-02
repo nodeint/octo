@@ -1,17 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   Action,
-  HeaderAction,
-  HeaderContent,
-  HeaderDescription,
-  HeaderTitle,
   Panel,
   PanelBody,
   PanelFigure,
   PanelFigureAction,
   PanelFooter,
   PanelHeader,
+  PanelHeaderAction,
+  PanelHeaderContent,
+  PanelHeaderDescription,
   PanelHeaderMedia,
+  PanelHeaderTitle,
   PanelScrollArea,
   Stack,
   Text,
@@ -94,13 +94,13 @@ function MemberHeader(
   return (
     <PanelHeader {...props}>
       {media}
-      <HeaderContent>
-        <HeaderTitle>Team members</HeaderTitle>
-        <HeaderDescription>People with access to this workspace.</HeaderDescription>
-      </HeaderContent>
-      <HeaderAction>
+      <PanelHeaderContent>
+        <PanelHeaderTitle>Team members</PanelHeaderTitle>
+        <PanelHeaderDescription>People with access to this workspace.</PanelHeaderDescription>
+      </PanelHeaderContent>
+      <PanelHeaderAction>
         <Action size="sm">Invite</Action>
-      </HeaderAction>
+      </PanelHeaderAction>
     </PanelHeader>
   );
 }
@@ -108,10 +108,10 @@ function MemberHeader(
 function MeetupHeader(): React.JSX.Element {
   return (
     <PanelHeader>
-      <HeaderContent>
-        <HeaderTitle>Design systems meetup</HeaderTitle>
-        <HeaderDescription>A practical talk on scaling UI foundations.</HeaderDescription>
-      </HeaderContent>
+      <PanelHeaderContent>
+        <PanelHeaderTitle>Design systems meetup</PanelHeaderTitle>
+        <PanelHeaderDescription>A practical talk on scaling UI foundations.</PanelHeaderDescription>
+      </PanelHeaderContent>
     </PanelHeader>
   );
 }
@@ -144,13 +144,13 @@ export const Demo: Story = {
   render: (args) => (
     <Panel {...SURFACE} {...args}>
       <PanelHeader>
-        <HeaderContent>
-          <HeaderTitle>Deploy settings</HeaderTitle>
-          <HeaderDescription>Choose when this project ships.</HeaderDescription>
-        </HeaderContent>
-        <HeaderAction>
+        <PanelHeaderContent>
+          <PanelHeaderTitle>Deploy settings</PanelHeaderTitle>
+          <PanelHeaderDescription>Choose when this project ships.</PanelHeaderDescription>
+        </PanelHeaderContent>
+        <PanelHeaderAction>
           <Action size="sm" variant="outline">History</Action>
-        </HeaderAction>
+        </PanelHeaderAction>
       </PanelHeader>
       <PanelBody>
         <Stack gap="sm">
@@ -177,10 +177,10 @@ export const Sizes: Story = {
       {SIZES.map((size) => (
         <Panel {...SURFACE} {...args} key={size} size={size}>
           <PanelHeader bordered>
-            <HeaderContent>
-              <HeaderTitle>Size {size}</HeaderTitle>
-              <HeaderDescription>Inset, gap and radius follow the size.</HeaderDescription>
-            </HeaderContent>
+            <PanelHeaderContent>
+              <PanelHeaderTitle>Size {size}</PanelHeaderTitle>
+              <PanelHeaderDescription>Inset, gap and radius follow the size.</PanelHeaderDescription>
+            </PanelHeaderContent>
           </PanelHeader>
           <PanelBody>Body</PanelBody>
           <PanelFooter>Footer</PanelFooter>
@@ -236,13 +236,13 @@ export const HeaderMediaPlacements: Story = {
           <Panel {...SURFACE} {...args} >
             <PanelHeader>
               {media}
-              <HeaderContent>
-                <HeaderTitle>Acme Inc.</HeaderTitle>
-                <HeaderDescription>12 members</HeaderDescription>
-              </HeaderContent>
-              <HeaderAction>
+              <PanelHeaderContent>
+                <PanelHeaderTitle>Acme Inc.</PanelHeaderTitle>
+                <PanelHeaderDescription>12 members</PanelHeaderDescription>
+              </PanelHeaderContent>
+              <PanelHeaderAction>
                 <Action size="sm" variant="outline">Manage</Action>
-              </HeaderAction>
+              </PanelHeaderAction>
             </PanelHeader>
             <PanelBody>Workspace for the design and engineering teams.</PanelBody>
           </Panel>
@@ -269,10 +269,10 @@ export const Footers: Story = {
         <Captioned key={caption} caption={caption}>
           <Panel {...SURFACE} {...args} >
             <PanelHeader>
-              <HeaderContent>
-                <HeaderTitle>Delete project</HeaderTitle>
-                <HeaderDescription>This action cannot be undone.</HeaderDescription>
-              </HeaderContent>
+              <PanelHeaderContent>
+                <PanelHeaderTitle>Delete project</PanelHeaderTitle>
+                <PanelHeaderDescription>This action cannot be undone.</PanelHeaderDescription>
+              </PanelHeaderContent>
             </PanelHeader>
             <PanelBody>All deployments and settings will be permanently removed.</PanelBody>
             <PanelFooter {...footerProps}>
@@ -499,10 +499,10 @@ export const ScrollingBody: Story = {
   render: (args) => (
     <Panel {...SURFACE} {...args} style={{ height: '18rem' }}>
       <PanelHeader bordered>
-        <HeaderContent>
-          <HeaderTitle>Activity</HeaderTitle>
-          <HeaderDescription>Recent events in this project.</HeaderDescription>
-        </HeaderContent>
+        <PanelHeaderContent>
+          <PanelHeaderTitle>Activity</PanelHeaderTitle>
+          <PanelHeaderDescription>Recent events in this project.</PanelHeaderDescription>
+        </PanelHeaderContent>
       </PanelHeader>
       <PanelScrollArea>
         <Stack gap="sm">

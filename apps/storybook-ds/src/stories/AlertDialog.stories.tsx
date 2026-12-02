@@ -1,0 +1,168 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import {
+  Action,
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogHeaderContent,
+  AlertDialogHeaderMedia,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+  Stack,
+} from '@workspace/ds/components';
+import * as React from 'react';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
+
+import { Captioned } from '../support/matrix';
+
+const SIZES = ['md', 'sm'] as const;
+
+const meta = {
+  title: 'Components/AlertDialog',
+  component: AlertDialogContent,
+  tags: ['autodocs'],
+  argTypes: {
+    size: { control: 'inline-radio', options: SIZES, description: 'The width of the dialog. Default `md`.' },
+    className: { table: { disable: true } },
+    render: { table: { disable: true } },
+  },
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'A modal that interrupts the flow to ask for a decision, and does not close on an outside press. '
+          + 'It is a `Panel` over a scrim, so its header, footer and media are the `Panel` parts. '
+          + 'The story canvas shows only the trigger; the dialog opens in a portal.',
+      },
+    },
+  },
+} satisfies Meta<typeof AlertDialogContent>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+function Confirm({ size, media }: { size?: 'md' | 'sm'; media?: string }): React.JSX.Element {
+  return (
+    <AlertDialog>
+      <AlertDialogTrigger render={<Action variant="outline">Show dialog</Action>} />
+      <AlertDialogContent size={size}>
+        <AlertDialogHeader>
+          {media === undefined ? null : <AlertDialogHeaderMedia size="lg">{media}</AlertDialogHeaderMedia>}
+          <AlertDialogHeaderContent>
+            <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This action cannot be undone. This will permanently delete your account and remove your data from our
+              servers.
+            </AlertDialogDescription>
+          </AlertDialogHeaderContent>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogAction>Continue</AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  );
+}
+
+export const Demo: Story = {
+  args: { size: 'md' },
+  parameters: { docs: { description: { story: 'A confirmation with a cancel and a confirm action. Use the control to change its width.' } } },
+  render: (args) => <Confirm size={args.size} />,
+};
+
+export const Sizes: Story = {
+  parameters: { docs: { description: { story: 'Both widths: `md` is wider, and `sm` suits a short question.' } } },
+  render: () => (
+    <Stack orientation="horizontal" gap="lg">
+      {SIZES.map((size) => (
+        <Captioned key={size} caption={`size="${size}"`}>
+          <Confirm size={size} />
+        </Captioned>
+      ))}
+    </Stack>
+  ),
+};
+
+export const WithMedia: Story = {
+  parameters: { docs: { description: { story: 'A header media sits beside the title and description, at both widths.' } } },
+  render: () => (
+    <Stack orientation="horizontal" gap="lg">
+      {SIZES.map((size) => (
+        <Captioned key={size} caption={`size="${size}"`}>
+          <Confirm size={size} media="!" />
+        </Captioned>
+      ))}
+    </Stack>
+  ),
+};
+
+export const Destructive: Story = {
+  parameters: { docs: { description: { story: 'A destructive confirm action. The cancel action keeps the outline paint.' } } },
+  render: () => (
+    <AlertDialog>
+      <AlertDialogTrigger render={<Action variant="destructive">Delete chat</Action>} />
+      <AlertDialogContent size="sm">
+        <AlertDialogHeader>
+          <AlertDialogHeaderContent>
+            <AlertDialogTitle>Delete chat?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This will permanently delete this chat conversation. View <a href="#">Settings</a> to delete any
+              memories saved during this chat.
+            </AlertDialogDescription>
+          </AlertDialogHeaderContent>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel variant="outline">Cancel</AlertDialogCancel>
+          <AlertDialogAction variant="destructive">Delete</AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  ),
+};
+
+export const Rtl: Story = {
+  parameters: { docs: { description: { story: 'A right-to-left dialog: the media, text and footer actions mirror.' } } },
+  render: () => (
+    <Stack dir="rtl">
+      <AlertDialog>
+        <AlertDialogTrigger render={<Action variant="outline">إظهار الحوار</Action>} />
+        <AlertDialogContent dir="rtl">
+          <AlertDialogHeader>
+            <AlertDialogHeaderMedia size="lg">!</AlertDialogHeaderMedia>
+            <AlertDialogHeaderContent>
+              <AlertDialogTitle>هل أنت متأكد تمامًا؟</AlertDialogTitle>
+              <AlertDialogDescription>
+                لا يمكن التراجع عن هذا الإجراء. سيؤدي هذا إلى حذف حسابك نهائيًا من خوادمنا.
+              </AlertDialogDescription>
+            </AlertDialogHeaderContent>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>إلغاء</AlertDialogCancel>
+            <AlertDialogAction>متابعة</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </Stack>
+  ),
+};
+
+export const CancelClosesDialog: Story = {
+  tags: ['!autodocs'],
+  parameters: { docs: { description: { story: 'The trigger opens the dialog, and the cancel action closes it.' } } },
+  render: () => <Confirm />,
+  play: async ({ canvasElement, canvas }) => {
+    const body = within(canvasElement.ownerDocument.body);
+    await userEvent.click(canvas.getByRole('button', { name: 'Show dialog' }));
+    const dialog = await body.findByRole('alertdialog');
+    // The dialog fades in and out, so it is visible only once its animation has run.
+    await waitFor(() => expect(dialog).toBeVisible());
+    await userEvent.click(body.getByRole('button', { name: 'Cancel' }));
+    await waitFor(() => expect(body.queryByRole('alertdialog')).toBeNull());
+  },
+};

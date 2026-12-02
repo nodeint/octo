@@ -1,14 +1,19 @@
 import * as React from 'react';
 
-import {
-  HeaderAction,
-  HeaderContent,
-  HeaderDescription,
-  HeaderMedia,
-  HeaderTitle,
-} from '../header/Header';
 import type { MediaProps } from '../media/Media';
-import { Panel, PanelBody, PanelFigure, PanelFigureAction,PanelFooter, PanelHeader } from '../panel/Panel';
+import {
+  Panel,
+  PanelBody,
+  PanelFigure,
+  PanelFigureAction,
+  PanelFooter,
+  PanelHeader,
+  PanelHeaderAction,
+  PanelHeaderContent,
+  PanelHeaderDescription,
+  PanelHeaderMedia,
+  PanelHeaderTitle,
+} from '../panel/Panel';
 
 type CardSize = 'md' | 'sm'
 
@@ -49,7 +54,7 @@ function CardHeader({ className, ...props }: React.ComponentProps<'div'>): React
 
 function CardHeaderMedia({ className, ...props }: MediaProps): React.JSX.Element {
   return (
-    <HeaderMedia
+    <PanelHeaderMedia
       data-slot="card-header-media"
       className={className}
       {...props}
@@ -59,7 +64,7 @@ function CardHeaderMedia({ className, ...props }: MediaProps): React.JSX.Element
 
 function CardHeaderContent({ className, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
   return (
-    <HeaderContent
+    <PanelHeaderContent
       data-slot="card-header-content"
       className={className}
       {...props}
@@ -69,7 +74,7 @@ function CardHeaderContent({ className, ...props }: React.ComponentProps<'div'>)
 
 function CardHeaderAction({ className, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
   return (
-    <HeaderAction
+    <PanelHeaderAction
       data-slot="card-header-action"
       className={className}
       {...props}
@@ -79,7 +84,7 @@ function CardHeaderAction({ className, ...props }: React.ComponentProps<'div'>):
 
 function CardTitle({ className, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
   return (
-    <HeaderTitle
+    <PanelHeaderTitle
       data-slot="card-title"
       className={className}
       {...props}
@@ -89,7 +94,7 @@ function CardTitle({ className, ...props }: React.ComponentProps<'div'>): React.
 
 function CardDescription({ className, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
   return (
-    <HeaderDescription
+    <PanelHeaderDescription
       data-slot="card-description"
       className={className}
       {...props}

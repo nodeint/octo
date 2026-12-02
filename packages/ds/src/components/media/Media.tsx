@@ -28,7 +28,7 @@ function Media({
   emphasis,
   ...props
 }: MediaProps): React.JSX.Element {
-  const paint = resolveSurfacePaint({ variant, tone, emphasis }, 'secondary');
+  const paint = resolveSurfacePaint({ variant, tone, emphasis }, 'subtle');
   return (
     <div
       data-slot="media"

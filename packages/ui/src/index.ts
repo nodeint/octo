@@ -29,7 +29,6 @@ export * from './components/layout/collapsible/Collapsible';
 export * from './components/layout/pane/Pane';
 export * from './components/navigation/breadcrumb/Breadcrumb';
 export * from './components/navigation/tabs/Tabs';
-export * from './components/overlay/alert-dialog/AlertDialog';
 export * from './components/overlay/context-menu/ContextMenu';
 export * from './components/overlay/dialog/Dialog';
 export * from './components/overlay/drawer/Drawer';
@@ -54,6 +53,10 @@ export type {
   ActionProps,
   ActionShape,
   ActionSize,
+  AlertDialogActionProps,
+  AlertDialogCancelProps,
+  AlertDialogContentProps,
+  AlertDialogSize,
   BoxBleed,
   BoxBordered,
   BoxBorderSide,
@@ -103,6 +106,19 @@ export type {
 export {
   Action,
   ActionLink,
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogHeaderContent,
+  AlertDialogHeaderMedia,
+  AlertDialogOverlay,
+  AlertDialogPortal,
+  AlertDialogTitle,
+  AlertDialogTrigger,
   Box,
   Card,
   CardContent,
@@ -126,6 +142,11 @@ export {
   PanelFigureAction,
   PanelFooter,
   PanelHeader,
+  PanelHeaderAction,
+  PanelHeaderContent,
+  PanelHeaderDescription,
+  PanelHeaderMedia,
+  PanelHeaderTitle,
   PanelScrollArea,
   ScrollArea,
   ScrollBar,

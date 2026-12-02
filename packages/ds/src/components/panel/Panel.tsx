@@ -5,8 +5,22 @@ import * as React from 'react';
 import { cn } from '../../lib/utils';
 import type { BoxProps } from '../box/Box';
 import { Box } from '../box/Box';
-import type { HeaderMediaProps, HeaderProps } from '../header/Header';
-import { Header, HeaderMedia } from '../header/Header';
+import type {
+  HeaderActionProps,
+  HeaderContentProps,
+  HeaderDescriptionProps,
+  HeaderMediaProps,
+  HeaderProps,
+  HeaderTitleProps,
+} from '../header/Header';
+import {
+  Header,
+  HeaderAction,
+  HeaderContent,
+  HeaderDescription,
+  HeaderMedia,
+  HeaderTitle,
+} from '../header/Header';
 import type { ScrollAreaProps } from '../scroll-area/ScrollArea';
 import { ScrollArea } from '../scroll-area/ScrollArea';
 import type { StackProps } from '../stack/Stack';
@@ -55,6 +69,10 @@ function Panel({
 }
 
 type PanelHeaderMediaProps = HeaderMediaProps;
+type PanelHeaderContentProps = HeaderContentProps;
+type PanelHeaderActionProps = HeaderActionProps;
+type PanelHeaderTitleProps = HeaderTitleProps;
+type PanelHeaderDescriptionProps = HeaderDescriptionProps;
 
 type PanelHeaderProps = HeaderProps & {
   /** Draws the bottom rule and bleeds the header to the top and sides. Off by default. */
@@ -81,6 +99,26 @@ function PanelHeader({ bordered, filled, className, ...props }: PanelHeaderProps
 /** The header media. It adds no panel styling: `Header` owns the layout, so a `fill` size puts it above the title. */
 function PanelHeaderMedia(props: PanelHeaderMediaProps): React.JSX.Element {
   return <HeaderMedia data-slot="panel-header-media" {...props} />;
+}
+
+/** The text column of a panel header. `Header` owns its layout. */
+function PanelHeaderContent(props: PanelHeaderContentProps): React.JSX.Element {
+  return <HeaderContent data-slot="panel-header-content" {...props} />;
+}
+
+/** The trailing actions of a panel header. `Header` owns its layout. */
+function PanelHeaderAction(props: PanelHeaderActionProps): React.JSX.Element {
+  return <HeaderAction data-slot="panel-header-action" {...props} />;
+}
+
+/** The title of a panel header. `Header` owns its type, which follows the size `PanelHeader` hands down. */
+function PanelHeaderTitle(props: PanelHeaderTitleProps): React.JSX.Element {
+  return <HeaderTitle data-slot="panel-header-title" {...props} />;
+}
+
+/** The description of a panel header. `Header` owns its type, which follows the size `PanelHeader` hands down. */
+function PanelHeaderDescription(props: PanelHeaderDescriptionProps): React.JSX.Element {
+  return <HeaderDescription data-slot="panel-header-description" {...props} />;
 }
 
 /** A `Box` for the content between header and footer. It pads its block axis with the panel gap. */
@@ -172,15 +210,23 @@ export {
   PanelFigureAction,
   PanelFooter,
   PanelHeader,
+  PanelHeaderAction,
+  PanelHeaderContent,
+  PanelHeaderDescription,
   PanelHeaderMedia,
+  PanelHeaderTitle,
   PanelScrollArea,
 };
 export type {
   PanelFigurePlacement,
   PanelFigureProps,
   PanelFooterProps,
+  PanelHeaderActionProps,
+  PanelHeaderContentProps,
+  PanelHeaderDescriptionProps,
   PanelHeaderMediaProps,
   PanelHeaderProps,
+  PanelHeaderTitleProps,
   PanelProps,
   PanelScrollAreaProps,
   PanelSize,
