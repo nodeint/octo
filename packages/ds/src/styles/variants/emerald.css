@@ -61,7 +61,7 @@
 }
 
 [data-paint='emerald-surface-subtle'] {
-  --variant-bg: var(--emerald-surface-bg-subtle);
-  --variant-fg: var(--emerald-surface-fg-subtle);
-  --variant-border: var(--emerald-surface-border-subtle);
+  --variant-bg: var(--emerald-surface-bg-accent);
+  --variant-fg: var(--emerald-surface-fg-accent);
+  --variant-border: var(--emerald-surface-border-accent);
 }

@@ -61,7 +61,7 @@
 }
 
 [data-paint='neutral-surface-subtle'] {
-  --variant-bg: var(--neutral-surface-bg-subtle);
-  --variant-fg: var(--neutral-surface-fg-subtle);
-  --variant-border: var(--neutral-surface-border-subtle);
+  --variant-bg: var(--neutral-surface-bg-accent);
+  --variant-fg: var(--neutral-surface-fg-accent);
+  --variant-border: var(--neutral-surface-border-accent);
 }

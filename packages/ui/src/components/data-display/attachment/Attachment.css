@@ -4,8 +4,8 @@
  */
 .attachment {
   --row-align: center;
-  --row-description-color: var(--base-surface-fg-subtle);
-  --row-meta-color: var(--base-surface-fg-subtle);
+  --row-description-color: var(--base-surface-fg-accent);
+  --row-meta-color: var(--base-surface-fg-accent);
   position: relative;
   border-color: var(--base-surface-border);
   background-color: var(--base-surface-bg);

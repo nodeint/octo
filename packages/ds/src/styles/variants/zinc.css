@@ -61,7 +61,7 @@
 }
 
 [data-paint='zinc-surface-subtle'] {
-  --variant-bg: var(--zinc-surface-bg-subtle);
-  --variant-fg: var(--zinc-surface-fg-subtle);
-  --variant-border: var(--zinc-surface-border-subtle);
+  --variant-bg: var(--zinc-surface-bg-accent);
+  --variant-fg: var(--zinc-surface-fg-accent);
+  --variant-border: var(--zinc-surface-border-accent);
 }

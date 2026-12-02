@@ -28,11 +28,11 @@
   --primary-plain-bg-disabled: var(--teal-plain-bg-disabled);
 
   --primary-surface-bg: var(--teal-surface-bg);
-  --primary-surface-bg-subtle: var(--teal-surface-bg-subtle);
+  --primary-surface-bg-accent: var(--teal-surface-bg-accent);
   --primary-surface-fg: var(--teal-surface-fg);
-  --primary-surface-fg-subtle: var(--teal-surface-fg-subtle);
+  --primary-surface-fg-accent: var(--teal-surface-fg-accent);
   --primary-surface-border: var(--teal-surface-border);
-  --primary-surface-border-subtle: var(--teal-surface-border-subtle);
+  --primary-surface-border-accent: var(--teal-surface-border-accent);
 
   --primary-border: var(--teal-border);
   --primary-border-subtle: var(--teal-border-subtle);

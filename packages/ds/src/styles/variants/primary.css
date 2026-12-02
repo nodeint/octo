@@ -61,7 +61,7 @@
 }
 
 [data-paint='primary-surface-subtle'] {
-  --variant-bg: var(--primary-surface-bg-subtle);
-  --variant-fg: var(--primary-surface-fg-subtle);
-  --variant-border: var(--primary-surface-border-subtle);
+  --variant-bg: var(--primary-surface-bg-accent);
+  --variant-fg: var(--primary-surface-fg-accent);
+  --variant-border: var(--primary-surface-border-accent);
 }

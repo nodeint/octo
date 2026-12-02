@@ -61,7 +61,7 @@
 }
 
 [data-paint='indigo-surface-subtle'] {
-  --variant-bg: var(--indigo-surface-bg-subtle);
-  --variant-fg: var(--indigo-surface-fg-subtle);
-  --variant-border: var(--indigo-surface-border-subtle);
+  --variant-bg: var(--indigo-surface-bg-accent);
+  --variant-fg: var(--indigo-surface-fg-accent);
+  --variant-border: var(--indigo-surface-border-accent);
 }

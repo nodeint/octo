@@ -61,7 +61,7 @@
 }
 
 [data-paint='orange-surface-subtle'] {
-  --variant-bg: var(--orange-surface-bg-subtle);
-  --variant-fg: var(--orange-surface-fg-subtle);
-  --variant-border: var(--orange-surface-border-subtle);
+  --variant-bg: var(--orange-surface-bg-accent);
+  --variant-fg: var(--orange-surface-fg-accent);
+  --variant-border: var(--orange-surface-border-accent);
 }

@@ -61,7 +61,7 @@
 }
 
 [data-paint='gray-surface-subtle'] {
-  --variant-bg: var(--gray-surface-bg-subtle);
-  --variant-fg: var(--gray-surface-fg-subtle);
-  --variant-border: var(--gray-surface-border-subtle);
+  --variant-bg: var(--gray-surface-bg-accent);
+  --variant-fg: var(--gray-surface-fg-accent);
+  --variant-border: var(--gray-surface-border-accent);
 }

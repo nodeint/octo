@@ -61,7 +61,7 @@
 }
 
 [data-paint='success-surface-subtle'] {
-  --variant-bg: var(--success-surface-bg-subtle);
-  --variant-fg: var(--success-surface-fg-subtle);
-  --variant-border: var(--success-surface-border-subtle);
+  --variant-bg: var(--success-surface-bg-accent);
+  --variant-fg: var(--success-surface-fg-accent);
+  --variant-border: var(--success-surface-border-accent);
 }

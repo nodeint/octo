@@ -61,7 +61,7 @@
 }
 
 [data-paint='mist-surface-subtle'] {
-  --variant-bg: var(--mist-surface-bg-subtle);
-  --variant-fg: var(--mist-surface-fg-subtle);
-  --variant-border: var(--mist-surface-border-subtle);
+  --variant-bg: var(--mist-surface-bg-accent);
+  --variant-fg: var(--mist-surface-fg-accent);
+  --variant-border: var(--mist-surface-border-accent);
 }

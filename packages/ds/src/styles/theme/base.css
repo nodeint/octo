@@ -44,11 +44,11 @@
   --base-plain-bg-disabled: var(--gray-plain-bg-disabled);
   
   --base-surface-bg: var(--gray-surface-bg);
-  --base-surface-bg-subtle: var(--gray-surface-bg-subtle);
+  --base-surface-bg-accent: var(--gray-surface-bg-accent);
   --base-surface-fg: var(--gray-surface-fg);
-  --base-surface-fg-subtle: var(--gray-surface-fg-subtle);
+  --base-surface-fg-accent: var(--gray-surface-fg-accent);
   --base-surface-border: var(--gray-surface-border);
-  --base-surface-border-subtle: var(--gray-surface-border-subtle);
+  --base-surface-border-accent: var(--gray-surface-border-accent);
   
   --base-border: var(--gray-border);
   --base-border-subtle: var(--gray-border-subtle);
@@ -89,11 +89,11 @@
   --base-plain-bg-active: var(--gray-plain-bg-active);
   --base-plain-bg-disabled: var(--gray-plain-bg-disabled);
   --base-surface-bg: var(--gray-surface-bg);
-  --base-surface-bg-subtle: var(--gray-surface-bg-subtle);
+  --base-surface-bg-accent: var(--gray-surface-bg-accent);
   --base-surface-fg: var(--gray-surface-fg);
-  --base-surface-fg-subtle: var(--gray-surface-fg-subtle);
+  --base-surface-fg-accent: var(--gray-surface-fg-accent);
   --base-surface-border: var(--gray-surface-border);
-  --base-surface-border-subtle: var(--gray-surface-border-subtle);
+  --base-surface-border-accent: var(--gray-surface-border-accent);
   --base-border: var(--gray-border);
   --base-border-subtle: var(--gray-border-subtle);
   --base-border-muted: var(--gray-border-muted);

@@ -61,7 +61,7 @@
 }
 
 [data-paint='destructive-surface-subtle'] {
-  --variant-bg: var(--destructive-surface-bg-subtle);
-  --variant-fg: var(--destructive-surface-fg-subtle);
-  --variant-border: var(--destructive-surface-border-subtle);
+  --variant-bg: var(--destructive-surface-bg-accent);
+  --variant-fg: var(--destructive-surface-fg-accent);
+  --variant-border: var(--destructive-surface-border-accent);
 }

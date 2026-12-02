@@ -61,7 +61,7 @@
 }
 
 [data-paint='yellow-surface-subtle'] {
-  --variant-bg: var(--yellow-surface-bg-subtle);
-  --variant-fg: var(--yellow-surface-fg-subtle);
-  --variant-border: var(--yellow-surface-border-subtle);
+  --variant-bg: var(--yellow-surface-bg-accent);
+  --variant-fg: var(--yellow-surface-fg-accent);
+  --variant-border: var(--yellow-surface-border-accent);
 }

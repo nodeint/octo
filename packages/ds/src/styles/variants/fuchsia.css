@@ -61,7 +61,7 @@
 }
 
 [data-paint='fuchsia-surface-subtle'] {
-  --variant-bg: var(--fuchsia-surface-bg-subtle);
-  --variant-fg: var(--fuchsia-surface-fg-subtle);
-  --variant-border: var(--fuchsia-surface-border-subtle);
+  --variant-bg: var(--fuchsia-surface-bg-accent);
+  --variant-fg: var(--fuchsia-surface-fg-accent);
+  --variant-border: var(--fuchsia-surface-border-accent);
 }

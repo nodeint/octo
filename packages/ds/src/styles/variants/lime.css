@@ -61,7 +61,7 @@
 }
 
 [data-paint='lime-surface-subtle'] {
-  --variant-bg: var(--lime-surface-bg-subtle);
-  --variant-fg: var(--lime-surface-fg-subtle);
-  --variant-border: var(--lime-surface-border-subtle);
+  --variant-bg: var(--lime-surface-bg-accent);
+  --variant-fg: var(--lime-surface-fg-accent);
+  --variant-border: var(--lime-surface-border-accent);
 }

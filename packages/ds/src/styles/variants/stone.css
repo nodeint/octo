@@ -61,7 +61,7 @@
 }
 
 [data-paint='stone-surface-subtle'] {
-  --variant-bg: var(--stone-surface-bg-subtle);
-  --variant-fg: var(--stone-surface-fg-subtle);
-  --variant-border: var(--stone-surface-border-subtle);
+  --variant-bg: var(--stone-surface-bg-accent);
+  --variant-fg: var(--stone-surface-fg-accent);
+  --variant-border: var(--stone-surface-border-accent);
 }

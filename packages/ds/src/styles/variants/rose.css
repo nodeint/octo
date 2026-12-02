@@ -61,7 +61,7 @@
 }
 
 [data-paint='rose-surface-subtle'] {
-  --variant-bg: var(--rose-surface-bg-subtle);
-  --variant-fg: var(--rose-surface-fg-subtle);
-  --variant-border: var(--rose-surface-border-subtle);
+  --variant-bg: var(--rose-surface-bg-accent);
+  --variant-fg: var(--rose-surface-fg-accent);
+  --variant-border: var(--rose-surface-border-accent);
 }

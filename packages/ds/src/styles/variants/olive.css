@@ -61,7 +61,7 @@
 }
 
 [data-paint='olive-surface-subtle'] {
-  --variant-bg: var(--olive-surface-bg-subtle);
-  --variant-fg: var(--olive-surface-fg-subtle);
-  --variant-border: var(--olive-surface-border-subtle);
+  --variant-bg: var(--olive-surface-bg-accent);
+  --variant-fg: var(--olive-surface-fg-accent);
+  --variant-border: var(--olive-surface-border-accent);
 }

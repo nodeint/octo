@@ -61,7 +61,7 @@
 }
 
 [data-paint='taupe-surface-subtle'] {
-  --variant-bg: var(--taupe-surface-bg-subtle);
-  --variant-fg: var(--taupe-surface-fg-subtle);
-  --variant-border: var(--taupe-surface-border-subtle);
+  --variant-bg: var(--taupe-surface-bg-accent);
+  --variant-fg: var(--taupe-surface-fg-accent);
+  --variant-border: var(--taupe-surface-border-accent);
 }

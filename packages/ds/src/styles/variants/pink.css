@@ -61,7 +61,7 @@
 }
 
 [data-paint='pink-surface-subtle'] {
-  --variant-bg: var(--pink-surface-bg-subtle);
-  --variant-fg: var(--pink-surface-fg-subtle);
-  --variant-border: var(--pink-surface-border-subtle);
+  --variant-bg: var(--pink-surface-bg-accent);
+  --variant-fg: var(--pink-surface-fg-accent);
+  --variant-border: var(--pink-surface-border-accent);
 }
