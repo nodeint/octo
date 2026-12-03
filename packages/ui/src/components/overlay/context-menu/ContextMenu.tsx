@@ -1,10 +1,10 @@
 'use client';
 
 import { ContextMenu as ContextMenuPrimitive } from '@base-ui/react/context-menu';
+import { Icon } from '@workspace/ds/icon';
 import * as React from 'react';
 
 import { cn } from '../../../lib/utils';
-import { Icon } from '../../typography/icon/Icon';
 import type { OverlayWidth } from '../overlay-width';
 
 type ContextMenuItemVariant = 'default' | 'destructive'

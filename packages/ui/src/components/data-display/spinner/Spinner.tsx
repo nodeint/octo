@@ -1,5 +1,6 @@
+import { Icon } from '@workspace/ds/icon';
+
 import { cn } from '../../../lib/utils';
-import { Icon } from '../../typography/icon/Icon';
 
 function Spinner({ className, ...props }: React.ComponentProps<'svg'>): React.JSX.Element {
   return (

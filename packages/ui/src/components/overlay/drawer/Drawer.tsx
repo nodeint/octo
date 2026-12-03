@@ -1,10 +1,10 @@
 import { Drawer as DrawerPrimitive } from '@base-ui/react/drawer';
 import { Panel, PanelFooter } from '@workspace/ds';
+import { Icon } from '@workspace/ds/icon';
 import * as React from 'react';
 
 import { cn } from '../../../lib/utils';
 import { Button } from '../../general/button/Button';
-import { Icon } from '../../typography/icon/Icon';
 
 type DrawerSide = 'top' | 'right' | 'bottom' | 'left'
 

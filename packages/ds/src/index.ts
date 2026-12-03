@@ -9,6 +9,7 @@ export * from './components/field/Field';
 export * from './components/flex/Flex';
 export * from './components/grid/Grid';
 export * from './components/header/Header';
+export * from './components/icon/Icon';
 export * from './components/input/Input';
 export * from './components/label/Label';
 export * from './components/media/Media';

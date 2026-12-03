@@ -45,6 +45,7 @@
 @import "../components/flex/Flex.css" layer(components);
 @import "../components/grid/Grid.css" layer(components);
 @import "../components/text/Text.css" layer(components);
+@import "../components/icon/Icon.css" layer(components);
 
 /* Appearance */
 @import "./appearance/index.css" layer(appearance);

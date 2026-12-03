@@ -3,6 +3,8 @@ import './docs.css';
 
 import { DocsContainer } from '@storybook/addon-docs/blocks';
 import type { Decorator, Preview } from '@storybook/react-vite';
+import { lucideIconPack } from '@workspace/ds/icons/lucide';
+import { IconProvider } from '@workspace/ui';
 import { themes } from 'storybook/theming';
 
 import { APPEARANCE_AXES, DEFAULT_OPTION, INITIAL_APPEARANCE } from './appearance';
@@ -46,8 +48,17 @@ const matchScreenshot: NonNullable<Preview['afterEach']> = async (context) => {
   }
 };
 
+const withIconPack: Decorator = (Story) => (
+  <IconProvider pack={lucideIconPack}>
+    <Story />
+  </IconProvider>
+);
+
 const preview: Preview = {
-  decorators: [withAppearance],
+  decorators: [
+    withAppearance,
+    withIconPack,
+  ],
   afterEach: matchScreenshot,
   initialGlobals: INITIAL_APPEARANCE,
   parameters: { layout: 'centered', docs: { container: ThemedDocsContainer } },

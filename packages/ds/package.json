@@ -23,6 +23,10 @@
     "./flex": "./src/components/flex/Flex.tsx",
     "./grid": "./src/components/grid/Grid.tsx",
     "./header": "./src/components/header/Header.tsx",
+    "./icon": "./src/components/icon/Icon.tsx",
+    "./icons/lucide": "./src/components/icon/packs/lucide.ts",
+    "./icons/phosphor": "./src/components/icon/packs/phosphor.ts",
+    "./icons/tabler": "./src/components/icon/packs/tabler.ts",
     "./input": "./src/components/input/Input.tsx",
     "./label": "./src/components/label/Label.tsx",
     "./media": "./src/components/media/Media.tsx",
@@ -42,8 +46,11 @@
   "dependencies": {
     "@base-ui/react": "^1.9.0",
     "@fontsource-variable/inter": "^5.3.0",
+    "@phosphor-icons/react": "^2.1.10",
     "@radix-ui/colors": "^3.0.0",
-    "clsx": "^2.1.1"
+    "@tabler/icons-react": "^3.55.0",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.84.0"
   },
   "scripts": {
     "build": "tsc"

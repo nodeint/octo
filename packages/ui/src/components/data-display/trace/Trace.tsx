@@ -1,3 +1,4 @@
+import { Icon } from '@workspace/ds/icon';
 import type * as React from 'react';
 
 import { cn } from '../../../lib/utils';
@@ -6,7 +7,6 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from '../../layout/collapsible/Collapsible';
-import { Icon } from '../../typography/icon/Icon';
 
 type TraceStatus = 'running' | 'error' | 'pending'
 type TraceEmphasis = 'quiet' | 'strong'

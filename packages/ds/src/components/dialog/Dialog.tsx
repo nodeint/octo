@@ -8,6 +8,7 @@ import { cn } from '../../lib/utils';
 import type { ActionProps } from '../action/Action';
 import { Action } from '../action/Action';
 import type { BoxProps } from '../box/Box';
+import { Icon } from '../icon/Icon';
 import {
   Panel,
   PanelBody,
@@ -103,9 +104,7 @@ function DialogContent({
             data-slot="dialog-close-button"
             render={<Action variant="plain" size="sm" shape="icon" aria-label="Close" className="modal-close-button" />}
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-              <path d="M18 6 6 18M6 6l12 12" />
-            </svg>
+            <Icon name="x" />
           </DialogPrimitive.Close>
         )
         : null}

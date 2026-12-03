@@ -11,6 +11,8 @@ import {
   Title,
 } from '@storybook/addon-docs/blocks';
 import type { Decorator, Preview } from '@storybook/react-vite';
+import { IconProvider } from '@workspace/ds/icon';
+import { lucideIconPack } from '@workspace/ds/icons/lucide';
 import type * as React from 'react';
 import { themes } from 'storybook/theming';
 
@@ -32,6 +34,13 @@ const withAppearance: Decorator = (Story, context) => {
   }
   return <Story />;
 };
+
+/** Every `Icon` needs a pack; Lucide is the one the screenshots use. */
+const withIconPack: Decorator = (Story) => (
+  <IconProvider pack={lucideIconPack}>
+    <Story />
+  </IconProvider>
+);
 
 /** Docs pages carry their own Storybook theme; follow the Theme global so they match the canvas. */
 const ThemedDocsContainer: NonNullable<NonNullable<Preview['parameters']>['docs']>['container'] = (props) => {
@@ -123,7 +132,7 @@ const matchScreenshot: NonNullable<Preview['afterEach']> = async (context) => {
 };
 
 const preview: Preview = {
-  decorators: [withAppearance, storyLayoutDecorator],
+  decorators: [withAppearance, withIconPack, storyLayoutDecorator],
   afterEach: matchScreenshot,
   initialGlobals: INITIAL_APPEARANCE,
   parameters: { layout: 'centered', docs: { container: ThemedDocsContainer, page: ComponentDocsPage } },

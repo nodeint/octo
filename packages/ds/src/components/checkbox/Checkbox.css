@@ -14,11 +14,6 @@
   transition: none;
 }
 
-.checkbox-indicator > svg {
-  width: var(--icon-xs);
-  height: var(--icon-xs);
-}
-
 /* Base UI keeps the indicator mounted while indeterminate, so the glyph is chosen here: a dash, not a check. */
 .checkbox-dash,
 .checkbox-indicator[data-indeterminate] .checkbox-check {

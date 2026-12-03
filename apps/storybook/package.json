@@ -10,6 +10,7 @@
     "test:update": "vitest run --update"
   },
   "dependencies": {
+    "@workspace/ds": "workspace:*",
     "@workspace/ui": "workspace:*",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

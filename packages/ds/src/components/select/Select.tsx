@@ -4,14 +4,7 @@ import { Select as SelectPrimitive } from '@base-ui/react/select';
 import * as React from 'react';
 
 import { cn } from '../../lib/utils';
-
-function ChevronIcon({ direction }: { direction: 'up' | 'down' }): React.JSX.Element {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d={direction === 'down' ? 'm6 9 6 6 6-6' : 'm18 15-6-6-6 6'} />
-    </svg>
-  );
-}
+import { Icon } from '../icon/Icon';
 
 type SelectTriggerSize = 'xs' | 'sm' | 'md' | 'lg'
 type SelectTriggerWidth = 'hug' | 'full'
@@ -76,7 +69,7 @@ function SelectTrigger({
     >
       {children}
       <SelectPrimitive.Icon
-        render={<ChevronIcon direction="down" />}
+        render={<Icon name="chevron-down" />}
       />
     </SelectPrimitive.Trigger>
   );
@@ -154,9 +147,7 @@ function SelectItem({
       <SelectPrimitive.ItemIndicator
         render={<span className="menu-indicator" />}
       >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M20 6 9 17l-5-5" />
-        </svg>
+        <Icon name="check" />
       </SelectPrimitive.ItemIndicator>
     </SelectPrimitive.Item>
   );
@@ -188,7 +179,7 @@ function SelectScrollUpButton({
       )}
       {...props}
     >
-      <ChevronIcon direction="up" />
+      <Icon name="chevron-up" />
     </SelectPrimitive.ScrollUpArrow>
   );
 }
@@ -206,7 +197,7 @@ function SelectScrollDownButton({
       )}
       {...props}
     >
-      <ChevronIcon direction="down" />
+      <Icon name="chevron-down" />
     </SelectPrimitive.ScrollDownArrow>
   );
 }

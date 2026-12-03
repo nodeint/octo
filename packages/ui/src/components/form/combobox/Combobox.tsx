@@ -2,6 +2,7 @@
 
 import { Combobox as ComboboxPrimitive } from '@base-ui/react';
 import { Input, paintName, resolveButtonPaint } from '@workspace/ds';
+import { Icon } from '@workspace/ds/icon';
 import * as React from 'react';
 
 import { cn } from '../../../lib/utils';
@@ -11,7 +12,6 @@ import {
   InputGroupButton,
 } from '../../form/input-group/InputGroup';
 import { Button, type ButtonProps } from '../../general/button/Button';
-import { Icon } from '../../typography/icon/Icon';
 
 const Combobox = ComboboxPrimitive.Root;
 

@@ -1,8 +1,8 @@
 import { ActionLink, type ActionLinkProps, Stack, type StackProps } from '@workspace/ds';
+import { Icon } from '@workspace/ds/icon';
 import * as React from 'react';
 
 import { cn } from '../../../lib/utils';
-import { Icon } from '../../typography/icon/Icon';
 
 function Breadcrumb({ className, ...props }: React.ComponentProps<'nav'>): React.JSX.Element {
   return (
