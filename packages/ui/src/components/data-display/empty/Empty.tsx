@@ -26,7 +26,7 @@ function EmptyHeader({ className, ...props }: React.ComponentProps<'div'>): Reac
     <div
       data-slot="empty-header"
       data-stack-size="xs"
-      data-row-type="header"
+      data-list-item-type="header"
       className={cn('stack empty-header', className)}
       {...props}
     />
@@ -37,7 +37,7 @@ function EmptyTitle({ className, ...props }: React.ComponentProps<'div'>): React
   return (
     <div
       data-slot="empty-title"
-      className={cn('row-title empty-title', className)}
+      className={cn('list-item-title empty-title', className)}
       {...props}
     />
   );
@@ -47,7 +47,7 @@ function EmptyDescription({ className, ...props }: React.ComponentProps<'p'>): R
   return (
     <div
       data-slot="empty-description"
-      className={cn('row-description empty-description', className)}
+      className={cn('list-item-description empty-description', className)}
       {...props}
     />
   );

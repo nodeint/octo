@@ -41,15 +41,15 @@ function Alert({
     props: mergeProps<'div'>(
       {
         role: ALERT_ROLE[variant],
-        className: cn('row alert', className),
+        className: cn('list-item alert', className),
       },
       props
     ),
     render,
     state: {
       slot: 'alert',
-      'row-type': 'content',
-      'row-size': 'md',
+      'list-item-type': 'content',
+      'list-item-size': 'md',
       variant,
       paint: paintName({ tone: tone ?? ALERT_TONE[variant], emphasis: 'surface' }),
     },
@@ -67,10 +67,10 @@ function createAlertPart(slot: string, recipe?: string): (props: useRender.Compo
   };
 }
 
-const AlertContent = createAlertPart('alert-content', 'row-content');
-const AlertTitle = createAlertPart('alert-title', 'row-title');
-const AlertDescription = createAlertPart('alert-description', 'row-description');
-const AlertAction = createAlertPart('alert-action', 'row-actions');
+const AlertContent = createAlertPart('alert-content', 'list-item-content');
+const AlertTitle = createAlertPart('alert-title', 'list-item-title');
+const AlertDescription = createAlertPart('alert-description', 'list-item-description');
+const AlertAction = createAlertPart('alert-action', 'list-item-actions');
 
 export { Alert, AlertAction, AlertContent, AlertDescription, AlertTitle };
 export type { AlertProps, AlertVariant };

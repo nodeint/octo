@@ -7,7 +7,7 @@
   padding-inline: var(--row-group-px);
 }
 
-/* The row skin (layout, hover, focus ring, trigger cover) comes from recipes/row.css. */
+/* The row skin (layout, hover, focus ring, trigger cover) comes from recipes/list.css. */
 .item {
   width: 100%;
 }
@@ -33,7 +33,7 @@
   flex: none;
 }
 
-/* The title row: the text and its marks. The text truncates in .row-title-text. */
+/* The title row: the text and its marks. The text truncates in .list-item-title-text. */
 .item-title {
   --row-title-display: flex;
   --row-title-align: center;

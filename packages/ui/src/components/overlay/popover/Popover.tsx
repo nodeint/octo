@@ -64,7 +64,7 @@ function PopoverHeader({ className, ...props }: React.ComponentProps<'div'>): Re
   return (
     <div
       data-slot="popover-header"
-      data-row-type="content"
+      data-list-item-type="content"
       className={cn('popover-header', className)}
       {...props}
     />
@@ -75,7 +75,7 @@ function PopoverTitle({ className, ...props }: PopoverPrimitive.Title.Props): Re
   return (
     <PopoverPrimitive.Title
       data-slot="popover-title"
-      className={cn('row-title popover-title', className)}
+      className={cn('list-item-title popover-title', className)}
       {...props}
     />
   );
@@ -88,7 +88,7 @@ function PopoverDescription({
   return (
     <PopoverPrimitive.Description
       data-slot="popover-description"
-      className={cn('row-description popover-description', className)}
+      className={cn('list-item-description popover-description', className)}
       {...props}
     />
   );

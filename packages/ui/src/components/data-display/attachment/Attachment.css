@@ -65,8 +65,8 @@
   opacity: 1;
 }
 
-.attachment[data-state='uploading'] .row-title,
-.attachment[data-state='processing'] .row-title {
+.attachment[data-state='uploading'] .list-item-title,
+.attachment[data-state='processing'] .list-item-title {
   background-image: var(--shimmer-image);
   background-repeat: no-repeat;
   background-size: var(--shimmer-size);

@@ -36,8 +36,8 @@ function ItemGroup({
         role="list"
         data-slot="item-group"
         data-orientation="vertical"
-        data-row-group-size={size}
-        className={cn('row-group item-group', className)}
+        data-list-size={size}
+        className={cn('list item-group', className)}
         {...props}
       />
     </ItemGroupContext.Provider>
@@ -106,7 +106,7 @@ function Item({
     props: mergeProps<'div'>(
       {
         role,
-        className: cn('row item', className),
+        className: cn('list-item item', className),
       },
       props
     ),
@@ -120,7 +120,7 @@ function Item({
       paint: ITEM_PAINT[variant],
       bordered: variant === 'outline' ? true : undefined,
       'media-size': ITEM_MEDIA_SIZE[size],
-      'row-size': size,
+      'list-item-size': size,
     },
     });
 }
@@ -129,9 +129,9 @@ function ItemContent({ className, ...props }: React.ComponentProps<'div'>): Reac
   return (
     <div
       data-slot="item-content"
-      data-row-type="content"
+      data-list-item-type="content"
       className={cn(
-        'row-content item-content',
+        'list-item-content item-content',
         className
       )}
       {...props}
@@ -142,7 +142,7 @@ function ItemContent({ className, ...props }: React.ComponentProps<'div'>): Reac
 /** Wrap plain text so it can truncate beside the title's marks; an element child keeps its own layout. */
 function wrapTitleText(child: React.ReactNode): React.ReactNode {
   if (typeof child === 'string' || typeof child === 'number') {
-    return <span className="row-title-text">{child}</span>;
+    return <span className="list-item-title-text">{child}</span>;
   }
   return child;
 }
@@ -151,7 +151,7 @@ function ItemTitle({ className, children, ...props }: React.ComponentProps<'div'
   return (
     <div
       data-slot="item-title"
-      className={cn('row-title item-title', className)}
+      className={cn('list-item-title item-title', className)}
       {...props}
     >
       {React.Children.map(children, wrapTitleText)}
@@ -172,7 +172,7 @@ function ItemTrigger({ className, render, children, ...props }: ItemTriggerProps
     props: mergeProps<'button'>(
       {
         type: render === undefined ? 'button' : undefined,
-        className: cn('row-trigger', className),
+        className: cn('list-item-trigger', className),
         children: React.Children.map(children, wrapTitleText),
       },
       props
@@ -187,7 +187,7 @@ function ItemMeta({ className, ...props }: React.ComponentProps<'p'>): React.JSX
   return (
     <p
       data-slot="item-meta"
-      className={cn('row-meta', className)}
+      className={cn('list-item-meta', className)}
       {...props}
     />
   );
@@ -198,7 +198,7 @@ function ItemDescription({ className, ...props }: React.ComponentProps<'p'>): Re
     <p
       data-slot="item-description"
       className={cn(
-        'row-description',
+        'list-item-description',
         className
       )}
       {...props}
@@ -210,7 +210,7 @@ function ItemActions({ className, ...props }: React.ComponentProps<'div'>): Reac
   return (
     <div
       data-slot="item-actions"
-      className={cn('row-actions item-actions', className)}
+      className={cn('list-item-actions item-actions', className)}
       {...props}
     />
   );

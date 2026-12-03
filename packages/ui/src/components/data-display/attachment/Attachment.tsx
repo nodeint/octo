@@ -28,9 +28,9 @@ function Attachment({
     defaultTagName: 'div',
     props: mergeProps<'div'>(
       {
-        className: cn('row row-focus-within row-hover-child attachment', className),
+        className: cn('list-item list-item-focus-within list-item-hover-child attachment', className),
         'data-media-size': size,
-        'data-row-size': size,
+        'data-list-item-size': size,
       } as React.ComponentProps<'div'>,
       props
     ),
@@ -40,7 +40,7 @@ function Attachment({
       state,
       size,
       orientation,
-      'row-invalid': state === 'error',
+      'list-item-invalid': state === 'error',
     },
   });
 }
@@ -55,15 +55,15 @@ function createPart(
       defaultTagName: tag,
       props: mergeProps<'div'>({ className: cn(recipe, slot, className) }, props),
       render,
-      state: { slot, 'row-type': recipe === 'row-content' ? 'compact' : undefined },
+      state: { slot, 'list-item-type': recipe === 'list-item-content' ? 'compact' : undefined },
     });
   };
 }
 
-const AttachmentContent = createPart('div', 'attachment-content', 'row-content');
-const AttachmentTitle = createPart('span', 'attachment-title', 'row-title row-title-text');
-const AttachmentDescription = createPart('span', 'attachment-description', 'row-description');
-const AttachmentActions = createPart('div', 'attachment-actions', 'row-actions');
+const AttachmentContent = createPart('div', 'attachment-content', 'list-item-content');
+const AttachmentTitle = createPart('span', 'attachment-title', 'list-item-title list-item-title-text');
+const AttachmentDescription = createPart('span', 'attachment-description', 'list-item-description');
+const AttachmentActions = createPart('div', 'attachment-actions', 'list-item-actions');
 
 function AttachmentAction({
   className,
@@ -103,7 +103,7 @@ function AttachmentTrigger({
     props: mergeProps<'button'>(
       {
         type: resolveTriggerType(render, type),
-        className: cn('row-trigger row-trigger-cover attachment-trigger', className),
+        className: cn('list-item-trigger list-item-trigger-cover attachment-trigger', className),
       },
       props
     ),
@@ -121,7 +121,7 @@ function AttachmentGroup({
 }: useRender.ComponentProps<'div'>): React.JSX.Element {
   return useRender({
     defaultTagName: 'div',
-    props: mergeProps<'div'>({ className: cn('row-group attachment-group', className) }, props),
+    props: mergeProps<'div'>({ className: cn('list attachment-group', className) }, props),
     render,
     state: { slot: 'attachment-group', orientation: 'horizontal' },
   });

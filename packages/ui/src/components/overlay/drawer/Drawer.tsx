@@ -70,7 +70,7 @@ function DrawerContent({
       <DrawerPrimitive.Viewport data-slot="drawer-viewport" data-side={side} className="modal-side-viewport">
         <DrawerPrimitive.Popup
           data-slot="drawer-content"
-          data-row-type="header"
+          data-list-item-type="header"
           data-side={side}
           render={<Panel />}
           className={cn('modal-content modal-side drawer-content', className)}
@@ -120,7 +120,7 @@ function DrawerTitle({ className, ...props }: DrawerPrimitive.Title.Props): Reac
   return (
     <DrawerPrimitive.Title
       data-slot="drawer-title"
-      className={cn('row-title', className)}
+      className={cn('list-item-title', className)}
       {...props}
     />
   );
@@ -133,7 +133,7 @@ function DrawerDescription({
   return (
     <DrawerPrimitive.Description
       data-slot="drawer-description"
-      className={cn('row-description', className)}
+      className={cn('list-item-description', className)}
       {...props}
     />
   );

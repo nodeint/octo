@@ -1,22 +1,22 @@
 /*
- * Row: the strip of media, content and actions (item, attachment, alert) and the title and description text
+ * List item: the strip of media, content and actions (item, attachment, alert) and the title and description text
  * (alert, empty, popover). A component adds the classes and sets the input tokens on its own root.
- *   row            the strip: border, radius, hover wash, focus ring
- *   row-group      a scrolling column (data-orientation='vertical') or strip (data-orientation='horizontal') of rows, always set, same snap and hidden scrollbar on both; the gap follows the size of the rows it holds (md without one)
- *   row-content    the text column
- *   row-title      the title; plain text goes in row-title-text so it truncates
- *   row-description, row-meta, row-actions, row-trigger, row-trigger-cover, row-hover-child, row-focus-within
+ *   list-item            the strip: border, radius, hover wash, focus ring
+ *   list                 a scrolling column (data-orientation='vertical') or strip (data-orientation='horizontal') of rows, always set, same snap and hidden scrollbar on both; the gap follows the size of the rows it holds (md without one)
+ *   list-item-content  the text column
+ *   list-item-title    the title; plain text goes in list-item-title-text so it truncates
+ *   list-item-description, list-item-meta, list-item-actions, list-item-trigger, list-item-trigger-cover, list-item-hover-child, list-item-focus-within
  *
- * data-row-type on the element wrapping title and description picks their text roles: content, header, compact.
- * data-row-size picks the padding, gaps and radius: xs, sm, md, lg.
- * data-row-group-size on a row-group does the same for every direct row and overrides their own data-row-size.
+ * data-list-item-type on the element wrapping title and description picks their text roles: content, header, compact.
+ * data-list-item-size picks the padding, gaps and radius: xs, sm, md, lg.
+ * data-list-size on a list does the same for every direct row and overrides their own data-list-item-size.
  * A component never re-declares what a type sets.
- * Color comes from the data-paint on the row (--variant-*); data-row-invalid paints the invalid pair.
+ * Color comes from the data-paint on the row (--variant-*); data-list-item-invalid paints the invalid pair.
  * Input tokens: --row-px, --row-py, --row-gap, --row-lead-gap (the gap after a leading icon in a grid row), --row-content-gap, --row-align, --row-border-width,
  * --row-radius, --row-border-style, --row-title-display, --row-title-align, --row-description-color, --row-meta-color.
  */
-[data-row-type] {
-  &[data-row-type='content'] {
+[data-list-item-type] {
+  &[data-list-item-type='content'] {
     --row-title-family: inherit;
     --row-title-size: var(--role-label-size);
     --row-title-leading: var(--role-label-leading);
@@ -28,7 +28,7 @@
     --row-description-lines: 3;
   }
 
-  &[data-row-type='header'] {
+  &[data-list-item-type='header'] {
     --row-title-family: var(--role-title-sm-family);
     --row-title-size: var(--role-title-sm-size);
     --row-title-leading: var(--role-title-sm-leading);
@@ -40,7 +40,7 @@
     --row-description-lines: 2;
   }
 
-  &[data-row-type='compact'] {
+  &[data-list-item-type='compact'] {
     --row-title-family: inherit;
     --row-title-size: var(--role-label-size);
     --row-title-leading: var(--role-label-leading);
@@ -53,13 +53,13 @@
   }
 }
 
-[data-row-size] {
-  &[data-row-size='xs'] [data-row-type='content'] {
+[data-list-item-size] {
+  &[data-list-item-size='xs'] [data-list-item-type='content'] {
     --row-description-size: var(--role-body-sm-size);
     --row-description-leading: var(--role-body-sm-leading);
   }
 
-  &[data-row-size='xs'] {
+  &[data-list-item-size='xs'] {
     --row-radius: var(--radius-surface-xs);
     --row-px: var(--space-sm);
     --row-py: var(--space-xs);
@@ -68,7 +68,7 @@
     --row-actions-gap: var(--space-xxs);
   }
 
-  &[data-row-size='sm'] {
+  &[data-list-item-size='sm'] {
     --row-radius: var(--radius-surface-sm);
     --row-px: var(--space-md);
     --row-py: var(--space-sm);
@@ -77,7 +77,7 @@
     --row-actions-gap: var(--space-xxs);
   }
 
-  &[data-row-size='md'] {
+  &[data-list-item-size='md'] {
     --row-radius: var(--radius-surface-md);
     --row-px: var(--space-md);
     --row-py: var(--space-sm);
@@ -86,7 +86,7 @@
     --row-actions-gap: var(--space-xxs);
   }
 
-  &[data-row-size='lg'] {
+  &[data-list-item-size='lg'] {
     --row-radius: var(--radius-surface-lg);
     --row-px: var(--space-lg);
     --row-py: var(--space-md);
@@ -97,8 +97,8 @@
 }
 
 /* A group sets the --row-group-* tokens; the rows it holds read them instead of their own size. */
-[data-row-group-size] {
-  &[data-row-group-size='xs'] {
+[data-list-size] {
+  &[data-list-size='xs'] {
     --row-group-radius: var(--radius-surface-xs);
     --row-group-px: var(--space-sm);
     --row-group-py: var(--space-xs);
@@ -107,7 +107,7 @@
     --row-group-actions-gap: var(--space-xxs);
   }
 
-  &[data-row-group-size='sm'] {
+  &[data-list-size='sm'] {
     --row-group-radius: var(--radius-surface-sm);
     --row-group-px: var(--space-md);
     --row-group-py: var(--space-sm);
@@ -116,7 +116,7 @@
     --row-group-actions-gap: var(--space-xxs);
   }
 
-  &[data-row-group-size='md'] {
+  &[data-list-size='md'] {
     --row-group-radius: var(--radius-surface-md);
     --row-group-px: var(--space-md);
     --row-group-py: var(--space-sm);
@@ -125,7 +125,7 @@
     --row-group-actions-gap: var(--space-xxs);
   }
 
-  &[data-row-group-size='lg'] {
+  &[data-list-size='lg'] {
     --row-group-radius: var(--radius-surface-lg);
     --row-group-px: var(--space-lg);
     --row-group-py: var(--space-md);
@@ -134,7 +134,7 @@
     --row-group-actions-gap: var(--space-xs);
   }
 
-  & > .row {
+  & > .list-item {
     --row-radius: var(--row-group-radius);
     --row-px: var(--row-group-px);
     --row-py: var(--row-group-py);
@@ -144,7 +144,7 @@
   }
 }
 
-.row {
+.list-item {
   --row-border-width: var(--border-width-thin);
   --row-lead-gap: var(--space-md);
   display: flex;
@@ -166,13 +166,13 @@
   transition-timing-function: var(--default-transition-timing-function);
 
   /* The trigger's ::after covers the row; actions sit above the cover. */
-  &:has(.row-trigger) {
+  &:has(.list-item-trigger) {
     position: relative;
   }
 }
 
 /* Rows in a scrolling column or strip; both orientations scroll, snap and hide the scrollbar alike. Size lives on the rows, so the group reads the smallest size it holds. */
-.row-group {
+.list {
   display: flex;
   min-width: 0;
   min-height: 0;
@@ -185,24 +185,24 @@
     display: none;
   }
 
-  & > .row {
+  & > .list-item {
     flex: none;
     scroll-snap-align: start;
   }
 
-  &:has(.row[data-row-size='sm']) {
+  &:has(.list-item[data-list-item-size='sm']) {
     gap: var(--space-sm);
   }
 
-  &:has(.row[data-row-size='xs']) {
+  &:has(.list-item[data-list-item-size='xs']) {
     gap: var(--space-xs);
   }
 
-  &[data-row-group-size='sm'] {
+  &[data-list-size='sm'] {
     gap: var(--space-sm);
   }
 
-  &[data-row-group-size='xs'] {
+  &[data-list-size='xs'] {
     gap: var(--space-xs);
   }
 
@@ -224,48 +224,48 @@
 }
 
 /*
- * The hover and focus lists cover several subjects, so they stay flat (convention rule 6). The `.row` block
- * follows them: .row[data-row-invalid] must win over the focus list on a specificity tie.
+ * The hover and focus lists cover several subjects, so they stay flat (convention rule 6). The `.list-item` block
+ * follows them: .list-item[data-list-item-invalid] must win over the focus list on a specificity tie.
  */
-.row:is(a, button):hover,
-.row:has(.row-trigger):hover,
-.row-hover-child:has(> a, > button):hover {
+.list-item:is(a, button):hover,
+.list-item:has(.list-item-trigger):hover,
+.list-item-hover-child:has(> a, > button):hover {
   background-color: var(--variant-bg-hover, var(--base-bg-active));
 }
 
-.row:focus-visible,
-.row:has(.row-trigger:focus-visible),
-.row-focus-within:focus-within {
+.list-item:focus-visible,
+.list-item:has(.list-item-trigger:focus-visible),
+.list-item-focus-within:focus-within {
   border-color: var(--variant-border-focus, var(--state-focus-border));
   box-shadow: var(--variant-shadow-focus, var(--state-focus-shadow));
   outline: var(--focus-width) solid transparent;
 }
 
-/* Second .row block (convention rule 7): it must follow the focus list so .row[data-row-invalid] wins the tie. */
-.row {
+/* Second .list-item block (convention rule 7): it must follow the focus list so .list-item[data-list-item-invalid] wins the tie. */
+.list-item {
   /* A selected row reads the active slots of its paint; everything on the fill reads the fg. */
   &[aria-selected='true'] {
     background-color: var(--variant-bg-active, var(--base-bg-active));
     color: var(--variant-fg-active, var(--variant-fg));
   }
 
-  &[aria-selected='true'] :is(.row-description, .row-meta) {
+  &[aria-selected='true'] :is(.list-item-description, .list-item-meta) {
     color: var(--variant-fg-active, var(--variant-fg));
   }
 
   /* After the focus rule on purpose: invalid paint wins while focused, so there is one ring. */
-  &[data-row-invalid] {
+  &[data-list-item-invalid] {
     border-color: var(--variant-border-invalid, var(--state-invalid-border));
     box-shadow: var(--variant-shadow-invalid, var(--state-invalid-shadow));
   }
 
-  &:has(.row-trigger) .row-actions :is(a, button, input, select, textarea, [tabindex]) {
+  &:has(.list-item-trigger) .list-item-actions :is(a, button, input, select, textarea, [tabindex]) {
     position: relative;
     z-index: var(--z-raised);
   }
 }
 
-.row-trigger {
+.list-item-trigger {
   display: flex;
   align-items: center;
   gap: var(--row-gap);
@@ -283,13 +283,13 @@
   }
 }
 
-.row-trigger-cover {
+.list-item-trigger-cover {
   position: absolute;
   inset: 0;
   z-index: var(--z-raised);
 }
 
-.row-content {
+.list-item-content {
   display: flex;
   flex: 1 1 0%;
   flex-direction: column;
@@ -298,7 +298,7 @@
   min-width: 0;
 }
 
-.row-title {
+.list-item-title {
   display: var(--row-title-display, block);
   align-items: var(--row-title-align, normal);
   gap: var(--row-gap, var(--space-sm));
@@ -310,7 +310,7 @@
   text-underline-offset: 4px;
 }
 
-.row-title-text {
+.list-item-title-text {
   display: block;
   min-width: 0;
   overflow: hidden;
@@ -318,7 +318,7 @@
   white-space: nowrap;
 }
 
-.row-description {
+.list-item-description {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: var(--row-description-lines, none);
@@ -330,7 +330,7 @@
   color: var(--row-description-color, var(--row-description-type-color, var(--variant-fg-muted)));
 }
 
-.row-meta {
+.list-item-meta {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 1;
@@ -342,7 +342,7 @@
   color: var(--row-meta-color, var(--variant-fg-subtle));
 }
 
-.row-actions {
+.list-item-actions {
   display: flex;
   align-items: center;
   gap: var(--row-actions-gap);

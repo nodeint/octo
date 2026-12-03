@@ -22,7 +22,7 @@ The styles (tokens, recipes, appearance, utilities) live in `@workspace/ds`; see
 
 A recipe is a stylesheet in `src/styles/recipes/` that gives a kind of element its skin. It binds token roles to
 properties and states for every element that opts in by adding the recipe's class
-(`action`, `box`, `chip`, `field-control`, `group`, `header`, `media`, `menu-row`, `panel`, `row`, `stack`).
+(`action`, `box`, `chip`, `field-control`, `group`, `header`, `media`, `menu-row`, `panel`, `list`, `stack`).
 Recipes live in the `recipes` cascade layer, which sits below `components`: a component rule beats a recipe rule
 whatever the specificity, so a component overrides a recipe without raising its selector.
 
@@ -39,7 +39,7 @@ A stylesheet is a recipe when all of these hold:
    `[data-field-size]` in `field-control.css`, and `[data-group-size]` in `group.css` declare component tokens
    (`--action-*`, `--field-*`, `--group-*`) from the control and radius scales (`--control-*`, `--radius-*`).
    `[data-panel-size]` in `panel.css` declares `--panel-inset` and `--panel-gap` from the `--inset-*` and `--gap-*` roles.
-   `[data-row-size]` and `[data-row-type]` in `row.css` declare `--row-*` tokens from the control, space and role scales.
+   `[data-list-item-size]` and `[data-list-item-type]` in `list.css` declare `--row-*` tokens from the control, space and role scales.
    `octo/token-tier` skips custom properties declared in a recipe.
    `group.css` opts in by the `group` class, but it only hands `--group-*` tokens to the actions and fields inside a group.
 4. Owns its own parts only. It may lay out the parts it owns (`.menu-content` stacks `.menu-row`s).
@@ -72,14 +72,14 @@ Read direction:
 A part sets `--media-size` (or `--media-width` and `--media-height`), `--media-radius`, `--media-background`,
 `--media-fg` and `--media-icon-size` on its own root, and an image part adds `data-media-fit="image"`.
 
-`row.css` is the `row` skin: the strip of media, content and actions that item, attachment and alert share, and the
-title and description text that alert, empty and popover also add (`row-title`, `row-description`).
-`data-row-type` on the element that wraps the title and description picks their text roles
-(`content`, `header`, `compact`), and `data-row-size` (`xs`, `sm`, `md`) picks the padding and gaps.
-`row-group` holds rows in a column (`data-orientation="vertical"`, item group) or a scrolling strip
+`list.css` is the `list` skin: the strip of media, content and actions that item, attachment and alert share, and the
+title and description text that alert, empty and popover also add (`list-item-title`, `list-item-description`).
+`data-list-item-type` on the element that wraps the title and description picks their text roles
+(`content`, `header`, `compact`), and `data-list-item-size` (`xs`, `sm`, `md`) picks the padding and gaps.
+`list` holds rows in a column (`data-orientation="vertical"`, item group) or a scrolling strip
 (`data-orientation="horizontal"`, attachment group); set the orientation always, and the gap follows the size of
 the rows it holds; `--row-lead-gap` is the gap after a leading icon in a grid row (alert).
-The row reads its color from `data-paint` (`--variant-*`), and `data-row-invalid` paints the invalid pair.
+The row reads its color from `data-paint` (`--variant-*`), and `data-list-item-invalid` paints the invalid pair.
 Dialog, alert dialog and drawer set the type on their content.
 A component sets the input tokens listed in the file header on its own root, and a state color goes in
 `--row-description-color`. It never re-declares what a type sets and never overrides a `row` property.
@@ -95,7 +95,7 @@ takes the first line.
 body-lg description, 2 lines); without it the header is `md` (title-sm, 2 lines). Every `.header` declares its own
 type, so a nested header never inherits an outer one.
 The recipe has its own text roles because card and section never use the `--row-*` size system; it reads only
-`--role-*` tokens, and `row.css` is the reference its values match.
+`--role-*` tokens, and `list.css` is the reference its values match.
 The panel-header band stays in `panel.css`.
 
 `link.css` styles `[data-link]`: `data-link` is `none`, `hover` or `always` for the underline, and a bare `data-link`
@@ -136,8 +136,8 @@ starts from. Review a recipe against these checks:
    A context selector puts `&` last (`:focus > &`). A type selector on the subject is written `&:is(svg)`, never `svg&`.
    No bare nested selector.
 3. Nest at most two levels below the top-level block.
-4. An attribute that applies without a class (`[data-box-*]`, `[data-media-size]`, `[data-row-type]`, `[data-row-size]`,
-   `[data-row-group-size]`, `[data-action-size]`, `[data-icon-size]`, `[data-link]`)
+4. An attribute that applies without a class (`[data-box-*]`, `[data-media-size]`, `[data-list-item-type]`, `[data-list-item-size]`,
+   `[data-list-size]`, `[data-action-size]`, `[data-icon-size]`, `[data-link]`)
    is one top-level block per attribute, with its values nested inside: `[data-x] { &[data-x='v'] { … } }`.
    A rule pairing two attributes nests under the first.
    These blocks have a specificity of (0,2,0), not (0,1,0). Check that no element can carry the attribute and a
