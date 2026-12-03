@@ -20,7 +20,7 @@
 .floating-content {
   z-index: var(--z-floating);
   --floating-inset: var(--inset-sm);
-  --floating-gap: var(--gap-sm);
+  --floating-gap: var(--gap-xs);
 
   width: var(--floating-size-width, auto);
   min-width: var(--box-w-sm);
