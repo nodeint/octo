@@ -57,12 +57,60 @@ function ComponentDocsPage(): React.JSX.Element {
   );
 }
 
-/** Under the Storybook Vitest plugin, compare each story with its reference screenshot. */
+/** Space, in px, kept around a dialog in its screenshot so the ring drawn outside its box is not cropped. */
+const DIALOG_SHOT_MARGIN = 8;
+
+/**
+ * Captures the open dialog with its border. A dialog draws that border as a box-shadow ring outside its box, and an
+ * element screenshot stops at the box, so this captures a transparent probe that extends past the dialog instead.
+ */
+async function matchDialogScreenshot(doc: Document, id: string): Promise<void> {
+  const { expect } = await import('vitest');
+  const { page } = await import('vitest/browser');
+  const dialog = doc.querySelector('[role="dialog"], [role="alertdialog"]');
+  if (dialog === null) throw new Error('No open dialog to screenshot.');
+  const rect = dialog.getBoundingClientRect();
+  const probe = doc.createElement('div');
+  probe.setAttribute('aria-hidden', 'true');
+  Object.assign(probe.style, {
+    position: 'fixed',
+    pointerEvents: 'none',
+    left: `${rect.left - DIALOG_SHOT_MARGIN}px`,
+    top: `${rect.top - DIALOG_SHOT_MARGIN}px`,
+    width: `${rect.width + DIALOG_SHOT_MARGIN + DIALOG_SHOT_MARGIN}px`,
+    height: `${rect.height + DIALOG_SHOT_MARGIN + DIALOG_SHOT_MARGIN}px`,
+  });
+  doc.body.append(probe);
+  try {
+    await expect.element(page.elementLocator(probe)).toMatchScreenshot(id);
+  } finally {
+    probe.remove();
+  }
+}
+
+/**
+ * Under the Storybook Vitest plugin, compare each story with its reference screenshot.
+ * By default only the story canvas is captured. A story that leaves a portal popup open sets
+ * `parameters.screenshot`: `'page'` captures the whole page (the popup and its scrim), and `'dialog'` captures
+ * the open `dialog` or `alertdialog` with its border.
+ */
 const matchScreenshot: NonNullable<Preview['afterEach']> = async (context) => {
   if (import.meta.env.MODE !== 'test') return;
   const { expect } = await import('vitest');
   const { page } = await import('vitest/browser');
   const canvas = context.canvasElement;
+  const { screenshot } = context.parameters;
+  if (screenshot === 'page' || screenshot === 'dialog') {
+    const doc = canvas.ownerDocument;
+    // The popup fades and zooms in; capture only once every animation has settled.
+    await Promise.all(doc.getAnimations().map((animation) => animation.finished));
+    if (screenshot === 'dialog') {
+      await matchDialogScreenshot(doc, context.id);
+    } else {
+      await expect.element(page.elementLocator(doc.body)).toMatchScreenshot(context.id);
+    }
+    return;
+  }
   // The canvas fills the viewport; shrink it so the reference image holds only the story.
   canvas.style.width = 'fit-content';
   canvas.style.height = 'fit-content';

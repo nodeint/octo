@@ -19,13 +19,12 @@ import {
 import * as React from 'react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 
-import { Captioned } from '../support/matrix';
+import { openDialog } from '../support/dialog';
 
 const SIZES = ['sm', 'md', 'lg', 'xl', 'full'] as const;
 /** The least gap, in px, between a dialog scrolled to the end and the screen edge. */
 const MIN_EDGE_GAP = 8;
 const SCROLLS = ['none', 'inside', 'outside'] as const;
-const LAYOUTS = ['end', 'stack'] as const;
 
 const LOREM = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et '
   + 'dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea '
@@ -63,6 +62,10 @@ const meta = {
 export default meta;
 
 type Story = StoryObj<typeof meta>;
+
+const openProfile: NonNullable<Story['play']> = async ({ canvasElement }) => {
+  await openDialog(canvasElement, 'Open dialog');
+};
 
 function Profile({ size, showCloseButton, scroll }: {
   size?: (typeof SIZES)[number];
@@ -102,58 +105,106 @@ export const Demo: Story = {
   render: (args) => <Profile size={args.size} showCloseButton={args.showCloseButton} scroll={args.scroll} />,
 };
 
-export const Sizes: Story = {
-  parameters: { docs: { description: { story: 'Every width, narrowest first.' } } },
-  render: () => (
-    <Stack orientation="horizontal" gap="lg">
-      {SIZES.map((size) => (
-        <Captioned key={size} caption={`size="${size}"`}>
-          <Profile size={size} />
-        </Captioned>
-      ))}
-    </Stack>
-  ),
+export const SizeSm: Story = {
+  parameters: {
+    screenshot: 'dialog',
+    docs: { description: { story: 'The `sm` width, opened.' } },
+  },
+  render: () => <Profile size="sm" />,
+  play: openProfile,
 };
 
-export const CloseButton: Story = {
-  parameters: { docs: { description: { story: 'The corner close action, shown and hidden.' } } },
-  render: () => (
-    <Stack orientation="horizontal" gap="lg">
-      {[true, false].map((show) => (
-        <Captioned key={String(show)} caption={`showCloseButton={${show}}`}>
-          <Profile showCloseButton={show} />
-        </Captioned>
-      ))}
-    </Stack>
-  ),
+export const SizeMd: Story = {
+  parameters: {
+    screenshot: 'dialog',
+    docs: { description: { story: 'The default `md` width, opened.' } },
+  },
+  render: () => <Profile size="md" />,
+  play: openProfile,
 };
 
-export const FooterLayouts: Story = {
-  parameters: { docs: { description: { story: '`end` right-aligns the actions in a row; `stack` keeps a column.' } } },
-  render: () => (
-    <Stack orientation="horizontal" gap="lg">
-      {LAYOUTS.map((layout) => (
-        <Captioned key={layout} caption={`layout="${layout}"`}>
-          <Dialog>
-            <DialogTrigger render={<Action variant="outline">Open dialog</Action>} />
-            <DialogContent size="sm">
-              <DialogHeader>
-                <DialogHeaderMedia size="lg">!</DialogHeaderMedia>
-                <DialogHeaderContent>
-                  <DialogTitle>Share link</DialogTitle>
-                  <DialogDescription>Anyone who has this link will be able to view this.</DialogDescription>
-                </DialogHeaderContent>
-              </DialogHeader>
-              <DialogFooter layout={layout}>
-                <DialogClose>Cancel</DialogClose>
-                <Action>Copy link</Action>
-              </DialogFooter>
-            </DialogContent>
-          </Dialog>
-        </Captioned>
-      ))}
-    </Stack>
-  ),
+export const SizeLg: Story = {
+  parameters: {
+    screenshot: 'dialog',
+    docs: { description: { story: 'The `lg` width, opened.' } },
+  },
+  render: () => <Profile size="lg" />,
+  play: openProfile,
+};
+
+export const SizeXl: Story = {
+  parameters: {
+    screenshot: 'dialog',
+    docs: { description: { story: 'The `xl` width, opened.' } },
+  },
+  render: () => <Profile size="xl" />,
+  play: openProfile,
+};
+
+export const SizeFull: Story = {
+  parameters: {
+    screenshot: 'dialog',
+    docs: { description: { story: 'The `full` width, which covers the screen, opened.' } },
+  },
+  render: () => <Profile size="full" />,
+  play: openProfile,
+};
+
+export const CloseButtonShown: Story = {
+  parameters: {
+    screenshot: 'dialog',
+    docs: { description: { story: 'The corner close action, shown.' } },
+  },
+  render: () => <Profile showCloseButton />,
+  play: openProfile,
+};
+
+export const CloseButtonHidden: Story = {
+  parameters: {
+    screenshot: 'dialog',
+    docs: { description: { story: 'The corner close action, hidden.' } },
+  },
+  render: () => <Profile showCloseButton={false} />,
+  play: openProfile,
+};
+
+function Share({ layout }: { layout: 'end' | 'stack' }): React.JSX.Element {
+  return (
+    <Dialog>
+      <DialogTrigger render={<Action variant="outline">Open dialog</Action>} />
+      <DialogContent size="sm">
+        <DialogHeader>
+          <DialogHeaderMedia size="lg">!</DialogHeaderMedia>
+          <DialogHeaderContent>
+            <DialogTitle>Share link</DialogTitle>
+            <DialogDescription>Anyone who has this link will be able to view this.</DialogDescription>
+          </DialogHeaderContent>
+        </DialogHeader>
+        <DialogFooter layout={layout}>
+          <DialogClose>Cancel</DialogClose>
+          <Action>Copy link</Action>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+export const FooterLayoutEnd: Story = {
+  parameters: {
+    screenshot: 'dialog',
+    docs: { description: { story: '`end` right-aligns the actions in a row.' } },
+  },
+  render: () => <Share layout="end" />,
+  play: openProfile,
+};
+
+export const FooterLayoutStack: Story = {
+  parameters: {
+    screenshot: 'dialog',
+    docs: { description: { story: '`stack` keeps the actions in a column.' } },
+  },
+  render: () => <Share layout="stack" />,
+  play: openProfile,
 };
 
 function LongDialog({ scroll, size }: { scroll?: 'inside' | 'outside'; size?: (typeof SIZES)[number] }): React.JSX.Element {
@@ -178,40 +229,23 @@ function LongDialog({ scroll, size }: { scroll?: 'inside' | 'outside'; size?: (t
   );
 }
 
-export const Scrolls: Story = {
-  parameters: { docs: { description: { story: '`inside` fixes the height and scrolls the body; `outside` grows the dialog and scrolls the viewport.' } } },
-  render: () => (
-    <Stack orientation="horizontal" gap="lg">
-      {(['inside', 'outside'] as const).map((scroll) => (
-        <Captioned key={scroll} caption={`scroll="${scroll}"`}>
-          <LongDialog scroll={scroll} />
-        </Captioned>
-      ))}
-    </Stack>
-  ),
-};
-
-export const FullScreen: Story = {
+export const ScrollInside: Story = {
   parameters: {
-    docs: {
-      description: {
-        story: '`size="full"` covers the whole screen. Its scroll is `inside` unless set, and `outside` scrolls the whole dialog.',
-      },
-    },
+    screenshot: 'dialog',
+    docs: { description: { story: '`scroll="inside"` fixes the height and scrolls the body, so the footer stays in view.' } },
   },
-  render: () => (
-    <Stack orientation="horizontal" gap="lg">
-      {([undefined, 'outside'] as const).map((scroll) => (
-        <Captioned key={scroll ?? 'default'} caption={scroll === undefined ? 'size="full"' : `size="full" scroll="${scroll}"`}>
-          <LongDialog size="full" scroll={scroll} />
-        </Captioned>
-      ))}
-    </Stack>
-  ),
+  render: () => <LongDialog scroll="inside" />,
+  play: openProfile,
 };
 
 export const Rtl: Story = {
-  parameters: { docs: { description: { story: 'A right-to-left dialog: the text, close action and footer actions mirror.' } } },
+  parameters: {
+    screenshot: 'dialog',
+    docs: { description: { story: 'A right-to-left dialog: the text, close action and footer actions mirror.' } },
+  },
+  play: async ({ canvasElement }) => {
+    await openDialog(canvasElement, 'فتح الحوار');
+  },
   render: () => (
     <Stack dir="rtl">
       <Dialog>
@@ -252,7 +286,9 @@ export const CloseClosesDialog: Story = {
 
 export const OutsideScrollsViewport: Story = {
   tags: ['!autodocs'],
-  parameters: { docs: { description: { story: 'With `scroll="outside"` the viewport scrolls and the dialog keeps its full height.' } } },
+  parameters: {
+    screenshot: 'page',
+    docs: { description: { story: 'With `scroll="outside"` the viewport scrolls and the dialog keeps its full height.' } } },
   render: () => <LongDialog scroll="outside" />,
   play: async ({ canvasElement, canvas }) => {
     const body = within(canvasElement.ownerDocument.body);
@@ -272,7 +308,9 @@ export const OutsideScrollsViewport: Story = {
 
 export const FullScreenCoversScreen: Story = {
   tags: ['!autodocs'],
-  parameters: { docs: { description: { story: 'A full-screen dialog fills the screen and keeps its footer in view while the body scrolls.' } } },
+  parameters: {
+    screenshot: 'page',
+    docs: { description: { story: 'A full-screen dialog fills the screen and keeps its footer in view while the body scrolls.' } } },
   render: () => <LongDialog size="full" />,
   play: async ({ canvasElement, canvas }) => {
     const body = within(canvasElement.ownerDocument.body);
@@ -291,7 +329,9 @@ export const FullScreenCoversScreen: Story = {
 
 export const FullScreenOutsideScrolls: Story = {
   tags: ['!autodocs'],
-  parameters: { docs: { description: { story: 'A full-screen dialog with outside scroll grows with its content, and the viewport scrolls to its end.' } } },
+  parameters: {
+    screenshot: 'page',
+    docs: { description: { story: 'A full-screen dialog with outside scroll grows with its content, and the viewport scrolls to its end.' } } },
   render: () => <LongDialog size="full" scroll="outside" />,
   play: async ({ canvasElement, canvas }) => {
     const body = within(canvasElement.ownerDocument.body);

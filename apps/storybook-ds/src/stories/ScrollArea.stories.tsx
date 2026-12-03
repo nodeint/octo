@@ -72,13 +72,15 @@ function Grid2({ children }: { children: React.ReactNode }): React.JSX.Element {
 
 async function scrollToMiddle(viewport: HTMLElement, axis: 'vertical' | 'horizontal'): Promise<void> {
   const isVertical = axis === 'vertical';
+  // A late web font changes the content height, which moves the middle; measure after it has loaded.
+  await document.fonts.ready;
   const range = isVertical
     ? viewport.scrollHeight - viewport.clientHeight
     : viewport.scrollWidth - viewport.clientWidth;
   const target = Math.round(range / HALF);
-  if (isVertical) viewport.scrollTo({ top: target });
-  else viewport.scrollTo({ left: target });
-  await waitFor(() => expect(isVertical ? viewport.scrollTop : viewport.scrollLeft).toBeGreaterThan(0));
+  // Jump without animation and wait for the exact offset, so every capture starts from the same position.
+  viewport.scrollTo(isVertical ? { top: target, behavior: 'instant' } : { left: target, behavior: 'instant' });
+  await waitFor(() => expect(isVertical ? viewport.scrollTop : viewport.scrollLeft).toBe(target));
 }
 
 function viewportOf(root: HTMLElement): HTMLElement {

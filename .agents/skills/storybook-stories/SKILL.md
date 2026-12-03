@@ -60,6 +60,9 @@ Shared helpers live in `apps/storybook-ds/src/support/`; layout and the docs pag
    A visual story may carry a `play` check and stay on the docs page.
    Pointer-dependent checks use `browserPointer()` from `support/pointer`.
    Their description says the check runs only under Vitest.
+   A story that leaves a portal popup open (dialog, alert dialog) opens it in `play` with `openDialog()` from
+   `support/dialog` and sets `parameters.screenshot`. `'dialog'` captures only the open dialog; `'page'` captures the
+   whole page with its scrim, for a check against the viewport. Without it the image holds only the trigger.
 8. **layout**: Set width only through `parameters.storyWidth` (`sm`, `md`, `lg`). Content that sizes from its
    container needs one. Never add a layout decorator; `storyLayoutDecorator` is global.
 9. **helpers**: Import shared helpers from `support/` and do not copy them.

@@ -17,7 +17,7 @@ import {
 import * as React from 'react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 
-import { Captioned } from '../support/matrix';
+import { openDialog } from '../support/dialog';
 
 const SIZES = ['md', 'sm'] as const;
 
@@ -45,6 +45,10 @@ const meta = {
 export default meta;
 
 type Story = StoryObj<typeof meta>;
+
+const openConfirm: NonNullable<Story['play']> = async ({ canvasElement }) => {
+  await openDialog(canvasElement, 'Show dialog', 'alertdialog');
+};
 
 function Confirm({ size, media }: { size?: 'md' | 'sm'; media?: string }): React.JSX.Element {
   return (
@@ -76,34 +80,50 @@ export const Demo: Story = {
   render: (args) => <Confirm size={args.size} />,
 };
 
-export const Sizes: Story = {
-  parameters: { docs: { description: { story: 'Both widths: `md` is wider, and `sm` suits a short question.' } } },
-  render: () => (
-    <Stack orientation="horizontal" gap="lg">
-      {SIZES.map((size) => (
-        <Captioned key={size} caption={`size="${size}"`}>
-          <Confirm size={size} />
-        </Captioned>
-      ))}
-    </Stack>
-  ),
+export const SizeMd: Story = {
+  parameters: {
+    screenshot: 'dialog',
+    docs: { description: { story: 'The default `md` width, opened.' } },
+  },
+  render: () => <Confirm size="md" />,
+  play: openConfirm,
 };
 
-export const WithMedia: Story = {
-  parameters: { docs: { description: { story: 'A header media sits beside the title and description, at both widths.' } } },
-  render: () => (
-    <Stack orientation="horizontal" gap="lg">
-      {SIZES.map((size) => (
-        <Captioned key={size} caption={`size="${size}"`}>
-          <Confirm size={size} media="!" />
-        </Captioned>
-      ))}
-    </Stack>
-  ),
+export const SizeSm: Story = {
+  parameters: {
+    screenshot: 'dialog',
+    docs: { description: { story: 'The `sm` width, for a short question, opened.' } },
+  },
+  render: () => <Confirm size="sm" />,
+  play: openConfirm,
+};
+
+export const WithMediaMd: Story = {
+  parameters: {
+    screenshot: 'dialog',
+    docs: { description: { story: 'A header media beside the title and description at `md`, opened.' } },
+  },
+  render: () => <Confirm size="md" media="!" />,
+  play: openConfirm,
+};
+
+export const WithMediaSm: Story = {
+  parameters: {
+    screenshot: 'dialog',
+    docs: { description: { story: 'A header media beside the title and description at `sm`, opened.' } },
+  },
+  render: () => <Confirm size="sm" media="!" />,
+  play: openConfirm,
 };
 
 export const Destructive: Story = {
-  parameters: { docs: { description: { story: 'A destructive confirm action. The cancel action keeps the outline paint.' } } },
+  parameters: {
+    screenshot: 'dialog',
+    docs: { description: { story: 'A destructive confirm action. The cancel action keeps the outline paint.' } },
+  },
+  play: async ({ canvasElement }) => {
+    await openDialog(canvasElement, 'Delete chat', 'alertdialog');
+  },
   render: () => (
     <AlertDialog>
       <AlertDialogTrigger render={<Action variant="destructive">Delete chat</Action>} />
@@ -127,7 +147,13 @@ export const Destructive: Story = {
 };
 
 export const Rtl: Story = {
-  parameters: { docs: { description: { story: 'A right-to-left dialog: the media, text and footer actions mirror.' } } },
+  parameters: {
+    screenshot: 'dialog',
+    docs: { description: { story: 'A right-to-left dialog: the media, text and footer actions mirror.' } },
+  },
+  play: async ({ canvasElement }) => {
+    await openDialog(canvasElement, 'إظهار الحوار', 'alertdialog');
+  },
   render: () => (
     <Stack dir="rtl">
       <AlertDialog>
