@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type { ButtonSize, ButtonVariant } from '@workspace/ui';
+import type { SurfaceVariant } from '@workspace/ds';
+import type { ButtonSize } from '@workspace/ui';
 import {
   Button,
   ButtonGroup,
@@ -20,13 +21,13 @@ import {
 } from '@workspace/ui';
 
 const VARIANTS = [
-  'default',
+  'primary',
   'outline',
   'secondary',
-  'ghost',
-  'muted',
+  'plain',
+  'subtle',
   'destructive',
-] as const satisfies readonly ButtonVariant[];
+] as const satisfies readonly SurfaceVariant[];
 
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const satisfies readonly ButtonSize[];
 
@@ -106,7 +107,7 @@ export const Secondary: Story = {
 };
 
 export const Ghost: Story = {
-  args: { variant: 'ghost', children: 'Ghost' },
+  args: { variant: 'plain', children: 'Ghost' },
 };
 
 export const Destructive: Story = {
@@ -283,7 +284,7 @@ export const Border: Story = {
   render: () => (
     <Stack orientation="horizontal">
       <Button variant="outline">Outline</Button>
-      <Button variant="ghost">Ghost</Button>
+      <Button variant="plain">Ghost</Button>
       <Button variant="secondary">Secondary</Button>
     </Stack>
   ),

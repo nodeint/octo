@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { EmptyVariant } from '@workspace/ui';
 import {
-  ActionLink,
   Avatar,
   AvatarFallback,
   AvatarGroup,
@@ -17,6 +16,7 @@ import {
   InputGroup,
   InputGroupAddon,
   Kbd,
+  LinkButton,
   Media,
   Stack,
 } from '@workspace/ui';
@@ -72,9 +72,9 @@ export const Demo: Story = {
           <Button variant="outline">Import Project</Button>
         </div>
       </EmptyContent>
-      <ActionLink href="#learn-more">
+      <LinkButton href="#learn-more">
         Learn More <Icon name="external-link" />
-      </ActionLink>
+      </LinkButton>
     </Empty>
   ),
 };

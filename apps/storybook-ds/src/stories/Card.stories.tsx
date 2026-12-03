@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Action } from '@workspace/ds/action';
-import { ActionLink } from '@workspace/ds/action-link';
+import { Button } from '@workspace/ds/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardHeaderAction, CardHeaderContent, CardHeaderMedia, CardMedia, CardMediaAction, CardTitle } from '@workspace/ds/card';
+import { LinkButton } from '@workspace/ds/link-button';
 import { Stack } from '@workspace/ds/stack';
 import { Text } from '@workspace/ds/text';
 import * as React from 'react';
@@ -36,7 +36,7 @@ function FavoriteAction(): React.JSX.Element {
   const [pressed, setPressed] = React.useState(false);
 
   return (
-    <Action
+    <Button
       tone="base" emphasis="ghost"
       shape="icon"
       aria-label="Favorite"
@@ -44,7 +44,7 @@ function FavoriteAction(): React.JSX.Element {
       onClick={() => setPressed((value) => !value)}
     >
       <StarIcon filled={pressed} />
-    </Action>
+    </Button>
   );
 }
 
@@ -60,7 +60,7 @@ export const Demo: Story = {
           <CardDescription>Enter your email below to login to your account</CardDescription>
         </CardHeaderContent>
         <CardHeaderAction>
-          <ActionLink href="#">Sign Up</ActionLink>
+          <LinkButton href="#">Sign Up</LinkButton>
         </CardHeaderAction>
       </CardHeader>
       <CardContent>
@@ -70,8 +70,8 @@ export const Demo: Story = {
         </Stack>
       </CardContent>
       <CardFooter>
-        <Action flex="1">Login</Action>
-        <Action flex="1" variant="outline">Login with Google</Action>
+        <Button flex="1">Login</Button>
+        <Button flex="1" variant="outline">Login with Google</Button>
       </CardFooter>
     </Card>
   ),
@@ -92,7 +92,7 @@ export const Sizes: Story = {
               <CardDescription>Card Description</CardDescription>
             </CardHeaderContent>
             <CardHeaderAction>
-              <Action variant="outline" size="sm">Action</Action>
+              <Button variant="outline" size="sm">Button</Button>
             </CardHeaderAction>
           </CardHeader>
           <CardContent>
@@ -126,8 +126,8 @@ export const Sizes: Story = {
             </Stack>
           </CardContent>
           <CardFooter orientation="vertical">
-            <Action size="sm">Set up scheduled reports</Action>
-            <Action variant="outline" size="sm">See what&apos;s new</Action>
+            <Button size="sm">Set up scheduled reports</Button>
+            <Button variant="outline" size="sm">See what&apos;s new</Button>
           </CardFooter>
         </Card>
       </Captioned>
@@ -150,8 +150,8 @@ export const WithFooterActions: Story = {
       </CardContent>
       <CardFooter>
         <Stack orientation="horizontal" gap="sm">
-          <Action variant="outline">Cancel</Action>
-          <Action variant="destructive">Delete</Action>
+          <Button variant="outline">Cancel</Button>
+          <Button variant="destructive">Delete</Button>
         </Stack>
       </CardFooter>
     </Card>
@@ -172,7 +172,7 @@ export const WithMedia: Story = {
         </CardHeaderContent>
       </CardHeader>
       <CardFooter>
-        <Action>View details</Action>
+        <Button>View details</Button>
       </CardFooter>
     </Card>
   ),
@@ -223,7 +223,7 @@ export const MediaWithAction: Story = {
       <CardMedia>
         <div style={{ aspectRatio: '16 / 9', background: COVER }} />
         <CardMediaAction>
-          <Action size="sm" variant="secondary">Featured</Action>
+          <Button size="sm" variant="secondary">Featured</Button>
         </CardMediaAction>
       </CardMedia>
       <CardHeader>

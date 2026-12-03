@@ -1,10 +1,9 @@
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
-import { withDefaultVariant } from '@workspace/ds';
+import { Button } from '@workspace/ds/button';
 import * as React from 'react';
 
 import { cn } from '../../../lib/utils';
-import { Button } from '../../general/button/Button';
 
 type AttachmentState = 'idle' | 'uploading' | 'processing' | 'error' | 'done'
 type AttachmentSize = 'lg' | 'md' | 'sm' | 'xs'
@@ -70,7 +69,6 @@ function AttachmentAction({
   className,
   size = 'xs',
   shape = 'icon',
-  variant = 'muted',
   ...props
 }: React.ComponentProps<typeof Button>): React.JSX.Element {
   return (
@@ -79,7 +77,7 @@ function AttachmentAction({
       size={size}
       shape={shape}
       className={cn(className)}
-      {...withDefaultVariant(props, variant)}
+      {...(props.tone === undefined ? { variant: 'subtle', ...props } : props)}
     />
   );
 }

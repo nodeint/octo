@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Action } from '@workspace/ds/action';
+import { Button } from '@workspace/ds/button';
 import * as React from 'react';
 import { expect, fn, userEvent, waitFor } from 'storybook/test';
 
@@ -26,8 +26,8 @@ const PRESET_AXES = {
 } as const satisfies Record<(typeof VARIANTS)[number], string>;
 
 const meta = {
-  title: 'Components/Action',
-  component: Action,
+  title: 'Components/Button',
+  component: Button,
   tags: ['autodocs'],
   argTypes: {
     variant: {
@@ -69,7 +69,7 @@ const meta = {
     docs: {
       description: {
         component: [
-          'A native `<button type="button">` styled only by the `action` recipe. Use it for commands; use ActionLink',
+          'A native `<button type="button">` styled only by the `button` recipe. Use it for commands; use LinkButton',
           'for navigation. Hover and active come from the recipe;',
           'the `Hover` story checks them with a real browser pointer.',
           '',
@@ -87,7 +87,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof Action>;
+} satisfies Meta<typeof Button>;
 
 export default meta;
 
@@ -97,7 +97,7 @@ export const Demo: Story = {
   parameters: {
     docs: { description: { story: 'The default action, with controls for its paint, size and shape.' } },
   },
-  args: { children: 'Action', variant: 'primary', size: 'md', shape: 'default' },
+  args: { children: 'Button', variant: 'primary', size: 'md', shape: 'default' },
 };
 
 export const Variants: Story = {
@@ -108,7 +108,7 @@ export const Variants: Story = {
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, max-content)', gap: '1.5rem 2rem', justifyItems: 'start' }}>
       {VARIANTS.map((variant) => (
         <Captioned key={variant} caption={PRESET_AXES[variant]}>
-          <Action variant={variant}>{variant}</Action>
+          <Button variant={variant}>{variant}</Button>
         </Captioned>
       ))}
     </div>
@@ -122,7 +122,7 @@ export const ToneAndEmphasis: Story = {
   render: () => (
     <Matrix columns={EMPHASES} rows={SEMANTIC_TONES}>
       {(tone, emphasis) => (
-        <Action tone={tone} emphasis={emphasis}>Action</Action>
+        <Button tone={tone} emphasis={emphasis}>Button</Button>
       )}
     </Matrix>
   ),
@@ -135,7 +135,7 @@ export const SwatchTones: Story = {
   render: () => (
     <Matrix columns={EMPHASES} rows={SWATCH_TONES} parts={2}>
       {(tone, emphasis) => (
-        <Action tone={tone} emphasis={emphasis}>Action</Action>
+        <Button tone={tone} emphasis={emphasis}>Button</Button>
       )}
     </Matrix>
   ),
@@ -148,9 +148,9 @@ export const Sizes: Story = {
   render: () => (
     <Matrix columns={SIZES} rows={['Text', 'Text and icon', 'Icon only'] as const}>
       {(row, size) => {
-        if (row === 'Text') return <Action size={size}>Action</Action>;
-        if (row === 'Text and icon') return <Action size={size}><PlusIcon />Action</Action>;
-        return <Action size={size} shape="icon" aria-label={`Add (${size})`}><PlusIcon /></Action>;
+        if (row === 'Text') return <Button size={size}>Button</Button>;
+        if (row === 'Text and icon') return <Button size={size}><PlusIcon />Button</Button>;
+        return <Button size={size} shape="icon" aria-label={`Add (${size})`}><PlusIcon /></Button>;
       }}
     </Matrix>
   ),
@@ -166,8 +166,8 @@ export const FlexItems: Story = {
       {(['grow', '1', '2', '3', '4'] as const).map((flex) => (
         <Captioned key={flex} caption={`flex="${flex}" beside a flex="1" action`}>
           <div style={{ display: 'flex', gap: '0.5rem', width: '100%' }}>
-            <Action flex={flex}>{flex}</Action>
-            <Action flex="1" variant="outline">1</Action>
+            <Button flex={flex}>{flex}</Button>
+            <Button flex="1" variant="outline">1</Button>
           </div>
         </Captioned>
       ))}
@@ -182,18 +182,18 @@ export const Disabled: Story = {
   render: () => (
     <Matrix columns={['Enabled', 'Disabled'] as const} rows={VARIANTS}>
       {(variant, state) => (
-        <Action variant={variant} disabled={state === 'Disabled'}>{variant}</Action>
+        <Button variant={variant} disabled={state === 'Disabled'}>{variant}</Button>
       )}
     </Matrix>
   ),
 };
 
-function ToggleAction(): React.JSX.Element {
+function ToggleButton(): React.JSX.Element {
   const [pressed, setPressed] = React.useState(false);
   return (
-    <Action variant="outline" aria-pressed={pressed} onClick={() => setPressed((value) => !value)}>
+    <Button variant="outline" aria-pressed={pressed} onClick={() => setPressed((value) => !value)}>
       {pressed ? 'On' : 'Off'}
-    </Action>
+    </Button>
   );
 }
 
@@ -201,7 +201,7 @@ export const Toggle: Story = {
   parameters: {
     docs: { description: { story: 'A toggle-style action sets `aria-pressed`; the pressed paint follows it.' } },
   },
-  render: () => <ToggleAction />,
+  render: () => <ToggleButton />,
   play: async ({ canvas }) => {
     const button = canvas.getByRole('button', { name: 'Off' });
     await expect(button).toHaveAttribute('aria-pressed', 'false');
@@ -214,7 +214,7 @@ export const Hover: Story = {
   parameters: {
     docs: { description: { story: 'Hover changes the background, and the hover check runs only under Vitest because it needs a real browser pointer.' } },
   },
-  render: () => <Action variant="outline">Hover me</Action>,
+  render: () => <Button variant="outline">Hover me</Button>,
   play: async ({ canvas }) => {
     // A real pointer is needed for :hover. Outside Vitest there is none, so the check is skipped.
     const pointer = await browserPointer();
@@ -231,7 +231,7 @@ export const FocusVisible: Story = {
   parameters: {
     docs: { description: { story: 'Keyboard focus shows a border and a soft halo, and the halo check runs only under Vitest because it needs a real Tab.' } },
   },
-  render: () => <Action variant="outline">Focused</Action>,
+  render: () => <Button variant="outline">Focused</Button>,
   play: async ({ canvas }) => {
     const button = canvas.getByRole('button', { name: 'Focused' });
     // A real Tab, so the browser matches :focus-visible. Outside Vitest there is none, so fall back to focus().
@@ -252,7 +252,7 @@ export const IconOnly: Story = {
   parameters: {
     docs: { description: { story: 'An icon-only action uses `shape="icon"` and names itself with `aria-label`.' } },
   },
-  render: () => <Action shape="icon" aria-label="Add item"><PlusIcon /></Action>,
+  render: () => <Button shape="icon" aria-label="Add item"><PlusIcon /></Button>,
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: 'Add item' })).toHaveAttribute('data-shape', 'icon');
   },
@@ -262,7 +262,7 @@ export const RenderSwap: Story = {
   parameters: {
     docs: { description: { story: '`render` swaps the element, here to an `<a>`, and keeps the action paint and data attributes.' } },
   },
-  render: () => <Action render={<a href="/x" />}>As a link</Action>,
+  render: () => <Button render={<a href="/x" />}>As a link</Button>,
   play: async ({ canvas }) => {
     const element = canvas.getByText('As a link');
     await expect(element.tagName).toBe('A');
@@ -275,7 +275,7 @@ export const CustomClassName: Story = {
   parameters: {
     docs: { description: { story: 'A caller `className` is merged after the recipe class, not in place of it.' } },
   },
-  render: () => <Action className="custom-class">Custom class</Action>,
+  render: () => <Button className="custom-class">Custom class</Button>,
   play: async ({ canvas }) => {
     const button = canvas.getByRole('button', { name: 'Custom class' });
     await expect(button).toHaveClass('action', 'custom-class');
@@ -286,7 +286,7 @@ export const LongLabel: Story = {
   parameters: {
     docs: { description: { story: 'An action does not wrap its label; it grows with the text.' } },
   },
-  render: () => <Action variant="outline">A label that is much longer than a typical action</Action>,
+  render: () => <Button variant="outline">A label that is much longer than a typical action</Button>,
 };
 
 export const ClickRunsHandler: Story = {
@@ -307,7 +307,7 @@ export const DisabledBlocksActivation: Story = {
     docs: { description: { story: 'Native `disabled` blocks pointer, Enter and Space, and the action cannot take focus.' } },
   },
   args: { onClick: fn() },
-  render: (args) => <Action {...args} disabled>Disabled</Action>,
+  render: (args) => <Button {...args} disabled>Disabled</Button>,
   play: async ({ canvas, args }) => {
     const button = canvas.getByRole('button', { name: 'Disabled' });
     await expect(button).toBeDisabled();
@@ -329,7 +329,7 @@ export const AriaDisabledStillActivates: Story = {
     docs: { description: { story: '`aria-disabled` only paints the state and the keyboard still runs `onClick`, so use `disabled` to block activation.' } },
   },
   args: { onClick: fn() },
-  render: (args) => <Action {...args} aria-disabled="true">Looks disabled</Action>,
+  render: (args) => <Button {...args} aria-disabled="true">Looks disabled</Button>,
   play: async ({ canvas, args }) => {
     const button = canvas.getByRole('button', { name: 'Looks disabled' });
     button.focus();
@@ -346,7 +346,7 @@ export const DoesNotSubmitForm: Story = {
   args: { children: 'Inside a form' },
   render: (args) => (
     <form onSubmit={(event) => event.preventDefault()}>
-      <Action {...args} />
+      <Button {...args} />
     </form>
   ),
   play: async ({ canvas, canvasElement }) => {

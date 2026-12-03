@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Action } from '@workspace/ds/action';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogHeaderContent, AlertDialogHeaderMedia, AlertDialogTitle, AlertDialogTrigger } from '@workspace/ds/alert-dialog';
+import { Button } from '@workspace/ds/button';
 import { Stack } from '@workspace/ds/stack';
 import * as React from 'react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
@@ -41,7 +41,7 @@ const openConfirm: NonNullable<Story['play']> = async ({ canvasElement }) => {
 function Confirm({ size, media }: { size?: 'md' | 'sm'; media?: string }): React.JSX.Element {
   return (
     <AlertDialog>
-      <AlertDialogTrigger render={<Action variant="outline">Show dialog</Action>} />
+      <AlertDialogTrigger render={<Button variant="outline">Show dialog</Button>} />
       <AlertDialogContent size={size}>
         <AlertDialogHeader>
           {media === undefined ? null : <AlertDialogHeaderMedia size="lg">{media}</AlertDialogHeaderMedia>}
@@ -114,7 +114,7 @@ export const Destructive: Story = {
   },
   render: () => (
     <AlertDialog>
-      <AlertDialogTrigger render={<Action variant="destructive">Delete chat</Action>} />
+      <AlertDialogTrigger render={<Button variant="destructive">Delete chat</Button>} />
       <AlertDialogContent size="sm">
         <AlertDialogHeader>
           <AlertDialogHeaderContent>
@@ -145,7 +145,7 @@ export const Rtl: Story = {
   render: () => (
     <Stack dir="rtl">
       <AlertDialog>
-        <AlertDialogTrigger render={<Action variant="outline">إظهار الحوار</Action>} />
+        <AlertDialogTrigger render={<Button variant="outline">إظهار الحوار</Button>} />
         <AlertDialogContent dir="rtl">
           <AlertDialogHeader>
             <AlertDialogHeaderMedia size="lg">!</AlertDialogHeaderMedia>

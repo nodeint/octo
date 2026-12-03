@@ -5,8 +5,8 @@ import * as React from 'react';
 
 import type { OmitFromUnion } from '../../lib/paint';
 import { cn } from '../../lib/utils';
-import type { ActionProps } from '../action/Action';
-import { Action } from '../action/Action';
+import type { ButtonProps } from '../button/Button';
+import { Button } from '../button/Button';
 import {
   Panel,
   PanelFooter,
@@ -20,8 +20,8 @@ import {
 /** The width step of the dialog, from the `--box-w-*` scale (`modal.css`). */
 type AlertDialogSize = 'md' | 'sm';
 
-type AlertDialogActionProps = ActionProps;
-type AlertDialogCancelProps = OmitFromUnion<ActionProps, 'render'>;
+type AlertDialogActionProps = ButtonProps;
+type AlertDialogCancelProps = OmitFromUnion<ButtonProps, 'render'>;
 
 function AlertDialog(props: AlertDialogPrimitive.Root.Props): React.JSX.Element {
   return <AlertDialogPrimitive.Root {...props} />;
@@ -108,16 +108,16 @@ function AlertDialogFooter({ className, ...props }: React.ComponentProps<typeof 
   );
 }
 
-/** An `Action` with the primary paint. It does not close the dialog; the caller decides what confirming does. */
+/** An `Button` with the primary paint. It does not close the dialog; the caller decides what confirming does. */
 function AlertDialogAction(props: AlertDialogActionProps): React.JSX.Element {
-  return <Action data-slot="alert-dialog-action" {...props} />;
+  return <Button data-slot="alert-dialog-action" {...props} />;
 }
 
-/** An `Action` that closes the dialog. Its paint is `outline` unless the caller picks one. */
+/** An `Button` that closes the dialog. Its paint is `outline` unless the caller picks one. */
 function AlertDialogCancel(props: AlertDialogCancelProps): React.JSX.Element {
   const paint = props.tone === undefined ? { variant: 'outline' as const, ...props } : props;
   return (
-    <Action
+    <Button
       data-slot="alert-dialog-cancel"
       render={<AlertDialogPrimitive.Close />}
       {...paint}

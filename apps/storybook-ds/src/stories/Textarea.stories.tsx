@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Action } from '@workspace/ds/action';
+import { Button } from '@workspace/ds/button';
 import { Field, FieldDescription, FieldHeader, FieldLabel } from '@workspace/ds/field';
 import { Textarea } from '@workspace/ds/textarea';
 import { expect, fn, userEvent } from 'storybook/test';
@@ -144,7 +144,7 @@ export const WithAction: Story = {
   render: (args) => (
     <div style={{ display: 'grid', gap: '0.5rem' }}>
       <Textarea {...args} aria-label="Message" />
-      <Action variant="primary">Send message</Action>
+      <Button variant="primary">Send message</Button>
     </div>
   ),
 };

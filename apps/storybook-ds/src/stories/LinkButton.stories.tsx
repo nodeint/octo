@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { ActionLink } from '@workspace/ds/action-link';
+import { LinkButton } from '@workspace/ds/link-button';
 import { Stack } from '@workspace/ds/stack';
 import { Text } from '@workspace/ds/text';
 import * as React from 'react';
@@ -20,8 +20,8 @@ function RouterLink({ to, ...props }: React.ComponentProps<'a'> & { to: string }
 }
 
 const meta = {
-  title: 'Components/ActionLink',
-  component: ActionLink,
+  title: 'Components/LinkButton',
+  component: LinkButton,
   tags: ['autodocs'],
   args: { href: '#' },
   argTypes: {
@@ -55,8 +55,8 @@ const meta = {
     docs: {
       description: {
         component: [
-          'An `<a>` that shares `Action`\'s paint but never draws a border or a background. Use it for navigation;',
-          'use Action for commands.',
+          'An `<a>` that shares `Button`\'s paint but never draws a border or a background. Use it for navigation;',
+          'use Button for commands.',
           'Pass `render` to swap in a router link.',
           '',
           'Accessibility contract:',
@@ -71,7 +71,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof ActionLink>;
+} satisfies Meta<typeof LinkButton>;
 
 export default meta;
 
@@ -119,7 +119,7 @@ export const ToneAndEmphasis: Story = {
   },
   render: () => (
     <Matrix columns={EMPHASES} rows={TONES} parts={2}>
-      {(tone, emphasis) => <ActionLink href="#" tone={tone} emphasis={emphasis}>Link text</ActionLink>}
+      {(tone, emphasis) => <LinkButton href="#" tone={tone} emphasis={emphasis}>Link text</LinkButton>}
     </Matrix>
   ),
 };
@@ -131,7 +131,7 @@ export const Underlines: Story = {
   render: () => (
     <Stack orientation="horizontal" gap="md">
       {UNDERLINES.map((underline) => (
-        <ActionLink key={underline} href="#" underline={underline}>{underline}</ActionLink>
+        <LinkButton key={underline} href="#" underline={underline}>{underline}</LinkButton>
       ))}
     </Stack>
   ),
@@ -159,7 +159,7 @@ export const FocusVisible: Story = {
   parameters: {
     docs: { description: { story: 'Keyboard focus shows a soft halo and no border, and the check runs only under Vitest because it needs a real Tab.' } },
   },
-  render: () => <ActionLink href="#">Focused</ActionLink>,
+  render: () => <LinkButton href="#">Focused</LinkButton>,
   play: async ({ canvas }) => {
     const link = canvas.getByRole('link', { name: 'Focused' });
     // A real Tab, so the browser matches :focus-visible. Outside Vitest there is none, so the check is skipped.
@@ -177,7 +177,7 @@ export const WithIcon: Story = {
   parameters: {
     docs: { description: { story: 'An inline svg next to the label, which is decorative and so `aria-hidden`.' } },
   },
-  render: () => <ActionLink href="#">Read more <ArrowIcon /></ActionLink>,
+  render: () => <LinkButton href="#">Read more <ArrowIcon /></LinkButton>,
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('link', { name: 'Read more' })).toBeInTheDocument();
   },
@@ -187,7 +187,7 @@ export const IconOnly: Story = {
   parameters: {
     docs: { description: { story: 'An icon-only link has no text, so it needs `aria-label`.' } },
   },
-  render: () => <ActionLink href="#" aria-label="Next page"><ArrowIcon /></ActionLink>,
+  render: () => <LinkButton href="#" aria-label="Next page"><ArrowIcon /></LinkButton>,
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('link', { name: 'Next page' })).toHaveAttribute('href', '#');
   },
@@ -198,7 +198,7 @@ export const ExternalLink: Story = {
     docs: { description: { story: 'An external link opens in a new tab; `rel` keeps the opener out of reach.' } },
   },
   render: () => (
-    <ActionLink href="https://example.com" target="_blank" rel="noopener noreferrer">External site</ActionLink>
+    <LinkButton href="https://example.com" target="_blank" rel="noopener noreferrer">External site</LinkButton>
   ),
   play: async ({ canvas }) => {
     const link = canvas.getByRole('link', { name: 'External site' });
@@ -211,7 +211,7 @@ export const RenderSwap: Story = {
   parameters: {
     docs: { description: { story: '`render` swaps the element, here to a router-style link component, and keeps the paint and data attributes.' } },
   },
-  render: () => <ActionLink render={<RouterLink to="/x" />}>Router link</ActionLink>,
+  render: () => <LinkButton render={<RouterLink to="/x" />}>Router link</LinkButton>,
   play: async ({ canvas }) => {
     const element = canvas.getByRole('link', { name: 'Router link' });
     await expect(element).toHaveAttribute('data-router-link');
@@ -227,8 +227,8 @@ export const InlineInText: Story = {
   },
   render: () => (
     <Text render={<p />} variant="body" style={{ maxWidth: '24rem' }}>
-      By continuing you accept the <ActionLink href="#" underline="always">terms of service</ActionLink> and the{' '}
-      <ActionLink href="#" underline="always">privacy policy</ActionLink>.
+      By continuing you accept the <LinkButton href="#" underline="always">terms of service</LinkButton> and the{' '}
+      <LinkButton href="#" underline="always">privacy policy</LinkButton>.
     </Text>
   ),
   play: async ({ canvas }) => {
@@ -246,7 +246,7 @@ export const LongLabel: Story = {
   parameters: {
     docs: { description: { story: 'A link does not wrap its label; it grows with the text.' } },
   },
-  render: () => <ActionLink href="#">A label that is much longer than a typical link</ActionLink>,
+  render: () => <LinkButton href="#">A label that is much longer than a typical link</LinkButton>,
 };
 
 /** Hover and active with a real browser pointer: the text follows the paint slots and no fill or border appears. */
@@ -278,9 +278,9 @@ export const NoFillNoBorder: Story = {
   },
   render: () => (
     <Stack orientation="horizontal" gap="md">
-      <ActionLink href="#" emphasis="ghost" tone="primary" onClick={(event) => event.preventDefault()}>Ghost</ActionLink>
-      <ActionLink href="#" emphasis="ghost-subtle" tone="base" onClick={(event) => event.preventDefault()}>Subtle</ActionLink>
-      <ActionLink href="#" emphasis="ghost" aria-disabled="true">Disabled</ActionLink>
+      <LinkButton href="#" emphasis="ghost" tone="primary" onClick={(event) => event.preventDefault()}>Ghost</LinkButton>
+      <LinkButton href="#" emphasis="ghost-subtle" tone="base" onClick={(event) => event.preventDefault()}>Subtle</LinkButton>
+      <LinkButton href="#" emphasis="ghost" aria-disabled="true">Disabled</LinkButton>
     </Stack>
   ),
   play: async ({ canvas }) => {
@@ -310,7 +310,7 @@ export const DisabledBlocksPointer: Story = {
     docs: { description: { story: '`aria-disabled="true"` paints the disabled color and blocks the pointer but does not stop Enter from following the link.' } },
   },
   args: { onClick: fn() },
-  render: (args) => <ActionLink {...args} href="#" aria-disabled="true">Disabled</ActionLink>,
+  render: (args) => <LinkButton {...args} href="#" aria-disabled="true">Disabled</LinkButton>,
   play: async ({ canvas, args }) => {
     const link = canvas.getByRole('link', { name: 'Disabled' });
     await expect(getComputedStyle(link).pointerEvents).toBe('none');

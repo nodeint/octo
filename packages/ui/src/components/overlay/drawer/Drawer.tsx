@@ -1,10 +1,10 @@
 import { Drawer as DrawerPrimitive } from '@base-ui/react/drawer';
 import { Panel, PanelFooter } from '@workspace/ds';
+import { Button } from '@workspace/ds/button';
 import { Icon } from '@workspace/ds/icon';
 import * as React from 'react';
 
 import { cn } from '../../../lib/utils';
-import { Button } from '../../general/button/Button';
 
 type DrawerSide = 'top' | 'right' | 'bottom' | 'left'
 
@@ -81,7 +81,7 @@ function DrawerContent({
             data-slot="drawer-close"
             render={
               <Button
-                variant="ghost"
+                variant="plain"
                 className="modal-close-button"
                 size="sm" shape="icon"
               />

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Action } from '@workspace/ds/action';
+import { Button } from '@workspace/ds/button';
 import { Card, CardContent, CardHeader, CardHeaderContent } from '@workspace/ds/card';
 import { Header, HeaderAction, HeaderContent, HeaderDescription, HeaderMedia, HeaderTitle } from '@workspace/ds/header';
 import { Stack } from '@workspace/ds/stack';
@@ -54,7 +54,7 @@ export const Demo: Story = {
         <HeaderTitle>Title</HeaderTitle>
         <HeaderDescription>Description</HeaderDescription>
       </HeaderContent>
-      <HeaderAction><Action>Edit</Action></HeaderAction>
+      <HeaderAction><Button>Edit</Button></HeaderAction>
     </Header>
   ),
 };
@@ -109,12 +109,12 @@ export const Slots: Story = {
             <HeaderTitle>Title</HeaderTitle>
             <HeaderDescription>Description</HeaderDescription>
           </HeaderContent>
-          <HeaderAction><Action>Edit</Action></HeaderAction>
+          <HeaderAction><Button>Edit</Button></HeaderAction>
         </Header>
       </Framed>
       <Framed caption="action only, content slot empty">
         <Header style={{ width: '100%' }}>
-          <HeaderAction><Action>Edit</Action></HeaderAction>
+          <HeaderAction><Button>Edit</Button></HeaderAction>
         </Header>
       </Framed>
       <Framed caption="media only, content slot empty">
@@ -149,7 +149,7 @@ export const MediaPlacements: Story = {
               <HeaderTitle>Title</HeaderTitle>
               <HeaderDescription>Description</HeaderDescription>
             </HeaderContent>
-            <HeaderAction><Action>Edit</Action></HeaderAction>
+            <HeaderAction><Button>Edit</Button></HeaderAction>
           </Header>
         </Framed>
       ))}
@@ -171,7 +171,7 @@ export const FillMedia: Story = {
               <HeaderTitle>Title</HeaderTitle>
               <HeaderDescription>Description</HeaderDescription>
             </HeaderContent>
-            {actions === 'with actions' ? <HeaderAction><Action>Edit</Action></HeaderAction> : null}
+            {actions === 'with actions' ? <HeaderAction><Button>Edit</Button></HeaderAction> : null}
           </Header>
         </Framed>
       )))}
@@ -187,7 +187,7 @@ export const GapOverride: Story = {
         <HeaderTitle>Title</HeaderTitle>
         <HeaderDescription>Description</HeaderDescription>
       </HeaderContent>
-      <HeaderAction><Action>Edit</Action></HeaderAction>
+      <HeaderAction><Button>Edit</Button></HeaderAction>
     </Header>
   ),
 };
@@ -253,7 +253,7 @@ export const NarrowWrapping: Story = {
         <HeaderTitle>Title</HeaderTitle>
         <HeaderDescription>Description stays visible</HeaderDescription>
       </HeaderContent>
-      <HeaderAction><Action>Edit</Action><Action>More</Action></HeaderAction>
+      <HeaderAction><Button>Edit</Button><Button>More</Button></HeaderAction>
     </Header>
   ),
 };

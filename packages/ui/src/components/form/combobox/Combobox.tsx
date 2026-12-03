@@ -1,7 +1,8 @@
 'use client';
 
 import { Combobox as ComboboxPrimitive } from '@base-ui/react';
-import { Input, paintName, resolveButtonPaint } from '@workspace/ds';
+import { type ButtonPaint, Input, paintName, resolveButtonPaint } from '@workspace/ds';
+import { Button, type ButtonShape, type ButtonSize } from '@workspace/ds/button';
 import { Icon } from '@workspace/ds/icon';
 import {
   InputGroup,
@@ -11,7 +12,6 @@ import {
 import * as React from 'react';
 
 import { cn } from '../../../lib/utils';
-import { Button, type ButtonProps } from '../../general/button/Button';
 
 const Combobox = ComboboxPrimitive.Root;
 
@@ -36,7 +36,7 @@ function ComboboxTrigger({
   shape = 'default',
   children,
   ...props
-}: ComboboxPrimitive.Trigger.Props & ButtonProps): React.JSX.Element {
+}: ComboboxPrimitive.Trigger.Props & ButtonPaint & { size?: ButtonSize, shape?: ButtonShape }): React.JSX.Element {
   const paint = resolveButtonPaint({ variant, tone, emphasis }, 'default');
 
   return (
@@ -147,7 +147,7 @@ function ComboboxChip({
       {children}
       {showRemove ? (
         <ComboboxPrimitive.ChipRemove
-          render={<Button variant="muted" size="xs" shape="icon" />}
+          render={<Button variant="subtle" size="xs" shape="icon" />}
           className="combobox-chip-remove"
           data-slot="combobox-chip-remove"
         >

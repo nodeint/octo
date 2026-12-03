@@ -6,7 +6,6 @@
  */
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
-  ActionLink,
   Box,
   Button,
   Collapsible,
@@ -19,6 +18,7 @@ import {
   Grid,
   Icon,
   Input,
+  LinkButton,
   Stack,
   Text,
 } from '@workspace/ui';
@@ -48,7 +48,7 @@ export const Demo: Story = {
       <Stack>
         <Flex align="center" justify="space-between" px="md">
           <Text render={<h4 />} variant="title-sm">Order #4189</Text>
-          <CollapsibleTrigger render={<Button variant="ghost" shape="icon" size="sm" aria-label="Toggle details" />}>
+          <CollapsibleTrigger render={<Button variant="plain" shape="icon" size="sm" aria-label="Toggle details" />}>
             <Icon name="chevron-down" />
           </CollapsibleTrigger>
         </Flex>
@@ -76,14 +76,14 @@ export const Demo: Story = {
 export const Basic: Story = {
   render: (args) => (
     <Collapsible {...args}>
-      <CollapsibleTrigger render={<Button variant="ghost" />}>
+      <CollapsibleTrigger render={<Button variant="plain" />}>
         Product details
         <Icon name="chevron-down" />
       </CollapsibleTrigger>
       <CollapsibleContent>
         <Stack p="md" align='start'>
           <Text>This panel can be expanded or collapsed to reveal additional content.</Text>
-          <ActionLink href="#">Learn More</ActionLink>
+          <LinkButton href="#">Learn More</LinkButton>
         </Stack>
       </CollapsibleContent>
     </Collapsible>
@@ -145,15 +145,15 @@ const FILE_TREE: FileTreeItem[] = [
 function FileTreeNode({ item }: { item: FileTreeItem }): React.JSX.Element {
   if (!('items' in item)) {
     return (
-      <ActionLink href="#" underline="none">
+      <LinkButton href="#" underline="none">
         <Icon name="file" />
         {item.name}
-      </ActionLink>
+      </LinkButton>
     );
   }
   return (
     <Collapsible>
-      <CollapsibleTrigger render={<Button variant="ghost" size="sm" style={{ width: '100%', justifyContent: 'flex-start' }} />}>
+      <CollapsibleTrigger render={<Button variant="plain" size="sm" style={{ width: '100%', justifyContent: 'flex-start' }} />}>
         <Icon name="folder" />
         {item.name}
       </CollapsibleTrigger>
@@ -184,7 +184,7 @@ export const Rtl: Story = {
       <Stack>
         <Flex align="center" justify="space-between" px="md">
           <Text render={<h4 />} variant="title-sm">الطلب #4189</Text>
-          <CollapsibleTrigger render={<Button variant="ghost" shape="icon" size="sm" aria-label="Toggle details" />}>
+          <CollapsibleTrigger render={<Button variant="plain" shape="icon" size="sm" aria-label="Toggle details" />}>
             <Icon name="chevron-down" />
           </CollapsibleTrigger>
         </Flex>

@@ -5,9 +5,9 @@ import * as React from 'react';
 
 import type { OmitFromUnion } from '../../lib/paint';
 import { cn } from '../../lib/utils';
-import type { ActionProps } from '../action/Action';
-import { Action } from '../action/Action';
 import type { BoxProps } from '../box/Box';
+import type { ButtonProps } from '../button/Button';
+import { Button } from '../button/Button';
 import { Icon } from '../icon/Icon';
 import {
   Panel,
@@ -28,7 +28,7 @@ type DialogSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
 /** `end` right-aligns the actions in a row from 40rem; `stack` keeps them in a column at every width. */
 type DialogFooterLayout = 'end' | 'stack';
 
-type DialogCloseProps = OmitFromUnion<ActionProps, 'render'>;
+type DialogCloseProps = OmitFromUnion<ButtonProps, 'render'>;
 
 /**
  * Where a tall dialog scrolls. `none` grows with its content; `inside` fixes the height and scrolls the body;
@@ -102,7 +102,7 @@ function DialogContent({
         ? (
           <DialogPrimitive.Close
             data-slot="dialog-close-button"
-            render={<Action variant="plain" size="sm" shape="icon" aria-label="Close" className="modal-close-button" />}
+            render={<Button variant="plain" size="sm" shape="icon" aria-label="Close" className="modal-close-button" />}
           >
             <Icon name="x" />
           </DialogPrimitive.Close>
@@ -174,10 +174,10 @@ function DialogFooter({ className, layout = 'end', ...props }: DialogFooterProps
   );
 }
 
-/** An `Action` that closes the dialog. Its paint is `outline` unless the caller picks one. */
+/** An `Button` that closes the dialog. Its paint is `outline` unless the caller picks one. */
 function DialogClose(props: DialogCloseProps): React.JSX.Element {
   const paint = props.tone === undefined ? { variant: 'outline' as const, ...props } : props;
-  return <Action data-slot="dialog-close" render={<DialogPrimitive.Close />} {...paint} />;
+  return <Button data-slot="dialog-close" render={<DialogPrimitive.Close />} {...paint} />;
 }
 
 export {

@@ -2,7 +2,7 @@
  * Paint and behavior shared by the choice controls (checkbox, radio-group item, switch): the bordered box, the
  * checked fill, focus ring, invalid and disabled paint, hit area. Each component adds `choice-control` beside its
  * own class, so no selector here names a specific control. Text fields live in field-control.css, buttons and
- * toggles in action.css.
+ * toggles in button.css.
  *
  * One palette for every control, by state (later rules win):
  *   rest      --choice-control-surface fill, --base-border border

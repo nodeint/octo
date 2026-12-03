@@ -3,20 +3,20 @@ import { useRender } from '@base-ui/react/use-render';
 
 import { paintName, type SurfaceTone } from '../../lib/paint';
 
-type ActionLinkUnderline = 'none' | 'hover' | 'always';
-type ActionLinkEmphasis = 'ghost' | 'ghost-subtle';
+type LinkButtonUnderline = 'none' | 'hover' | 'always';
+type LinkButtonEmphasis = 'ghost' | 'ghost-subtle';
 
-type ActionLinkProps = useRender.ComponentProps<'a'> & {
+type LinkButtonProps = useRender.ComponentProps<'a'> & {
   /** The paint tone. Default `primary`. */
   tone?: SurfaceTone;
   /** `ghost` keeps the full text color; `ghost-subtle` rests subtle. Default `ghost`. */
-  emphasis?: ActionLinkEmphasis;
+  emphasis?: LinkButtonEmphasis;
   /** When the text is underlined. Default `hover`. */
-  underline?: ActionLinkUnderline;
+  underline?: LinkButtonUnderline;
 };
 
 /**
- * A navigation link that shares `Action`'s paint but never draws a border or a background.
+ * A navigation link that shares `Button`'s paint but never draws a border or a background.
  * It renders an `<a>`; pass `render` to swap in a router link.
  *
  * Accessibility contract:
@@ -27,13 +27,13 @@ type ActionLinkProps = useRender.ComponentProps<'a'> & {
  *   Enter from following the link;
  * - it is meant for short labels: a link is `inline-flex`, so its label does not wrap.
  */
-function ActionLink({
+function LinkButton({
   tone = 'primary',
   emphasis = 'ghost',
   underline = 'hover',
   render,
   ...props
-}: ActionLinkProps): React.JSX.Element {
+}: LinkButtonProps): React.JSX.Element {
   return useRender({
     defaultTagName: 'a',
     props: mergeProps<'a'>({}, props),
@@ -46,5 +46,5 @@ function ActionLink({
   });
 }
 
-export { ActionLink };
-export type { ActionLinkEmphasis, ActionLinkProps, ActionLinkUnderline };
+export { LinkButton };
+export type { LinkButtonEmphasis, LinkButtonProps, LinkButtonUnderline };

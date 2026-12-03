@@ -1,10 +1,10 @@
 import { Menu as MenuPrimitive } from '@base-ui/react/menu';
 import { type ButtonPaint, paintName, resolveButtonPaint } from '@workspace/ds';
+import type { ButtonShape, ButtonSize } from '@workspace/ds/button';
 import { Icon } from '@workspace/ds/icon';
 import * as React from 'react';
 
 import { cn } from '../../../lib/utils';
-import type { ButtonShape, ButtonSize } from '../../general/button/Button';
 import type { OverlayWidth } from '../overlay-width';
 
 type DropdownMenuItemVariant = 'default' | 'destructive'

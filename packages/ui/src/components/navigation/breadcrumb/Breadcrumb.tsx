@@ -1,4 +1,4 @@
-import { ActionLink, type ActionLinkProps, Stack, type StackProps } from '@workspace/ds';
+import { LinkButton, type LinkButtonProps, Stack, type StackProps } from '@workspace/ds';
 import { Icon } from '@workspace/ds/icon';
 import * as React from 'react';
 
@@ -39,9 +39,9 @@ function BreadcrumbItem(props: StackProps): React.JSX.Element {
   );
 }
 
-function BreadcrumbLink(props: ActionLinkProps): React.JSX.Element {
+function BreadcrumbLink(props: LinkButtonProps): React.JSX.Element {
   return (
-    <ActionLink
+    <LinkButton
       data-slot="breadcrumb-link"
       tone="base"
       emphasis="ghost-subtle"

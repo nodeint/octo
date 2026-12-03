@@ -1,5 +1,5 @@
 /*
- * Behavior shared by the action controls (button, toggle, Action). Each adds `action` beside
+ * Behavior shared by the action controls (button, toggle). Each adds `action` beside
  * its own class, so no selector here names a specific control. The border, the default-shape
  * row size (height, inline padding, gap) and the label font live here: the font reads
  * --action-font-* from the size set, and falls back to --role-action-*. Group-only hooks stay in Button.css and Toggle.css.

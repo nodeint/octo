@@ -311,7 +311,7 @@ export const Group: Story = {
                 <ItemDescription>{person.email}</ItemDescription>
               </ItemContent>
               <ItemActions>
-                <Button variant="muted" size="sm" shape="icon" aria-label={`Invite ${person.username}`}>
+                <Button variant="subtle" size="sm" shape="icon" aria-label={`Invite ${person.username}`}>
                   <Icon name="plus" />
                 </Button>
               </ItemActions>
@@ -428,7 +428,7 @@ export const WithTrigger: Story = {
               </ItemContent>
               <ItemActions>
                 <Button
-                  variant="muted"
+                  variant="subtle"
                   size="sm"
                   shape="icon"
                   aria-label={`Copy ${person.username}`}

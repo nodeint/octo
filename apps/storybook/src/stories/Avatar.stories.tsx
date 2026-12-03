@@ -183,7 +183,7 @@ export const Sizes: Story = {
 export const Dropdown: Story = {
   render: () => (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="ghost" shape="icon" aria-label="Account menu" />}>
+      <DropdownMenuTrigger render={<Button variant="plain" shape="icon" aria-label="Account menu" />}>
         <Avatar>
           <AvatarImage src={PEOPLE.shadcn.src} alt="shadcn" />
           <AvatarFallback>CN</AvatarFallback>

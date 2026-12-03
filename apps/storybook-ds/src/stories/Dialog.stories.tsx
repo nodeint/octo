@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Action } from '@workspace/ds/action';
+import { Button } from '@workspace/ds/button';
 import { Dialog, DialogBody, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogHeaderContent, DialogHeaderMedia, DialogTitle, DialogTrigger } from '@workspace/ds/dialog';
 import { Input } from '@workspace/ds/input';
 import { Stack } from '@workspace/ds/stack';
@@ -62,7 +62,7 @@ function Profile({ size, showCloseButton, scroll }: {
 }): React.JSX.Element {
   return (
     <Dialog>
-      <DialogTrigger render={<Action variant="outline">Open dialog</Action>} />
+      <DialogTrigger render={<Button variant="outline">Open dialog</Button>} />
       <DialogContent size={size} showCloseButton={showCloseButton} scroll={scroll}>
         <DialogHeader>
           <DialogHeaderContent>
@@ -80,7 +80,7 @@ function Profile({ size, showCloseButton, scroll }: {
         </DialogBody>
         <DialogFooter>
           <DialogClose>Cancel</DialogClose>
-          <Action>Save changes</Action>
+          <Button>Save changes</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
@@ -159,7 +159,7 @@ export const CloseButtonHidden: Story = {
 function Share({ layout }: { layout: 'end' | 'stack' }): React.JSX.Element {
   return (
     <Dialog>
-      <DialogTrigger render={<Action variant="outline">Open dialog</Action>} />
+      <DialogTrigger render={<Button variant="outline">Open dialog</Button>} />
       <DialogContent size="sm">
         <DialogHeader>
           <DialogHeaderMedia size="lg">!</DialogHeaderMedia>
@@ -170,7 +170,7 @@ function Share({ layout }: { layout: 'end' | 'stack' }): React.JSX.Element {
         </DialogHeader>
         <DialogFooter layout={layout}>
           <DialogClose>Cancel</DialogClose>
-          <Action>Copy link</Action>
+          <Button>Copy link</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
@@ -198,7 +198,7 @@ export const FooterLayoutStack: Story = {
 function LongDialog({ scroll, size }: { scroll?: 'inside' | 'outside'; size?: (typeof SIZES)[number] }): React.JSX.Element {
   return (
     <Dialog>
-      <DialogTrigger render={<Action variant="outline">Open dialog</Action>} />
+      <DialogTrigger render={<Button variant="outline">Open dialog</Button>} />
       <DialogContent scroll={scroll} size={size}>
         <DialogHeader>
           <DialogHeaderContent>
@@ -237,7 +237,7 @@ export const Rtl: Story = {
   render: () => (
     <Stack dir="rtl">
       <Dialog>
-        <DialogTrigger render={<Action variant="outline">فتح الحوار</Action>} />
+        <DialogTrigger render={<Button variant="outline">فتح الحوار</Button>} />
         <DialogContent size="sm" dir="rtl">
           <DialogHeader>
             <DialogHeaderContent>
@@ -250,7 +250,7 @@ export const Rtl: Story = {
           </DialogBody>
           <DialogFooter>
             <DialogClose>إلغاء</DialogClose>
-            <Action>حفظ التغييرات</Action>
+            <Button>حفظ التغييرات</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

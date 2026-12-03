@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type { ButtonSize, ButtonVariant } from '@workspace/ui';
+import type { SurfaceVariant } from '@workspace/ds';
+import type { ButtonSize } from '@workspace/ui';
 import {
   Avatar,
   AvatarFallback,
@@ -25,7 +26,7 @@ import * as React from 'react';
 
 import shadcnAvatar from '../assets/avatars/shadcn.jpg';
 
-const VARIANTS = ['default', 'outline', 'secondary', 'ghost'] as const satisfies readonly ButtonVariant[];
+const VARIANTS = ['primary', 'outline', 'secondary', 'plain'] as const satisfies readonly SurfaceVariant[];
 
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const satisfies readonly ButtonSize[];
 

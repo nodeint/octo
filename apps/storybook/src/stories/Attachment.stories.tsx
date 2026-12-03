@@ -130,7 +130,7 @@ export const Image: Story = {
             <AttachmentDescription>{image.meta}</AttachmentDescription>
           </AttachmentContent>
           <AttachmentActions>
-            <AttachmentAction variant="ghost" aria-label={`Remove ${image.name}`}>
+            <AttachmentAction variant="plain" aria-label={`Remove ${image.name}`}>
               <Icon name="x" />
             </AttachmentAction>
           </AttachmentActions>
@@ -348,7 +348,7 @@ export const Playground: Story = {
         <AttachmentDescription>PDF · 2.4 MB</AttachmentDescription>
       </AttachmentContent>
       <AttachmentActions>
-        <Button variant="ghost" size="xs">
+        <Button variant="plain" size="xs">
           Open
         </Button>
       </AttachmentActions>

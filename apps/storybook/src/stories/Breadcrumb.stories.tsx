@@ -44,7 +44,7 @@ export const Demo: Story = {
         <BreadcrumbSeparator />
         <BreadcrumbItem>
           <DropdownMenu>
-            <DropdownMenuTrigger render={<Button size="sm" shape="icon" variant="muted" />}>
+            <DropdownMenuTrigger render={<Button size="sm" shape="icon" variant="subtle" />}>
               <BreadcrumbEllipsis />
               <span className="sr-only">Toggle menu</span>
             </DropdownMenuTrigger>

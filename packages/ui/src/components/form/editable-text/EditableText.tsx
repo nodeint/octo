@@ -1,11 +1,11 @@
 'use client';
 
 import { Input, Text } from '@workspace/ds';
+import { Button } from '@workspace/ds/button';
 import { Icon } from '@workspace/ds/icon';
 import * as React from 'react';
 
 import { cn } from '../../../lib/utils';
-import { Button } from '../../general/button/Button';
 
 type EditableTextVariant = 'title-md' | 'title-sm' | 'body';
 
@@ -151,7 +151,7 @@ function EditableText({
       )}
       {!isEditing && showEditButton ? (
         <Button
-          variant="ghost"
+          variant="plain"
           shape="icon"
           size="xs"
           tabIndex={-1}

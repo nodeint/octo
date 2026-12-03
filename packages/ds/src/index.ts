@@ -1,7 +1,6 @@
-export * from './components/action/Action';
-export * from './components/action-link/ActionLink';
 export * from './components/alert-dialog/AlertDialog';
 export * from './components/box/Box';
+export * from './components/button/Button';
 export * from './components/card/Card';
 export * from './components/checkbox/Checkbox';
 export * from './components/dialog/Dialog';
@@ -13,6 +12,7 @@ export * from './components/icon/Icon';
 export * from './components/input/Input';
 export * from './components/input-group/InputGroup';
 export * from './components/label/Label';
+export * from './components/link-button/LinkButton';
 export * from './components/media/Media';
 export * from './components/panel/Panel';
 export * from './components/radio-group/RadioGroup';

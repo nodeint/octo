@@ -1,21 +1,20 @@
-import { mergeProps } from '@base-ui/react/merge-props';
-import { useRender } from '@base-ui/react/use-render';
+import { Button as ButtonPrimitive } from '@base-ui/react/button';
 
 import type { FlexItem } from '../../lib/flex';
 import { paintName, resolveSurfacePaint, type SurfacePaint } from '../../lib/paint';
 import { cn } from '../../lib/utils';
 
-type ActionSize = 'xs' | 'sm' | 'md' | 'lg';
-type ActionShape = 'default' | 'icon';
+type ButtonSize = 'xs' | 'sm' | 'md' | 'lg';
+type ButtonShape = 'default' | 'icon';
 
-type ActionProps = useRender.ComponentProps<'button'> & SurfacePaint & {
+type ButtonProps = ButtonPrimitive.Props & SurfacePaint & {
   /**
    * The control height, inline padding, gap, radius, icon size and text step (font size and line height).
    * Default `md`.
    */
-  size?: ActionSize;
+  size?: ButtonSize;
   /** `icon` is a square of the control height; it needs an `aria-label`. Default `default`. */
-  shape?: ActionShape;
+  shape?: ButtonShape;
   /** The flex item sizing of the action inside a flex container. */
   flex?: FlexItem;
   /**
@@ -26,7 +25,7 @@ type ActionProps = useRender.ComponentProps<'button'> & SurfacePaint & {
 };
 
 /**
- * A native `<button type="button">` styled only by the `action` recipe.
+ * A native `<button type="button">` styled only by the `button` recipe.
  *
  * Accessibility contract:
  * - content is phrasing content (text, an inline svg) with no interactive descendants;
@@ -36,7 +35,7 @@ type ActionProps = useRender.ComponentProps<'button'> & SurfacePaint & {
  * - disable it with native `disabled`. `aria-disabled` only paints the disabled state; it does not stop
  *   Enter or Space from running `onClick`.
  */
-function Action({
+function Button({
   variant,
   tone,
   emphasis,
@@ -47,25 +46,22 @@ function Action({
   className,
   render,
   ...props
-}: ActionProps): React.JSX.Element {
+}: ButtonProps): React.JSX.Element {
   const paint = resolveSurfacePaint({ variant, tone, emphasis }, 'primary');
-  return useRender({
-    defaultTagName: 'button',
-    props: mergeProps<'button'>(
-      { type: 'button', className: cn('action', className) },
-      props
-    ),
-    state: {
-      'slot': 'action',
-      'paint': paintName(paint),
-      'bordered': (bordered ?? paint.bordered) || undefined,
-      'action-size': size,
-      'shape': shape,
-      'flex': flex,
-    },
-    render,
-  });
+  return (
+    <ButtonPrimitive
+      data-slot="button"
+      {...props}
+      data-paint={paintName(paint)}
+      data-bordered={(bordered ?? paint.bordered) || undefined}
+      data-action-size={size}
+      data-shape={shape}
+      data-flex={flex}
+      className={cn('action', className)}
+      render={render}
+    />
+  );
 }
 
-export { Action };
-export type { ActionProps, ActionShape, ActionSize };
+export { Button };
+export type { ButtonProps, ButtonShape, ButtonSize };

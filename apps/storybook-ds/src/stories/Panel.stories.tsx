@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Action } from '@workspace/ds/action';
+import { Button } from '@workspace/ds/button';
 import { Panel, PanelBody, PanelFigure, PanelFigureAction, PanelFooter, PanelHeader, PanelHeaderAction, PanelHeaderContent, PanelHeaderDescription, PanelHeaderMedia, PanelHeaderTitle, PanelScrollArea } from '@workspace/ds/panel';
 import { Stack } from '@workspace/ds/stack';
 import { Text } from '@workspace/ds/text';
@@ -60,7 +60,7 @@ function FavoriteAction(): React.JSX.Element {
   const [pressed, setPressed] = React.useState(false);
 
   return (
-    <Action
+    <Button
       tone="base"
       emphasis="ghost"
       shape="icon"
@@ -69,7 +69,7 @@ function FavoriteAction(): React.JSX.Element {
       onClick={() => setPressed((value) => !value)}
     >
       <StarIcon filled={pressed} />
-    </Action>
+    </Button>
   );
 }
 
@@ -86,7 +86,7 @@ function MemberHeader(
         <PanelHeaderDescription>People with access to this workspace.</PanelHeaderDescription>
       </PanelHeaderContent>
       <PanelHeaderAction>
-        <Action size="sm">Invite</Action>
+        <Button size="sm">Invite</Button>
       </PanelHeaderAction>
     </PanelHeader>
   );
@@ -118,9 +118,9 @@ function TransitionPanel({ transition, ...args }: React.ComponentProps<typeof Pa
       style={{ boxShadow: raised ? '0 0.5rem 1rem rgb(0 0 0 / 0.2)' : 'none', backgroundColor: raised ? 'var(--base-bg-muted)' : undefined }}
     >
       <PanelBody>
-        <Action size="sm" variant="outline" aria-pressed={raised} onClick={() => setRaised((value) => !value)}>
+        <Button size="sm" variant="outline" aria-pressed={raised} onClick={() => setRaised((value) => !value)}>
           {raised ? 'Lower' : 'Raise'}
-        </Action>
+        </Button>
       </PanelBody>
     </Panel>
   );
@@ -136,7 +136,7 @@ export const Demo: Story = {
           <PanelHeaderDescription>Choose when this project ships.</PanelHeaderDescription>
         </PanelHeaderContent>
         <PanelHeaderAction>
-          <Action size="sm" variant="outline">History</Action>
+          <Button size="sm" variant="outline">History</Button>
         </PanelHeaderAction>
       </PanelHeader>
       <PanelBody>
@@ -147,8 +147,8 @@ export const Demo: Story = {
       </PanelBody>
       <PanelFooter>
         <Stack orientation="horizontal" gap="sm">
-          <Action variant="outline">Cancel</Action>
-          <Action>Save</Action>
+          <Button variant="outline">Cancel</Button>
+          <Button>Save</Button>
         </Stack>
       </PanelFooter>
     </Panel>
@@ -228,7 +228,7 @@ export const HeaderMediaPlacements: Story = {
                 <PanelHeaderDescription>12 members</PanelHeaderDescription>
               </PanelHeaderContent>
               <PanelHeaderAction>
-                <Action size="sm" variant="outline">Manage</Action>
+                <Button size="sm" variant="outline">Manage</Button>
               </PanelHeaderAction>
             </PanelHeader>
             <PanelBody>Workspace for the design and engineering teams.</PanelBody>
@@ -264,8 +264,8 @@ export const Footers: Story = {
             <PanelBody>All deployments and settings will be permanently removed.</PanelBody>
             <PanelFooter {...footerProps}>
               <Stack orientation="horizontal" gap="sm">
-                <Action variant="outline">Cancel</Action>
-                <Action variant="destructive">Delete</Action>
+                <Button variant="outline">Cancel</Button>
+                <Button variant="destructive">Delete</Button>
               </Stack>
             </PanelFooter>
           </Panel>
@@ -342,7 +342,7 @@ export const FigurePlacements: Story = {
           </PanelFigure>
           <MeetupHeader />
           <PanelFooter>
-            <Action>Register</Action>
+            <Button>Register</Button>
           </PanelFooter>
         </Panel>
       </Captioned>
@@ -394,7 +394,7 @@ export const FigureActions: Story = {
           <PanelFigure>
             <Cover />
             <PanelFigureAction>
-              <Action size="sm" variant="secondary">Featured</Action>
+              <Button size="sm" variant="secondary">Featured</Button>
             </PanelFigureAction>
           </PanelFigure>
           <PanelBody>The action stays visible.</PanelBody>
@@ -436,7 +436,7 @@ export const FigureBodyFooter: Story = {
         </Stack>
       </PanelBody>
       <PanelFooter>
-        <Action>Register</Action>
+        <Button>Register</Button>
       </PanelFooter>
     </Panel>
   ),
@@ -455,7 +455,7 @@ export const HeaderFigureBodyFooter: Story = {
       </PanelFigure>
       <PanelBody>Thursday, 6 PM. Doors open at 5:30 and seats are limited.</PanelBody>
       <PanelFooter filled={false}>
-        <Action>Register</Action>
+        <Button>Register</Button>
       </PanelFooter>
     </Panel>
   ),
@@ -499,7 +499,7 @@ export const ScrollingBody: Story = {
         </Stack>
       </PanelScrollArea>
       <PanelFooter>
-        <Action size="sm" variant="outline">Load more</Action>
+        <Button size="sm" variant="outline">Load more</Button>
       </PanelFooter>
     </Panel>
   ),

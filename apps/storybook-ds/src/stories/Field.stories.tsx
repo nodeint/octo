@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Action } from '@workspace/ds/action';
+import { Button } from '@workspace/ds/button';
 import { Field, FieldChoiceCard, FieldContent, FieldDescription, FieldError, FieldGroup, FieldHeader, FieldLabel, FieldSeparator, FieldSet, FieldSetDescription, FieldSetHeader, FieldSetTitle, FieldTitle } from '@workspace/ds/field';
 import { Input } from '@workspace/ds/input';
 import { Label } from '@workspace/ds/label';
@@ -315,7 +315,7 @@ export const Separators: Story = {
             <Input id="field-separator-email" type="email" placeholder="m@example.com" />
           </Field>
           <FieldSeparator>Or continue with</FieldSeparator>
-          <Action variant="outline">Continue with GitHub</Action>
+          <Button variant="outline">Continue with GitHub</Button>
         </FieldGroup>
       </Framed>
     </FieldGroup>
@@ -334,7 +334,7 @@ export const LongSeparatorText: Story = {
         <Input id="field-separator-long" type="email" />
       </Field>
       <FieldSeparator>Or continue with one of the providers below</FieldSeparator>
-      <Action variant="outline">Continue with GitHub</Action>
+      <Button variant="outline">Continue with GitHub</Button>
     </FieldGroup>
   ),
 };
@@ -483,8 +483,8 @@ export const Composition: Story = {
           </Field>
         </FieldSet>
         <Field orientation="horizontal">
-          <Action type="submit">Submit</Action>
-          <Action type="button" variant="outline">Cancel</Action>
+          <Button type="submit">Submit</Button>
+          <Button type="button" variant="outline">Cancel</Button>
         </Field>
       </FieldGroup>
     </form>
