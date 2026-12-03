@@ -1,16 +1,8 @@
 // Deviations from the shadcn page: the RTL example uses a `dir="rtl"` wrapper instead of the shadcn translation
 // helper, and the Size example uses this component's `md` size where shadcn names it `default`.
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import {
-  Field,
-  FieldChoiceCard,
-  FieldContent,
-  FieldDescription,
-  FieldGroup,
-  FieldLabel,
-  FieldTitle,
-  Switch,
-} from '@workspace/ds/components';
+import { Field, FieldChoiceCard, FieldContent, FieldDescription, FieldGroup, FieldLabel, FieldTitle } from '@workspace/ds/field';
+import { Switch } from '@workspace/ds/switch';
 
 const meta = {
   title: 'Components/Switch',

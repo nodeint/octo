@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Media, Stack, Text } from '@workspace/ds/components';
+import { Media } from '@workspace/ds/media';
+import { Stack } from '@workspace/ds/stack';
+import { Text } from '@workspace/ds/text';
 
 import { StarIcon } from '../support/icons';
 import { Captioned, Matrix } from '../support/matrix';

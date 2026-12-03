@@ -1,21 +1,9 @@
 // Deviations from the shadcn page: the RTL example uses a `dir="rtl"` wrapper instead of the shadcn translation
 // helper, and the table example uses a plain HTML `table` without the `w-8` header class.
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import {
-  Checkbox,
-  Field,
-  FieldChoiceCard,
-  FieldContent,
-  FieldDescription,
-  FieldGroup,
-  FieldLabel,
-  FieldSet,
-  FieldSetDescription,
-  FieldSetHeader,
-  FieldSetTitle,
-  FieldTitle,
-  Label,
-} from '@workspace/ds/components';
+import { Checkbox } from '@workspace/ds/checkbox';
+import { Field, FieldChoiceCard, FieldContent, FieldDescription, FieldGroup, FieldLabel, FieldSet, FieldSetDescription, FieldSetHeader, FieldSetTitle, FieldTitle } from '@workspace/ds/field';
+import { Label } from '@workspace/ds/label';
 import * as React from 'react';
 
 const USERS = [

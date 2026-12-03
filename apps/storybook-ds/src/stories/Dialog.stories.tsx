@@ -1,21 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import {
-  Action,
-  Dialog,
-  DialogBody,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogHeaderContent,
-  DialogHeaderMedia,
-  DialogTitle,
-  DialogTrigger,
-  Input,
-  Stack,
-  Text,
-} from '@workspace/ds/components';
+import { Action } from '@workspace/ds/action';
+import { Dialog, DialogBody, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogHeaderContent, DialogHeaderMedia, DialogTitle, DialogTrigger } from '@workspace/ds/dialog';
+import { Input } from '@workspace/ds/input';
+import { Stack } from '@workspace/ds/stack';
+import { Text } from '@workspace/ds/text';
 import * as React from 'react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 

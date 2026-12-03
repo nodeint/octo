@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Stack, Text, type TextRole } from '@workspace/ds/components';
+import { Stack } from '@workspace/ds/stack';
+import { Text, type TextRole } from '@workspace/ds/text';
 import { expect } from 'storybook/test';
 
 import { Captioned } from '../support/matrix';

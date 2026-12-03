@@ -1,5 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Box, Flex, Spacer, Stack, Text } from '@workspace/ds/components';
+import { Box } from '@workspace/ds/box';
+import { Flex, Spacer } from '@workspace/ds/flex';
+import { Stack } from '@workspace/ds/stack';
+import { Text } from '@workspace/ds/text';
 import type * as React from 'react';
 
 import { hiddenBoxArgTypes } from '../support/argtypes';

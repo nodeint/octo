@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Input } from '@workspace/ds/components';
+import { Input } from '@workspace/ds/input';
 import { expect, fn, userEvent } from 'storybook/test';
 
 import { Captioned } from '../support/matrix';

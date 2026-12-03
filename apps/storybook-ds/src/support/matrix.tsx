@@ -1,4 +1,6 @@
-import { Box, Stack, Text } from '@workspace/ds/components';
+import { Box } from '@workspace/ds/box';
+import { Stack } from '@workspace/ds/stack';
+import { Text } from '@workspace/ds/text';
 import * as React from 'react';
 
 /**

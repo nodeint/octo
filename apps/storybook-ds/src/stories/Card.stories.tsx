@@ -1,21 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import {
-  Action,
-  ActionLink,
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardHeaderAction,
-  CardHeaderContent,
-  CardHeaderMedia,
-  CardMedia,
-  CardMediaAction,
-  CardTitle,
-  Stack,
-  Text,
-} from '@workspace/ds/components';
+import { Action } from '@workspace/ds/action';
+import { ActionLink } from '@workspace/ds/action-link';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardHeaderAction, CardHeaderContent, CardHeaderMedia, CardMedia, CardMediaAction, CardTitle } from '@workspace/ds/card';
+import { Stack } from '@workspace/ds/stack';
+import { Text } from '@workspace/ds/text';
 import * as React from 'react';
 
 import { CheckIcon, StarIcon } from '../support/icons';

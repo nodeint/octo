@@ -1,5 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Box, ScrollArea, Stack, Text } from '@workspace/ds/components';
+import { Box } from '@workspace/ds/box';
+import { ScrollArea } from '@workspace/ds/scroll-area';
+import { Stack } from '@workspace/ds/stack';
+import { Text } from '@workspace/ds/text';
 import * as React from 'react';
 import { expect, userEvent, waitFor } from 'storybook/test';
 

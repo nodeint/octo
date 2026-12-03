@@ -1,5 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Box, Grid, GRID_COLUMN_COUNTS, Stack, Text } from '@workspace/ds/components';
+import { Box } from '@workspace/ds/box';
+import { Grid, GRID_COLUMN_COUNTS } from '@workspace/ds/grid';
+import { Stack } from '@workspace/ds/stack';
+import { Text } from '@workspace/ds/text';
 
 import { hiddenBoxArgTypes } from '../support/argtypes';
 

@@ -1,21 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import {
-  Action,
-  Panel,
-  PanelBody,
-  PanelFigure,
-  PanelFigureAction,
-  PanelFooter,
-  PanelHeader,
-  PanelHeaderAction,
-  PanelHeaderContent,
-  PanelHeaderDescription,
-  PanelHeaderMedia,
-  PanelHeaderTitle,
-  PanelScrollArea,
-  Stack,
-  Text,
-} from '@workspace/ds/components';
+import { Action } from '@workspace/ds/action';
+import { Panel, PanelBody, PanelFigure, PanelFigureAction, PanelFooter, PanelHeader, PanelHeaderAction, PanelHeaderContent, PanelHeaderDescription, PanelHeaderMedia, PanelHeaderTitle, PanelScrollArea } from '@workspace/ds/panel';
+import { Stack } from '@workspace/ds/stack';
+import { Text } from '@workspace/ds/text';
 import * as React from 'react';
 import { expect, userEvent } from 'storybook/test';
 

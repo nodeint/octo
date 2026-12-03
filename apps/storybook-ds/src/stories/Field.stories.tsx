@@ -1,25 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import {
-  Action,
-  Field,
-  FieldChoiceCard,
-  FieldContent,
-  FieldDescription,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-  FieldSeparator,
-  FieldSet,
-  FieldSetDescription,
-  FieldSetHeader,
-  FieldSetTitle,
-  FieldTitle,
-  Input,
-  Label,
-  RadioGroup,
-  RadioGroupItem,
-  Stack,
-} from '@workspace/ds/components';
+import { Action } from '@workspace/ds/action';
+import { Field, FieldChoiceCard, FieldContent, FieldDescription, FieldError, FieldGroup, FieldLabel, FieldSeparator, FieldSet, FieldSetDescription, FieldSetHeader, FieldSetTitle, FieldTitle } from '@workspace/ds/field';
+import { Input } from '@workspace/ds/input';
+import { Label } from '@workspace/ds/label';
+import { RadioGroup, RadioGroupItem } from '@workspace/ds/radio-group';
+import { Stack } from '@workspace/ds/stack';
 import { expect, userEvent } from 'storybook/test';
 
 import { Framed } from '../support/matrix';

@@ -19,7 +19,7 @@ Shared helpers live in `apps/storybook-ds/src/support/`; layout and the docs pag
 
 ## Rules
 
-1. **file-and-title**: One `<Component>.stories.tsx` per family exported from `@workspace/ds/components`.
+1. **file-and-title**: One `<Component>.stories.tsx` per family exported from `@workspace/ds/<component>`.
    Subcomponents go in the parent file. The title is `Components/<Component>`.
 2. **meta**: Set `component`, `tags: ['autodocs']`, and `parameters.docs.description.component`.
    The description says what the component is, when to use it, and which sibling to use instead.
@@ -80,7 +80,7 @@ Shared helpers live in `apps/storybook-ds/src/support/`; layout and the docs pag
 
 ```tsx
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Thing } from '@workspace/ds/components';
+import { Thing } from '@workspace/ds/<component>';
 import { expect, fn, userEvent } from 'storybook/test';
 
 import { Matrix } from '../support/matrix';

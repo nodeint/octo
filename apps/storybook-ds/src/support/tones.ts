@@ -1,4 +1,4 @@
-import type { Media } from '@workspace/ds/components';
+import type { Media } from '@workspace/ds/media';
 
 type SwatchTone = NonNullable<React.ComponentProps<typeof Media>['tone']>;
 

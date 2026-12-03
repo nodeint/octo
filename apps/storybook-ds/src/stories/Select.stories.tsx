@@ -1,21 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import {
-  Field,
-  FieldContent,
-  FieldDescription,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectLabel,
-  SelectSeparator,
-  SelectTrigger,
-  SelectValue,
-  Switch,
-} from '@workspace/ds/components';
+import { Field, FieldContent, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@workspace/ds/field';
+import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSeparator, SelectTrigger, SelectValue } from '@workspace/ds/select';
+import { Switch } from '@workspace/ds/switch';
 import * as React from 'react';
 
 import { Captioned, Matrix } from '../support/matrix';

@@ -1,20 +1,8 @@
 // Deviation from the shadcn page: the RTL example uses a `dir="rtl"` wrapper instead of the shadcn translation helper.
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import {
-  Field,
-  FieldChoiceCard,
-  FieldContent,
-  FieldDescription,
-  FieldLabel,
-  FieldSet,
-  FieldSetDescription,
-  FieldSetHeader,
-  FieldSetTitle,
-  FieldTitle,
-  Label,
-  RadioGroup,
-  RadioGroupItem,
-} from '@workspace/ds/components';
+import { Field, FieldChoiceCard, FieldContent, FieldDescription, FieldLabel, FieldSet, FieldSetDescription, FieldSetHeader, FieldSetTitle, FieldTitle } from '@workspace/ds/field';
+import { Label } from '@workspace/ds/label';
+import { RadioGroup, RadioGroupItem } from '@workspace/ds/radio-group';
 
 const DENSITIES = [
   { value: 'default', label: 'Default', description: 'Standard spacing for most use cases.' },

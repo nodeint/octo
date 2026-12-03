@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Box, type BoxProps, Stack, Text } from '@workspace/ds/components';
+import { Box, type BoxProps } from '@workspace/ds/box';
+import { Stack } from '@workspace/ds/stack';
+import { Text } from '@workspace/ds/text';
 
 import { Captioned } from '../support/matrix';
 import { SEMANTIC_TONES, SWATCH_TONES } from '../support/tones';

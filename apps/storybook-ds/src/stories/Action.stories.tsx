@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Action } from '@workspace/ds/components';
+import { Action } from '@workspace/ds/action';
 import * as React from 'react';
 import { expect, fn, userEvent, waitFor } from 'storybook/test';
 

@@ -1,19 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import {
-  Action,
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogHeaderContent,
-  AlertDialogHeaderMedia,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-  Stack,
-} from '@workspace/ds/components';
+import { Action } from '@workspace/ds/action';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogHeaderContent, AlertDialogHeaderMedia, AlertDialogTitle, AlertDialogTrigger } from '@workspace/ds/alert-dialog';
+import { Stack } from '@workspace/ds/stack';
 import * as React from 'react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 

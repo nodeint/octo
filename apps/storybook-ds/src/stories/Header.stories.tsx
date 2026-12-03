@@ -1,18 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import {
-  Action,
-  Card,
-  CardContent,
-  CardHeader,
-  CardHeaderContent,
-  Header,
-  HeaderAction,
-  HeaderContent,
-  HeaderDescription,
-  HeaderMedia,
-  HeaderTitle,
-  Stack,
-} from '@workspace/ds/components';
+import { Action } from '@workspace/ds/action';
+import { Card, CardContent, CardHeader, CardHeaderContent } from '@workspace/ds/card';
+import { Header, HeaderAction, HeaderContent, HeaderDescription, HeaderMedia, HeaderTitle } from '@workspace/ds/header';
+import { Stack } from '@workspace/ds/stack';
 import * as React from 'react';
 
 import { Framed } from '../support/matrix';
