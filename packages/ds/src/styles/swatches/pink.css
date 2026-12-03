@@ -24,17 +24,16 @@
   --pink-fg: var(--pink-11);
   --pink-fg-subtle: color-mix(in oklab, var(--pink-fg) 80%, transparent);
   --pink-fg-muted: color-mix(in oklab, var(--pink-fg) 60%, transparent);
-  --pink-bg: var(--pink-2);
-  --pink-bg-secondary: var(--pink-3);
-  --pink-bg-accent: var(--pink-4);
-  --pink-bg-muted: var(--pink-5);
+  --pink-bg: var(--pink-1);
+  --pink-bg-secondary: var(--pink-2);
+  --pink-bg-muted: var(--pink-3);
   --pink-bg-hover: var(--pink-4);
   --pink-bg-active: var(--pink-5);
   --pink-bg-disabled: color-mix(in oklab, var(--pink-2) 50%, transparent);
 
-  --pink-border: var(--pink-7);
-  --pink-border-subtle: var(--pink-6);
-  --pink-border-muted: var(--pink-4);
+  --pink-border: var(--pink-8);
+  --pink-border-subtle: var(--pink-7);
+  --pink-border-muted: var(--pink-6);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -55,7 +54,6 @@
   --tone-fg-muted: var(--pink-fg-muted);
   --tone-bg: var(--pink-bg);
   --tone-bg-secondary: var(--pink-bg-secondary);
-  --tone-bg-accent: var(--pink-bg-accent);
   --tone-bg-muted: var(--pink-bg-muted);
   --tone-bg-hover: var(--pink-bg-hover);
   --tone-bg-active: var(--pink-bg-active);

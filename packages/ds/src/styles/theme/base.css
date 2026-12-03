@@ -40,7 +40,6 @@
   --base-fg-muted: var(--gray-fg-muted);
   --base-bg: var(--gray-bg);
   --base-bg-secondary: var(--gray-bg-secondary);
-  --base-bg-accent: var(--gray-bg-accent);
   --base-bg-muted: var(--gray-bg-muted);
   --base-bg-hover: var(--gray-bg-hover);
   --base-bg-active: var(--gray-bg-active);
@@ -69,7 +68,6 @@
   --tone-fg-muted: var(--base-fg-muted);
   --tone-bg: var(--base-bg);
   --tone-bg-secondary: var(--base-bg-secondary);
-  --tone-bg-accent: var(--base-bg-accent);
   --tone-bg-muted: var(--base-bg-muted);
   --tone-bg-hover: var(--base-bg-hover);
   --tone-bg-active: var(--base-bg-active);

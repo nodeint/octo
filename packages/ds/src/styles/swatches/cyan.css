@@ -24,17 +24,16 @@
   --cyan-fg: var(--cyan-11);
   --cyan-fg-subtle: color-mix(in oklab, var(--cyan-fg) 80%, transparent);
   --cyan-fg-muted: color-mix(in oklab, var(--cyan-fg) 60%, transparent);
-  --cyan-bg: var(--cyan-2);
-  --cyan-bg-secondary: var(--cyan-3);
-  --cyan-bg-accent: var(--cyan-4);
-  --cyan-bg-muted: var(--cyan-5);
+  --cyan-bg: var(--cyan-1);
+  --cyan-bg-secondary: var(--cyan-2);
+  --cyan-bg-muted: var(--cyan-3);
   --cyan-bg-hover: var(--cyan-4);
   --cyan-bg-active: var(--cyan-5);
   --cyan-bg-disabled: color-mix(in oklab, var(--cyan-2) 50%, transparent);
 
-  --cyan-border: var(--cyan-7);
-  --cyan-border-subtle: var(--cyan-6);
-  --cyan-border-muted: var(--cyan-4);
+  --cyan-border: var(--cyan-8);
+  --cyan-border-subtle: var(--cyan-7);
+  --cyan-border-muted: var(--cyan-6);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -55,7 +54,6 @@
   --tone-fg-muted: var(--cyan-fg-muted);
   --tone-bg: var(--cyan-bg);
   --tone-bg-secondary: var(--cyan-bg-secondary);
-  --tone-bg-accent: var(--cyan-bg-accent);
   --tone-bg-muted: var(--cyan-bg-muted);
   --tone-bg-hover: var(--cyan-bg-hover);
   --tone-bg-active: var(--cyan-bg-active);

@@ -24,17 +24,16 @@
   --red-fg: var(--red-11);
   --red-fg-subtle: color-mix(in oklab, var(--red-fg) 80%, transparent);
   --red-fg-muted: color-mix(in oklab, var(--red-fg) 60%, transparent);
-  --red-bg: var(--red-2);
-  --red-bg-secondary: var(--red-3);
-  --red-bg-accent: var(--red-4);
-  --red-bg-muted: var(--red-5);
+  --red-bg: var(--red-1);
+  --red-bg-secondary: var(--red-2);
+  --red-bg-muted: var(--red-3);
   --red-bg-hover: var(--red-4);
   --red-bg-active: var(--red-5);
   --red-bg-disabled: color-mix(in oklab, var(--red-2) 50%, transparent);
 
-  --red-border: var(--red-7);
-  --red-border-subtle: var(--red-6);
-  --red-border-muted: var(--red-4);
+  --red-border: var(--red-8);
+  --red-border-subtle: var(--red-7);
+  --red-border-muted: var(--red-6);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -55,7 +54,6 @@
   --tone-fg-muted: var(--red-fg-muted);
   --tone-bg: var(--red-bg);
   --tone-bg-secondary: var(--red-bg-secondary);
-  --tone-bg-accent: var(--red-bg-accent);
   --tone-bg-muted: var(--red-bg-muted);
   --tone-bg-hover: var(--red-bg-hover);
   --tone-bg-active: var(--red-bg-active);

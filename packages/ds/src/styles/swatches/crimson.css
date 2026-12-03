@@ -24,17 +24,16 @@
   --crimson-fg: var(--crimson-11);
   --crimson-fg-subtle: color-mix(in oklab, var(--crimson-fg) 80%, transparent);
   --crimson-fg-muted: color-mix(in oklab, var(--crimson-fg) 60%, transparent);
-  --crimson-bg: var(--crimson-2);
-  --crimson-bg-secondary: var(--crimson-3);
-  --crimson-bg-accent: var(--crimson-4);
-  --crimson-bg-muted: var(--crimson-5);
+  --crimson-bg: var(--crimson-1);
+  --crimson-bg-secondary: var(--crimson-2);
+  --crimson-bg-muted: var(--crimson-3);
   --crimson-bg-hover: var(--crimson-4);
   --crimson-bg-active: var(--crimson-5);
   --crimson-bg-disabled: color-mix(in oklab, var(--crimson-2) 50%, transparent);
 
-  --crimson-border: var(--crimson-7);
-  --crimson-border-subtle: var(--crimson-6);
-  --crimson-border-muted: var(--crimson-4);
+  --crimson-border: var(--crimson-8);
+  --crimson-border-subtle: var(--crimson-7);
+  --crimson-border-muted: var(--crimson-6);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -55,7 +54,6 @@
   --tone-fg-muted: var(--crimson-fg-muted);
   --tone-bg: var(--crimson-bg);
   --tone-bg-secondary: var(--crimson-bg-secondary);
-  --tone-bg-accent: var(--crimson-bg-accent);
   --tone-bg-muted: var(--crimson-bg-muted);
   --tone-bg-hover: var(--crimson-bg-hover);
   --tone-bg-active: var(--crimson-bg-active);

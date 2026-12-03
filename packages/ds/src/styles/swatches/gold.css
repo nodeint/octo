@@ -24,17 +24,16 @@
   --gold-fg: var(--gold-11);
   --gold-fg-subtle: color-mix(in oklab, var(--gold-fg) 80%, transparent);
   --gold-fg-muted: color-mix(in oklab, var(--gold-fg) 60%, transparent);
-  --gold-bg: var(--gold-2);
-  --gold-bg-secondary: var(--gold-3);
-  --gold-bg-accent: var(--gold-4);
-  --gold-bg-muted: var(--gold-5);
+  --gold-bg: var(--gold-1);
+  --gold-bg-secondary: var(--gold-2);
+  --gold-bg-muted: var(--gold-3);
   --gold-bg-hover: var(--gold-4);
   --gold-bg-active: var(--gold-5);
   --gold-bg-disabled: color-mix(in oklab, var(--gold-2) 50%, transparent);
 
-  --gold-border: var(--gold-7);
-  --gold-border-subtle: var(--gold-6);
-  --gold-border-muted: var(--gold-4);
+  --gold-border: var(--gold-8);
+  --gold-border-subtle: var(--gold-7);
+  --gold-border-muted: var(--gold-6);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -55,7 +54,6 @@
   --tone-fg-muted: var(--gold-fg-muted);
   --tone-bg: var(--gold-bg);
   --tone-bg-secondary: var(--gold-bg-secondary);
-  --tone-bg-accent: var(--gold-bg-accent);
   --tone-bg-muted: var(--gold-bg-muted);
   --tone-bg-hover: var(--gold-bg-hover);
   --tone-bg-active: var(--gold-bg-active);

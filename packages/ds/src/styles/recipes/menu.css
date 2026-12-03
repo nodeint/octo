@@ -21,7 +21,7 @@
   user-select: none;
 
   &:is(:hover, :focus, [data-highlighted]) {
-    background-color: var(--base-bg-accent);
+    background-color: var(--base-bg-active);
     color: var(--variant-fg);
   }
 
@@ -53,7 +53,7 @@
 
 .menu-sub-trigger {
   &:is([data-popup-open], [data-open]) {
-    background-color: var(--base-bg-accent);
+    background-color: var(--base-bg-active);
     color: var(--variant-fg);
   }
 }

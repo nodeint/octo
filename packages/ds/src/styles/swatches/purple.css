@@ -24,17 +24,16 @@
   --purple-fg: var(--purple-11);
   --purple-fg-subtle: color-mix(in oklab, var(--purple-fg) 80%, transparent);
   --purple-fg-muted: color-mix(in oklab, var(--purple-fg) 60%, transparent);
-  --purple-bg: var(--purple-2);
-  --purple-bg-secondary: var(--purple-3);
-  --purple-bg-accent: var(--purple-4);
-  --purple-bg-muted: var(--purple-5);
+  --purple-bg: var(--purple-1);
+  --purple-bg-secondary: var(--purple-2);
+  --purple-bg-muted: var(--purple-3);
   --purple-bg-hover: var(--purple-4);
   --purple-bg-active: var(--purple-5);
   --purple-bg-disabled: color-mix(in oklab, var(--purple-2) 50%, transparent);
 
-  --purple-border: var(--purple-7);
-  --purple-border-subtle: var(--purple-6);
-  --purple-border-muted: var(--purple-4);
+  --purple-border: var(--purple-8);
+  --purple-border-subtle: var(--purple-7);
+  --purple-border-muted: var(--purple-6);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -55,7 +54,6 @@
   --tone-fg-muted: var(--purple-fg-muted);
   --tone-bg: var(--purple-bg);
   --tone-bg-secondary: var(--purple-bg-secondary);
-  --tone-bg-accent: var(--purple-bg-accent);
   --tone-bg-muted: var(--purple-bg-muted);
   --tone-bg-hover: var(--purple-bg-hover);
   --tone-bg-active: var(--purple-bg-active);

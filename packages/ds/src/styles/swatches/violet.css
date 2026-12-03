@@ -24,17 +24,16 @@
   --violet-fg: var(--violet-11);
   --violet-fg-subtle: color-mix(in oklab, var(--violet-fg) 80%, transparent);
   --violet-fg-muted: color-mix(in oklab, var(--violet-fg) 60%, transparent);
-  --violet-bg: var(--violet-2);
-  --violet-bg-secondary: var(--violet-3);
-  --violet-bg-accent: var(--violet-4);
-  --violet-bg-muted: var(--violet-5);
+  --violet-bg: var(--violet-1);
+  --violet-bg-secondary: var(--violet-2);
+  --violet-bg-muted: var(--violet-3);
   --violet-bg-hover: var(--violet-4);
   --violet-bg-active: var(--violet-5);
   --violet-bg-disabled: color-mix(in oklab, var(--violet-2) 50%, transparent);
 
-  --violet-border: var(--violet-7);
-  --violet-border-subtle: var(--violet-6);
-  --violet-border-muted: var(--violet-4);
+  --violet-border: var(--violet-8);
+  --violet-border-subtle: var(--violet-7);
+  --violet-border-muted: var(--violet-6);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -55,7 +54,6 @@
   --tone-fg-muted: var(--violet-fg-muted);
   --tone-bg: var(--violet-bg);
   --tone-bg-secondary: var(--violet-bg-secondary);
-  --tone-bg-accent: var(--violet-bg-accent);
   --tone-bg-muted: var(--violet-bg-muted);
   --tone-bg-hover: var(--violet-bg-hover);
   --tone-bg-active: var(--violet-bg-active);

@@ -24,17 +24,16 @@
   --lime-fg: var(--lime-11);
   --lime-fg-subtle: color-mix(in oklab, var(--lime-fg) 80%, transparent);
   --lime-fg-muted: color-mix(in oklab, var(--lime-fg) 60%, transparent);
-  --lime-bg: var(--lime-2);
-  --lime-bg-secondary: var(--lime-3);
-  --lime-bg-accent: var(--lime-4);
-  --lime-bg-muted: var(--lime-5);
+  --lime-bg: var(--lime-1);
+  --lime-bg-secondary: var(--lime-2);
+  --lime-bg-muted: var(--lime-3);
   --lime-bg-hover: var(--lime-4);
   --lime-bg-active: var(--lime-5);
   --lime-bg-disabled: color-mix(in oklab, var(--lime-2) 50%, transparent);
 
-  --lime-border: var(--lime-7);
-  --lime-border-subtle: var(--lime-6);
-  --lime-border-muted: var(--lime-4);
+  --lime-border: var(--lime-8);
+  --lime-border-subtle: var(--lime-7);
+  --lime-border-muted: var(--lime-6);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -55,7 +54,6 @@
   --tone-fg-muted: var(--lime-fg-muted);
   --tone-bg: var(--lime-bg);
   --tone-bg-secondary: var(--lime-bg-secondary);
-  --tone-bg-accent: var(--lime-bg-accent);
   --tone-bg-muted: var(--lime-bg-muted);
   --tone-bg-hover: var(--lime-bg-hover);
   --tone-bg-active: var(--lime-bg-active);

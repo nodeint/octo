@@ -39,7 +39,7 @@
   height: var(--slider-thumb-size);
   border-width: var(--border-width-thin);
   border-style: solid;
-  border-color: var(--primary-strong-bg);
+  border-color: var(--primary-border);
   outline: none;
   transition-property: color, background-color, border-color, box-shadow, transform, translate, opacity;
   transition-duration: var(--default-transition-duration);

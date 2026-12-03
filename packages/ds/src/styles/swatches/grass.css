@@ -24,17 +24,16 @@
   --grass-fg: var(--grass-11);
   --grass-fg-subtle: color-mix(in oklab, var(--grass-fg) 80%, transparent);
   --grass-fg-muted: color-mix(in oklab, var(--grass-fg) 60%, transparent);
-  --grass-bg: var(--grass-2);
-  --grass-bg-secondary: var(--grass-3);
-  --grass-bg-accent: var(--grass-4);
-  --grass-bg-muted: var(--grass-5);
+  --grass-bg: var(--grass-1);
+  --grass-bg-secondary: var(--grass-2);
+  --grass-bg-muted: var(--grass-3);
   --grass-bg-hover: var(--grass-4);
   --grass-bg-active: var(--grass-5);
   --grass-bg-disabled: color-mix(in oklab, var(--grass-2) 50%, transparent);
 
-  --grass-border: var(--grass-7);
-  --grass-border-subtle: var(--grass-6);
-  --grass-border-muted: var(--grass-4);
+  --grass-border: var(--grass-8);
+  --grass-border-subtle: var(--grass-7);
+  --grass-border-muted: var(--grass-6);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -55,7 +54,6 @@
   --tone-fg-muted: var(--grass-fg-muted);
   --tone-bg: var(--grass-bg);
   --tone-bg-secondary: var(--grass-bg-secondary);
-  --tone-bg-accent: var(--grass-bg-accent);
   --tone-bg-muted: var(--grass-bg-muted);
   --tone-bg-hover: var(--grass-bg-hover);
   --tone-bg-active: var(--grass-bg-active);

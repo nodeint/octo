@@ -20,7 +20,6 @@
   --info-fg-muted: var(--sky-fg-muted);
   --info-bg: var(--sky-bg);
   --info-bg-secondary: var(--sky-bg-secondary);
-  --info-bg-accent: var(--sky-bg-accent);
   --info-bg-muted: var(--sky-bg-muted);
   --info-bg-hover: var(--sky-bg-hover);
   --info-bg-active: var(--sky-bg-active);
@@ -49,7 +48,6 @@
   --tone-fg-muted: var(--info-fg-muted);
   --tone-bg: var(--info-bg);
   --tone-bg-secondary: var(--info-bg-secondary);
-  --tone-bg-accent: var(--info-bg-accent);
   --tone-bg-muted: var(--info-bg-muted);
   --tone-bg-hover: var(--info-bg-hover);
   --tone-bg-active: var(--info-bg-active);

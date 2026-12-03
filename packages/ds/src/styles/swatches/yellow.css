@@ -24,17 +24,16 @@
   --yellow-fg: var(--yellow-11);
   --yellow-fg-subtle: color-mix(in oklab, var(--yellow-fg) 80%, transparent);
   --yellow-fg-muted: color-mix(in oklab, var(--yellow-fg) 60%, transparent);
-  --yellow-bg: var(--yellow-2);
-  --yellow-bg-secondary: var(--yellow-3);
-  --yellow-bg-accent: var(--yellow-4);
-  --yellow-bg-muted: var(--yellow-5);
+  --yellow-bg: var(--yellow-1);
+  --yellow-bg-secondary: var(--yellow-2);
+  --yellow-bg-muted: var(--yellow-3);
   --yellow-bg-hover: var(--yellow-4);
   --yellow-bg-active: var(--yellow-5);
   --yellow-bg-disabled: color-mix(in oklab, var(--yellow-2) 50%, transparent);
 
-  --yellow-border: var(--yellow-7);
-  --yellow-border-subtle: var(--yellow-6);
-  --yellow-border-muted: var(--yellow-4);
+  --yellow-border: var(--yellow-8);
+  --yellow-border-subtle: var(--yellow-7);
+  --yellow-border-muted: var(--yellow-6);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -55,7 +54,6 @@
   --tone-fg-muted: var(--yellow-fg-muted);
   --tone-bg: var(--yellow-bg);
   --tone-bg-secondary: var(--yellow-bg-secondary);
-  --tone-bg-accent: var(--yellow-bg-accent);
   --tone-bg-muted: var(--yellow-bg-muted);
   --tone-bg-hover: var(--yellow-bg-hover);
   --tone-bg-active: var(--yellow-bg-active);

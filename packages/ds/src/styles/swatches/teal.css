@@ -24,17 +24,16 @@
   --teal-fg: var(--teal-11);
   --teal-fg-subtle: color-mix(in oklab, var(--teal-fg) 80%, transparent);
   --teal-fg-muted: color-mix(in oklab, var(--teal-fg) 60%, transparent);
-  --teal-bg: var(--teal-2);
-  --teal-bg-secondary: var(--teal-3);
-  --teal-bg-accent: var(--teal-4);
-  --teal-bg-muted: var(--teal-5);
+  --teal-bg: var(--teal-1);
+  --teal-bg-secondary: var(--teal-2);
+  --teal-bg-muted: var(--teal-3);
   --teal-bg-hover: var(--teal-4);
   --teal-bg-active: var(--teal-5);
   --teal-bg-disabled: color-mix(in oklab, var(--teal-2) 50%, transparent);
 
-  --teal-border: var(--teal-7);
-  --teal-border-subtle: var(--teal-6);
-  --teal-border-muted: var(--teal-4);
+  --teal-border: var(--teal-8);
+  --teal-border-subtle: var(--teal-7);
+  --teal-border-muted: var(--teal-6);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -55,7 +54,6 @@
   --tone-fg-muted: var(--teal-fg-muted);
   --tone-bg: var(--teal-bg);
   --tone-bg-secondary: var(--teal-bg-secondary);
-  --tone-bg-accent: var(--teal-bg-accent);
   --tone-bg-muted: var(--teal-bg-muted);
   --tone-bg-hover: var(--teal-bg-hover);
   --tone-bg-active: var(--teal-bg-active);

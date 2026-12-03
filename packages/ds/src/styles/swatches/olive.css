@@ -24,17 +24,16 @@
   --olive-fg: var(--olive-12);
   --olive-fg-subtle: color-mix(in oklab, var(--olive-fg) 80%, transparent);
   --olive-fg-muted: color-mix(in oklab, var(--olive-fg) 60%, transparent);
-  --olive-bg: var(--olive-2);
-  --olive-bg-secondary: var(--olive-3);
-  --olive-bg-accent: var(--olive-4);
-  --olive-bg-muted: var(--olive-5);
+  --olive-bg: var(--olive-1);
+  --olive-bg-secondary: var(--olive-2);
+  --olive-bg-muted: var(--olive-3);
   --olive-bg-hover: var(--olive-4);
   --olive-bg-active: var(--olive-5);
   --olive-bg-disabled: color-mix(in oklab, var(--olive-2) 50%, transparent);
 
-  --olive-border: var(--olive-7);
-  --olive-border-subtle: var(--olive-6);
-  --olive-border-muted: var(--olive-4);
+  --olive-border: var(--olive-8);
+  --olive-border-subtle: var(--olive-7);
+  --olive-border-muted: var(--olive-6);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -55,7 +54,6 @@
   --tone-fg-muted: var(--olive-fg-muted);
   --tone-bg: var(--olive-bg);
   --tone-bg-secondary: var(--olive-bg-secondary);
-  --tone-bg-accent: var(--olive-bg-accent);
   --tone-bg-muted: var(--olive-bg-muted);
   --tone-bg-hover: var(--olive-bg-hover);
   --tone-bg-active: var(--olive-bg-active);

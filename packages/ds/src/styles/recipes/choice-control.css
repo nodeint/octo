@@ -29,7 +29,7 @@
 
   /* Base UI drops `data-checked` while indeterminate, so both attributes mean a filled control. */
   &:is([data-checked], [data-indeterminate]) {
-    border-color: var(--primary-strong-bg);
+    border-color: var(--primary-border);
     background-color: var(--primary-strong-bg);
     color: var(--primary-strong-fg);
   }
@@ -46,7 +46,7 @@
 
     /* A filled control turns destructive as a whole, so the error is read from the box and not only its rim. */
     &:is([data-checked], [data-indeterminate]) {
-      border-color: var(--destructive-strong-bg);
+      border-color: var(--destructive-border);
       background-color: var(--destructive-strong-bg);
       color: var(--destructive-strong-fg);
     }
@@ -60,7 +60,7 @@
     color: var(--base-fg-muted);
 
     &:is([data-checked], [data-indeterminate]) {
-      border-color: var(--primary-strong-bg-disabled);
+      border-color: var(--primary-border-muted);
       background-color: var(--primary-strong-bg-disabled);
       color: var(--primary-strong-fg-disabled);
     }

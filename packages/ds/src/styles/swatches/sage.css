@@ -24,17 +24,16 @@
   --sage-fg: var(--sage-12);
   --sage-fg-subtle: color-mix(in oklab, var(--sage-fg) 80%, transparent);
   --sage-fg-muted: color-mix(in oklab, var(--sage-fg) 60%, transparent);
-  --sage-bg: var(--sage-2);
-  --sage-bg-secondary: var(--sage-3);
-  --sage-bg-accent: var(--sage-4);
-  --sage-bg-muted: var(--sage-5);
+  --sage-bg: var(--sage-1);
+  --sage-bg-secondary: var(--sage-2);
+  --sage-bg-muted: var(--sage-3);
   --sage-bg-hover: var(--sage-4);
   --sage-bg-active: var(--sage-5);
   --sage-bg-disabled: color-mix(in oklab, var(--sage-2) 50%, transparent);
 
-  --sage-border: var(--sage-7);
-  --sage-border-subtle: var(--sage-6);
-  --sage-border-muted: var(--sage-4);
+  --sage-border: var(--sage-8);
+  --sage-border-subtle: var(--sage-7);
+  --sage-border-muted: var(--sage-6);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -55,7 +54,6 @@
   --tone-fg-muted: var(--sage-fg-muted);
   --tone-bg: var(--sage-bg);
   --tone-bg-secondary: var(--sage-bg-secondary);
-  --tone-bg-accent: var(--sage-bg-accent);
   --tone-bg-muted: var(--sage-bg-muted);
   --tone-bg-hover: var(--sage-bg-hover);
   --tone-bg-active: var(--sage-bg-active);

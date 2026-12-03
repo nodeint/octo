@@ -24,17 +24,16 @@
   --iris-fg: var(--iris-11);
   --iris-fg-subtle: color-mix(in oklab, var(--iris-fg) 80%, transparent);
   --iris-fg-muted: color-mix(in oklab, var(--iris-fg) 60%, transparent);
-  --iris-bg: var(--iris-2);
-  --iris-bg-secondary: var(--iris-3);
-  --iris-bg-accent: var(--iris-4);
-  --iris-bg-muted: var(--iris-5);
+  --iris-bg: var(--iris-1);
+  --iris-bg-secondary: var(--iris-2);
+  --iris-bg-muted: var(--iris-3);
   --iris-bg-hover: var(--iris-4);
   --iris-bg-active: var(--iris-5);
   --iris-bg-disabled: color-mix(in oklab, var(--iris-2) 50%, transparent);
 
-  --iris-border: var(--iris-7);
-  --iris-border-subtle: var(--iris-6);
-  --iris-border-muted: var(--iris-4);
+  --iris-border: var(--iris-8);
+  --iris-border-subtle: var(--iris-7);
+  --iris-border-muted: var(--iris-6);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -55,7 +54,6 @@
   --tone-fg-muted: var(--iris-fg-muted);
   --tone-bg: var(--iris-bg);
   --tone-bg-secondary: var(--iris-bg-secondary);
-  --tone-bg-accent: var(--iris-bg-accent);
   --tone-bg-muted: var(--iris-bg-muted);
   --tone-bg-hover: var(--iris-bg-hover);
   --tone-bg-active: var(--iris-bg-active);

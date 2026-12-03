@@ -24,17 +24,16 @@
   --blue-fg: var(--blue-11);
   --blue-fg-subtle: color-mix(in oklab, var(--blue-fg) 80%, transparent);
   --blue-fg-muted: color-mix(in oklab, var(--blue-fg) 60%, transparent);
-  --blue-bg: var(--blue-2);
-  --blue-bg-secondary: var(--blue-3);
-  --blue-bg-accent: var(--blue-4);
-  --blue-bg-muted: var(--blue-5);
+  --blue-bg: var(--blue-1);
+  --blue-bg-secondary: var(--blue-2);
+  --blue-bg-muted: var(--blue-3);
   --blue-bg-hover: var(--blue-4);
   --blue-bg-active: var(--blue-5);
   --blue-bg-disabled: color-mix(in oklab, var(--blue-2) 50%, transparent);
 
-  --blue-border: var(--blue-7);
-  --blue-border-subtle: var(--blue-6);
-  --blue-border-muted: var(--blue-4);
+  --blue-border: var(--blue-8);
+  --blue-border-subtle: var(--blue-7);
+  --blue-border-muted: var(--blue-6);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -55,7 +54,6 @@
   --tone-fg-muted: var(--blue-fg-muted);
   --tone-bg: var(--blue-bg);
   --tone-bg-secondary: var(--blue-bg-secondary);
-  --tone-bg-accent: var(--blue-bg-accent);
   --tone-bg-muted: var(--blue-bg-muted);
   --tone-bg-hover: var(--blue-bg-hover);
   --tone-bg-active: var(--blue-bg-active);

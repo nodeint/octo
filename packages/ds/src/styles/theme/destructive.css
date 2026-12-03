@@ -20,7 +20,6 @@
   --destructive-fg-muted: var(--red-fg-muted);
   --destructive-bg: var(--red-bg);
   --destructive-bg-secondary: var(--red-bg-secondary);
-  --destructive-bg-accent: var(--red-bg-accent);
   --destructive-bg-muted: var(--red-bg-muted);
   --destructive-bg-hover: var(--red-bg-hover);
   --destructive-bg-active: var(--red-bg-active);
@@ -49,7 +48,6 @@
   --tone-fg-muted: var(--destructive-fg-muted);
   --tone-bg: var(--destructive-bg);
   --tone-bg-secondary: var(--destructive-bg-secondary);
-  --tone-bg-accent: var(--destructive-bg-accent);
   --tone-bg-muted: var(--destructive-bg-muted);
   --tone-bg-hover: var(--destructive-bg-hover);
   --tone-bg-active: var(--destructive-bg-active);

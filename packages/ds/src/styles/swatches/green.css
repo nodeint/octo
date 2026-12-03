@@ -24,17 +24,16 @@
   --green-fg: var(--green-11);
   --green-fg-subtle: color-mix(in oklab, var(--green-fg) 80%, transparent);
   --green-fg-muted: color-mix(in oklab, var(--green-fg) 60%, transparent);
-  --green-bg: var(--green-2);
-  --green-bg-secondary: var(--green-3);
-  --green-bg-accent: var(--green-4);
-  --green-bg-muted: var(--green-5);
+  --green-bg: var(--green-1);
+  --green-bg-secondary: var(--green-2);
+  --green-bg-muted: var(--green-3);
   --green-bg-hover: var(--green-4);
   --green-bg-active: var(--green-5);
   --green-bg-disabled: color-mix(in oklab, var(--green-2) 50%, transparent);
 
-  --green-border: var(--green-7);
-  --green-border-subtle: var(--green-6);
-  --green-border-muted: var(--green-4);
+  --green-border: var(--green-8);
+  --green-border-subtle: var(--green-7);
+  --green-border-muted: var(--green-6);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -55,7 +54,6 @@
   --tone-fg-muted: var(--green-fg-muted);
   --tone-bg: var(--green-bg);
   --tone-bg-secondary: var(--green-bg-secondary);
-  --tone-bg-accent: var(--green-bg-accent);
   --tone-bg-muted: var(--green-bg-muted);
   --tone-bg-hover: var(--green-bg-hover);
   --tone-bg-active: var(--green-bg-active);

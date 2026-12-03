@@ -24,17 +24,16 @@
   --mint-fg: var(--mint-11);
   --mint-fg-subtle: color-mix(in oklab, var(--mint-fg) 80%, transparent);
   --mint-fg-muted: color-mix(in oklab, var(--mint-fg) 60%, transparent);
-  --mint-bg: var(--mint-2);
-  --mint-bg-secondary: var(--mint-3);
-  --mint-bg-accent: var(--mint-4);
-  --mint-bg-muted: var(--mint-5);
+  --mint-bg: var(--mint-1);
+  --mint-bg-secondary: var(--mint-2);
+  --mint-bg-muted: var(--mint-3);
   --mint-bg-hover: var(--mint-4);
   --mint-bg-active: var(--mint-5);
   --mint-bg-disabled: color-mix(in oklab, var(--mint-2) 50%, transparent);
 
-  --mint-border: var(--mint-7);
-  --mint-border-subtle: var(--mint-6);
-  --mint-border-muted: var(--mint-4);
+  --mint-border: var(--mint-8);
+  --mint-border-subtle: var(--mint-7);
+  --mint-border-muted: var(--mint-6);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -55,7 +54,6 @@
   --tone-fg-muted: var(--mint-fg-muted);
   --tone-bg: var(--mint-bg);
   --tone-bg-secondary: var(--mint-bg-secondary);
-  --tone-bg-accent: var(--mint-bg-accent);
   --tone-bg-muted: var(--mint-bg-muted);
   --tone-bg-hover: var(--mint-bg-hover);
   --tone-bg-active: var(--mint-bg-active);

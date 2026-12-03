@@ -30,8 +30,9 @@
   --switch-thumb-size-md: 1rem;
   --switch-track-height-sm: 0.875rem;
   --switch-track-width-sm: 1.5rem;
-  --switch-thumb-size-sm: 0.75rem;
+  --switch-thumb-size-sm: 0.625rem; /* 10: 2px inset in the 14px track */
   --switch-thumb-inset: var(--space-xxs); /* 2 */
+  --switch-thumb-shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 0 0 0.5px rgb(0 0 0 / 0.08);
   --switch-radius: var(--radius-round);
   --switch-thumb-radius: var(--radius-round);
   --switch-thumb-checked-background: var(--base-bg);

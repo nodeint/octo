@@ -24,17 +24,16 @@
   --plum-fg: var(--plum-11);
   --plum-fg-subtle: color-mix(in oklab, var(--plum-fg) 80%, transparent);
   --plum-fg-muted: color-mix(in oklab, var(--plum-fg) 60%, transparent);
-  --plum-bg: var(--plum-2);
-  --plum-bg-secondary: var(--plum-3);
-  --plum-bg-accent: var(--plum-4);
-  --plum-bg-muted: var(--plum-5);
+  --plum-bg: var(--plum-1);
+  --plum-bg-secondary: var(--plum-2);
+  --plum-bg-muted: var(--plum-3);
   --plum-bg-hover: var(--plum-4);
   --plum-bg-active: var(--plum-5);
   --plum-bg-disabled: color-mix(in oklab, var(--plum-2) 50%, transparent);
 
-  --plum-border: var(--plum-7);
-  --plum-border-subtle: var(--plum-6);
-  --plum-border-muted: var(--plum-4);
+  --plum-border: var(--plum-8);
+  --plum-border-subtle: var(--plum-7);
+  --plum-border-muted: var(--plum-6);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -55,7 +54,6 @@
   --tone-fg-muted: var(--plum-fg-muted);
   --tone-bg: var(--plum-bg);
   --tone-bg-secondary: var(--plum-bg-secondary);
-  --tone-bg-accent: var(--plum-bg-accent);
   --tone-bg-muted: var(--plum-bg-muted);
   --tone-bg-hover: var(--plum-bg-hover);
   --tone-bg-active: var(--plum-bg-active);

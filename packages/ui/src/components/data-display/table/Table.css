@@ -40,7 +40,7 @@
 }
 
 .table-row:hover {
-  background-color: var(--base-bg-accent);
+  background-color: var(--base-bg-active);
 }
 
 .table-row:has([aria-expanded='true']),

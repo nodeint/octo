@@ -24,17 +24,16 @@
   --jade-fg: var(--jade-11);
   --jade-fg-subtle: color-mix(in oklab, var(--jade-fg) 80%, transparent);
   --jade-fg-muted: color-mix(in oklab, var(--jade-fg) 60%, transparent);
-  --jade-bg: var(--jade-2);
-  --jade-bg-secondary: var(--jade-3);
-  --jade-bg-accent: var(--jade-4);
-  --jade-bg-muted: var(--jade-5);
+  --jade-bg: var(--jade-1);
+  --jade-bg-secondary: var(--jade-2);
+  --jade-bg-muted: var(--jade-3);
   --jade-bg-hover: var(--jade-4);
   --jade-bg-active: var(--jade-5);
   --jade-bg-disabled: color-mix(in oklab, var(--jade-2) 50%, transparent);
 
-  --jade-border: var(--jade-7);
-  --jade-border-subtle: var(--jade-6);
-  --jade-border-muted: var(--jade-4);
+  --jade-border: var(--jade-8);
+  --jade-border-subtle: var(--jade-7);
+  --jade-border-muted: var(--jade-6);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -55,7 +54,6 @@
   --tone-fg-muted: var(--jade-fg-muted);
   --tone-bg: var(--jade-bg);
   --tone-bg-secondary: var(--jade-bg-secondary);
-  --tone-bg-accent: var(--jade-bg-accent);
   --tone-bg-muted: var(--jade-bg-muted);
   --tone-bg-hover: var(--jade-bg-hover);
   --tone-bg-active: var(--jade-bg-active);

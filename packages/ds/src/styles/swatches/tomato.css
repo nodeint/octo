@@ -24,17 +24,16 @@
   --tomato-fg: var(--tomato-11);
   --tomato-fg-subtle: color-mix(in oklab, var(--tomato-fg) 80%, transparent);
   --tomato-fg-muted: color-mix(in oklab, var(--tomato-fg) 60%, transparent);
-  --tomato-bg: var(--tomato-2);
-  --tomato-bg-secondary: var(--tomato-3);
-  --tomato-bg-accent: var(--tomato-4);
-  --tomato-bg-muted: var(--tomato-5);
+  --tomato-bg: var(--tomato-1);
+  --tomato-bg-secondary: var(--tomato-2);
+  --tomato-bg-muted: var(--tomato-3);
   --tomato-bg-hover: var(--tomato-4);
   --tomato-bg-active: var(--tomato-5);
   --tomato-bg-disabled: color-mix(in oklab, var(--tomato-2) 50%, transparent);
 
-  --tomato-border: var(--tomato-7);
-  --tomato-border-subtle: var(--tomato-6);
-  --tomato-border-muted: var(--tomato-4);
+  --tomato-border: var(--tomato-8);
+  --tomato-border-subtle: var(--tomato-7);
+  --tomato-border-muted: var(--tomato-6);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -55,7 +54,6 @@
   --tone-fg-muted: var(--tomato-fg-muted);
   --tone-bg: var(--tomato-bg);
   --tone-bg-secondary: var(--tomato-bg-secondary);
-  --tone-bg-accent: var(--tomato-bg-accent);
   --tone-bg-muted: var(--tomato-bg-muted);
   --tone-bg-hover: var(--tomato-bg-hover);
   --tone-bg-active: var(--tomato-bg-active);
