@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '@workspace/ds/button';
+import { Checkbox } from '@workspace/ds/checkbox';
 import { Field, FieldChoiceCard, FieldContent, FieldDescription, FieldError, FieldGroup, FieldHeader, FieldLabel, FieldSeparator, FieldSet, FieldSetDescription, FieldSetHeader, FieldSetTitle, FieldTitle } from '@workspace/ds/field';
 import { Input } from '@workspace/ds/input';
 import { Label } from '@workspace/ds/label';
@@ -141,45 +142,6 @@ export const ResponsiveLayout: Story = {
   ),
 };
 
-export const Descriptions: Story = {
-  parameters: {
-    docs: {
-      description: {
-        story: 'A description sits under the control, under the label when both are wrapped in FieldContent, '
-          + 'or under a legend.',
-      },
-    },
-  },
-  render: () => (
-    <FieldGroup gap="lg">
-      <Framed caption="Under the control">
-        <Field>
-          <FieldLabel htmlFor="field-description-below">Username</FieldLabel>
-          <Input id="field-description-below" placeholder="Max Leiter" />
-          <FieldDescription>Choose a unique username for your account.</FieldDescription>
-        </Field>
-      </Framed>
-      <Framed caption="Under the label, in FieldContent">
-        <Field>
-          <FieldHeader>
-            <FieldLabel htmlFor="field-description-above">Password</FieldLabel>
-            <FieldDescription>Must be at least 8 characters long.</FieldDescription>
-          </FieldHeader>
-          <Input id="field-description-above" type="password" placeholder="••••••••" />
-        </Field>
-      </Framed>
-      <Framed caption="Under a legend">
-        <FieldSet>
-          <FieldSetHeader>
-            <FieldSetTitle>Address</FieldSetTitle>
-            <FieldSetDescription>We need it to deliver your order.</FieldSetDescription>
-          </FieldSetHeader>
-        </FieldSet>
-      </Framed>
-    </FieldGroup>
-  ),
-};
-
 export const Legends: Story = {
   parameters: {
     docs: { description: { story: 'The two legend variants of a FieldSet: `legend` for a section, `label` for a smaller group.' } },
@@ -289,52 +251,41 @@ export const Errors: Story = {
   ),
 };
 
-export const Separators: Story = {
+export const Descriptions: Story = {
   parameters: {
-    docs: { description: { story: 'FieldSeparator is a rule between fields, with optional text centered on it.' } },
+    docs: {
+      description: {
+        story: 'A description sits under the control, under the label when both are wrapped in FieldContent, '
+          + 'or under a legend.',
+      },
+    },
   },
   render: () => (
-    <FieldGroup>
-      <Framed caption="Plain">
-        <FieldGroup>
-          <Field>
-            <FieldLabel htmlFor="field-separator-first">First name</FieldLabel>
-            <Input id="field-separator-first" />
-          </Field>
-          <FieldSeparator />
-          <Field>
-            <FieldLabel htmlFor="field-separator-last">Last name</FieldLabel>
-            <Input id="field-separator-last" />
-          </Field>
-        </FieldGroup>
+    <FieldGroup gap="lg">
+      <Framed caption="Under the control">
+        <Field>
+          <FieldLabel htmlFor="field-description-below">Username</FieldLabel>
+          <Input id="field-description-below" placeholder="Max Leiter" />
+          <FieldDescription>Choose a unique username for your account.</FieldDescription>
+        </Field>
       </Framed>
-      <Framed caption="With text">
-        <FieldGroup>
-          <Field>
-            <FieldLabel htmlFor="field-separator-email">Email</FieldLabel>
-            <Input id="field-separator-email" type="email" placeholder="m@example.com" />
-          </Field>
-          <FieldSeparator>Or continue with</FieldSeparator>
-          <Button variant="outline">Continue with GitHub</Button>
-        </FieldGroup>
+      <Framed caption="Under the label, in FieldContent">
+        <Field>
+          <FieldHeader>
+            <FieldLabel htmlFor="field-description-above">Password</FieldLabel>
+            <FieldDescription>Must be at least 8 characters long.</FieldDescription>
+          </FieldHeader>
+          <Input id="field-description-above" type="password" placeholder="••••••••" />
+        </Field>
       </Framed>
-    </FieldGroup>
-  ),
-};
-
-export const LongSeparatorText: Story = {
-  parameters: {
-    storyWidth: 'sm',
-    docs: { description: { story: 'Separator text wraps instead of overflowing, and the rules keep to either side of it.' } },
-  },
-  render: () => (
-    <FieldGroup>
-      <Field>
-        <FieldLabel htmlFor="field-separator-long">Email</FieldLabel>
-        <Input id="field-separator-long" type="email" />
-      </Field>
-      <FieldSeparator>Or continue with one of the providers below</FieldSeparator>
-      <Button variant="outline">Continue with GitHub</Button>
+      <Framed caption="Under a legend">
+        <FieldSet>
+          <FieldSetHeader>
+            <FieldSetTitle>Address</FieldSetTitle>
+            <FieldSetDescription>We need it to deliver your order.</FieldSetDescription>
+          </FieldSetHeader>
+        </FieldSet>
+      </Framed>
     </FieldGroup>
   ),
 };
@@ -352,13 +303,13 @@ export const Controls: Story = {
     <FieldGroup gap="lg">
       <Framed caption="Checkbox beside a label">
         <Field orientation="horizontal">
-          <input id="field-control-terms" type="checkbox" defaultChecked />
+          <Checkbox id="field-control-terms" defaultChecked />
           <FieldLabel htmlFor="field-control-terms">Accept terms and conditions</FieldLabel>
         </Field>
       </Framed>
       <Framed caption="Checkbox with a description">
         <Field orientation="horizontal">
-          <input id="field-control-sync" type="checkbox" defaultChecked />
+          <Checkbox id="field-control-sync" defaultChecked />
           <FieldHeader>
             <FieldLabel htmlFor="field-control-sync">Sync folders</FieldLabel>
             <FieldDescription>Your folders are synced with cloud storage.</FieldDescription>
@@ -371,7 +322,7 @@ export const Controls: Story = {
             <FieldLabel htmlFor="field-control-mfa">Multi-factor authentication</FieldLabel>
             <FieldDescription>Use a one-time code sent to your email.</FieldDescription>
           </FieldHeader>
-          <input id="field-control-mfa" type="checkbox" />
+          <Checkbox id="field-control-mfa" />
         </Field>
       </Framed>
     </FieldGroup>
@@ -406,6 +357,62 @@ export const ChoiceCards: Story = {
         ))}
       </RadioGroup>
     </FieldSet>
+  ),
+};
+
+export const LabelAlone: Story = {
+  parameters: {
+    docs: { description: { story: 'Label outside a Field, next to a checkbox. Use it when there is no description or error.' } },
+  },
+  render: () => (
+    <Stack orientation="horizontal">
+      <Checkbox id="field-label-terms" />
+      <Label htmlFor="field-label-terms">Accept terms and conditions</Label>
+    </Stack>
+  ),
+};
+
+export const Separators: Story = {
+  parameters: {
+    storyWidth: 'md',
+    docs: { description: { story: 'FieldSeparator is a rule between fields, with optional text centered on it. Long text wraps and the rules keep to either side of it.' } },
+  },
+  render: () => (
+    <FieldGroup>
+      <Framed caption="Plain">
+        <FieldGroup>
+          <Field>
+            <FieldLabel htmlFor="field-separator-first">First name</FieldLabel>
+            <Input id="field-separator-first" />
+          </Field>
+          <FieldSeparator />
+          <Field>
+            <FieldLabel htmlFor="field-separator-last">Last name</FieldLabel>
+            <Input id="field-separator-last" />
+          </Field>
+        </FieldGroup>
+      </Framed>
+      <Framed caption="With text">
+        <FieldGroup>
+          <Field>
+            <FieldLabel htmlFor="field-separator-email">Email</FieldLabel>
+            <Input id="field-separator-email" type="email" placeholder="m@example.com" />
+          </Field>
+          <FieldSeparator>Or continue with</FieldSeparator>
+          <Button variant="outline">Continue with GitHub</Button>
+        </FieldGroup>
+      </Framed>
+      <Framed caption="With long text">
+        <FieldGroup>
+          <Field>
+            <FieldLabel htmlFor="field-separator-long">Email</FieldLabel>
+            <Input id="field-separator-long" type="email" />
+          </Field>
+          <FieldSeparator>Or continue with one of the providers below</FieldSeparator>
+          <Button variant="outline">Continue with GitHub</Button>
+        </FieldGroup>
+      </Framed>
+    </FieldGroup>
   ),
 };
 
@@ -478,7 +485,7 @@ export const Composition: Story = {
             <FieldSetDescription>The billing address associated with your payment method.</FieldSetDescription>
           </FieldSetHeader>
           <Field orientation="horizontal">
-            <input id="field-form-same" type="checkbox" defaultChecked />
+            <Checkbox id="field-form-same" defaultChecked />
             <FieldLabel htmlFor="field-form-same">Same as shipping address</FieldLabel>
           </Field>
         </FieldSet>
@@ -505,32 +512,6 @@ export const LongContent: Story = {
         control above it.
       </FieldDescription>
       <FieldError>An error message that is also long enough to wrap onto another line.</FieldError>
-    </Field>
-  ),
-};
-
-export const LabelAlone: Story = {
-  parameters: {
-    docs: { description: { story: 'Label outside a Field, next to a native checkbox. Use it when there is no description or error.' } },
-  },
-  render: () => (
-    <Stack orientation="horizontal">
-      <input id="field-label-terms" type="checkbox" />
-      <Label htmlFor="field-label-terms">Accept terms and conditions</Label>
-    </Stack>
-  ),
-};
-
-export const Rtl: Story = {
-  parameters: {
-    docs: { description: { story: 'The label, description and error follow the inline direction.' } },
-  },
-  render: () => (
-    <Field dir="rtl" invalid>
-      <FieldLabel htmlFor="field-rtl">البريد الإلكتروني</FieldLabel>
-      <Input id="field-rtl" type="email" dir="rtl" defaultValue="خطأ" />
-      <FieldDescription>أدخل البريد الإلكتروني لحسابك.</FieldDescription>
-      <FieldError>أدخل عنوان بريد إلكتروني صالحًا.</FieldError>
     </Field>
   ),
 };
@@ -579,4 +560,18 @@ export const LabelFocusesControl: Story = {
     await expect(canvas.getByLabelText('Email')).toHaveFocus();
     await expect(canvas.getByRole('alert')).toHaveTextContent('Enter a valid email address.');
   },
+};
+
+export const Rtl: Story = {
+  parameters: {
+    docs: { description: { story: 'The label, description and error follow the inline direction.' } },
+  },
+  render: () => (
+    <Field dir="rtl" invalid>
+      <FieldLabel htmlFor="field-rtl">البريد الإلكتروني</FieldLabel>
+      <Input id="field-rtl" type="email" dir="rtl" defaultValue="خطأ" />
+      <FieldDescription>أدخل البريد الإلكتروني لحسابك.</FieldDescription>
+      <FieldError>أدخل عنوان بريد إلكتروني صالحًا.</FieldError>
+    </Field>
+  ),
 };
