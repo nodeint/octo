@@ -10,6 +10,7 @@ import {
   ComboboxGroup,
   ComboboxInput,
   ComboboxItem,
+  ComboboxItemText,
   ComboboxLabel,
   ComboboxList,
   ComboboxSearch,
@@ -26,6 +27,9 @@ import * as React from 'react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 const FRAMEWORKS = ['Next.js', 'SvelteKit', 'Nuxt.js', 'Remix', 'Astro'] as const;
+
+/** Items of `FRAMEWORKS` whose name contains `js`. */
+const JS_MATCHES = 2;
 
 const TIMEZONES = [
   {
@@ -269,6 +273,32 @@ export const AutoHighlight: Story = {
     <Combobox items={FRAMEWORKS} autoHighlight>
       <ComboboxInput placeholder="Select a framework" aria-label="Framework" />
       <FrameworkItems />
+    </Combobox>
+  ),
+};
+
+export const HighlightedMatches: Story = {
+  parameters: {
+    screenshot: 'popup',
+    docs: { description: { story: '`ComboboxItemText` marks the part of each item that matches the typed text.' } },
+  },
+  play: async ({ canvasElement }) => {
+    await userEvent.type(within(canvasElement).getByRole('combobox'), 'js');
+    const popup = await within(canvasElement.ownerDocument.body).findByRole('listbox');
+    await waitFor(() => expect(popup.querySelectorAll('[data-slot="text-highlight-mark"]')).toHaveLength(JS_MATCHES));
+  },
+  render: () => (
+    <Combobox items={FRAMEWORKS} defaultOpen>
+      <ComboboxInput placeholder="Select a framework" aria-label="Framework" />
+      <ComboboxContent>
+        <ComboboxList>
+          {(item: string) => (
+            <ComboboxItem key={item} value={item}>
+              <ComboboxItemText>{item}</ComboboxItemText>
+            </ComboboxItem>
+          )}
+        </ComboboxList>
+      </ComboboxContent>
     </Combobox>
   ),
 };

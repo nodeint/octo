@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Add `ComboboxItemText`, which marks the part of an item's label that matches the search input with `TextHighlight`.
+  `Combobox` is now a thin wrapper of the Base UI root that tracks the input value, controlled or not, to feed it.
+  Highlighting is opt in: an item that does not use `ComboboxItemText` renders as before.
+- Move `HighlightedText` into the design system and rename it `TextHighlight`; it is exported from `@workspace/ui` under
+  the new name only. Its stylesheet is imported by `@workspace/ds/styles.css`, so `ui` no longer imports it. The class
+  names become `text-highlight` and `text-highlight-mark`, and the `data-slot` values follow. The story moves to
+  `storybook-ds` as `Components/TextHighlight`.
 - Move the focus and invalid ring of a group into the `group` recipe and remove the `state-ring-group` class. The recipe
   sets `--group-focus-*` and `--group-invalid-*` tokens that `InputGroup` reads on its own border, shadow and outline, so
   the ring no longer depends on layer order. A `ghost` `InputGroup` draws no focus ring.

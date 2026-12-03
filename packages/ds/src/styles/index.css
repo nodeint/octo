@@ -47,6 +47,7 @@
 @import "../components/flex/Flex.css" layer(components);
 @import "../components/grid/Grid.css" layer(components);
 @import "../components/text/Text.css" layer(components);
+@import "../components/text-highlight/TextHighlight.css" layer(components);
 @import "../components/textarea/Textarea.css" layer(components);
 @import "../components/icon/Icon.css" layer(components);
 

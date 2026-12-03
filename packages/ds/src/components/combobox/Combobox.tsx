@@ -9,8 +9,37 @@ import { Button, type ButtonShape, type ButtonSize } from '../button/Button';
 import { Icon } from '../icon/Icon';
 import { Input } from '../input/Input';
 import { InputGroup, InputGroupAddon, InputGroupButton, type InputGroupVariant } from '../input-group/InputGroup';
+import { TextHighlight } from '../text-highlight/TextHighlight';
 
-const Combobox = ComboboxPrimitive.Root;
+/** The text in the search input, shared with `ComboboxItemText` so it can mark the matching part. */
+const ComboboxQueryContext = React.createContext('');
+
+/**
+ * The root of a combobox. It tracks the input value, controlled or not, so `ComboboxItemText` can highlight it.
+ */
+function Combobox<Value, Multiple extends boolean | undefined = false, Item = Value>({
+  inputValue,
+  defaultInputValue,
+  onInputValueChange,
+  ...props
+}: ComboboxPrimitive.Root.Props<Value, Multiple, Item>): React.JSX.Element {
+  const [typed, setTyped] = React.useState(String(defaultInputValue ?? ''));
+  const query = inputValue === undefined ? typed : String(inputValue);
+
+  return (
+    <ComboboxQueryContext value={query}>
+      <ComboboxPrimitive.Root
+        inputValue={inputValue}
+        defaultInputValue={defaultInputValue}
+        onInputValueChange={(value, details) => {
+          setTyped(value);
+          onInputValueChange?.(value, details);
+        }}
+        {...props}
+      />
+    </ComboboxQueryContext>
+  );
+}
 
 /**
  * Ref for the chips row, passed to `ComboboxChips` and to `ComboboxContent`'s `anchor`
@@ -269,6 +298,24 @@ function ComboboxItem({
   );
 }
 
+/**
+ * The label of a `ComboboxItem`, with the part that matches the search input marked.
+ * A child that is not a string renders as is.
+ */
+function ComboboxItemText({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<'span'>): React.JSX.Element {
+  const query = React.use(ComboboxQueryContext);
+
+  return (
+    <span data-slot="combobox-item-text" className={cn('combobox-item-text', className)} {...props}>
+      {typeof children === 'string' ? <TextHighlight text={children} query={query} /> : children}
+    </span>
+  );
+}
+
 function ComboboxGroup({ className, ...props }: ComboboxPrimitive.Group.Props): React.JSX.Element {
   return (
     <ComboboxPrimitive.Group
@@ -335,6 +382,7 @@ export {
   ComboboxGroup,
   ComboboxInput,
   ComboboxItem,
+  ComboboxItemText,
   ComboboxLabel,
   ComboboxList,
   ComboboxSearch,

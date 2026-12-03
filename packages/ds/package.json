@@ -40,6 +40,7 @@
     "./stack": "./src/components/stack/Stack.tsx",
     "./switch": "./src/components/switch/Switch.tsx",
     "./text": "./src/components/text/Text.tsx",
+    "./text-highlight": "./src/components/text-highlight/TextHighlight.tsx",
     "./textarea": "./src/components/textarea/Textarea.tsx",
     "./styles.css": "./src/styles/index.css"
   },

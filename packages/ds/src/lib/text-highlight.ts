@@ -108,6 +108,6 @@ function rangesToSegments(text: string, ranges: TextRange[]): HighlightSegment[]
   return segments;
 }
 
-export function splitHighlightedText(text: string, query: string): HighlightSegment[] {
+export function splitTextHighlight(text: string, query: string): HighlightSegment[] {
   return rangesToSegments(text, findMatchRanges(text, query));
 }

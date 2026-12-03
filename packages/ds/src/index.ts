@@ -23,6 +23,7 @@ export * from './components/separator/Separator';
 export * from './components/stack/Stack';
 export * from './components/switch/Switch';
 export * from './components/text/Text';
+export * from './components/text-highlight/TextHighlight';
 export * from './components/textarea/Textarea';
 export * from './lib/flex';
 export * from './lib/group-paint';
