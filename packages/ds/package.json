@@ -18,6 +18,7 @@
     "./box": "./src/components/box/Box.tsx",
     "./card": "./src/components/card/Card.tsx",
     "./checkbox": "./src/components/checkbox/Checkbox.tsx",
+    "./combobox": "./src/components/combobox/Combobox.tsx",
     "./dialog": "./src/components/dialog/Dialog.tsx",
     "./field": "./src/components/field/Field.tsx",
     "./flex": "./src/components/flex/Flex.tsx",

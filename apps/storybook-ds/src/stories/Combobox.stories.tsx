@@ -12,22 +12,18 @@ import {
   ComboboxItem,
   ComboboxLabel,
   ComboboxList,
+  ComboboxSearch,
   ComboboxSeparator,
   ComboboxTrigger,
   ComboboxValue,
-  Field,
-  FieldLabel,
-  Icon,
-  InputGroupAddon,
-  Item,
-  ItemContent,
-  ItemDescription,
-  ItemTitle,
   useComboboxAnchor,
-} from '@workspace/ui';
+} from '@workspace/ds/combobox';
+import { Field, FieldLabel } from '@workspace/ds/field';
+import { Icon } from '@workspace/ds/icon';
+import { InputGroupAddon } from '@workspace/ds/input-group';
+import { Text } from '@workspace/ds/text';
 import * as React from 'react';
-
-import { storyWidthDecorator } from '../story-width';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 const FRAMEWORKS = ['Next.js', 'SvelteKit', 'Nuxt.js', 'Remix', 'Astro'] as const;
 
@@ -103,10 +99,23 @@ const CATEGORY_LABELS_AR: Record<(typeof CATEGORIES)[number], string> = {
 };
 
 const meta = {
-  title: 'Form/Combobox',
+  title: 'Components/Combobox',
   component: Combobox,
   tags: ['autodocs'],
-  decorators: [storyWidthDecorator],
+  argTypes: {
+    items: { control: false, description: 'The options to filter and pick from; plain values, objects or groups.' },
+    multiple: { control: 'boolean', description: 'Picks several values and shows them as chips.' },
+    autoHighlight: { control: 'boolean', description: 'Highlights the first match while typing.' },
+    disabled: { control: 'boolean', description: 'Blocks interaction with the whole combobox.' },
+  },
+  parameters: {
+    storyWidth: 'md',
+    docs: {
+      description: {
+        component: 'A text field that filters a list and picks from it. Use `Select` when the list is short and needs no search.',
+      },
+    },
+  },
 } satisfies Meta<typeof Combobox>;
 
 export default meta;
@@ -128,10 +137,31 @@ function FrameworkItems(): React.JSX.Element {
   );
 }
 
-export const Basic: Story = {
+export const Demo: Story = {
+  parameters: { docs: { description: { story: 'A searchable input with a chevron that opens the filtered list.' } } },
   render: () => (
     <Combobox items={FRAMEWORKS}>
       <ComboboxInput placeholder="Select a framework" aria-label="Framework" />
+      <FrameworkItems />
+    </Combobox>
+  ),
+};
+
+export const Invalid: Story = {
+  parameters: { docs: { description: { story: '`aria-invalid` paints the input with the invalid border.' } } },
+  render: () => (
+    <Combobox items={FRAMEWORKS}>
+      <ComboboxInput placeholder="Select a framework" aria-label="Framework" aria-invalid="true" />
+      <FrameworkItems />
+    </Combobox>
+  ),
+};
+
+export const Disabled: Story = {
+  parameters: { docs: { description: { story: '`disabled` on the input blocks typing and opening the popup.' } } },
+  render: () => (
+    <Combobox items={FRAMEWORKS}>
+      <ComboboxInput placeholder="Select a framework" aria-label="Framework" disabled />
       <FrameworkItems />
     </Combobox>
   ),
@@ -168,10 +198,12 @@ function MultipleExample(): React.JSX.Element {
 }
 
 export const Multiple: Story = {
+  parameters: { docs: { description: { story: 'With `multiple`, each pick becomes a chip in a row that the popup anchors to.' } } },
   render: () => <MultipleExample />,
 };
 
 export const ClearButton: Story = {
+  parameters: { docs: { description: { story: '`showClear` on `ComboboxInput` swaps the chevron for a clear button once a value is set.' } } },
   render: () => (
     <Combobox items={FRAMEWORKS} defaultValue={FRAMEWORKS[0]}>
       <ComboboxInput placeholder="Select a framework" aria-label="Framework" showClear />
@@ -181,6 +213,7 @@ export const ClearButton: Story = {
 };
 
 export const Groups: Story = {
+  parameters: { docs: { description: { story: 'Items grouped under labels, with a separator between groups.' } } },
   render: () => (
     <Combobox items={TIMEZONES}>
       <ComboboxInput placeholder="Select a timezone" aria-label="Timezone" />
@@ -207,6 +240,7 @@ export const Groups: Story = {
 };
 
 export const CustomItems: Story = {
+  parameters: { docs: { description: { story: 'Object items rendered with a title and a description in each row.' } } },
   render: () => (
     <Combobox items={COUNTRIES} itemToStringValue={(country: Country) => country.label}>
       <ComboboxInput placeholder="Search countries..." aria-label="Country" />
@@ -215,14 +249,12 @@ export const CustomItems: Story = {
         <ComboboxList>
           {(country: Country) => (
             <ComboboxItem key={country.code} value={country}>
-              <Item size="xs" style={{ padding: 0 }}>
-                <ItemContent>
-                  <ItemTitle style={{ whiteSpace: 'nowrap' }}>{country.label}</ItemTitle>
-                  <ItemDescription>
-                    {country.continent} ({country.code})
-                  </ItemDescription>
-                </ItemContent>
-              </Item>
+              <div>
+                <Text style={{ whiteSpace: 'nowrap' }}>{country.label}</Text>
+                <Text variant="caption">
+                  {country.continent} ({country.code})
+                </Text>
+              </div>
             </ComboboxItem>
           )}
         </ComboboxList>
@@ -231,25 +263,8 @@ export const CustomItems: Story = {
   ),
 };
 
-export const Invalid: Story = {
-  render: () => (
-    <Combobox items={FRAMEWORKS}>
-      <ComboboxInput placeholder="Select a framework" aria-label="Framework" aria-invalid="true" />
-      <FrameworkItems />
-    </Combobox>
-  ),
-};
-
-export const Disabled: Story = {
-  render: () => (
-    <Combobox items={FRAMEWORKS}>
-      <ComboboxInput placeholder="Select a framework" aria-label="Framework" disabled />
-      <FrameworkItems />
-    </Combobox>
-  ),
-};
-
 export const AutoHighlight: Story = {
+  parameters: { docs: { description: { story: '`autoHighlight` highlights the first match so Enter picks it.' } } },
   render: () => (
     <Combobox items={FRAMEWORKS} autoHighlight>
       <ComboboxInput placeholder="Select a framework" aria-label="Framework" />
@@ -259,13 +274,22 @@ export const AutoHighlight: Story = {
 };
 
 export const Popup: Story = {
+  parameters: {
+    screenshot: 'popup',
+    docs: { description: { story: '`ComboboxTrigger` opens a popup that holds its own search input.' } },
+  },
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('combobox'));
+    const popup = await within(canvasElement.ownerDocument.body).findByRole('listbox');
+    await waitFor(() => expect(popup).toBeVisible());
+  },
   render: () => (
     <Combobox items={COUNTRIES} defaultValue={COUNTRIES[0]}>
       <ComboboxTrigger>
         <ComboboxValue />
       </ComboboxTrigger>
       <ComboboxContent>
-        <ComboboxInput showTrigger={false} placeholder="Search" aria-label="Search countries" />
+        <ComboboxSearch placeholder="Search" aria-label="Search countries" />
         <ComboboxEmpty>No items found.</ComboboxEmpty>
         <ComboboxList>
           {(country: Country) => (
@@ -280,7 +304,16 @@ export const Popup: Story = {
 };
 
 export const WithInputGroup: Story = {
-  name: 'Input Group',
+  parameters: {
+    // The popup renders in a portal, so the story opens it in `play` and captures the trigger with its popup.
+    screenshot: 'popup',
+    docs: { description: { story: 'Children of `ComboboxInput` render as input group addons, such as a leading icon; the popup lines up with the whole group.' } },
+  },
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('combobox', { name: 'Timezone' }));
+    const popup = await within(canvasElement.ownerDocument.body).findByRole('listbox');
+    await waitFor(() => expect(popup).toBeVisible());
+  },
   render: () => (
     <Combobox items={TIMEZONES}>
       <ComboboxInput placeholder="Select a timezone" aria-label="Timezone">
@@ -288,7 +321,7 @@ export const WithInputGroup: Story = {
           <Icon name="globe" />
         </InputGroupAddon>
       </ComboboxInput>
-      <ComboboxContent alignOffset={-28} style={{ width: '15rem' }}>
+      <ComboboxContent>
         <ComboboxEmpty>No timezones found.</ComboboxEmpty>
         <ComboboxList>
           {(group: (typeof TIMEZONES)[number]) => (
@@ -349,6 +382,6 @@ function RtlExample(): React.JSX.Element {
 }
 
 export const Rtl: Story = {
-  name: 'RTL',
+  parameters: { docs: { description: { story: 'In a right-to-left field the chips, input and popup mirror.' } } },
   render: () => <RtlExample />,
 };

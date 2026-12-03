@@ -164,3 +164,29 @@
     --group-field-border-disabled: var(--variant-border-disabled);
   }
 }
+
+/*
+ * Group state: a group draws one ring for the field it holds, because the focused or invalid element is a child, not
+ * the group. The recipe only declares tokens; a group that paints a box reads them on its own border, shadow and
+ * outline, so no layer order or selector weight decides which rule wins. Invalid is read before focus, so there is
+ * one ring while a field is both. The paint reads the --field-* state slots, like field-control.css, so a group and
+ * a bare field show one ring.
+ *   --group-focus-border, --group-focus-shadow, --group-focus-outline   a direct child shows its focus ring
+ *   --group-invalid-border, --group-invalid-shadow                       any descendant has aria-invalid
+ * A token is unset when the state does not apply. A `ghost` group draws no focus ring: it has no border or fill, so the surface around it frames the field.
+ * Not --group-field-shadow-*: a group sets those to none for the fields inside it.
+ */
+.group {
+  /* The same condition as the field's own ring (field-control.css), so a field inside a group and a bare field ring alike. */
+  &:has(> :focus-visible):not([data-group-variant='ghost']) {
+    --group-focus-border: var(--field-border-focus);
+    --group-focus-shadow: var(--field-shadow-focus);
+    /* Transparent, but forced-colors mode still draws it. */
+    --group-focus-outline: var(--focus-width) solid transparent;
+  }
+
+  &:has([aria-invalid='true']) {
+    --group-invalid-border: var(--field-border-invalid);
+    --group-invalid-shadow: var(--field-shadow-invalid);
+  }
+}

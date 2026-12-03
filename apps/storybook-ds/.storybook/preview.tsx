@@ -66,7 +66,7 @@ function ComponentDocsPage(): React.JSX.Element {
   );
 }
 
-/** Space, in px, kept around a dialog in its screenshot so the ring drawn outside its box is not cropped. */
+/** Space, in px, kept around a dialog or popup in its screenshot so the ring drawn outside its box is not cropped. */
 const DIALOG_SHOT_MARGIN = 8;
 
 /**
@@ -98,10 +98,47 @@ async function matchDialogScreenshot(doc: Document, id: string): Promise<void> {
 }
 
 /**
+ * Captures the story content together with its open floating popup: a transparent probe covers the union of both
+ * boxes, so the image holds the trigger and the popup with the rings drawn outside their boxes.
+ */
+async function matchPopupScreenshot(canvas: HTMLElement, id: string): Promise<void> {
+  const { expect } = await import('vitest');
+  const { page } = await import('vitest/browser');
+  const doc = canvas.ownerDocument;
+  const popup = doc.querySelector('.floating-content');
+  // The layout wrappers fill the canvas width; the first slotted element is the story's own content.
+  const content = canvas.querySelector('[data-slot]');
+  if (popup === null) throw new Error('No open popup to screenshot.');
+  if (content === null) throw new Error('No story content to screenshot.');
+  const rects = [content.getBoundingClientRect(), popup.getBoundingClientRect()];
+  const left = Math.min(...rects.map((rect) => rect.left));
+  const top = Math.min(...rects.map((rect) => rect.top));
+  const right = Math.max(...rects.map((rect) => rect.right));
+  const bottom = Math.max(...rects.map((rect) => rect.bottom));
+  const probe = doc.createElement('div');
+  probe.setAttribute('aria-hidden', 'true');
+  Object.assign(probe.style, {
+    position: 'fixed',
+    pointerEvents: 'none',
+    left: `${left - DIALOG_SHOT_MARGIN}px`,
+    top: `${top - DIALOG_SHOT_MARGIN}px`,
+    width: `${right - left + DIALOG_SHOT_MARGIN + DIALOG_SHOT_MARGIN}px`,
+    height: `${bottom - top + DIALOG_SHOT_MARGIN + DIALOG_SHOT_MARGIN}px`,
+  });
+  doc.body.append(probe);
+  try {
+    await expect.element(page.elementLocator(probe)).toMatchScreenshot(id);
+  } finally {
+    probe.remove();
+  }
+}
+
+/**
  * Under the Storybook Vitest plugin, compare each story with its reference screenshot.
  * By default only the story canvas is captured. A story that leaves a portal popup open sets
- * `parameters.screenshot`: `'page'` captures the whole page (the popup and its scrim), and `'dialog'` captures
- * the open `dialog` or `alertdialog` with its border.
+ * `parameters.screenshot`: `'page'` captures the whole page (the popup and its scrim), `'dialog'` captures
+ * the open `dialog` or `alertdialog` with its border, and `'popup'` captures the story content with its open
+ * floating popup (`.floating-content`).
  */
 const matchScreenshot: NonNullable<Preview['afterEach']> = async (context) => {
   if (import.meta.env.MODE !== 'test') return;
@@ -109,12 +146,14 @@ const matchScreenshot: NonNullable<Preview['afterEach']> = async (context) => {
   const { page } = await import('vitest/browser');
   const canvas = context.canvasElement;
   const { screenshot } = context.parameters;
-  if (screenshot === 'page' || screenshot === 'dialog') {
+  if (screenshot === 'page' || screenshot === 'dialog' || screenshot === 'popup') {
     const doc = canvas.ownerDocument;
     // The popup fades and zooms in; capture only once every animation has settled.
     await Promise.all(doc.getAnimations().map((animation) => animation.finished));
     if (screenshot === 'dialog') {
       await matchDialogScreenshot(doc, context.id);
+    } else if (screenshot === 'popup') {
+      await matchPopupScreenshot(canvas, context.id);
     } else {
       await expect.element(page.elementLocator(doc.body)).toMatchScreenshot(context.id);
     }

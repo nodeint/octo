@@ -1,17 +1,14 @@
 'use client';
 
-import { Combobox as ComboboxPrimitive } from '@base-ui/react';
-import { type ButtonPaint, Input, paintName, resolveButtonPaint } from '@workspace/ds';
-import { Button, type ButtonShape, type ButtonSize } from '@workspace/ds/button';
-import { Icon } from '@workspace/ds/icon';
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupButton,
-} from '@workspace/ds/input-group';
+import { Combobox as ComboboxPrimitive } from '@base-ui/react/combobox';
 import * as React from 'react';
 
-import { cn } from '../../../lib/utils';
+import { type ButtonPaint, paintName, resolveButtonPaint } from '../../lib/paint';
+import { cn } from '../../lib/utils';
+import { Button, type ButtonShape, type ButtonSize } from '../button/Button';
+import { Icon } from '../icon/Icon';
+import { Input } from '../input/Input';
+import { InputGroup, InputGroupAddon, InputGroupButton, type InputGroupVariant } from '../input-group/InputGroup';
 
 const Combobox = ComboboxPrimitive.Root;
 
@@ -74,14 +71,20 @@ function ComboboxInput({
   disabled = false,
   showTrigger = true,
   showClear = false,
+  variant = 'field',
   ...props
 }: ComboboxPrimitive.Input.Props & {
   showTrigger?: boolean
   showClear?: boolean
+  /**
+   * The paint of the input group. `field` (default) paints like an `Input`;
+   * `ghost` has no border, fill or focus ring.
+   */
+  variant?: InputGroupVariant
 }): React.JSX.Element {
   return (
     <ComboboxPrimitive.InputGroup
-      render={<InputGroup variant="field" />}
+      render={<InputGroup variant={variant} />}
       className={cn('w-auto', className)}
       // Base UI only reads `disabled` from the root, so a field disabled here would still open on a press in the group.
       onMouseDown={(event) => {
@@ -115,6 +118,31 @@ function ComboboxInput({
   );
 }
 
+/**
+ * The search box at the top of a `ComboboxContent` popup, with a leading search icon. It is a ghost `ComboboxInput`
+ * with no trigger, so the popup is the list and this is its filter.
+ */
+function ComboboxSearch({
+  className,
+  children,
+  ...props
+}: Omit<React.ComponentProps<typeof ComboboxInput>, 'variant' | 'showTrigger'>): React.JSX.Element {
+  return (
+    <ComboboxInput
+      data-slot="combobox-search"
+      variant="ghost"
+      showTrigger={false}
+      className={cn('combobox-search', className)}
+      {...props}
+    >
+      <InputGroupAddon align="inline-start">
+        <Icon name="search" className="combobox-icon-muted" />
+      </InputGroupAddon>
+      {children}
+    </ComboboxInput>
+  );
+}
+
 function ComboboxChips({
   className,
   ...props
@@ -123,8 +151,8 @@ function ComboboxChips({
   return (
     <ComboboxPrimitive.Chips
       data-slot="combobox-chips"
-      data-field-size="md"
-      className={cn('field-control', 'state-ring-group', 'combobox-chips', className)}
+      render={<InputGroup variant="field" />}
+      className={cn('combobox-chips', className)}
       {...props}
     />
   );
@@ -196,6 +224,7 @@ function ComboboxContent({
       >
         <ComboboxPrimitive.Popup
           data-slot="combobox-content"
+          data-field-size="md"
           data-width="anchor"
           data-chips={!!anchor}
           className={cn(
@@ -308,6 +337,7 @@ export {
   ComboboxItem,
   ComboboxLabel,
   ComboboxList,
+  ComboboxSearch,
   ComboboxSeparator,
   ComboboxTrigger,
   ComboboxValue,

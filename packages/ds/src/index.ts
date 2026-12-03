@@ -3,6 +3,7 @@ export * from './components/box/Box';
 export * from './components/button/Button';
 export * from './components/card/Card';
 export * from './components/checkbox/Checkbox';
+export * from './components/combobox/Combobox';
 export * from './components/dialog/Dialog';
 export * from './components/field/Field';
 export * from './components/flex/Flex';

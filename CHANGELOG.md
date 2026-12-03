@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Move the focus and invalid ring of a group into the `group` recipe and remove the `state-ring-group` class. The recipe
+  sets `--group-focus-*` and `--group-invalid-*` tokens that `InputGroup` reads on its own border, shadow and outline, so
+  the ring no longer depends on layer order. A `ghost` `InputGroup` draws no focus ring.
+- Add `ComboboxSearch`, the search box for a `ComboboxContent` popup, and a `variant` prop on `ComboboxInput`.
+  `ComboboxChips` is now an `InputGroup`, so it shares its ring and size tokens.
+- Move `Combobox` (with `ComboboxInput`, `ComboboxChips`, `ComboboxContent`, `ComboboxItem` and the rest) into the design
+  system; all are still exported from `@workspace/ui`. Its stylesheet is imported by `@workspace/ds/styles.css`, so `ui`
+  no longer imports it. The story moves to `storybook-ds` as `Components/Combobox`.
 - Move `Textarea` into the design system; it is still exported from `@workspace/ui`. Its stylesheet is imported by
   `@workspace/ds/styles.css`, so `ui` no longer imports it. The `textarea` class is kept. The story moves to `storybook-ds`.
 - Move `InputGroup` (with `InputGroupAddon`, `InputGroupButton` and `InputGroupText`) and the group paint helpers into the

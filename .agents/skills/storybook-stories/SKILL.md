@@ -63,6 +63,9 @@ Shared helpers live in `apps/storybook-ds/src/support/`; layout and the docs pag
    A story that leaves a portal popup open (dialog, alert dialog) opens it in `play` with `openDialog()` from
    `support/dialog` and sets `parameters.screenshot`. `'dialog'` captures only the open dialog; `'page'` captures the
    whole page with its scrim, for a check against the viewport. Without it the image holds only the trigger.
+   A story that leaves a non-modal floating popup open (combobox, select, menu) opens it in `play` and sets
+   `parameters.screenshot: 'popup'`, which captures only the story content and the open `.floating-content`.
+   Use `'page'` for it only when the check needs the viewport.
 8. **layout**: Set width only through `parameters.storyWidth` (`sm`, `md`, `lg`). Content that sizes from its
    container needs one. Never add a layout decorator; `storyLayoutDecorator` is global.
 9. **helpers**: Import shared helpers from `support/` and do not copy them.

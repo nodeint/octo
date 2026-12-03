@@ -1,5 +1,18 @@
 
+/*
+ * The popup keeps the radius of the floating surface. The item text sits --field-px from the input edge, split between the
+ * popup's inset and the row's inline padding, so the rows nearly span the popup and the text lines up with the input text.
+ * A row's corner is the popup's radius less the inset, so it stays concentric with the popup corner.
+ * The popup carries the input's data-field-size, which gives it --field-px (recipes/field-control.css).
+ */
 .combobox-content {
+  --floating-inset: var(--inset-xs);
+  --menu-row-px: calc(var(--field-px) - var(--floating-inset));
+  --menu-row-radius: max(
+    0px,
+    calc(var(--floating-radius, var(--floating-size-radius, var(--radius-surface-md))) - var(--floating-inset))
+  );
+
   position: relative;
   display: flex;
   flex-direction: column;
@@ -8,26 +21,9 @@
   overflow: hidden;
 }
 
-/* The search box in the popup: the group's own focus ring is off here. */
-.combobox-content .input-group:focus-within {
-  border-color: inherit;
-  box-shadow: none;
-}
-
-/* input-group child chrome */
-.combobox-content > [data-slot='input-group'] {
-  /* width 100% (input-group) plus the side margin would overflow the popup; auto fills what the margin leaves. */
-  width: auto;
-  height: var(--control-height-md);
-  border-color: var(--base-border);
-  background-color: var(--base-bg-muted);
-  box-shadow: none;
-}
-
 .combobox-list {
   overscroll-behavior: contain;
 }
-
 
 .combobox-empty {
   display: none;
@@ -49,29 +45,15 @@
 }
 
 .combobox-chips {
-  display: flex;
-  /* field-control sets width 100% and a fixed height; the chips row keeps sizing itself and grows when it wraps. */
-  width: auto;
+  /* The input group is one row high and paints the box; the chips row grows when it wraps. */
   height: auto;
   flex-wrap: wrap;
   align-items: center;
-  min-height: var(--group-field-height, var(--field-height));
-  padding: var(--space-xs) var(--group-field-px, var(--field-px));
-  gap: var(--group-field-gap, var(--field-gap));
-  border-style: solid;
-  border-width: var(--group-field-border-width, var(--border-width-thin));
-  border-color: var(--group-field-border, var(--field-border));
-  /* One row is a stadium like the other fields. Wrapped rows keep a rounded rectangle instead of a growing pill. */
-  border-radius: var(--group-field-radius, min(var(--field-radius), calc(var(--field-height) / 2)));
-  background-color: var(--group-field-bg, var(--field-bg));
-  background-clip: padding-box;
-  color: var(--group-field-fg, var(--field-fg));
+  min-height: var(--group-field-height);
+  padding: var(--space-xs) var(--group-field-px);
+  gap: var(--group-field-gap);
   font-size: var(--role-body-size);
   line-height: var(--role-body-leading);
-  outline: none;
-  transition-property: color, background-color, border-color, box-shadow;
-  transition-duration: var(--default-transition-duration);
-  transition-timing-function: var(--default-transition-timing-function);
 }
 
 .combobox-chips:has([data-slot='combobox-chip']) {
@@ -111,6 +93,10 @@
   line-height: var(--role-field-leading);
   font-weight: var(--role-field-weight);
   outline: none;
+
+  &::placeholder {
+    color: var(--field-fg-placeholder);
+  }
 }
 
 /* A clear or trigger button inside a combobox input row keeps its own hover; no pressed fill. */

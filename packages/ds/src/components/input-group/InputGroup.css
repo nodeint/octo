@@ -59,11 +59,13 @@
   min-width: 0;
   gap: var(--group-gap);
   height: var(--group-field-height);
-  border: var(--border-width-thin) solid var(--input-group-border);
+  /* The ring tokens come from the group recipe (styles/recipes/group.css); invalid wins over focus. */
+  border: var(--border-width-thin) solid var(--group-invalid-border, var(--group-focus-border, var(--input-group-border)));
   border-radius: var(--group-radius);
   background-color: var(--input-group-bg);
   color: var(--group-field-fg);
-  outline: none;
+  box-shadow: var(--group-invalid-shadow, var(--group-focus-shadow, none));
+  outline: var(--group-focus-outline, none);
   /* Color comes from data-group-variant (below). Focus and invalid halos come from the group's own data-paint. */
   transition-property: color, background-color, border-color, box-shadow;
   transition-duration: var(--default-transition-duration);
@@ -105,7 +107,7 @@
     --group-field-border-active: var(--base-border);
     --group-field-bg-active: var(--field-bg);
 
-    /* Hover and focus fill, as a bare Input has them. The focus border and halo come from state-ring-group. Focus comes last and wins. */
+    /* Hover and focus fill, as a bare Input has them. The focus border and halo come from the group recipe's ring tokens. Focus comes last and wins. */
     &:hover:not([data-disabled], :has(> .field-control:disabled)) {
       background-color: var(--field-bg-hover);
     }

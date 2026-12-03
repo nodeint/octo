@@ -30,6 +30,8 @@ function InputGroup({
   /**
    * Sets the border and fill of the group and the colors of its addons. Defaults to outline.
    * A direct Input or Textarea draws none of its own and takes the group's size.
+   * `ghost` has no border or fill, and draws no focus ring: use it where the surrounding surface frames the field.
+   * The invalid ring stays.
    */
   variant?: InputGroupVariant
   /** One step of the control scale. The input or textarea inside takes it too. */
@@ -44,7 +46,7 @@ function InputGroup({
       data-paint={paint.paint}
       data-bordered={paint.bordered ? '' : undefined}
       role="group"
-      className={cn('group input-group state-ring-group', className)}
+      className={cn('group input-group', className)}
       {...props}
     />
   );
