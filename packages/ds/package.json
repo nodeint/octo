@@ -15,6 +15,7 @@
     "./button": "./src/components/button/Button.tsx",
     "./link-button": "./src/components/link-button/LinkButton.tsx",
     "./alert-dialog": "./src/components/alert-dialog/AlertDialog.tsx",
+    "./banner": "./src/components/banner/Banner.tsx",
     "./box": "./src/components/box/Box.tsx",
     "./card": "./src/components/card/Card.tsx",
     "./checkbox": "./src/components/checkbox/Checkbox.tsx",

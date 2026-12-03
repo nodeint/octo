@@ -53,10 +53,11 @@
   }
 }
 
-/* A media tile is painted by the shared --variant-* colors, like a badge; the paint comes from data-paint. */
+/*
+ * A media tile is a Box: the Box paints it (data-paint) and draws its border (bordered). Only a component that
+ * sets --media-background or --media-fg on its own root overrides the paint, by the rule after this one.
+ */
 .media {
-  --media-background: var(--variant-bg);
-  --media-fg: var(--variant-fg);
   display: flex;
   flex-shrink: 0;
   align-items: center;
@@ -64,10 +65,7 @@
   width: var(--media-width, var(--media-size, auto));
   height: var(--media-height, var(--media-size, auto));
   aspect-ratio: var(--media-ratio, 1);
-  border: var(--border-width-thin) solid var(--variant-border, transparent);
   border-radius: var(--media-radius, var(--radius-surface-md));
-  background-color: var(--media-background, var(--base-bg-muted));
-  color: var(--media-fg, var(--variant-fg));
 
   &[data-media-ratio='4:3'] { --media-ratio: 4 / 3; }
   &[data-media-ratio='3:4'] { --media-ratio: 3 / 4; }
@@ -91,13 +89,22 @@
   /* An image is its own picture: no tile behind it and no painted border. */
   &[data-media-kind='image'] {
     overflow: hidden;
-    border-color: transparent;
-    background-color: transparent;
   }
 
   &[data-media-kind='image'] > img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+}
+
+/* Beats the Box paint (.box[data-paint]); a media that sets neither token keeps the paint. */
+.box.media[data-paint] {
+  background-color: var(--media-background, var(--variant-bg, var(--base-bg-muted)));
+  color: var(--media-fg, var(--variant-fg));
+
+  &[data-media-kind='image'] {
+    border-color: transparent;
+    background-color: transparent;
   }
 }

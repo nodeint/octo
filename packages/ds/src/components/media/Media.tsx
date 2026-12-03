@@ -1,5 +1,6 @@
-import { paintName, resolveSurfacePaint, type SurfacePaint, type SurfaceVariant } from '../../lib/paint';
+import { resolveSurfacePaint, type SurfacePaint, type SurfaceVariant } from '../../lib/paint';
 import { cn } from '../../lib/utils';
+import { Box } from '../box/Box';
 
 type MediaSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'fill';
 type MediaVariant = SurfaceVariant
@@ -16,6 +17,8 @@ type MediaProps = React.ComponentProps<'div'> & SurfacePaint & {
   kind?: MediaKind
   /** Width to height. Anything but 1:1 keeps the step as the width and lets the height follow. */
   ratio?: MediaRatio
+  /** Draws the paint's border color around the frame. Off by default, whatever the variant preset says. */
+  bordered?: boolean
 }
 
 function Media({
@@ -23,6 +26,7 @@ function Media({
   size = 'md',
   kind,
   ratio = '1:1',
+  bordered = false,
   variant,
   tone,
   emphasis,
@@ -30,13 +34,14 @@ function Media({
 }: MediaProps): React.JSX.Element {
   const paint = resolveSurfacePaint({ variant, tone, emphasis }, 'subtle');
   return (
-    <div
+    <Box
       data-slot="media"
       data-media-size={size}
       data-media-kind={kind}
       data-media-ratio={ratio}
-      data-paint={paintName(paint)}
-      data-bordered={paint.bordered ? '' : undefined}
+      tone={paint.tone}
+      emphasis={paint.emphasis}
+      bordered={bordered}
       className={cn('media', className)}
       {...props}
     />

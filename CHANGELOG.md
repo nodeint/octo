@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- `Header` renders a `Box`, so it takes the `Box` props (padding, border, paint, and so on).
+- `Media` renders a `Box` and takes `bordered` (off by default), so `variant="outline"` no longer draws a border
+  on its own.
+- Move `Alert` into the design system and rename it `Banner` (with `BannerContent`, `BannerTitle`,
+  `BannerDescription`, `BannerAction`, `BannerMedia` and `BannerVariant`); all are exported from `@workspace/ui`.
+  The `alert` and `alert-*` classes and slots become `banner` and `banner-*`. `Banner` renders a `Header` and adds
+  `BannerMedia` (a `HeaderMedia`), so it no longer uses the `list` recipe. The story moves to `storybook-ds` as
+  `Components/Banner`.
 - Move `Table` (with `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell` and `TableCaption`)
   into the design system; all are still exported from `@workspace/ui`. Its stylesheet is imported by
   `@workspace/ds/styles.css`, so `ui` no longer imports it. The story moves to `storybook-ds` as `Components/Table`;

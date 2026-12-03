@@ -72,13 +72,13 @@ Read direction:
 A part sets `--media-size` (or `--media-width` and `--media-height`), `--media-radius`, `--media-background`,
 `--media-fg` and `--media-icon-size` on its own root, and an image part adds `data-media-fit="image"`.
 
-`list.css` is the `list` skin: the strip of media, content and actions that item, attachment and alert share, and the
-title and description text that alert, empty and popover also add (`list-item-title`, `list-item-description`).
+`list.css` is the `list` skin: the strip of media, content and actions that item and attachment share, and the
+title and description text that empty and popover also add (`list-item-title`, `list-item-description`).
 `data-list-item-type` on the element that wraps the title and description picks their text roles
 (`content`, `header`, `compact`), and `data-list-item-size` (`xs`, `sm`, `md`) picks the padding and gaps.
 `list` holds rows in a column (`data-orientation="vertical"`, item group) or a scrolling strip
 (`data-orientation="horizontal"`, attachment group); set the orientation always, and the gap follows the size of
-the rows it holds; `--row-lead-gap` is the gap after a leading icon in a grid row (alert).
+the rows it holds; `--row-lead-gap` is the gap after a leading icon in a grid row.
 The row reads its color from `data-paint` (`--variant-*`), and `data-list-item-invalid` paints the invalid pair.
 Dialog, alert dialog and drawer set the type on their content.
 A component sets the input tokens listed in the file header on its own root, and a state color goes in
@@ -208,7 +208,7 @@ An exception applies only while a migration is in progress. A new exception need
   (`Button.css`: `destructive-solid-subtle`); update that list when a variant is added.
   `pnpm lint:paint` fails when blocks of one emphasis declare different slot sets.
   To add a color, copy a tone file, rename the blocks, and import it in `styles/index.css`.
-  `Alert` is not an action: it sets `data-paint` to `{variant}-surface`, a static callout.
+  `Banner` is not an action: it sets `data-paint` to `{variant}-surface`, a static callout.
   Text fields (`field-control`) set no `data-paint`: they paint from the `--field-*` tokens in `styles/components.css`
   (`--field-bg`, `--field-border`, and so on) beside the size slots. `--group-field-*` still overrides paint inside a group.
   Recipes and components read `--variant-*` and never name a tone.

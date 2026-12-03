@@ -1,6 +1,6 @@
 /*
- * List item: the strip of media, content and actions (item, attachment, alert) and the title and description text
- * (alert, empty, popover). A component adds the classes and sets the input tokens on its own root.
+ * List item: the strip of media, content and actions (item, attachment) and the title and description text
+ * (empty, popover). A component adds the classes and sets the input tokens on its own root.
  *   list-item            the strip: border, radius, hover wash, focus ring
  *   list                 a scrolling column (data-orientation='vertical') or strip (data-orientation='horizontal') of rows, always set, same snap and hidden scrollbar on both; the gap follows the size of the rows it holds (md without one)
  *   list-item-content  the text column

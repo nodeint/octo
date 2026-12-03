@@ -2,12 +2,14 @@ import { useRender } from '@base-ui/react/use-render';
 import * as React from 'react';
 
 import { cn } from '../../lib/utils';
+import type { BoxProps } from '../box/Box';
+import { Box } from '../box/Box';
 import type { MediaProps } from '../media/Media';
 import { Media } from '../media/Media';
 
 type HeaderSize = 'lg' | 'md' | 'sm';
 
-type HeaderProps = React.ComponentProps<'div'> & {
+type HeaderProps = BoxProps & {
   /** The type set of the title and description. `md` is the default and renders no size attribute. */
   size?: HeaderSize;
 };
@@ -25,7 +27,7 @@ type HeaderDescriptionProps = useRender.ComponentProps<'div'>;
 
 function Header({ className, size = 'md', ...props }: HeaderProps): React.JSX.Element {
   return (
-    <div
+    <Box
       data-slot="header"
       data-header-size={size === 'md' ? undefined : size}
       className={cn('header', className)}
