@@ -9,6 +9,7 @@
  *   header-description   the description
  *
  * Size set: data-header-size on the header picks the title and description type. Without it a header is md.
+ *   lg  title-md role, body-lg description clamped to 2 lines
  *   md  title-sm role, description clamped to 2 lines
  *   sm  label role, description clamped to 3 lines
  * Every .header declares its own type, so a nested header never inherits an outer one.
@@ -33,6 +34,16 @@
   align-items: var(--header-align, flex-start);
   min-width: 0;
   gap: var(--header-gap, var(--gap-md));
+
+  &[data-header-size='lg'] {
+    --header-title-family: var(--role-title-md-family);
+    --header-title-size: var(--role-title-md-size);
+    --header-title-leading: var(--role-title-md-leading);
+    --header-title-weight: var(--role-title-md-weight);
+    --header-description-size: var(--role-body-lg-size);
+    --header-description-leading: var(--role-body-lg-leading);
+    --header-description-weight: var(--role-body-lg-weight);
+  }
 
   &[data-header-size='sm'] {
     /* initial makes the property invalid here, so the title takes its inherit fallback, not an outer family. */

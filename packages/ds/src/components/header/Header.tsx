@@ -5,7 +5,7 @@ import { cn } from '../../lib/utils';
 import type { MediaProps } from '../media/Media';
 import { Media } from '../media/Media';
 
-type HeaderSize = 'md' | 'sm';
+type HeaderSize = 'lg' | 'md' | 'sm';
 
 type HeaderProps = React.ComponentProps<'div'> & {
   /** The type set of the title and description. `md` is the default and renders no size attribute. */
@@ -27,7 +27,7 @@ function Header({ className, size = 'md', ...props }: HeaderProps): React.JSX.El
   return (
     <div
       data-slot="header"
-      data-header-size={size === 'sm' ? 'sm' : undefined}
+      data-header-size={size === 'md' ? undefined : size}
       className={cn('header', className)}
       {...props}
     />

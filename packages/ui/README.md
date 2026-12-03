@@ -91,8 +91,9 @@ inside actions is `--header-actions-gap` (default `--gap-sm`); both are `var()` 
 ancestor can set them. The strip wraps; the content is at least 8rem wide (capped by the available width), so
 media or actions wrap to their own line before the text can shrink to nothing, at any gap, and a `size="fill"` media
 takes the first line.
-`data-header-size="sm"` picks the compact type (label title, 3-line description); without it the header is `md`
-(title-sm, 2 lines), and every `.header` declares its own type so a nested header never inherits an outer one.
+`data-header-size` picks the type: `sm` is compact (label title, 3-line description) and `lg` is large (title-md,
+body-lg description, 2 lines); without it the header is `md` (title-sm, 2 lines). Every `.header` declares its own
+type, so a nested header never inherits an outer one.
 The recipe has its own text roles because card and section never use the `--row-*` size system; it reads only
 `--role-*` tokens, and `row.css` is the reference its values match.
 The panel-header band stays in `panel.css`.

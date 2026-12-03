@@ -15,7 +15,7 @@ import {
 } from '@workspace/ds/components';
 import * as React from 'react';
 
-import { Captioned } from '../support/matrix';
+import { Framed } from '../support/matrix';
 
 const meta = {
   title: 'Components/Header',
@@ -24,7 +24,7 @@ const meta = {
   argTypes: {
     size: {
       control: 'inline-radio',
-      options: ['md', 'sm'],
+      options: ['sm', 'md', 'lg'],
       description: 'The type set of the title and description. Default `md`.',
     },
   },
@@ -51,7 +51,7 @@ const LONG_TEXT =
   'A long description that keeps going so it runs past several lines and shows how the header clamps its text at '
   + 'the line count of its own size, however deeply it is nested inside other headers on the page.';
 
-const SIZES = ['md', 'sm'] as const;
+const SIZES = ['sm', 'md', 'lg'] as const;
 const GAPS = ['default gap', 'no gap'] as const;
 const ACTIONS = ['with actions', 'without actions'] as const;
 
@@ -74,14 +74,14 @@ export const Sizes: Story = {
   render: () => (
     <Stack gap="lg">
       {SIZES.map((size) => (
-        <Captioned key={size} caption={`size="${size}"`}>
+        <Framed key={size} caption={`size="${size}"`}>
           <Header size={size} style={{ width: '100%' }}>
             <HeaderContent>
               <HeaderTitle>Scheduled reports</HeaderTitle>
               <HeaderDescription>Weekly snapshots. No more manual exports.</HeaderDescription>
             </HeaderContent>
           </Header>
-        </Captioned>
+        </Framed>
       ))}
     </Stack>
   ),
@@ -91,29 +91,29 @@ export const Slots: Story = {
   parameters: { docs: { description: { story: 'Each slot filled and left out: content only, a title or a description alone, an action or media with the content slot empty, and media beside content.' } } },
   render: () => (
     <Stack gap="lg">
-      <Captioned caption="title and description, content only">
+      <Framed caption="title and description, content only">
         <Header style={{ width: '100%' }}>
           <HeaderContent>
             <HeaderTitle>Title</HeaderTitle>
             <HeaderDescription>Description</HeaderDescription>
           </HeaderContent>
         </Header>
-      </Captioned>
-      <Captioned caption="title only, no description">
+      </Framed>
+      <Framed caption="title only, no description">
         <Header style={{ width: '100%' }}>
           <HeaderContent>
             <HeaderTitle>Title</HeaderTitle>
           </HeaderContent>
         </Header>
-      </Captioned>
-      <Captioned caption="description only, no title">
+      </Framed>
+      <Framed caption="description only, no title">
         <Header style={{ width: '100%' }}>
           <HeaderContent>
             <HeaderDescription>Description</HeaderDescription>
           </HeaderContent>
         </Header>
-      </Captioned>
-      <Captioned caption="content and action">
+      </Framed>
+      <Framed caption="content and action">
         <Header style={{ width: '100%' }}>
           <HeaderContent>
             <HeaderTitle>Title</HeaderTitle>
@@ -121,18 +121,18 @@ export const Slots: Story = {
           </HeaderContent>
           <HeaderAction><Action>Edit</Action></HeaderAction>
         </Header>
-      </Captioned>
-      <Captioned caption="action only, content slot empty">
+      </Framed>
+      <Framed caption="action only, content slot empty">
         <Header style={{ width: '100%' }}>
           <HeaderAction><Action>Edit</Action></HeaderAction>
         </Header>
-      </Captioned>
-      <Captioned caption="media only, content slot empty">
+      </Framed>
+      <Framed caption="media only, content slot empty">
         <Header style={{ width: '100%' }}>
           <HeaderMedia size="lg">A</HeaderMedia>
         </Header>
-      </Captioned>
-      <Captioned caption="media and content">
+      </Framed>
+      <Framed caption="media and content">
         <Header style={{ width: '100%' }}>
           <HeaderMedia size="lg">A</HeaderMedia>
           <HeaderContent>
@@ -140,7 +140,7 @@ export const Slots: Story = {
             <HeaderDescription>Description</HeaderDescription>
           </HeaderContent>
         </Header>
-      </Captioned>
+      </Framed>
     </Stack>
   ),
 };
@@ -152,7 +152,7 @@ export const MediaPlacements: Story = {
   render: () => (
     <Stack gap="lg">
       {(['start', 'top'] as const).map((placement) => (
-        <Captioned key={placement} caption={`placement="${placement}"`}>
+        <Framed key={placement} caption={`placement="${placement}"`}>
           <Header style={{ width: '100%' }}>
             <HeaderMedia size="lg" placement={placement}>A</HeaderMedia>
             <HeaderContent>
@@ -161,7 +161,7 @@ export const MediaPlacements: Story = {
             </HeaderContent>
             <HeaderAction><Action>Edit</Action></HeaderAction>
           </Header>
-        </Captioned>
+        </Framed>
       ))}
     </Stack>
   ),
@@ -174,7 +174,7 @@ export const FillMedia: Story = {
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 14rem)', gap: '1.5rem' }}>
       {GAPS.flatMap((gap) => ACTIONS.map((actions) => (
-        <Captioned key={`${gap}-${actions}`} caption={`${gap}, ${actions}`}>
+        <Framed key={`${gap}-${actions}`} caption={`${gap}, ${actions}`}>
           <Header style={gap === 'no gap' ? { ...noGapStyle, width: '100%' } : { width: '100%' }}>
             <HeaderMedia size="fill">A</HeaderMedia>
             <HeaderContent>
@@ -183,7 +183,7 @@ export const FillMedia: Story = {
             </HeaderContent>
             {actions === 'with actions' ? <HeaderAction><Action>Edit</Action></HeaderAction> : null}
           </Header>
-        </Captioned>
+        </Framed>
       )))}
     </div>
   ),
