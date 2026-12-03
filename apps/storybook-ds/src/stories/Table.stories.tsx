@@ -1,11 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Button } from '@workspace/ds/button';
+import { Stack } from '@workspace/ds/stack';
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-  Icon,
   Table,
   TableBody,
   TableCaption,
@@ -14,27 +10,10 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@workspace/ui';
-
-/*
- * Deviations from https://ui.shadcn.com/docs/components/base/table:
- * - Right-aligned cells use an inline `textAlign` style because stories do not use Tailwind classes.
- * - The Data Table example (TanStack Table) is omitted: it is a guide, not a Table example.
- * - The RTL story uses a `dir="rtl"` wrapper instead of the shadcn translation helper.
- */
-
-const meta = {
-  title: 'Data Display/Table',
-  component: Table,
-  tags: ['autodocs'],
-} satisfies Meta<typeof Table>;
-
-export default meta;
-
-type Story = StoryObj<typeof meta>;
+} from '@workspace/ds/table';
 
 const RTL_ROWS = 3;
-const RIGHT = { textAlign: 'end' } as const;
+const END = { textAlign: 'end' } as const;
 
 const INVOICES = [
   { invoice: 'INV001', paymentStatus: 'Paid', totalAmount: '$250.00', paymentMethod: 'Credit Card' },
@@ -46,16 +25,43 @@ const INVOICES = [
   { invoice: 'INV007', paymentStatus: 'Unpaid', totalAmount: '$300.00', paymentMethod: 'Credit Card' },
 ] as const;
 
-function InvoiceTable({ footer }: { footer: boolean }) {
-  return (
-    <Table>
+const PRODUCTS = [
+  { name: 'Wireless Mouse', price: '$29.99' },
+  { name: 'Mechanical Keyboard', price: '$129.99' },
+  { name: 'USB-C Hub', price: '$49.99' },
+] as const;
+
+const meta = {
+  title: 'Components/Table',
+  component: Table,
+  tags: ['autodocs'],
+  parameters: {
+    storyWidth: 'lg',
+    docs: {
+      description: {
+        component:
+          'A semantic table with a header, body, footer and caption, inside a container that scrolls sideways. '
+          + 'Use it for rows of comparable records.',
+      },
+    },
+  },
+} satisfies Meta<typeof Table>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const Demo: Story = {
+  parameters: { docs: { description: { story: 'An invoice list with a caption, a header, rows and a total in the footer.' } } },
+  render: (args) => (
+    <Table {...args}>
       <TableCaption>A list of your recent invoices.</TableCaption>
       <TableHeader>
         <TableRow>
           <TableHead>Invoice</TableHead>
           <TableHead>Status</TableHead>
           <TableHead>Method</TableHead>
-          <TableHead style={RIGHT}>Amount</TableHead>
+          <TableHead style={END}>Amount</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -64,44 +70,29 @@ function InvoiceTable({ footer }: { footer: boolean }) {
             <TableCell>{invoice.invoice}</TableCell>
             <TableCell>{invoice.paymentStatus}</TableCell>
             <TableCell>{invoice.paymentMethod}</TableCell>
-            <TableCell style={RIGHT}>{invoice.totalAmount}</TableCell>
+            <TableCell style={END}>{invoice.totalAmount}</TableCell>
           </TableRow>
         ))}
       </TableBody>
-      {footer ? (
-        <TableFooter>
-          <TableRow>
-            <TableCell colSpan={3}>Total</TableCell>
-            <TableCell style={RIGHT}>$2,500.00</TableCell>
-          </TableRow>
-        </TableFooter>
-      ) : null}
+      <TableFooter>
+        <TableRow>
+          <TableCell colSpan={3}>Total</TableCell>
+          <TableCell style={END}>$2,500.00</TableCell>
+        </TableRow>
+      </TableFooter>
     </Table>
-  );
-}
-
-export const Demo: Story = {
-  render: () => <InvoiceTable footer />,
+  ),
 };
 
-export const Footer: Story = {
-  render: () => <InvoiceTable footer />,
-};
-
-const PRODUCTS = [
-  { name: 'Wireless Mouse', price: '$29.99' },
-  { name: 'Mechanical Keyboard', price: '$129.99' },
-  { name: 'USB-C Hub', price: '$49.99' },
-] as const;
-
-export const Actions: Story = {
+export const Composition: Story = {
+  parameters: { docs: { description: { story: 'A cell holds any control, here a button group in an end-aligned column.' } } },
   render: () => (
     <Table>
       <TableHeader>
         <TableRow>
           <TableHead>Product</TableHead>
           <TableHead>Price</TableHead>
-          <TableHead style={RIGHT}>Actions</TableHead>
+          <TableHead style={END}>Actions</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -109,19 +100,11 @@ export const Actions: Story = {
           <TableRow key={product.name}>
             <TableCell>{product.name}</TableCell>
             <TableCell>{product.price}</TableCell>
-            <TableCell style={RIGHT}>
-              <DropdownMenu>
-                <DropdownMenuTrigger variant="muted" shape="icon" size="sm">
-                  <Icon name="more-horizontal" />
-                  <span className="sr-only">Open menu</span>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end">
-                  <DropdownMenuItem>Edit</DropdownMenuItem>
-                  <DropdownMenuItem>Duplicate</DropdownMenuItem>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem variant="destructive">Delete</DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
+            <TableCell style={END}>
+              <Stack orientation="horizontal" gap="xs" style={{ justifyContent: 'flex-end' }}>
+                <Button tone="base" emphasis="ghost" size="sm">Edit</Button>
+                <Button tone="destructive" emphasis="ghost" size="sm">Delete</Button>
+              </Stack>
             </TableCell>
           </TableRow>
         ))}
@@ -131,7 +114,7 @@ export const Actions: Story = {
 };
 
 export const Rtl: Story = {
-  name: 'RTL',
+  parameters: { docs: { description: { story: 'In a right-to-left container the columns, caption and alignment mirror.' } } },
   render: () => (
     <div dir="rtl">
       <Table>
@@ -141,7 +124,7 @@ export const Rtl: Story = {
             <TableHead>الفاتورة</TableHead>
             <TableHead>الحالة</TableHead>
             <TableHead>الطريقة</TableHead>
-            <TableHead style={{ textAlign: 'start' }}>المبلغ</TableHead>
+            <TableHead>المبلغ</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>

@@ -22,6 +22,7 @@ export * from './components/select/Select';
 export * from './components/separator/Separator';
 export * from './components/stack/Stack';
 export * from './components/switch/Switch';
+export * from './components/table/Table';
 export * from './components/text/Text';
 export * from './components/text-highlight/TextHighlight';
 export * from './components/textarea/Textarea';

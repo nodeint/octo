@@ -7,7 +7,6 @@ export * from './components/data-display/empty/Empty';
 export * from './components/data-display/item/Item';
 export * from './components/data-display/skeleton/Skeleton';
 export * from './components/data-display/spinner/Spinner';
-export * from './components/data-display/table/Table';
 export * from './components/data-display/trace/Trace';
 export * from './components/form/editable-text/EditableText';
 export * from './components/form/slider/Slider';
@@ -75,6 +74,7 @@ export type { StackAlign, StackOrientation, StackProps } from '@workspace/ds/sta
 export { Stack } from '@workspace/ds/stack';
 export type { SwitchProps, SwitchSize } from '@workspace/ds/switch';
 export { Switch } from '@workspace/ds/switch';
+export { Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow } from '@workspace/ds/table';
 export type { TextAlign, TextOverflow, TextProps, TextRole } from '@workspace/ds/text';
 export { Text } from '@workspace/ds/text';
 export { TextHighlight } from '@workspace/ds/text-highlight';

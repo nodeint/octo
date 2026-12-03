@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Move `Table` (with `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell` and `TableCaption`)
+  into the design system; all are still exported from `@workspace/ui`. Its stylesheet is imported by
+  `@workspace/ds/styles.css`, so `ui` no longer imports it. The story moves to `storybook-ds` as `Components/Table`;
+  the `Actions` story's dropdown menu becomes buttons because `ds` has no menu.
 - Add `ComboboxItemText`, which marks the part of an item's label that matches the search input with `TextHighlight`.
   `Combobox` is now a thin wrapper of the Base UI root that tracks the input value, controlled or not, to feed it.
   Highlighting is opt in: an item that does not use `ComboboxItemText` renders as before.

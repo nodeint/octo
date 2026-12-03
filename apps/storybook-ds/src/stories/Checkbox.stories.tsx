@@ -1,9 +1,10 @@
 // Deviations from the shadcn page: the RTL example uses a `dir="rtl"` wrapper instead of the shadcn translation
-// helper, and the table example uses a plain HTML `table` without the `w-8` header class.
+// helper, and the table example omits the `w-8` header class.
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Checkbox } from '@workspace/ds/checkbox';
 import { Field, FieldChoiceCard, FieldDescription, FieldGroup, FieldHeader, FieldLabel, FieldSet, FieldSetDescription, FieldSetHeader, FieldSetTitle, FieldTitle } from '@workspace/ds/field';
 import { Label } from '@workspace/ds/label';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@workspace/ds/table';
 import * as React from 'react';
 
 const USERS = [
@@ -187,6 +188,7 @@ export const InTable: Story = {
   render: function InTableStory() {
     const [selected, setSelected] = React.useState<ReadonlySet<string>>(new Set(['1']));
     const isAllSelected = selected.size === USERS.length;
+    const isSomeSelected = selected.size > 0 && !isAllSelected;
 
     function toggleAll(isChecked: boolean): void {
       setSelected(isChecked ? new Set(USERS.map((user) => user.id)) : new Set());
@@ -203,20 +205,20 @@ export const InTable: Story = {
     }
 
     return (
-      <table>
-        <thead>
-          <tr>
-            <th>
-              <Checkbox id="checkbox-select-all" aria-label="Select all" checked={isAllSelected} onCheckedChange={toggleAll} />
-            </th>
-            <th>Name</th>
-            <th>Role</th>
-          </tr>
-        </thead>
-        <tbody>
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>
+              <Checkbox id="checkbox-select-all" aria-label="Select all" checked={isAllSelected} indeterminate={isSomeSelected} onCheckedChange={toggleAll} />
+            </TableHead>
+            <TableHead>Name</TableHead>
+            <TableHead>Role</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
           {USERS.map((user) => (
-            <tr key={user.id} data-state={selected.has(user.id) ? 'selected' : undefined}>
-              <td>
+            <TableRow key={user.id} data-state={selected.has(user.id) ? 'selected' : undefined}>
+              <TableCell>
                 <Checkbox
                   id={`checkbox-row-${user.id}`}
                   aria-label={`Select ${user.name}`}
@@ -225,13 +227,13 @@ export const InTable: Story = {
                     toggleRow(user.id, isChecked);
                   }}
                 />
-              </td>
-              <td>{user.name}</td>
-              <td>{user.role}</td>
-            </tr>
+              </TableCell>
+              <TableCell>{user.name}</TableCell>
+              <TableCell>{user.role}</TableCell>
+            </TableRow>
           ))}
-        </tbody>
-      </table>
+        </TableBody>
+      </Table>
     );
   },
 };
