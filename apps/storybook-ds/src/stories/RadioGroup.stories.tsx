@@ -6,9 +6,10 @@ import {
   FieldContent,
   FieldDescription,
   FieldLabel,
-  FieldLegend,
   FieldSet,
   FieldSetDescription,
+  FieldSetHeader,
+  FieldSetTitle,
   FieldTitle,
   Label,
   RadioGroup,
@@ -114,8 +115,10 @@ export const ChoiceCard: Story = {
 export const Fieldset: Story = {
   render: () => (
     <FieldSet>
-      <FieldLegend variant="label">Subscription Plan</FieldLegend>
-      <FieldSetDescription>Yearly and lifetime plans offer significant savings.</FieldSetDescription>
+      <FieldSetHeader>
+        <FieldSetTitle variant="label">Subscription Plan</FieldSetTitle>
+        <FieldSetDescription>Yearly and lifetime plans offer significant savings.</FieldSetDescription>
+      </FieldSetHeader>
       <RadioGroup defaultValue="monthly">
         {BILLING.map((item) => (
           <Field key={item.value} orientation="horizontal">
@@ -150,8 +153,10 @@ export const Disabled: Story = {
 export const Invalid: Story = {
   render: () => (
     <FieldSet>
-      <FieldLegend variant="label">Notification Preferences</FieldLegend>
-      <FieldSetDescription>Choose how you want to receive notifications.</FieldSetDescription>
+      <FieldSetHeader>
+        <FieldSetTitle variant="label">Notification Preferences</FieldSetTitle>
+        <FieldSetDescription>Choose how you want to receive notifications.</FieldSetDescription>
+      </FieldSetHeader>
       <RadioGroup defaultValue="email">
         {NOTIFICATIONS.map((item) => (
           <Field key={item.value} orientation="horizontal" data-invalid>

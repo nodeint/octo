@@ -8,10 +8,11 @@ import {
   FieldError,
   FieldGroup,
   FieldLabel,
-  FieldLegend,
   FieldSeparator,
   FieldSet,
   FieldSetDescription,
+  FieldSetHeader,
+  FieldSetTitle,
   FieldTitle,
   Input,
   Label,
@@ -182,8 +183,10 @@ export const Descriptions: Story = {
       </Framed>
       <Framed caption="Under a legend">
         <FieldSet>
-          <FieldLegend>Address</FieldLegend>
-          <FieldSetDescription>We need it to deliver your order.</FieldSetDescription>
+          <FieldSetHeader>
+            <FieldSetTitle>Address</FieldSetTitle>
+            <FieldSetDescription>We need it to deliver your order.</FieldSetDescription>
+          </FieldSetHeader>
         </FieldSet>
       </Framed>
     </FieldGroup>
@@ -199,8 +202,10 @@ export const Legends: Story = {
       {LEGEND_VARIANTS.map((variant) => (
         <Framed key={variant} caption={variant}>
           <FieldSet>
-            <FieldLegend variant={variant}>Notifications</FieldLegend>
-            <FieldSetDescription>Choose how we reach you.</FieldSetDescription>
+            <FieldSetHeader>
+              <FieldSetTitle variant={variant}>Notifications</FieldSetTitle>
+              <FieldSetDescription>Choose how we reach you.</FieldSetDescription>
+            </FieldSetHeader>
           </FieldSet>
         </Framed>
       ))}
@@ -396,8 +401,10 @@ export const ChoiceCards: Story = {
   },
   render: () => (
     <FieldSet>
-      <FieldLegend variant="label">Plan</FieldLegend>
-      <FieldSetDescription>Select the plan for your team.</FieldSetDescription>
+      <FieldSetHeader>
+        <FieldSetTitle variant="label">Plan</FieldSetTitle>
+        <FieldSetDescription>Select the plan for your team.</FieldSetDescription>
+      </FieldSetHeader>
       <RadioGroup defaultValue="plus">
         {PLANS.map((plan) => (
           <FieldChoiceCard key={plan.value} htmlFor={`field-plan-${plan.value}`}>
@@ -427,8 +434,10 @@ export const Grouping: Story = {
   render: () => (
     <FieldGroup>
       <FieldSet>
-        <FieldLegend>Address Information</FieldLegend>
-        <FieldSetDescription>We need your address to deliver your order.</FieldSetDescription>
+        <FieldSetHeader>
+          <FieldSetTitle>Address Information</FieldSetTitle>
+          <FieldSetDescription>We need your address to deliver your order.</FieldSetDescription>
+        </FieldSetHeader>
         <FieldGroup>
           <Field>
             <FieldLabel htmlFor="field-group-street">Street Address</FieldLabel>
@@ -459,8 +468,10 @@ export const Composition: Story = {
     <form>
       <FieldGroup>
         <FieldSet>
-          <FieldLegend>Payment Method</FieldLegend>
-          <FieldSetDescription>All transactions are secure and encrypted.</FieldSetDescription>
+          <FieldSetHeader>
+            <FieldSetTitle>Payment Method</FieldSetTitle>
+            <FieldSetDescription>All transactions are secure and encrypted.</FieldSetDescription>
+          </FieldSetHeader>
           <FieldGroup>
             <Field>
               <FieldLabel htmlFor="field-form-name">Name on Card</FieldLabel>
@@ -475,8 +486,10 @@ export const Composition: Story = {
         </FieldSet>
         <FieldSeparator />
         <FieldSet>
-          <FieldLegend>Billing Address</FieldLegend>
-          <FieldSetDescription>The billing address associated with your payment method.</FieldSetDescription>
+          <FieldSetHeader>
+            <FieldSetTitle>Billing Address</FieldSetTitle>
+            <FieldSetDescription>The billing address associated with your payment method.</FieldSetDescription>
+          </FieldSetHeader>
           <Field orientation="horizontal">
             <input id="field-form-same" type="checkbox" defaultChecked />
             <FieldLabel htmlFor="field-form-same">Same as shipping address</FieldLabel>

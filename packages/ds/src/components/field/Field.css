@@ -1,6 +1,6 @@
 /*
  * DOM contract (layout is Stack; this file keeps only paint and the rules Stack cannot express):
- * - slots: field-set, field-group, field, field-content, field-label, field-description, field-error
+ * - slots: field-set, field-set-header, field-set-title, field-group, field, field-content, field-label, field-description, field-error
  * - field[data-field-orientation=vertical|horizontal|responsive]; Stack's data-orientation is vertical or horizontal,
  *   and `responsive` reads vertical until the group is wide enough.
  * - field[data-disabled], field[data-invalid]: set by Base UI from the `disabled` and `invalid` props
@@ -83,11 +83,6 @@
 
 .field-description {
   text-align: start;
-}
-
-/* A description under a legend sits close to it. Under a label, wrap both in FieldContent. */
-[data-legend-variant='legend'] + .field-description {
-  margin-block-start: calc(var(--space-xs) * -1);
 }
 
 .field[data-orientation='horizontal'] .field-description {

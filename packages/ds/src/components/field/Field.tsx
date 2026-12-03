@@ -13,7 +13,7 @@ import { Stack } from '../stack/Stack';
 import { Text, type TextProps } from '../text/Text';
 
 type FieldOrientation = 'vertical' | 'horizontal' | 'responsive'
-type FieldLegendVariant = 'legend' | 'label'
+type FieldSetTitleVariant = 'legend' | 'label'
 
 /** `Field` and `FieldGroup` fill their container, so they take no `bleed` and no `width`. */
 type FieldStackProps<Element extends React.ElementType = 'div'> = OmitFromUnion<
@@ -38,19 +38,24 @@ function FieldSet(props: FieldSetProps): React.JSX.Element {
   );
 }
 
-function FieldLegend({
+/** The title of a `FieldSet`, rendered as its `legend`. Put it with a `FieldSetDescription` in a `FieldSetHeader`. */
+function FieldSetTitle({
   variant = 'legend',
   ...props
-}: Omit<TextProps, 'variant' | 'render'> & { variant?: FieldLegendVariant }): React.JSX.Element {
+}: Omit<TextProps, 'variant' | 'render'> & { variant?: FieldSetTitleVariant }): React.JSX.Element {
   return (
     <Text
       variant={variant === 'legend' ? 'body-lg' : 'body'}
       render={<FieldsetPrimitive.Legend />}
-      data-slot="field-legend"
-      data-legend-variant={variant}
+      data-slot="field-set-title"
       {...props}
     />
   );
+}
+
+/** Groups a `FieldSetTitle` and a `FieldSetDescription` so they sit closer than the fields of the set. */
+function FieldSetHeader({ ...props }: FieldStackProps): React.JSX.Element {
+  return <Stack gap="0" data-slot="field-set-header" {...props} />;
 }
 
 function FieldGroup({ className, ...props }: FieldStackProps): React.JSX.Element {
@@ -167,7 +172,7 @@ function FieldDescription({ className, ...props }: Omit<TextProps, 'variant' | '
   );
 }
 
-/** The description of a `FieldSet`, under its legend. A `FieldDescription` belongs inside a `Field`. */
+/** The description of a `FieldSet`, under its title. A `FieldDescription` belongs inside a `Field`. */
 function FieldSetDescription({ className, ...props }: Omit<TextProps, 'variant' | 'render'>): React.JSX.Element {
   return (
     <Text
@@ -291,10 +296,11 @@ export {
   FieldError,
   FieldGroup,
   FieldLabel,
-  FieldLegend,
   FieldSeparator,
   FieldSet,
   FieldSetDescription,
+  FieldSetHeader,
+  FieldSetTitle,
   FieldTitle,
 };
-export type { FieldLegendVariant, FieldOrientation, FieldSetProps, FieldStackProps, FieldStateProps };
+export type { FieldOrientation, FieldSetProps, FieldSetTitleVariant, FieldStackProps, FieldStateProps };

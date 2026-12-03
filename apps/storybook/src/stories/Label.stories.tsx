@@ -6,9 +6,9 @@ import {
   FieldDescription,
   FieldGroup,
   FieldLabel,
-  FieldLegend,
   FieldSeparator,
   FieldSet,
+  FieldSetTitle,
   Flex,
   Input,
   Label,
@@ -73,7 +73,7 @@ export const LabelInField: Story = {
     <form>
       <FieldGroup>
         <FieldSet>
-          <FieldLegend>Payment Method</FieldLegend>
+          <FieldSetTitle>Payment Method</FieldSetTitle>
           <FieldDescription>All transactions are secure and encrypted.</FieldDescription>
           <FieldGroup>
             <Field>
@@ -129,7 +129,7 @@ export const LabelInField: Story = {
         </FieldSet>
         <FieldSeparator />
         <FieldSet>
-          <FieldLegend>Billing Address</FieldLegend>
+          <FieldSetTitle>Billing Address</FieldSetTitle>
           <FieldDescription>The billing address associated with your payment method.</FieldDescription>
           <FieldGroup>
             <Field orientation="horizontal">

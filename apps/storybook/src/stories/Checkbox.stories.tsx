@@ -8,8 +8,8 @@ import {
   FieldDescription,
   FieldGroup,
   FieldLabel,
-  FieldLegend,
   FieldSet,
+  FieldSetTitle,
   FieldTitle,
   Label,
   Table,
@@ -142,7 +142,7 @@ export const Disabled: Story = {
 export const Group: Story = {
   render: () => (
     <FieldSet>
-      <FieldLegend variant="label">Show these items on the desktop:</FieldLegend>
+      <FieldSetTitle variant="label">Show these items on the desktop:</FieldSetTitle>
       <FieldDescription>Select the items you want to show on the desktop.</FieldDescription>
       <FieldGroup>
         {DESKTOP_ITEMS.map((item) => (
