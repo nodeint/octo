@@ -3,19 +3,41 @@
 import { Select as SelectPrimitive } from '@base-ui/react/select';
 import * as React from 'react';
 
-import { cn } from '../../../lib/utils';
-import { Icon } from '../../typography/icon/Icon';
+import { cn } from '../../lib/utils';
+
+function ChevronIcon({ direction }: { direction: 'up' | 'down' }): React.JSX.Element {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={direction === 'down' ? 'm6 9 6 6 6-6' : 'm18 15-6-6-6 6'} />
+    </svg>
+  );
+}
 
 type SelectTriggerSize = 'xs' | 'sm' | 'md' | 'lg'
 type SelectTriggerWidth = 'hug' | 'full'
 
-const Select = SelectPrimitive.Root;
+/** The size the trigger and the popup share, so the popup lines up with the trigger (see `Select.css`). */
+const SelectSizeContext = React.createContext<SelectTriggerSize>('md');
+
+function Select<Value, Multiple extends boolean | undefined = false>({
+  size = 'md',
+  ...props
+}: SelectPrimitive.Root.Props<Value, Multiple> & {
+  /** The field size of the trigger and the popup. One step of the control scale. */
+  size?: SelectTriggerSize
+}): React.JSX.Element {
+  return (
+    <SelectSizeContext.Provider value={size}>
+      <SelectPrimitive.Root {...props} />
+    </SelectSizeContext.Provider>
+  );
+}
 
 function SelectGroup({ className, ...props }: SelectPrimitive.Group.Props): React.JSX.Element {
   return (
     <SelectPrimitive.Group
       data-slot="select-group"
-      className={cn('menu-group select-group', className)}
+      className={cn('menu-group', className)}
       {...props}
     />
   );
@@ -33,26 +55,28 @@ function SelectValue({ className, ...props }: SelectPrimitive.Value.Props): Reac
 
 function SelectTrigger({
   className,
-  size = 'md',
+  size,
   width = 'hug',
   children,
   ...props
 }: SelectPrimitive.Trigger.Props & {
+  /** Overrides the size of the `Select`. The popup keeps the size of the `Select`. */
   size?: SelectTriggerSize
   /** hug = label width (default). full = fill the parent wrapper. */
   width?: SelectTriggerWidth
 }): React.JSX.Element {
+  const selectSize = React.useContext(SelectSizeContext);
   return (
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
-      data-field-size={size}
-      data-width={width}
-      className={cn('field-control', 'select-trigger', className)}
+      data-field-size={size ?? selectSize}
+      data-field-width={width}
+      className={cn('field-control', className)}
       {...props}
     >
       {children}
       <SelectPrimitive.Icon
-        render={<Icon name="chevron-down" size="sm" />}
+        render={<ChevronIcon direction="down" />}
       />
     </SelectPrimitive.Trigger>
   );
@@ -72,6 +96,7 @@ function SelectContent({
     SelectPrimitive.Positioner.Props,
     'align' | 'alignOffset' | 'side' | 'sideOffset' | 'alignItemWithTrigger'
   >): React.JSX.Element {
+  const size = React.useContext(SelectSizeContext);
   return (
     <SelectPrimitive.Portal>
       <SelectPrimitive.Positioner
@@ -84,6 +109,7 @@ function SelectContent({
       >
         <SelectPrimitive.Popup
           data-slot="select-content"
+          data-field-size={size}
           data-width="anchor"
           data-align-trigger={alignItemWithTrigger}
           className={cn('floating-content select-content', className)}
@@ -119,7 +145,7 @@ function SelectItem({
   return (
     <SelectPrimitive.Item
       data-slot="select-item"
-      className={cn('menu-row menu-checkable select-item', className)}
+      className={cn('menu-row menu-checkable', className)}
       {...props}
     >
       <SelectPrimitive.ItemText className="select-item-text">
@@ -128,7 +154,9 @@ function SelectItem({
       <SelectPrimitive.ItemIndicator
         render={<span className="menu-indicator" />}
       >
-        <Icon name="check" />
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M20 6 9 17l-5-5" />
+        </svg>
       </SelectPrimitive.ItemIndicator>
     </SelectPrimitive.Item>
   );
@@ -160,7 +188,7 @@ function SelectScrollUpButton({
       )}
       {...props}
     >
-      <Icon name="chevron-up" />
+      <ChevronIcon direction="up" />
     </SelectPrimitive.ScrollUpArrow>
   );
 }
@@ -178,7 +206,7 @@ function SelectScrollDownButton({
       )}
       {...props}
     >
-      <Icon name="chevron-down" />
+      <ChevronIcon direction="down" />
     </SelectPrimitive.ScrollDownArrow>
   );
 }

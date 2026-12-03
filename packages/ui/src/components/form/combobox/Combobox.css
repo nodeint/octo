@@ -50,9 +50,9 @@
 
 .combobox-chips {
   display: flex;
-  /* field-control sets width 100%; the chips row keeps sizing itself. */
+  /* field-control sets width 100% and a fixed height; the chips row keeps sizing itself and grows when it wraps. */
   width: auto;
-  flex: var(--group-field-flex, initial);
+  height: auto;
   flex-wrap: wrap;
   align-items: center;
   min-height: var(--group-field-height, var(--field-height));

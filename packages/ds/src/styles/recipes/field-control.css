@@ -1,8 +1,14 @@
 /*
- * Behavior shared by the text fields (input, textarea, select trigger, combobox trigger and chips). Each component adds
- * `field-control` beside its own class, so no selector here
- * names a specific field. Size, padding and radius stay in the component files. The class is not `field`: that one is
- * the Field wrapper (Field.css).
+ * The skin shared by every field-like control (input, textarea, select trigger, combobox chips, toolbar input): shape
+ * and paint. Each component adds `field-control` and `data-field-size`, so no selector here names a specific field.
+ * A single-line field takes its height, inline padding, gap and radius from the size set below, so a field never
+ * declares them. A multi-line field (textarea, chips) keeps its own height, padding and radius in its component file,
+ * which wins because `components` sits above `recipes`. The class is not `field`: that one is the Field wrapper
+ * (Field.css).
+ *
+ * Hooks: `data-field-width='hug'` fits the width to the content (default is the full width of the parent);
+ * `--group-field-*` lets a group override the size set, and `--group-field-flex`, `--group-field-padding-inline-*`
+ * are set by the input group.
  *
  * Color is painted from the --field-* paint (components.css). It resolves on each element, so a field inside a
  * group still reads its group's --group-field-* first. The field reads these slots:
@@ -16,6 +22,13 @@
 .field-control {
   outline: none;
   width: 100%;
+  min-width: 0;
+  flex: var(--group-field-flex, initial);
+  height: var(--group-field-height, var(--field-height));
+  padding-inline: var(--group-field-padding-inline-start, calc(var(--group-field-px, var(--field-px)) - var(--border-width-thin)))
+    var(--group-field-padding-inline-end, calc(var(--group-field-px, var(--field-px)) - var(--border-width-thin)));
+  gap: var(--group-field-gap, var(--field-gap));
+  border-radius: var(--group-field-radius, var(--field-radius));
   border-style: solid;
   border-width: var(--group-field-border-width, var(--border-width-thin));
   border-color: var(--group-field-border, var(--field-border));
@@ -27,6 +40,35 @@
   transition-property: color, background-color, border-color, box-shadow, transform, opacity;
   transition-duration: var(--default-transition-duration);
   transition-timing-function: var(--default-transition-timing-function);
+
+  /* A button-based field (select trigger): lay out the label and the chevron, and keep the label on one line. */
+  &:is(button) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    white-space: nowrap;
+    user-select: none;
+
+    &[data-placeholder] {
+      color: var(--field-fg-placeholder);
+    }
+
+    &:hover {
+      color: var(--group-field-fg-hover, var(--field-fg-hover));
+    }
+
+    & svg {
+      pointer-events: none;
+      flex-shrink: 0;
+      width: var(--icon-md);
+      height: var(--icon-md);
+    }
+  }
+
+  &[data-field-width='hug'] {
+    width: fit-content;
+    max-width: 100%;
+  }
 
   /* A hovered <label> also puts :hover on the control it labels; the pointer is on the label, not the field, so skip the paint. */
   &:hover:not(:root:has(label:hover) *) {
@@ -70,17 +112,70 @@
   }
 
   /*
-   * Size sets: the app-wide sizes of the text fields (input, textarea, select trigger, input group, combobox chips).
-   * A field never names a step; it reads --field-* and its data-field-size picks the set.
-   * Separate from data-action-size (buttons, toggles) so a field can change height or inset without moving a button.
-   * Today both read the shared control scale (layout/index.css), so a field and an action of one size stand level.
-   *   height          row height; a multi-line field uses it as its minimum
-   *   px              inline inset, before the border is taken off
-   *   gap             space between a glyph and the text
-   *   radius          corner of a single-line field (--radius-field-*)
-   * A multi-line field takes --radius-field-block instead. The steps and their raw values live in
-   * layout/index.css.
+   * A file input: the browser lays out the button and the file name itself, so flex cannot reorder them. The button
+   * floats to the end edge, which leaves the file name at the start.
    */
+  &[type='file'] {
+    --file-inset: var(--space-xs);
+
+    padding-block: var(--file-inset);
+    padding-inline: var(--group-field-padding-inline-start, calc(var(--group-field-px, var(--field-px)) - var(--border-width-thin)))
+      var(--group-field-padding-inline-end, var(--file-inset));
+    line-height: calc(var(--group-field-height, var(--field-height)) - (var(--border-width-thin) + var(--file-inset)) * 2);
+    color: var(--field-fg-placeholder);
+    cursor: pointer;
+
+    /* A chosen file name reads as a value, not as a placeholder. */
+    &[data-has-value]:not(:disabled) {
+      color: var(--field-fg);
+    }
+
+    &:disabled {
+      cursor: default;
+    }
+
+    /* The file button is a chip inset by --file-inset from the border, with a concentric radius. */
+    &::file-selector-button {
+      height: calc(var(--group-field-height, var(--field-height)) - (var(--border-width-thin) + var(--file-inset)) * 2);
+      float: inline-end;
+      margin: 0;
+      margin-inline-start: var(--field-gap);
+      padding-inline: var(--space-xs);
+      border: 1px solid var(--base-border-subtle);
+      border-radius: max(0px, calc(var(--group-field-radius, var(--field-radius)) - var(--border-width-thin) - var(--file-inset)));
+      background-color: var(--base-bg-secondary);
+      font-size: var(--role-label-sm-size);
+      line-height: var(--role-label-sm-leading);
+      font-weight: var(--role-label-sm-weight);
+      color: var(--base-fg-subtle);
+    }
+
+    &:hover:not(:disabled)::file-selector-button {
+      background-color: var(--field-bg-hover);
+    }
+
+    &:disabled::file-selector-button {
+      opacity: 0.75;
+      cursor: default;
+    }
+  }
+}
+
+/*
+ * Size sets: the app-wide sizes of the text fields (input, textarea, select trigger, input group, combobox chips).
+ * A field never names a step; it reads --field-* and its data-field-size picks the set.
+ * Separate from data-action-size (buttons, toggles) so a field can change height or inset without moving a button.
+ * Today both read the shared control scale (layout/index.css), so a field and an action of one size stand level.
+ *   height          row height; a multi-line field uses it as its minimum
+ *   px              inline inset, before the border is taken off
+ *   gap             space between a glyph and the text
+ *   radius          corner of a single-line field (--radius-field-*)
+ * A multi-line field takes --radius-field-block instead. The steps and their raw values live in
+ * layout/index.css.
+ * The set is not nested in .field-control: a portaled popup that carries data-field-size (the select popup) reads the
+ * same --field-* as its trigger.
+ */
+[data-field-size] {
   &[data-field-size='xs'] {
     --field-height: var(--control-height-xs);
     --field-px: var(--control-px-xs);

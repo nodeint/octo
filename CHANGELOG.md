@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- Move `Select` (with `SelectTrigger`, `SelectContent`, `SelectItem` and the rest) into the design system; all are still
+  exported from `@workspace/ui`. Its stylesheet is imported by `@workspace/ds/styles.css`, so `ui` no longer imports it.
+  The chevrons and check mark are inline SVGs, so `ds` does not depend on `Icon`. The story moves to `storybook-ds`.
+- `field-control` now owns the shape of every field-like control: single-line height, inline padding, gap and radius,
+  the file input skin and the layout of a button-based field (the select trigger). `Input.css` and the `select-trigger`
+  class are removed; `SelectTrigger` sets `data-field-width` (`hug` or `full`) instead of `data-width`. Textarea and
+  combobox chips keep their own height and padding.
+- `Select` takes a `size` (`xs`, `sm`, `md`, `lg`; `md` by default) that the trigger and the popup share, so the popup
+  covers the trigger edge to edge at every size. `SelectTrigger` keeps `size` as an override for the trigger only. The
+  `data-field-size` sets in `field-control.css` are no longer nested in `.field-control`, and `menu.css` reads a
+  `--menu-row-px` hook for the row and label padding (default unchanged).
 - Move `Switch` into the design system; it is still exported from `@workspace/ui`. Its stylesheet is imported by
   `@workspace/ds/styles.css`, so `ui` no longer imports it. The story moves to `storybook-ds`.
 - Move `Checkbox` into the design system; it is still exported from `@workspace/ui`. Its stylesheet is imported by

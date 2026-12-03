@@ -4,6 +4,7 @@
  *   menu-row        every interactive row (item, sub-trigger, checkbox and radio item)
  *   menu-item       plain item          menu-sub-trigger  submenu trigger
  *   menu-checkable  checkbox and radio item
+ * `--menu-row-px` (default `--space-sm`) is the inline padding of a row and a label; a component sets it on its popup.
  *   menu-label, menu-separator, menu-shortcut, menu-indicator, menu-group, menu-content, menu-sub-content, menu-chevron
  */
 .menu-row {
@@ -11,7 +12,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-sm);
-  padding: var(--space-xs) var(--space-sm);
+  padding: var(--space-xs) var(--menu-row-px, var(--space-sm));
   border-radius: var(--radius-surface-sm);
   font-size: var(--role-body-size);
   line-height: var(--role-body-leading);
@@ -44,7 +45,7 @@
 }
 
 .menu-label {
-  padding: var(--space-xs) var(--space-sm);
+  padding: var(--space-xs) var(--menu-row-px, var(--space-sm));
   font-size: var(--role-label-sm-size);
   line-height: var(--role-label-sm-leading);
   font-weight: var(--role-label-sm-weight);

@@ -101,11 +101,6 @@
   }
 }
 
-/* The input skin comes from the shared `.input` class on the element. */
-.toolbar-input {
-  min-width: 0;
-}
-
 .toolbar-separator {
   flex-shrink: 0;
   background-color: var(--base-border);

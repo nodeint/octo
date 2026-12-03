@@ -1,0 +1,58 @@
+/* min-width 0 and truncation: a flex item may shrink inside a constrained parent. */
+.select-value {
+  min-width: 0;
+  flex: 1 1 0%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: start;
+}
+
+/*
+ * With alignItemWithTrigger the popup shifts so the chosen item's text sits over the trigger's value. The item text is
+ * --floating-inset plus the row's inline padding from the popup edge and the value is --field-px from the trigger edge,
+ * so the row padding is their difference and the popup covers the trigger edge to edge at every size.
+ * The popup carries the trigger's data-field-size, which gives it --field-px (recipes/field-control.css).
+ */
+.select-content {
+  --menu-row-px: calc(var(--field-px) - var(--floating-inset));
+
+  position: relative;
+  isolation: isolate;
+}
+
+.select-item-text {
+  display: flex;
+  flex: 1 1 0%;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.select-scroll-button {
+  /* Base UI sets position: absolute inline. Pin both edges: 100% width starts at the content box, past the popup padding. */
+  z-index: var(--z-raised);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inset-inline: 0;
+  background-color: var(--popover);
+  cursor: default;
+
+  & svg {
+    flex-shrink: 0;
+    width: var(--icon-md);
+    height: var(--icon-md);
+  }
+}
+
+.select-scroll-up-button {
+  top: 0;
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+}
+
+.select-scroll-down-button {
+  bottom: 0;
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+}

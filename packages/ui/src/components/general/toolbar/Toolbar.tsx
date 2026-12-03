@@ -159,7 +159,7 @@ function ToolbarInput({
     <ToolbarPrimitive.Input
       data-slot="toolbar-input"
       data-field-size="sm"
-      className={cn('field-control input toolbar-input', className)}
+      className={cn('field-control', className)}
       {...props}
     />
   );

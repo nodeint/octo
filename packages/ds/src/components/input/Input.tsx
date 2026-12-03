@@ -24,7 +24,7 @@ function Input({ className, type, onChange, ...props }: InputProps): React.JSX.E
       data-slot="input"
       data-field-size="md"
       data-has-value={type === 'file' && hasFiles ? '' : undefined}
-      className={cn('field-control', 'input', className)}
+      className={cn('field-control', className)}
       onChange={handleChange}
       {...props}
     />

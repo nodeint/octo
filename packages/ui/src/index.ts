@@ -12,7 +12,6 @@ export * from './components/data-display/trace/Trace';
 export * from './components/form/combobox/Combobox';
 export * from './components/form/editable-text/EditableText';
 export * from './components/form/input-group/InputGroup';
-export * from './components/form/select/Select';
 export * from './components/form/slider/Slider';
 export * from './components/form/textarea/Textarea';
 export * from './components/form/toggle/Toggle';
@@ -93,6 +92,7 @@ export type {
   ScrollAreaOrientation,
   ScrollAreaProps,
   ScrollAreaScrollbar,
+  SelectTriggerSize,
   SeparatorLineStyle,
   SeparatorProps,
   SeparatorThickness,
@@ -183,6 +183,16 @@ export {
   RadioGroupItem,
   ScrollArea,
   ScrollBar,
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectScrollDownButton,
+  SelectScrollUpButton,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
   Separator,
   Spacer,
   Stack,

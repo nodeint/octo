@@ -15,6 +15,7 @@ export * from './components/media/Media';
 export * from './components/panel/Panel';
 export * from './components/radio-group/RadioGroup';
 export * from './components/scroll-area/ScrollArea';
+export * from './components/select/Select';
 export * from './components/separator/Separator';
 export * from './components/stack/Stack';
 export * from './components/switch/Switch';
