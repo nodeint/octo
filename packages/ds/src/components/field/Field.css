@@ -1,6 +1,6 @@
 /*
  * DOM contract (layout is Stack; this file keeps only paint and the rules Stack cannot express):
- * - slots: field-set, field-set-header, field-set-title, field-group, field, field-content, field-label, field-description, field-error
+ * - slots: field-set, field-set-header, field-set-title, field-group, field, field-content, field-header, field-label, field-description, field-error
  * - field[data-field-orientation=vertical|horizontal|responsive]; Stack's data-orientation is vertical or horizontal,
  *   and `responsive` reads vertical until the group is wide enough.
  * - field[data-disabled], field[data-invalid]: set by Base UI from the `disabled` and `invalid` props
@@ -14,22 +14,22 @@
 }
 
 /* field-content present: align to the start; the label flexes */
-.field[data-orientation='horizontal']:has([data-slot='field-content']) {
+.field[data-orientation='horizontal']:has(:is([data-slot='field-content'], [data-slot='field-header'])) {
   align-items: flex-start;
 }
 
-.field[data-orientation='horizontal']:has([data-slot='field-content']) > [data-slot='field-label'] {
+.field[data-orientation='horizontal']:has(:is([data-slot='field-content'], [data-slot='field-header'])) > [data-slot='field-label'] {
   flex: 1 1 auto;
 }
 
 /* a text field beside field-content shares the row with it instead of keeping its own width */
-.field[data-orientation='horizontal']:has([data-slot='field-content']) > .field-control {
+.field[data-orientation='horizontal']:has(:is([data-slot='field-content'], [data-slot='field-header'])) > .field-control {
   flex: 1 1 0%;
   min-width: 0;
 }
 
 /* control beside label: the role is intentional (checkbox or radio), not the slot */
-.field[data-orientation='horizontal']:has([data-slot='field-content']) > :is([role='checkbox'], [role='radio']) {
+.field[data-orientation='horizontal']:has(:is([data-slot='field-content'], [data-slot='field-header'])) > :is([role='checkbox'], [role='radio']) {
   margin-block-start: 1px;
 }
 
@@ -39,20 +39,20 @@
     align-items: center;
   }
 
-  .field[data-field-orientation='responsive']:has([data-slot='field-content']) {
+  .field[data-field-orientation='responsive']:has(:is([data-slot='field-content'], [data-slot='field-header'])) {
     align-items: flex-start;
   }
 
-  .field[data-field-orientation='responsive']:has([data-slot='field-content']) > [data-slot='field-label'] {
+  .field[data-field-orientation='responsive']:has(:is([data-slot='field-content'], [data-slot='field-header'])) > [data-slot='field-label'] {
     flex: 1 1 auto;
   }
 
-  .field[data-field-orientation='responsive']:has([data-slot='field-content']) > .field-control {
+  .field[data-field-orientation='responsive']:has(:is([data-slot='field-content'], [data-slot='field-header'])) > .field-control {
     flex: 1 1 0%;
     min-width: 0;
   }
 
-  .field[data-field-orientation='responsive']:has([data-slot='field-content']) > :is([role='checkbox'], [role='radio']) {
+  .field[data-field-orientation='responsive']:has(:is([data-slot='field-content'], [data-slot='field-header'])) > :is([role='checkbox'], [role='radio']) {
     margin-block-start: 1px;
   }
 }
@@ -67,7 +67,8 @@
   color: var(--variant-fg-muted);
 }
 
-.field-content {
+.field-content,
+.field-header {
   flex: 1 1 0%;
 }
 

@@ -1,7 +1,7 @@
 // Deviations from the shadcn page: the RTL example uses a `dir="rtl"` wrapper instead of the shadcn translation
 // helper, and the Size example uses this component's `md` size where shadcn names it `default`.
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Field, FieldChoiceCard, FieldContent, FieldDescription, FieldGroup, FieldLabel, FieldTitle } from '@workspace/ds/field';
+import { Field, FieldChoiceCard, FieldDescription, FieldGroup, FieldHeader, FieldLabel, FieldTitle } from '@workspace/ds/field';
 import { Switch } from '@workspace/ds/switch';
 
 const meta = {
@@ -29,10 +29,10 @@ export const Demo: Story = {
 export const Description: Story = {
   render: () => (
     <Field orientation="horizontal">
-      <FieldContent>
+      <FieldHeader>
         <FieldLabel htmlFor="switch-focus-mode">Share across devices</FieldLabel>
         <FieldDescription>Focus is shared across devices, and turns off when you leave the app.</FieldDescription>
-      </FieldContent>
+      </FieldHeader>
       <Switch id="switch-focus-mode" />
     </Field>
   ),
@@ -43,19 +43,19 @@ export const ChoiceCard: Story = {
     <FieldGroup>
       <FieldChoiceCard htmlFor="switch-share">
         <Field orientation="horizontal">
-          <FieldContent>
+          <FieldHeader>
             <FieldTitle>Share across devices</FieldTitle>
             <FieldDescription>Focus is shared across devices, and turns off when you leave the app.</FieldDescription>
-          </FieldContent>
+          </FieldHeader>
           <Switch id="switch-share" />
         </Field>
       </FieldChoiceCard>
       <FieldChoiceCard htmlFor="switch-notifications">
         <Field orientation="horizontal">
-          <FieldContent>
+          <FieldHeader>
             <FieldTitle>Enable notifications</FieldTitle>
             <FieldDescription>Receive notifications when focus mode is enabled or disabled.</FieldDescription>
-          </FieldContent>
+          </FieldHeader>
           <Switch id="switch-notifications" defaultChecked />
         </Field>
       </FieldChoiceCard>
@@ -75,10 +75,10 @@ export const Disabled: Story = {
 export const Invalid: Story = {
   render: () => (
     <Field orientation="horizontal" data-invalid>
-      <FieldContent>
+      <FieldHeader>
         <FieldLabel htmlFor="switch-terms">Accept terms and conditions</FieldLabel>
         <FieldDescription>You must accept the terms and conditions to continue.</FieldDescription>
-      </FieldContent>
+      </FieldHeader>
       <Switch id="switch-terms" aria-invalid />
     </Field>
   ),
@@ -112,12 +112,12 @@ export const Size: Story = {
 export const Rtl: Story = {
   render: () => (
     <Field orientation="horizontal" dir="rtl">
-      <FieldContent>
+      <FieldHeader>
         <FieldLabel htmlFor="switch-focus-mode-rtl" dir="rtl">
           المشاركة عبر الأجهزة
         </FieldLabel>
         <FieldDescription dir="rtl">يتم مشاركة التركيز عبر الأجهزة، ويتم إيقاف تشغيله عند مغادرة التطبيق.</FieldDescription>
-      </FieldContent>
+      </FieldHeader>
       <Switch id="switch-focus-mode-rtl" dir="rtl" />
     </Field>
   ),

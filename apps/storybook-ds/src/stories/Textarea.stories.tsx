@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Action } from '@workspace/ds/action';
-import { Field, FieldDescription, FieldLabel } from '@workspace/ds/field';
+import { Field, FieldDescription, FieldHeader, FieldLabel } from '@workspace/ds/field';
 import { Textarea } from '@workspace/ds/textarea';
 import { expect, fn, userEvent } from 'storybook/test';
 
@@ -130,8 +130,10 @@ export const WithField: Story = {
   parameters: { docs: { description: { story: 'Inside a `Field`, a label and a description name and explain the field.' } } },
   render: (args) => (
     <Field>
-      <FieldLabel htmlFor="textarea-message">Message</FieldLabel>
-      <FieldDescription>Enter your message below.</FieldDescription>
+      <FieldHeader>
+        <FieldLabel htmlFor="textarea-message">Message</FieldLabel>
+        <FieldDescription>Enter your message below.</FieldDescription>
+      </FieldHeader>
       <Textarea {...args} id="textarea-message" />
     </Field>
   ),

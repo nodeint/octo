@@ -111,6 +111,18 @@ function FieldContent({ className, ...props }: StackProps): React.JSX.Element {
   );
 }
 
+/** Groups a `FieldLabel` and a `FieldDescription` so they sit close together, apart from the control and the error. */
+function FieldHeader({ className, ...props }: StackProps): React.JSX.Element {
+  return (
+    <Stack
+      gap="0"
+      data-slot="field-header"
+      className={cn('field-header', className)}
+      {...props}
+    />
+  );
+}
+
 function FieldLabel({
   className,
   ...props
@@ -295,6 +307,7 @@ export {
   FieldDescription,
   FieldError,
   FieldGroup,
+  FieldHeader,
   FieldLabel,
   FieldSeparator,
   FieldSet,

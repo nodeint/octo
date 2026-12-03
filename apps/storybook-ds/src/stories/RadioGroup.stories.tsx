@@ -1,6 +1,6 @@
 // Deviation from the shadcn page: the RTL example uses a `dir="rtl"` wrapper instead of the shadcn translation helper.
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Field, FieldChoiceCard, FieldContent, FieldDescription, FieldLabel, FieldSet, FieldSetDescription, FieldSetHeader, FieldSetTitle, FieldTitle } from '@workspace/ds/field';
+import { Field, FieldChoiceCard, FieldDescription, FieldHeader, FieldLabel, FieldSet, FieldSetDescription, FieldSetHeader, FieldSetTitle, FieldTitle } from '@workspace/ds/field';
 import { Label } from '@workspace/ds/label';
 import { RadioGroup, RadioGroupItem } from '@workspace/ds/radio-group';
 
@@ -72,10 +72,10 @@ export const Description: Story = {
       {DENSITIES.map((item) => (
         <Field key={item.value} orientation="horizontal">
           <RadioGroupItem value={item.value} id={`radio-desc-${item.value}`} />
-          <FieldContent>
+          <FieldHeader>
             <FieldLabel htmlFor={`radio-desc-${item.value}`}>{item.label}</FieldLabel>
             <FieldDescription>{item.description}</FieldDescription>
-          </FieldContent>
+          </FieldHeader>
         </Field>
       ))}
     </RadioGroup>
@@ -88,10 +88,10 @@ export const ChoiceCard: Story = {
       {PLANS.map((plan) => (
         <FieldChoiceCard key={plan.value} htmlFor={`radio-plan-${plan.value}`}>
           <Field orientation="horizontal">
-            <FieldContent>
+            <FieldHeader>
               <FieldTitle>{plan.title}</FieldTitle>
               <FieldDescription>{plan.description}</FieldDescription>
-            </FieldContent>
+            </FieldHeader>
             <RadioGroupItem value={plan.value} id={`radio-plan-${plan.value}`} />
           </Field>
         </FieldChoiceCard>
@@ -163,12 +163,12 @@ export const Rtl: Story = {
       {RTL_DENSITIES.map((item) => (
         <Field key={item.value} orientation="horizontal">
           <RadioGroupItem value={item.value} id={`radio-rtl-${item.value}`} dir="rtl" />
-          <FieldContent>
+          <FieldHeader>
             <FieldLabel htmlFor={`radio-rtl-${item.value}`} dir="rtl">
               {item.label}
             </FieldLabel>
             <FieldDescription dir="rtl">{item.description}</FieldDescription>
-          </FieldContent>
+          </FieldHeader>
         </Field>
       ))}
     </RadioGroup>

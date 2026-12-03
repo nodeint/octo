@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Action } from '@workspace/ds/action';
-import { Field, FieldChoiceCard, FieldContent, FieldDescription, FieldError, FieldGroup, FieldLabel, FieldSeparator, FieldSet, FieldSetDescription, FieldSetHeader, FieldSetTitle, FieldTitle } from '@workspace/ds/field';
+import { Field, FieldChoiceCard, FieldContent, FieldDescription, FieldError, FieldGroup, FieldHeader, FieldLabel, FieldSeparator, FieldSet, FieldSetDescription, FieldSetHeader, FieldSetTitle, FieldTitle } from '@workspace/ds/field';
 import { Input } from '@workspace/ds/input';
 import { Label } from '@workspace/ds/label';
 import { RadioGroup, RadioGroupItem } from '@workspace/ds/radio-group';
@@ -88,18 +88,20 @@ export const HorizontalLayout: Story = {
       </Framed>
       <Framed caption="With description">
         <Field orientation="horizontal">
-          <FieldContent>
+          <FieldHeader>
             <FieldLabel htmlFor="field-horizontal-description">Name</FieldLabel>
             <FieldDescription>Provide your full name for identification.</FieldDescription>
-          </FieldContent>
+          </FieldHeader>
           <Input id="field-horizontal-description" placeholder="Evil Rabbit" />
         </Field>
       </Framed>
       <Framed caption="With error">
         <Field orientation="horizontal" invalid>
           <FieldContent>
-            <FieldLabel htmlFor="field-horizontal-error">Email</FieldLabel>
-            <FieldDescription>We only use it to send receipts.</FieldDescription>
+            <FieldHeader>
+              <FieldLabel htmlFor="field-horizontal-error">Email</FieldLabel>
+              <FieldDescription>We only use it to send receipts.</FieldDescription>
+            </FieldHeader>
             <FieldError>Enter a valid email address.</FieldError>
           </FieldContent>
           <Input id="field-horizontal-error" type="email" defaultValue="not-an-email" />
@@ -121,18 +123,18 @@ export const ResponsiveLayout: Story = {
   render: () => (
     <FieldGroup>
       <Field orientation="responsive">
-        <FieldContent>
+        <FieldHeader>
           <FieldLabel htmlFor="field-responsive-name">Name</FieldLabel>
           <FieldDescription>Provide your full name for identification.</FieldDescription>
-        </FieldContent>
+        </FieldHeader>
         <Input id="field-responsive-name" placeholder="Evil Rabbit" />
       </Field>
       <FieldSeparator />
       <Field orientation="responsive">
-        <FieldContent>
+        <FieldHeader>
           <FieldLabel htmlFor="field-responsive-email">Email</FieldLabel>
           <FieldDescription>We only use it to send receipts.</FieldDescription>
-        </FieldContent>
+        </FieldHeader>
         <Input id="field-responsive-email" type="email" placeholder="m@example.com" />
       </Field>
     </FieldGroup>
@@ -159,10 +161,10 @@ export const Descriptions: Story = {
       </Framed>
       <Framed caption="Under the label, in FieldContent">
         <Field>
-          <FieldContent>
+          <FieldHeader>
             <FieldLabel htmlFor="field-description-above">Password</FieldLabel>
             <FieldDescription>Must be at least 8 characters long.</FieldDescription>
-          </FieldContent>
+          </FieldHeader>
           <Input id="field-description-above" type="password" placeholder="••••••••" />
         </Field>
       </Framed>
@@ -357,18 +359,18 @@ export const Controls: Story = {
       <Framed caption="Checkbox with a description">
         <Field orientation="horizontal">
           <input id="field-control-sync" type="checkbox" defaultChecked />
-          <FieldContent>
+          <FieldHeader>
             <FieldLabel htmlFor="field-control-sync">Sync folders</FieldLabel>
             <FieldDescription>Your folders are synced with cloud storage.</FieldDescription>
-          </FieldContent>
+          </FieldHeader>
         </Field>
       </Framed>
       <Framed caption="Control after the content">
         <Field orientation="horizontal">
-          <FieldContent>
+          <FieldHeader>
             <FieldLabel htmlFor="field-control-mfa">Multi-factor authentication</FieldLabel>
             <FieldDescription>Use a one-time code sent to your email.</FieldDescription>
-          </FieldContent>
+          </FieldHeader>
           <input id="field-control-mfa" type="checkbox" />
         </Field>
       </Framed>
@@ -394,10 +396,10 @@ export const ChoiceCards: Story = {
         {PLANS.map((plan) => (
           <FieldChoiceCard key={plan.value} htmlFor={`field-plan-${plan.value}`}>
             <Field orientation="horizontal">
-              <FieldContent>
+              <FieldHeader>
                 <FieldTitle>{plan.title}</FieldTitle>
                 <FieldDescription>{plan.description}</FieldDescription>
-              </FieldContent>
+              </FieldHeader>
               <RadioGroupItem value={plan.value} id={`field-plan-${plan.value}`} />
             </Field>
           </FieldChoiceCard>

@@ -2,7 +2,7 @@
 // helper, and the table example uses a plain HTML `table` without the `w-8` header class.
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Checkbox } from '@workspace/ds/checkbox';
-import { Field, FieldChoiceCard, FieldContent, FieldDescription, FieldGroup, FieldLabel, FieldSet, FieldSetDescription, FieldSetHeader, FieldSetTitle, FieldTitle } from '@workspace/ds/field';
+import { Field, FieldChoiceCard, FieldDescription, FieldGroup, FieldHeader, FieldLabel, FieldSet, FieldSetDescription, FieldSetHeader, FieldSetTitle, FieldTitle } from '@workspace/ds/field';
 import { Label } from '@workspace/ds/label';
 import * as React from 'react';
 
@@ -47,10 +47,10 @@ export const Demo: Story = {
       </Field>
       <Field orientation="horizontal">
         <Checkbox id="checkbox-demo-2" name="checkbox-demo-2" defaultChecked />
-        <FieldContent>
+        <FieldHeader>
           <FieldLabel htmlFor="checkbox-demo-2">Accept terms and conditions</FieldLabel>
           <FieldDescription>By clicking this checkbox, you agree to the terms.</FieldDescription>
-        </FieldContent>
+        </FieldHeader>
       </Field>
       <Field orientation="horizontal" data-disabled>
         <Checkbox id="checkbox-demo-3" name="checkbox-demo-3" disabled />
@@ -59,10 +59,10 @@ export const Demo: Story = {
       <FieldChoiceCard htmlFor="checkbox-demo-4">
         <Field orientation="horizontal">
           <Checkbox id="checkbox-demo-4" name="checkbox-demo-4" />
-          <FieldContent>
+          <FieldHeader>
             <FieldTitle>Enable notifications</FieldTitle>
             <FieldDescription>You can enable or disable notifications at any time.</FieldDescription>
-          </FieldContent>
+          </FieldHeader>
         </Field>
       </FieldChoiceCard>
     </FieldGroup>
@@ -120,10 +120,10 @@ export const Description: Story = {
   render: () => (
     <Field orientation="horizontal">
       <Checkbox id="checkbox-desc" name="checkbox-desc" defaultChecked />
-      <FieldContent>
+      <FieldHeader>
         <FieldLabel htmlFor="checkbox-desc">Accept terms and conditions</FieldLabel>
         <FieldDescription>By clicking this checkbox, you agree to the terms and conditions.</FieldDescription>
-      </FieldContent>
+      </FieldHeader>
     </Field>
   ),
 };
@@ -245,10 +245,10 @@ export const Rtl: Story = {
       </Field>
       <Field orientation="horizontal">
         <Checkbox id="checkbox-rtl-2" name="checkbox-rtl-2" defaultChecked />
-        <FieldContent>
+        <FieldHeader>
           <FieldLabel htmlFor="checkbox-rtl-2">قبول الشروط والأحكام</FieldLabel>
           <FieldDescription>بالنقر على هذا المربع، فإنك توافق على الشروط.</FieldDescription>
-        </FieldContent>
+        </FieldHeader>
       </Field>
       <Field orientation="horizontal" data-disabled>
         <Checkbox id="checkbox-rtl-3" name="checkbox-rtl-3" disabled />

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Field, FieldContent, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@workspace/ds/field';
+import { Field, FieldDescription, FieldError, FieldGroup, FieldHeader, FieldLabel } from '@workspace/ds/field';
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSeparator, SelectTrigger, SelectValue } from '@workspace/ds/select';
 import { Switch } from '@workspace/ds/switch';
 import * as React from 'react';
@@ -280,10 +280,10 @@ export const AlignItem: Story = {
     return (
       <FieldGroup>
         <Field orientation="horizontal">
-          <FieldContent>
+          <FieldHeader>
             <FieldLabel htmlFor="select-align-item">Align Item</FieldLabel>
             <FieldDescription>Toggle to align the item with the trigger.</FieldDescription>
-          </FieldContent>
+          </FieldHeader>
           <Switch
             id="select-align-item"
             checked={alignItemWithTrigger}
