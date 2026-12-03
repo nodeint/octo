@@ -1,7 +1,6 @@
 import { Toolbar as ToolbarPrimitive } from '@base-ui/react/toolbar';
-import { type ButtonPaint, paintName, resolveButtonPaint, resolveTogglePaint, type TogglePaint } from '@workspace/ds';
+import { type ButtonPaint, paintName, resolveButtonPaint, resolveGroupPaint, resolveTogglePaint, type TogglePaint } from '@workspace/ds';
 
-import { resolveGroupPaint } from '../../../lib/group-paint';
 import { cn } from '../../../lib/utils';
 import { type ToggleSize } from '../../form/toggle/Toggle';
 import {

@@ -3,14 +3,14 @@
 import { Combobox as ComboboxPrimitive } from '@base-ui/react';
 import { Input, paintName, resolveButtonPaint } from '@workspace/ds';
 import { Icon } from '@workspace/ds/icon';
-import * as React from 'react';
-
-import { cn } from '../../../lib/utils';
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
-} from '../../form/input-group/InputGroup';
+} from '@workspace/ds/input-group';
+import * as React from 'react';
+
+import { cn } from '../../../lib/utils';
 import { Button, type ButtonProps } from '../../general/button/Button';
 
 const Combobox = ComboboxPrimitive.Root;
@@ -59,7 +59,7 @@ function ComboboxClear({ className, ...props }: ComboboxPrimitive.Clear.Props) {
   return (
     <ComboboxPrimitive.Clear
       data-slot="combobox-clear"
-      render={<InputGroupButton variant="muted" size="xs" shape="icon" />}
+      render={<InputGroupButton variant="subtle" size="xs" shape="icon" />}
       className={cn(className)}
       {...props}
     >
@@ -98,7 +98,7 @@ function ComboboxInput({
         {showTrigger ? (
           <InputGroupButton
             size="xs" shape="icon"
-            variant="ghost"
+            variant="plain"
             // ComboboxTrigger is a bordered field; inside the input the trigger is the group's icon button.
             render={<ComboboxPrimitive.Trigger />}
             data-slot="input-group-button"

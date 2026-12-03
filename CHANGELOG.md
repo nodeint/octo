@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Move `Textarea` into the design system; it is still exported from `@workspace/ui`. Its stylesheet is imported by
+  `@workspace/ds/styles.css`, so `ui` no longer imports it. The `textarea` class is kept. The story moves to `storybook-ds`.
+- Move `InputGroup` (with `InputGroupAddon`, `InputGroupButton` and `InputGroupText`) and the group paint helpers into the
+  design system; all are still exported from `@workspace/ui`. Its stylesheet is imported by `@workspace/ds/styles.css`,
+  so `ui` no longer imports it. `InputGroupButton` is now built on `Action`, so its `variant` takes `Action` presets
+  (`plain` replaces `ghost`, `subtle` replaces `muted`) and it ignores `Button`-only props.
 - Move `Select` (with `SelectTrigger`, `SelectContent`, `SelectItem` and the rest) into the design system; all are still
   exported from `@workspace/ui`. Its stylesheet is imported by `@workspace/ds/styles.css`, so `ui` no longer imports it.
   The chevrons and check mark are inline SVGs, so `ds` does not depend on `Icon`. The story moves to `storybook-ds`.

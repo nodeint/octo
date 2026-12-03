@@ -36,6 +36,7 @@
 @import "./components.css" layer(components);
 @import "../components/scroll-area/ScrollArea.css" layer(components);
 @import "../components/select/Select.css" layer(components);
+@import "../components/input-group/InputGroup.css" layer(components);
 @import "../components/separator/Separator.css" layer(components);
 @import "../components/label/Label.css" layer(components);
 @import "../components/checkbox/Checkbox.css" layer(components);
@@ -45,6 +46,7 @@
 @import "../components/flex/Flex.css" layer(components);
 @import "../components/grid/Grid.css" layer(components);
 @import "../components/text/Text.css" layer(components);
+@import "../components/textarea/Textarea.css" layer(components);
 @import "../components/icon/Icon.css" layer(components);
 
 /* Appearance */

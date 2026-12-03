@@ -1,8 +1,8 @@
 'use client';
 
 import { ToggleGroup as ToggleGroupPrimitive } from '@base-ui/react/toggle-group';
+import { type GroupVariant, resolveGroupPaint } from '@workspace/ds';
 
-import { type GroupVariant, resolveGroupPaint } from '../../../lib/group-paint';
 import { cn } from '../../../lib/utils';
 import type { ToggleSize } from '../../form/toggle/Toggle';
 

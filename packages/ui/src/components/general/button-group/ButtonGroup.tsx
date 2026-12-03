@@ -1,8 +1,7 @@
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
-import { Separator } from '@workspace/ds';
+import { type GroupVariant, resolveGroupPaint, Separator } from '@workspace/ds';
 
-import { type GroupVariant, resolveGroupPaint } from '../../../lib/group-paint';
 import { cn } from '../../../lib/utils';
 
 type ButtonGroupOrientation = 'horizontal' | 'vertical'
