@@ -16,6 +16,7 @@ const ANCHORS = ['auto', 'none'] as const;
 
 const HALF = 2;
 const PREPENDED_ROWS = 3;
+const STABLE_FRAMES = 2;
 const ANCHOR_ROWS = 12;
 
 const SCROLLBAR_SELECTOR = '[data-slot="scroll-area-scrollbar"]';
@@ -103,6 +104,29 @@ async function waitForRest(root: HTMLElement, opacity: string): Promise<void> {
     if (!scrollbar) throw new Error('The scrollbar did not render.');
     if (scrollbar.hasAttribute('data-scrolling')) throw new Error('Still scrolling.');
     if (getComputedStyle(scrollbar).opacity !== opacity) throw new Error('Still transitioning.');
+  }, { timeout: 3000 });
+}
+
+function nextFrame(): Promise<void> {
+  return new Promise((done) => { requestAnimationFrame(() => { done(); }); });
+}
+
+/** The thumb is sized after layout and scroll events, so wait until its box holds still for two frames. */
+async function waitForThumbSettled(root: HTMLElement): Promise<void> {
+  const box = (): string => {
+    const thumb = root.querySelector('[data-slot="scroll-area-thumb"]');
+    if (!(thumb instanceof HTMLElement)) throw new Error('The thumb did not render.');
+    const { top, left, width, height } = thumb.getBoundingClientRect();
+    return [top, left, width, height].join(',');
+  };
+  let previous = '';
+  let stable = 0;
+  await waitFor(async () => {
+    await nextFrame();
+    const current = box();
+    stable = current === previous ? stable + 1 : 0;
+    previous = current;
+    if (stable < STABLE_FRAMES) throw new Error('The thumb is still moving.');
   }, { timeout: 3000 });
 }
 
@@ -343,6 +367,8 @@ export const Anchors: Story = {
     await userEvent.click(canvas.getByTestId('prepend-none'));
     await waitFor(() => expect(autoViewport.scrollTop).toBeGreaterThan(autoBefore));
     await expect(noneViewport.scrollTop).toBe(noneBefore);
+    await waitForThumbSettled(auto);
+    await waitForThumbSettled(none);
   },
 };
 

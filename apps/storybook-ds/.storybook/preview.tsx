@@ -142,6 +142,20 @@ async function matchPopupScreenshot(canvas: HTMLElement, id: string): Promise<vo
  */
 const matchScreenshot: NonNullable<Preview['afterEach']> = async (context) => {
   if (import.meta.env.MODE !== 'test') return;
+  // A transition still running at capture time (a scrollbar fading, a thumb resizing) makes the image unstable.
+  // Disabling transitions jumps each one to its end state, so every capture shows the settled UI.
+  const doc = context.canvasElement.ownerDocument;
+  const freeze = doc.createElement('style');
+  freeze.textContent = '*, *::before, *::after { transition: none !important; }';
+  doc.head.append(freeze);
+  try {
+    await captureScreenshot(context);
+  } finally {
+    freeze.remove();
+  }
+};
+
+async function captureScreenshot(context: Parameters<NonNullable<Preview['afterEach']>>[0]): Promise<void> {
   const { expect } = await import('vitest');
   const { page } = await import('vitest/browser');
   const canvas = context.canvasElement;
@@ -168,7 +182,7 @@ const matchScreenshot: NonNullable<Preview['afterEach']> = async (context) => {
     canvas.style.removeProperty('width');
     canvas.style.removeProperty('height');
   }
-};
+}
 
 const preview: Preview = {
   decorators: [withAppearance, withIconPack, storyLayoutDecorator],
