@@ -9,13 +9,11 @@ export * from './components/data-display/skeleton/Skeleton';
 export * from './components/data-display/spinner/Spinner';
 export * from './components/data-display/table/Table';
 export * from './components/data-display/trace/Trace';
-export * from './components/form/checkbox/Checkbox';
 export * from './components/form/combobox/Combobox';
 export * from './components/form/editable-text/EditableText';
 export * from './components/form/input-group/InputGroup';
 export * from './components/form/select/Select';
 export * from './components/form/slider/Slider';
-export * from './components/form/switch/Switch';
 export * from './components/form/textarea/Textarea';
 export * from './components/form/toggle/Toggle';
 export * from './components/form/toggle-group/ToggleGroup';
@@ -101,6 +99,8 @@ export type {
   StackAlign,
   StackOrientation,
   StackProps,
+  SwitchProps,
+  SwitchSize,
   TextAlign,
   TextOverflow,
   TextProps,
@@ -134,6 +134,7 @@ export {
   CardMedia,
   CardMediaAction,
   CardTitle,
+  Checkbox,
   Dialog,
   DialogBody,
   DialogClose,
@@ -185,5 +186,6 @@ export {
   Separator,
   Spacer,
   Stack,
+  Switch,
   Text,
 } from '@workspace/ds/components';

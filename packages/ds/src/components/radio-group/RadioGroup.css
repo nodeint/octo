@@ -4,25 +4,12 @@
 }
 
 .radio-group-item {
-  --choice-control-border: var(--base-border);
-
-  position: relative;
   display: flex;
-  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   width: var(--radio-size);
   height: var(--radio-size);
-  border-width: var(--border-width-thin);
-  border-style: solid;
   border-radius: var(--radio-radius);
-  background-color: var(--radio-background);
-}
-
-.radio-group-item[data-checked] {
-  --choice-control-border: var(--primary-border);
-  --choice-control-border-disabled: var(--primary-border-muted);
-  --choice-control-border-invalid: var(--destructive-border);
 }
 
 .radio-group-indicator {
@@ -30,5 +17,5 @@
   width: var(--radio-dot-size);
   height: var(--radio-dot-size);
   border-radius: var(--radio-indicator-radius);
-  background-color: var(--primary-strong-bg);
+  background-color: currentColor;
 }

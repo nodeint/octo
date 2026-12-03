@@ -1,0 +1,66 @@
+.switch {
+  --choice-control-border: transparent;
+  --choice-control-surface: var(--base-border);
+  --switch-thumb-direction: 1;
+
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--switch-radius);
+}
+
+.switch:dir(rtl) {
+  --switch-thumb-direction: -1;
+}
+
+/* Track and thumb come from the switch part tokens, not the control height. */
+.switch[data-size='md'] {
+  height: var(--switch-track-height-md);
+  width: var(--switch-track-width-md);
+}
+
+.switch[data-size='sm'] {
+  height: var(--switch-track-height-sm);
+  width: var(--switch-track-width-sm);
+}
+
+.switch-thumb {
+  pointer-events: none;
+  display: block;
+  border-radius: var(--switch-thumb-radius);
+  background-color: var(--base-bg);
+  transition-property: transform, translate;
+  transition-duration: var(--default-transition-duration);
+  transition-timing-function: var(--default-transition-timing-function);
+}
+
+.switch-thumb[data-checked] {
+  background-color: var(--switch-thumb-checked-background);
+}
+
+.switch-thumb[data-unchecked] {
+  background-color: var(--switch-thumb-unchecked-background);
+}
+
+.switch[data-size='md'] > .switch-thumb {
+  width: var(--switch-thumb-size-md);
+  height: var(--switch-thumb-size-md);
+}
+
+.switch[data-size='sm'] > .switch-thumb {
+  width: var(--switch-thumb-size-sm);
+  height: var(--switch-thumb-size-sm);
+}
+
+/* A disabled thumb takes the muted mark color the recipe sets, so it stays visible on the muted track. */
+.switch[data-disabled] > .switch-thumb {
+  background-color: currentColor;
+}
+
+/* translate is physical: the thumb starts at the inline start, so it travels toward the inline end (negative X in RTL). */
+.switch > .switch-thumb[data-checked] {
+  translate: calc((100% - var(--switch-thumb-inset)) * var(--switch-thumb-direction)) 0;
+}
+
+.switch > .switch-thumb[data-unchecked] {
+  translate: 0 0;
+}

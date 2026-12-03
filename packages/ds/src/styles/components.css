@@ -11,7 +11,7 @@
  *   floating   how far a floating panel slides in from its anchor
  *   tab        the underline that marks the selected tab, and the active trigger's paint
  *   attachment the width of a vertical attachment
- *   checkbox, radio, switch thumb, avatar blend: paint that differs between light and dark
+ *   choice control surface, switch thumb, avatar blend: paint that differs between light and dark
  * Where a part is the same size as a step of the control icon, space, or border scale, it reads that step.
  * The rest keep their own value: no step matches, or reading one would tie the part to the wrong scale.
  * Primer defines no size for these parts (only colors).
@@ -37,18 +37,18 @@
   --switch-thumb-checked-background: var(--base-bg);
   --switch-thumb-unchecked-background: var(--base-bg);
 
+  /* Choice controls: the rest fill of the box, read by choice-control.css */
+  --choice-control-surface: transparent;
+
   /* Radio: the box and the dot inside a selected radio */
   --radio-size: 1rem;
   --radio-dot-size: calc(var(--radio-size) / 2); /* half the radio box, 8 */
   --radio-radius: var(--radius-round);
   --radio-indicator-radius: var(--radius-round);
-  --radio-background: transparent;
 
   /* Checkbox: box size and corner radius */
   --checkbox-size: 1.25rem;
   --checkbox-radius: var(--radius-xs);
-  --checkbox-background: transparent;
-  --checkbox-checked-disabled-background: var(--base-bg-disabled);
 
   /* Slider: track thickness, thumb size, and corner radii */
   --slider-thumb-size: 1rem;
@@ -125,12 +125,8 @@
   --switch-thumb-checked-background: var(--primary-strong-fg);
   --switch-thumb-unchecked-background: var(--variant-fg);
 
-  /* Radio */
-  --radio-background: var(--base-bg-muted);
-
-  /* Checkbox */
-  --checkbox-background: var(--base-bg-muted);
-  --checkbox-checked-disabled-background: var(--primary-strong-bg);
+  /* Choice controls */
+  --choice-control-surface: var(--base-bg-muted);
 
   /* Field */
   --field-bg-hover: var(--base-bg-secondary);

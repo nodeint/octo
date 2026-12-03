@@ -63,8 +63,8 @@ Read direction:
   never by copying a recipe or a variant set.
 - A recipe never reads another recipe's private tokens; it shares a token instead.
 - A component never overrides a recipe property. The `recipes` layer sits below `components`, so a component rule
-  would win over every recipe state. A component sets the recipe's input tokens instead: `--choice-control-border`,
-  `--choice-control-border-invalid` and `--choice-control-border-disabled` for `choice-control.css`,
+  would win over every recipe state. A component sets the recipe's input tokens instead: `--choice-control-surface` and
+  `--choice-control-border` for `choice-control.css`,
   `--action-radius` and `--icon-size` for `action.css`. A component that sizes a glyph reads `--icon-size`
   with its own step as the fallback.
 

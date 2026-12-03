@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Move `Switch` into the design system; it is still exported from `@workspace/ui`. Its stylesheet is imported by
+  `@workspace/ds/styles.css`, so `ui` no longer imports it. The story moves to `storybook-ds`.
+- Move `Checkbox` into the design system; it is still exported from `@workspace/ui`. Its stylesheet is imported by
+  `@workspace/ds/styles.css`, so `ui` no longer imports it. The check mark is an inline SVG, so `ds` does not depend on
+  `Icon`. The story moves to `storybook-ds`.
 - Move `RadioGroup` and `RadioGroupItem` into the design system; both are still exported from `@workspace/ui`. Its
   stylesheet is imported by `@workspace/ds/styles.css`, so `ui` no longer imports it. The story moves to `storybook-ds`.
 - Move `Field` (with `FieldSet`, `FieldGroup`, `FieldLabel` and the rest) and `Label` into the design system; both are

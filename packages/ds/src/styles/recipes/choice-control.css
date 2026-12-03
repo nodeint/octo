@@ -1,18 +1,38 @@
 /*
- * Behavior shared by the choice controls (checkbox, radio-group item, switch): focus ring, invalid and
- * disabled paint, hit area. Each component adds `choice-control` beside its own class, so no selector here
- * names a specific control. Text fields live in field-control.css, buttons and toggles in action.css.
+ * Paint and behavior shared by the choice controls (checkbox, radio-group item, switch): the bordered box, the
+ * checked fill, focus ring, invalid and disabled paint, hit area. Each component adds `choice-control` beside its
+ * own class, so no selector here names a specific control. Text fields live in field-control.css, buttons and
+ * toggles in action.css.
  *
- * Border color is a recipe input: a component sets --choice-control-border (rest),
- * --choice-control-border-invalid and --choice-control-border-disabled on its own root and never writes
- * border-color, so the states below win.
+ * One palette for every control, by state (later rules win):
+ *   rest      --choice-control-surface fill, --base-border border
+ *   checked   --primary-strong-bg fill and border, --primary-strong-fg mark (also while indeterminate)
+ *   focus     focus border and ring
+ *   invalid   invalid border and ring; a checked control fills with --destructive-strong-bg
+ *   disabled  muted fill, border and mark, no opacity; a checked control keeps the primary hue at its disabled step
+ * The mark is `currentColor`: a component paints its glyph with it and never writes a color of its own.
+ *
+ * A component sets the input tokens on its own root and never writes a color property, so the states win:
+ * --choice-control-surface (rest fill) and --choice-control-border (rest border).
  */
 .choice-control {
-  border-color: var(--choice-control-border);
+  position: relative;
+  flex-shrink: 0;
+  border-width: var(--border-width-thin);
+  border-style: solid;
+  border-color: var(--choice-control-border, var(--base-border));
+  background-color: var(--choice-control-surface);
   outline: none;
-  transition-property: color, background-color, border-color, box-shadow, transform, translate, opacity;
+  transition-property: color, background-color, border-color, box-shadow;
   transition-duration: var(--default-transition-duration);
   transition-timing-function: var(--default-transition-timing-function);
+
+  /* Base UI drops `data-checked` while indeterminate, so both attributes mean a filled control. */
+  &:is([data-checked], [data-indeterminate]) {
+    border-color: var(--primary-strong-bg);
+    background-color: var(--primary-strong-bg);
+    color: var(--primary-strong-fg);
+  }
 
   &:focus-visible {
     border-color: var(--state-focus-border);
@@ -21,20 +41,29 @@
   }
 
   &[aria-invalid='true'] {
-    border-color: var(--choice-control-border-invalid, var(--state-invalid-border));
+    border-color: var(--state-invalid-border);
     box-shadow: var(--state-invalid-shadow);
+
+    /* A filled control turns destructive as a whole, so the error is read from the box and not only its rim. */
+    &:is([data-checked], [data-indeterminate]) {
+      border-color: var(--destructive-strong-bg);
+      background-color: var(--destructive-strong-bg);
+      color: var(--destructive-strong-fg);
+    }
   }
 
-  &:disabled {
+  /* Base UI renders these controls as a span, so `data-disabled` is what matches; `:disabled` covers a native one. */
+  &:is(:disabled, [data-disabled]) {
     pointer-events: none;
-    color: var(--variant-fg-muted);
-    border-color: var(--choice-control-border-disabled, var(--base-border-muted));
-  }
+    border-color: var(--base-border-muted);
+    background-color: var(--base-bg-disabled);
+    color: var(--base-fg-muted);
 
-  &[data-disabled] {
-    pointer-events: none;
-    border-color: var(--choice-control-border-disabled, var(--base-border-muted));
-    color: var(--variant-fg-muted);
+    &:is([data-checked], [data-indeterminate]) {
+      border-color: var(--primary-strong-bg-disabled);
+      background-color: var(--primary-strong-bg-disabled);
+      color: var(--primary-strong-fg-disabled);
+    }
   }
 
   /* Hit area grows past the box without changing its size. */
