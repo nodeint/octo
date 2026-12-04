@@ -46,7 +46,7 @@
 
 /* Panel surface: the Panel's Box paint colors it. Placement comes from modal-centered or modal-side. */
 .modal-content {
-  box-shadow: var(--modal-shadow, 0 0 0 var(--border-width-thin) var(--base-border));
+  box-shadow: var(--modal-shadow, var(--elevation-overlay));
   outline: none;
 }
 
@@ -224,12 +224,12 @@
 
   &[data-side='top'] {
     --modal-side-offscreen-y: -100%;
-    border-bottom: var(--border-width-thin) solid var(--base-border);
+    border-bottom: var(--border-width-surface) solid var(--base-border);
   }
 
   &[data-side='bottom'] {
     --modal-side-offscreen-y: 100%;
-    border-top: var(--border-width-thin) solid var(--base-border);
+    border-top: var(--border-width-surface) solid var(--base-border);
   }
 
   &[data-side='left'],
@@ -240,12 +240,12 @@
 
   &[data-side='left'] {
     --modal-side-offscreen-x: -100%;
-    border-right: var(--border-width-thin) solid var(--base-border);
+    border-right: var(--border-width-surface) solid var(--base-border);
   }
 
   &[data-side='right'] {
     --modal-side-offscreen-x: 100%;
-    border-left: var(--border-width-thin) solid var(--base-border);
+    border-left: var(--border-width-surface) solid var(--base-border);
   }
 
   @media (min-width: 40rem) {

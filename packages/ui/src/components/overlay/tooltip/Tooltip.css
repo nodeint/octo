@@ -12,6 +12,7 @@
   box-shadow: none;
   font-size: var(--role-body-sm-size);
   line-height: var(--role-body-sm-leading);
+  letter-spacing: var(--role-body-sm-tracking);
   font-weight: var(--role-body-sm-weight);
   color: var(--base-bg);
 }

@@ -4,6 +4,7 @@
   overflow: hidden;
   font-size: var(--role-body-size);
   line-height: var(--role-body-leading);
+  letter-spacing: var(--role-body-tracking);
   font-weight: var(--role-body-weight);
 }
 
@@ -20,5 +21,6 @@
   flex-direction: column;
   font-size: var(--role-body-size);
   line-height: var(--role-body-leading);
+  letter-spacing: var(--role-body-tracking);
 }
 

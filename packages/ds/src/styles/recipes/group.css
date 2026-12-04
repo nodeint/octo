@@ -11,13 +11,14 @@
  * var(--group-action-height, var(--action-height)), so it never names a group, and outside a group
  * it falls back to its own data-action-size or data-field-size. The group wins: tokens inherit, so the
  * child's own size attribute cannot override them.
- *   --group-action-*   buttons and toggles: height, px, gap, icon, radius, font-size, leading (a raw --text-* step)
+ *   --group-action-*   buttons and toggles: height, px, gap, icon, radius. Type is not handed down: an action keeps the
+ *                      font of its own size (--action-font-size in button.css), so it follows the type roles
  *   --group-field-*    inputs, select triggers, comboboxes: height, px, gap, radius
  *   --group-gap        the space between a group's direct items; a group reads it for its own `gap`. button-group sets it to 0 (its items join)
  *   --group-radius      the group's own corner when it paints a box (input-group, toolbar)
  *   --group-item-*     the step an action takes when it sits inside a group's own border (input-group addon, toolbar):
  *                      one step below the group, xs stays xs. height, px, gap, icon, radius. Such a group aliases these
- *                      to --group-action-* on its root (font-size and leading included), so it never copies the set.
+ *                      to --group-action-* on its root, so it never copies the set.
  * The steps and their raw values live in layout/index.css, as in the size sets in button.css and field-control.css.
  */
 .group {
@@ -42,8 +43,6 @@
     --group-item-gap: var(--control-gap-xs);
     --group-item-icon: var(--icon-xs);
     --group-item-radius: var(--radius-action-xs);
-    --group-item-font-size: var(--text-xs);
-    --group-item-leading: var(--text-xs--line-height);
   }
 
   &[data-group-size='sm'] {
@@ -64,8 +63,6 @@
     --group-item-gap: var(--control-gap-xs);
     --group-item-icon: var(--icon-xs);
     --group-item-radius: var(--radius-action-xs);
-    --group-item-font-size: var(--text-xs);
-    --group-item-leading: var(--text-xs--line-height);
   }
 
   &[data-group-size='md'] {
@@ -86,8 +83,6 @@
     --group-item-gap: var(--control-gap-sm);
     --group-item-icon: var(--icon-sm);
     --group-item-radius: var(--radius-action-sm);
-    --group-item-font-size: var(--text-sm);
-    --group-item-leading: var(--text-sm--line-height);
   }
 
   &[data-group-size='lg'] {
@@ -110,8 +105,6 @@
     --group-item-gap: var(--control-gap-md);
     --group-item-icon: var(--icon-md);
     --group-item-radius: var(--radius-action-md);
-    --group-item-font-size: var(--text-base);
-    --group-item-leading: var(--text-base--line-height);
   }
 
   /*

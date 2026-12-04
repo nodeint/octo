@@ -29,8 +29,9 @@
   border-radius: var(--radius-surface-md);
   font-size: var(--role-body-size);
   line-height: var(--role-body-leading);
+  letter-spacing: var(--role-body-tracking);
   font-weight: var(--role-body-weight);
-  box-shadow: 0 0 0 var(--border-width-thin) var(--base-border);
+  box-shadow: var(--bubble-edge);
 }
 
 .bubble-content:is(button, a) {
@@ -74,7 +75,7 @@
 .bubble[data-variant='outline'] > .bubble-content {
   background-color: var(--card);
   color: var(--variant-fg);
-  box-shadow: 0 0 0 var(--border-width-thin) var(--base-border);
+  box-shadow: var(--bubble-edge);
 }
 
 .bubble[data-variant='ghost'] > .bubble-content {

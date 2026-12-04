@@ -37,7 +37,7 @@
 .slider-thumb {
   width: var(--slider-thumb-size);
   height: var(--slider-thumb-size);
-  border-width: var(--border-width-thin);
+  border-width: var(--border-width-field);
   border-style: solid;
   border-color: var(--primary-border);
   outline: none;

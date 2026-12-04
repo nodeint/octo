@@ -66,9 +66,29 @@
 }
 
 /**
+ * Type knobs: the few values a theme or appearance sets once instead of one role at a time.
+ *   --weight-heading   titles (title-lg, title-md, title-sm)
+ *   --weight-label     labels and the text on a control (label, label-sm, action, action-sm)
+ *   --tracking-*       letter spacing in em, so it follows the size: display, title (titles and subtitle),
+ *                      body (body, description, caption, field), label (label and action). Large type usually
+ *                      wants a negative value; small type a slightly positive one.
+ * A --role-*-tracking reads its group; a theme may still set a role alone.
+ */
+:root {
+  --weight-heading: 600;
+  --weight-label: 500;
+
+  --tracking-display: 0em;
+  --tracking-title: 0em;
+  --tracking-body: 0em;
+  --tracking-label: 0em;
+}
+
+/**
  * Text roles: the way text takes a full style (size, weight, leading, and family); the recipes above take only a size.
  * Text and the design-system components read them.
  * A theme overrides these --role-* variables to restyle every text of that role at once.
+ * Each role has size, weight, leading, tracking, and (titles, code) family.
  *   titles    display · title-lg · title-md · title-sm · subtitle   (heading family)
  *   body      body-lg · body · body-sm · label                     (color from data-paint)
  *   action    action · action-sm                                    (text on a control: badge, toggle)
@@ -81,56 +101,72 @@
   --role-display-size: 2.5rem; /* primer: --text-display-size */
   --role-display-weight: 500; /* primer: --text-display-weight */
   --role-display-leading: 1.375; /* primer: --text-display-lineHeight */
+  --role-display-tracking: var(--tracking-display);
   --role-display-family: var(--font-heading);
   --role-title-lg-size: 2rem; /* primer: --text-title-size-large */
-  --role-title-lg-weight: 600; /* primer: --text-title-weight-large */
+  --role-title-lg-weight: var(--weight-heading); /* primer: --text-title-weight-large */
   --role-title-lg-leading: 1.5; /* primer: --text-title-lineHeight-large */
+  --role-title-lg-tracking: var(--tracking-title);
   --role-title-lg-family: var(--font-heading);
   --role-title-md-size: 1.25rem; /* primer: --text-title-size-medium */
-  --role-title-md-weight: 600; /* primer: --text-title-weight-medium */
+  --role-title-md-weight: var(--weight-heading); /* primer: --text-title-weight-medium */
   --role-title-md-leading: 1.625; /* primer: --text-title-lineHeight-medium */
+  --role-title-md-tracking: var(--tracking-title);
   --role-title-md-family: var(--font-heading);
   --role-title-sm-size: 1rem; /* primer: --text-title-size-small */
-  --role-title-sm-weight: 600; /* primer: --text-title-weight-small */
+  --role-title-sm-weight: var(--weight-heading); /* primer: --text-title-weight-small */
   --role-title-sm-leading: 1.5; /* primer: --text-title-lineHeight-small */
+  --role-title-sm-tracking: var(--tracking-title);
   --role-title-sm-family: var(--font-heading);
   --role-subtitle-size: 1.25rem; /* primer: --text-subtitle-size */
   --role-subtitle-weight: 400; /* primer: --text-subtitle-weight */
   --role-subtitle-leading: 1.625; /* primer: --text-subtitle-lineHeight */
+  --role-subtitle-tracking: var(--tracking-title);
   --role-subtitle-family: var(--font-heading);
   --role-body-lg-size: 1rem; /* primer: --base-text-size-md */
   --role-body-lg-weight: 400;
   --role-body-lg-leading: 1.5; /* primer: --text-body-lineHeight-large */
+  --role-body-lg-tracking: var(--tracking-body);
   --role-body-size: 0.875rem; /* primer: --base-text-size-sm */
   --role-body-weight: 400;
   --role-body-leading: 1.5; /* primer: --text-body-lineHeight-medium */
+  --role-body-tracking: var(--tracking-body);
   --role-label-size: 0.875rem; /* primer: --base-text-size-sm */
-  --role-label-weight: 500;
+  --role-label-weight: var(--weight-label);
   --role-label-leading: 1.5;
+  --role-label-tracking: var(--tracking-label);
   --role-label-sm-size: 0.75rem; /* primer: --base-text-size-xs */
-  --role-label-sm-weight: 500;
+  --role-label-sm-weight: var(--weight-label);
   --role-label-sm-leading: 1.5;
+  --role-label-sm-tracking: var(--tracking-label);
   --role-description-size: 0.875rem; /* primer: --base-text-size-sm */
   --role-description-weight: 400;
   --role-description-leading: 1.5; /* primer: --text-body-lineHeight-medium */
+  --role-description-tracking: var(--tracking-body);
   --role-caption-size: 0.75rem; /* primer: --text-caption-size */
   --role-caption-weight: 400; /* primer: --text-caption-weight */
   --role-caption-leading: 1.25; /* primer: --text-caption-lineHeight */
+  --role-caption-tracking: var(--tracking-body);
   --role-body-sm-size: 0.75rem; /* primer: --base-text-size-xs */
   --role-body-sm-weight: 400;
   --role-body-sm-leading: 1.5;
+  --role-body-sm-tracking: var(--tracking-body);
   --role-action-size: 0.875rem; /* primer: --base-text-size-sm */
-  --role-action-weight: 500;
+  --role-action-weight: var(--weight-label);
   --role-action-leading: 1.5;
+  --role-action-tracking: var(--tracking-label);
   --role-action-sm-size: 0.75rem; /* primer: --base-text-size-xs */
-  --role-action-sm-weight: 500;
+  --role-action-sm-weight: var(--weight-label);
   --role-action-sm-leading: 1.5;
+  --role-action-sm-tracking: var(--tracking-label);
   --role-field-size: var(--role-body-size);
   --role-field-size-coarse: var(--role-body-lg-size);
   --role-field-weight: 400;
   --role-field-leading: 1.5;
+  --role-field-tracking: var(--tracking-body);
   --role-code-size: 0.75rem; /* primer: --base-text-size-xs */
   --role-code-weight: 400;
   --role-code-leading: 1.5;
+  --role-code-tracking: 0em;
   --role-code-family: var(--font-mono);
 }

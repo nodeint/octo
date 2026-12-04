@@ -24,9 +24,11 @@
   --header-title-size: var(--role-title-sm-size);
   --header-title-leading: var(--role-title-sm-leading);
   --header-title-weight: var(--role-title-sm-weight);
+  --header-title-tracking: var(--role-title-sm-tracking);
   --header-description-size: var(--role-description-size);
   --header-description-leading: var(--role-description-leading);
   --header-description-weight: var(--role-description-weight);
+  --header-description-tracking: var(--role-description-tracking);
   --header-description-type-color: var(--variant-fg-subtle);
   --header-description-lines: 2;
 
@@ -41,9 +43,11 @@
     --header-title-size: var(--role-title-md-size);
     --header-title-leading: var(--role-title-md-leading);
     --header-title-weight: var(--role-title-md-weight);
+    --header-title-tracking: var(--role-title-md-tracking);
     --header-description-size: var(--role-body-lg-size);
     --header-description-leading: var(--role-body-lg-leading);
     --header-description-weight: var(--role-body-lg-weight);
+    --header-description-tracking: var(--role-body-lg-tracking);
   }
 
   &[data-header-size='sm'] {
@@ -52,6 +56,7 @@
     --header-title-size: var(--role-label-size);
     --header-title-leading: var(--role-label-leading);
     --header-title-weight: var(--role-label-weight);
+    --header-title-tracking: var(--role-label-tracking);
     --header-description-lines: 3;
   }
 
@@ -108,6 +113,7 @@
   font-family: var(--header-title-family, inherit);
   font-size: var(--header-title-size, var(--role-label-size));
   line-height: var(--header-title-leading, var(--role-label-leading));
+  letter-spacing: var(--header-title-tracking, var(--role-label-tracking));
   font-weight: var(--header-title-weight, var(--role-label-weight));
 }
 
@@ -119,6 +125,7 @@
   text-align: inherit;
   font-size: var(--header-description-size, var(--role-description-size));
   line-height: var(--header-description-leading, var(--role-description-leading));
+  letter-spacing: var(--header-description-tracking, var(--role-description-tracking));
   font-weight: var(--header-description-weight, var(--role-description-weight));
   color: var(--header-description-color, var(--header-description-type-color, var(--variant-fg-subtle)));
 }

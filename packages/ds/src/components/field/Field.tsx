@@ -151,7 +151,7 @@ function FieldChoiceCard({
       render={<label />}
       p="sm"
       bordered
-      radius="md"
+      radius="sm"
       width="full"
       data-slot="field-choice-card"
       className={cn('field-choice-card', className)}

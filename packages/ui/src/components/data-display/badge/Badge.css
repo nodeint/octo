@@ -6,10 +6,10 @@
 .badge {
   --chip-bg: var(--variant-bg);
   --chip-fg: var(--variant-fg);
-  --chip-border: var(--border-width-thin);
+  --chip-border: var(--border-width-action);
   flex-shrink: 0;
   overflow: hidden;
-  border: var(--border-width-thin) solid var(--variant-border, transparent);
+  border: var(--border-width-action) solid var(--variant-border, transparent);
   outline: none;
   transition-property: color, background-color, border-color, box-shadow, transform, opacity;
   transition-duration: var(--default-transition-duration);

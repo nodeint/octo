@@ -62,7 +62,7 @@ const meta = {
     bordered: { control: 'select', options: [undefined, true, 'top', 'right', 'bottom', 'left'] , description: 'Draws every edge, or one side.' },
     borderWidth: { control: 'inline-radio', options: [undefined, '0', 'thin', 'thick'] , description: 'The border width; applies only to `bordered`.' },
     borderType: { control: 'inline-radio', options: [undefined, 'solid', 'dashed', 'dotted'] , description: 'The border line style; applies only to `bordered`.' },
-    shadow: { control: 'inline-radio', options: [undefined, 'none', 'sm', 'md', 'lg'] , description: 'The elevation step.' },
+    shadow: { control: 'inline-radio', options: [undefined, 'none', 'resting', 'raised', 'floating', 'overlay'] , description: 'The elevation role.' },
     flex: {
       control: false,
       options: [undefined, 'grow', '1', '2', '3', '4'],
@@ -98,7 +98,7 @@ export const Demo: Story = {
     storyWidth: 'md',
     docs: { description: { story: 'A painted, bordered box, with controls for its paint, radius, shadow and padding.' } },
   },
-  args: { variant: 'outline', bordered: true, radius: 'md', shadow: 'sm', p: 'md' },
+  args: { variant: 'outline', bordered: true, radius: 'md', shadow: 'resting', p: 'md' },
   render: (args) => <Sample {...args} label="A box with paint, radius and shadow." />,
 };
 
@@ -251,13 +251,13 @@ export const Shadows: Story = {
     storyWidth: 'md',
     docs: {
       description: {
-        story: '`shadow` sets the elevation step, and `none` clears an elevation inherited from a parent.',
+        story: '`shadow` sets the elevation role, and `none` clears an elevation inherited from a parent.',
       },
     },
   },
   render: () => (
     <Stack gap="lg">
-      {(['none', 'sm', 'md', 'lg'] as const).map((shadow) => (
+      {(['none', 'resting', 'raised', 'floating', 'overlay'] as const).map((shadow) => (
         <Sample key={shadow} shadow={shadow} radius="md" label={`shadow="${shadow}"`} />
       ))}
     </Stack>
@@ -489,7 +489,7 @@ export const Composition: Story = {
     },
   },
   render: () => (
-    <Box bordered radius="md" shadow="md" p="lg" style={{ overflow: 'hidden' }}>
+    <Box bordered radius="md" shadow="raised" p="lg" style={{ overflow: 'hidden' }}>
       <Stack>
         <Box bleed="top" variant="secondary" px="inset" py="sm">
           <strong>Panel title</strong>

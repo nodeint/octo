@@ -15,7 +15,7 @@
   --variant-fg-disabled: var(--tone-fg-muted);
 
   --variant-ring: var(--tone-fg);
-  --variant-shadow-focus: 0 0 0 var(--focus-width) color-mix(in oklab, var(--variant-ring) var(--state-halo-strength), transparent);
+  --variant-shadow-focus: 0 0 0 var(--ring-focus-width) color-mix(in oklab, var(--variant-ring) var(--ring-focus-strength), transparent);
   --variant-shadow-invalid: var(--state-invalid-shadow);
 }
 

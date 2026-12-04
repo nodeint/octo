@@ -18,7 +18,7 @@ type BoxBorderType = 'solid' | 'dashed' | 'dotted';
  * Without it the box draws no border, except a preset that carries one (`variant="outline"`).
  */
 type BoxBordered = boolean | BoxBorderSide;
-type BoxShadow = 'none' | 'sm' | 'md' | 'lg';
+type BoxShadow = 'none' | 'resting' | 'raised' | 'floating' | 'overlay';
 /** A step of the gap scale; `0` removes the gap. */
 type BoxGap = 0 | '0' | 'xxs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl';
 
@@ -85,7 +85,7 @@ type BoxBaseProps<Element extends React.ElementType = 'div'> = useRender.Compone
   /** The block end, inline end corner. Wins over a side and `radius`. */
   radiusBottomEnd?: BoxRadius;
   /** The background token. Also sets `--surface` for descendants. */
-  /** The elevation step; `none` clears an inherited elevation. */
+  /** The elevation role; `none` clears an inherited elevation. */
   shadow?: BoxShadow;
   /** The flex item sizing of the box inside a flex container. */
   flex?: FlexItem;

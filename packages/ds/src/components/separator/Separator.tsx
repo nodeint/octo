@@ -2,7 +2,7 @@ import { Separator as SeparatorPrimitive } from '@base-ui/react/separator';
 
 import { cn } from '../../lib/utils';
 
-/** `thin` is `--border-width-thin`, `thick` is `--border-width-thick`. */
+/** `thin` is `--border-width-surface`, `thick` is twice that. */
 type SeparatorThickness = 'thin' | 'thick';
 
 type SeparatorLineStyle = 'solid' | 'dashed' | 'dotted';

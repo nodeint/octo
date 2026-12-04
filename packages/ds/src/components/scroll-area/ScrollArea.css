@@ -79,13 +79,13 @@
 .scroll-area-scrollbar[data-orientation='horizontal'] {
   height: var(--scrollbar-size);
   flex-direction: column;
-  border-top: var(--border-width-thin) solid transparent;
+  border-top: var(--border-width-surface) solid transparent;
 }
 
 .scroll-area-scrollbar[data-orientation='vertical'] {
   width: var(--scrollbar-size);
   height: 100%;
-  border-left: var(--border-width-thin) solid transparent;
+  border-left: var(--border-width-surface) solid transparent;
 }
 
 .scroll-area-thumb {

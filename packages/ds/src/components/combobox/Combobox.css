@@ -33,6 +33,7 @@
   text-align: center;
   font-size: var(--role-description-size);
   line-height: var(--role-description-leading);
+  letter-spacing: var(--role-description-tracking);
   color: var(--variant-fg-subtle);
 }
 
@@ -54,6 +55,7 @@
   gap: var(--group-field-gap);
   font-size: var(--role-body-size);
   line-height: var(--role-body-leading);
+  letter-spacing: var(--role-body-tracking);
 }
 
 .combobox-chips:has([data-slot='combobox-chip']) {
@@ -91,6 +93,7 @@
   color: inherit;
   font-size: var(--role-field-size);
   line-height: var(--role-field-leading);
+  letter-spacing: var(--role-field-tracking);
   font-weight: var(--role-field-weight);
   outline: none;
 

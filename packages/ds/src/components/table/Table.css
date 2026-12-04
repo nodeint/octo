@@ -9,11 +9,12 @@
   caption-side: bottom;
   font-size: var(--role-body-size);
   line-height: var(--role-body-leading);
+  letter-spacing: var(--role-body-tracking);
   font-weight: var(--role-body-weight);
 }
 
 .table-header tr {
-  border-bottom: var(--border-width-thin) solid var(--base-border);
+  border-bottom: var(--border-width-surface) solid var(--base-border);
 }
 
 .table-body tr:last-child {
@@ -21,10 +22,11 @@
 }
 
 .table-footer {
-  border-top: var(--border-width-thin) solid var(--base-border);
+  border-top: var(--border-width-surface) solid var(--base-border);
   background-color: var(--base-bg-secondary);
   font-size: var(--role-label-size);
   line-height: var(--role-label-leading);
+  letter-spacing: var(--role-label-tracking);
   font-weight: var(--role-label-weight);
 }
 
@@ -33,7 +35,7 @@
 }
 
 .table-row {
-  border-bottom: var(--border-width-thin) solid var(--base-border);
+  border-bottom: var(--border-width-surface) solid var(--base-border);
   transition-property: color, background-color;
   transition-duration: var(--motion-duration-fast);
   transition-timing-function: var(--default-transition-timing-function);
@@ -55,6 +57,7 @@
   vertical-align: middle;
   font-size: var(--role-label-size);
   line-height: var(--role-label-leading);
+  letter-spacing: var(--role-label-tracking);
   font-weight: var(--role-label-weight);
   white-space: nowrap;
   color: var(--variant-fg);
@@ -75,6 +78,7 @@
   margin-block-start: var(--space-md);
   font-size: var(--role-description-size);
   line-height: var(--role-description-leading);
+  letter-spacing: var(--role-description-tracking);
   font-weight: var(--role-description-weight);
   color: var(--variant-fg-subtle);
 }

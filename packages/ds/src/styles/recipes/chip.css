@@ -20,6 +20,7 @@
   color: var(--chip-fg, var(--variant-fg-muted));
   font-size: var(--role-label-sm-size);
   line-height: var(--role-label-sm-leading);
+  letter-spacing: var(--role-label-sm-tracking);
   font-weight: var(--role-label-sm-weight);
   white-space: nowrap;
 
@@ -31,6 +32,7 @@
 
     font-size: var(--role-body-sm-size);
     line-height: var(--role-body-sm-leading);
+    letter-spacing: var(--role-body-sm-tracking);
     font-weight: var(--role-body-sm-weight);
   }
 
@@ -39,6 +41,7 @@
   &[data-size='lg'] {
     font-size: var(--role-body-size);
     line-height: var(--role-body-leading);
+    letter-spacing: var(--role-body-tracking);
     font-weight: var(--role-body-weight);
   }
 

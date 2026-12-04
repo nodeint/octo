@@ -7,7 +7,7 @@
   padding: var(--stack-inset);
   text-align: center;
   text-wrap: balance;
-  border: var(--border-width-thin) dashed var(--base-border);
+  border: var(--border-width-surface) dashed var(--base-border);
   border-radius: var(--stack-radius);
 }
 
@@ -32,5 +32,6 @@
   min-width: 0;
   font-size: var(--role-body-size);
   line-height: var(--role-body-leading);
+  letter-spacing: var(--role-body-tracking);
   text-wrap: balance;
 }

@@ -145,7 +145,7 @@
 }
 
 .list-item {
-  --row-border-width: var(--border-width-thin);
+  --row-border-width: var(--border-width-surface);
   --row-lead-gap: var(--space-md);
   display: flex;
   flex-wrap: wrap;
@@ -159,6 +159,7 @@
   text-align: start;
   font-size: var(--row-font-size, var(--role-body-size));
   line-height: var(--row-font-leading, var(--role-body-leading));
+  letter-spacing: var(--row-font-tracking, var(--role-body-tracking));
   font-weight: var(--role-body-weight);
   outline: none;
   transition-property: color, background-color, border-color, box-shadow;
@@ -306,6 +307,7 @@
   font-family: var(--row-title-family, inherit);
   font-size: var(--row-title-size, var(--role-label-size));
   line-height: var(--row-title-leading, var(--role-label-leading));
+  letter-spacing: var(--row-title-tracking, var(--role-label-tracking));
   font-weight: var(--row-title-weight, var(--role-label-weight));
   text-underline-offset: 4px;
 }
@@ -326,6 +328,7 @@
   text-align: inherit;
   font-size: var(--row-description-size, var(--role-description-size));
   line-height: var(--row-description-leading, var(--role-description-leading));
+  letter-spacing: var(--row-description-tracking, var(--role-description-tracking));
   font-weight: var(--row-description-weight, var(--role-description-weight));
   color: var(--row-description-color, var(--row-description-type-color, var(--variant-fg-muted)));
 }
@@ -338,6 +341,7 @@
   text-align: start;
   font-size: var(--role-caption-size);
   line-height: var(--role-caption-leading);
+  letter-spacing: var(--role-caption-tracking);
   font-weight: var(--role-caption-weight);
   color: var(--row-meta-color, var(--variant-fg-subtle));
 }

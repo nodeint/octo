@@ -1,27 +1,30 @@
 /*
- * Interaction state roles: the focus ring and the invalid ring colors. One source for every control, so a change
- * to the ring lands everywhere. Aliases only; the colors come from --ring (base.css) and --destructive-strong-bg (destructive.css).
+ * Interaction rings: the focus ring and the invalid ring. One source for every control, so a change to a ring lands
+ * everywhere. The colors come from --ring (base.css) and --destructive-strong-bg (destructive.css).
  *   state-focus-border, state-invalid-border     border color while focused or invalid
- *   state-halo-strength                          share of that color in the halo around the control
- *   state-focus-halo, state-invalid-halo         the halo color
- * The halo width is a layout token, so the box-shadow built from these (--state-focus-shadow,
- * --state-invalid-shadow) is declared in variants/.
+ *   ring-focus-width, ring-invalid-width         thickness of the ring drawn around the control
+ *   ring-focus-strength, ring-invalid-strength   share of the border color in the ring: a low share is a soft halo,
+ *                                                100% is a solid stroke
+ *   state-focus-halo, state-invalid-halo         the ring color
+ *   state-focus-shadow, state-invalid-shadow     the box-shadow built from these; a component reads only these
+ * An appearance rebinds the widths and strengths to give each layout its own ring.
  * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own --ring.
  */
 :root,
 .dark {
   --state-focus-border: var(--ring);
-  --state-halo-strength: 40%;
-  --state-focus-halo: color-mix(in oklab, var(--state-focus-border) var(--state-halo-strength), transparent);
   --state-invalid-border: var(--destructive-border);
-  --state-invalid-halo: color-mix(in oklab, var(--state-invalid-border) var(--state-halo-strength), transparent);
-}
 
-/* The halo shapes behind the state-* colors (state.css); the width is a layout token, so they live here. */
-:root,
-.dark {
-  --focus-width: 0.1875rem;
-  --focus-offset: -0.1875rem;
-  --state-focus-shadow: 0 0 0 var(--focus-width) var(--state-focus-halo);
-  --state-invalid-shadow: 0 0 0 var(--focus-width) var(--state-invalid-halo);
+  --ring-focus-width: 0.1875rem;
+  --ring-focus-strength: 40%;
+  --ring-invalid-width: 0.1875rem;
+  --ring-invalid-strength: 40%;
+
+  --state-focus-halo: color-mix(in oklab, var(--state-focus-border) var(--ring-focus-strength), transparent);
+  --state-invalid-halo: color-mix(in oklab, var(--state-invalid-border) var(--ring-invalid-strength), transparent);
+
+  /* The transparent outline that components draw beside the ring keeps it visible in forced-colors mode. */
+  --focus-width: var(--ring-focus-width);
+  --state-focus-shadow: 0 0 0 var(--ring-focus-width) var(--state-focus-halo);
+  --state-invalid-shadow: 0 0 0 var(--ring-invalid-width) var(--state-invalid-halo);
 }

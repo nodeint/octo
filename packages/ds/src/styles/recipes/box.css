@@ -364,11 +364,11 @@
   }
 
   &[data-box-border-width='thin'] {
-    --box-border-width: var(--border-width-thin);
+    --box-border-width: var(--border-width-surface);
   }
 
   &[data-box-border-width='thick'] {
-    --box-border-width: var(--border-width-thick);
+    --box-border-width: calc(var(--border-width-surface) * 2);
   }
 }
 
@@ -401,23 +401,23 @@
   }
 
   &[data-box-bordered='all'] {
-    border-width: var(--box-border-width, var(--border-width-thin));
+    border-width: var(--box-border-width, var(--border-width-surface));
   }
 
   &[data-box-bordered='top'] {
-    border-top-width: var(--box-border-width, var(--border-width-thin));
+    border-top-width: var(--box-border-width, var(--border-width-surface));
   }
 
   &[data-box-bordered='right'] {
-    border-right-width: var(--box-border-width, var(--border-width-thin));
+    border-right-width: var(--box-border-width, var(--border-width-surface));
   }
 
   &[data-box-bordered='bottom'] {
-    border-bottom-width: var(--box-border-width, var(--border-width-thin));
+    border-bottom-width: var(--box-border-width, var(--border-width-surface));
   }
 
   &[data-box-bordered='left'] {
-    border-left-width: var(--box-border-width, var(--border-width-thin));
+    border-left-width: var(--box-border-width, var(--border-width-surface));
   }
 }
 
@@ -427,16 +427,20 @@
     --box-elevation: 0 0 #0000;
   }
 
-  &[data-box-shadow='sm'] {
-    --box-elevation: var(--shadow-sm);
+  &[data-box-shadow='resting'] {
+    --box-elevation: var(--elevation-resting);
   }
 
-  &[data-box-shadow='md'] {
-    --box-elevation: var(--shadow-md);
+  &[data-box-shadow='raised'] {
+    --box-elevation: var(--elevation-raised);
   }
 
-  &[data-box-shadow='lg'] {
-    --box-elevation: var(--shadow-lg);
+  &[data-box-shadow='floating'] {
+    --box-elevation: var(--elevation-floating);
+  }
+
+  &[data-box-shadow='overlay'] {
+    --box-elevation: var(--elevation-overlay);
   }
 }
 

@@ -53,6 +53,7 @@
   font-family: var(--role-title-md-family);
   font-size: var(--role-title-md-size);
   line-height: var(--role-title-md-leading);
+  letter-spacing: var(--role-title-md-tracking);
   font-weight: var(--role-title-md-weight);
 }
 
@@ -60,11 +61,13 @@
   font-family: var(--role-title-sm-family);
   font-size: var(--role-title-sm-size);
   line-height: var(--role-title-sm-leading);
+  letter-spacing: var(--role-title-sm-tracking);
   font-weight: var(--role-title-sm-weight);
 }
 
 .editable-text[data-variant='body'] .editable-text-input {
   font-size: var(--role-body-size);
   line-height: var(--role-body-leading);
+  letter-spacing: var(--role-body-tracking);
   font-weight: var(--role-body-weight);
 }

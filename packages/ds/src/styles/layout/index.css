@@ -57,9 +57,10 @@
   --box-h-4xl: 60rem;
 
   /*
-   * Radius: surface holds the steps; field and action derive from it. Components read a set.
-   * surface: cards, panes, menus, dialogs. field: inputs. action: buttons.
-   * pill: half the control height. block: multi-line field or stack of actions.
+   * Radius: three sets, each with its own values, so an appearance can shape them apart.
+   * surface: cards, panes, menus, dialogs, list rows, media. field: single-line inputs. action: buttons, links, tabs.
+   * pill: half the control height. block: a multi-line field or a stack of actions.
+   * Components read a set, never a raw value.
    */
   --radius-round: 9999px;
 
@@ -73,17 +74,17 @@
   --radius-surface-md: 0.75rem;
   --radius-surface-lg: 1rem;
 
-  --radius-field-xs: var(--radius-surface-xs);
-  --radius-field-sm: var(--radius-surface-sm);
-  --radius-field-md: var(--radius-surface-md);
-  --radius-field-lg: var(--radius-surface-lg);
-  --radius-field-block: var(--radius-surface-lg);
+  --radius-field-xs: 0.575rem;
+  --radius-field-sm: 0.625rem;
+  --radius-field-md: 0.75rem;
+  --radius-field-lg: 1rem;
+  --radius-field-block: 1rem;
 
-  --radius-action-xs: var(--radius-surface-xs);
-  --radius-action-sm: var(--radius-surface-sm);
-  --radius-action-md: var(--radius-surface-md);
-  --radius-action-lg: var(--radius-surface-lg);
-  --radius-action-block: var(--radius-surface-lg);
+  --radius-action-xs: 0.575rem;
+  --radius-action-sm: 0.625rem;
+  --radius-action-md: 0.75rem;
+  --radius-action-lg: 1rem;
+  --radius-action-block: 1rem;
 
   /* Space: raw steps. Read only by the gap and inset roles below. */
   --space-xxs: 0.125rem;
@@ -113,9 +114,15 @@
   --inset-lg: var(--space-lg);
   --inset-xl: var(--space-xl);
 
-  /* Border width. */
-  --border-width-thin: 0.0625rem;
-  --border-width-thick: 0.125rem;
+  /*
+   * Border width: three sets, as with radius, so an appearance can weigh them apart. Components read a set, never a step.
+   * surface: boxes, panes, list rows, tables, modal rules, separators. field: inputs, choice controls, sliders, toolbars.
+   * action: buttons, badges, tabs. A `calc(padding - border)` reads the same set as the border it offsets.
+   * A stronger line (Box `borderWidth="thick"`, a thick Separator) is twice its set.
+   */
+  --border-width-surface: 0.0625rem;
+  --border-width-field: 0.0625rem;
+  --border-width-action: 0.0625rem;
 
   /* Motion: durations and easings. Prefer these over raw duration-* and ease-*. */
   --motion-duration-fast: 100ms;

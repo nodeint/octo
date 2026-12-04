@@ -1,8 +1,4 @@
 /* Placement, slide and swipe come from modal-side in recipes/modal.css; the body type from panel.css; this file keeps the drawer's own parts. */
-.drawer-content {
-  --modal-shadow: var(--shadow-lg);
-}
-
 .drawer-header {
   display: flex;
   flex-direction: column;

@@ -50,10 +50,11 @@
   gap: var(--space-sm);
   height: calc(100% - var(--tab-trigger-shrink));
   padding: var(--space-xxs) var(--space-sm);
-  border: var(--border-width-thin) solid transparent;
+  border: var(--border-width-action) solid transparent;
   border-radius: var(--radius-action-xs);
   font-size: var(--role-label-size);
   line-height: var(--role-label-leading);
+  letter-spacing: var(--role-label-tracking);
   font-weight: var(--role-label-weight);
   white-space: nowrap;
   color: var(--variant-fg-muted);
@@ -132,7 +133,7 @@
 
 /* The list owns data-variant and picks the trigger skin. */
 .tabs-list[data-variant='default'] .tabs-trigger[data-active] {
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--elevation-resting);
 }
 
 .tabs-list[data-variant='line'] .tabs-trigger,
@@ -162,6 +163,7 @@
   flex: 1 1 0%;
   font-size: var(--role-body-size);
   line-height: var(--role-body-leading);
+  letter-spacing: var(--role-body-tracking);
   font-weight: var(--role-body-weight);
   outline: none;
 }

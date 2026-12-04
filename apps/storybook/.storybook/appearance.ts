@@ -42,6 +42,12 @@ export const APPEARANCE_AXES = [
     dataset: 'appearanceGlass',
     options: [DEFAULT_OPTION, 'soft', 'strong', 'off'],
   },
+  {
+    key: 'layout',
+    label: 'Layout',
+    dataset: 'appearanceLayout',
+    options: [DEFAULT_OPTION, 'compact', 'sharp', 'airy', 'editorial', 'playful'],
+  },
 ] as const satisfies readonly AppearanceAxis[];
 
 export const INITIAL_APPEARANCE: Readonly<Record<string, string>> = {
@@ -50,4 +56,5 @@ export const INITIAL_APPEARANCE: Readonly<Record<string, string>> = {
   base: DEFAULT_OPTION,
   font: DEFAULT_OPTION,
   glass: DEFAULT_OPTION,
+  layout: DEFAULT_OPTION,
 };

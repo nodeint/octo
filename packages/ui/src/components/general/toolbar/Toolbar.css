@@ -33,7 +33,7 @@
   gap: var(--group-gap);
   width: fit-content;
   height: var(--group-height);
-  border: var(--border-width-thin) solid var(--group-border);
+  border: var(--border-width-field) solid var(--group-border);
   border-radius: var(--group-radius);
   background-color: var(--group-bg);
   color: var(--variant-fg);
@@ -92,6 +92,7 @@
   align-items: center;
   font-size: var(--role-description-size);
   line-height: var(--role-description-leading);
+  letter-spacing: var(--role-description-tracking);
   color: var(--variant-fg-subtle);
   text-underline-offset: 4px;
 
@@ -107,13 +108,13 @@
 
   /* Perpendicular to the toolbar axis; Base UI sets the orientation. It stretches across the rail, which has no inset. */
   &[data-orientation='vertical'] {
-    width: var(--border-width-thin);
+    width: var(--border-width-field);
     align-self: stretch;
   }
 
   &[data-orientation='horizontal'] {
     width: auto;
-    height: var(--border-width-thin);
+    height: var(--border-width-field);
     align-self: stretch;
   }
 }

@@ -13,7 +13,7 @@
   align-items: center;
   justify-content: center;
   background-clip: padding-box;
-  border-width: var(--border-width-thin);
+  border-width: var(--border-width-action);
   border-style: solid;
   white-space: nowrap;
   outline: none;
@@ -26,6 +26,7 @@
   outline-color: var(--variant-ring);
   font-size: var(--action-font-size, var(--role-action-size));
   line-height: var(--action-leading, var(--role-action-leading));
+  letter-spacing: var(--action-tracking, var(--role-action-tracking));
   font-weight: var(--action-font-weight, var(--role-action-weight));
 
   /* bordered: the border is always laid out (transparent) so size never changes; this only gives it the paint's color. */
@@ -38,7 +39,7 @@
   /* The row shape. A group's --group-action-* values resize it. */
   &[data-shape='default'][data-action-size] {
     height: var(--group-action-height, var(--action-height));
-    padding-inline: calc(var(--group-action-px, var(--action-px)) - var(--border-width-thin));
+    padding-inline: calc(var(--group-action-px, var(--action-px)) - var(--border-width-action));
     gap: var(--group-action-gap, var(--action-gap));
   }
 
@@ -149,6 +150,7 @@
     --action-radius: var(--radius-action-xs);
     --action-font-size: var(--role-action-sm-size);
     --action-leading: var(--role-action-sm-leading);
+    --action-tracking: var(--role-action-sm-tracking);
     --action-font-weight: var(--role-action-sm-weight);
   }
 
@@ -160,6 +162,7 @@
     --action-radius: var(--radius-action-sm);
     --action-font-size: var(--role-action-sm-size);
     --action-leading: var(--role-action-sm-leading);
+    --action-tracking: var(--role-action-sm-tracking);
     --action-font-weight: var(--role-action-sm-weight);
   }
 
@@ -171,6 +174,7 @@
     --action-radius: var(--radius-action-md);
     --action-font-size: var(--role-action-size);
     --action-leading: var(--role-action-leading);
+    --action-tracking: var(--role-action-tracking);
     --action-font-weight: var(--role-action-weight);
   }
 
@@ -182,6 +186,7 @@
     --action-radius: var(--radius-action-lg);
     --action-font-size: var(--role-action-size);
     --action-leading: var(--role-action-leading);
+    --action-tracking: var(--role-action-tracking);
     --action-font-weight: var(--role-action-weight);
   }
 }

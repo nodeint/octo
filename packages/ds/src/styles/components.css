@@ -15,8 +15,9 @@
  * Where a part is the same size as a step of the control icon, space, or border scale, it reads that step.
  * The rest keep their own value: no step matches, or reading one would tie the part to the wrong scale.
  * Primer defines no size for these parts (only colors).
- * Each part also owns its corner radius (--<part>-radius): a step of the radius scale, or --radius-round
- * (exact semicircle ends).
+ * Each part also owns its corner radius (--<part>-radius): a value of its own, or --radius-round (exact semicircle
+ * ends). A part's shadow and edge (--switch-thumb-shadow, --avatar-ring, --bubble-edge) are tokens too, so an
+ * appearance reshapes them without touching the component.
  */
 
 :root {
@@ -64,12 +65,16 @@
   --avatar-badge-radius: var(--radius-round);
   --avatar-count-radius: var(--radius-round);
   --avatar-blend-mode: darken;
+  --avatar-ring: 0 0 0 calc(var(--border-width-surface) * 2) var(--base-bg); /* the gap that cuts a badge or an overlapping avatar out of its neighbor */
 
   /* Scrollbar: thickness, edge inset, and thumb radius */
   --scrollbar-size: 0.625rem;
   --scrollbar-inset: 1px; /* gap between the thumb and the track edge */
   --scrollbar-thumb-radius: var(--radius-round);
   --scrollbar-thumb: var(--base-border);
+
+  /* Bubble: the edge of a bubble that has one */
+  --bubble-edge: 0 0 0 var(--border-width-surface) var(--base-border);
 
   /* Tooltip: its own padding (not a floating step) and the arrow */
   --tooltip-pad-y: var(--inset-xs);
@@ -85,7 +90,7 @@
   /* Tab: selected-tab underline and trigger shrink */
   --tab-indicator-thickness: var(--space-xxs); /* 2 */
   --tab-indicator-offset: -0.3125rem;
-  --tab-trigger-shrink: var(--border-width-thin); /* 1, the tab's own border */
+  --tab-trigger-shrink: var(--border-width-action); /* 1, the tab's own border */
   --tab-active-background: var(--base-bg);
   --tab-active-border-color: transparent;
   --tab-active-focus-border-color: var(--state-focus-border);
