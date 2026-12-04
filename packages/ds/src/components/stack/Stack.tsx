@@ -16,7 +16,7 @@ type StackProps<Element extends React.ElementType = 'div'> = BoxProps<Element> &
 };
 
 function StackRoot(
-  { className, gap = 'sm', orientation = 'vertical', align, wrap, ...props }: StackProps,
+  { className, gap = 'md', orientation = 'vertical', align, wrap, ...props }: StackProps,
 ): React.JSX.Element {
   return (
     <Box

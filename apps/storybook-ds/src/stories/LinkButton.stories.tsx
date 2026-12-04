@@ -129,7 +129,7 @@ export const Underlines: Story = {
     docs: { description: { story: '`none`, `hover` (default) and `always`.' } },
   },
   render: () => (
-    <Stack orientation="horizontal" gap="md">
+    <Stack orientation="horizontal" gap="lg">
       {UNDERLINES.map((underline) => (
         <LinkButton key={underline} href="#" underline={underline}>{underline}</LinkButton>
       ))}
@@ -277,7 +277,7 @@ export const NoFillNoBorder: Story = {
     docs: { description: { story: 'No state adds a background or a border, and the hover, active and focus parts of the check run only under Vitest because they need a real pointer.' } },
   },
   render: () => (
-    <Stack orientation="horizontal" gap="md">
+    <Stack orientation="horizontal" gap="lg">
       <LinkButton href="#" emphasis="ghost" tone="primary" onClick={(event) => event.preventDefault()}>Ghost</LinkButton>
       <LinkButton href="#" emphasis="ghost-subtle" tone="base" onClick={(event) => event.preventDefault()}>Subtle</LinkButton>
       <LinkButton href="#" emphasis="ghost" aria-disabled="true">Disabled</LinkButton>

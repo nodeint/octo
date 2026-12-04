@@ -57,7 +57,7 @@ export const Demo: Story = {
 
 export const Size: Story = {
   render: () => (
-    <Stack orientation="horizontal" gap="xl">
+    <Stack orientation="horizontal" gap="2xl">
       {['0.75rem', '1rem', '1.5rem', '2rem'].map((size) => (
         <Spinner key={size} style={{ width: size, height: size }} />
       ))}
@@ -68,7 +68,7 @@ export const Size: Story = {
 export const InButton: Story = {
   name: 'Button',
   render: () => (
-    <Stack gap="md">
+    <Stack gap="lg">
       <Button disabled>
         <Spinner />
         Loading...
@@ -88,7 +88,7 @@ export const InButton: Story = {
 export const InBadge: Story = {
   name: 'Badge',
   render: () => (
-    <Stack orientation="horizontal" gap="md">
+    <Stack orientation="horizontal" gap="lg">
       <Badge>
         <Spinner />
         Syncing

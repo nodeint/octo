@@ -84,7 +84,7 @@ export const Demo: Story = {
 export const Sizes: Story = {
   parameters: { docs: { description: { story: 'Every size step, smallest first.' } } },
   render: () => (
-    <Stack orientation="horizontal" gap="lg" align="end">
+    <Stack orientation="horizontal" gap="xl" align="end">
       {SIZES.map((size) => (
         <Captioned key={size} caption={size}>
           <Media size={size}>
@@ -99,7 +99,7 @@ export const Sizes: Story = {
 export const Variants: Story = {
   parameters: { docs: { description: { story: 'Every variant preset, captioned with its name.' } } },
   render: () => (
-    <Stack orientation="horizontal" gap="lg" wrap>
+    <Stack orientation="horizontal" gap="xl" wrap>
       {VARIANTS.map((variant) => (
         <Captioned key={variant} caption={variant}>
           <Media variant={variant}>
@@ -149,7 +149,7 @@ export const Fill: Story = {
     docs: { description: { story: '`size="fill"` is as wide as its container, as an icon mark and as an image.' } },
   },
   render: () => (
-    <Stack gap="lg">
+    <Stack gap="xl">
       <Media size="fill">
         <StarIcon />
       </Media>
@@ -163,11 +163,11 @@ export const Fill: Story = {
 export const BesideText: Story = {
   parameters: { docs: { description: { story: 'A small mark beside a label and a description.' } } },
   render: () => (
-    <Stack orientation="horizontal" gap="md">
+    <Stack orientation="horizontal" gap="lg">
       <Media>
         <StarIcon />
       </Media>
-      <Stack gap="xxs">
+      <Stack gap="xs">
         <Text variant="label">Database</Text>
         <Text variant="description">A small mark beside text.</Text>
       </Stack>

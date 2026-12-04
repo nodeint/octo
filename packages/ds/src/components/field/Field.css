@@ -93,10 +93,10 @@
 /* The rules on either side of the text share the row; with no text, the one rule fills it. Long text wraps before it takes the rules' place. */
 .field-separator > [data-slot='separator'] {
   flex: 1 1 0%;
-  min-width: var(--space-lg);
+  min-width: var(--surface-space-xl);
 }
 
 .field-error-list {
-  margin-inline-start: var(--space-lg);
+  margin-inline-start: var(--surface-space-xl);
   list-style: disc;
 }

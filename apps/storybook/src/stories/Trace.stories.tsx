@@ -176,7 +176,7 @@ export const OpenStateStory: Story = {
     const [open, setOpen] = React.useState(false);
 
     return (
-      <Stack gap="md" align="start">
+      <Stack gap="lg" align="start">
         <TraceCollapsible defaultOpen>
           <TraceCollapsibleTrigger>
             <TraceLine>

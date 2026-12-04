@@ -71,7 +71,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Demo: Story = {
   render: () => (
-    <Stack gap="md">
+    <Stack gap="lg">
       <AttachmentGroup>
         {IMAGES.map((image) => (
           <Attachment key={image.name} orientation="vertical">
@@ -143,7 +143,7 @@ export const Image: Story = {
 
 export const States: Story = {
   render: () => (
-    <Stack gap="sm">
+    <Stack gap="md">
       <Attachment state="idle">
         <Media>
           <Icon name="history" />
@@ -223,7 +223,7 @@ export const States: Story = {
 
 export const Sizes: Story = {
   render: () => (
-    <Stack gap="md">
+    <Stack gap="lg">
       <Attachment size="lg">
         <Media size="lg">
           <Icon name="file-text" />

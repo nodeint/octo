@@ -4,7 +4,7 @@
  *   menu-row        every interactive row (item, sub-trigger, checkbox and radio item)
  *   menu-item       plain item          menu-sub-trigger  submenu trigger
  *   menu-checkable  checkbox and radio item
- * `--menu-row-px` (default `--space-sm`) is the inline padding of a row and a label; a component sets it on its popup.
+ * `--menu-row-px` (default `--surface-space-md`) is the inline padding of a row and a label; a component sets it on its popup.
  * `--menu-row-radius` (default `--surface-radius-sm`) is the corner of a row; a component sets it on its popup.
  *   menu-label, menu-separator, menu-shortcut, menu-indicator, menu-group, menu-content, menu-sub-content, menu-chevron
  */
@@ -12,8 +12,8 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: var(--space-sm);
-  padding: var(--space-xs) var(--menu-row-px, var(--space-sm));
+  gap: var(--surface-space-md);
+  padding: var(--surface-space-sm) var(--menu-row-px, var(--surface-space-md));
   border-radius: var(--menu-row-radius, var(--surface-radius-sm));
   font-size: var(--role-body-size);
   line-height: var(--role-body-leading);
@@ -42,16 +42,16 @@
 }
 
 .menu-checkable {
-  padding-right: var(--space-2xl);
+  padding-right: var(--surface-space-3xl);
 }
 
 /* Rows with an `inset` flag line up under rows that carry an indicator or icon. */
 :is(.menu-row, .menu-label)[data-inset] {
-  padding-inline-start: calc(var(--space-lg) + var(--space-md));
+  padding-inline-start: calc(var(--surface-space-xl) + var(--surface-space-lg));
 }
 
 .menu-label {
-  padding: var(--space-xs) var(--menu-row-px, var(--space-sm));
+  padding: var(--surface-space-sm) var(--menu-row-px, var(--surface-space-md));
   font-size: var(--role-label-sm-size);
   line-height: var(--role-label-sm-leading);
   letter-spacing: var(--role-label-sm-tracking);
@@ -101,7 +101,7 @@
 .menu-indicator {
   pointer-events: none;
   position: absolute;
-  right: var(--space-sm);
+  right: var(--surface-space-md);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -109,7 +109,7 @@
 
 /* Row container inside a floating-content popup: the gap spaces rows. The popup owns the padding (--floating-inset), so the height cap leaves room for it. */
 .menu-content {
-  --menu-gap: var(--gap-xs);
+  --menu-gap: var(--surface-space-sm);
 
   display: flex;
   flex-direction: column;

@@ -9,8 +9,8 @@ import { SEMANTIC_TONES, SWATCH_TONES } from '../support/tones';
 const PADDING_PROPS = ['p', 'px', 'py', 'pt', 'pb', 'ps', 'pe', 'bleed'] as const;
 
 const RADII = ['0', 'xs', 'sm', 'md', 'lg'] as const;
-const PADDINGS = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
-const GAPS = ['xxs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl'] as const;
+const PADDINGS = ['sm', 'md', 'lg', 'xl', '2xl'] as const;
+const GAPS = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl'] as const;
 const SIZES = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl', 'full'] as const;
 const WIDTHS = SIZES;
 const HEIGHTS = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl'] as const;
@@ -28,13 +28,13 @@ const VARIANTS = [
 ] as const;
 
 /**
- * A labelled Box. It pads with `p="sm"` only when the caller sets no padding prop or `bleed`: an axis or side
+ * A labelled Box. It pads with `p="md"` only when the caller sets no padding prop or `bleed`: an axis or side
  * overrides `p` and resets `--inset`, so a default would change the caller's padding.
  */
 function Sample({ label, children, ...props }: BoxProps & { label?: string }): React.JSX.Element {
   const hasPadding = PADDING_PROPS.some((name) => props[name] !== undefined);
   return (
-    <Box {...(hasPadding ? {} : { p: 'sm' })} {...props}>
+    <Box {...(hasPadding ? {} : { p: 'md' })} {...props}>
       {children ?? <span>{label}</span>}
     </Box>
   );
@@ -98,7 +98,7 @@ export const Demo: Story = {
     storyWidth: 'md',
     docs: { description: { story: 'A painted, bordered box, with controls for its paint, radius, shadow and padding.' } },
   },
-  args: { variant: 'outline', bordered: true, radius: 'md', shadow: 'resting', p: 'md' },
+  args: { variant: 'outline', bordered: true, radius: 'md', shadow: 'resting', p: 'lg' },
   render: (args) => <Sample {...args} label="A box with paint, radius and shadow." />,
 };
 
@@ -126,9 +126,9 @@ export const ToneAndEmphasis: Story = {
     },
   },
   render: () => (
-    <Stack gap="xs">
+    <Stack gap="sm">
       {SEMANTIC_TONES.map((tone) => (
-        <Stack key={tone} orientation="horizontal" gap="xs">
+        <Stack key={tone} orientation="horizontal" gap="sm">
           {EMPHASES.map((emphasis) => (
             <Sample
               key={emphasis}
@@ -153,7 +153,7 @@ const SWATCH_GROUPS = Array.from({ length: Math.ceil(SWATCH_TONES.length / SWATC
 
 function SwatchRow({ tone }: { tone: (typeof SWATCH_TONES)[number] }): React.JSX.Element {
   return (
-    <Stack orientation="horizontal" gap="xs">
+    <Stack orientation="horizontal" gap="sm">
       {EMPHASES.map((emphasis) => (
         <Sample key={emphasis} tone={tone} emphasis={emphasis} radius="sm" style={{ flex: 1, fontSize: '0.5rem' }}>
           <span>{tone}<br />{emphasis}</span>
@@ -166,9 +166,9 @@ function SwatchRow({ tone }: { tone: (typeof SWATCH_TONES)[number] }): React.JSX
 export const SwatchTones: Story = {
   parameters: { docs: { description: { story: 'Every swatch tone takes every emphasis.' } } },
   render: () => (
-    <Stack orientation="horizontal" gap="lg" align="start">
+    <Stack orientation="horizontal" gap="xl" align="start">
       {SWATCH_GROUPS.map((group) => (
-        <Stack key={group.join()} gap="xs" style={{ width: '19rem' }}>
+        <Stack key={group.join()} gap="sm" style={{ width: '19rem' }}>
           {group.map((tone) => <SwatchRow key={tone} tone={tone} />)}
         </Stack>
       ))}
@@ -192,10 +192,10 @@ export const Radii: Story = {
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 17rem)', gap: '1.5rem' }}>
       {RADIUS_PROPS.map((prop) => (
-        <Stack key={prop} gap="xs">
-          <Stack orientation="horizontal" gap="xs" wrap>
+        <Stack key={prop} gap="sm">
+          <Stack orientation="horizontal" gap="sm" wrap>
             {RADIUS_STEPS.map((step) => (
-              <Box key={step} {...{ [prop]: step }} bordered p="sm" variant="secondary" style={{ minWidth: '2.5rem', textAlign: 'center' }}>
+              <Box key={step} {...{ [prop]: step }} bordered p="md" variant="secondary" style={{ minWidth: '2.5rem', textAlign: 'center' }}>
                 {step}
               </Box>
             ))}
@@ -203,11 +203,11 @@ export const Radii: Story = {
           <Text variant="caption">{prop}</Text>
         </Stack>
       ))}
-      <Stack gap="xs">
-        <Stack orientation="horizontal" gap="xs" wrap>
-          <Box radiusTopStart="lg" radiusBottomEnd="lg" bordered p="sm" variant="secondary">two corners</Box>
-          <Box radius="lg" radiusTopStart="0" bordered p="sm" variant="secondary">corner beats radius</Box>
-          <Box radiusTop="lg" radiusTopEnd="0" bordered p="sm" variant="secondary">corner beats side</Box>
+      <Stack gap="sm">
+        <Stack orientation="horizontal" gap="sm" wrap>
+          <Box radiusTopStart="lg" radiusBottomEnd="lg" bordered p="md" variant="secondary">two corners</Box>
+          <Box radius="lg" radiusTopStart="0" bordered p="md" variant="secondary">corner beats radius</Box>
+          <Box radiusTop="lg" radiusTopEnd="0" bordered p="md" variant="secondary">corner beats side</Box>
         </Stack>
         <Text variant="caption">combined props</Text>
       </Stack>
@@ -256,7 +256,7 @@ export const Shadows: Story = {
     },
   },
   render: () => (
-    <Stack gap="lg">
+    <Stack gap="xl">
       {(['none', 'resting', 'raised', 'floating', 'overlay'] as const).map((shadow) => (
         <Sample key={shadow} shadow={shadow} radius="md" label={`shadow="${shadow}"`} />
       ))}
@@ -264,7 +264,7 @@ export const Shadows: Story = {
   ),
 };
 
-const PADDING_STEPS = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
+const PADDING_STEPS = ['sm', 'md', 'lg', 'xl', '2xl'] as const;
 const SIDE_PADDING_PROPS = ['px', 'py', 'pt', 'pb', 'ps', 'pe'] as const;
 
 export const Paddings: Story = {
@@ -278,13 +278,13 @@ export const Paddings: Story = {
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 14rem)', gap: '1rem 1.5rem', alignItems: 'start' }}>
       <Captioned caption="p">
-        <Stack gap="xs">
+        <Stack gap="sm">
           {PADDING_STEPS.map((p) => <Sample key={p} p={p} bordered label={`p="${p}"`} />)}
         </Stack>
       </Captioned>
       {SIDE_PADDING_PROPS.map((prop) => (
         <Captioned key={prop} caption={`${prop}, other sides unpadded`}>
-          <Stack gap="xs">
+          <Stack gap="sm">
             {[...PADDING_STEPS, '0'].map((step) => (
               <Box key={step} {...{ [prop]: step }} bordered style={{ minHeight: '1.5rem' }}>
                 <span>{`${prop}="${step}"`}</span>
@@ -294,10 +294,10 @@ export const Paddings: Story = {
         </Captioned>
       ))}
       <Captioned caption="combined props">
-        <Stack gap="xs">
-          <Sample px="lg" py="xs" bordered label='px="lg" py="xs"' />
-          <Sample px="lg" ps="0" bordered label='px="lg" ps="0"' />
-          <Sample py="md" pb="0" bordered label='py="md" pb="0"' />
+        <Stack gap="sm">
+          <Sample px="xl" py="sm" bordered label='px="xl" py="sm"' />
+          <Sample px="xl" ps="0" bordered label='px="xl" ps="0"' />
+          <Sample py="lg" pb="0" bordered label='py="lg" pb="0"' />
         </Stack>
       </Captioned>
     </div>
@@ -327,7 +327,7 @@ export const Heights: Story = {
     },
   },
   render: () => (
-    <Stack gap="lg">
+    <Stack gap="xl">
       <Captioned caption="steps, shown at half size">
         <div style={{ zoom: 0.5, display: 'flex', alignItems: 'flex-end', gap: '1rem' }}>
           {HEIGHTS.map((height) => (
@@ -354,15 +354,15 @@ export const Gaps: Story = {
   },
   render: () => {
     const examples = [
-      { caption: 'plain: gap ignored', gap: 'md' as const, display: undefined },
+      { caption: 'plain: gap ignored', gap: 'lg' as const, display: undefined },
       ...GAPS.map((gap) => ({ caption: `flex, gap="${gap}"`, gap, display: 'flex' })),
-      { caption: 'grid, gap="md"', gap: 'md' as const, display: 'grid' },
+      { caption: 'grid, gap="lg"', gap: 'lg' as const, display: 'grid' },
     ];
     return (
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 16rem)', gap: '1.5rem' }}>
         {examples.map(({ caption, gap, display }) => (
           <Captioned key={caption} caption={caption}>
-            <Box bordered radius="md" p="sm" gap={gap} style={{ display, width: '100%' }}>
+            <Box bordered radius="md" p="md" gap={gap} style={{ display, width: '100%' }}>
               <Sample variant="secondary" radius="sm" label="1" />
               <Sample variant="secondary" radius="sm" label="2" />
             </Box>
@@ -382,7 +382,7 @@ export const Bleed: Story = {
     },
   },
   render: () => (
-    <Sample bordered radius="md" p="lg">
+    <Sample bordered radius="md" p="xl">
       <Stack>
         <Sample bordered label="Inside the container padding" />
         <Sample bleed="x" p="inset" variant="secondary" label='bleed="x" p="inset"' />
@@ -399,15 +399,15 @@ export const InheritedInset: Story = {
     storyWidth: 'md',
     docs: {
       description: {
-        story: '`inset` pads with the `--inset` of the surrounding container, here a box with `p="lg"`; on the axis and side props `0` pads nothing, and `p` compares unset with `inset`.',
+        story: '`inset` pads with the `--inset` of the surrounding container, here a box with `p="xl"`; on the axis and side props `0` pads nothing, and `p` compares unset with `inset`.',
       },
     },
   },
   render: () => (
-    <Sample bordered radius="md" p="lg">
-      <Stack gap="xs">
+    <Sample bordered radius="md" p="xl">
+      <Stack gap="sm">
         {INSET_PROPS.map((prop) => (
-          <Stack key={prop} orientation="horizontal" gap="xs">
+          <Stack key={prop} orientation="horizontal" gap="sm">
             {(prop === 'p' ? [undefined, 'inset'] : ['0', 'inset']).map((step) => (
               <Box key={step ?? 'unset'} {...(step === undefined ? {} : { [prop]: step })} variant="secondary" style={{ flex: 1, minHeight: '1.5rem' }}>
                 <span>{step === undefined ? `${prop} unset` : `${prop}="${step}"`}</span>
@@ -430,9 +430,9 @@ export const BleedDirections: Story = {
     },
   },
   render: () => (
-    <Stack gap="md">
+    <Stack gap="lg">
       {(['x', 'y', 'all', 'top', 'bottom', 'start', 'end'] as const).map((bleed) => (
-        <Sample key={bleed} bordered radius="md" p="lg">
+        <Sample key={bleed} bordered radius="md" p="xl">
           <Sample bleed={bleed} variant="secondary" label={`bleed="${bleed}"`} />
         </Sample>
       ))}
@@ -446,7 +446,7 @@ export const FlexItems: Story = {
     docs: { description: { story: '`flex` sizes a box inside a flex container: `grow` from its content, or a weight from 1 to 4 of the free space.' } },
   },
   render: () => (
-    <Stack gap="md">
+    <Stack gap="lg">
       {(['grow', '1', '2', '3', '4'] as const).map((flex) => (
         <Captioned key={flex} caption={`flex="${flex}" beside a flex="1" box`}>
           <div style={{ display: 'flex', gap: '0.5rem', width: '100%' }}>
@@ -489,13 +489,13 @@ export const Composition: Story = {
     },
   },
   render: () => (
-    <Box bordered radius="md" shadow="raised" p="lg" style={{ overflow: 'hidden' }}>
+    <Box bordered radius="md" shadow="raised" p="xl" style={{ overflow: 'hidden' }}>
       <Stack>
-        <Box bleed="top" variant="secondary" px="inset" py="sm">
+        <Box bleed="top" variant="secondary" px="inset" py="md">
           <strong>Panel title</strong>
         </Box>
         <p style={{ margin: 0 }}>Body content sits inside the container padding.</p>
-        <Box bleed="bottom" bordered="top" px="inset" py="sm">
+        <Box bleed="bottom" bordered="top" px="inset" py="md">
           <span>Footer</span>
         </Box>
       </Stack>

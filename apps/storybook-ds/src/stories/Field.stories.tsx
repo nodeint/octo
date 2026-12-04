@@ -33,8 +33,8 @@ const meta = {
     },
     gap: {
       control: 'select',
-      options: ['xxs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl'],
-      description: 'The space between the label, the control and the description. Default `sm`.',
+      options: ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl'],
+      description: 'The space between the label, the control and the description. Default `md`.',
     },
     children: { table: { disable: true } },
   },
@@ -80,7 +80,7 @@ export const HorizontalLayout: Story = {
     },
   },
   render: () => (
-    <FieldGroup gap="lg">
+    <FieldGroup gap="xl">
       <Framed caption="Label only">
         <Field orientation="horizontal">
           <FieldLabel htmlFor="field-horizontal-label">Name</FieldLabel>
@@ -147,7 +147,7 @@ export const Legends: Story = {
     docs: { description: { story: 'The two legend variants of a FieldSet: `legend` for a section, `label` for a smaller group.' } },
   },
   render: () => (
-    <FieldGroup gap="lg">
+    <FieldGroup gap="xl">
       {LEGEND_VARIANTS.map((variant) => (
         <Framed key={variant} caption={variant}>
           <FieldSet>
@@ -172,7 +172,7 @@ export const Titles: Story = {
     },
   },
   render: () => (
-    <FieldGroup gap="lg">
+    <FieldGroup gap="xl">
       <Framed caption="FieldLabel">
         <Field>
           <FieldLabel htmlFor="field-title-label">Price</FieldLabel>
@@ -194,7 +194,7 @@ export const States: Story = {
     docs: { description: { story: 'A field at rest, disabled and invalid. Set `disabled` or `invalid` on the Field; its controls and label follow.' } },
   },
   render: () => (
-    <FieldGroup gap="lg">
+    <FieldGroup gap="xl">
       <Framed caption="Rest">
         <Field>
           <FieldLabel htmlFor="field-state-rest">Email</FieldLabel>
@@ -231,7 +231,7 @@ export const Errors: Story = {
     },
   },
   render: () => (
-    <FieldGroup gap="lg">
+    <FieldGroup gap="xl">
       <Framed caption="Children">
         <Field invalid><FieldError>Custom message.</FieldError></Field>
       </Framed>
@@ -261,7 +261,7 @@ export const Descriptions: Story = {
     },
   },
   render: () => (
-    <FieldGroup gap="lg">
+    <FieldGroup gap="xl">
       <Framed caption="Under the control">
         <Field>
           <FieldLabel htmlFor="field-description-below">Username</FieldLabel>
@@ -300,7 +300,7 @@ export const Controls: Story = {
     },
   },
   render: () => (
-    <FieldGroup gap="lg">
+    <FieldGroup gap="xl">
       <Framed caption="Checkbox beside a label">
         <Field orientation="horizontal">
           <Checkbox id="field-control-terms" defaultChecked />
@@ -437,7 +437,7 @@ export const Grouping: Story = {
             <FieldLabel htmlFor="field-group-street">Street Address</FieldLabel>
             <Input id="field-group-street" placeholder="123 Main St" />
           </Field>
-          <Stack orientation="horizontal" gap="md">
+          <Stack orientation="horizontal" gap="lg">
             <Field>
               <FieldLabel htmlFor="field-group-city">City</FieldLabel>
               <Input id="field-group-city" placeholder="New York" />
@@ -522,7 +522,7 @@ export const ErrorFollowsInvalid: Story = {
     docs: { description: { story: 'FieldError shows only while its Field is invalid; the control takes the invalid paint from the same Field.' } },
   },
   render: () => (
-    <Stack gap="md">
+    <Stack gap="lg">
       <Field>
         <FieldLabel htmlFor="field-follow-valid">Valid</FieldLabel>
         <Input id="field-follow-valid" />

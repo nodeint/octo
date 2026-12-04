@@ -1,0 +1,35 @@
+/*
+ * Foundation tokens, outside the layout axis: inset, motion, z-index, and opacity tokens.
+ * The size, space, radius and border width tokens are in layout/index.css. A theme can override these variables. Values are plain.
+ */
+
+:root {
+  /* Inset: padding of one box. --inset is what the nearest container gives its children; Box bleed reads it. */
+  --inset: 0px;
+
+  /* Motion: durations and easings. Prefer these over raw duration-* and ease-*. */
+  --motion-duration-fast: 100ms;
+  --motion-duration-normal: 200ms;
+  --motion-duration-slow: 300ms;
+
+  --ease-standard: cubic-bezier(0.6, 0, 0.2, 1);
+  --ease-enter: cubic-bezier(0.3, 0.8, 0.6, 1);
+  --ease-exit: cubic-bezier(0.7, 0.1, 0.75, 0.9);
+
+  /* Default motion for a plain `transition`: the hover motion. */
+  --default-transition-duration: 100ms;
+  --default-transition-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
+
+  /*
+   * Z-index: local levels stack content in one surface; --z-floating is shared by every portaled layer
+   * (a menu in a dialog must stay above it, so DOM order decides between layers).
+   */
+  --z-base: 0;
+  --z-raised: 10;
+  --z-chrome: 20;
+  --z-floating: 500;
+  --z-top: 10000;
+
+  /* Opacity: fades content that is switched off or quiet. A fade that carries no meaning uses the muted color. */
+  --opacity-dim: 0.5;
+}

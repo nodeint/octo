@@ -58,7 +58,7 @@ export const Sizes: Story = {
 export const Names: Story = {
   parameters: { docs: { description: { story: 'A selection of catalog icons at the default size.' } } },
   render: (args) => (
-    <Flex gap="md" wrap="wrap">
+    <Flex gap="lg" wrap="wrap">
       {NAMES.map((name) => <Icon key={name} {...args} name={name} />)}
     </Flex>
   ),

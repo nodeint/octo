@@ -20,8 +20,8 @@ type Story = StoryObj<typeof meta>;
 
 function Intro({ title, subtitle, description }: { title: string; subtitle: string; description: string }) {
   return (
-    <Stack gap="md">
-      <Stack gap="xxs">
+    <Stack gap="lg">
+      <Stack gap="xs">
         <Text variant="label">{title}</Text>
         <Text variant="description">{subtitle}</Text>
       </Stack>
@@ -64,7 +64,7 @@ export const Menu: Story = {
       ].map(([title, subtitle], index) => (
         <div key={title} style={{ display: 'contents' }}>
           {index > 0 ? <Separator orientation="vertical" style={{ alignSelf: 'stretch', height: 'auto' }} /> : null}
-          <Stack gap="xxs">
+          <Stack gap="xs">
             <Text variant="label">{title}</Text>
             <Text variant="caption">{subtitle}</Text>
           </Stack>

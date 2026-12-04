@@ -79,7 +79,7 @@ export const Size: Story = {
   },
   args: { variant: 'outline' },
   render: (args) => (
-    <Stack orientation="horizontal" gap="xl">
+    <Stack orientation="horizontal" gap="2xl">
       {SIZES.map((size) => (
         <Stack orientation="horizontal" key={size}>
           <Button {...args} size={size}>

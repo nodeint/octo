@@ -6,7 +6,7 @@
  * The popup carries the input's data-field-size, which gives it --field-inset (recipes/field-control.css).
  */
 .combobox-content {
-  --floating-inset: var(--inset-xs);
+  --floating-inset: var(--surface-space-sm);
   --menu-row-px: calc(var(--field-inset) - var(--floating-inset));
   --menu-row-radius: max(
     0px,
@@ -29,7 +29,7 @@
   display: none;
   justify-content: center;
   width: 100%;
-  padding-block: var(--space-sm);
+  padding-block: var(--surface-space-md);
   text-align: center;
   font-size: var(--role-description-size);
   line-height: var(--role-description-leading);
@@ -51,7 +51,7 @@
   flex-wrap: wrap;
   align-items: center;
   min-height: var(--group-field-height);
-  padding: var(--space-xs) var(--group-field-px);
+  padding: var(--surface-space-sm) var(--group-field-px);
   gap: var(--group-field-gap);
   font-size: var(--role-body-size);
   line-height: var(--role-body-leading);
@@ -59,7 +59,7 @@
 }
 
 .combobox-chips:has([data-slot='combobox-chip']) {
-  padding-inline: var(--space-xs);
+  padding-inline: var(--surface-space-sm);
 }
 
 .combobox-chip {
@@ -76,7 +76,7 @@
 }
 
 .combobox-chip-remove {
-  margin-inline-start: calc(var(--space-xs) * -1);
+  margin-inline-start: calc(var(--surface-space-sm) * -1);
   opacity: var(--opacity-dim);
 }
 

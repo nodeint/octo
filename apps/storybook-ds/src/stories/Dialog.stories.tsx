@@ -71,7 +71,7 @@ function Profile({ size, showCloseButton, scroll }: {
           </DialogHeaderContent>
         </DialogHeader>
         <DialogBody>
-          <Stack gap="sm">
+          <Stack gap="md">
             <Text>Name</Text>
             <Input aria-label="Name" defaultValue="Pedro Duarte" />
             <Text>Username</Text>

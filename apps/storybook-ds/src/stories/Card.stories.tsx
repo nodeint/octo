@@ -64,7 +64,7 @@ export const Demo: Story = {
         </CardHeaderAction>
       </CardHeader>
       <CardContent>
-        <Stack gap="sm">
+        <Stack gap="md">
           <Text>Email: m@example.com</Text>
           <Text>Password: ••••••••</Text>
         </Stack>
@@ -83,7 +83,7 @@ export const Sizes: Story = {
     docs: { description: { story: 'The `md` card with a header action, and the denser `sm` card with a vertical footer.' } },
   },
   render: () => (
-    <Stack orientation="horizontal" gap="lg" align="start">
+    <Stack orientation="horizontal" gap="xl" align="start">
       <Captioned caption='size="md"'>
         <Card size="md" style={{ width: '15rem' }}>
           <CardHeader>
@@ -112,13 +112,13 @@ export const Sizes: Story = {
             </CardHeaderContent>
           </CardHeader>
           <CardContent>
-            <Stack gap="sm">
+            <Stack gap="md">
               {[
                 'Choose a schedule (daily, or weekly).',
                 'Send to channels or specific teammates.',
                 'Include charts, tables, and key metrics.',
               ].map((text) => (
-                <Stack orientation="horizontal" key={text} gap="sm">
+                <Stack orientation="horizontal" key={text} gap="md">
                   <CheckIcon />
                   <span>{text}</span>
                 </Stack>
@@ -149,7 +149,7 @@ export const WithFooterActions: Story = {
         <p>All deployments and settings for this project will be permanently removed.</p>
       </CardContent>
       <CardFooter>
-        <Stack orientation="horizontal" gap="sm">
+        <Stack orientation="horizontal" gap="md">
           <Button variant="outline">Cancel</Button>
           <Button variant="destructive">Delete</Button>
         </Stack>
@@ -181,7 +181,7 @@ export const WithMedia: Story = {
 export const HeaderMedia: Story = {
   parameters: { docs: { description: { story: '`CardHeaderMedia` puts a mark beside the title, shown above a header that leaves the slot empty.' } } },
   render: (args) => (
-    <Stack gap="lg">
+    <Stack gap="xl">
       {([true, false] as const).map((withMedia) => (
         <Captioned key={String(withMedia)} caption={withMedia ? 'header media filled' : 'header media empty'}>
           <Card {...args}>

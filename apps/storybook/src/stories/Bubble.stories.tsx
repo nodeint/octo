@@ -52,7 +52,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Demo: Story = {
   render: () => (
-    <Stack gap="xl">
+    <Stack gap="2xl">
       <Bubble align="end">
         <BubbleContent>Hey there! what&apos;s up?</BubbleContent>
       </Bubble>
@@ -80,7 +80,7 @@ export const Demo: Story = {
 
 export const Variants: Story = {
   render: () => (
-    <Stack gap="xl">
+    <Stack gap="2xl">
       <Bubble>
         <BubbleContent>This is the default primary bubble.</BubbleContent>
       </Bubble>
@@ -113,7 +113,7 @@ export const Variants: Story = {
 
 export const Alignment: Story = {
   render: () => (
-    <Stack gap="xl">
+    <Stack gap="2xl">
       <Bubble variant="muted">
         <BubbleContent>This bubble is aligned to the start. This is the default alignment.</BubbleContent>
       </Bubble>
@@ -127,7 +127,7 @@ export const Alignment: Story = {
 export const Group: Story = {
   name: 'Bubble Group',
   render: () => (
-    <Stack gap="xl">
+    <Stack gap="2xl">
       <Bubble variant="muted">
         <BubbleContent>Can you tell me what&apos;s the issue?</BubbleContent>
       </Bubble>
@@ -157,7 +157,7 @@ function Choices() {
   const [picked, setPicked] = React.useState<string>();
 
   return (
-    <Stack gap="xl">
+    <Stack gap="2xl">
       <Bubble variant="muted">
         <BubbleContent>How can I help you today?</BubbleContent>
       </Bubble>
@@ -199,7 +199,7 @@ const LONG_TEXT = [
 export const ShowMore: Story = {
   name: 'Show More / Collapsible',
   render: () => (
-    <Stack gap="xl">
+    <Stack gap="2xl">
       <Bubble variant="muted">
         <BubbleContent>How can I help you today?</BubbleContent>
       </Bubble>

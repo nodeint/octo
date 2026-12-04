@@ -23,7 +23,7 @@
   width: fit-content;
   max-width: 100%;
   min-width: 0;
-  padding: var(--inset-sm) var(--inset-md);
+  padding: var(--surface-space-md) var(--surface-space-lg);
   overflow: hidden;
   overflow-wrap: anywhere;
   border-radius: var(--surface-radius-md);

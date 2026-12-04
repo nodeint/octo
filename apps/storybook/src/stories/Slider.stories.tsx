@@ -46,8 +46,8 @@ export const Controlled: Story = {
     const [value, setValue] = React.useState(INITIAL_TEMPERATURE);
 
     return (
-      <Stack gap="sm">
-        <Flex justify="space-between" align="center" gap="sm">
+      <Stack gap="md">
+        <Flex justify="space-between" align="center" gap="md">
           <Label htmlFor="slider-demo-temperature">Temperature</Label>
           <Text variant="description">{value}</Text>
         </Flex>

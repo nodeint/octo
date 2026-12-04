@@ -16,7 +16,7 @@
  * Every .header declares its own type, so a nested header never inherits an outer one.
  * A title or description outside a header falls back to the label role and an unclamped muted description.
  * The type values equal the list.css header and content types; this file reads only --role-* tokens.
- * Input tokens: --header-gap (default --gap-md), --header-actions-gap (default --gap-sm), --header-align,
+ * Input tokens: --header-gap (default --surface-space-lg), --header-actions-gap (default --surface-space-md), --header-align,
  * --header-content-gap, --header-description-color.
  */
 .header {
@@ -36,7 +36,7 @@
   flex-wrap: wrap;
   align-items: var(--header-align, flex-start);
   min-width: 0;
-  gap: var(--header-gap, var(--gap-md));
+  gap: var(--header-gap, var(--surface-space-lg));
 
   &[data-header-size='lg'] {
     --header-title-family: var(--role-title-md-family);
@@ -105,7 +105,7 @@
   display: flex;
   align-items: center;
   flex-shrink: 0;
-  gap: var(--header-actions-gap, var(--gap-sm));
+  gap: var(--header-actions-gap, var(--surface-space-md));
 }
 
 .header-title {

@@ -49,7 +49,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Demo: Story = {
   render: (args) => (
-    <Flex gap="sm" align="center">
+    <Flex gap="md" align="center">
       <Checkbox id="label-terms" />
       <Label htmlFor="label-terms" {...args}>
         Accept terms and conditions
@@ -158,7 +158,7 @@ export const LabelInField: Story = {
 export const Rtl: Story = {
   name: 'RTL',
   render: (args) => (
-    <Flex gap="sm" align="center" dir="rtl">
+    <Flex gap="md" align="center" dir="rtl">
       <Checkbox id="label-terms-rtl" dir="rtl" />
       <Label htmlFor="label-terms-rtl" dir="rtl" {...args}>
         قبول الشروط والأحكام

@@ -30,7 +30,7 @@ type FieldSetProps = OmitFromUnion<FieldStackProps<'fieldset'>, 'render'>;
 function FieldSet(props: FieldSetProps): React.JSX.Element {
   return (
     <Stack<'fieldset'>
-      gap="lg"
+      gap="xl"
       render={<FieldsetPrimitive.Root />}
       data-slot="field-set"
       {...props}
@@ -61,7 +61,7 @@ function FieldSetHeader({ ...props }: FieldStackProps): React.JSX.Element {
 function FieldGroup({ className, ...props }: FieldStackProps): React.JSX.Element {
   return (
     <Stack
-      gap="lg"
+      gap="xl"
       width="full"
       data-slot="field-group"
       className={cn('field-group', className)}
@@ -103,7 +103,7 @@ function Field({
 function FieldContent({ className, ...props }: StackProps): React.JSX.Element {
   return (
     <Stack
-      gap="xs"
+      gap="sm"
       data-slot="field-content"
       className={cn('field-content', className)}
       {...props}
@@ -149,7 +149,7 @@ function FieldChoiceCard({
   return (
     <Box<'label'>
       render={<label />}
-      p="sm"
+      p="md"
       bordered
       radius="sm"
       width="full"
@@ -235,7 +235,7 @@ function fieldMessageEntry(error: FieldMessage): [string | undefined, FieldMessa
 
 function FieldErrorList({ errors }: { errors: FieldMessage[] }) {
   return (
-    <Stack render={<ul />} gap="xs" className="field-error-list">
+    <Stack render={<ul />} gap="sm" className="field-error-list">
       {errors.map((error, index) =>
         error?.message && <li key={index}>{error.message}</li>
       )}

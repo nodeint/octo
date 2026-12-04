@@ -18,7 +18,7 @@
 }
 
 .tooltip-content:has([data-slot='kbd']) {
-  padding-inline-end: var(--space-sm);
+  padding-inline-end: var(--surface-space-md);
 }
 
 .tooltip-content [data-slot='kbd'] {
@@ -40,22 +40,22 @@
 }
 
 .tooltip-arrow[data-side='bottom'] {
-  top: var(--space-xs);
+  top: var(--surface-space-sm);
 }
 
 /* Base UI sets top inline to centre the arrow on the anchor, so side-placed arrows take no extra offset. */
 .tooltip-arrow[data-side='inline-end'],
 .tooltip-arrow[data-side='right'] {
-  left: calc(var(--space-xs) * -1);
+  left: calc(var(--surface-space-sm) * -1);
   translate: 0 0;
 }
 
 .tooltip-arrow[data-side='inline-start'],
 .tooltip-arrow[data-side='left'] {
-  right: calc(var(--space-xs) * -1);
+  right: calc(var(--surface-space-sm) * -1);
   translate: 0 0;
 }
 
 .tooltip-arrow[data-side='top'] {
-  bottom: calc(var(--space-sm) * -1);
+  bottom: calc(var(--surface-space-md) * -1);
 }

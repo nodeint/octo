@@ -12,7 +12,7 @@ const DIRECTIONS = ['row', 'column', 'row-reverse', 'column-reverse'] as const;
 const ALIGNS = ['flex-start', 'center', 'flex-end', 'stretch', 'baseline'] as const;
 const JUSTIFIES = ['flex-start', 'center', 'flex-end', 'space-between', 'space-around', 'space-evenly'] as const;
 const WRAPS = ['nowrap', 'wrap', 'wrap-reverse'] as const;
-const GAPS = ['xxs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl'] as const;
+const GAPS = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl'] as const;
 
 /** A tinted block that stands in for content. */
 function Block({ style, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
@@ -76,7 +76,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Demo: Story = {
-  args: { gap: 'md', grow: 1 },
+  args: { gap: 'lg', grow: 1 },
   parameters: {
     docs: {
       description: {
@@ -97,10 +97,10 @@ export const Demo: Story = {
 export const Directions: Story = {
   parameters: { docs: { description: { story: 'Every `direction`: the main axis and the order of the children.' } } },
   render: () => (
-    <Flex gap="xl" wrap="wrap">
+    <Flex gap="2xl" wrap="wrap">
       {DIRECTIONS.map((direction) => (
         <Captioned key={direction} caption={`direction="${direction}"`}>
-          <Flex gap="xs" direction={direction}>
+          <Flex gap="sm" direction={direction}>
             <Block>1</Block>
             <Block>2</Block>
             <Block>3</Block>
@@ -114,11 +114,11 @@ export const Directions: Story = {
 export const Alignments: Story = {
   parameters: { docs: { description: { story: 'Every `align` value: alignment along the cross axis.' } } },
   render: () => (
-    <Flex direction="column" gap="md">
+    <Flex direction="column" gap="lg">
       {ALIGNS.map((align) => (
-        <Stack key={align} gap="xs">
+        <Stack key={align} gap="sm">
           <Text variant="caption">{`align="${align}"`}</Text>
-          <Flex gap="md" align={align} style={{ height: '3.5rem' }}>
+          <Flex gap="lg" align={align} style={{ height: '3.5rem' }}>
             <Block style={{ height: 'auto', minHeight: '1rem' }} />
             <Block style={{ height: 'auto', minHeight: '2rem' }} />
             <Block style={{ height: 'auto', minHeight: '2.5rem' }} />
@@ -132,11 +132,11 @@ export const Alignments: Story = {
 export const Justifications: Story = {
   parameters: { docs: { description: { story: 'Every `justify` value: alignment along the main axis.' } } },
   render: () => (
-    <Flex direction="column" gap="md">
+    <Flex direction="column" gap="lg">
       {JUSTIFIES.map((justify) => (
-        <Stack key={justify} gap="xs">
+        <Stack key={justify} gap="sm">
           <Text variant="caption">{`justify="${justify}"`}</Text>
-          <Flex gap="md" justify={justify}>
+          <Flex gap="lg" justify={justify}>
             <Block style={{ width: '5rem' }} />
             <Block style={{ width: '5rem' }} />
             <Block style={{ width: '5rem' }} />
@@ -150,11 +150,11 @@ export const Justifications: Story = {
 export const Wraps: Story = {
   parameters: { docs: { description: { story: 'Every `wrap` value, when the children overflow the parent.' } } },
   render: () => (
-    <Flex direction="column" gap="md">
+    <Flex direction="column" gap="lg">
       {WRAPS.map((wrap) => (
-        <Stack key={wrap} gap="xs">
+        <Stack key={wrap} gap="sm">
           <Text variant="caption">{`wrap="${wrap}"`}</Text>
-          <Flex gap="md" wrap={wrap} style={{ maxWidth: '31rem' }}>
+          <Flex gap="lg" wrap={wrap} style={{ maxWidth: '31rem' }}>
             <Block style={{ width: '12.5rem' }}>1</Block>
             <Block style={{ width: '12.5rem' }}>2</Block>
             <Block style={{ width: '12.5rem' }}>3</Block>
@@ -168,9 +168,9 @@ export const Wraps: Story = {
 export const Gaps: Story = {
   parameters: { docs: { description: { story: 'Every gap step, smallest first.' } } },
   render: () => (
-    <Flex direction="column" gap="md">
+    <Flex direction="column" gap="lg">
       {GAPS.map((gap) => (
-        <Stack key={gap} gap="xs">
+        <Stack key={gap} gap="sm">
           <Text variant="caption">{`gap="${gap}"`}</Text>
           <Flex gap={gap}>
             <Block />
@@ -188,7 +188,7 @@ export const ItemSizing: Story = {
     docs: { description: { story: '`basis`, `grow` and `shrink` size the container itself when it sits inside another flex container.' } },
   },
   render: () => (
-    <Stack gap="md">
+    <Stack gap="lg">
       {([
         ['grow={1}', { grow: 1 }],
         ['grow={2}', { grow: 2 }],
@@ -211,16 +211,16 @@ export const Inline: Story = {
     docs: { description: { story: 'The default flex fills its line; `inline` shrinks to its content and sits in the text flow.' } },
   },
   render: () => (
-    <Flex direction="column" gap="md">
+    <Flex direction="column" gap="lg">
       <Captioned caption="inline unset: block-level">
-        <Flex gap="xs" style={{ width: '100%' }}>
+        <Flex gap="sm" style={{ width: '100%' }}>
           <Block>1</Block>
           <Block>2</Block>
         </Flex>
       </Captioned>
       <Captioned caption="inline: inline-flex">
         <Text>
-          Text before <Flex inline gap="xs"><Block>1</Block><Block>2</Block></Flex> text after
+          Text before <Flex inline gap="sm"><Block>1</Block><Block>2</Block></Flex> text after
         </Text>
       </Captioned>
     </Flex>
@@ -232,7 +232,7 @@ export const Order: Story = {
     docs: { description: { story: 'Set `order` on a child to change where it sits in the flex.' } },
   },
   render: () => (
-    <Flex gap="md">
+    <Flex gap="lg">
       <Block style={{ order: 1 }}>1</Block>
       <Block style={{ order: 3 }}>2</Block>
       <Block style={{ order: 2 }}>3</Block>
@@ -245,7 +245,7 @@ export const AutoMargin: Story = {
     docs: { description: { story: 'An auto margin on a flex item pushes it away from its siblings.' } },
   },
   render: () => (
-    <Flex gap="md" justify="space-between">
+    <Flex gap="lg" justify="space-between">
       <Block style={{ width: '6rem' }} />
       <Block style={{ width: '6rem', marginInlineEnd: 'auto' }} />
       <Block style={{ width: '6rem' }} />

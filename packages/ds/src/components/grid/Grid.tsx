@@ -17,7 +17,7 @@ type GridProps<Element extends React.ElementType = 'div'> = BoxProps<Element> & 
   columns?: GridColumns | GridResponsiveColumns;
 };
 
-function GridRoot({ className, columns = 1, gap = 'sm', ...props }: GridProps): React.JSX.Element {
+function GridRoot({ className, columns = 1, gap = 'md', ...props }: GridProps): React.JSX.Element {
   const responsive: GridResponsiveColumns = typeof columns === 'number' ? { base: columns } : columns;
   return (
     <Box

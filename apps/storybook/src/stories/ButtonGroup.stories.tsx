@@ -203,7 +203,7 @@ export const Size: Story = {
     },
   },
   render: () => (
-    <Stack gap="xl">
+    <Stack gap="2xl">
       {SIZES.map((size) => (
         <ButtonGroup key={size}>
           <Button variant="outline" size={size}>
@@ -487,7 +487,7 @@ export const Variants: Story = {
     },
   },
   render: () => (
-    <Stack gap="md">
+    <Stack gap="lg">
       {(['outline', 'secondary', 'ghost'] as const).map((variant) => (
         <ButtonGroup key={variant} variant={variant}>
           <Select defaultValue="$">

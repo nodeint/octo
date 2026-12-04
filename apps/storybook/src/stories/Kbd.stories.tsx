@@ -27,7 +27,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Demo: Story = {
   render: () => (
-    <Flex gap="md" direction="column" align="center">
+    <Flex gap="lg" direction="column" align="center">
       <KbdGroup>
         <Kbd>⌘</Kbd>
         <Kbd>⇧</Kbd>
@@ -77,7 +77,7 @@ export const WithTooltip: Story = {
     docs: { description: { story: 'Show a shortcut inside a `TooltipContent`.' } },
   },
   render: () => (
-    <Flex gap="md">
+    <Flex gap="lg">
       <Tooltip>
         <TooltipTrigger render={<Button variant="outline" />}>Save</TooltipTrigger>
         <TooltipContent>
@@ -122,7 +122,7 @@ export const WithInputGroup: Story = {
 export const Rtl: Story = {
   name: 'RTL',
   render: () => (
-    <Flex gap="md" direction="column" align="center" dir="rtl">
+    <Flex gap="lg" direction="column" align="center" dir="rtl">
       <KbdGroup>
         <Kbd>⌘</Kbd>
         <Kbd>⇧</Kbd>

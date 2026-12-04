@@ -97,7 +97,7 @@
 }
 
 .avatar-group > * + * {
-  margin-inline-start: calc(var(--space-sm) * -1);
+  margin-inline-start: calc(var(--surface-space-md) * -1);
 }
 
 .avatar-group .avatar {

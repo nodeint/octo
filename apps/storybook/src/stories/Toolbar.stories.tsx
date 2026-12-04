@@ -101,7 +101,7 @@ export const Vertical: Story = {
 
 export const Variants: Story = {
   render: (args) => (
-    <Stack gap="md">
+    <Stack gap="lg">
       {(['outline', 'secondary', 'ghost'] as const).map((variant) => (
         <Toolbar key={variant} {...args} variant={variant}>
           <ToolbarButton shape="icon" aria-label="Add">
@@ -120,7 +120,7 @@ export const Variants: Story = {
 
 export const Sizes: Story = {
   render: (args) => (
-    <Stack gap="md">
+    <Stack gap="lg">
       {(['xs', 'sm', 'md', 'lg'] as const).map((size) => (
         <Toolbar key={size} {...args} size={size}>
           <ToolbarButton shape="icon" aria-label="Add">

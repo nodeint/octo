@@ -19,8 +19,8 @@
 
 .floating-content {
   z-index: var(--z-floating);
-  --floating-inset: var(--inset-sm);
-  --floating-gap: var(--gap-xs);
+  --floating-inset: var(--surface-space-md);
+  --floating-gap: var(--surface-space-sm);
 
   width: var(--floating-size-width, auto);
   min-width: var(--surface-w-sm);
@@ -79,42 +79,42 @@
   &[data-size='xxs'] {
     --floating-size-width: var(--surface-w-sm);
     --floating-size-radius: var(--surface-radius-sm);
-    --floating-inset: var(--inset-xs);
-    --floating-gap: var(--gap-xs);
+    --floating-inset: var(--surface-space-sm);
+    --floating-gap: var(--surface-space-sm);
   }
 
   &[data-size='xs'] {
     --floating-size-width: var(--surface-w-md);
     --floating-size-radius: var(--surface-radius-sm);
-    --floating-inset: var(--inset-xs);
-    --floating-gap: var(--gap-xs);
+    --floating-inset: var(--surface-space-sm);
+    --floating-gap: var(--surface-space-sm);
   }
 
   &[data-size='sm'] {
     --floating-size-width: var(--surface-w-lg);
     --floating-size-radius: var(--surface-radius-md);
-    --floating-inset: var(--inset-sm);
-    --floating-gap: var(--gap-sm);
+    --floating-inset: var(--surface-space-md);
+    --floating-gap: var(--surface-space-md);
   }
 
   &[data-size='md'] {
     --floating-size-width: var(--surface-w-xl);
     --floating-size-radius: var(--surface-radius-lg);
-    --floating-inset: var(--inset-md);
-    --floating-gap: var(--gap-md);
+    --floating-inset: var(--surface-space-lg);
+    --floating-gap: var(--surface-space-lg);
   }
 
   &[data-size='lg'] {
     --floating-size-width: var(--surface-w-3xl);
     --floating-size-radius: var(--surface-radius-lg);
-    --floating-inset: var(--inset-lg);
-    --floating-gap: var(--gap-lg);
+    --floating-inset: var(--surface-space-xl);
+    --floating-gap: var(--surface-space-xl);
   }
 
   &[data-size='xl'] {
     --floating-size-width: var(--surface-w-4xl);
     --floating-size-radius: var(--surface-radius-lg);
-    --floating-inset: var(--inset-lg);
-    --floating-gap: var(--gap-lg);
+    --floating-inset: var(--surface-space-xl);
+    --floating-gap: var(--surface-space-xl);
   }
 }

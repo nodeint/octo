@@ -14,7 +14,7 @@
   width: fit-content;
   height: var(--group-item-height, var(--chip-size-height, var(--control-height-xs)));
   min-width: var(--chip-min-width, 0);
-  padding-inline: calc(var(--group-item-px, var(--chip-px, var(--chip-size-px, var(--space-sm)))) - var(--chip-border, 0px));
+  padding-inline: calc(var(--group-item-px, var(--chip-px, var(--chip-size-px, var(--surface-space-md)))) - var(--chip-border, 0px));
   border-radius: var(--group-item-radius, var(--chip-radius, var(--action-radius-xs)));
   background-color: var(--chip-bg, var(--base-bg-secondary));
   color: var(--chip-fg, var(--variant-fg-muted));

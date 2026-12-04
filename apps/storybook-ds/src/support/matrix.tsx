@@ -85,9 +85,9 @@ export function Framed({ caption, children }: {
   children: React.ReactNode;
 }): React.JSX.Element {
   return (
-    <Stack gap="xs">
+    <Stack gap="sm">
       <Text variant="caption">{caption}</Text>
-      <Box bordered borderType="dashed" radius="md" p="md">{children}</Box>
+      <Box bordered borderType="dashed" radius="md" p="lg">{children}</Box>
     </Stack>
   );
 }

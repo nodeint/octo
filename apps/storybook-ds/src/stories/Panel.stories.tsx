@@ -132,13 +132,13 @@ export const Demo: Story = {
         </PanelHeaderAction>
       </PanelHeader>
       <PanelBody>
-        <Stack gap="sm">
+        <Stack gap="md">
           <Text>Branch: main</Text>
           <Text>Trigger: every push</Text>
         </Stack>
       </PanelBody>
       <PanelFooter>
-        <Stack orientation="horizontal" gap="sm">
+        <Stack orientation="horizontal" gap="md">
           <Button variant="outline">Cancel</Button>
           <Button>Save</Button>
         </Stack>
@@ -152,7 +152,7 @@ export const Sizes: Story = {
     docs: { description: { story: 'Every size: one scale sets the inset, the gap, the corner radius and the header type set.' } },
   },
   render: (args) => (
-    <Stack gap="md">
+    <Stack gap="lg">
       {SIZES.map((size) => (
         <Panel {...args} key={size} size={size}>
           <PanelHeader bordered>
@@ -178,7 +178,7 @@ export const HeaderBands: Story = {
     },
   },
   render: (args) => (
-    <Stack gap="lg">
+    <Stack gap="xl">
       {([
         ['default', {}],
         ['bordered', { bordered: true }],
@@ -240,7 +240,7 @@ export const Footers: Story = {
     },
   },
   render: (args) => (
-    <Stack gap="lg">
+    <Stack gap="xl">
       {([
         ['default', {}],
         ['bordered={false} filled={false}', { bordered: false, filled: false }],
@@ -255,7 +255,7 @@ export const Footers: Story = {
             </PanelHeader>
             <PanelBody>All deployments and settings will be permanently removed.</PanelBody>
             <PanelFooter {...footerProps}>
-              <Stack orientation="horizontal" gap="sm">
+              <Stack orientation="horizontal" gap="md">
                 <Button variant="outline">Cancel</Button>
                 <Button variant="destructive">Delete</Button>
               </Stack>
@@ -352,7 +352,7 @@ export const Transitions: Story = {
     },
   },
   render: (args) => (
-    <Stack gap="lg">
+    <Stack gap="xl">
       {([true, false] as const).map((transition) => (
         <Captioned key={String(transition)} caption={transition ? 'transition' : 'transition unset'}>
           <TransitionPanel {...args} transition={transition} />
@@ -380,7 +380,7 @@ export const FigureActions: Story = {
     },
   },
   render: (args) => (
-    <Stack gap="lg">
+    <Stack gap="xl">
       <Captioned caption="always visible (plain action)">
         <Panel {...args}>
           <PanelFigure>
@@ -422,7 +422,7 @@ export const FigureBodyFooter: Story = {
         <Cover />
       </PanelFigure>
       <PanelBody>
-        <Stack gap="sm">
+        <Stack gap="md">
           <Text>Design systems meetup</Text>
           <Text>A practical talk on scaling UI foundations.</Text>
         </Stack>
@@ -484,7 +484,7 @@ export const ScrollingBody: Story = {
         </PanelHeaderContent>
       </PanelHeader>
       <PanelScrollArea>
-        <Stack gap="sm">
+        <Stack gap="md">
           {Array.from({ length: 20 }, (_, index) => (
             <Text key={index}>Deploy #{index + 1} finished</Text>
           ))}
@@ -500,7 +500,7 @@ export const ScrollingBody: Story = {
 export const CustomSpacing: Story = {
   parameters: { docs: { description: { story: 'A caller re-pads one panel with the Box `p` prop; the inset that bleed regions read follows it.' } } },
   render: (args) => (
-    <Panel {...args} p="xs">
+    <Panel {...args} p="sm">
       <PanelBody>Padding replaced for this panel only.</PanelBody>
       <PanelBody>The inset used by bleed regions follows the new padding.</PanelBody>
     </Panel>

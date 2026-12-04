@@ -3,7 +3,7 @@
   align-items: center;
   width: 100%;
   min-width: 0;
-  padding-block: var(--space-xs);
+  padding-block: var(--surface-space-sm);
   touch-action: none;
   user-select: none;
 }

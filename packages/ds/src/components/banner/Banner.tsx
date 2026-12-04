@@ -2,6 +2,7 @@ import * as React from 'react';
 
 import type { SurfaceEmphasis, SurfaceTone, SwatchTone } from '../../lib/paint';
 import { cn } from '../../lib/utils';
+import type { BoxPadding } from '../box/Box';
 import type {
   HeaderActionProps,
   HeaderContentProps,
@@ -47,6 +48,9 @@ const BannerToneContext = React.createContext<SurfaceTone>('base');
 
 type BannerSize = 'sm' | 'md'
 
+/** The padding step of each banner size; the radius takes the size itself. */
+const BANNER_PADDING = { sm: 'md', md: 'lg' } as const satisfies Record<BannerSize, BoxPadding>;
+
 type BannerProps = React.ComponentProps<'div'> & {
   variant?: BannerVariant
   /** A swatch hue for a custom callout; replaces the paint the variant implies. */
@@ -87,7 +91,7 @@ function Banner({
         role={BANNER_ROLE[variant]}
         size={size}
         width="full"
-        p={size}
+        p={BANNER_PADDING[size]}
         radius={size}
         bordered={bordered}
         data-slot="banner"

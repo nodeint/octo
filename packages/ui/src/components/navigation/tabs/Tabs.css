@@ -4,7 +4,7 @@
  */
 .tabs {
   display: flex;
-  gap: var(--space-sm);
+  gap: var(--surface-space-md);
 }
 
 .tabs[data-orientation='horizontal'] {
@@ -16,7 +16,7 @@
   align-items: center;
   justify-content: center;
   width: fit-content;
-  padding: var(--space-xs);
+  padding: var(--surface-space-sm);
   border-radius: var(--surface-radius-md);
   color: var(--variant-fg-muted);
 }
@@ -26,7 +26,7 @@
 }
 
 .tabs-list[data-variant='line'] {
-  gap: var(--space-xs);
+  gap: var(--surface-space-sm);
   border-radius: 0;
   background-color: transparent;
 }
@@ -47,9 +47,9 @@
   flex: 1 1 0%;
   align-items: center;
   justify-content: center;
-  gap: var(--space-sm);
+  gap: var(--surface-space-md);
   height: calc(100% - var(--tab-trigger-shrink));
-  padding: var(--space-xxs) var(--space-sm);
+  padding: var(--surface-space-xs) var(--surface-space-md);
   border: var(--action-border-width) solid transparent;
   border-radius: var(--action-radius-xs);
   font-size: var(--role-label-size);
@@ -127,7 +127,7 @@
 
 .tabs[data-orientation='vertical'] .tabs-trigger::after {
   inset-block: 0;
-  right: calc(var(--space-xs) * -1);
+  right: calc(var(--surface-space-sm) * -1);
   width: var(--tab-indicator-thickness);
 }
 

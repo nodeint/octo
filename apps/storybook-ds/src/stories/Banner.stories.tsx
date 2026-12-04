@@ -80,7 +80,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Demo: Story = {
   render: (args) => (
-    <Stack gap="lg">
+    <Stack gap="xl">
       <Banner {...args}>
         <BannerIcon><Icon name="circle-check" /></BannerIcon>
         <BannerContent>
@@ -133,7 +133,7 @@ export const Destructive: Story = {
 
 export const Variants: Story = {
   render: (args) => (
-    <Stack gap="lg">
+    <Stack gap="xl">
       <Banner {...args} variant="base">
         <BannerIcon><Icon name="info" /></BannerIcon>
         <BannerContent>
@@ -183,7 +183,7 @@ export const Variants: Story = {
 export const Sizes: Story = {
   parameters: { docs: { description: { story: 'Both sizes; `md` is the default and sets the larger type and padding.' } } },
   render: (args) => (
-    <Stack gap="lg">
+    <Stack gap="xl">
       {SIZES.map((size) => (
         <Captioned key={size} caption={size}>
           <Banner {...args} size={size}>
@@ -211,7 +211,7 @@ export const Emphases: Story = {
     },
   },
   render: (args) => (
-    <Stack gap="lg">
+    <Stack gap="xl">
       {EMPHASES.map(({ emphasis, bordered, mediaEmphasis, mediaBordered }) => (
         <Captioned
           key={emphasis}
@@ -237,7 +237,7 @@ export const Borderless: Story = {
     docs: { description: { story: '`bordered={false}` removes the border from every variant, leaving only the subtle fill.' } },
   },
   render: (args) => (
-    <Stack gap="lg">
+    <Stack gap="xl">
       {BORDERLESS_VARIANTS.map(({ variant, icon, description }) => (
         <Banner key={variant} {...args} variant={variant} bordered={false}>
           <BannerIcon><Icon name={icon} /></BannerIcon>
@@ -301,7 +301,7 @@ export const CustomColors: Story = {
 export const Rtl: Story = {
   name: 'RTL',
   render: (args) => (
-    <Stack dir="rtl" gap="lg">
+    <Stack dir="rtl" gap="xl">
       <Banner {...args}>
         <BannerIcon><Icon name="circle-check" /></BannerIcon>
         <BannerContent>

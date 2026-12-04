@@ -46,23 +46,23 @@ export const Demo: Story = {
   render: () => (
     <Collapsible>
       <Stack>
-        <Flex align="center" justify="space-between" px="md">
+        <Flex align="center" justify="space-between" px="lg">
           <Text render={<h4 />} variant="title-sm">Order #4189</Text>
           <CollapsibleTrigger render={<Button variant="plain" shape="icon" size="sm" aria-label="Toggle details" />}>
             <Icon name="chevron-down" />
           </CollapsibleTrigger>
         </Flex>
-        <Flex radius="sm" bordered justify="space-between" px="md" py="sm">
+        <Flex radius="sm" bordered justify="space-between" px="lg" py="md">
           <Text variant="description">Status</Text>
           <Text variant="label">Shipped</Text>
         </Flex>
         <CollapsibleContent>
           <Stack>
-            <Box radius="sm" bordered px="md" py="sm">
+            <Box radius="sm" bordered px="lg" py="md">
               <Text render={<p />} variant="label">Shipping address</Text>
               <Text render={<p />} variant="description">100 Market St, San Francisco</Text>
             </Box>
-            <Box radius="sm" bordered px="md" py="sm">
+            <Box radius="sm" bordered px="lg" py="md">
               <Text render={<p />} variant="label">Items</Text>
               <Text render={<p />} variant="description">2x Studio Headphones</Text>
             </Box>
@@ -81,7 +81,7 @@ export const Basic: Story = {
         <Icon name="chevron-down" />
       </CollapsibleTrigger>
       <CollapsibleContent>
-        <Stack p="md" align='start'>
+        <Stack p="lg" align='start'>
           <Text>This panel can be expanded or collapsed to reveal additional content.</Text>
           <LinkButton href="#">Learn More</LinkButton>
         </Stack>
@@ -105,7 +105,7 @@ function Settings(): React.JSX.Element {
         <Stack>
           <Text variant="title-sm">Radius</Text>
           <Text variant="description">Set the corner radius of the element.</Text>
-          <Flex align="flex-start" gap="sm">
+          <Flex align="flex-start" gap="md">
             <FieldGroup style={{ flex: 1 }}>
               <Grid columns={2}>{fields('top')}</Grid>
               <CollapsibleContent>
@@ -158,7 +158,7 @@ function FileTreeNode({ item }: { item: FileTreeItem }): React.JSX.Element {
         {item.name}
       </CollapsibleTrigger>
       <CollapsibleContent>
-        <Stack gap="xxs" style={{ marginBlockStart: '0.25rem', marginInlineStart: '1.25rem' }}>
+        <Stack gap="xs" style={{ marginBlockStart: '0.25rem', marginInlineStart: '1.25rem' }}>
           {item.items.map((child) => (
             <FileTreeNode key={child.name} item={child} />
           ))}
@@ -170,7 +170,7 @@ function FileTreeNode({ item }: { item: FileTreeItem }): React.JSX.Element {
 
 export const FileTree: Story = {
   render: () => (
-    <Stack gap="xxs">
+    <Stack gap="xs">
       {FILE_TREE.map((item) => (
         <FileTreeNode key={item.name} item={item} />
       ))}
@@ -182,23 +182,23 @@ export const Rtl: Story = {
   render: () => (
     <Collapsible dir="rtl">
       <Stack>
-        <Flex align="center" justify="space-between" px="md">
+        <Flex align="center" justify="space-between" px="lg">
           <Text render={<h4 />} variant="title-sm">الطلب #4189</Text>
           <CollapsibleTrigger render={<Button variant="plain" shape="icon" size="sm" aria-label="Toggle details" />}>
             <Icon name="chevron-down" />
           </CollapsibleTrigger>
         </Flex>
-        <Flex radius="sm" bordered justify="space-between" px="md" py="sm">
+        <Flex radius="sm" bordered justify="space-between" px="lg" py="md">
           <Text variant="description">الحالة</Text>
           <Text variant="label">تم الشحن</Text>
         </Flex>
         <CollapsibleContent>
           <Stack>
-            <Box radius="sm" bordered px="md" py="sm">
+            <Box radius="sm" bordered px="lg" py="md">
               <Text render={<p />} variant="label">عنوان الشحن</Text>
               <Text render={<p />} variant="description">100 Market St, San Francisco</Text>
             </Box>
-            <Box radius="sm" bordered px="md" py="sm">
+            <Box radius="sm" bordered px="lg" py="md">
               <Text render={<p />} variant="label">العناصر</Text>
               <Text render={<p />} variant="description">2x سماعات الاستوديو</Text>
             </Box>

@@ -24,7 +24,7 @@ const COLUMN_OPTIONS = [1, two, three, four, five, six] as const;
 const SIX = six;
 const THREE = three;
 const EIGHT = 8;
-const GAPS = ['xxs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl'] as const;
+const GAPS = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl'] as const;
 
 function cells(count: number): React.JSX.Element[] {
   return Array.from({ length: count }, (_, i) => <Cell key={i}>{i + 1}</Cell>);
@@ -41,7 +41,7 @@ const meta = {
       options: COLUMN_OPTIONS,
       description: 'Equal columns, or an object with a column count per breakpoint (`base`, `sm`, `md`, `lg`).',
     },
-    gap: { control: 'select', options: GAPS, description: 'The space between cells. Default `sm`.' },
+    gap: { control: 'select', options: GAPS, description: 'The space between cells. Default `md`.' },
   },
   parameters: {
     storyWidth: 'lg',
@@ -60,7 +60,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Demo: Story = {
-  args: { columns: THREE, gap: 'sm' },
+  args: { columns: THREE, gap: 'md' },
   parameters: { docs: { description: { story: 'Six cells in a grid, with controls for the columns and gap.' } } },
   render: (args) => <Grid {...args}>{cells(SIX)}</Grid>,
 };
@@ -68,9 +68,9 @@ export const Demo: Story = {
 export const Columns: Story = {
   parameters: { docs: { description: { story: 'Every column count from 1 to 6, captioned with its count.' } } },
   render: () => (
-    <Stack gap="md">
+    <Stack gap="lg">
       {COLUMN_OPTIONS.map((columns) => (
-        <Stack key={columns} gap="xs">
+        <Stack key={columns} gap="sm">
           <Text variant="caption">{`columns={${columns}}`}</Text>
           <Grid columns={columns}>{cells(columns)}</Grid>
         </Stack>
@@ -82,9 +82,9 @@ export const Columns: Story = {
 export const Gaps: Story = {
   parameters: { docs: { description: { story: 'Every gap step, smallest first, captioned with its name.' } } },
   render: () => (
-    <Stack gap="md">
+    <Stack gap="lg">
       {GAPS.map((gap) => (
-        <Stack key={gap} gap="xs">
+        <Stack key={gap} gap="sm">
           <Text variant="caption">{`gap="${gap}"`}</Text>
           <Grid columns={THREE} gap={gap}>{cells(THREE)}</Grid>
         </Stack>

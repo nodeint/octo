@@ -32,7 +32,7 @@ const ROUND = { borderRadius: '9999px' } as const;
 
 function Lines() {
   return (
-    <Stack gap="sm">
+    <Stack gap="md">
       <Skeleton style={{ height: '1rem', width: '15rem' }} />
       <Skeleton style={{ height: '1rem', width: '12rem' }} />
     </Stack>
@@ -41,7 +41,7 @@ function Lines() {
 
 export const Demo: Story = {
   render: () => (
-    <Stack orientation="horizontal" gap="md">
+    <Stack orientation="horizontal" gap="lg">
       <Skeleton style={{ ...ROUND, height: '3rem', width: '3rem', flexShrink: 0 }} />
       <Lines />
     </Stack>
@@ -50,9 +50,9 @@ export const Demo: Story = {
 
 export const Avatar: Story = {
   render: () => (
-    <Stack orientation="horizontal" gap="md">
+    <Stack orientation="horizontal" gap="lg">
       <Skeleton style={{ ...ROUND, height: '2.5rem', width: '2.5rem', flexShrink: 0 }} />
-      <Stack gap="sm">
+      <Stack gap="md">
         <Skeleton style={{ height: '1rem', width: '9.5rem' }} />
         <Skeleton style={{ height: '1rem', width: '6.5rem' }} />
       </Stack>
@@ -79,7 +79,7 @@ export const CardStory: Story = {
 
 export const Text: Story = {
   render: () => (
-    <Stack gap="sm">
+    <Stack gap="md">
       <Skeleton style={{ height: '1rem', width: '100%' }} />
       <Skeleton style={{ height: '1rem', width: '100%' }} />
       <Skeleton style={{ height: '1rem', width: '75%' }} />
@@ -89,12 +89,12 @@ export const Text: Story = {
 
 export const Form: Story = {
   render: () => (
-    <Stack gap="xl">
-      <Stack gap="md">
+    <Stack gap="2xl">
+      <Stack gap="lg">
         <Skeleton style={{ height: '1rem', width: '5rem' }} />
         <Skeleton size="md" />
       </Stack>
-      <Stack gap="md">
+      <Stack gap="lg">
         <Skeleton style={{ height: '1rem', width: '6rem' }} />
         <Skeleton size="md" />
       </Stack>
@@ -105,9 +105,9 @@ export const Form: Story = {
 
 export const Table: Story = {
   render: () => (
-    <Stack gap="sm">
+    <Stack gap="md">
       {Array.from({ length: 5 }, (_, row) => (
-        <Stack orientation="horizontal" key={row} gap="md">
+        <Stack orientation="horizontal" key={row} gap="lg">
           <Skeleton style={{ height: '1rem', flex: 1 }} />
           <Skeleton style={{ height: '1rem', width: '6rem' }} />
           <Skeleton style={{ height: '1rem', width: '5rem' }} />
@@ -119,7 +119,7 @@ export const Table: Story = {
 
 export const Sizes: Story = {
   render: () => (
-    <Stack gap="sm">
+    <Stack gap="md">
       {SIZES.map((size) => (
         <Skeleton key={size} size={size} />
       ))}
@@ -131,7 +131,7 @@ export const Rtl: Story = {
   name: 'RTL',
   render: () => (
     <div dir="rtl">
-      <Stack orientation="horizontal" gap="md">
+      <Stack orientation="horizontal" gap="lg">
         <Skeleton style={{ ...ROUND, height: '3rem', width: '3rem', flexShrink: 0 }} />
         <Lines />
       </Stack>

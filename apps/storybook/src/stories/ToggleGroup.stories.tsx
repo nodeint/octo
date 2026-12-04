@@ -81,7 +81,7 @@ export const Variants: Story = {
     },
   },
   render: (args) => (
-    <Stack gap="md">
+    <Stack gap="lg">
       {(['ghost', 'outline', 'secondary'] as const).map((variant) => (
         <ToggleGroup key={variant} {...args} variant={variant}>
           {FORMATS.map((format) => (

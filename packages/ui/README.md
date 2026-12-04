@@ -38,7 +38,7 @@ A stylesheet is a recipe when all of these hold:
    The exception is the sets a recipe owns: `[data-action-size]` in `action.css`,
    `[data-field-size]` in `field-control.css`, and `[data-group-size]` in `group.css` declare component tokens
    (`--action-*`, `--field-*`, `--group-*`) from the control and radius scales (`--control-*`, `--radius-*`).
-   `[data-panel-size]` in `panel.css` declares `--panel-inset` and `--panel-gap` from the `--inset-*` and `--gap-*` roles.
+   `[data-panel-size]` in `panel.css` declares `--panel-inset` and `--panel-gap` from the `--surface-space-*` scale.
    `[data-list-item-size]` and `[data-list-item-type]` in `list.css` declare `--row-*` tokens from the control, space and role scales.
    `octo/token-tier` skips custom properties declared in a recipe.
    `group.css` opts in by the `group` class, but it only hands `--group-*` tokens to the actions and fields inside a group.
@@ -86,8 +86,8 @@ A component sets the input tokens listed in the file header on its own root, and
 
 `header.css` is the `header` skin: the strip of media, content and actions at the top of a card or section, and its
 title and description type. The parts are `header`, `header-media`, `header-content`, `header-actions`,
-`header-title` and `header-description`. The gap between parts is `--header-gap` (default `--gap-md`) and the gap
-inside actions is `--header-actions-gap` (default `--gap-sm`); both are `var()` fallbacks, so a component root or an
+`header-title` and `header-description`. The gap between parts is `--header-gap` (default `--surface-space-lg`) and the gap
+inside actions is `--header-actions-gap` (default `--surface-space-md`); both are `var()` fallbacks, so a component root or an
 ancestor can set them. The strip wraps; the content is at least 8rem wide (capped by the available width), so
 media or actions wrap to their own line before the text can shrink to nothing, at any gap, and a `size="fill"` media
 takes the first line.

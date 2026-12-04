@@ -101,7 +101,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Demo: Story = {
   render: () => (
-    <Stack gap="lg">
+    <Stack gap="xl">
       <Item variant="outline">
         <ItemContent>
           <ItemTitle>Basic Item</ItemTitle>
@@ -128,7 +128,7 @@ export const Demo: Story = {
 
 export const Variant: Story = {
   render: () => (
-    <Stack gap="lg">
+    <Stack gap="xl">
       <Item>
         <Media variant="plain">
           <Icon name="inbox" />
@@ -162,7 +162,7 @@ export const Variant: Story = {
 
 export const Size: Story = {
   render: () => (
-    <Stack gap="lg">
+    <Stack gap="xl">
       <Item variant="outline">
         <Media variant="plain">
           <Icon name="inbox" />
@@ -213,7 +213,7 @@ export const WithIcon: Story = {
 
 export const WithAvatar: Story = {
   render: () => (
-    <Stack gap="lg">
+    <Stack gap="xl">
       <Item variant="outline">
         <Media>
           <Avatar size="lg">
@@ -352,7 +352,7 @@ export const Header: Story = {
 /** `ItemFooter` is a full-width row under the content, such as a status and the time it changed. */
 export const Footer: Story = {
   render: () => (
-    <Stack gap="lg">
+    <Stack gap="xl">
       {PEOPLE.map((person) => (
         <Item key={person.username} variant="outline">
           <Media>
@@ -377,7 +377,7 @@ export const Footer: Story = {
 
 export const Link: Story = {
   render: () => (
-    <Stack gap="lg">
+    <Stack gap="xl">
       <Item render={<a href="#item-docs" />}>
         <ItemContent>
           <ItemTitle>Visit our documentation</ItemTitle>
@@ -408,7 +408,7 @@ export const WithTrigger: Story = {
     // the action buttons sit above the cover and act on their own.
     const [lastAction, setLastAction] = React.useState('None yet');
     return (
-      <Stack gap="lg">
+      <Stack gap="xl">
         <ItemGroup>
           {PEOPLE.map((person) => (
             <Item key={person.username} variant="outline">

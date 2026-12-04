@@ -2,7 +2,7 @@ import * as React from 'react';
 
 import type { OmitFromUnion, SurfacePaint } from '../../lib/paint';
 import { cn } from '../../lib/utils';
-import type { BoxProps } from '../box/Box';
+import type { BoxPadding, BoxProps } from '../box/Box';
 import { Box } from '../box/Box';
 import type {
   HeaderActionProps,
@@ -25,11 +25,14 @@ import { ScrollArea } from '../scroll-area/ScrollArea';
 import type { StackProps } from '../stack/Stack';
 import { Stack } from '../stack/Stack';
 
-/** One scale for every panel: inset, gap and corner radius (`recipes/panel.css`). */
+/** One scale for every panel: space and corner radius (`recipes/panel.css`). */
 type PanelSize = 'xs' | 'sm' | 'md' | 'lg';
 
 /** The secondary surface of a filled band. */
 const FILLED_PAINT: SurfacePaint = { tone: 'base', emphasis: 'surface-secondary' };
+
+/** The padding step of each panel size; the radius takes the size itself. */
+const PANEL_PADDING = { xs: 'sm', sm: 'md', md: 'lg', lg: 'xl' } as const satisfies Record<PanelSize, BoxPadding>;
 
 const PanelSizeContext = React.createContext<PanelSize>('md');
 
@@ -67,7 +70,7 @@ function Panel({
         data-panel-figure-bleed={figureBleed ? '' : undefined}
         data-panel-reveal-scope={revealScope ? '' : undefined}
         gap="0"
-        p={size}
+        p={PANEL_PADDING[size]}
         radius={size}
         className={cn('panel', className)}
         bordered={true}
@@ -106,7 +109,7 @@ function PanelHeader({ bordered, filled, className, ...props }: PanelHeaderProps
       data-panel-header-bordered={bordered ? '' : undefined}
       data-panel-header-filled={filled ? '' : undefined}
       bleed={isBand ? ['x', 'top'] : undefined}
-      p={isBand ? size : undefined}
+      p={isBand ? PANEL_PADDING[size] : undefined}
       bordered={bordered ? 'bottom' : undefined}
       {...(filled ? FILLED_PAINT : {})}
       className={cn('panel-header', className)}
@@ -219,7 +222,7 @@ function PanelFooter({ bordered = true, filled = true, className, ...props }: Pa
       data-panel-footer-bordered={bordered ? '' : undefined}
       data-panel-footer-filled={filled ? '' : undefined}
       bleed={isBand ? ['x', 'bottom'] : undefined}
-      p={isBand ? size : undefined}
+      p={isBand ? PANEL_PADDING[size] : undefined}
       radiusBottom={isBand ? size : undefined}
       bordered={bordered ? 'top' : undefined}
       {...(filled ? FILLED_PAINT : {})}

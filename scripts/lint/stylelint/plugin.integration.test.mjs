@@ -41,7 +41,7 @@ beforeEach(() => {
   root = mkdtempSync(join(tmpdir(), 'stylelint-plugin-'));
   put('src/styles/theme/swatches.css', ':root { --blue-strong-bg: 1; }');
   put('src/styles/theme/base.css', ':root { --base-1: 1; --card: var(--base-1); }');
-  put('src/styles/layout/space.css', ':root { --space-sm: 4px; }');
+  put('src/styles/layout/space.css', ':root { --surface-space-md: 4px; }');
 });
 
 afterEach(() => rmSync(root, { recursive: true, force: true }));
@@ -63,7 +63,7 @@ test('accepts a component read of a role declared in base.css', async () => {
 });
 
 test('accepts a component read of a theme role and a layout token', async () => {
-  expect(await lint(COMPONENT, '.x { a: var(--card); b: var(--space-sm); }')).toEqual([]);
+  expect(await lint(COMPONENT, '.x { a: var(--card); b: var(--surface-space-md); }')).toEqual([]);
 });
 
 test('accepts a recipe that declares a custom property from a raw step', async () => {
@@ -77,8 +77,8 @@ test('errors on a recipe property that reads a raw step', async () => {
 });
 
 test('errors when a theme file reads a layout token', async () => {
-  expect(await lint('src/styles/theme/b.css', ':root { --y: var(--space-sm); }')).toEqual([
-    expect.stringMatching(/^error: A theme token file reads layout token "--space-sm"/),
+  expect(await lint('src/styles/theme/b.css', ':root { --y: var(--surface-space-md); }')).toEqual([
+    expect.stringMatching(/^error: A theme token file reads layout token "--surface-space-md"/),
   ]);
 });
 
@@ -93,7 +93,7 @@ test('accepts a theme file reading a raw step of its own axis', async () => {
 });
 
 test('does not check typography.css, components.css or appearance files', async () => {
-  const code = ':root { --y: var(--space-sm); --z: var(--blue-strong-bg); }';
+  const code = ':root { --y: var(--surface-space-md); --z: var(--blue-strong-bg); }';
   expect(await lint('src/styles/typography.css', code)).toEqual([]);
   expect(await lint('src/styles/components.css', code)).toEqual([]);
   expect(await lint('src/styles/appearance/p.css', code)).toEqual([]);

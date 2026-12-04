@@ -69,7 +69,7 @@ function Person({ person }: { person: (typeof PEOPLE)[keyof typeof PEOPLE] }) {
 
 export const Demo: Story = {
   render: () => (
-    <Stack orientation="horizontal" gap="xl">
+    <Stack orientation="horizontal" gap="2xl">
       <Avatar>
         <AvatarImage src={PEOPLE.shadcn.src} alt={PEOPLE.shadcn.alt} style={GRAYSCALE} />
         <AvatarFallback>CN</AvatarFallback>
@@ -169,7 +169,7 @@ export const GroupWithIcon: Story = {
 
 export const Sizes: Story = {
   render: () => (
-    <Stack orientation="horizontal" gap="sm" style={GRAYSCALE}>
+    <Stack orientation="horizontal" gap="md" style={GRAYSCALE}>
       {SIZES.map((size) => (
         <Avatar key={size} size={size}>
           <AvatarImage src={PEOPLE.shadcn.src} alt={PEOPLE.shadcn.alt} />
@@ -208,7 +208,7 @@ export const Rtl: Story = {
   name: 'RTL',
   render: () => (
     <div dir="rtl">
-      <Stack orientation="horizontal" gap="xl">
+      <Stack orientation="horizontal" gap="2xl">
         <Avatar>
           <AvatarImage src={PEOPLE.shadcn.src} alt={PEOPLE.shadcn.alt} style={GRAYSCALE} />
           <AvatarFallback>CN</AvatarFallback>

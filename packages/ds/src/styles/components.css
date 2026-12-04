@@ -32,7 +32,7 @@
   --switch-track-height-sm: 0.875rem;
   --switch-track-width-sm: 1.5rem;
   --switch-thumb-size-sm: 0.625rem; /* 10: 2px inset in the 14px track */
-  --switch-thumb-inset: var(--space-xxs); /* 2 */
+  --switch-thumb-inset: var(--surface-space-xs); /* 2 */
   --switch-thumb-shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 0 0 0.5px rgb(0 0 0 / 0.08);
   --switch-radius: var(--radius-round);
   --switch-thumb-radius: var(--radius-round);
@@ -54,7 +54,7 @@
 
   /* Slider: track thickness, thumb size, and corner radii */
   --slider-thumb-size: 1rem;
-  --slider-track-height: var(--space-xs); /* 4 */
+  --slider-track-height: var(--surface-space-sm); /* 4 */
   --slider-track-radius: var(--radius-round);
   --slider-indicator-radius: var(--radius-round);
   --slider-thumb-radius: var(--radius-round);
@@ -77,18 +77,18 @@
   --bubble-edge: 0 0 0 var(--surface-border-width) var(--base-border);
 
   /* Tooltip: its own padding (not a floating step) and the arrow */
-  --tooltip-pad-y: var(--inset-xs);
-  --tooltip-pad-x: var(--inset-sm);
-  --tooltip-gap: var(--gap-xs);
+  --tooltip-pad-y: var(--surface-space-sm);
+  --tooltip-pad-x: var(--surface-space-md);
+  --tooltip-gap: var(--surface-space-sm);
   --tooltip-arrow-size: 0.625rem;
-  --tooltip-arrow-inset: var(--space-xxs); /* 2 */
+  --tooltip-arrow-inset: var(--surface-space-xs); /* 2 */
   --tooltip-arrow-radius: 0.1875rem;
 
   /* Floating: how far a panel slides in from its anchor */
   --floating-slide-distance: 0.5rem;
 
   /* Tab: selected-tab underline and trigger shrink */
-  --tab-indicator-thickness: var(--space-xxs); /* 2 */
+  --tab-indicator-thickness: var(--surface-space-xs); /* 2 */
   --tab-indicator-offset: -0.3125rem;
   --tab-trigger-shrink: var(--action-border-width); /* 1, the tab's own border */
   --tab-active-background: var(--base-bg);

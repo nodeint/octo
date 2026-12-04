@@ -1,6 +1,6 @@
 .kbd {
-  --chip-px: var(--space-xs);
-  --chip-gap: var(--space-xs);
+  --chip-px: var(--surface-space-sm);
+  --chip-gap: var(--surface-space-sm);
   --chip-min-width: var(--control-height-xs);
   pointer-events: none;
   user-select: none;
@@ -14,5 +14,5 @@
 .kbd-group {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-xs);
+  gap: var(--surface-space-sm);
 }

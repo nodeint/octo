@@ -62,7 +62,7 @@ export const Demo: Story = {
 export const Sizes: Story = {
   parameters: { docs: { description: { story: 'The two type sets, `md` and `sm`, with the same content.' } } },
   render: () => (
-    <Stack gap="lg">
+    <Stack gap="xl">
       {SIZES.map((size) => (
         <Framed key={size} caption={`size="${size}"`}>
           <Header size={size} style={{ width: '100%' }}>
@@ -80,7 +80,7 @@ export const Sizes: Story = {
 export const Slots: Story = {
   parameters: { docs: { description: { story: 'Each slot filled and left out: content only, a title or a description alone, an action or media with the content slot empty, and media beside content.' } } },
   render: () => (
-    <Stack gap="lg">
+    <Stack gap="xl">
       <Framed caption="title and description, content only">
         <Header style={{ width: '100%' }}>
           <HeaderContent>
@@ -140,7 +140,7 @@ export const MediaPlacements: Story = {
     docs: { description: { story: '`HeaderMedia` sits beside the content with the default `placement`, or on its own line above it with `placement="top"`.' } },
   },
   render: () => (
-    <Stack gap="lg">
+    <Stack gap="xl">
       {(['start', 'top'] as const).map((placement) => (
         <Framed key={placement} caption={`placement="${placement}"`}>
           <Header style={{ width: '100%' }}>

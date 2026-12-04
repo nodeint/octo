@@ -41,12 +41,12 @@ const TAGS = [
 
 function ActivityList({ count = 24, first = 0 }: { count?: number; first?: number }): React.JSX.Element {
   return (
-    <Stack gap="sm" p="md">
+    <Stack gap="md" p="lg">
       {Array.from({ length: count }, (_, index) => {
         const id = first + index;
         const [title, meta] = ACTIVITIES[((id % ACTIVITIES.length) + ACTIVITIES.length) % ACTIVITIES.length];
         return (
-          <Stack key={id} gap="xxs">
+          <Stack key={id} gap="xs">
             <Text variant="label">{title}</Text>
             <Text variant="description">{meta}</Text>
           </Stack>
@@ -58,9 +58,9 @@ function ActivityList({ count = 24, first = 0 }: { count?: number; first?: numbe
 
 function TagStrip({ count = TAGS.length }: { count?: number }): React.JSX.Element {
   return (
-    <Stack orientation="horizontal" gap="sm" p="sm" style={{ width: 'max-content' }}>
+    <Stack orientation="horizontal" gap="md" p="md" style={{ width: 'max-content' }}>
       {TAGS.slice(0, count).map((tag) => (
-        <Box key={tag} bordered radius="md" px="sm" py="xs"><Text variant="label">{tag}</Text></Box>
+        <Box key={tag} bordered radius="md" px="md" py="sm"><Text variant="label">{tag}</Text></Box>
       ))}
     </Stack>
   );

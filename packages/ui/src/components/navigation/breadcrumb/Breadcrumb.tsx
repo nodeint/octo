@@ -21,7 +21,7 @@ function BreadcrumbList(props: StackProps): React.JSX.Element {
       render={<ol />}
       data-slot="breadcrumb-list"
       orientation="horizontal"
-      gap="xs"
+      gap="sm"
       {...props}
     />
   );
@@ -33,7 +33,7 @@ function BreadcrumbItem(props: StackProps): React.JSX.Element {
       render={<li />}
       data-slot="breadcrumb-item"
       orientation="horizontal"
-      gap="xs"
+      gap="sm"
       {...props}
     />
   );

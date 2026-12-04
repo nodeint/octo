@@ -121,9 +121,9 @@ export const Demo: Story = {
 export const Roles: Story = {
   parameters: { docs: { description: { story: 'Every type role, grouped by use, where the check compares each role with its tokens.' } } },
   render: () => (
-    <Stack gap="lg">
+    <Stack gap="xl">
       {ROLE_GROUPS.map((group) => (
-        <Stack key={group.name} gap="xs">
+        <Stack key={group.name} gap="sm">
           <Text variant="label-sm">{group.name}</Text>
           {group.roles.map((role) => (
             <Text key={role} variant={role} data-testid={`role-${role}`}>{role}: Pack my box with five dozen liquor jugs</Text>
@@ -146,7 +146,7 @@ export const Roles: Story = {
 export const Alignments: Story = {
   parameters: { docs: { description: { story: 'Every `align` value in left-to-right and right-to-left text.' } } },
   render: () => (
-    <Stack gap="md">
+    <Stack gap="lg">
       {(['ltr', 'rtl'] as const).map((dir) => (
         <div key={dir} dir={dir} style={{ width: '16rem' }}>
           {ALIGNS.map((align) => (
@@ -170,7 +170,7 @@ export const Alignments: Story = {
 export const Overflows: Story = {
   parameters: { docs: { description: { story: 'Every `overflow` mode in a bounded width: truncate, clamp, break, pre and no-wrap.' } } },
   render: () => (
-    <Stack gap="md" style={{ paddingInlineEnd: '12rem' }}>
+    <Stack gap="lg" style={{ paddingInlineEnd: '12rem' }}>
       {OVERFLOWS.map((overflow) => (
         <div key={overflow} style={{ width: '14rem' }}>
           <Text variant="label-sm" render={<div />}>{overflow}</Text>
@@ -214,7 +214,7 @@ export const Italic: Story = {
   parameters: { docs: { description: { story: 'Italic text next to upright text.' } } },
   args: { italic: true, children: 'Italic text' },
   render: (args) => (
-    <Stack gap="xs">
+    <Stack gap="sm">
       <Captioned caption="italic"><Text {...args} /></Captioned>
       <Captioned caption="italic unset"><Text>Upright text</Text></Captioned>
     </Stack>
@@ -231,9 +231,9 @@ const FIGURES = ['1,111.11', '8,888.88', '1.00', '1,000,000.00'];
 export const Numeric: Story = {
   parameters: { docs: { description: { story: 'Tabular figures keep the digits of a column aligned; the default figures do not.' } } },
   render: () => (
-    <Stack orientation="horizontal" gap="xl">
+    <Stack orientation="horizontal" gap="2xl">
       {[false, true].map((numeric) => (
-        <Stack key={String(numeric)} gap="xs" style={{ width: '9rem' }}>
+        <Stack key={String(numeric)} gap="sm" style={{ width: '9rem' }}>
           <Text variant="label-sm">{numeric ? 'numeric' : 'default'}</Text>
           {FIGURES.map((figure) => (
             <Text
@@ -262,7 +262,7 @@ export const Numeric: Story = {
 export const Colors: Story = {
   parameters: { docs: { description: { story: 'Which roles set a color: `label-sm` is muted, `description` and `caption` are subtle, the rest inherit.' } } },
   render: () => (
-    <Stack gap="xs">
+    <Stack gap="sm">
       <Text variant="body" data-testid="color-body">Body inherits the parent color</Text>
       <Text variant="label-sm" data-testid="color-label-sm">Label small is muted</Text>
       <Text variant="description" data-testid="color-description">Description is subtle</Text>
@@ -288,9 +288,9 @@ const TONE_LEVELS = ['strong', 'subtle', 'muted'] as const;
 export const Tones: Story = {
   parameters: { docs: { description: { story: 'Every `tone` at every `toneLevel`, where the check compares each color with the tone slot it reads.' } } },
   render: () => (
-    <Stack gap="xs">
+    <Stack gap="sm">
       {TONES.map((tone) => (
-        <Stack key={tone} orientation="horizontal" gap="lg">
+        <Stack key={tone} orientation="horizontal" gap="xl">
           {TONE_LEVELS.map((level) => (
             <Text key={level} tone={tone} toneLevel={level} data-testid={`tone-${tone}-${level}`}>{tone} {level}</Text>
           ))}
@@ -337,7 +337,7 @@ const ELEMENTS = [
 export const SemanticElements: Story = {
   parameters: { docs: { description: { story: '`render` swaps the element so the text keeps its role and gets the right meaning, and the check asserts each tag.' } } },
   render: () => (
-    <Stack gap="xs">
+    <Stack gap="sm">
       <Text variant="display" render={<h1 data-testid="el-h1" />}>Heading one</Text>
       <Text variant="title-lg" render={<h2 data-testid="el-h2" />}>Heading two</Text>
       <Text variant="title-md" render={<h3 data-testid="el-h3" />}>Heading three</Text>

@@ -44,7 +44,7 @@ export const Demo: Story = {
 
 export const Variants: Story = {
   render: (args) => (
-    <Stack gap="md">
+    <Stack gap="lg">
       {VARIANTS.map((variant) => (
         <Editable key={variant} {...args} variant={variant} value={`Variant ${variant}`} />
       ))}

@@ -1,9 +1,39 @@
 /*
- * Layout axis: size, space, radius, border, motion, z-index, and opacity tokens.
+ * Layout axis: space, box size, control size, icon size, radius, and border width tokens.
+ * Inset, motion, z-index, and opacity are in ../foundations.css.
  * A theme can override these variables. Values are plain.
  */
 
 :root {
+  /* Space: one scale for padding and for the gap between children. Outside @workspace/ui, spacing reads a step of it. */
+  --surface-space-xs: 0.125rem;
+  --surface-space-sm: 0.25rem;
+  --surface-space-md: 0.5rem;
+  --surface-space-lg: 0.75rem;
+  --surface-space-xl: 1rem;
+  --surface-space-2xl: 1.5rem;
+  --surface-space-3xl: 2rem;
+  --surface-space-4xl: 3rem;
+
+  /* Box size: fixed and capped block sizes, one scale on each axis. Smaller than xs is a control size. */
+  --surface-w-xs: 8rem;
+  --surface-w-sm: 12rem;
+  --surface-w-md: 16rem;
+  --surface-w-lg: 20rem;
+  --surface-w-xl: 30rem;
+  --surface-w-2xl: 40rem;
+  --surface-w-3xl: 48rem;
+  --surface-w-4xl: 60rem;
+
+  --surface-h-xs: 8rem;
+  --surface-h-sm: 12rem;
+  --surface-h-md: 16rem;
+  --surface-h-lg: 20rem;
+  --surface-h-xl: 30rem;
+  --surface-h-2xl: 40rem;
+  --surface-h-3xl: 48rem;
+  --surface-h-4xl: 60rem;
+
   /*
    * Control size: one step (xs … xl) owns height, inline padding, and gap.
    * --control-target-min is the touch target: 44px for a coarse pointer, 16px for a fine one.
@@ -42,24 +72,6 @@
   --icon-md: 1rem;
   --icon-lg: 1.25rem;
 
-  /* Box size: fixed and capped block sizes, one scale on each axis. Smaller than xs is a control size. */
-  --surface-w-xs: 8rem;
-  --surface-w-sm: 12rem;
-  --surface-w-md: 16rem;
-  --surface-w-lg: 20rem;
-  --surface-w-xl: 30rem;
-  --surface-w-2xl: 40rem;
-  --surface-w-3xl: 48rem;
-  --surface-w-4xl: 60rem;
-  --surface-h-xs: 8rem;
-  --surface-h-sm: 12rem;
-  --surface-h-md: 16rem;
-  --surface-h-lg: 20rem;
-  --surface-h-xl: 30rem;
-  --surface-h-2xl: 40rem;
-  --surface-h-3xl: 48rem;
-  --surface-h-4xl: 60rem;
-
   /*
    * Radius: three sets, each with its own values, so an appearance can shape them apart.
    * surface: cards, panes, menus, dialogs, list rows, media. field: single-line inputs. action: buttons, links, tabs.
@@ -90,34 +102,6 @@
   --action-radius-lg: 1rem;
   --action-radius-block: 1rem;
 
-  /* Space: raw steps. Read only by the gap and inset roles below. */
-  --space-xxs: 0.125rem;
-  --space-xs: 0.25rem;
-  --space-sm: 0.5rem;
-  --space-md: 0.75rem;
-  --space-lg: 1rem;
-  --space-xl: 1.5rem;
-  --space-2xl: 2rem;
-  --space-3xl: 3rem;
-
-  /* Gap: space between children. Outside @workspace/ui, spacing goes through gap and inset, never a raw step. */
-  --gap-xxs: var(--space-xxs);
-  --gap-xs: var(--space-xs);
-  --gap-sm: var(--space-sm);
-  --gap-md: var(--space-md);
-  --gap-lg: var(--space-lg);
-  --gap-xl: var(--space-xl);
-  --gap-2xl: var(--space-2xl);
-  --gap-3xl: var(--space-3xl);
-
-  /* Inset: padding of one box. --inset is what the nearest container gives its children; Box bleed reads it. */
-  --inset: 0px;
-  --inset-xs: var(--space-xs);
-  --inset-sm: var(--space-sm);
-  --inset-md: var(--space-md);
-  --inset-lg: var(--space-lg);
-  --inset-xl: var(--space-xl);
-
   /*
    * Border width: three sets, as with radius, so an appearance can weigh them apart. Components read a set, never a step.
    * surface: boxes, panes, list rows, tables, modal rules, separators. field: inputs, choice controls, sliders, toolbars.
@@ -127,30 +111,4 @@
   --surface-border-width: 0.0625rem;
   --field-border-width: 0.0625rem;
   --action-border-width: 0.0625rem;
-
-  /* Motion: durations and easings. Prefer these over raw duration-* and ease-*. */
-  --motion-duration-fast: 100ms;
-  --motion-duration-normal: 200ms;
-  --motion-duration-slow: 300ms;
-
-  --ease-standard: cubic-bezier(0.6, 0, 0.2, 1);
-  --ease-enter: cubic-bezier(0.3, 0.8, 0.6, 1);
-  --ease-exit: cubic-bezier(0.7, 0.1, 0.75, 0.9);
-
-  /* Default motion for a plain `transition`: the hover motion. */
-  --default-transition-duration: 100ms;
-  --default-transition-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
-
-  /*
-   * Z-index: local levels stack content in one surface; --z-floating is shared by every portaled layer
-   * (a menu in a dialog must stay above it, so DOM order decides between layers).
-   */
-  --z-base: 0;
-  --z-raised: 10;
-  --z-chrome: 20;
-  --z-floating: 500;
-  --z-top: 10000;
-
-  /* Opacity: fades content that is switched off or quiet. A fade that carries no meaning uses the muted color. */
-  --opacity-dim: 0.5;
 }

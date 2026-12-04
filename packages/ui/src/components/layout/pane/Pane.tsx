@@ -8,7 +8,7 @@ type PaneProps = FlexProps
 
 function Pane({
   className,
-  p = 'md',
+  p = 'lg',
   radius = 'md',
   variant,
   tone,
