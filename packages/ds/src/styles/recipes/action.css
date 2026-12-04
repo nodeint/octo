@@ -139,7 +139,7 @@
  *   font-size       label font (--role-action-sm-* for xs and sm, --role-action-* for md and lg),
  *   leading         its line height
  *   font-weight     and its weight
- * The steps and their raw values live in layout/index.css.
+ * The steps and their raw values live in dimension.css.
  */
 [data-action-size] {
   &[data-action-size='xs'] {

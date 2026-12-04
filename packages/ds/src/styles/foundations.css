@@ -1,6 +1,6 @@
 /*
  * Foundation tokens, outside the layout axis: inset, motion, z-index, and opacity tokens.
- * The size, space, radius and border width tokens are in layout/index.css. A theme can override these variables. Values are plain.
+ * The size, space, radius and border width tokens are in dimension.css. A theme can override these variables. Values are plain.
  */
 
 :root {

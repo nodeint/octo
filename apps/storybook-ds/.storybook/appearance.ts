@@ -46,7 +46,7 @@ export const APPEARANCE_AXES = [
     key: 'layout',
     label: 'Layout',
     dataset: 'appearanceLayout',
-    options: [DEFAULT_OPTION, 'compact', 'sharp', 'airy', 'editorial', 'playful'],
+    options: [DEFAULT_OPTION, 'compact', 'airy'],
   },
 ] as const satisfies readonly AppearanceAxis[];
 

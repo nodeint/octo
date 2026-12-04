@@ -28,7 +28,7 @@
 @import "./shadow.css" layer(theme);
 
 /* Layer */
-@import "./layout/index.css" layer(layout);
+@import "./dimension.css" layer(layout);
 
 /* Recipes */
 @import "./recipes/index.css" layer(recipes);

@@ -1,6 +1,6 @@
 /*
  * Layout axis: space, box size, control size, icon size, radius, and border width tokens.
- * Inset, motion, z-index, and opacity are in ../foundations.css.
+ * Inset, motion, z-index, and opacity are in foundations.css.
  * A theme can override these variables. Values are plain.
  */
 
