@@ -22,7 +22,7 @@
 
 .table-footer {
   border-top: var(--border-width-thin) solid var(--base-border);
-  background-color: var(--base-bg-muted);
+  background-color: var(--base-bg-secondary);
   font-size: var(--role-label-size);
   line-height: var(--role-label-leading);
   font-weight: var(--role-label-weight);
@@ -40,12 +40,12 @@
 }
 
 .table-row:hover {
-  background-color: var(--base-bg-active);
+  background-color: var(--base-bg-hover);
 }
 
 .table-row:has([aria-expanded='true']),
 .table-row[data-state='selected'] {
-  background-color: var(--base-bg-muted);
+  background-color: var(--base-bg-secondary);
 }
 
 .table-head {
@@ -77,10 +77,4 @@
   line-height: var(--role-description-leading);
   font-weight: var(--role-description-weight);
   color: var(--variant-fg-subtle);
-}
-
-.data-table {
-  overflow: hidden;
-  border: var(--border-width-thin) solid var(--base-border);
-  border-radius: var(--radius-xs);
 }

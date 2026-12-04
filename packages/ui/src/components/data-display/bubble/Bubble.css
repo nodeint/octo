@@ -62,7 +62,7 @@
 }
 
 .bubble[data-variant='muted'] > .bubble-content {
-  background-color: var(--base-bg-muted);
+  background-color: var(--base-bg-secondary);
   color: var(--variant-fg);
 }
 

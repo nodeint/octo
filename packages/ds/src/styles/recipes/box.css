@@ -13,35 +13,38 @@
   }
 }
 
-/* cancel the padding of the container around the box; the container declares it as --inset (0 when none does) */
+/*
+ * cancel the padding of the container around the box; the container declares it as --inset (0 when none does).
+ * data-box-bleed holds one side or a space separated list, so each side is matched as a word.
+ */
 [data-box-bleed] {
-  &[data-box-bleed='x'],
-  &[data-box-bleed='all'] {
+  &[data-box-bleed~='x'],
+  &[data-box-bleed~='all'] {
     margin-inline: calc(var(--inset) * -1);
   }
 
-  &[data-box-bleed='y'],
-  &[data-box-bleed='all'] {
+  &[data-box-bleed~='y'],
+  &[data-box-bleed~='all'] {
     margin-block: calc(var(--inset) * -1);
   }
 
-  &[data-box-bleed='x'] {
+  &[data-box-bleed~='x'] {
     width: auto;
   }
 
-  &[data-box-bleed='top'] {
+  &[data-box-bleed~='top'] {
     margin-block-start: calc(var(--inset) * -1);
   }
 
-  &[data-box-bleed='bottom'] {
+  &[data-box-bleed~='bottom'] {
     margin-block-end: calc(var(--inset) * -1);
   }
 
-  &[data-box-bleed='start'] {
+  &[data-box-bleed~='start'] {
     margin-inline-start: calc(var(--inset) * -1);
   }
 
-  &[data-box-bleed='end'] {
+  &[data-box-bleed~='end'] {
     margin-inline-end: calc(var(--inset) * -1);
   }
 }
@@ -128,26 +131,33 @@
  * Radius: `radius` rounds every corner. A side (`radiusTop`, `radiusBottom`, `radiusStart`, `radiusEnd`) rounds its two
  * corners, and a corner (`radiusTopStart`, `radiusTopEnd`, `radiusBottomStart`, `radiusBottomEnd`) rounds one.
  * Later rules win, so corner beats side beats `radius`. Logical corners follow the writing direction.
+ * `radius` also declares --box-radius for descendants, so a Media with radius="adaptive" can round concentrically.
+ * Sides and corners do not change --box-radius.
  */
 [data-box-radius] {
   &[data-box-radius='xs'] {
-    border-radius: var(--radius-surface-xs);
+    --box-radius: var(--radius-surface-xs);
+    border-radius: var(--box-radius);
   }
 
   &[data-box-radius='sm'] {
-    border-radius: var(--radius-surface-sm);
+    --box-radius: var(--radius-surface-sm);
+    border-radius: var(--box-radius);
   }
 
   &[data-box-radius='md'] {
-    border-radius: var(--radius-surface-md);
+    --box-radius: var(--radius-surface-md);
+    border-radius: var(--box-radius);
   }
 
   &[data-box-radius='lg'] {
-    border-radius: var(--radius-surface-lg);
+    --box-radius: var(--radius-surface-lg);
+    border-radius: var(--box-radius);
   }
 
   &[data-box-radius='0'] {
-    border-radius: 0;
+    --box-radius: 0px;
+    border-radius: var(--box-radius);
   }
 }
 

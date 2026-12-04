@@ -72,7 +72,7 @@ function DrawerContent({
           data-slot="drawer-content"
           data-list-item-type="header"
           data-side={side}
-          render={<Panel />}
+          render={<Panel tone="base" emphasis="surface-elevate" />}
           className={cn('modal-content modal-side drawer-content', className)}
           {...props}
         >

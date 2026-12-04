@@ -27,7 +27,6 @@
   --lime-fg-muted: color-mix(in oklab, var(--lime-fg) 60%, transparent);
   --lime-bg: var(--lime-1);
   --lime-bg-secondary: var(--lime-2);
-  --lime-bg-muted: var(--lime-3);
   --lime-bg-hover: var(--lime-4);
   --lime-bg-active: var(--lime-5);
   --lime-bg-disabled: color-mix(in oklab, var(--lime-2) 50%, transparent);
@@ -58,7 +57,6 @@
   --tone-fg-muted: var(--lime-fg-muted);
   --tone-bg: var(--lime-bg);
   --tone-bg-secondary: var(--lime-bg-secondary);
-  --tone-bg-muted: var(--lime-bg-muted);
   --tone-bg-hover: var(--lime-bg-hover);
   --tone-bg-active: var(--lime-bg-active);
   --tone-bg-disabled: var(--lime-bg-disabled);

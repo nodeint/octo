@@ -1,7 +1,7 @@
 /*
  * Shared paint emphasis. A theme (primary, destructive, ...) maps its roles onto the --tone-* slots for
  * [data-paint^='<theme>-'] in its own file; data-paint='<theme>-<emphasis>' then reads only --tone-* here.
- * Emphasis: solid, solid-subtle, ghost, ghost-subtle, surface. Slots a variant does not declare follow base.css.
+ * Emphasis: solid, solid-subtle, ghost, ghost-subtle, surface, surface-elevate, surface-secondary. Slots a variant does not declare follow base.css.
  */
 [data-paint*='-'] {
   --variant-border-color: var(--tone-border);
@@ -58,10 +58,30 @@
   --variant-fg: var(--tone-fg-subtle);
 }
 
-[data-paint$='-surface'] {
-  --variant-bg: var(--tone-bg-secondary);
+/*
+ * surface family: an opaque fill named for where it is used, so each theme picks the color that reads right there.
+ *   surface            a panel or card that sits on the page
+ *   surface-elevate    a popup or modal above the page
+ *   surface-secondary  a band inside a surface, such as a header or footer
+ * A tone without its own elevate slot falls back to its background fill.
+ */
+[data-paint$='-surface'],
+[data-paint$='-surface-elevate'],
+[data-paint$='-surface-secondary'] {
   --variant-fg: var(--tone-fg);
   --variant-fg-subtle: var(--tone-fg-subtle);
   --variant-border-color: var(--tone-border);
+}
+
+[data-paint$='-surface'] {
+  --variant-bg: var(--tone-bg);
+}
+
+[data-paint$='-surface-elevate'] {
+  --variant-bg: var(--tone-bg-elevate, var(--tone-bg));
+}
+
+[data-paint$='-surface-secondary'] {
+  --variant-bg: var(--tone-bg-secondary);
 }
 

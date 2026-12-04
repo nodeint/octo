@@ -21,10 +21,14 @@
   cursor: default;
   outline: none;
   user-select: none;
+  color: var(--variant-fg);
 
-  &:is(:hover, :focus, [data-highlighted]) {
-    background-color: var(--base-bg-active);
-    color: var(--variant-fg);
+  &:is(:hover) {
+    background-color: var(--variant-bg-hover);
+  }
+
+  &:is(:focus, [data-highlighted]) {
+    background-color: var(--variant-bg-active);
   }
 
   /* Icon glyph size beside the row text. */
@@ -55,7 +59,7 @@
 
 .menu-sub-trigger {
   &:is([data-popup-open], [data-open]) {
-    background-color: var(--base-bg-active);
+    background-color: var(--variant-bg-active);
     color: var(--variant-fg);
   }
 }

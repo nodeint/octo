@@ -27,7 +27,6 @@
   --gold-fg-muted: color-mix(in oklab, var(--gold-fg) 60%, transparent);
   --gold-bg: var(--gold-1);
   --gold-bg-secondary: var(--gold-2);
-  --gold-bg-muted: var(--gold-3);
   --gold-bg-hover: var(--gold-4);
   --gold-bg-active: var(--gold-5);
   --gold-bg-disabled: color-mix(in oklab, var(--gold-2) 50%, transparent);
@@ -58,7 +57,6 @@
   --tone-fg-muted: var(--gold-fg-muted);
   --tone-bg: var(--gold-bg);
   --tone-bg-secondary: var(--gold-bg-secondary);
-  --tone-bg-muted: var(--gold-bg-muted);
   --tone-bg-hover: var(--gold-bg-hover);
   --tone-bg-active: var(--gold-bg-active);
   --tone-bg-disabled: var(--gold-bg-disabled);

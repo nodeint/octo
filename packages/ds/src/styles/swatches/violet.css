@@ -27,7 +27,6 @@
   --violet-fg-muted: color-mix(in oklab, var(--violet-fg) 60%, transparent);
   --violet-bg: var(--violet-1);
   --violet-bg-secondary: var(--violet-2);
-  --violet-bg-muted: var(--violet-3);
   --violet-bg-hover: var(--violet-4);
   --violet-bg-active: var(--violet-5);
   --violet-bg-disabled: color-mix(in oklab, var(--violet-2) 50%, transparent);
@@ -58,7 +57,6 @@
   --tone-fg-muted: var(--violet-fg-muted);
   --tone-bg: var(--violet-bg);
   --tone-bg-secondary: var(--violet-bg-secondary);
-  --tone-bg-muted: var(--violet-bg-muted);
   --tone-bg-hover: var(--violet-bg-hover);
   --tone-bg-active: var(--violet-bg-active);
   --tone-bg-disabled: var(--violet-bg-disabled);

@@ -51,17 +51,19 @@ type BoxBleedWithoutWidth = 'x' | 'all';
 /**
  * `width` and a bleed over the inline axis (`x`, `all`) ask for different widths, so the types allow only one of them.
  */
+type BoxBleedWithWidth = Exclude<BoxBleed, BoxBleedWithoutWidth>;
 type BoxBleedWidth =
-  | { bleed?: Exclude<BoxBleed, BoxBleedWithoutWidth>; width?: BoxSize }
-  | { bleed?: BoxBleed; width?: undefined };
+  | { bleed?: BoxBleedWithWidth | readonly BoxBleedWithWidth[]; width?: BoxSize }
+  | { bleed?: BoxBleed | readonly BoxBleed[]; width?: undefined };
 
 type BoxBaseProps<Element extends React.ElementType = 'div'> = useRender.ComponentProps<Element> & BoxPaint & {
   /**
    * Extends the box to the edges of the container that pads it, by a negative margin of `--inset`.
    * The container declares `--inset` with the same value as its padding; without one the bleed is 0.
    * The box does not pad itself again; give it its own padding to keep content aligned.
+   * A list bleeds every side it names, such as `['x', 'top']` for a band that reaches the top and both sides.
    */
-  bleed?: BoxBleed;
+  bleed?: BoxBleed | readonly BoxBleed[];
   /** The height, a step of the `--box-h-*` scale or `full`. */
   height?: BoxSize;
   /** The corner radius step on every corner. */
@@ -172,7 +174,7 @@ function BoxRoot({
     ),
     state: {
       'paint': paint,
-      'box-bleed': bleed,
+      'box-bleed': Array.isArray(bleed) ? bleed.join(' ') : bleed,
       'box-width': width,
       'box-height': height,
       'box-radius': radius,

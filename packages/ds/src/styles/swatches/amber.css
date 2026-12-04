@@ -28,7 +28,6 @@
   
   --amber-bg: var(--amber-1);
   --amber-bg-secondary: var(--amber-2);
-  --amber-bg-muted: var(--amber-3);
   --amber-bg-hover: var(--amber-4);
   --amber-bg-active: var(--amber-5);
   --amber-bg-disabled: color-mix(in oklab, var(--amber-2) 50%, transparent);
@@ -59,7 +58,6 @@
   --tone-fg-muted: var(--amber-fg-muted);
   --tone-bg: var(--amber-bg);
   --tone-bg-secondary: var(--amber-bg-secondary);
-  --tone-bg-muted: var(--amber-bg-muted);
   --tone-bg-hover: var(--amber-bg-hover);
   --tone-bg-active: var(--amber-bg-active);
   --tone-bg-disabled: var(--amber-bg-disabled);

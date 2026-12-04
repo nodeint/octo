@@ -27,7 +27,6 @@
   --iris-fg-muted: color-mix(in oklab, var(--iris-fg) 60%, transparent);
   --iris-bg: var(--iris-1);
   --iris-bg-secondary: var(--iris-2);
-  --iris-bg-muted: var(--iris-3);
   --iris-bg-hover: var(--iris-4);
   --iris-bg-active: var(--iris-5);
   --iris-bg-disabled: color-mix(in oklab, var(--iris-2) 50%, transparent);
@@ -58,7 +57,6 @@
   --tone-fg-muted: var(--iris-fg-muted);
   --tone-bg: var(--iris-bg);
   --tone-bg-secondary: var(--iris-bg-secondary);
-  --tone-bg-muted: var(--iris-bg-muted);
   --tone-bg-hover: var(--iris-bg-hover);
   --tone-bg-active: var(--iris-bg-active);
   --tone-bg-disabled: var(--iris-bg-disabled);

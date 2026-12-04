@@ -27,7 +27,6 @@
   --indigo-fg-muted: color-mix(in oklab, var(--indigo-fg) 60%, transparent);
   --indigo-bg: var(--indigo-1);
   --indigo-bg-secondary: var(--indigo-2);
-  --indigo-bg-muted: var(--indigo-3);
   --indigo-bg-hover: var(--indigo-4);
   --indigo-bg-active: var(--indigo-5);
   --indigo-bg-disabled: color-mix(in oklab, var(--indigo-2) 50%, transparent);
@@ -58,7 +57,6 @@
   --tone-fg-muted: var(--indigo-fg-muted);
   --tone-bg: var(--indigo-bg);
   --tone-bg-secondary: var(--indigo-bg-secondary);
-  --tone-bg-muted: var(--indigo-bg-muted);
   --tone-bg-hover: var(--indigo-bg-hover);
   --tone-bg-active: var(--indigo-bg-active);
   --tone-bg-disabled: var(--indigo-bg-disabled);

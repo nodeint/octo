@@ -13,8 +13,8 @@
  * passes data-size and never sets a width itself; a size it does not offer is simply never passed.
  *
  * Input tokens a component may set on its own root:
- *   --modal-background, --modal-shadow
- * Shell layout, inset, gap and the footer band come from panel.css: a modal adds `panel` and `panel-footer`.
+ *   --modal-shadow
+ * Shell layout, inset, radius and the footer band come from Panel and panel.css: a modal adds `panel` and `panel-footer`.
  */
 
 /* Scrim paint. */
@@ -44,10 +44,8 @@
   }
 }
 
-/* Panel surface. Placement comes from modal-centered or modal-side. */
+/* Panel surface: the Panel's Box paint colors it. Placement comes from modal-centered or modal-side. */
 .modal-content {
-  background-color: var(--modal-background, var(--dialog));
-  color: var(--variant-fg);
   box-shadow: var(--modal-shadow, 0 0 0 var(--border-width-thin) var(--base-border));
   outline: none;
 }
@@ -60,7 +58,6 @@
   left: 50%;
   width: calc(100% - var(--space-md) * 2);
   translate: -50% -50%;
-  border-radius: var(--panel-radius);
   animation-duration: var(--motion-duration-fast);
 
   &[data-open] {

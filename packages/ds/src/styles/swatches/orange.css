@@ -27,7 +27,6 @@
   --orange-fg-muted: color-mix(in oklab, var(--orange-fg) 60%, transparent);
   --orange-bg: var(--orange-1);
   --orange-bg-secondary: var(--orange-2);
-  --orange-bg-muted: var(--orange-3);
   --orange-bg-hover: var(--orange-4);
   --orange-bg-active: var(--orange-5);
   --orange-bg-disabled: color-mix(in oklab, var(--orange-2) 50%, transparent);
@@ -58,7 +57,6 @@
   --tone-fg-muted: var(--orange-fg-muted);
   --tone-bg: var(--orange-bg);
   --tone-bg-secondary: var(--orange-bg-secondary);
-  --tone-bg-muted: var(--orange-bg-muted);
   --tone-bg-hover: var(--orange-bg-hover);
   --tone-bg-active: var(--orange-bg-active);
   --tone-bg-disabled: var(--orange-bg-disabled);

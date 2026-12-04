@@ -1,45 +1,29 @@
 /*
- * Panel: the flex column with an inset that card, dialog, alert dialog and drawer share, plus the
- * header and footer bands that bleed past the inset. Parts do not use a gap: a bordered or filled header and footer pad
- * themselves, and the body and scroll area pad their own block axis with --panel-gap. A component adds the classes and picks a size.
+ * Panel: a vertical Stack with no gap that card, dialog, alert dialog and drawer share. The Box props do the box work:
+ * `p` pads it and sets --inset, `radius` rounds it and sets --box-radius, and a header or footer band bleeds, pads,
+ * draws its rule and paints itself with its own Box props. This file keeps only what a Box prop cannot say: the body
+ * type, the clip, the order of the parts, and rules that depend on a neighbor.
  *
- * Input tokens a component may set on its own root:
- *   --panel-padding       replaces the shell padding (default: the inset), for a re-padded panel
- *
- * Parts: panel-header (data-panel-header-bordered draws its rule, data-panel-header-filled its fill), panel-footer (data-panel-footer-bordered draws its rule, data-panel-footer-filled its fill), panel-scroll-area, panel-figure and panel-figure-action (inside panel-figure). Every .panel sets the body type.
+ * Parts: panel-header (data-panel-header-bordered, data-panel-header-filled), panel-footer (data-panel-footer-bordered,
+ * data-panel-footer-filled), panel-body, panel-scroll-area, panel-figure and panel-figure-action (inside panel-figure).
+ * Every .panel sets the body type.
  *
  * Opt-in hooks a component may set on its own root:
  *   data-panel-transition      transitions color, background-color, border-color and box-shadow
  *   data-panel-figure-bleed     direct panel-figure children bleed to the edge; data-panel-figure-placement leading|trailing moves it to the start or end of the content
  *   data-panel-reveal-scope    hovering or focusing inside it reveals a data-reveal='hover-keep-pressed' media action
  *
- * Size set: data-panel-size picks --panel-inset, --panel-gap and --panel-radius (one scale for every panel). Without the attribute a panel is md.
- * data-panel-size is separate from data-size, which components use for their own scales (dialog width, card density).
- *   xs  --inset-xs  --gap-sm  --radius-surface-xs
- *   sm  --inset-sm  --gap-md  --radius-surface-sm
- *   md  --inset-md  --gap-md  --radius-surface-md
- *   lg  --inset-lg  --gap-lg  --radius-surface-lg
- * The steps live in layout/index.css. A component never declares --panel-inset, --panel-gap
- * or --panel-radius; it reads --panel-radius for its own corners.
+ * Size: the Panel size picks p and radius (--inset-* and --radius-surface-*). --panel-gap is the one value left here,
+ * the block padding of the body and of a part that touches a figure; it is the gap step of the same size.
+ *   xs  --gap-sm    sm  --gap-md    md  --gap-md    lg  --gap-lg
  */
 .panel {
-  --inset: var(--panel-inset);
-  /* Initialized on every panel: custom properties inherit, so a panel override must not reach a nested panel. */
-  --panel-padding: var(--inset);
-  --panel-inset: var(--inset-md);
   --panel-gap: var(--gap-md);
-  --panel-radius: var(--radius-surface-md);
 
-  /* Shell: parts stack without a gap, and --inset tells bleed regions how far to reach. */
-  display: flex;
-  flex-direction: column;
-  padding: var(--panel-padding);
   font-size: var(--role-body-size);
   line-height: var(--role-body-leading);
   font-weight: var(--role-body-weight);
   overflow: hidden;
-  border-radius: var(--panel-radius);
-  color: var(--variant-fg);
 
   &[data-panel-transition] {
     transition-property: color, background-color, border-color, box-shadow;
@@ -48,59 +32,11 @@
   }
 
   &[data-panel-size='xs'] {
-    --panel-inset: var(--inset-xs);
     --panel-gap: var(--gap-sm);
-    --panel-radius: var(--radius-surface-xs);
-  }
-
-  &[data-panel-size='sm'] {
-    --panel-inset: var(--inset-sm);
-    --panel-gap: var(--gap-md);
-    --panel-radius: var(--radius-surface-sm);
   }
 
   &[data-panel-size='lg'] {
-    --panel-inset: var(--inset-lg);
     --panel-gap: var(--gap-lg);
-    --panel-radius: var(--radius-surface-lg);
-  }
-}
-
-/* Footer band: with data-panel-footer-bordered or -filled it bleeds to the bottom and sides and pads itself. */
-.panel-footer {
-  display: flex;
-
-  &:is([data-panel-footer-bordered], [data-panel-footer-filled]) {
-    margin-inline: calc(var(--inset) * -1);
-    margin-block-end: calc(var(--inset) * -1);
-    padding: var(--panel-inset);
-    border-bottom-left-radius: var(--panel-radius);
-    border-bottom-right-radius: var(--panel-radius);
-  }
-
-  &[data-panel-footer-bordered] {
-    border-top: var(--border-width-thin) solid var(--base-border);
-  }
-
-  &[data-panel-footer-filled] {
-    background-color: var(--base-bg-muted);
-  }
-}
-
-/* Header band: a header with data-panel-header-bordered or -filled bleeds to the top and sides and pads itself. */
-.panel-header {
-  &:is([data-panel-header-bordered], [data-panel-header-filled]) {
-    margin-inline: calc(var(--inset) * -1);
-    margin-block-start: calc(var(--inset) * -1);
-    padding: var(--panel-inset);
-  }
-
-  &[data-panel-header-bordered] {
-    border-bottom: var(--border-width-thin) solid var(--base-border);
-  }
-
-  &[data-panel-header-filled] {
-    background-color: var(--base-bg-muted);
   }
 }
 
@@ -109,8 +45,8 @@
 
   & > .panel-figure-action {
     position: absolute;
-    top: var(--panel-inset);
-    inset-inline-end: var(--panel-inset);
+    top: var(--inset);
+    inset-inline-end: var(--inset);
   }
 }
 
@@ -130,15 +66,15 @@
   & > .panel-figure[data-panel-figure-placement='leading'],
   & > .panel-figure:not([data-panel-figure-placement]):first-child {
     margin-block-start: calc(var(--inset) * -1);
-    border-top-left-radius: var(--panel-radius);
-    border-top-right-radius: var(--panel-radius);
+    border-top-left-radius: var(--box-radius);
+    border-top-right-radius: var(--box-radius);
   }
 
   & > .panel-figure:not([data-panel-figure-placement]):last-child,
   &:not(:has(> .panel-footer)) > .panel-figure[data-panel-figure-placement='trailing'] {
     margin-block-end: calc(var(--inset) * -1);
-    border-bottom-left-radius: var(--panel-radius);
-    border-bottom-right-radius: var(--panel-radius);
+    border-bottom-left-radius: var(--box-radius);
+    border-bottom-right-radius: var(--box-radius);
   }
 }
 

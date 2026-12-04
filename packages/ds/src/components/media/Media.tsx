@@ -7,6 +7,8 @@ type MediaVariant = SurfaceVariant
 /** What the media holds: `image` fills the step and clips its img; `default` hugs its content. */
 type MediaRatio = '1:1' | '4:3' | '3:4' | '16:9' | '9:16'
 type MediaKind = 'default' | 'image'
+/** `adaptive` rounds the frame concentrically with the Box around it; unset keeps the step's radius. */
+type MediaRadius = 'adaptive'
 
 type MediaProps = React.ComponentProps<'div'> & SurfacePaint & {
   /**
@@ -19,6 +21,7 @@ type MediaProps = React.ComponentProps<'div'> & SurfacePaint & {
   ratio?: MediaRatio
   /** Draws the paint's border color around the frame. Off by default, whatever the variant preset says. */
   bordered?: boolean
+  radius?: MediaRadius
 }
 
 function Media({
@@ -27,18 +30,20 @@ function Media({
   kind,
   ratio = '1:1',
   bordered = false,
+  radius,
   variant,
   tone,
   emphasis,
   ...props
 }: MediaProps): React.JSX.Element {
-  const paint = resolveSurfacePaint({ variant, tone, emphasis }, 'subtle');
+  const paint = resolveSurfacePaint({ variant, tone, emphasis }, 'secondary');
   return (
     <Box
       data-slot="media"
       data-media-size={size}
       data-media-kind={kind}
       data-media-ratio={ratio}
+      data-media-radius={radius}
       tone={paint.tone}
       emphasis={paint.emphasis}
       bordered={bordered}
@@ -49,4 +54,4 @@ function Media({
 }
 
 export { Media };
-export type { MediaKind, MediaProps, MediaRatio, MediaSize, MediaVariant };
+export type { MediaKind, MediaProps, MediaRadius, MediaRatio, MediaSize, MediaVariant };

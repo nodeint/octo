@@ -27,7 +27,6 @@
   --yellow-fg-muted: color-mix(in oklab, var(--yellow-fg) 60%, transparent);
   --yellow-bg: var(--yellow-1);
   --yellow-bg-secondary: var(--yellow-2);
-  --yellow-bg-muted: var(--yellow-3);
   --yellow-bg-hover: var(--yellow-4);
   --yellow-bg-active: var(--yellow-5);
   --yellow-bg-disabled: color-mix(in oklab, var(--yellow-2) 50%, transparent);
@@ -58,7 +57,6 @@
   --tone-fg-muted: var(--yellow-fg-muted);
   --tone-bg: var(--yellow-bg);
   --tone-bg-secondary: var(--yellow-bg-secondary);
-  --tone-bg-muted: var(--yellow-bg-muted);
   --tone-bg-hover: var(--yellow-bg-hover);
   --tone-bg-active: var(--yellow-bg-active);
   --tone-bg-disabled: var(--yellow-bg-disabled);

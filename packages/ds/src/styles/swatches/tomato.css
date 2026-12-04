@@ -27,7 +27,6 @@
   --tomato-fg-muted: color-mix(in oklab, var(--tomato-fg) 60%, transparent);
   --tomato-bg: var(--tomato-1);
   --tomato-bg-secondary: var(--tomato-2);
-  --tomato-bg-muted: var(--tomato-3);
   --tomato-bg-hover: var(--tomato-4);
   --tomato-bg-active: var(--tomato-5);
   --tomato-bg-disabled: color-mix(in oklab, var(--tomato-2) 50%, transparent);
@@ -58,7 +57,6 @@
   --tone-fg-muted: var(--tomato-fg-muted);
   --tone-bg: var(--tomato-bg);
   --tone-bg-secondary: var(--tomato-bg-secondary);
-  --tone-bg-muted: var(--tomato-bg-muted);
   --tone-bg-hover: var(--tomato-bg-hover);
   --tone-bg-active: var(--tomato-bg-active);
   --tone-bg-disabled: var(--tomato-bg-disabled);

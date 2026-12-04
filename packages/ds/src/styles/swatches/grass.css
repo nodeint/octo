@@ -27,7 +27,6 @@
   --grass-fg-muted: color-mix(in oklab, var(--grass-fg) 60%, transparent);
   --grass-bg: var(--grass-1);
   --grass-bg-secondary: var(--grass-2);
-  --grass-bg-muted: var(--grass-3);
   --grass-bg-hover: var(--grass-4);
   --grass-bg-active: var(--grass-5);
   --grass-bg-disabled: color-mix(in oklab, var(--grass-2) 50%, transparent);
@@ -58,7 +57,6 @@
   --tone-fg-muted: var(--grass-fg-muted);
   --tone-bg: var(--grass-bg);
   --tone-bg-secondary: var(--grass-bg-secondary);
-  --tone-bg-muted: var(--grass-bg-muted);
   --tone-bg-hover: var(--grass-bg-hover);
   --tone-bg-active: var(--grass-bg-active);
   --tone-bg-disabled: var(--grass-bg-disabled);

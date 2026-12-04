@@ -35,7 +35,6 @@
   --primary-fg-muted: var(--tomato-fg-muted);
   --primary-bg: var(--tomato-bg);
   --primary-bg-secondary: var(--tomato-bg-secondary);
-  --primary-bg-muted: var(--tomato-bg-muted);
   --primary-bg-hover: var(--tomato-bg-hover);
   --primary-bg-active: var(--tomato-bg-active);
   --primary-bg-disabled: var(--tomato-bg-disabled);
@@ -75,7 +74,6 @@
   --primary-fg-muted: var(--red-fg-muted);
   --primary-bg: var(--red-bg);
   --primary-bg-secondary: var(--red-bg-secondary);
-  --primary-bg-muted: var(--red-bg-muted);
   --primary-bg-hover: var(--red-bg-hover);
   --primary-bg-active: var(--red-bg-active);
   --primary-bg-disabled: var(--red-bg-disabled);
@@ -115,7 +113,6 @@
   --primary-fg-muted: var(--ruby-fg-muted);
   --primary-bg: var(--ruby-bg);
   --primary-bg-secondary: var(--ruby-bg-secondary);
-  --primary-bg-muted: var(--ruby-bg-muted);
   --primary-bg-hover: var(--ruby-bg-hover);
   --primary-bg-active: var(--ruby-bg-active);
   --primary-bg-disabled: var(--ruby-bg-disabled);
@@ -155,7 +152,6 @@
   --primary-fg-muted: var(--crimson-fg-muted);
   --primary-bg: var(--crimson-bg);
   --primary-bg-secondary: var(--crimson-bg-secondary);
-  --primary-bg-muted: var(--crimson-bg-muted);
   --primary-bg-hover: var(--crimson-bg-hover);
   --primary-bg-active: var(--crimson-bg-active);
   --primary-bg-disabled: var(--crimson-bg-disabled);
@@ -195,7 +191,6 @@
   --primary-fg-muted: var(--pink-fg-muted);
   --primary-bg: var(--pink-bg);
   --primary-bg-secondary: var(--pink-bg-secondary);
-  --primary-bg-muted: var(--pink-bg-muted);
   --primary-bg-hover: var(--pink-bg-hover);
   --primary-bg-active: var(--pink-bg-active);
   --primary-bg-disabled: var(--pink-bg-disabled);
@@ -235,7 +230,6 @@
   --primary-fg-muted: var(--plum-fg-muted);
   --primary-bg: var(--plum-bg);
   --primary-bg-secondary: var(--plum-bg-secondary);
-  --primary-bg-muted: var(--plum-bg-muted);
   --primary-bg-hover: var(--plum-bg-hover);
   --primary-bg-active: var(--plum-bg-active);
   --primary-bg-disabled: var(--plum-bg-disabled);
@@ -275,7 +269,6 @@
   --primary-fg-muted: var(--purple-fg-muted);
   --primary-bg: var(--purple-bg);
   --primary-bg-secondary: var(--purple-bg-secondary);
-  --primary-bg-muted: var(--purple-bg-muted);
   --primary-bg-hover: var(--purple-bg-hover);
   --primary-bg-active: var(--purple-bg-active);
   --primary-bg-disabled: var(--purple-bg-disabled);
@@ -315,7 +308,6 @@
   --primary-fg-muted: var(--violet-fg-muted);
   --primary-bg: var(--violet-bg);
   --primary-bg-secondary: var(--violet-bg-secondary);
-  --primary-bg-muted: var(--violet-bg-muted);
   --primary-bg-hover: var(--violet-bg-hover);
   --primary-bg-active: var(--violet-bg-active);
   --primary-bg-disabled: var(--violet-bg-disabled);
@@ -355,7 +347,6 @@
   --primary-fg-muted: var(--iris-fg-muted);
   --primary-bg: var(--iris-bg);
   --primary-bg-secondary: var(--iris-bg-secondary);
-  --primary-bg-muted: var(--iris-bg-muted);
   --primary-bg-hover: var(--iris-bg-hover);
   --primary-bg-active: var(--iris-bg-active);
   --primary-bg-disabled: var(--iris-bg-disabled);
@@ -395,7 +386,6 @@
   --primary-fg-muted: var(--indigo-fg-muted);
   --primary-bg: var(--indigo-bg);
   --primary-bg-secondary: var(--indigo-bg-secondary);
-  --primary-bg-muted: var(--indigo-bg-muted);
   --primary-bg-hover: var(--indigo-bg-hover);
   --primary-bg-active: var(--indigo-bg-active);
   --primary-bg-disabled: var(--indigo-bg-disabled);
@@ -435,7 +425,6 @@
   --primary-fg-muted: var(--blue-fg-muted);
   --primary-bg: var(--blue-bg);
   --primary-bg-secondary: var(--blue-bg-secondary);
-  --primary-bg-muted: var(--blue-bg-muted);
   --primary-bg-hover: var(--blue-bg-hover);
   --primary-bg-active: var(--blue-bg-active);
   --primary-bg-disabled: var(--blue-bg-disabled);
@@ -475,7 +464,6 @@
   --primary-fg-muted: var(--cyan-fg-muted);
   --primary-bg: var(--cyan-bg);
   --primary-bg-secondary: var(--cyan-bg-secondary);
-  --primary-bg-muted: var(--cyan-bg-muted);
   --primary-bg-hover: var(--cyan-bg-hover);
   --primary-bg-active: var(--cyan-bg-active);
   --primary-bg-disabled: var(--cyan-bg-disabled);
@@ -515,7 +503,6 @@
   --primary-fg-muted: var(--teal-fg-muted);
   --primary-bg: var(--teal-bg);
   --primary-bg-secondary: var(--teal-bg-secondary);
-  --primary-bg-muted: var(--teal-bg-muted);
   --primary-bg-hover: var(--teal-bg-hover);
   --primary-bg-active: var(--teal-bg-active);
   --primary-bg-disabled: var(--teal-bg-disabled);
@@ -555,7 +542,6 @@
   --primary-fg-muted: var(--jade-fg-muted);
   --primary-bg: var(--jade-bg);
   --primary-bg-secondary: var(--jade-bg-secondary);
-  --primary-bg-muted: var(--jade-bg-muted);
   --primary-bg-hover: var(--jade-bg-hover);
   --primary-bg-active: var(--jade-bg-active);
   --primary-bg-disabled: var(--jade-bg-disabled);
@@ -595,7 +581,6 @@
   --primary-fg-muted: var(--green-fg-muted);
   --primary-bg: var(--green-bg);
   --primary-bg-secondary: var(--green-bg-secondary);
-  --primary-bg-muted: var(--green-bg-muted);
   --primary-bg-hover: var(--green-bg-hover);
   --primary-bg-active: var(--green-bg-active);
   --primary-bg-disabled: var(--green-bg-disabled);
@@ -635,7 +620,6 @@
   --primary-fg-muted: var(--grass-fg-muted);
   --primary-bg: var(--grass-bg);
   --primary-bg-secondary: var(--grass-bg-secondary);
-  --primary-bg-muted: var(--grass-bg-muted);
   --primary-bg-hover: var(--grass-bg-hover);
   --primary-bg-active: var(--grass-bg-active);
   --primary-bg-disabled: var(--grass-bg-disabled);
@@ -675,7 +659,6 @@
   --primary-fg-muted: var(--bronze-fg-muted);
   --primary-bg: var(--bronze-bg);
   --primary-bg-secondary: var(--bronze-bg-secondary);
-  --primary-bg-muted: var(--bronze-bg-muted);
   --primary-bg-hover: var(--bronze-bg-hover);
   --primary-bg-active: var(--bronze-bg-active);
   --primary-bg-disabled: var(--bronze-bg-disabled);
@@ -715,7 +698,6 @@
   --primary-fg-muted: var(--gold-fg-muted);
   --primary-bg: var(--gold-bg);
   --primary-bg-secondary: var(--gold-bg-secondary);
-  --primary-bg-muted: var(--gold-bg-muted);
   --primary-bg-hover: var(--gold-bg-hover);
   --primary-bg-active: var(--gold-bg-active);
   --primary-bg-disabled: var(--gold-bg-disabled);
@@ -755,7 +737,6 @@
   --primary-fg-muted: var(--brown-fg-muted);
   --primary-bg: var(--brown-bg);
   --primary-bg-secondary: var(--brown-bg-secondary);
-  --primary-bg-muted: var(--brown-bg-muted);
   --primary-bg-hover: var(--brown-bg-hover);
   --primary-bg-active: var(--brown-bg-active);
   --primary-bg-disabled: var(--brown-bg-disabled);
@@ -795,7 +776,6 @@
   --primary-fg-muted: var(--orange-fg-muted);
   --primary-bg: var(--orange-bg);
   --primary-bg-secondary: var(--orange-bg-secondary);
-  --primary-bg-muted: var(--orange-bg-muted);
   --primary-bg-hover: var(--orange-bg-hover);
   --primary-bg-active: var(--orange-bg-active);
   --primary-bg-disabled: var(--orange-bg-disabled);
@@ -835,7 +815,6 @@
   --primary-fg-muted: var(--amber-fg-muted);
   --primary-bg: var(--amber-bg);
   --primary-bg-secondary: var(--amber-bg-secondary);
-  --primary-bg-muted: var(--amber-bg-muted);
   --primary-bg-hover: var(--amber-bg-hover);
   --primary-bg-active: var(--amber-bg-active);
   --primary-bg-disabled: var(--amber-bg-disabled);
@@ -875,7 +854,6 @@
   --primary-fg-muted: var(--yellow-fg-muted);
   --primary-bg: var(--yellow-bg);
   --primary-bg-secondary: var(--yellow-bg-secondary);
-  --primary-bg-muted: var(--yellow-bg-muted);
   --primary-bg-hover: var(--yellow-bg-hover);
   --primary-bg-active: var(--yellow-bg-active);
   --primary-bg-disabled: var(--yellow-bg-disabled);
@@ -915,7 +893,6 @@
   --primary-fg-muted: var(--lime-fg-muted);
   --primary-bg: var(--lime-bg);
   --primary-bg-secondary: var(--lime-bg-secondary);
-  --primary-bg-muted: var(--lime-bg-muted);
   --primary-bg-hover: var(--lime-bg-hover);
   --primary-bg-active: var(--lime-bg-active);
   --primary-bg-disabled: var(--lime-bg-disabled);
@@ -955,7 +932,6 @@
   --primary-fg-muted: var(--mint-fg-muted);
   --primary-bg: var(--mint-bg);
   --primary-bg-secondary: var(--mint-bg-secondary);
-  --primary-bg-muted: var(--mint-bg-muted);
   --primary-bg-hover: var(--mint-bg-hover);
   --primary-bg-active: var(--mint-bg-active);
   --primary-bg-disabled: var(--mint-bg-disabled);
@@ -995,7 +971,6 @@
   --primary-fg-muted: var(--sky-fg-muted);
   --primary-bg: var(--sky-bg);
   --primary-bg-secondary: var(--sky-bg-secondary);
-  --primary-bg-muted: var(--sky-bg-muted);
   --primary-bg-hover: var(--sky-bg-hover);
   --primary-bg-active: var(--sky-bg-active);
   --primary-bg-disabled: var(--sky-bg-disabled);

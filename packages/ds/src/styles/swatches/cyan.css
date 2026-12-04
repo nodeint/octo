@@ -27,7 +27,6 @@
   --cyan-fg-muted: color-mix(in oklab, var(--cyan-fg) 60%, transparent);
   --cyan-bg: var(--cyan-1);
   --cyan-bg-secondary: var(--cyan-2);
-  --cyan-bg-muted: var(--cyan-3);
   --cyan-bg-hover: var(--cyan-4);
   --cyan-bg-active: var(--cyan-5);
   --cyan-bg-disabled: color-mix(in oklab, var(--cyan-2) 50%, transparent);
@@ -58,7 +57,6 @@
   --tone-fg-muted: var(--cyan-fg-muted);
   --tone-bg: var(--cyan-bg);
   --tone-bg-secondary: var(--cyan-bg-secondary);
-  --tone-bg-muted: var(--cyan-bg-muted);
   --tone-bg-hover: var(--cyan-bg-hover);
   --tone-bg-active: var(--cyan-bg-active);
   --tone-bg-disabled: var(--cyan-bg-disabled);

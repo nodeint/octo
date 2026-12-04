@@ -185,3 +185,19 @@
     --action-font-weight: var(--role-action-weight);
   }
 }
+
+/*
+ * Adaptive radius: data-action-radius='adaptive' rounds the action concentrically with the Box that pads it, as the
+ * outer radius (--box-radius) minus the padding (--inset), never below --radius-action-xs. It sets border-radius
+ * itself, not --action-radius, because a custom property cannot read its own value. Without a Box radius it keeps
+ * the step's radius. A group's radius still wins over it.
+ */
+.action[data-action-radius='adaptive'][data-action-size] {
+  border-radius: var(
+    --group-action-radius,
+    max(
+      var(--radius-action-xs),
+      calc(var(--box-radius, calc(var(--action-radius) + var(--inset, 0px))) - var(--inset, 0px))
+    )
+  );
+}

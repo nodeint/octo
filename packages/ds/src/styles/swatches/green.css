@@ -27,7 +27,6 @@
   --green-fg-muted: color-mix(in oklab, var(--green-fg) 60%, transparent);
   --green-bg: var(--green-1);
   --green-bg-secondary: var(--green-2);
-  --green-bg-muted: var(--green-3);
   --green-bg-hover: var(--green-4);
   --green-bg-active: var(--green-5);
   --green-bg-disabled: color-mix(in oklab, var(--green-2) 50%, transparent);
@@ -58,7 +57,6 @@
   --tone-fg-muted: var(--green-fg-muted);
   --tone-bg: var(--green-bg);
   --tone-bg-secondary: var(--green-bg-secondary);
-  --tone-bg-muted: var(--green-bg-muted);
   --tone-bg-hover: var(--green-bg-hover);
   --tone-bg-active: var(--green-bg-active);
   --tone-bg-disabled: var(--green-bg-disabled);

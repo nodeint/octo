@@ -230,7 +230,7 @@
 .list-item:is(a, button):hover,
 .list-item:has(.list-item-trigger):hover,
 .list-item-hover-child:has(> a, > button):hover {
-  background-color: var(--variant-bg-hover, var(--base-bg-active));
+  background-color: var(--variant-bg-hover, var(--base-bg-hover));
 }
 
 .list-item:focus-visible,
@@ -245,7 +245,7 @@
 .list-item {
   /* A selected row reads the active slots of its paint; everything on the fill reads the fg. */
   &[aria-selected='true'] {
-    background-color: var(--variant-bg-active, var(--base-bg-active));
+    background-color: var(--variant-bg-active, var(--variant-bg-active));
     color: var(--variant-fg-active, var(--variant-fg));
   }
 

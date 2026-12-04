@@ -1,7 +1,6 @@
-import { mergeProps } from '@base-ui/react/merge-props';
-import { useRender } from '@base-ui/react/use-render';
 import * as React from 'react';
 
+import type { OmitFromUnion, SurfacePaint } from '../../lib/paint';
 import { cn } from '../../lib/utils';
 import type { BoxProps } from '../box/Box';
 import { Box } from '../box/Box';
@@ -29,9 +28,12 @@ import { Stack } from '../stack/Stack';
 /** One scale for every panel: inset, gap and corner radius (`recipes/panel.css`). */
 type PanelSize = 'xs' | 'sm' | 'md' | 'lg';
 
+/** The secondary surface of a filled band. */
+const FILLED_PAINT: SurfacePaint = { tone: 'base', emphasis: 'surface-secondary' };
+
 const PanelSizeContext = React.createContext<PanelSize>('md');
 
-type PanelProps = useRender.ComponentProps<'div'> & {
+type PanelProps = StackProps & {
   /** Inset, gap and radius step. Defaults to `md`. */
   size?: PanelSize;
   /** Transitions color, background, border and shadow. */
@@ -42,30 +44,39 @@ type PanelProps = useRender.ComponentProps<'div'> & {
   revealScope?: boolean;
 };
 
+/**
+ * A vertical Stack with no gap. The Box props pad it (`p`) and round it (`radius`) by the size step, which also
+ * declares `--inset` and `--box-radius` for the parts inside; `panel.css` keeps only the rules a Box prop cannot say.
+ */
 function Panel({
   size = 'md',
   transition,
   figureBleed,
   revealScope,
   className,
-  render,
+  tone = 'base',
+  emphasis = 'surface',
   ...props
 }: PanelProps): React.JSX.Element {
-  const element = useRender({
-    defaultTagName: 'div',
-    props: mergeProps<'div'>(
-      { 'data-slot': 'panel', 'className': cn('panel', className) } as React.ComponentProps<'div'>,
-      props
-    ),
-    state: {
-      'panel-size': size,
-      'panel-transition': transition,
-      'panel-figure-bleed': figureBleed,
-      'panel-reveal-scope': revealScope,
-    },
-    render,
-  });
-  return <PanelSizeContext.Provider value={size}>{element}</PanelSizeContext.Provider>;
+  return (
+    <PanelSizeContext.Provider value={size}>
+      <Stack
+        data-slot="panel"
+        data-panel-size={size}
+        data-panel-transition={transition ? '' : undefined}
+        data-panel-figure-bleed={figureBleed ? '' : undefined}
+        data-panel-reveal-scope={revealScope ? '' : undefined}
+        gap="0"
+        p={size}
+        radius={size}
+        className={cn('panel', className)}
+        bordered={true}
+        tone={tone}
+        emphasis={emphasis}
+        {...props}
+      />
+    </PanelSizeContext.Provider>
+  );
 }
 
 type PanelHeaderMediaProps = HeaderMediaProps;
@@ -74,22 +85,30 @@ type PanelHeaderActionProps = HeaderActionProps;
 type PanelHeaderTitleProps = HeaderTitleProps;
 type PanelHeaderDescriptionProps = HeaderDescriptionProps;
 
-type PanelHeaderProps = HeaderProps & {
+type PanelHeaderProps = OmitFromUnion<HeaderProps, 'bordered' | 'bleed' | 'width' | 'variant' | 'tone' | 'emphasis'> & {
   /** Draws the bottom rule and bleeds the header to the top and sides. Off by default. */
   bordered?: boolean;
   /** Paints the muted fill and bleeds the header to the top and sides. Off by default. */
   filled?: boolean;
 };
 
-/** A header whose type set follows the panel size. With `bordered` or `filled` it bleeds to the top and sides. */
+/**
+ * A header whose type set follows the panel size. With `bordered` or `filled` it is a band: it bleeds to the top and
+ * sides, pads itself by the size step, and draws its rule or surface fill with Box props.
+ */
 function PanelHeader({ bordered, filled, className, ...props }: PanelHeaderProps): React.JSX.Element {
   const size = React.useContext(PanelSizeContext);
+  const isBand = bordered || filled;
   return (
     <Header
       size={size === 'md' || size === 'lg' ? 'md' : 'sm'}
       data-slot="panel-header"
       data-panel-header-bordered={bordered ? '' : undefined}
       data-panel-header-filled={filled ? '' : undefined}
+      bleed={isBand ? ['x', 'top'] : undefined}
+      p={isBand ? size : undefined}
+      bordered={bordered ? 'bottom' : undefined}
+      {...(filled ? FILLED_PAINT : {})}
       className={cn('panel-header', className)}
       {...props}
     />
@@ -179,7 +198,7 @@ function PanelFigureAction({ className, ...props }: React.ComponentProps<'div'>)
   );
 }
 
-type PanelFooterProps = StackProps & {
+type PanelFooterProps = OmitFromUnion<StackProps, 'bordered' | 'bleed' | 'width' | 'variant' | 'tone' | 'emphasis'> & {
   /** Draws the top rule. Defaults to `true`. */
   bordered?: boolean;
   /** Paints the muted fill. Defaults to `true`. */
@@ -187,16 +206,23 @@ type PanelFooterProps = StackProps & {
 };
 
 /**
- * A horizontal `Stack` band that bleeds past the inset to the bottom and sides. It has a rule and a muted fill
- * unless turned off.
+ * A horizontal `Stack` band. With a rule or a fill it bleeds to the bottom and sides, pads itself by the size step,
+ * and draws its rule, surface fill and bottom corners with Box props. Both are on unless turned off.
  */
 function PanelFooter({ bordered = true, filled = true, className, ...props }: PanelFooterProps): React.JSX.Element {
+  const size = React.useContext(PanelSizeContext);
+  const isBand = bordered || filled;
   return (
     <Stack
       orientation="horizontal"
       data-slot="panel-footer"
       data-panel-footer-bordered={bordered ? '' : undefined}
       data-panel-footer-filled={filled ? '' : undefined}
+      bleed={isBand ? ['x', 'bottom'] : undefined}
+      p={isBand ? size : undefined}
+      radiusBottom={isBand ? size : undefined}
+      bordered={bordered ? 'top' : undefined}
+      {...(filled ? FILLED_PAINT : {})}
       className={cn('panel-footer', className)}
       {...props}
     />

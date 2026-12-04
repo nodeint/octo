@@ -87,8 +87,7 @@ function Banner({
         role={BANNER_ROLE[variant]}
         size={size}
         width="full"
-        px={size}
-        py={size}
+        p={size}
         radius={size}
         bordered={bordered}
         data-slot="banner"
@@ -100,12 +99,13 @@ function Banner({
   );
 }
 
-function BannerMedia({ className, emphasis = 'solid', ...props }: BannerMediaProps): React.JSX.Element {
+function BannerMedia({ className, emphasis = 'solid', radius = 'adaptive', ...props }: BannerMediaProps): React.JSX.Element {
   const tone = React.use(BannerToneContext);
   return (
     <HeaderMedia
       tone={tone}
       emphasis={emphasis}
+      radius={radius}
       data-slot="banner-media"
       className={cn('banner-media', className)}
       {...props}

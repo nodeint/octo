@@ -27,7 +27,6 @@
   --ruby-fg-muted: color-mix(in oklab, var(--ruby-fg) 60%, transparent);
   --ruby-bg: var(--ruby-1);
   --ruby-bg-secondary: var(--ruby-2);
-  --ruby-bg-muted: var(--ruby-3);
   --ruby-bg-hover: var(--ruby-4);
   --ruby-bg-active: var(--ruby-5);
   --ruby-bg-disabled: color-mix(in oklab, var(--ruby-2) 50%, transparent);
@@ -58,7 +57,6 @@
   --tone-fg-muted: var(--ruby-fg-muted);
   --tone-bg: var(--ruby-bg);
   --tone-bg-secondary: var(--ruby-bg-secondary);
-  --tone-bg-muted: var(--ruby-bg-muted);
   --tone-bg-hover: var(--ruby-bg-hover);
   --tone-bg-active: var(--ruby-bg-active);
   --tone-bg-disabled: var(--ruby-bg-disabled);

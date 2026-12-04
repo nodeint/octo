@@ -28,7 +28,6 @@
 
   --sky-bg: var(--sky-1);
   --sky-bg-secondary: var(--sky-2);
-  --sky-bg-muted: var(--sky-3);
   --sky-bg-hover: var(--sky-4);
   --sky-bg-active: var(--sky-5);
   --sky-bg-disabled: color-mix(in oklab, var(--sky-2) 50%, transparent);
@@ -59,7 +58,6 @@
   --tone-fg-muted: var(--sky-fg-muted);
   --tone-bg: var(--sky-bg);
   --tone-bg-secondary: var(--sky-bg-secondary);
-  --tone-bg-muted: var(--sky-bg-muted);
   --tone-bg-hover: var(--sky-bg-hover);
   --tone-bg-active: var(--sky-bg-active);
   --tone-bg-disabled: var(--sky-bg-disabled);

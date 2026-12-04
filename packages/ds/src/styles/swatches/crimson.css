@@ -27,7 +27,6 @@
   --crimson-fg-muted: color-mix(in oklab, var(--crimson-fg) 60%, transparent);
   --crimson-bg: var(--crimson-1);
   --crimson-bg-secondary: var(--crimson-2);
-  --crimson-bg-muted: var(--crimson-3);
   --crimson-bg-hover: var(--crimson-4);
   --crimson-bg-active: var(--crimson-5);
   --crimson-bg-disabled: color-mix(in oklab, var(--crimson-2) 50%, transparent);
@@ -58,7 +57,6 @@
   --tone-fg-muted: var(--crimson-fg-muted);
   --tone-bg: var(--crimson-bg);
   --tone-bg-secondary: var(--crimson-bg-secondary);
-  --tone-bg-muted: var(--crimson-bg-muted);
   --tone-bg-hover: var(--crimson-bg-hover);
   --tone-bg-active: var(--crimson-bg-active);
   --tone-bg-disabled: var(--crimson-bg-disabled);

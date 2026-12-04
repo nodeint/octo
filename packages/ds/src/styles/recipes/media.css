@@ -54,6 +54,15 @@
 }
 
 /*
+ * Adaptive radius: data-media-radius='adaptive' rounds the tile concentrically with the Box that pads it, as the
+ * outer radius (--box-radius) minus the padding (--inset), never below --radius-surface-xs so a tile in a tight
+ * Box stays rounded. Without a Box that declares them it falls back to the step. The border width of the outer Box is not subtracted. Placed after the size block so it wins.
+ */
+.media[data-media-radius='adaptive'] {
+  --media-radius: max(var(--radius-surface-xs), calc(var(--box-radius, var(--radius-surface-md)) - var(--inset, 0px)));
+}
+
+/*
  * A media tile is a Box: the Box paints it (data-paint) and draws its border (bordered). Only a component that
  * sets --media-background or --media-fg on its own root overrides the paint, by the rule after this one.
  */
@@ -99,10 +108,7 @@
 }
 
 /* Beats the Box paint (.box[data-paint]); a media that sets neither token keeps the paint. */
-.box.media[data-paint] {
-  background-color: var(--media-background, var(--variant-bg, var(--base-bg-muted)));
-  color: var(--media-fg, var(--variant-fg));
-
+.media {
   &[data-media-kind='image'] {
     border-color: transparent;
     background-color: transparent;

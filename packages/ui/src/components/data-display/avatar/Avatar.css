@@ -43,7 +43,7 @@
   width: 100%;
   height: 100%;
   border-radius: var(--avatar-radius);
-  background-color: var(--base-bg-muted);
+  background-color: var(--base-bg-secondary);
   font-size: var(--role-description-size);
   line-height: var(--role-description-leading);
   color: var(--variant-fg-subtle);
@@ -111,7 +111,7 @@
   width: var(--control-height-md);
   height: var(--control-height-md);
   border-radius: var(--avatar-count-radius);
-  background-color: var(--base-bg-muted);
+  background-color: var(--base-bg-secondary);
   font-size: var(--role-description-size);
   line-height: var(--role-description-leading);
   color: var(--variant-fg-subtle);

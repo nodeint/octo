@@ -93,7 +93,7 @@ function DialogContent({
       data-slot="dialog-content"
       data-size={size}
       data-scroll={scroll === 'none' ? undefined : scroll}
-      render={<Panel />}
+      render={<Panel tone="base" emphasis="surface-elevate" />}
       className={cn('modal-content modal-centered', className)}
       {...props}
     >

@@ -22,7 +22,7 @@
 }
 
 .tabs-list[data-variant='default'] {
-  background-color: var(--base-bg-muted);
+  background-color: var(--base-bg-secondary);
 }
 
 .tabs-list[data-variant='line'] {
@@ -51,7 +51,7 @@
   height: calc(100% - var(--tab-trigger-shrink));
   padding: var(--space-xxs) var(--space-sm);
   border: var(--border-width-thin) solid transparent;
-  border-radius: var(--radius-xs);
+  border-radius: var(--radius-action-xs);
   font-size: var(--role-label-size);
   line-height: var(--role-label-leading);
   font-weight: var(--role-label-weight);

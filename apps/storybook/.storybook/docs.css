@@ -6,5 +6,5 @@
  */
 .sbdocs-preview.sbdocs-preview,
 .sbdocs-preview.sbdocs-preview .docs-story {
-  background-color: var(--base-bg);
+  background-color: var(--base-bg-page);
 }

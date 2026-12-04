@@ -58,7 +58,7 @@ function AlertDialogContent({ className, size = 'md', ...props }: AlertDialogCon
       <AlertDialogPrimitive.Popup
         data-slot="alert-dialog-content"
         data-size={size}
-        render={<Panel />}
+        render={<Panel tone="base" emphasis="surface-elevate" />}
         className={cn('modal-content modal-centered', className)}
         {...props}
       />

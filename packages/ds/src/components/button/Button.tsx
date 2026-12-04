@@ -6,6 +6,8 @@ import { cn } from '../../lib/utils';
 
 type ButtonSize = 'xs' | 'sm' | 'md' | 'lg';
 type ButtonShape = 'default' | 'icon';
+/** `adaptive` rounds the action concentrically with the Box around it; the default. */
+type ButtonRadius = 'adaptive';
 
 type ButtonProps = ButtonPrimitive.Props & SurfacePaint & {
   /**
@@ -15,6 +17,7 @@ type ButtonProps = ButtonPrimitive.Props & SurfacePaint & {
   size?: ButtonSize;
   /** `icon` is a square of the control height; it needs an `aria-label`. Default `default`. */
   shape?: ButtonShape;
+  radius?: ButtonRadius;
   /** The flex item sizing of the action inside a flex container. */
   flex?: FlexItem;
   /**
@@ -41,6 +44,7 @@ function Button({
   emphasis,
   size = 'md',
   shape = 'default',
+  radius,
   flex,
   bordered,
   className,
@@ -56,6 +60,7 @@ function Button({
       data-bordered={(bordered ?? paint.bordered) || undefined}
       data-action-size={size}
       data-shape={shape}
+      data-action-radius={radius}
       data-flex={flex}
       className={cn('action', className)}
       render={render}
@@ -64,4 +69,4 @@ function Button({
 }
 
 export { Button };
-export type { ButtonProps, ButtonShape, ButtonSize };
+export type { ButtonProps, ButtonRadius, ButtonShape, ButtonSize };

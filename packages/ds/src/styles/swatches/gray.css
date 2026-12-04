@@ -27,15 +27,27 @@
   --gray-fg-muted: color-mix(in oklab, var(--gray-fg) 60%, transparent);
   
   --gray-bg: var(--gray-1);
-  --gray-bg-secondary: var(--gray-2);
-  --gray-bg-muted: var(--gray-3);
-  --gray-bg-hover: var(--gray-4);
+  --gray-bg-page: var(--gray-2);
+  --gray-bg-elevate: var(--gray-1);
+  --gray-bg-secondary: var(--gray-3);
+  --gray-bg-hover: var(--gray-3);
   --gray-bg-active: var(--gray-5);
   --gray-bg-disabled: color-mix(in oklab, var(--gray-bg-secondary) 50%, transparent);
 
   --gray-border: var(--gray-8);
   --gray-border-subtle: var(--gray-7);
   --gray-border-muted: var(--gray-6);
+}
+
+.dark {
+  --gray-subtle-bg: var(--gray-5);
+  --gray-subtle-bg-hover: var(--gray-4);
+  --gray-subtle-bg-active: var(--gray-3);
+
+  --gray-bg: var(--gray-2);
+  --gray-bg-page: var(--gray-1);
+  --gray-bg-elevate: var(--gray-3);
+  --gray-bg-secondary: var(--gray-5);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -59,7 +71,7 @@
   --tone-fg-muted: var(--gray-fg-muted);
   --tone-bg: var(--gray-bg);
   --tone-bg-secondary: var(--gray-bg-secondary);
-  --tone-bg-muted: var(--gray-bg-muted);
+  --tone-bg-elevate: var(--gray-bg-elevate);
   --tone-bg-hover: var(--gray-bg-hover);
   --tone-bg-active: var(--gray-bg-active);
   --tone-bg-disabled: var(--gray-bg-disabled);

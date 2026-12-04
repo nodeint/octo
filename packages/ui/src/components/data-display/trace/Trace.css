@@ -18,7 +18,7 @@
   width: fit-content;
   max-width: 100%;
   min-width: 0;
-  border-radius: var(--radius-xs);
+  border-radius: var(--radius-surface-xs);
   text-align: start;
   outline: none;
 }
@@ -130,7 +130,7 @@
   width: fit-content;
   max-width: 100%;
   min-width: 0;
-  border-radius: var(--radius-xs);
+  border-radius: var(--radius-surface-xs);
   text-align: start;
   color: var(--variant-fg-muted);
   cursor: pointer;

@@ -24,7 +24,7 @@
   position: relative;
   isolation: isolate;
   z-index: var(--z-floating);
-  border-radius: var(--radius-xs);
+  border-radius: var(--radius-surface-xs);
 }
 
 .tooltip-arrow {

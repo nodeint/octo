@@ -29,13 +29,10 @@ function Card({
   return (
     <Panel
       data-slot="card"
-      data-size={size}
       size={size}
       transition
       figureBleed
       revealScope
-      data-box-surface="card"
-      data-box-bordered="all"
       className={className}
       {...props}
     />

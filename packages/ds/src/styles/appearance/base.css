@@ -32,7 +32,7 @@
   --base-fg-muted: var(--gray-fg-muted);
   --base-bg: var(--gray-bg);
   --base-bg-secondary: var(--gray-bg-secondary);
-  --base-bg-muted: var(--gray-bg-muted);
+  --base-bg-elevate: var(--gray-bg-elevate);
   --base-bg-hover: var(--gray-bg-hover);
   --base-bg-active: var(--gray-bg-active);
   --base-bg-disabled: var(--gray-bg-disabled);
@@ -70,7 +70,7 @@
   --base-fg-muted: var(--mauve-fg-muted);
   --base-bg: var(--mauve-bg);
   --base-bg-secondary: var(--mauve-bg-secondary);
-  --base-bg-muted: var(--mauve-bg-muted);
+  --base-bg-elevate: var(--mauve-bg-elevate);
   --base-bg-hover: var(--mauve-bg-hover);
   --base-bg-active: var(--mauve-bg-active);
   --base-bg-disabled: var(--mauve-bg-disabled);
@@ -108,7 +108,7 @@
   --base-fg-muted: var(--slate-fg-muted);
   --base-bg: var(--slate-bg);
   --base-bg-secondary: var(--slate-bg-secondary);
-  --base-bg-muted: var(--slate-bg-muted);
+  --base-bg-elevate: var(--slate-bg-elevate);
   --base-bg-hover: var(--slate-bg-hover);
   --base-bg-active: var(--slate-bg-active);
   --base-bg-disabled: var(--slate-bg-disabled);
@@ -146,7 +146,7 @@
   --base-fg-muted: var(--sage-fg-muted);
   --base-bg: var(--sage-bg);
   --base-bg-secondary: var(--sage-bg-secondary);
-  --base-bg-muted: var(--sage-bg-muted);
+  --base-bg-elevate: var(--sage-bg-elevate);
   --base-bg-hover: var(--sage-bg-hover);
   --base-bg-active: var(--sage-bg-active);
   --base-bg-disabled: var(--sage-bg-disabled);
@@ -184,7 +184,7 @@
   --base-fg-muted: var(--olive-fg-muted);
   --base-bg: var(--olive-bg);
   --base-bg-secondary: var(--olive-bg-secondary);
-  --base-bg-muted: var(--olive-bg-muted);
+  --base-bg-elevate: var(--olive-bg-elevate);
   --base-bg-hover: var(--olive-bg-hover);
   --base-bg-active: var(--olive-bg-active);
   --base-bg-disabled: var(--olive-bg-disabled);
@@ -222,7 +222,7 @@
   --base-fg-muted: var(--sand-fg-muted);
   --base-bg: var(--sand-bg);
   --base-bg-secondary: var(--sand-bg-secondary);
-  --base-bg-muted: var(--sand-bg-muted);
+  --base-bg-elevate: var(--sand-bg-elevate);
   --base-bg-hover: var(--sand-bg-hover);
   --base-bg-active: var(--sand-bg-active);
   --base-bg-disabled: var(--sand-bg-disabled);

@@ -27,7 +27,6 @@
   --bronze-fg-muted: color-mix(in oklab, var(--bronze-fg) 60%, transparent);
   --bronze-bg: var(--bronze-1);
   --bronze-bg-secondary: var(--bronze-2);
-  --bronze-bg-muted: var(--bronze-3);
   --bronze-bg-hover: var(--bronze-4);
   --bronze-bg-active: var(--bronze-5);
   --bronze-bg-disabled: color-mix(in oklab, var(--bronze-2) 50%, transparent);
@@ -58,7 +57,6 @@
   --tone-fg-muted: var(--bronze-fg-muted);
   --tone-bg: var(--bronze-bg);
   --tone-bg-secondary: var(--bronze-bg-secondary);
-  --tone-bg-muted: var(--bronze-bg-muted);
   --tone-bg-hover: var(--bronze-bg-hover);
   --tone-bg-active: var(--bronze-bg-active);
   --tone-bg-disabled: var(--bronze-bg-disabled);

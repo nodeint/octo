@@ -27,7 +27,6 @@
   --mint-fg-muted: color-mix(in oklab, var(--mint-fg) 60%, transparent);
   --mint-bg: var(--mint-1);
   --mint-bg-secondary: var(--mint-2);
-  --mint-bg-muted: var(--mint-3);
   --mint-bg-hover: var(--mint-4);
   --mint-bg-active: var(--mint-5);
   --mint-bg-disabled: color-mix(in oklab, var(--mint-2) 50%, transparent);
@@ -58,7 +57,6 @@
   --tone-fg-muted: var(--mint-fg-muted);
   --tone-bg: var(--mint-bg);
   --tone-bg-secondary: var(--mint-bg-secondary);
-  --tone-bg-muted: var(--mint-bg-muted);
   --tone-bg-hover: var(--mint-bg-hover);
   --tone-bg-active: var(--mint-bg-active);
   --tone-bg-disabled: var(--mint-bg-disabled);
