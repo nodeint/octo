@@ -10,12 +10,12 @@
 
 /*
  * With alignItemWithTrigger the popup shifts so the chosen item's text sits over the trigger's value. The item text is
- * --floating-inset plus the row's inline padding from the popup edge and the value is --field-px from the trigger edge,
+ * --floating-inset plus the row's inline padding from the popup edge and the value is --field-inset from the trigger edge,
  * so the row padding is their difference and the popup covers the trigger edge to edge at every size.
- * The popup carries the trigger's data-field-size, which gives it --field-px (recipes/field-control.css).
+ * The popup carries the trigger's data-field-size, which gives it --field-inset (recipes/field-control.css).
  */
 .select-content {
-  --menu-row-px: calc(var(--field-px) - var(--floating-inset));
+  --menu-row-px: calc(var(--field-inset) - var(--floating-inset));
 
   position: relative;
   isolation: isolate;

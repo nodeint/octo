@@ -39,7 +39,7 @@
   /* The row shape. A group's --group-action-* values resize it. */
   &[data-shape='default'][data-action-size] {
     height: var(--group-action-height, var(--action-height));
-    padding-inline: calc(var(--group-action-px, var(--action-px)) - var(--action-border-width));
+    padding-inline: calc(var(--group-action-px, var(--action-inset)) - var(--action-border-width));
     gap: var(--group-action-gap, var(--action-gap));
   }
 
@@ -144,7 +144,7 @@
 [data-action-size] {
   &[data-action-size='xs'] {
     --action-height: var(--control-height-xs);
-    --action-px: var(--control-px-xs);
+    --action-inset: var(--action-inset-xs);
     --action-gap: var(--control-gap-xs);
     --action-icon: var(--icon-xs);
     --action-radius: var(--action-radius-xs);
@@ -156,7 +156,7 @@
 
   &[data-action-size='sm'] {
     --action-height: var(--control-height-sm);
-    --action-px: var(--control-px-sm);
+    --action-inset: var(--action-inset-sm);
     --action-gap: var(--control-gap-sm);
     --action-icon: var(--icon-sm);
     --action-radius: var(--action-radius-sm);
@@ -168,7 +168,7 @@
 
   &[data-action-size='md'] {
     --action-height: var(--control-height-md);
-    --action-px: var(--control-px-md);
+    --action-inset: var(--action-inset-md);
     --action-gap: var(--control-gap-md);
     --action-icon: var(--icon-md);
     --action-radius: var(--action-radius-md);
@@ -180,7 +180,7 @@
 
   &[data-action-size='lg'] {
     --action-height: var(--control-height-lg);
-    --action-px: var(--control-px-lg);
+    --action-inset: var(--action-inset-lg);
     --action-gap: var(--control-gap-lg);
     --action-icon: var(--icon-md);
     --action-radius: var(--action-radius-lg);

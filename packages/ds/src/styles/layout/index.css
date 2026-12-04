@@ -16,11 +16,15 @@
   --control-height-lg: 3rem;
   --control-height-xl: 4rem;
 
-  --control-px-xs: 0.5rem;
-  --control-px-sm: 0.75rem;
-  --control-px-md: 0.75rem;
-  --control-px-lg: 0.75rem;
-  --control-px-xl: 0.75rem;
+  --action-inset-xs: 0.5rem;
+  --action-inset-sm: 0.75rem;
+  --action-inset-md: 0.75rem;
+  --action-inset-lg: 0.75rem;
+
+  --field-inset-xs: 0.5rem;
+  --field-inset-sm: 0.75rem;
+  --field-inset-md: 0.75rem;
+  --field-inset-lg: 0.75rem;
 
   --control-gap-xs: 0.25rem;
   --control-gap-sm: 0.25rem;

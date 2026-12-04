@@ -23,11 +23,15 @@
   --control-height-lg: 2.5rem;
   --control-height-xl: 3.25rem;
 
-  --control-px-xs: 0.375rem;
-  --control-px-sm: 0.5rem;
-  --control-px-md: 0.625rem;
-  --control-px-lg: 0.75rem;
-  --control-px-xl: 0.75rem;
+  --action-inset-xs: 0.375rem;
+  --action-inset-sm: 0.5rem;
+  --action-inset-md: 0.625rem;
+  --action-inset-lg: 0.75rem;
+
+  --field-inset-xs: 0.375rem;
+  --field-inset-sm: 0.5rem;
+  --field-inset-md: 0.625rem;
+  --field-inset-lg: 0.75rem;
 
   --control-gap-md: 0.375rem;
   --control-gap-lg: 0.375rem;
@@ -122,11 +126,15 @@
 }
 
 :root[data-appearance-layout='sharp'] {
-  --control-px-xs: 0.5rem;
-  --control-px-sm: 0.75rem;
-  --control-px-md: 1rem;
-  --control-px-lg: 1.25rem;
-  --control-px-xl: 1.5rem;
+  --action-inset-xs: 0.5rem;
+  --action-inset-sm: 0.75rem;
+  --action-inset-md: 1rem;
+  --action-inset-lg: 1.25rem;
+
+  --field-inset-xs: 0.5rem;
+  --field-inset-sm: 0.75rem;
+  --field-inset-md: 1rem;
+  --field-inset-lg: 1.25rem;
 
   --surface-border-width: 0.125rem;
   --field-border-width: 0.125rem;
@@ -201,11 +209,16 @@
   --control-height-lg: 3.5rem;
   --control-height-xl: 4.5rem;
 
-  --control-px-xs: 0.75rem;
-  --control-px-sm: 1rem;
-  --control-px-md: 1.25rem;
-  --control-px-lg: 1.5rem;
-  --control-px-xl: 1.75rem;
+  --action-inset-xs: 0.75rem;
+  --action-inset-sm: 1rem;
+  --action-inset-md: 1.25rem;
+  --action-inset-lg: 1.5rem;
+
+  --field-inset-xs: 0.75rem;
+  --field-inset-sm: 1rem;
+  --field-inset-md: 1.25rem;
+  --field-inset-lg: 1.5rem;
+  --field-inset-xl: 1.75rem;
 
   --control-gap-xs: 0.375rem;
   --control-gap-sm: 0.5rem;
@@ -298,11 +311,16 @@
 }
 
 :root[data-appearance-layout='editorial'] {
-  --control-px-xs: 0.625rem;
-  --control-px-sm: 0.875rem;
-  --control-px-md: 1.125rem;
-  --control-px-lg: 1.5rem;
-  --control-px-xl: 1.75rem;
+  --action-inset-xs: 0.625rem;
+  --action-inset-sm: 0.875rem;
+  --action-inset-md: 1.125rem;
+  --action-inset-lg: 1.5rem;
+
+  --field-inset-xs: 0.625rem;
+  --field-inset-sm: 0.875rem;
+  --field-inset-md: 1.125rem;
+  --field-inset-lg: 1.5rem;
+  --field-inset-xl: 1.75rem;
 
   --space-xs: 0.25rem;
   --space-sm: 0.625rem;
@@ -399,11 +417,16 @@
   --control-height-lg: 3.5rem;
   --control-height-xl: 4.5rem;
 
-  --control-px-xs: 0.625rem;
-  --control-px-sm: 0.875rem;
-  --control-px-md: 1.125rem;
-  --control-px-lg: 1.375rem;
-  --control-px-xl: 1.625rem;
+  --action-inset-xs: 0.625rem;
+  --action-inset-sm: 0.875rem;
+  --action-inset-md: 1.125rem;
+  --action-inset-lg: 1.375rem;
+
+  --field-inset-xs: 0.625rem;
+  --field-inset-sm: 0.875rem;
+  --field-inset-md: 1.125rem;
+  --field-inset-lg: 1.375rem;
+  --field-inset-xl: 1.625rem;
 
   --space-xs: 0.375rem;
   --space-sm: 0.625rem;

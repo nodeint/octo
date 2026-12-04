@@ -1,13 +1,13 @@
 
 /*
- * The popup keeps the radius of the floating surface. The item text sits --field-px from the input edge, split between the
+ * The popup keeps the radius of the floating surface. The item text sits --field-inset from the input edge, split between the
  * popup's inset and the row's inline padding, so the rows nearly span the popup and the text lines up with the input text.
  * A row's corner is the popup's radius less the inset, so it stays concentric with the popup corner.
- * The popup carries the input's data-field-size, which gives it --field-px (recipes/field-control.css).
+ * The popup carries the input's data-field-size, which gives it --field-inset (recipes/field-control.css).
  */
 .combobox-content {
   --floating-inset: var(--inset-xs);
-  --menu-row-px: calc(var(--field-px) - var(--floating-inset));
+  --menu-row-px: calc(var(--field-inset) - var(--floating-inset));
   --menu-row-radius: max(
     0px,
     calc(var(--floating-radius, var(--floating-size-radius, var(--surface-radius-md))) - var(--floating-inset))

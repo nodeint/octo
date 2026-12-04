@@ -25,8 +25,8 @@
   min-width: 0;
   flex: var(--group-field-flex, initial);
   height: var(--group-field-height, var(--field-height));
-  padding-inline: var(--group-field-padding-inline-start, calc(var(--group-field-px, var(--field-px)) - var(--field-border-width)))
-    var(--group-field-padding-inline-end, calc(var(--group-field-px, var(--field-px)) - var(--field-border-width)));
+  padding-inline: var(--group-field-padding-inline-start, calc(var(--group-field-px, var(--field-inset)) - var(--field-border-width)))
+    var(--group-field-padding-inline-end, calc(var(--group-field-px, var(--field-inset)) - var(--field-border-width)));
   gap: var(--group-field-gap, var(--field-gap));
   border-radius: var(--group-field-radius, var(--field-radius));
   border-style: solid;
@@ -120,7 +120,7 @@
     --file-inset: var(--space-xs);
 
     padding-block: var(--file-inset);
-    padding-inline: var(--group-field-padding-inline-start, calc(var(--group-field-px, var(--field-px)) - var(--field-border-width)))
+    padding-inline: var(--group-field-padding-inline-start, calc(var(--group-field-px, var(--field-inset)) - var(--field-border-width)))
       var(--group-field-padding-inline-end, var(--file-inset));
     line-height: calc(var(--group-field-height, var(--field-height)) - (var(--field-border-width) + var(--file-inset)) * 2);
     color: var(--field-fg-placeholder);
@@ -180,28 +180,28 @@
 [data-field-size] {
   &[data-field-size='xs'] {
     --field-height: var(--control-height-xs);
-    --field-px: var(--control-px-xs);
+    --field-inset: var(--field-inset-xs);
     --field-gap: var(--control-gap-xs);
     --field-radius: var(--field-radius-xs);
   }
 
   &[data-field-size='sm'] {
     --field-height: var(--control-height-sm);
-    --field-px: var(--control-px-sm);
+    --field-inset: var(--field-inset-sm);
     --field-gap: var(--control-gap-sm);
     --field-radius: var(--field-radius-sm);
   }
 
   &[data-field-size='md'] {
     --field-height: var(--control-height-md);
-    --field-px: var(--control-px-md);
+    --field-inset: var(--field-inset-md);
     --field-gap: var(--control-gap-md);
     --field-radius: var(--field-radius-md);
   }
 
   &[data-field-size='lg'] {
     --field-height: var(--control-height-lg);
-    --field-px: var(--control-px-lg);
+    --field-inset: var(--field-inset-lg);
     --field-gap: var(--control-gap-lg);
     --field-radius: var(--field-radius-lg);
   }

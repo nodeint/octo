@@ -43,7 +43,7 @@ test('classifies utilities.css as a consumer that may select .dark', () => {
 });
 
 test('classifies files under styles/recipes as consumers', () => {
-  expect(classifyFile('/r/packages/ds/src/styles/recipes/button.css', path.posix)).toEqual({
+  expect(classifyFile('/r/packages/ds/src/styles/recipes/action.css', path.posix)).toEqual({
     kind: 'consumer',
     recipe: true,
     stylesDir: '/r/packages/ds/src/styles',

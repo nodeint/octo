@@ -4,7 +4,7 @@
   background-color: var(--variant-bg-active);
 }
 
-/* sizes: group-only hooks and row height; the border, padding and gap live in styles/recipes/button.css */
+/* sizes: group-only hooks and row height; the border, padding and gap live in styles/recipes/action.css */
 .toggle[data-shape='default'][data-action-size] {
   width: var(--group-action-width, auto);
   min-width: var(--group-action-min-width, auto);
