@@ -6,6 +6,7 @@ import type {
   HeaderActionProps,
   HeaderContentProps,
   HeaderDescriptionProps,
+  HeaderIconProps,
   HeaderMediaProps,
   HeaderTitleProps,
 } from '../header/Header';
@@ -14,6 +15,7 @@ import {
   HeaderAction,
   HeaderContent,
   HeaderDescription,
+  HeaderIcon,
   HeaderMedia,
   HeaderTitle,
 } from '../header/Header';
@@ -60,6 +62,7 @@ type BannerMediaProps = Omit<HeaderMediaProps, 'variant' | 'tone' | 'emphasis'> 
   /** How the media paints in the banner's tone; a solid chip by default. */
   emphasis?: SurfaceEmphasis
 };
+type BannerIconProps = HeaderIconProps;
 type BannerContentProps = HeaderContentProps;
 type BannerTitleProps = HeaderTitleProps;
 type BannerDescriptionProps = HeaderDescriptionProps;
@@ -110,6 +113,10 @@ function BannerMedia({ className, emphasis = 'solid', ...props }: BannerMediaPro
   );
 }
 
+function BannerIcon({ className, ...props }: BannerIconProps): React.JSX.Element {
+  return <HeaderIcon data-slot="banner-icon" className={cn('banner-icon', className)} {...props} />;
+}
+
 function BannerContent({ className, ...props }: BannerContentProps): React.JSX.Element {
   return <HeaderContent data-slot="banner-content" className={cn('banner-content', className)} {...props} />;
 }
@@ -126,11 +133,12 @@ function BannerAction({ className, ...props }: BannerActionProps): React.JSX.Ele
   return <HeaderAction data-slot="banner-action" className={cn('banner-action', className)} {...props} />;
 }
 
-export { Banner, BannerAction, BannerContent, BannerDescription, BannerMedia, BannerTitle };
+export { Banner, BannerAction, BannerContent, BannerDescription, BannerIcon, BannerMedia, BannerTitle };
 export type {
   BannerActionProps,
   BannerContentProps,
   BannerDescriptionProps,
+  BannerIconProps,
   BannerMediaProps,
   BannerProps,
   BannerSize,

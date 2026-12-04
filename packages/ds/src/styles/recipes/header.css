@@ -3,6 +3,7 @@
  * type it owns. A component adds the classes and may set the input tokens on its own root or any ancestor.
  *   header               the strip: a wrapping row; a header holding a fill media puts it on its own line
  *   header-media         the leading media (a Media); it never shrinks. data-header-media-placement='top' puts it on its own line
+ *   header-icon          a bare leading glyph, centered on the title's first line; it never shrinks
  *   header-content       the text column; takes the free space
  *   header-actions       the trailing actions
  *   header-title         the title
@@ -73,6 +74,16 @@
   &[data-header-media-placement='top'] {
     margin-inline-end: calc(100% - var(--media-width, var(--media-size, 0px)));
   }
+}
+
+.header-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  align-self: flex-start;
+  justify-content: center;
+  /* The leading is unitless, so the title's line box is its size times its leading. */
+  height: calc(var(--header-title-size, var(--role-label-size)) * var(--header-title-leading, var(--role-label-leading)));
 }
 
 .header-content {

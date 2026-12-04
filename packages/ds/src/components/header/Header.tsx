@@ -20,6 +20,7 @@ type HeaderMediaPlacement = 'start' | 'top';
 type HeaderMediaProps = MediaProps & {
   placement?: HeaderMediaPlacement;
 };
+type HeaderIconProps = React.ComponentProps<'div'>;
 type HeaderContentProps = React.ComponentProps<'div'>;
 type HeaderActionProps = React.ComponentProps<'div'>;
 type HeaderTitleProps = useRender.ComponentProps<'div'>;
@@ -42,6 +43,17 @@ function HeaderMedia({ placement = 'start', className, ...props }: HeaderMediaPr
       data-slot="header-media"
       data-header-media-placement={placement === 'top' ? 'top' : undefined}
       className={cn('header-media', className)}
+      {...props}
+    />
+  );
+}
+
+/** A bare glyph beside the content, centered on the title's first line. Use HeaderMedia for a painted tile. */
+function HeaderIcon({ className, ...props }: HeaderIconProps): React.JSX.Element {
+  return (
+    <div
+      data-slot="header-icon"
+      className={cn('header-icon', className)}
       {...props}
     />
   );
@@ -83,11 +95,12 @@ function HeaderDescription({ className, render, ...props }: HeaderDescriptionPro
   });
 }
 
-export { Header, HeaderAction, HeaderContent, HeaderDescription, HeaderMedia, HeaderTitle };
+export { Header, HeaderAction, HeaderContent, HeaderDescription, HeaderIcon, HeaderMedia, HeaderTitle };
 export type {
   HeaderActionProps,
   HeaderContentProps,
   HeaderDescriptionProps,
+  HeaderIconProps,
   HeaderMediaPlacement,
   HeaderMediaProps,
   HeaderProps,

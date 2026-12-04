@@ -5,6 +5,7 @@ import {
   BannerAction,
   BannerContent,
   BannerDescription,
+  BannerIcon,
   BannerMedia,
   BannerTitle,
 } from '@workspace/ds/banner';
@@ -81,7 +82,7 @@ export const Demo: Story = {
   render: (args) => (
     <Stack gap="lg">
       <Banner {...args}>
-        <Icon name="circle-check" />
+        <BannerIcon><Icon name="circle-check" /></BannerIcon>
         <BannerContent>
           <BannerTitle>Payment successful</BannerTitle>
           <BannerDescription>
@@ -90,7 +91,7 @@ export const Demo: Story = {
         </BannerContent>
       </Banner>
       <Banner {...args}>
-        <Icon name="info" />
+        <BannerIcon><Icon name="info" /></BannerIcon>
         <BannerContent>
           <BannerTitle>New feature available</BannerTitle>
           <BannerDescription>
@@ -105,7 +106,7 @@ export const Demo: Story = {
 export const Basic: Story = {
   render: (args) => (
     <Banner {...args}>
-      <Icon name="circle-check" />
+      <BannerIcon><Icon name="circle-check" /></BannerIcon>
       <BannerContent>
         <BannerTitle>Account updated successfully</BannerTitle>
         <BannerDescription>
@@ -119,7 +120,7 @@ export const Basic: Story = {
 export const Destructive: Story = {
   render: (args) => (
     <Banner {...args} variant="destructive">
-      <Icon name="octagon-x" />
+      <BannerIcon><Icon name="octagon-x" /></BannerIcon>
       <BannerContent>
         <BannerTitle>Payment failed</BannerTitle>
         <BannerDescription>
@@ -134,42 +135,42 @@ export const Variants: Story = {
   render: (args) => (
     <Stack gap="lg">
       <Banner {...args} variant="base">
-        <Icon name="info" />
+        <BannerIcon><Icon name="info" /></BannerIcon>
         <BannerContent>
           <BannerTitle>Base</BannerTitle>
           <BannerDescription>A neutral callout for general information.</BannerDescription>
         </BannerContent>
       </Banner>
       <Banner {...args} variant="primary">
-        <Icon name="info" />
+        <BannerIcon><Icon name="info" /></BannerIcon>
         <BannerContent>
           <BannerTitle>Primary</BannerTitle>
           <BannerDescription>A highlighted callout for the main message.</BannerDescription>
         </BannerContent>
       </Banner>
       <Banner {...args} variant="info">
-        <Icon name="info" />
+        <BannerIcon><Icon name="info" /></BannerIcon>
         <BannerContent>
           <BannerTitle>Info</BannerTitle>
           <BannerDescription>A new version is available.</BannerDescription>
         </BannerContent>
       </Banner>
       <Banner {...args} variant="success">
-        <Icon name="circle-check" />
+        <BannerIcon><Icon name="circle-check" /></BannerIcon>
         <BannerContent>
           <BannerTitle>Success</BannerTitle>
           <BannerDescription>Your changes have been saved.</BannerDescription>
         </BannerContent>
       </Banner>
       <Banner {...args} variant="warning">
-        <Icon name="triangle-alert" />
+        <BannerIcon><Icon name="triangle-alert" /></BannerIcon>
         <BannerContent>
           <BannerTitle>Warning</BannerTitle>
           <BannerDescription>Your storage is almost full.</BannerDescription>
         </BannerContent>
       </Banner>
       <Banner {...args} variant="destructive">
-        <Icon name="octagon-x" />
+        <BannerIcon><Icon name="octagon-x" /></BannerIcon>
         <BannerContent>
           <BannerTitle>Destructive</BannerTitle>
           <BannerDescription>Something went wrong. Please try again.</BannerDescription>
@@ -239,7 +240,7 @@ export const Borderless: Story = {
     <Stack gap="lg">
       {BORDERLESS_VARIANTS.map(({ variant, icon, description }) => (
         <Banner key={variant} {...args} variant={variant} bordered={false}>
-          <Icon name={icon} />
+          <BannerIcon><Icon name={icon} /></BannerIcon>
           <BannerContent>
             <BannerTitle>{variant}</BannerTitle>
             <BannerDescription>{description}</BannerDescription>
@@ -285,7 +286,7 @@ export const CustomColors: Story = {
   name: 'Custom Colors',
   render: (args) => (
     <Banner {...args} tone="purple">
-      <Icon name="triangle-alert" />
+      <BannerIcon><Icon name="triangle-alert" /></BannerIcon>
       <BannerContent>
         <BannerTitle>Your subscription will expire in 3 days.</BannerTitle>
         <BannerDescription>
@@ -302,7 +303,7 @@ export const Rtl: Story = {
   render: (args) => (
     <Stack dir="rtl" gap="lg">
       <Banner {...args}>
-        <Icon name="circle-check" />
+        <BannerIcon><Icon name="circle-check" /></BannerIcon>
         <BannerContent>
           <BannerTitle>تم الدفع بنجاح</BannerTitle>
           <BannerDescription>
@@ -311,7 +312,7 @@ export const Rtl: Story = {
         </BannerContent>
       </Banner>
       <Banner {...args}>
-        <Icon name="info" />
+        <BannerIcon><Icon name="info" /></BannerIcon>
         <BannerContent>
           <BannerTitle>ميزة جديدة متاحة</BannerTitle>
           <BannerDescription>
