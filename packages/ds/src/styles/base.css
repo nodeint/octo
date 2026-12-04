@@ -15,6 +15,11 @@
   --variant-fg: var(--base-fg);
   --variant-fg-subtle: var(--base-fg-subtle);
   --variant-fg-muted: var(--base-fg-muted);
+
+  --variant-bg: var(--base-bg);
+  --variant-bg-hover: var(--base-bg-hover);
+  --variant-bg-active: var(--base-bg-active);
+  --variant-bg-disabled: var(--base-bg-disabled);
 }
 
 *,

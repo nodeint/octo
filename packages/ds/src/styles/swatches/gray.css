@@ -30,7 +30,7 @@
   --gray-bg-page: var(--gray-2);
   --gray-bg-elevate: var(--gray-1);
   --gray-bg-secondary: var(--gray-3);
-  --gray-bg-hover: var(--gray-3);
+  --gray-bg-hover: var(--gray-4);
   --gray-bg-active: var(--gray-5);
   --gray-bg-disabled: color-mix(in oklab, var(--gray-bg-secondary) 50%, transparent);
 
@@ -40,14 +40,13 @@
 }
 
 .dark {
-  --gray-subtle-bg: var(--gray-5);
-  --gray-subtle-bg-hover: var(--gray-4);
-  --gray-subtle-bg-active: var(--gray-3);
-
   --gray-bg: var(--gray-2);
   --gray-bg-page: var(--gray-1);
   --gray-bg-elevate: var(--gray-3);
   --gray-bg-secondary: var(--gray-5);
+
+  --gray-bg-hover: var(--gray-4);
+  --gray-bg-active: var(--gray-6);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */

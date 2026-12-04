@@ -129,7 +129,8 @@ function ComboboxInput({
       <InputGroupAddon align="inline-end">
         {showTrigger ? (
           <InputGroupButton
-            size="xs" shape="icon"
+            size="xs" 
+            shape="icon"
             variant="plain"
             // ComboboxTrigger is a bordered field; inside the input the trigger is the group's icon button.
             render={<ComboboxPrimitive.Trigger />}
@@ -257,7 +258,7 @@ function ComboboxContent({
           data-width="anchor"
           data-chips={!!anchor}
           className={cn(
-            'floating-content combobox-content',
+          'floating-content combobox-content',
             className
           )}
           {...props}

@@ -45,6 +45,7 @@
 
 /* ghost: plain with a background on hover and active. */
 [data-paint$='-ghost'] {
+  --variant-bg: transparent;
   --variant-bg-hover: var(--tone-bg-hover);
   --variant-bg-active: var(--tone-bg-active);
   --variant-bg-disabled: transparent;
