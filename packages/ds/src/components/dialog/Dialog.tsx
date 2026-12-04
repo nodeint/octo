@@ -22,7 +22,7 @@ import {
   PanelScrollArea,
 } from '../panel/Panel';
 
-/** The width step of the dialog, from the `--box-w-*` scale (`modal.css`). `full` covers the whole screen. */
+/** The width step of the dialog, from the `--surface-w-*` scale (`modal.css`). `full` covers the whole screen. */
 type DialogSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
 
 /** `end` right-aligns the actions in a row from 40rem; `stack` keeps them in a column at every width. */

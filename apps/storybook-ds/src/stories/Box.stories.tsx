@@ -48,8 +48,8 @@ const meta = {
     variant: { control: 'select', options: [undefined, ...VARIANTS] , description: 'A preset tone and emphasis pair.' },
     tone: { control: 'select', options: [undefined, ...SEMANTIC_TONES, ...SWATCH_TONES] , description: 'Which colors. Pass it with `emphasis`.' },
     emphasis: { control: 'select', options: [undefined, ...EMPHASES] , description: 'How the colors are painted. Pass it with `tone`.' },
-    width: { control: 'select', options: [undefined, ...SIZES] , description: 'A step of the `--box-w-*` scale, or `full`.' },
-    height: { control: 'select', options: [undefined, ...SIZES] , description: 'A step of the `--box-h-*` scale, or `full`.' },
+    width: { control: 'select', options: [undefined, ...SIZES] , description: 'A step of the `--surface-w-*` scale, or `full`.' },
+    height: { control: 'select', options: [undefined, ...SIZES] , description: 'A step of the `--surface-h-*` scale, or `full`.' },
     radius: { control: 'select', options: [undefined, ...RADII] , description: 'Rounds every corner.' },
     radiusTop: { control: 'select', options: [undefined, ...RADII] , description: 'Rounds the top corners.' },
     radiusBottom: { control: 'select', options: [undefined, ...RADII] , description: 'Rounds the bottom corners.' },
@@ -306,7 +306,7 @@ export const Paddings: Story = {
 
 export const Widths: Story = {
   parameters: {
-    docs: { description: { story: '`width` takes a step of the `--box-w-*` scale, or `full` for 100% of the width.' } },
+    docs: { description: { story: '`width` takes a step of the `--surface-w-*` scale, or `full` for 100% of the width.' } },
   },
   render: () => (
     <Stack style={{ width: '60rem' }}>
@@ -322,7 +322,7 @@ export const Heights: Story = {
     docs: {
       description: {
         story:
-          '`height` takes a step of the `--box-h-*` scale, shown at half size so `4xl` fits, or `full` for 100% of a parent with a set height.',
+          '`height` takes a step of the `--surface-h-*` scale, shown at half size so `4xl` fits, or `full` for 100% of a parent with a set height.',
       },
     },
   },

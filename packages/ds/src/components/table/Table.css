@@ -14,7 +14,7 @@
 }
 
 .table-header tr {
-  border-bottom: var(--border-width-surface) solid var(--base-border);
+  border-bottom: var(--surface-border-width) solid var(--base-border);
 }
 
 .table-body tr:last-child {
@@ -22,7 +22,7 @@
 }
 
 .table-footer {
-  border-top: var(--border-width-surface) solid var(--base-border);
+  border-top: var(--surface-border-width) solid var(--base-border);
   background-color: var(--base-bg-secondary);
   font-size: var(--role-label-size);
   line-height: var(--role-label-leading);
@@ -35,7 +35,7 @@
 }
 
 .table-row {
-  border-bottom: var(--border-width-surface) solid var(--base-border);
+  border-bottom: var(--surface-border-width) solid var(--base-border);
   transition-property: color, background-color;
   transition-duration: var(--motion-duration-fast);
   transition-timing-function: var(--default-transition-timing-function);

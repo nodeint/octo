@@ -9,7 +9,7 @@
  * Scroll: `data-scroll='inside'` fixes the height so a scroll area inside scrolls; `data-scroll='outside'` puts the panel
  * in a `modal-viewport` that scrolls instead.
  *
- * Width: a centered modal reads data-size (sm, md, lg, xl) from the --box-w-* scale, from 40rem up; `full` covers the screen at every width. A component
+ * Width: a centered modal reads data-size (sm, md, lg, xl) from the --surface-w-* scale, from 40rem up; `full` covers the screen at every width. A component
  * passes data-size and never sets a width itself; a size it does not offer is simply never passed.
  *
  * Input tokens a component may set on its own root:
@@ -85,19 +85,19 @@
 
   @media (min-width: 40rem) {
     &[data-size='sm'] {
-      max-width: var(--box-w-lg);
+      max-width: var(--surface-w-lg);
     }
 
     &[data-size='md'] {
-      max-width: var(--box-w-xl);
+      max-width: var(--surface-w-xl);
     }
 
     &[data-size='lg'] {
-      max-width: var(--box-w-3xl);
+      max-width: var(--surface-w-3xl);
     }
 
     &[data-size='xl'] {
-      max-width: var(--box-w-4xl);
+      max-width: var(--surface-w-4xl);
     }
   }
 
@@ -224,12 +224,12 @@
 
   &[data-side='top'] {
     --modal-side-offscreen-y: -100%;
-    border-bottom: var(--border-width-surface) solid var(--base-border);
+    border-bottom: var(--surface-border-width) solid var(--base-border);
   }
 
   &[data-side='bottom'] {
     --modal-side-offscreen-y: 100%;
-    border-top: var(--border-width-surface) solid var(--base-border);
+    border-top: var(--surface-border-width) solid var(--base-border);
   }
 
   &[data-side='left'],
@@ -240,18 +240,18 @@
 
   &[data-side='left'] {
     --modal-side-offscreen-x: -100%;
-    border-right: var(--border-width-surface) solid var(--base-border);
+    border-right: var(--surface-border-width) solid var(--base-border);
   }
 
   &[data-side='right'] {
     --modal-side-offscreen-x: 100%;
-    border-left: var(--border-width-surface) solid var(--base-border);
+    border-left: var(--surface-border-width) solid var(--base-border);
   }
 
   @media (min-width: 40rem) {
     &[data-side='left'],
     &[data-side='right'] {
-      max-width: var(--box-w-lg);
+      max-width: var(--surface-w-lg);
     }
   }
 }

@@ -10,7 +10,7 @@
   --menu-row-px: calc(var(--field-px) - var(--floating-inset));
   --menu-row-radius: max(
     0px,
-    calc(var(--floating-radius, var(--floating-size-radius, var(--radius-surface-md))) - var(--floating-inset))
+    calc(var(--floating-radius, var(--floating-size-radius, var(--surface-radius-md))) - var(--floating-inset))
   );
 
   position: relative;

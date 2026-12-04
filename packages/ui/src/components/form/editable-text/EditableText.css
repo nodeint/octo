@@ -9,7 +9,7 @@
   min-width: 0;
   flex: 1 1 0%;
   padding-inline: var(--space-xs);
-  border-radius: var(--radius-field-xs) var(--radius-field-xs) 0 0;
+  border-radius: var(--field-radius-xs) var(--field-radius-xs) 0 0;
   background-color: transparent;
   border-width: 0 0 2px;
   border-style: solid;

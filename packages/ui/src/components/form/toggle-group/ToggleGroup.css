@@ -10,7 +10,7 @@
   gap: var(--group-gap);
   width: fit-content;
   background: transparent;
-  border-radius: var(--group-action-radius, var(--radius-action-md));
+  border-radius: var(--group-action-radius, var(--action-radius-md));
 }
 
 .toggle-group[data-wrap] {

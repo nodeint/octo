@@ -27,7 +27,7 @@ const TRIGGER_STYLE = {
   width: '100%',
   aspectRatio: '16 / 9',
   border: '1px dashed var(--base-border)',
-  borderRadius: 'var(--radius-surface-md)',
+  borderRadius: 'var(--surface-radius-md)',
   fontSize: '0.875rem',
 } as const satisfies React.CSSProperties;
 

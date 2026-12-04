@@ -12,7 +12,7 @@
 .stack {
   --stack-gap: var(--gap-md);
   --stack-inset: var(--inset-md);
-  --stack-radius: var(--radius-surface-md);
+  --stack-radius: var(--surface-radius-md);
   display: flex;
   flex-direction: column;
   gap: var(--stack-gap);
@@ -20,19 +20,19 @@
   &[data-stack-size='xs'] {
     --stack-gap: var(--gap-xs);
     --stack-inset: var(--inset-xs);
-    --stack-radius: var(--radius-surface-xs);
+    --stack-radius: var(--surface-radius-xs);
   }
 
   &[data-stack-size='sm'] {
     --stack-gap: var(--gap-sm);
     --stack-inset: var(--inset-sm);
-    --stack-radius: var(--radius-surface-sm);
+    --stack-radius: var(--surface-radius-sm);
   }
 
   &[data-stack-size='lg'] {
     --stack-gap: var(--gap-lg);
     --stack-inset: var(--inset-lg);
-    --stack-radius: var(--radius-surface-lg);
+    --stack-radius: var(--surface-radius-lg);
   }
 
   &[data-orientation='horizontal'] {

@@ -60,7 +60,7 @@
   }
 
   &[data-list-item-size='xs'] {
-    --row-radius: var(--radius-surface-xs);
+    --row-radius: var(--surface-radius-xs);
     --row-px: var(--space-sm);
     --row-py: var(--space-xs);
     --row-gap: var(--space-sm);
@@ -69,7 +69,7 @@
   }
 
   &[data-list-item-size='sm'] {
-    --row-radius: var(--radius-surface-sm);
+    --row-radius: var(--surface-radius-sm);
     --row-px: var(--space-md);
     --row-py: var(--space-sm);
     --row-gap: var(--space-sm);
@@ -78,7 +78,7 @@
   }
 
   &[data-list-item-size='md'] {
-    --row-radius: var(--radius-surface-md);
+    --row-radius: var(--surface-radius-md);
     --row-px: var(--space-md);
     --row-py: var(--space-sm);
     --row-gap: var(--space-sm);
@@ -87,7 +87,7 @@
   }
 
   &[data-list-item-size='lg'] {
-    --row-radius: var(--radius-surface-lg);
+    --row-radius: var(--surface-radius-lg);
     --row-px: var(--space-lg);
     --row-py: var(--space-md);
     --row-gap: var(--space-md);
@@ -99,7 +99,7 @@
 /* A group sets the --row-group-* tokens; the rows it holds read them instead of their own size. */
 [data-list-size] {
   &[data-list-size='xs'] {
-    --row-group-radius: var(--radius-surface-xs);
+    --row-group-radius: var(--surface-radius-xs);
     --row-group-px: var(--space-sm);
     --row-group-py: var(--space-xs);
     --row-group-gap: var(--space-sm);
@@ -108,7 +108,7 @@
   }
 
   &[data-list-size='sm'] {
-    --row-group-radius: var(--radius-surface-sm);
+    --row-group-radius: var(--surface-radius-sm);
     --row-group-px: var(--space-md);
     --row-group-py: var(--space-sm);
     --row-group-gap: var(--space-sm);
@@ -117,7 +117,7 @@
   }
 
   &[data-list-size='md'] {
-    --row-group-radius: var(--radius-surface-md);
+    --row-group-radius: var(--surface-radius-md);
     --row-group-px: var(--space-md);
     --row-group-py: var(--space-sm);
     --row-group-gap: var(--space-sm);
@@ -126,7 +126,7 @@
   }
 
   &[data-list-size='lg'] {
-    --row-group-radius: var(--radius-surface-lg);
+    --row-group-radius: var(--surface-radius-lg);
     --row-group-px: var(--space-lg);
     --row-group-py: var(--space-md);
     --row-group-gap: var(--space-md);
@@ -145,7 +145,7 @@
 }
 
 .list-item {
-  --row-border-width: var(--border-width-surface);
+  --row-border-width: var(--surface-border-width);
   --row-lead-gap: var(--space-md);
   display: flex;
   flex-wrap: wrap;
@@ -153,7 +153,7 @@
   gap: var(--row-gap);
   padding: var(--row-py) calc(var(--row-px) - var(--row-border-width));
   border: var(--row-border-width) var(--row-border-style, solid) var(--variant-border, transparent);
-  border-radius: var(--row-radius, var(--radius-surface-md));
+  border-radius: var(--row-radius, var(--surface-radius-md));
   background-color: var(--variant-bg, transparent);
   color: var(--variant-fg, inherit);
   text-align: start;
@@ -280,7 +280,7 @@
     position: absolute;
     inset: 0;
     z-index: var(--z-raised);
-    border-radius: var(--row-radius, var(--radius-surface-md));
+    border-radius: var(--row-radius, var(--surface-radius-md));
   }
 }
 

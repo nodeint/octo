@@ -40,19 +40,19 @@
 }
 
 .scroll-area-viewport[data-max-height='sm'] {
-  max-height: min(var(--box-h-md), 50vh);
+  max-height: min(var(--surface-h-md), 50vh);
 }
 
 .scroll-area-viewport[data-max-height='md'] {
-  max-height: min(var(--box-h-lg), 50vh);
+  max-height: min(var(--surface-h-lg), 50vh);
 }
 
 .scroll-area-viewport[data-max-height='lg'] {
-  max-height: min(var(--box-h-xl), 50vh);
+  max-height: min(var(--surface-h-xl), 50vh);
 }
 
 .scroll-area-viewport[data-max-height='xl'] {
-  max-height: min(var(--box-h-2xl), 50vh);
+  max-height: min(var(--surface-h-2xl), 50vh);
 }
 
 /* Hidden at rest so it never covers content. It shows while the user scrolls or points at it. */
@@ -79,13 +79,13 @@
 .scroll-area-scrollbar[data-orientation='horizontal'] {
   height: var(--scrollbar-size);
   flex-direction: column;
-  border-top: var(--border-width-surface) solid transparent;
+  border-top: var(--surface-border-width) solid transparent;
 }
 
 .scroll-area-scrollbar[data-orientation='vertical'] {
   width: var(--scrollbar-size);
   height: 100%;
-  border-left: var(--border-width-surface) solid transparent;
+  border-left: var(--surface-border-width) solid transparent;
 }
 
 .scroll-area-thumb {

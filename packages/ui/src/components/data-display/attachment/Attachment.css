@@ -21,7 +21,7 @@
 }
 
 .attachment[data-orientation='horizontal'] {
-  min-width: var(--box-w-sm);
+  min-width: var(--surface-w-sm);
 }
 
 .attachment[data-orientation='vertical'] {

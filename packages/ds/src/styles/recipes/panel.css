@@ -13,7 +13,7 @@
  *   data-panel-figure-bleed     direct panel-figure children bleed to the edge; data-panel-figure-placement leading|trailing moves it to the start or end of the content
  *   data-panel-reveal-scope    hovering or focusing inside it reveals a data-reveal='hover-keep-pressed' media action
  *
- * Size: the Panel size picks p and radius (--inset-* and --radius-surface-*). --panel-gap is the one value left here,
+ * Size: the Panel size picks p and radius (--inset-* and --surface-radius-*). --panel-gap is the one value left here,
  * the block padding of the body and of a part that touches a figure; it is the gap step of the same size.
  *   xs  --gap-sm    sm  --gap-md    md  --gap-md    lg  --gap-lg
  */

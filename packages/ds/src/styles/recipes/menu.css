@@ -5,7 +5,7 @@
  *   menu-item       plain item          menu-sub-trigger  submenu trigger
  *   menu-checkable  checkbox and radio item
  * `--menu-row-px` (default `--space-sm`) is the inline padding of a row and a label; a component sets it on its popup.
- * `--menu-row-radius` (default `--radius-surface-sm`) is the corner of a row; a component sets it on its popup.
+ * `--menu-row-radius` (default `--surface-radius-sm`) is the corner of a row; a component sets it on its popup.
  *   menu-label, menu-separator, menu-shortcut, menu-indicator, menu-group, menu-content, menu-sub-content, menu-chevron
  */
 .menu-row {
@@ -14,7 +14,7 @@
   align-items: center;
   gap: var(--space-sm);
   padding: var(--space-xs) var(--menu-row-px, var(--space-sm));
-  border-radius: var(--menu-row-radius, var(--radius-surface-sm));
+  border-radius: var(--menu-row-radius, var(--surface-radius-sm));
   font-size: var(--role-body-size);
   line-height: var(--role-body-leading);
   letter-spacing: var(--role-body-tracking);
@@ -114,7 +114,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--menu-gap);
-  max-height: calc(min(var(--box-h-lg), var(--available-height)) - var(--floating-inset) * 2);
+  max-height: calc(min(var(--surface-h-lg), var(--available-height)) - var(--floating-inset) * 2);
   overflow-x: hidden;
   overflow-y: auto;
   scrollbar-width: none;

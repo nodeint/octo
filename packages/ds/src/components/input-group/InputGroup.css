@@ -60,7 +60,7 @@
   gap: var(--group-gap);
   height: var(--group-field-height);
   /* The ring tokens come from the group recipe (styles/recipes/group.css); invalid wins over focus. */
-  border: var(--border-width-field) solid var(--group-invalid-border, var(--group-focus-border, var(--input-group-border)));
+  border: var(--field-border-width) solid var(--group-invalid-border, var(--group-focus-border, var(--input-group-border)));
   border-radius: var(--group-radius);
   background-color: var(--input-group-bg);
   color: var(--group-field-fg);
@@ -123,7 +123,7 @@
   &:has(> [data-slot='textarea']) {
     height: auto;
     align-items: stretch;
-    border-radius: var(--radius-field-block);
+    border-radius: var(--field-radius-block);
   }
 
   &:has(> [data-align='block-end']),

@@ -13,5 +13,5 @@
     var(--group-field-padding-inline-end, var(--group-field-px, var(--field-px)));
 
   border-radius: 
-    var(--group-field-radius, var(--radius-field-block));
+    var(--group-field-radius, var(--field-radius-block));
 }

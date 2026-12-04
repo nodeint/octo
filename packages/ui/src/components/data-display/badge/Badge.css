@@ -6,10 +6,10 @@
 .badge {
   --chip-bg: var(--variant-bg);
   --chip-fg: var(--variant-fg);
-  --chip-border: var(--border-width-action);
+  --chip-border: var(--action-border-width);
   flex-shrink: 0;
   overflow: hidden;
-  border: var(--border-width-action) solid var(--variant-border, transparent);
+  border: var(--action-border-width) solid var(--variant-border, transparent);
   outline: none;
   transition-property: color, background-color, border-color, box-shadow, transform, opacity;
   transition-duration: var(--default-transition-duration);
@@ -29,19 +29,19 @@
 
 /* Pill corner per size step. */
 .badge[data-size='xs'] {
-  --chip-radius: var(--radius-pill-xs);
+  --chip-radius: var(--control-radius-pill-xs);
 }
 
 .badge[data-size='sm'] {
-  --chip-radius: var(--radius-pill-sm);
+  --chip-radius: var(--control-radius-pill-sm);
 }
 
 .badge[data-size='md'] {
-  --chip-radius: var(--radius-pill-md);
+  --chip-radius: var(--control-radius-pill-md);
 }
 
 .badge[data-size='lg'] {
-  --chip-radius: var(--radius-pill-lg);
+  --chip-radius: var(--control-radius-pill-lg);
 }
 
 .badge svg {

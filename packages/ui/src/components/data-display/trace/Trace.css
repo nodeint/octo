@@ -18,7 +18,7 @@
   width: fit-content;
   max-width: 100%;
   min-width: 0;
-  border-radius: var(--radius-surface-xs);
+  border-radius: var(--surface-radius-xs);
   text-align: start;
   outline: none;
 }
@@ -132,7 +132,7 @@
   width: fit-content;
   max-width: 100%;
   min-width: 0;
-  border-radius: var(--radius-surface-xs);
+  border-radius: var(--surface-radius-xs);
   text-align: start;
   color: var(--variant-fg-muted);
   cursor: pointer;
@@ -176,7 +176,7 @@
   margin-block: var(--space-sm) var(--space-xs);
   margin-inline-start: var(--space-sm);
   padding-inline: var(--space-lg) var(--space-xs);
-  border-inline-start: var(--border-width-surface) solid var(--base-border);
+  border-inline-start: var(--surface-border-width) solid var(--base-border);
   overflow-wrap: anywhere;
   font-size: var(--role-body-size);
   line-height: var(--role-body-leading);

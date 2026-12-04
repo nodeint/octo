@@ -1,5 +1,5 @@
 .skeleton {
-  border-radius: var(--radius-surface-sm);
+  border-radius: var(--surface-radius-sm);
   background-color: var(--base-bg-secondary);
   animation: skeleton-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }

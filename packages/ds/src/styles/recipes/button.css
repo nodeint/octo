@@ -13,7 +13,7 @@
   align-items: center;
   justify-content: center;
   background-clip: padding-box;
-  border-width: var(--border-width-action);
+  border-width: var(--action-border-width);
   border-style: solid;
   white-space: nowrap;
   outline: none;
@@ -39,7 +39,7 @@
   /* The row shape. A group's --group-action-* values resize it. */
   &[data-shape='default'][data-action-size] {
     height: var(--group-action-height, var(--action-height));
-    padding-inline: calc(var(--group-action-px, var(--action-px)) - var(--border-width-action));
+    padding-inline: calc(var(--group-action-px, var(--action-px)) - var(--action-border-width));
     gap: var(--group-action-gap, var(--action-gap));
   }
 
@@ -135,7 +135,7 @@
  *   px              inline inset, before the border is taken off
  *   gap             space between a glyph and its label
  *   icon            glyph beside a label
- *   radius          corner of an action (--radius-action-*)
+ *   radius          corner of an action (--action-radius-*)
  *   font-size       label font (--role-action-sm-* for xs and sm, --role-action-* for md and lg),
  *   leading         its line height
  *   font-weight     and its weight
@@ -147,7 +147,7 @@
     --action-px: var(--control-px-xs);
     --action-gap: var(--control-gap-xs);
     --action-icon: var(--icon-xs);
-    --action-radius: var(--radius-action-xs);
+    --action-radius: var(--action-radius-xs);
     --action-font-size: var(--role-action-sm-size);
     --action-leading: var(--role-action-sm-leading);
     --action-tracking: var(--role-action-sm-tracking);
@@ -159,7 +159,7 @@
     --action-px: var(--control-px-sm);
     --action-gap: var(--control-gap-sm);
     --action-icon: var(--icon-sm);
-    --action-radius: var(--radius-action-sm);
+    --action-radius: var(--action-radius-sm);
     --action-font-size: var(--role-action-sm-size);
     --action-leading: var(--role-action-sm-leading);
     --action-tracking: var(--role-action-sm-tracking);
@@ -171,7 +171,7 @@
     --action-px: var(--control-px-md);
     --action-gap: var(--control-gap-md);
     --action-icon: var(--icon-md);
-    --action-radius: var(--radius-action-md);
+    --action-radius: var(--action-radius-md);
     --action-font-size: var(--role-action-size);
     --action-leading: var(--role-action-leading);
     --action-tracking: var(--role-action-tracking);
@@ -183,7 +183,7 @@
     --action-px: var(--control-px-lg);
     --action-gap: var(--control-gap-lg);
     --action-icon: var(--icon-md);
-    --action-radius: var(--radius-action-lg);
+    --action-radius: var(--action-radius-lg);
     --action-font-size: var(--role-action-size);
     --action-leading: var(--role-action-leading);
     --action-tracking: var(--role-action-tracking);
@@ -193,7 +193,7 @@
 
 /*
  * Adaptive radius: data-action-radius='adaptive' rounds the action concentrically with the Box that pads it, as the
- * outer radius (--box-radius) minus the padding (--inset), never below --radius-action-xs. It sets border-radius
+ * outer radius (--box-radius) minus the padding (--inset), never below --action-radius-xs. It sets border-radius
  * itself, not --action-radius, because a custom property cannot read its own value. Without a Box radius it keeps
  * the step's radius. A group's radius still wins over it.
  */
@@ -201,7 +201,7 @@
   border-radius: var(
     --group-action-radius,
     max(
-      var(--radius-action-xs),
+      var(--action-radius-xs),
       calc(var(--box-radius, calc(var(--action-radius) + var(--inset, 0px))) - var(--inset, 0px))
     )
   );

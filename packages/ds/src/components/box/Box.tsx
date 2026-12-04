@@ -37,7 +37,7 @@ type BoxPaddingSide = BoxPadding | '0' | 'inset';
  */
 type BoxBleed = 'x' | 'y' | 'all' | 'top' | 'bottom' | 'start' | 'end';
 
-/** A step of the box size scale (`--box-w-*` on width, `--box-h-*` on height), or `full` for 100%. */
+/** A step of the box size scale (`--surface-w-*` on width, `--surface-h-*` on height), or `full` for 100%. */
 type BoxSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full';
 
 /**
@@ -64,7 +64,7 @@ type BoxBaseProps<Element extends React.ElementType = 'div'> = useRender.Compone
    * A list bleeds every side it names, such as `['x', 'top']` for a band that reaches the top and both sides.
    */
   bleed?: BoxBleed | readonly BoxBleed[];
-  /** The height, a step of the `--box-h-*` scale or `full`. */
+  /** The height, a step of the `--surface-h-*` scale or `full`. */
   height?: BoxSize;
   /** The corner radius step on every corner. */
   radius?: BoxRadius;

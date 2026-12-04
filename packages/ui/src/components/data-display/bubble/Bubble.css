@@ -26,7 +26,7 @@
   padding: var(--inset-sm) var(--inset-md);
   overflow: hidden;
   overflow-wrap: anywhere;
-  border-radius: var(--radius-surface-md);
+  border-radius: var(--surface-radius-md);
   font-size: var(--role-body-size);
   line-height: var(--role-body-leading);
   letter-spacing: var(--role-body-tracking);

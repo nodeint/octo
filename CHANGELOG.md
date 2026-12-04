@@ -90,8 +90,8 @@
   is removed from `ActionEmphasis` (the Button preset `muted` still maps to `ghost-subtle`). Every paint now carries
   its tone's border color; `variant="outline"` is `ghost` with a border, and `Box` draws a border only through
   `bordered` (the paint ring is removed; `bordered={false}` removes the border of an `outline` preset).
-- Replace the `--panel-w-*`, `--panel-h-*` and `--box-size-*` tokens with one size scale on two axes, `--box-w-*` and
-  `--box-h-*`, from `xs` (8rem) to `4xl` (60rem) (breaking, no alias). Floating, modal, tooltip, empty, menu and
+- Replace the `--panel-w-*`, `--panel-h-*` and `--box-size-*` tokens with one size scale on two axes, `--surface-w-*` and
+  `--surface-h-*`, from `xs` (8rem) to `4xl` (60rem) (breaking, no alias). Floating, modal, tooltip, empty, menu and
   attachment min-width keep their sizes. The vertical attachment widens from 6 and 7rem to 8rem, and `ScrollArea`
   `max-height` `lg` goes from 27 to 30rem and `xl` from 37.5 to 40rem.
 - Add `width` and `height` props to `Box`, and so to `Stack`, `Flex` and `Grid`, with the type `BoxSize`: a step of the

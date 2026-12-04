@@ -17,7 +17,7 @@ import {
   PanelHeaderTitle,
 } from '../panel/Panel';
 
-/** The width step of the dialog, from the `--box-w-*` scale (`modal.css`). */
+/** The width step of the dialog, from the `--surface-w-*` scale (`modal.css`). */
 type AlertDialogSize = 'md' | 'sm';
 
 type AlertDialogActionProps = ButtonProps;

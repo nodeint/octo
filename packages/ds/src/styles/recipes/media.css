@@ -17,49 +17,49 @@
 [data-media-size] {
   &[data-media-size='xs'] {
     --media-size: var(--control-height-xs);
-    --media-radius: var(--radius-surface-sm);
+    --media-radius: var(--surface-radius-sm);
     --media-icon-size: var(--icon-xs);
   }
 
   &[data-media-size='sm'] {
     --media-size: var(--control-height-sm);
-    --media-radius: var(--radius-surface-md);
+    --media-radius: var(--surface-radius-md);
     --media-icon-size: var(--icon-sm);
   }
 
   &[data-media-size='md'] {
     --media-size: var(--control-height-md);
-    --media-radius: var(--radius-surface-md);
+    --media-radius: var(--surface-radius-md);
     --media-icon-size: var(--icon-md);
   }
 
   &[data-media-size='lg'] {
     --media-size: var(--control-height-lg);
-    --media-radius: var(--radius-surface-md);
+    --media-radius: var(--surface-radius-md);
     --media-icon-size: var(--icon-lg);
   }
 
   &[data-media-size='fill'] {
     --media-width: 100%;
     --media-height: auto;
-    --media-radius: var(--radius-surface-md);
+    --media-radius: var(--surface-radius-md);
     --media-icon-size: var(--icon-lg);
   }
 
   &[data-media-size='xl'] {
     --media-size: var(--control-height-xl);
-    --media-radius: var(--radius-surface-md);
+    --media-radius: var(--surface-radius-md);
     --media-icon-size: var(--icon-lg);
   }
 }
 
 /*
  * Adaptive radius: data-media-radius='adaptive' rounds the tile concentrically with the Box that pads it, as the
- * outer radius (--box-radius) minus the padding (--inset), never below --radius-surface-xs so a tile in a tight
+ * outer radius (--box-radius) minus the padding (--inset), never below --surface-radius-xs so a tile in a tight
  * Box stays rounded. Without a Box that declares them it falls back to the step. The border width of the outer Box is not subtracted. Placed after the size block so it wins.
  */
 .media[data-media-radius='adaptive'] {
-  --media-radius: max(var(--radius-surface-xs), calc(var(--box-radius, var(--radius-surface-md)) - var(--inset, 0px)));
+  --media-radius: max(var(--surface-radius-xs), calc(var(--box-radius, var(--surface-radius-md)) - var(--inset, 0px)));
 }
 
 /*
@@ -74,7 +74,7 @@
   width: var(--media-width, var(--media-size, auto));
   height: var(--media-height, var(--media-size, auto));
   aspect-ratio: var(--media-ratio, 1);
-  border-radius: var(--media-radius, var(--radius-surface-md));
+  border-radius: var(--media-radius, var(--surface-radius-md));
 
   &[data-media-ratio='4:3'] { --media-ratio: 4 / 3; }
   &[data-media-ratio='3:4'] { --media-ratio: 3 / 4; }

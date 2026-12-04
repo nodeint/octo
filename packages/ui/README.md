@@ -111,7 +111,7 @@ A component never declares `display`, `flex-direction` or `gap` on a stack. The 
 `overlay.css` holds only the `overlay-*` keyframes shared by modal and anchored overlays; it has no selectors.
 `panel.css` is the `panel` shell (flex column, inset, gap) and the `panel-footer` band that card, dialog, alert dialog and
 drawer share. It owns the panel size: `data-panel-size` (`xs`, `sm`, `md`, `lg`; `md` without the attribute) sets
-`--panel-inset`, `--panel-gap` and `--panel-radius` (from the `--radius-surface-*` scale), and no component declares them;
+`--panel-inset`, `--panel-gap` and `--panel-radius` (from the `--surface-radius-*` scale), and no component declares them;
 a component reads `--panel-radius` for its own corners.
 `data-panel-size` is separate from `data-size`.
 `panel.css` also owns the panel body type, which no component declares, and the media parts: `panel-figure` and

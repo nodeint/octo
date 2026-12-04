@@ -65,7 +65,7 @@
   --avatar-badge-radius: var(--radius-round);
   --avatar-count-radius: var(--radius-round);
   --avatar-blend-mode: darken;
-  --avatar-ring: 0 0 0 calc(var(--border-width-surface) * 2) var(--base-bg); /* the gap that cuts a badge or an overlapping avatar out of its neighbor */
+  --avatar-ring: 0 0 0 calc(var(--surface-border-width) * 2) var(--base-bg); /* the gap that cuts a badge or an overlapping avatar out of its neighbor */
 
   /* Scrollbar: thickness, edge inset, and thumb radius */
   --scrollbar-size: 0.625rem;
@@ -74,7 +74,7 @@
   --scrollbar-thumb: var(--base-border);
 
   /* Bubble: the edge of a bubble that has one */
-  --bubble-edge: 0 0 0 var(--border-width-surface) var(--base-border);
+  --bubble-edge: 0 0 0 var(--surface-border-width) var(--base-border);
 
   /* Tooltip: its own padding (not a floating step) and the arrow */
   --tooltip-pad-y: var(--inset-xs);
@@ -90,7 +90,7 @@
   /* Tab: selected-tab underline and trigger shrink */
   --tab-indicator-thickness: var(--space-xxs); /* 2 */
   --tab-indicator-offset: -0.3125rem;
-  --tab-trigger-shrink: var(--border-width-action); /* 1, the tab's own border */
+  --tab-trigger-shrink: var(--action-border-width); /* 1, the tab's own border */
   --tab-active-background: var(--base-bg);
   --tab-active-border-color: transparent;
   --tab-active-focus-border-color: var(--state-focus-border);
@@ -102,8 +102,8 @@
   --textarea-min-width: 4rem; /* primer: --base-size-64 */
 
   /* Attachment: vertical width */
-  --attachment-vertical-width: var(--box-w-xs);
-  --attachment-vertical-content-width: var(--box-w-xs); /* a theme can widen the content case */
+  --attachment-vertical-width: var(--surface-w-xs);
+  --attachment-vertical-content-width: var(--surface-w-xs); /* a theme can widen the content case */
 
   /* Field: the paint of a text field (input, textarea, select and combobox trigger); read by field-control.css */
   --field-bg: var(--base-bg);

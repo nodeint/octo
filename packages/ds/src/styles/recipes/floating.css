@@ -23,10 +23,10 @@
   --floating-gap: var(--gap-xs);
 
   width: var(--floating-size-width, auto);
-  min-width: var(--box-w-sm);
+  min-width: var(--surface-w-sm);
   padding: var(--floating-inset);
   gap: var(--floating-gap);
-  border-radius: var(--floating-radius, var(--floating-size-radius, var(--radius-surface-md)));
+  border-radius: var(--floating-radius, var(--floating-size-radius, var(--surface-radius-md)));
   background-color: var(--popover);
   color: var(--variant-fg);
   box-shadow: var(--elevation-floating);
@@ -77,43 +77,43 @@
 
   /* Each step only sets the width, corner, padding and gap tokens the surface reads; no data-size keeps its own width and the sm step. */
   &[data-size='xxs'] {
-    --floating-size-width: var(--box-w-sm);
-    --floating-size-radius: var(--radius-surface-sm);
+    --floating-size-width: var(--surface-w-sm);
+    --floating-size-radius: var(--surface-radius-sm);
     --floating-inset: var(--inset-xs);
     --floating-gap: var(--gap-xs);
   }
 
   &[data-size='xs'] {
-    --floating-size-width: var(--box-w-md);
-    --floating-size-radius: var(--radius-surface-sm);
+    --floating-size-width: var(--surface-w-md);
+    --floating-size-radius: var(--surface-radius-sm);
     --floating-inset: var(--inset-xs);
     --floating-gap: var(--gap-xs);
   }
 
   &[data-size='sm'] {
-    --floating-size-width: var(--box-w-lg);
-    --floating-size-radius: var(--radius-surface-md);
+    --floating-size-width: var(--surface-w-lg);
+    --floating-size-radius: var(--surface-radius-md);
     --floating-inset: var(--inset-sm);
     --floating-gap: var(--gap-sm);
   }
 
   &[data-size='md'] {
-    --floating-size-width: var(--box-w-xl);
-    --floating-size-radius: var(--radius-surface-lg);
+    --floating-size-width: var(--surface-w-xl);
+    --floating-size-radius: var(--surface-radius-lg);
     --floating-inset: var(--inset-md);
     --floating-gap: var(--gap-md);
   }
 
   &[data-size='lg'] {
-    --floating-size-width: var(--box-w-3xl);
-    --floating-size-radius: var(--radius-surface-lg);
+    --floating-size-width: var(--surface-w-3xl);
+    --floating-size-radius: var(--surface-radius-lg);
     --floating-inset: var(--inset-lg);
     --floating-gap: var(--gap-lg);
   }
 
   &[data-size='xl'] {
-    --floating-size-width: var(--box-w-4xl);
-    --floating-size-radius: var(--radius-surface-lg);
+    --floating-size-width: var(--surface-w-4xl);
+    --floating-size-radius: var(--surface-radius-lg);
     --floating-inset: var(--inset-lg);
     --floating-gap: var(--gap-lg);
   }

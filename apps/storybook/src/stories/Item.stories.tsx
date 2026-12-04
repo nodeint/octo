@@ -336,7 +336,7 @@ export const Header: Story = {
               alt={model.name}
               width={128}
               height={128}
-              style={{ aspectRatio: '1', width: '100%', objectFit: 'cover', borderRadius: 'var(--radius-surface-sm)' }}
+              style={{ aspectRatio: '1', width: '100%', objectFit: 'cover', borderRadius: 'var(--surface-radius-sm)' }}
             />
           </ItemHeader>
           <ItemContent>

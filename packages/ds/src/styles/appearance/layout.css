@@ -42,22 +42,22 @@
   --space-2xl: 1.5rem;
   --space-3xl: 2rem;
 
-  --radius-surface-xs: 0.25rem;
-  --radius-surface-sm: 0.3125rem;
-  --radius-surface-md: 0.375rem;
-  --radius-surface-lg: 0.5rem;
+  --surface-radius-xs: 0.25rem;
+  --surface-radius-sm: 0.3125rem;
+  --surface-radius-md: 0.375rem;
+  --surface-radius-lg: 0.5rem;
 
-  --radius-field-xs: 0.1875rem;
-  --radius-field-sm: 0.25rem;
-  --radius-field-md: 0.25rem;
-  --radius-field-lg: 0.3125rem;
-  --radius-field-block: 0.375rem;
+  --field-radius-xs: 0.1875rem;
+  --field-radius-sm: 0.25rem;
+  --field-radius-md: 0.25rem;
+  --field-radius-lg: 0.3125rem;
+  --field-radius-block: 0.375rem;
 
-  --radius-action-xs: 0.1875rem;
-  --radius-action-sm: 0.25rem;
-  --radius-action-md: 0.25rem;
-  --radius-action-lg: 0.3125rem;
-  --radius-action-block: 0.375rem;
+  --action-radius-xs: 0.1875rem;
+  --action-radius-sm: 0.25rem;
+  --action-radius-md: 0.25rem;
+  --action-radius-lg: 0.3125rem;
+  --action-radius-block: 0.375rem;
 
   --checkbox-radius: 0.1875rem;
   --checkbox-size: 1rem;
@@ -108,17 +108,17 @@
   /* Parts */
   --switch-thumb-shadow: 0 0 0 1px color-mix(in oklab, var(--base-12) 25%, transparent);
   --tooltip-arrow-radius: 0.0625rem;
-  --avatar-ring: 0 0 0 var(--border-width-surface) var(--base-bg);
+  --avatar-ring: 0 0 0 var(--surface-border-width) var(--base-bg);
 
   /* Box width: a narrower scale, in step with the smaller type. */
-  --box-w-xs: 7rem;
-  --box-w-sm: 10.5rem;
-  --box-w-md: 14rem;
-  --box-w-lg: 18rem;
-  --box-w-xl: 26rem;
-  --box-w-2xl: 36rem;
-  --box-w-3xl: 44rem;
-  --box-w-4xl: 54rem;
+  --surface-w-xs: 7rem;
+  --surface-w-sm: 10.5rem;
+  --surface-w-md: 14rem;
+  --surface-w-lg: 18rem;
+  --surface-w-xl: 26rem;
+  --surface-w-2xl: 36rem;
+  --surface-w-3xl: 44rem;
+  --surface-w-4xl: 54rem;
 }
 
 :root[data-appearance-layout='sharp'] {
@@ -128,31 +128,31 @@
   --control-px-lg: 1.25rem;
   --control-px-xl: 1.5rem;
 
-  --border-width-surface: 0.125rem;
-  --border-width-field: 0.125rem;
-  --border-width-action: 0.125rem;
+  --surface-border-width: 0.125rem;
+  --field-border-width: 0.125rem;
+  --action-border-width: 0.125rem;
 
-  --radius-pill-xs: 0;
-  --radius-pill-sm: 0;
-  --radius-pill-md: 0;
-  --radius-pill-lg: 0;
+  --control-radius-pill-xs: 0;
+  --control-radius-pill-sm: 0;
+  --control-radius-pill-md: 0;
+  --control-radius-pill-lg: 0;
 
-  --radius-surface-xs: 0;
-  --radius-surface-sm: 0;
-  --radius-surface-md: 0;
-  --radius-surface-lg: 0;
+  --surface-radius-xs: 0;
+  --surface-radius-sm: 0;
+  --surface-radius-md: 0;
+  --surface-radius-lg: 0;
 
-  --radius-field-xs: 0;
-  --radius-field-sm: 0;
-  --radius-field-md: 0;
-  --radius-field-lg: 0;
-  --radius-field-block: 0;
+  --field-radius-xs: 0;
+  --field-radius-sm: 0;
+  --field-radius-md: 0;
+  --field-radius-lg: 0;
+  --field-radius-block: 0;
 
-  --radius-action-xs: 0;
-  --radius-action-sm: 0;
-  --radius-action-md: 0;
-  --radius-action-lg: 0;
-  --radius-action-block: 0;
+  --action-radius-xs: 0;
+  --action-radius-sm: 0;
+  --action-radius-md: 0;
+  --action-radius-lg: 0;
+  --action-radius-block: 0;
 
   --checkbox-radius: 0;
   --switch-radius: 0;
@@ -190,8 +190,8 @@
   /* Parts */
   --switch-thumb-shadow: 1px 1px 0 0 var(--base-12);
   --tooltip-arrow-radius: 0;
-  --avatar-ring: 0 0 0 var(--border-width-surface) var(--base-bg);
-  --bubble-edge: 0 0 0 var(--border-width-surface) var(--base-12);
+  --avatar-ring: 0 0 0 var(--surface-border-width) var(--base-bg);
+  --bubble-edge: 0 0 0 var(--surface-border-width) var(--base-12);
 }
 
 :root[data-appearance-layout='airy'] {
@@ -222,22 +222,22 @@
   --space-2xl: 3rem;
   --space-3xl: 4rem;
 
-  --radius-surface-xs: 0.875rem;
-  --radius-surface-sm: 1.125rem;
-  --radius-surface-md: 1.5rem;
-  --radius-surface-lg: 2rem;
+  --surface-radius-xs: 0.875rem;
+  --surface-radius-sm: 1.125rem;
+  --surface-radius-md: 1.5rem;
+  --surface-radius-lg: 2rem;
 
-  --radius-field-xs: 0.75rem;
-  --radius-field-sm: 0.875rem;
-  --radius-field-md: 1rem;
-  --radius-field-lg: 1.25rem;
-  --radius-field-block: 1.25rem;
+  --field-radius-xs: 0.75rem;
+  --field-radius-sm: 0.875rem;
+  --field-radius-md: 1rem;
+  --field-radius-lg: 1.25rem;
+  --field-radius-block: 1.25rem;
 
-  --radius-action-xs: var(--radius-pill-xs);
-  --radius-action-sm: var(--radius-pill-sm);
-  --radius-action-md: var(--radius-pill-md);
-  --radius-action-lg: var(--radius-pill-lg);
-  --radius-action-block: 1.5rem;
+  --action-radius-xs: var(--control-radius-pill-xs);
+  --action-radius-sm: var(--control-radius-pill-sm);
+  --action-radius-md: var(--control-radius-pill-md);
+  --action-radius-lg: var(--control-radius-pill-lg);
+  --action-radius-block: 1.5rem;
 
   --checkbox-radius: 0.5rem;
   --checkbox-size: 1.375rem;
@@ -284,17 +284,17 @@
   --switch-thumb-shadow: 0 2px 6px -1px rgb(0 0 0 / 0.25), 0 0 0 0.5px rgb(0 0 0 / 0.06);
   --tooltip-arrow-radius: 0.375rem;
   --avatar-ring: 0 0 0 0.25rem var(--base-bg);
-  --bubble-edge: 0 0 0 var(--border-width-surface) color-mix(in oklab, var(--base-border) 60%, transparent);
+  --bubble-edge: 0 0 0 var(--surface-border-width) color-mix(in oklab, var(--base-border) 60%, transparent);
 
   /* Box width: a wider scale, in step with the larger type and space. */
-  --box-w-xs: 9rem;
-  --box-w-sm: 13.5rem;
-  --box-w-md: 18rem;
-  --box-w-lg: 24rem;
-  --box-w-xl: 34rem;
-  --box-w-2xl: 44rem;
-  --box-w-3xl: 54rem;
-  --box-w-4xl: 68rem;
+  --surface-w-xs: 9rem;
+  --surface-w-sm: 13.5rem;
+  --surface-w-md: 18rem;
+  --surface-w-lg: 24rem;
+  --surface-w-xl: 34rem;
+  --surface-w-2xl: 44rem;
+  --surface-w-3xl: 54rem;
+  --surface-w-4xl: 68rem;
 }
 
 :root[data-appearance-layout='editorial'] {
@@ -312,26 +312,26 @@
   --space-2xl: 3.5rem;
   --space-3xl: 5rem;
 
-  --border-width-surface: 0.0625rem;
-  --border-width-field: 0.0625rem;
-  --border-width-action: 0.0625rem;
+  --surface-border-width: 0.0625rem;
+  --field-border-width: 0.0625rem;
+  --action-border-width: 0.0625rem;
 
-  --radius-surface-xs: 0.125rem;
-  --radius-surface-sm: 0.1875rem;
-  --radius-surface-md: 0.25rem;
-  --radius-surface-lg: 0.375rem;
+  --surface-radius-xs: 0.125rem;
+  --surface-radius-sm: 0.1875rem;
+  --surface-radius-md: 0.25rem;
+  --surface-radius-lg: 0.375rem;
 
-  --radius-field-xs: 0.125rem;
-  --radius-field-sm: 0.125rem;
-  --radius-field-md: 0.1875rem;
-  --radius-field-lg: 0.1875rem;
-  --radius-field-block: 0.25rem;
+  --field-radius-xs: 0.125rem;
+  --field-radius-sm: 0.125rem;
+  --field-radius-md: 0.1875rem;
+  --field-radius-lg: 0.1875rem;
+  --field-radius-block: 0.25rem;
 
-  --radius-action-xs: 0.125rem;
-  --radius-action-sm: 0.125rem;
-  --radius-action-md: 0.1875rem;
-  --radius-action-lg: 0.1875rem;
-  --radius-action-block: 0.25rem;
+  --action-radius-xs: 0.125rem;
+  --action-radius-sm: 0.125rem;
+  --action-radius-md: 0.1875rem;
+  --action-radius-lg: 0.1875rem;
+  --action-radius-block: 0.25rem;
 
   --checkbox-radius: 0.125rem;
 
@@ -379,17 +379,17 @@
   /* Parts */
   --switch-thumb-shadow: 0 0 0 1px color-mix(in oklab, var(--base-12) 30%, transparent);
   --tooltip-arrow-radius: 0;
-  --avatar-ring: 0 0 0 var(--border-width-surface) var(--base-bg);
+  --avatar-ring: 0 0 0 var(--surface-border-width) var(--base-bg);
 
   /* Box width: a longer measure for the larger body text. */
-  --box-w-xs: 8rem;
-  --box-w-sm: 12rem;
-  --box-w-md: 16rem;
-  --box-w-lg: 22rem;
-  --box-w-xl: 32rem;
-  --box-w-2xl: 44rem;
-  --box-w-3xl: 52rem;
-  --box-w-4xl: 64rem;
+  --surface-w-xs: 8rem;
+  --surface-w-sm: 12rem;
+  --surface-w-md: 16rem;
+  --surface-w-lg: 22rem;
+  --surface-w-xl: 32rem;
+  --surface-w-2xl: 44rem;
+  --surface-w-3xl: 52rem;
+  --surface-w-4xl: 64rem;
 }
 
 :root[data-appearance-layout='playful'] {
@@ -411,26 +411,26 @@
   --space-lg: 1.25rem;
   --space-xl: 1.75rem;
 
-  --border-width-surface: 0.125rem;
-  --border-width-field: 0.125rem;
-  --border-width-action: 0.125rem;
+  --surface-border-width: 0.125rem;
+  --field-border-width: 0.125rem;
+  --action-border-width: 0.125rem;
 
-  --radius-surface-xs: 1rem;
-  --radius-surface-sm: 1.25rem;
-  --radius-surface-md: 1.5rem;
-  --radius-surface-lg: 2.25rem;
+  --surface-radius-xs: 1rem;
+  --surface-radius-sm: 1.25rem;
+  --surface-radius-md: 1.5rem;
+  --surface-radius-lg: 2.25rem;
 
-  --radius-field-xs: var(--radius-pill-xs);
-  --radius-field-sm: var(--radius-pill-sm);
-  --radius-field-md: var(--radius-pill-md);
-  --radius-field-lg: var(--radius-pill-lg);
-  --radius-field-block: 1.5rem;
+  --field-radius-xs: var(--control-radius-pill-xs);
+  --field-radius-sm: var(--control-radius-pill-sm);
+  --field-radius-md: var(--control-radius-pill-md);
+  --field-radius-lg: var(--control-radius-pill-lg);
+  --field-radius-block: 1.5rem;
 
-  --radius-action-xs: 0.5rem;
-  --radius-action-sm: 0.75rem;
-  --radius-action-md: 1rem;
-  --radius-action-lg: 1.25rem;
-  --radius-action-block: 1.5rem;
+  --action-radius-xs: 0.5rem;
+  --action-radius-sm: 0.75rem;
+  --action-radius-md: 1rem;
+  --action-radius-lg: 1.25rem;
+  --action-radius-block: 1.5rem;
 
   --checkbox-radius: 0.5rem;
   --checkbox-size: 1.375rem;
@@ -460,10 +460,10 @@
   --elevation-resting: 0 2px 0 0 var(--base-border);
   --elevation-raised: 0 4px 0 0 var(--base-border);
   --elevation-floating:
-    0 0 0 var(--border-width-surface) var(--base-border),
+    0 0 0 var(--surface-border-width) var(--base-border),
     0 6px 0 0 var(--base-border);
   --elevation-overlay:
-    0 0 0 var(--border-width-surface) var(--base-border),
+    0 0 0 var(--surface-border-width) var(--base-border),
     0 8px 0 0 var(--base-border),
     0 20px 32px -8px color-mix(in oklab, var(--shadow-color) var(--elevation-overlay-a), transparent);
 
@@ -483,15 +483,15 @@
   --switch-thumb-shadow: 0 2px 0 0 var(--base-border);
   --tooltip-arrow-radius: 0.3125rem;
   --avatar-ring: 0 0 0 0.25rem var(--base-bg);
-  --bubble-edge: 0 0 0 var(--border-width-surface) var(--base-border), 0 3px 0 0 var(--base-border);
+  --bubble-edge: 0 0 0 var(--surface-border-width) var(--base-border), 0 3px 0 0 var(--base-border);
 
   /* Box width: a wider scale for the chunkier controls. */
-  --box-w-xs: 9rem;
-  --box-w-sm: 13rem;
-  --box-w-md: 17rem;
-  --box-w-lg: 22rem;
-  --box-w-xl: 32rem;
-  --box-w-2xl: 42rem;
-  --box-w-3xl: 50rem;
-  --box-w-4xl: 62rem;
+  --surface-w-xs: 9rem;
+  --surface-w-sm: 13rem;
+  --surface-w-md: 17rem;
+  --surface-w-lg: 22rem;
+  --surface-w-xl: 32rem;
+  --surface-w-2xl: 42rem;
+  --surface-w-3xl: 50rem;
+  --surface-w-4xl: 62rem;
 }

@@ -13,7 +13,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  border: var(--border-width-surface) solid var(--base-border);
+  border: var(--surface-border-width) solid var(--base-border);
   border-radius: var(--avatar-radius);
   mix-blend-mode: var(--avatar-blend-mode);
 }

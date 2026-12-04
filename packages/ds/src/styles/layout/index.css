@@ -39,22 +39,22 @@
   --icon-lg: 1.25rem;
 
   /* Box size: fixed and capped block sizes, one scale on each axis. Smaller than xs is a control size. */
-  --box-w-xs: 8rem;
-  --box-w-sm: 12rem;
-  --box-w-md: 16rem;
-  --box-w-lg: 20rem;
-  --box-w-xl: 30rem;
-  --box-w-2xl: 40rem;
-  --box-w-3xl: 48rem;
-  --box-w-4xl: 60rem;
-  --box-h-xs: 8rem;
-  --box-h-sm: 12rem;
-  --box-h-md: 16rem;
-  --box-h-lg: 20rem;
-  --box-h-xl: 30rem;
-  --box-h-2xl: 40rem;
-  --box-h-3xl: 48rem;
-  --box-h-4xl: 60rem;
+  --surface-w-xs: 8rem;
+  --surface-w-sm: 12rem;
+  --surface-w-md: 16rem;
+  --surface-w-lg: 20rem;
+  --surface-w-xl: 30rem;
+  --surface-w-2xl: 40rem;
+  --surface-w-3xl: 48rem;
+  --surface-w-4xl: 60rem;
+  --surface-h-xs: 8rem;
+  --surface-h-sm: 12rem;
+  --surface-h-md: 16rem;
+  --surface-h-lg: 20rem;
+  --surface-h-xl: 30rem;
+  --surface-h-2xl: 40rem;
+  --surface-h-3xl: 48rem;
+  --surface-h-4xl: 60rem;
 
   /*
    * Radius: three sets, each with its own values, so an appearance can shape them apart.
@@ -64,27 +64,27 @@
    */
   --radius-round: 9999px;
 
-  --radius-pill-xs: calc(var(--control-height-xs) / 2);
-  --radius-pill-sm: calc(var(--control-height-sm) / 2);
-  --radius-pill-md: calc(var(--control-height-md) / 2);
-  --radius-pill-lg: calc(var(--control-height-lg) / 2);
+  --control-radius-pill-xs: calc(var(--control-height-xs) / 2);
+  --control-radius-pill-sm: calc(var(--control-height-sm) / 2);
+  --control-radius-pill-md: calc(var(--control-height-md) / 2);
+  --control-radius-pill-lg: calc(var(--control-height-lg) / 2);
 
-  --radius-surface-xs: 0.575rem;
-  --radius-surface-sm: 0.625rem;
-  --radius-surface-md: 0.75rem;
-  --radius-surface-lg: 1rem;
+  --surface-radius-xs: 0.575rem;
+  --surface-radius-sm: 0.625rem;
+  --surface-radius-md: 0.75rem;
+  --surface-radius-lg: 1rem;
 
-  --radius-field-xs: 0.575rem;
-  --radius-field-sm: 0.625rem;
-  --radius-field-md: 0.75rem;
-  --radius-field-lg: 1rem;
-  --radius-field-block: 1rem;
+  --field-radius-xs: 0.575rem;
+  --field-radius-sm: 0.625rem;
+  --field-radius-md: 0.75rem;
+  --field-radius-lg: 1rem;
+  --field-radius-block: 1rem;
 
-  --radius-action-xs: 0.575rem;
-  --radius-action-sm: 0.625rem;
-  --radius-action-md: 0.75rem;
-  --radius-action-lg: 1rem;
-  --radius-action-block: 1rem;
+  --action-radius-xs: 0.575rem;
+  --action-radius-sm: 0.625rem;
+  --action-radius-md: 0.75rem;
+  --action-radius-lg: 1rem;
+  --action-radius-block: 1rem;
 
   /* Space: raw steps. Read only by the gap and inset roles below. */
   --space-xxs: 0.125rem;
@@ -120,9 +120,9 @@
    * action: buttons, badges, tabs. A `calc(padding - border)` reads the same set as the border it offsets.
    * A stronger line (Box `borderWidth="thick"`, a thick Separator) is twice its set.
    */
-  --border-width-surface: 0.0625rem;
-  --border-width-field: 0.0625rem;
-  --border-width-action: 0.0625rem;
+  --surface-border-width: 0.0625rem;
+  --field-border-width: 0.0625rem;
+  --action-border-width: 0.0625rem;
 
   /* Motion: durations and easings. Prefer these over raw duration-* and ease-*. */
   --motion-duration-fast: 100ms;

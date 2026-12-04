@@ -7,7 +7,7 @@
   align-items: center;
   width: fit-content;
   min-width: 0;
-  max-width: var(--box-w-lg);
+  max-width: var(--surface-w-lg);
   background-color: var(--variant-fg);
   box-shadow: none;
   font-size: var(--role-body-sm-size);
@@ -25,7 +25,7 @@
   position: relative;
   isolation: isolate;
   z-index: var(--z-floating);
-  border-radius: var(--radius-surface-xs);
+  border-radius: var(--surface-radius-xs);
 }
 
 .tooltip-arrow {

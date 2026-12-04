@@ -7,7 +7,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--control-gap-md);
-  border-radius: var(--radius-action-md);
+  border-radius: var(--action-radius-md);
   background-color: transparent;
   border-width: 0;
   outline: none;

@@ -1,5 +1,5 @@
 .separator {
-  --separator-thickness: var(--border-width-surface);
+  --separator-thickness: var(--surface-border-width);
   --separator-style: solid;
   --separator-color: var(--base-border);
 
@@ -9,7 +9,7 @@
   background: none;
 
   &[data-thickness='thick'] {
-    --separator-thickness: calc(var(--border-width-surface) * 2);
+    --separator-thickness: calc(var(--surface-border-width) * 2);
   }
 
   &[data-line-style='dashed'] {

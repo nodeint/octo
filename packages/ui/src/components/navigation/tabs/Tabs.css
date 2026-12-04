@@ -17,7 +17,7 @@
   justify-content: center;
   width: fit-content;
   padding: var(--space-xs);
-  border-radius: var(--radius-surface-md);
+  border-radius: var(--surface-radius-md);
   color: var(--variant-fg-muted);
 }
 
@@ -50,8 +50,8 @@
   gap: var(--space-sm);
   height: calc(100% - var(--tab-trigger-shrink));
   padding: var(--space-xxs) var(--space-sm);
-  border: var(--border-width-action) solid transparent;
-  border-radius: var(--radius-action-xs);
+  border: var(--action-border-width) solid transparent;
+  border-radius: var(--action-radius-xs);
   font-size: var(--role-label-size);
   line-height: var(--role-label-leading);
   letter-spacing: var(--role-label-tracking);
