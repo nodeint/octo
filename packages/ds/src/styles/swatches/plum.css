@@ -14,7 +14,8 @@
   --plum-strong-bg-hover: var(--plum-10);
   --plum-strong-bg-disabled: color-mix(in oklab, var(--plum-9) 50%, transparent);
   --plum-strong-fg: var(--plum-contrast);
-  --plum-strong-fg-disabled: color-mix(in oklab, var(--plum-contrast) 50%, transparent);
+  --plum-strong-fg-subtle: color-mix(in oklab, var(--plum-contrast) 80%, transparent);
+  --plum-strong-fg-muted: color-mix(in oklab, var(--plum-contrast) 50%, transparent);
 
   --plum-subtle-bg: var(--plum-3);
   --plum-subtle-bg-hover: var(--plum-4);
@@ -38,11 +39,14 @@
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='plum-'] {
+  --tone-contrast: var(--plum-contrast);
+
   --tone-strong-bg: var(--plum-strong-bg);
   --tone-strong-bg-hover: var(--plum-strong-bg-hover);
   --tone-strong-bg-disabled: var(--plum-strong-bg-disabled);
   --tone-strong-fg: var(--plum-strong-fg);
-  --tone-strong-fg-disabled: var(--plum-strong-fg-disabled);
+  --tone-strong-fg-subtle: var(--plum-strong-fg-subtle);
+  --tone-strong-fg-muted: var(--plum-strong-fg-muted);
 
   --tone-subtle-bg: var(--plum-subtle-bg);
   --tone-subtle-bg-hover: var(--plum-subtle-bg-hover);

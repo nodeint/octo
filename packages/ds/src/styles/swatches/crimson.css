@@ -14,7 +14,8 @@
   --crimson-strong-bg-hover: var(--crimson-10);
   --crimson-strong-bg-disabled: color-mix(in oklab, var(--crimson-9) 50%, transparent);
   --crimson-strong-fg: var(--crimson-contrast);
-  --crimson-strong-fg-disabled: color-mix(in oklab, var(--crimson-contrast) 50%, transparent);
+  --crimson-strong-fg-subtle: color-mix(in oklab, var(--crimson-contrast) 80%, transparent);
+  --crimson-strong-fg-muted: color-mix(in oklab, var(--crimson-contrast) 50%, transparent);
 
   --crimson-subtle-bg: var(--crimson-3);
   --crimson-subtle-bg-hover: var(--crimson-4);
@@ -38,11 +39,14 @@
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='crimson-'] {
+  --tone-contrast: var(--crimson-contrast);
+
   --tone-strong-bg: var(--crimson-strong-bg);
   --tone-strong-bg-hover: var(--crimson-strong-bg-hover);
   --tone-strong-bg-disabled: var(--crimson-strong-bg-disabled);
   --tone-strong-fg: var(--crimson-strong-fg);
-  --tone-strong-fg-disabled: var(--crimson-strong-fg-disabled);
+  --tone-strong-fg-subtle: var(--crimson-strong-fg-subtle);
+  --tone-strong-fg-muted: var(--crimson-strong-fg-muted);
 
   --tone-subtle-bg: var(--crimson-subtle-bg);
   --tone-subtle-bg-hover: var(--crimson-subtle-bg-hover);

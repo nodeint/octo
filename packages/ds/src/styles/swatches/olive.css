@@ -14,7 +14,8 @@
   --olive-strong-bg-hover: var(--olive-10);
   --olive-strong-bg-disabled: color-mix(in oklab, var(--olive-9) 50%, transparent);
   --olive-strong-fg: var(--olive-contrast);
-  --olive-strong-fg-disabled: color-mix(in oklab, var(--olive-contrast) 50%, transparent);
+  --olive-strong-fg-subtle: color-mix(in oklab, var(--olive-contrast) 80%, transparent);
+  --olive-strong-fg-muted: color-mix(in oklab, var(--olive-contrast) 50%, transparent);
 
   --olive-subtle-bg: var(--olive-3);
   --olive-subtle-bg-hover: var(--olive-4);
@@ -38,11 +39,14 @@
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='olive-'] {
+  --tone-contrast: var(--olive-contrast);
+
   --tone-strong-bg: var(--olive-strong-bg);
   --tone-strong-bg-hover: var(--olive-strong-bg-hover);
   --tone-strong-bg-disabled: var(--olive-strong-bg-disabled);
   --tone-strong-fg: var(--olive-strong-fg);
-  --tone-strong-fg-disabled: var(--olive-strong-fg-disabled);
+  --tone-strong-fg-subtle: var(--olive-strong-fg-subtle);
+  --tone-strong-fg-muted: var(--olive-strong-fg-muted);
 
   --tone-subtle-bg: var(--olive-subtle-bg);
   --tone-subtle-bg-hover: var(--olive-subtle-bg-hover);

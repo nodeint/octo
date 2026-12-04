@@ -14,7 +14,8 @@
   --tomato-strong-bg-hover: var(--tomato-10);
   --tomato-strong-bg-disabled: color-mix(in oklab, var(--tomato-9) 50%, transparent);
   --tomato-strong-fg: var(--tomato-contrast);
-  --tomato-strong-fg-disabled: color-mix(in oklab, var(--tomato-contrast) 50%, transparent);
+  --tomato-strong-fg-subtle: color-mix(in oklab, var(--tomato-contrast) 80%, transparent);
+  --tomato-strong-fg-muted: color-mix(in oklab, var(--tomato-contrast) 50%, transparent);
 
   --tomato-subtle-bg: var(--tomato-3);
   --tomato-subtle-bg-hover: var(--tomato-4);
@@ -38,11 +39,14 @@
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='tomato-'] {
+  --tone-contrast: var(--tomato-contrast);
+
   --tone-strong-bg: var(--tomato-strong-bg);
   --tone-strong-bg-hover: var(--tomato-strong-bg-hover);
   --tone-strong-bg-disabled: var(--tomato-strong-bg-disabled);
   --tone-strong-fg: var(--tomato-strong-fg);
-  --tone-strong-fg-disabled: var(--tomato-strong-fg-disabled);
+  --tone-strong-fg-subtle: var(--tomato-strong-fg-subtle);
+  --tone-strong-fg-muted: var(--tomato-strong-fg-muted);
 
   --tone-subtle-bg: var(--tomato-subtle-bg);
   --tone-subtle-bg-hover: var(--tomato-subtle-bg-hover);

@@ -14,7 +14,8 @@
   --sky-strong-bg-hover: var(--sky-10);
   --sky-strong-bg-disabled: color-mix(in oklab, var(--sky-9) 50%, transparent);
   --sky-strong-fg: var(--sky-contrast);
-  --sky-strong-fg-disabled: color-mix(in oklab, var(--sky-contrast) 50%, transparent);
+  --sky-strong-fg-subtle: color-mix(in oklab, var(--sky-contrast) 80%, transparent);
+  --sky-strong-fg-muted: color-mix(in oklab, var(--sky-contrast) 50%, transparent);
 
   --sky-subtle-bg: var(--sky-3);
   --sky-subtle-bg-hover: var(--sky-4);
@@ -39,11 +40,14 @@
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='sky-'] {
+  --tone-contrast: var(--sky-contrast);
+
   --tone-strong-bg: var(--sky-strong-bg);
   --tone-strong-bg-hover: var(--sky-strong-bg-hover);
   --tone-strong-bg-disabled: var(--sky-strong-bg-disabled);
   --tone-strong-fg: var(--sky-strong-fg);
-  --tone-strong-fg-disabled: var(--sky-strong-fg-disabled);
+  --tone-strong-fg-subtle: var(--sky-strong-fg-subtle);
+  --tone-strong-fg-muted: var(--sky-strong-fg-muted);
 
   --tone-subtle-bg: var(--sky-subtle-bg);
   --tone-subtle-bg-hover: var(--sky-subtle-bg-hover);

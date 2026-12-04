@@ -8,7 +8,7 @@
   --info-strong-bg-hover: var(--sky-strong-bg-hover);
   --info-strong-bg-disabled: var(--sky-strong-bg-disabled);
   --info-strong-fg: var(--sky-strong-fg);
-  --info-strong-fg-disabled: var(--sky-strong-fg-disabled);
+  --info-strong-fg-muted: var(--sky-strong-fg-muted);
 
   --info-subtle-bg: var(--sky-subtle-bg);
   --info-subtle-bg-hover: var(--sky-subtle-bg-hover);
@@ -36,7 +36,7 @@
   --tone-strong-bg-hover: var(--info-strong-bg-hover);
   --tone-strong-bg-disabled: var(--info-strong-bg-disabled);
   --tone-strong-fg: var(--info-strong-fg);
-  --tone-strong-fg-disabled: var(--info-strong-fg-disabled);
+  --tone-strong-fg-muted: var(--info-strong-fg-muted);
 
   --tone-subtle-bg: var(--info-subtle-bg);
   --tone-subtle-bg-hover: var(--info-subtle-bg-hover);

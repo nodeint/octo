@@ -14,7 +14,8 @@
   --pink-strong-bg-hover: var(--pink-10);
   --pink-strong-bg-disabled: color-mix(in oklab, var(--pink-9) 50%, transparent);
   --pink-strong-fg: var(--pink-contrast);
-  --pink-strong-fg-disabled: color-mix(in oklab, var(--pink-contrast) 50%, transparent);
+  --pink-strong-fg-subtle: color-mix(in oklab, var(--pink-contrast) 80%, transparent);
+  --pink-strong-fg-muted: color-mix(in oklab, var(--pink-contrast) 50%, transparent);
 
   --pink-subtle-bg: var(--pink-3);
   --pink-subtle-bg-hover: var(--pink-4);
@@ -38,11 +39,14 @@
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='pink-'] {
+  --tone-contrast: var(--pink-contrast);
+
   --tone-strong-bg: var(--pink-strong-bg);
   --tone-strong-bg-hover: var(--pink-strong-bg-hover);
   --tone-strong-bg-disabled: var(--pink-strong-bg-disabled);
   --tone-strong-fg: var(--pink-strong-fg);
-  --tone-strong-fg-disabled: var(--pink-strong-fg-disabled);
+  --tone-strong-fg-subtle: var(--pink-strong-fg-subtle);
+  --tone-strong-fg-muted: var(--pink-strong-fg-muted);
 
   --tone-subtle-bg: var(--pink-subtle-bg);
   --tone-subtle-bg-hover: var(--pink-subtle-bg-hover);

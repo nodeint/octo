@@ -1,4 +1,6 @@
-import type { SurfaceTone, SwatchTone } from '../../lib/paint';
+import * as React from 'react';
+
+import type { SurfaceEmphasis, SurfaceTone, SwatchTone } from '../../lib/paint';
 import { cn } from '../../lib/utils';
 import type {
   HeaderActionProps,
@@ -28,7 +30,7 @@ const BANNER_ROLE: Record<BannerVariant, 'alert' | 'status'> = {
   destructive: 'alert',
 };
 
-/** The tone each banner variant paints with; every banner is `solid-subtle`. */
+/** The tone each banner variant paints with; a banner is `solid-subtle` unless `emphasis` says otherwise. */
 const BANNER_TONE = {
   base: 'base',
   primary: 'primary',
@@ -38,12 +40,26 @@ const BANNER_TONE = {
   destructive: 'destructive',
 } as const satisfies Record<BannerVariant, SurfaceTone>;
 
+/** The tone the enclosing banner paints with, so its media can paint a solid chip in the same hue. */
+const BannerToneContext = React.createContext<SurfaceTone>('base');
+
+type BannerSize = 'sm' | 'md'
+
 type BannerProps = React.ComponentProps<'div'> & {
   variant?: BannerVariant
   /** A swatch hue for a custom callout; replaces the paint the variant implies. */
   tone?: SwatchTone
+  /** The type set of the title and description. */
+  size?: BannerSize
+  /** How the banner paints in its tone; a subtle fill by default. */
+  emphasis?: SurfaceEmphasis
+  /** Draws the border around the banner; on by default. */
+  bordered?: boolean
 }
-type BannerMediaProps = HeaderMediaProps;
+type BannerMediaProps = Omit<HeaderMediaProps, 'variant' | 'tone' | 'emphasis'> & {
+  /** How the media paints in the banner's tone; a solid chip by default. */
+  emphasis?: SurfaceEmphasis
+};
 type BannerContentProps = HeaderContentProps;
 type BannerTitleProps = HeaderTitleProps;
 type BannerDescriptionProps = HeaderDescriptionProps;
@@ -54,29 +70,44 @@ function Banner({
   className,
   variant = 'base',
   tone,
+  size = 'md',
+  emphasis = 'solid-subtle',
+  bordered = true,
   ...props
 }: BannerProps): React.JSX.Element {
+  const resolvedTone = tone ?? BANNER_TONE[variant];
   return (
-    <Header
-      tone={tone ?? BANNER_TONE[variant]}
-      emphasis="solid-subtle"
-      role={BANNER_ROLE[variant]}
-      size="sm"
-      width="full"
-      px="md"
-      py="sm"
-      radius="md"
-      bordered
-      data-slot="banner"
-      data-variant={variant}
-      className={className}
-      {...props}
-    />
+    <BannerToneContext value={resolvedTone}>
+      <Header
+        tone={resolvedTone}
+        emphasis={emphasis}
+        role={BANNER_ROLE[variant]}
+        size={size}
+        width="full"
+        px={size}
+        py={size}
+        radius={size}
+        bordered={bordered}
+        data-slot="banner"
+        data-variant={variant}
+        className={className}
+        {...props}
+      />
+    </BannerToneContext>
   );
 }
 
-function BannerMedia({ className, ...props }: BannerMediaProps): React.JSX.Element {
-  return <HeaderMedia data-slot="banner-media" className={cn('banner-media', className)} {...props} />;
+function BannerMedia({ className, emphasis = 'solid', ...props }: BannerMediaProps): React.JSX.Element {
+  const tone = React.use(BannerToneContext);
+  return (
+    <HeaderMedia
+      tone={tone}
+      emphasis={emphasis}
+      data-slot="banner-media"
+      className={cn('banner-media', className)}
+      {...props}
+    />
+  );
 }
 
 function BannerContent({ className, ...props }: BannerContentProps): React.JSX.Element {
@@ -102,6 +133,7 @@ export type {
   BannerDescriptionProps,
   BannerMediaProps,
   BannerProps,
+  BannerSize,
   BannerTitleProps,
   BannerVariant,
 };

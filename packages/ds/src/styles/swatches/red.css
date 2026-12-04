@@ -14,7 +14,8 @@
   --red-strong-bg-hover: var(--red-10);
   --red-strong-bg-disabled: color-mix(in oklab, var(--red-9) 50%, transparent);
   --red-strong-fg: var(--red-contrast);
-  --red-strong-fg-disabled: color-mix(in oklab, var(--red-contrast) 50%, transparent);
+  --red-strong-fg-subtle: color-mix(in oklab, var(--red-contrast) 80%, transparent);
+  --red-strong-fg-muted: color-mix(in oklab, var(--red-contrast) 50%, transparent);
 
   --red-subtle-bg: var(--red-3);
   --red-subtle-bg-hover: var(--red-4);
@@ -38,11 +39,14 @@
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='red-'] {
+  --tone-contrast: var(--red-contrast);
+
   --tone-strong-bg: var(--red-strong-bg);
   --tone-strong-bg-hover: var(--red-strong-bg-hover);
   --tone-strong-bg-disabled: var(--red-strong-bg-disabled);
   --tone-strong-fg: var(--red-strong-fg);
-  --tone-strong-fg-disabled: var(--red-strong-fg-disabled);
+  --tone-strong-fg-subtle: var(--red-strong-fg-subtle);
+  --tone-strong-fg-muted: var(--red-strong-fg-muted);
 
   --tone-subtle-bg: var(--red-subtle-bg);
   --tone-subtle-bg-hover: var(--red-subtle-bg-hover);

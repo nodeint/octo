@@ -14,7 +14,8 @@
   --yellow-strong-bg-hover: var(--yellow-10);
   --yellow-strong-bg-disabled: color-mix(in oklab, var(--yellow-9) 50%, transparent);
   --yellow-strong-fg: var(--yellow-contrast);
-  --yellow-strong-fg-disabled: color-mix(in oklab, var(--yellow-contrast) 50%, transparent);
+  --yellow-strong-fg-subtle: color-mix(in oklab, var(--yellow-contrast) 80%, transparent);
+  --yellow-strong-fg-muted: color-mix(in oklab, var(--yellow-contrast) 50%, transparent);
 
   --yellow-subtle-bg: var(--yellow-3);
   --yellow-subtle-bg-hover: var(--yellow-4);
@@ -38,11 +39,14 @@
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='yellow-'] {
+  --tone-contrast: var(--yellow-contrast);
+
   --tone-strong-bg: var(--yellow-strong-bg);
   --tone-strong-bg-hover: var(--yellow-strong-bg-hover);
   --tone-strong-bg-disabled: var(--yellow-strong-bg-disabled);
   --tone-strong-fg: var(--yellow-strong-fg);
-  --tone-strong-fg-disabled: var(--yellow-strong-fg-disabled);
+  --tone-strong-fg-subtle: var(--yellow-strong-fg-subtle);
+  --tone-strong-fg-muted: var(--yellow-strong-fg-muted);
 
   --tone-subtle-bg: var(--yellow-subtle-bg);
   --tone-subtle-bg-hover: var(--yellow-subtle-bg-hover);

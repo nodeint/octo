@@ -14,7 +14,8 @@
   --sage-strong-bg-hover: var(--sage-10);
   --sage-strong-bg-disabled: color-mix(in oklab, var(--sage-9) 50%, transparent);
   --sage-strong-fg: var(--sage-contrast);
-  --sage-strong-fg-disabled: color-mix(in oklab, var(--sage-contrast) 50%, transparent);
+  --sage-strong-fg-subtle: color-mix(in oklab, var(--sage-contrast) 80%, transparent);
+  --sage-strong-fg-muted: color-mix(in oklab, var(--sage-contrast) 50%, transparent);
 
   --sage-subtle-bg: var(--sage-3);
   --sage-subtle-bg-hover: var(--sage-4);
@@ -38,11 +39,14 @@
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='sage-'] {
+  --tone-contrast: var(--sage-contrast);
+
   --tone-strong-bg: var(--sage-strong-bg);
   --tone-strong-bg-hover: var(--sage-strong-bg-hover);
   --tone-strong-bg-disabled: var(--sage-strong-bg-disabled);
   --tone-strong-fg: var(--sage-strong-fg);
-  --tone-strong-fg-disabled: var(--sage-strong-fg-disabled);
+  --tone-strong-fg-subtle: var(--sage-strong-fg-subtle);
+  --tone-strong-fg-muted: var(--sage-strong-fg-muted);
 
   --tone-subtle-bg: var(--sage-subtle-bg);
   --tone-subtle-bg-hover: var(--sage-subtle-bg-hover);

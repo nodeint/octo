@@ -14,7 +14,8 @@
   --jade-strong-bg-hover: var(--jade-10);
   --jade-strong-bg-disabled: color-mix(in oklab, var(--jade-9) 50%, transparent);
   --jade-strong-fg: var(--jade-contrast);
-  --jade-strong-fg-disabled: color-mix(in oklab, var(--jade-contrast) 50%, transparent);
+  --jade-strong-fg-subtle: color-mix(in oklab, var(--jade-contrast) 80%, transparent);
+  --jade-strong-fg-muted: color-mix(in oklab, var(--jade-contrast) 50%, transparent);
 
   --jade-subtle-bg: var(--jade-3);
   --jade-subtle-bg-hover: var(--jade-4);
@@ -38,11 +39,14 @@
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='jade-'] {
+  --tone-contrast: var(--jade-contrast);
+
   --tone-strong-bg: var(--jade-strong-bg);
   --tone-strong-bg-hover: var(--jade-strong-bg-hover);
   --tone-strong-bg-disabled: var(--jade-strong-bg-disabled);
   --tone-strong-fg: var(--jade-strong-fg);
-  --tone-strong-fg-disabled: var(--jade-strong-fg-disabled);
+  --tone-strong-fg-subtle: var(--jade-strong-fg-subtle);
+  --tone-strong-fg-muted: var(--jade-strong-fg-muted);
 
   --tone-subtle-bg: var(--jade-subtle-bg);
   --tone-subtle-bg-hover: var(--jade-subtle-bg-hover);

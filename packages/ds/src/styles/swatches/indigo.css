@@ -14,7 +14,8 @@
   --indigo-strong-bg-hover: var(--indigo-10);
   --indigo-strong-bg-disabled: color-mix(in oklab, var(--indigo-9) 50%, transparent);
   --indigo-strong-fg: var(--indigo-contrast);
-  --indigo-strong-fg-disabled: color-mix(in oklab, var(--indigo-contrast) 50%, transparent);
+  --indigo-strong-fg-subtle: color-mix(in oklab, var(--indigo-contrast) 80%, transparent);
+  --indigo-strong-fg-muted: color-mix(in oklab, var(--indigo-contrast) 50%, transparent);
 
   --indigo-subtle-bg: var(--indigo-3);
   --indigo-subtle-bg-hover: var(--indigo-4);
@@ -38,11 +39,14 @@
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='indigo-'] {
+  --tone-contrast: var(--indigo-contrast);
+
   --tone-strong-bg: var(--indigo-strong-bg);
   --tone-strong-bg-hover: var(--indigo-strong-bg-hover);
   --tone-strong-bg-disabled: var(--indigo-strong-bg-disabled);
   --tone-strong-fg: var(--indigo-strong-fg);
-  --tone-strong-fg-disabled: var(--indigo-strong-fg-disabled);
+  --tone-strong-fg-subtle: var(--indigo-strong-fg-subtle);
+  --tone-strong-fg-muted: var(--indigo-strong-fg-muted);
 
   --tone-subtle-bg: var(--indigo-subtle-bg);
   --tone-subtle-bg-hover: var(--indigo-subtle-bg-hover);

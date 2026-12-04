@@ -14,7 +14,8 @@
   --ruby-strong-bg-hover: var(--ruby-10);
   --ruby-strong-bg-disabled: color-mix(in oklab, var(--ruby-9) 50%, transparent);
   --ruby-strong-fg: var(--ruby-contrast);
-  --ruby-strong-fg-disabled: color-mix(in oklab, var(--ruby-contrast) 50%, transparent);
+  --ruby-strong-fg-subtle: color-mix(in oklab, var(--ruby-contrast) 80%, transparent);
+  --ruby-strong-fg-muted: color-mix(in oklab, var(--ruby-contrast) 50%, transparent);
 
   --ruby-subtle-bg: var(--ruby-3);
   --ruby-subtle-bg-hover: var(--ruby-4);
@@ -38,11 +39,14 @@
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='ruby-'] {
+  --tone-contrast: var(--ruby-contrast);
+
   --tone-strong-bg: var(--ruby-strong-bg);
   --tone-strong-bg-hover: var(--ruby-strong-bg-hover);
   --tone-strong-bg-disabled: var(--ruby-strong-bg-disabled);
   --tone-strong-fg: var(--ruby-strong-fg);
-  --tone-strong-fg-disabled: var(--ruby-strong-fg-disabled);
+  --tone-strong-fg-subtle: var(--ruby-strong-fg-subtle);
+  --tone-strong-fg-muted: var(--ruby-strong-fg-muted);
 
   --tone-subtle-bg: var(--ruby-subtle-bg);
   --tone-subtle-bg-hover: var(--ruby-subtle-bg-hover);

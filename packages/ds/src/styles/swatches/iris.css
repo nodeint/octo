@@ -14,7 +14,8 @@
   --iris-strong-bg-hover: var(--iris-10);
   --iris-strong-bg-disabled: color-mix(in oklab, var(--iris-9) 50%, transparent);
   --iris-strong-fg: var(--iris-contrast);
-  --iris-strong-fg-disabled: color-mix(in oklab, var(--iris-contrast) 50%, transparent);
+  --iris-strong-fg-subtle: color-mix(in oklab, var(--iris-contrast) 80%, transparent);
+  --iris-strong-fg-muted: color-mix(in oklab, var(--iris-contrast) 50%, transparent);
 
   --iris-subtle-bg: var(--iris-3);
   --iris-subtle-bg-hover: var(--iris-4);
@@ -38,11 +39,14 @@
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='iris-'] {
+  --tone-contrast: var(--iris-contrast);
+
   --tone-strong-bg: var(--iris-strong-bg);
   --tone-strong-bg-hover: var(--iris-strong-bg-hover);
   --tone-strong-bg-disabled: var(--iris-strong-bg-disabled);
   --tone-strong-fg: var(--iris-strong-fg);
-  --tone-strong-fg-disabled: var(--iris-strong-fg-disabled);
+  --tone-strong-fg-subtle: var(--iris-strong-fg-subtle);
+  --tone-strong-fg-muted: var(--iris-strong-fg-muted);
 
   --tone-subtle-bg: var(--iris-subtle-bg);
   --tone-subtle-bg-hover: var(--iris-subtle-bg-hover);

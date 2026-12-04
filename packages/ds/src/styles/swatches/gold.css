@@ -14,7 +14,8 @@
   --gold-strong-bg-hover: var(--gold-10);
   --gold-strong-bg-disabled: color-mix(in oklab, var(--gold-9) 50%, transparent);
   --gold-strong-fg: var(--gold-contrast);
-  --gold-strong-fg-disabled: color-mix(in oklab, var(--gold-contrast) 50%, transparent);
+  --gold-strong-fg-subtle: color-mix(in oklab, var(--gold-contrast) 80%, transparent);
+  --gold-strong-fg-muted: color-mix(in oklab, var(--gold-contrast) 50%, transparent);
 
   --gold-subtle-bg: var(--gold-3);
   --gold-subtle-bg-hover: var(--gold-4);
@@ -38,11 +39,14 @@
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='gold-'] {
+  --tone-contrast: var(--gold-contrast);
+
   --tone-strong-bg: var(--gold-strong-bg);
   --tone-strong-bg-hover: var(--gold-strong-bg-hover);
   --tone-strong-bg-disabled: var(--gold-strong-bg-disabled);
   --tone-strong-fg: var(--gold-strong-fg);
-  --tone-strong-fg-disabled: var(--gold-strong-fg-disabled);
+  --tone-strong-fg-subtle: var(--gold-strong-fg-subtle);
+  --tone-strong-fg-muted: var(--gold-strong-fg-muted);
 
   --tone-subtle-bg: var(--gold-subtle-bg);
   --tone-subtle-bg-hover: var(--gold-subtle-bg-hover);

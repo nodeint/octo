@@ -109,5 +109,5 @@
   font-size: var(--header-description-size, var(--role-description-size));
   line-height: var(--header-description-leading, var(--role-description-leading));
   font-weight: var(--header-description-weight, var(--role-description-weight));
-  color: var(--header-description-color, var(--header-description-type-color, var(--variant-fg-muted)));
+  color: var(--header-description-color, var(--header-description-type-color, var(--variant-fg-subtle)));
 }

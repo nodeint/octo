@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type { BannerVariant } from '@workspace/ds/banner';
+import type { BannerProps, BannerVariant } from '@workspace/ds/banner';
 import {
   Banner,
   BannerAction,
@@ -12,6 +12,8 @@ import { Button } from '@workspace/ds/button';
 import { Icon } from '@workspace/ds/icon';
 import { Stack } from '@workspace/ds/stack';
 
+import { Captioned } from '../support/matrix';
+
 const VARIANTS = [
   'base',
   'primary',
@@ -21,12 +23,42 @@ const VARIANTS = [
   'destructive',
 ] as const satisfies readonly BannerVariant[];
 
+const SIZES = ['sm', 'md'] as const;
+type Emphasis = NonNullable<BannerProps['emphasis']>;
+
+const EMPHASES = [
+  { emphasis: 'solid', bordered: false, mediaEmphasis: 'contrast', mediaBordered: false },
+  { emphasis: 'solid-subtle', bordered: false, mediaEmphasis: 'solid', mediaBordered: false },
+  { emphasis: 'ghost', bordered: true, mediaEmphasis: 'solid-subtle', mediaBordered: false },
+] as const satisfies readonly {
+  emphasis: Emphasis;
+  bordered: boolean;
+  mediaEmphasis: Emphasis;
+  mediaBordered: boolean;
+}[];
+
+const BORDERLESS_VARIANTS = [
+  { variant: 'base', icon: 'info', description: 'A neutral callout for general information.' },
+  { variant: 'primary', icon: 'info', description: 'A highlighted callout for the main message.' },
+  { variant: 'info', icon: 'info', description: 'A new version is available.' },
+  { variant: 'success', icon: 'circle-check', description: 'Your changes have been saved.' },
+  { variant: 'warning', icon: 'triangle-alert', description: 'Your storage is almost full.' },
+  { variant: 'destructive', icon: 'octagon-x', description: 'Something went wrong. Please try again.' },
+] as const satisfies readonly { variant: BannerVariant; icon: string; description: string }[];
+
 const meta = {
   title: 'Components/Banner',
   component: Banner,
   tags: ['autodocs'],
   argTypes: {
     variant: { control: 'select', options: VARIANTS },
+    size: { control: 'inline-radio', options: ['sm', 'md'], description: 'The type set of the title and description.' },
+    emphasis: {
+      control: 'select',
+      options: ['solid', 'solid-subtle', 'ghost'],
+      description: 'How the banner paints in its tone.',
+    },
+    bordered: { control: 'boolean', description: 'Draws the border around the banner.' },
   },
   decorators: [
     (Story) => (
@@ -147,6 +179,77 @@ export const Variants: Story = {
   ),
 };
 
+export const Sizes: Story = {
+  parameters: { docs: { description: { story: 'Both sizes; `md` is the default and sets the larger type and padding.' } } },
+  render: (args) => (
+    <Stack gap="lg">
+      {SIZES.map((size) => (
+        <Captioned key={size} caption={size}>
+          <Banner {...args} size={size}>
+            <BannerMedia>
+              <Icon name="info" />
+            </BannerMedia>
+            <BannerContent>
+              <BannerTitle>New feature available</BannerTitle>
+              <BannerDescription>You can enable dark mode in your account settings.</BannerDescription>
+            </BannerContent>
+            <BannerAction>
+              <Button size="xs">Enable</Button>
+            </BannerAction>
+          </Banner>
+        </Captioned>
+      ))}
+    </Stack>
+  ),
+};
+
+export const Emphases: Story = {
+  parameters: {
+    docs: {
+      description: { story: 'Every emphasis of the banner, each with its own border and a media painted to stand apart.' },
+    },
+  },
+  render: (args) => (
+    <Stack gap="lg">
+      {EMPHASES.map(({ emphasis, bordered, mediaEmphasis, mediaBordered }) => (
+        <Captioned
+          key={emphasis}
+          caption={emphasis}
+        >
+          <Banner {...args} variant="primary" emphasis={emphasis} bordered={bordered}>
+            <BannerMedia emphasis={mediaEmphasis} bordered={mediaBordered}>
+              <Icon name="info" />
+            </BannerMedia>
+            <BannerContent>
+              <BannerTitle>New feature available</BannerTitle>
+              <BannerDescription>You can enable dark mode in your account settings.</BannerDescription>
+            </BannerContent>
+          </Banner>
+        </Captioned>
+      ))}
+    </Stack>
+  ),
+};
+
+export const Borderless: Story = {
+  parameters: {
+    docs: { description: { story: '`bordered={false}` removes the border from every variant, leaving only the subtle fill.' } },
+  },
+  render: (args) => (
+    <Stack gap="lg">
+      {BORDERLESS_VARIANTS.map(({ variant, icon, description }) => (
+        <Banner key={variant} {...args} variant={variant} bordered={false}>
+          <Icon name={icon} />
+          <BannerContent>
+            <BannerTitle>{variant}</BannerTitle>
+            <BannerDescription>{description}</BannerDescription>
+          </BannerContent>
+        </Banner>
+      ))}
+    </Stack>
+  ),
+};
+
 export const Action: Story = {
   render: (args) => (
     <Banner {...args}>
@@ -165,7 +268,7 @@ export const WithMedia: Story = {
   name: 'With Media',
   render: (args) => (
     <Banner {...args} variant="info">
-      <BannerMedia tone="info" emphasis="solid-subtle">
+      <BannerMedia>
         <Icon name="info" />
       </BannerMedia>
       <BannerContent>
@@ -174,9 +277,6 @@ export const WithMedia: Story = {
           We&apos;ve added dark mode support. You can enable it in your account settings.
         </BannerDescription>
       </BannerContent>
-      <BannerAction>
-        <Button size="xs">Enable</Button>
-      </BannerAction>
     </Banner>
   ),
 };

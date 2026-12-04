@@ -14,7 +14,8 @@
   --grass-strong-bg-hover: var(--grass-10);
   --grass-strong-bg-disabled: color-mix(in oklab, var(--grass-9) 50%, transparent);
   --grass-strong-fg: var(--grass-contrast);
-  --grass-strong-fg-disabled: color-mix(in oklab, var(--grass-contrast) 50%, transparent);
+  --grass-strong-fg-subtle: color-mix(in oklab, var(--grass-contrast) 80%, transparent);
+  --grass-strong-fg-muted: color-mix(in oklab, var(--grass-contrast) 50%, transparent);
 
   --grass-subtle-bg: var(--grass-3);
   --grass-subtle-bg-hover: var(--grass-4);
@@ -38,11 +39,14 @@
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='grass-'] {
+  --tone-contrast: var(--grass-contrast);
+
   --tone-strong-bg: var(--grass-strong-bg);
   --tone-strong-bg-hover: var(--grass-strong-bg-hover);
   --tone-strong-bg-disabled: var(--grass-strong-bg-disabled);
   --tone-strong-fg: var(--grass-strong-fg);
-  --tone-strong-fg-disabled: var(--grass-strong-fg-disabled);
+  --tone-strong-fg-subtle: var(--grass-strong-fg-subtle);
+  --tone-strong-fg-muted: var(--grass-strong-fg-muted);
 
   --tone-subtle-bg: var(--grass-subtle-bg);
   --tone-subtle-bg-hover: var(--grass-subtle-bg-hover);

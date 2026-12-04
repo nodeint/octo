@@ -8,7 +8,7 @@
   --destructive-strong-bg-hover: var(--red-strong-bg-hover);
   --destructive-strong-bg-disabled: var(--red-strong-bg-disabled);
   --destructive-strong-fg: var(--red-strong-fg);
-  --destructive-strong-fg-disabled: var(--red-strong-fg-disabled);
+  --destructive-strong-fg-muted: var(--red-strong-fg-muted);
 
   --destructive-subtle-bg: var(--red-subtle-bg);
   --destructive-subtle-bg-hover: var(--red-subtle-bg-hover);
@@ -36,7 +36,7 @@
   --tone-strong-bg-hover: var(--destructive-strong-bg-hover);
   --tone-strong-bg-disabled: var(--destructive-strong-bg-disabled);
   --tone-strong-fg: var(--destructive-strong-fg);
-  --tone-strong-fg-disabled: var(--destructive-strong-fg-disabled);
+  --tone-strong-fg-muted: var(--destructive-strong-fg-muted);
 
   --tone-subtle-bg: var(--destructive-subtle-bg);
   --tone-subtle-bg-hover: var(--destructive-subtle-bg-hover);

@@ -14,7 +14,8 @@
   --teal-strong-bg-hover: var(--teal-10);
   --teal-strong-bg-disabled: color-mix(in oklab, var(--teal-9) 50%, transparent);
   --teal-strong-fg: var(--teal-contrast);
-  --teal-strong-fg-disabled: color-mix(in oklab, var(--teal-contrast) 50%, transparent);
+  --teal-strong-fg-subtle: color-mix(in oklab, var(--teal-contrast) 80%, transparent);
+  --teal-strong-fg-muted: color-mix(in oklab, var(--teal-contrast) 50%, transparent);
 
   --teal-subtle-bg: var(--teal-3);
   --teal-subtle-bg-hover: var(--teal-4);
@@ -38,11 +39,14 @@
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='teal-'] {
+  --tone-contrast: var(--teal-contrast);
+
   --tone-strong-bg: var(--teal-strong-bg);
   --tone-strong-bg-hover: var(--teal-strong-bg-hover);
   --tone-strong-bg-disabled: var(--teal-strong-bg-disabled);
   --tone-strong-fg: var(--teal-strong-fg);
-  --tone-strong-fg-disabled: var(--teal-strong-fg-disabled);
+  --tone-strong-fg-subtle: var(--teal-strong-fg-subtle);
+  --tone-strong-fg-muted: var(--teal-strong-fg-muted);
 
   --tone-subtle-bg: var(--teal-subtle-bg);
   --tone-subtle-bg-hover: var(--teal-subtle-bg-hover);

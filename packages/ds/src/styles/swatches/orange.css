@@ -14,7 +14,8 @@
   --orange-strong-bg-hover: var(--orange-10);
   --orange-strong-bg-disabled: color-mix(in oklab, var(--orange-9) 50%, transparent);
   --orange-strong-fg: var(--orange-contrast);
-  --orange-strong-fg-disabled: color-mix(in oklab, var(--orange-contrast) 50%, transparent);
+  --orange-strong-fg-subtle: color-mix(in oklab, var(--orange-contrast) 80%, transparent);
+  --orange-strong-fg-muted: color-mix(in oklab, var(--orange-contrast) 50%, transparent);
 
   --orange-subtle-bg: var(--orange-3);
   --orange-subtle-bg-hover: var(--orange-4);
@@ -38,11 +39,14 @@
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='orange-'] {
+  --tone-contrast: var(--orange-contrast);
+
   --tone-strong-bg: var(--orange-strong-bg);
   --tone-strong-bg-hover: var(--orange-strong-bg-hover);
   --tone-strong-bg-disabled: var(--orange-strong-bg-disabled);
   --tone-strong-fg: var(--orange-strong-fg);
-  --tone-strong-fg-disabled: var(--orange-strong-fg-disabled);
+  --tone-strong-fg-subtle: var(--orange-strong-fg-subtle);
+  --tone-strong-fg-muted: var(--orange-strong-fg-muted);
 
   --tone-subtle-bg: var(--orange-subtle-bg);
   --tone-subtle-bg-hover: var(--orange-subtle-bg-hover);

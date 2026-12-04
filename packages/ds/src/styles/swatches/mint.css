@@ -14,7 +14,8 @@
   --mint-strong-bg-hover: var(--mint-10);
   --mint-strong-bg-disabled: color-mix(in oklab, var(--mint-9) 50%, transparent);
   --mint-strong-fg: var(--mint-contrast);
-  --mint-strong-fg-disabled: color-mix(in oklab, var(--mint-contrast) 50%, transparent);
+  --mint-strong-fg-subtle: color-mix(in oklab, var(--mint-contrast) 80%, transparent);
+  --mint-strong-fg-muted: color-mix(in oklab, var(--mint-contrast) 50%, transparent);
 
   --mint-subtle-bg: var(--mint-3);
   --mint-subtle-bg-hover: var(--mint-4);
@@ -38,11 +39,14 @@
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='mint-'] {
+  --tone-contrast: var(--mint-contrast);
+
   --tone-strong-bg: var(--mint-strong-bg);
   --tone-strong-bg-hover: var(--mint-strong-bg-hover);
   --tone-strong-bg-disabled: var(--mint-strong-bg-disabled);
   --tone-strong-fg: var(--mint-strong-fg);
-  --tone-strong-fg-disabled: var(--mint-strong-fg-disabled);
+  --tone-strong-fg-subtle: var(--mint-strong-fg-subtle);
+  --tone-strong-fg-muted: var(--mint-strong-fg-muted);
 
   --tone-subtle-bg: var(--mint-subtle-bg);
   --tone-subtle-bg-hover: var(--mint-subtle-bg-hover);

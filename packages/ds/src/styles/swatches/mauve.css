@@ -14,7 +14,8 @@
   --mauve-strong-bg-hover: var(--mauve-10);
   --mauve-strong-bg-disabled: color-mix(in oklab, var(--mauve-9) 50%, transparent);
   --mauve-strong-fg: var(--mauve-contrast);
-  --mauve-strong-fg-disabled: color-mix(in oklab, var(--mauve-contrast) 50%, transparent);
+  --mauve-strong-fg-subtle: color-mix(in oklab, var(--mauve-contrast) 80%, transparent);
+  --mauve-strong-fg-muted: color-mix(in oklab, var(--mauve-contrast) 50%, transparent);
 
   --mauve-subtle-bg: var(--mauve-3);
   --mauve-subtle-bg-hover: var(--mauve-4);
@@ -38,11 +39,14 @@
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='mauve-'] {
+  --tone-contrast: var(--mauve-contrast);
+
   --tone-strong-bg: var(--mauve-strong-bg);
   --tone-strong-bg-hover: var(--mauve-strong-bg-hover);
   --tone-strong-bg-disabled: var(--mauve-strong-bg-disabled);
   --tone-strong-fg: var(--mauve-strong-fg);
-  --tone-strong-fg-disabled: var(--mauve-strong-fg-disabled);
+  --tone-strong-fg-subtle: var(--mauve-strong-fg-subtle);
+  --tone-strong-fg-muted: var(--mauve-strong-fg-muted);
 
   --tone-subtle-bg: var(--mauve-subtle-bg);
   --tone-subtle-bg-hover: var(--mauve-subtle-bg-hover);

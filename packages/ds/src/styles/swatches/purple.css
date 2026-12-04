@@ -14,7 +14,8 @@
   --purple-strong-bg-hover: var(--purple-10);
   --purple-strong-bg-disabled: color-mix(in oklab, var(--purple-9) 50%, transparent);
   --purple-strong-fg: var(--purple-contrast);
-  --purple-strong-fg-disabled: color-mix(in oklab, var(--purple-contrast) 50%, transparent);
+  --purple-strong-fg-subtle: color-mix(in oklab, var(--purple-contrast) 80%, transparent);
+  --purple-strong-fg-muted: color-mix(in oklab, var(--purple-contrast) 50%, transparent);
 
   --purple-subtle-bg: var(--purple-3);
   --purple-subtle-bg-hover: var(--purple-4);
@@ -38,11 +39,14 @@
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='purple-'] {
+  --tone-contrast: var(--purple-contrast);
+
   --tone-strong-bg: var(--purple-strong-bg);
   --tone-strong-bg-hover: var(--purple-strong-bg-hover);
   --tone-strong-bg-disabled: var(--purple-strong-bg-disabled);
   --tone-strong-fg: var(--purple-strong-fg);
-  --tone-strong-fg-disabled: var(--purple-strong-fg-disabled);
+  --tone-strong-fg-subtle: var(--purple-strong-fg-subtle);
+  --tone-strong-fg-muted: var(--purple-strong-fg-muted);
 
   --tone-subtle-bg: var(--purple-subtle-bg);
   --tone-subtle-bg-hover: var(--purple-subtle-bg-hover);

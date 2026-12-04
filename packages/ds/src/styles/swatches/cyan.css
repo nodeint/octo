@@ -14,7 +14,8 @@
   --cyan-strong-bg-hover: var(--cyan-10);
   --cyan-strong-bg-disabled: color-mix(in oklab, var(--cyan-9) 50%, transparent);
   --cyan-strong-fg: var(--cyan-contrast);
-  --cyan-strong-fg-disabled: color-mix(in oklab, var(--cyan-contrast) 50%, transparent);
+  --cyan-strong-fg-subtle: color-mix(in oklab, var(--cyan-contrast) 80%, transparent);
+  --cyan-strong-fg-muted: color-mix(in oklab, var(--cyan-contrast) 50%, transparent);
 
   --cyan-subtle-bg: var(--cyan-3);
   --cyan-subtle-bg-hover: var(--cyan-4);
@@ -38,11 +39,14 @@
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='cyan-'] {
+  --tone-contrast: var(--cyan-contrast);
+
   --tone-strong-bg: var(--cyan-strong-bg);
   --tone-strong-bg-hover: var(--cyan-strong-bg-hover);
   --tone-strong-bg-disabled: var(--cyan-strong-bg-disabled);
   --tone-strong-fg: var(--cyan-strong-fg);
-  --tone-strong-fg-disabled: var(--cyan-strong-fg-disabled);
+  --tone-strong-fg-subtle: var(--cyan-strong-fg-subtle);
+  --tone-strong-fg-muted: var(--cyan-strong-fg-muted);
 
   --tone-subtle-bg: var(--cyan-subtle-bg);
   --tone-subtle-bg-hover: var(--cyan-subtle-bg-hover);

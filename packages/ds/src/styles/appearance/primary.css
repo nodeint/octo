@@ -25,7 +25,7 @@
   --primary-strong-bg-hover: var(--tomato-strong-bg-hover);
   --primary-strong-bg-disabled: var(--tomato-strong-bg-disabled);
   --primary-strong-fg: var(--tomato-strong-fg);
-  --primary-strong-fg-disabled: var(--tomato-strong-fg-disabled);
+  --primary-strong-fg-muted: var(--tomato-strong-fg-muted);
   --primary-subtle-bg: var(--tomato-subtle-bg);
   --primary-subtle-bg-hover: var(--tomato-subtle-bg-hover);
   --primary-subtle-bg-active: var(--tomato-subtle-bg-active);
@@ -65,7 +65,7 @@
   --primary-strong-bg-hover: var(--red-strong-bg-hover);
   --primary-strong-bg-disabled: var(--red-strong-bg-disabled);
   --primary-strong-fg: var(--red-strong-fg);
-  --primary-strong-fg-disabled: var(--red-strong-fg-disabled);
+  --primary-strong-fg-muted: var(--red-strong-fg-muted);
   --primary-subtle-bg: var(--red-subtle-bg);
   --primary-subtle-bg-hover: var(--red-subtle-bg-hover);
   --primary-subtle-bg-active: var(--red-subtle-bg-active);
@@ -105,7 +105,7 @@
   --primary-strong-bg-hover: var(--ruby-strong-bg-hover);
   --primary-strong-bg-disabled: var(--ruby-strong-bg-disabled);
   --primary-strong-fg: var(--ruby-strong-fg);
-  --primary-strong-fg-disabled: var(--ruby-strong-fg-disabled);
+  --primary-strong-fg-muted: var(--ruby-strong-fg-muted);
   --primary-subtle-bg: var(--ruby-subtle-bg);
   --primary-subtle-bg-hover: var(--ruby-subtle-bg-hover);
   --primary-subtle-bg-active: var(--ruby-subtle-bg-active);
@@ -145,7 +145,7 @@
   --primary-strong-bg-hover: var(--crimson-strong-bg-hover);
   --primary-strong-bg-disabled: var(--crimson-strong-bg-disabled);
   --primary-strong-fg: var(--crimson-strong-fg);
-  --primary-strong-fg-disabled: var(--crimson-strong-fg-disabled);
+  --primary-strong-fg-muted: var(--crimson-strong-fg-muted);
   --primary-subtle-bg: var(--crimson-subtle-bg);
   --primary-subtle-bg-hover: var(--crimson-subtle-bg-hover);
   --primary-subtle-bg-active: var(--crimson-subtle-bg-active);
@@ -185,7 +185,7 @@
   --primary-strong-bg-hover: var(--pink-strong-bg-hover);
   --primary-strong-bg-disabled: var(--pink-strong-bg-disabled);
   --primary-strong-fg: var(--pink-strong-fg);
-  --primary-strong-fg-disabled: var(--pink-strong-fg-disabled);
+  --primary-strong-fg-muted: var(--pink-strong-fg-muted);
   --primary-subtle-bg: var(--pink-subtle-bg);
   --primary-subtle-bg-hover: var(--pink-subtle-bg-hover);
   --primary-subtle-bg-active: var(--pink-subtle-bg-active);
@@ -225,7 +225,7 @@
   --primary-strong-bg-hover: var(--plum-strong-bg-hover);
   --primary-strong-bg-disabled: var(--plum-strong-bg-disabled);
   --primary-strong-fg: var(--plum-strong-fg);
-  --primary-strong-fg-disabled: var(--plum-strong-fg-disabled);
+  --primary-strong-fg-muted: var(--plum-strong-fg-muted);
   --primary-subtle-bg: var(--plum-subtle-bg);
   --primary-subtle-bg-hover: var(--plum-subtle-bg-hover);
   --primary-subtle-bg-active: var(--plum-subtle-bg-active);
@@ -265,7 +265,7 @@
   --primary-strong-bg-hover: var(--purple-strong-bg-hover);
   --primary-strong-bg-disabled: var(--purple-strong-bg-disabled);
   --primary-strong-fg: var(--purple-strong-fg);
-  --primary-strong-fg-disabled: var(--purple-strong-fg-disabled);
+  --primary-strong-fg-muted: var(--purple-strong-fg-muted);
   --primary-subtle-bg: var(--purple-subtle-bg);
   --primary-subtle-bg-hover: var(--purple-subtle-bg-hover);
   --primary-subtle-bg-active: var(--purple-subtle-bg-active);
@@ -305,7 +305,7 @@
   --primary-strong-bg-hover: var(--violet-strong-bg-hover);
   --primary-strong-bg-disabled: var(--violet-strong-bg-disabled);
   --primary-strong-fg: var(--violet-strong-fg);
-  --primary-strong-fg-disabled: var(--violet-strong-fg-disabled);
+  --primary-strong-fg-muted: var(--violet-strong-fg-muted);
   --primary-subtle-bg: var(--violet-subtle-bg);
   --primary-subtle-bg-hover: var(--violet-subtle-bg-hover);
   --primary-subtle-bg-active: var(--violet-subtle-bg-active);
@@ -345,7 +345,7 @@
   --primary-strong-bg-hover: var(--iris-strong-bg-hover);
   --primary-strong-bg-disabled: var(--iris-strong-bg-disabled);
   --primary-strong-fg: var(--iris-strong-fg);
-  --primary-strong-fg-disabled: var(--iris-strong-fg-disabled);
+  --primary-strong-fg-muted: var(--iris-strong-fg-muted);
   --primary-subtle-bg: var(--iris-subtle-bg);
   --primary-subtle-bg-hover: var(--iris-subtle-bg-hover);
   --primary-subtle-bg-active: var(--iris-subtle-bg-active);
@@ -385,7 +385,7 @@
   --primary-strong-bg-hover: var(--indigo-strong-bg-hover);
   --primary-strong-bg-disabled: var(--indigo-strong-bg-disabled);
   --primary-strong-fg: var(--indigo-strong-fg);
-  --primary-strong-fg-disabled: var(--indigo-strong-fg-disabled);
+  --primary-strong-fg-muted: var(--indigo-strong-fg-muted);
   --primary-subtle-bg: var(--indigo-subtle-bg);
   --primary-subtle-bg-hover: var(--indigo-subtle-bg-hover);
   --primary-subtle-bg-active: var(--indigo-subtle-bg-active);
@@ -425,7 +425,7 @@
   --primary-strong-bg-hover: var(--blue-strong-bg-hover);
   --primary-strong-bg-disabled: var(--blue-strong-bg-disabled);
   --primary-strong-fg: var(--blue-strong-fg);
-  --primary-strong-fg-disabled: var(--blue-strong-fg-disabled);
+  --primary-strong-fg-muted: var(--blue-strong-fg-muted);
   --primary-subtle-bg: var(--blue-subtle-bg);
   --primary-subtle-bg-hover: var(--blue-subtle-bg-hover);
   --primary-subtle-bg-active: var(--blue-subtle-bg-active);
@@ -465,7 +465,7 @@
   --primary-strong-bg-hover: var(--cyan-strong-bg-hover);
   --primary-strong-bg-disabled: var(--cyan-strong-bg-disabled);
   --primary-strong-fg: var(--cyan-strong-fg);
-  --primary-strong-fg-disabled: var(--cyan-strong-fg-disabled);
+  --primary-strong-fg-muted: var(--cyan-strong-fg-muted);
   --primary-subtle-bg: var(--cyan-subtle-bg);
   --primary-subtle-bg-hover: var(--cyan-subtle-bg-hover);
   --primary-subtle-bg-active: var(--cyan-subtle-bg-active);
@@ -505,7 +505,7 @@
   --primary-strong-bg-hover: var(--teal-strong-bg-hover);
   --primary-strong-bg-disabled: var(--teal-strong-bg-disabled);
   --primary-strong-fg: var(--teal-strong-fg);
-  --primary-strong-fg-disabled: var(--teal-strong-fg-disabled);
+  --primary-strong-fg-muted: var(--teal-strong-fg-muted);
   --primary-subtle-bg: var(--teal-subtle-bg);
   --primary-subtle-bg-hover: var(--teal-subtle-bg-hover);
   --primary-subtle-bg-active: var(--teal-subtle-bg-active);
@@ -545,7 +545,7 @@
   --primary-strong-bg-hover: var(--jade-strong-bg-hover);
   --primary-strong-bg-disabled: var(--jade-strong-bg-disabled);
   --primary-strong-fg: var(--jade-strong-fg);
-  --primary-strong-fg-disabled: var(--jade-strong-fg-disabled);
+  --primary-strong-fg-muted: var(--jade-strong-fg-muted);
   --primary-subtle-bg: var(--jade-subtle-bg);
   --primary-subtle-bg-hover: var(--jade-subtle-bg-hover);
   --primary-subtle-bg-active: var(--jade-subtle-bg-active);
@@ -585,7 +585,7 @@
   --primary-strong-bg-hover: var(--green-strong-bg-hover);
   --primary-strong-bg-disabled: var(--green-strong-bg-disabled);
   --primary-strong-fg: var(--green-strong-fg);
-  --primary-strong-fg-disabled: var(--green-strong-fg-disabled);
+  --primary-strong-fg-muted: var(--green-strong-fg-muted);
   --primary-subtle-bg: var(--green-subtle-bg);
   --primary-subtle-bg-hover: var(--green-subtle-bg-hover);
   --primary-subtle-bg-active: var(--green-subtle-bg-active);
@@ -625,7 +625,7 @@
   --primary-strong-bg-hover: var(--grass-strong-bg-hover);
   --primary-strong-bg-disabled: var(--grass-strong-bg-disabled);
   --primary-strong-fg: var(--grass-strong-fg);
-  --primary-strong-fg-disabled: var(--grass-strong-fg-disabled);
+  --primary-strong-fg-muted: var(--grass-strong-fg-muted);
   --primary-subtle-bg: var(--grass-subtle-bg);
   --primary-subtle-bg-hover: var(--grass-subtle-bg-hover);
   --primary-subtle-bg-active: var(--grass-subtle-bg-active);
@@ -665,7 +665,7 @@
   --primary-strong-bg-hover: var(--bronze-strong-bg-hover);
   --primary-strong-bg-disabled: var(--bronze-strong-bg-disabled);
   --primary-strong-fg: var(--bronze-strong-fg);
-  --primary-strong-fg-disabled: var(--bronze-strong-fg-disabled);
+  --primary-strong-fg-muted: var(--bronze-strong-fg-muted);
   --primary-subtle-bg: var(--bronze-subtle-bg);
   --primary-subtle-bg-hover: var(--bronze-subtle-bg-hover);
   --primary-subtle-bg-active: var(--bronze-subtle-bg-active);
@@ -705,7 +705,7 @@
   --primary-strong-bg-hover: var(--gold-strong-bg-hover);
   --primary-strong-bg-disabled: var(--gold-strong-bg-disabled);
   --primary-strong-fg: var(--gold-strong-fg);
-  --primary-strong-fg-disabled: var(--gold-strong-fg-disabled);
+  --primary-strong-fg-muted: var(--gold-strong-fg-muted);
   --primary-subtle-bg: var(--gold-subtle-bg);
   --primary-subtle-bg-hover: var(--gold-subtle-bg-hover);
   --primary-subtle-bg-active: var(--gold-subtle-bg-active);
@@ -745,7 +745,7 @@
   --primary-strong-bg-hover: var(--brown-strong-bg-hover);
   --primary-strong-bg-disabled: var(--brown-strong-bg-disabled);
   --primary-strong-fg: var(--brown-strong-fg);
-  --primary-strong-fg-disabled: var(--brown-strong-fg-disabled);
+  --primary-strong-fg-muted: var(--brown-strong-fg-muted);
   --primary-subtle-bg: var(--brown-subtle-bg);
   --primary-subtle-bg-hover: var(--brown-subtle-bg-hover);
   --primary-subtle-bg-active: var(--brown-subtle-bg-active);
@@ -785,7 +785,7 @@
   --primary-strong-bg-hover: var(--orange-strong-bg-hover);
   --primary-strong-bg-disabled: var(--orange-strong-bg-disabled);
   --primary-strong-fg: var(--orange-strong-fg);
-  --primary-strong-fg-disabled: var(--orange-strong-fg-disabled);
+  --primary-strong-fg-muted: var(--orange-strong-fg-muted);
   --primary-subtle-bg: var(--orange-subtle-bg);
   --primary-subtle-bg-hover: var(--orange-subtle-bg-hover);
   --primary-subtle-bg-active: var(--orange-subtle-bg-active);
@@ -825,7 +825,7 @@
   --primary-strong-bg-hover: var(--amber-strong-bg-hover);
   --primary-strong-bg-disabled: var(--amber-strong-bg-disabled);
   --primary-strong-fg: var(--amber-strong-fg);
-  --primary-strong-fg-disabled: var(--amber-strong-fg-disabled);
+  --primary-strong-fg-muted: var(--amber-strong-fg-muted);
   --primary-subtle-bg: var(--amber-subtle-bg);
   --primary-subtle-bg-hover: var(--amber-subtle-bg-hover);
   --primary-subtle-bg-active: var(--amber-subtle-bg-active);
@@ -865,7 +865,7 @@
   --primary-strong-bg-hover: var(--yellow-strong-bg-hover);
   --primary-strong-bg-disabled: var(--yellow-strong-bg-disabled);
   --primary-strong-fg: var(--yellow-strong-fg);
-  --primary-strong-fg-disabled: var(--yellow-strong-fg-disabled);
+  --primary-strong-fg-muted: var(--yellow-strong-fg-muted);
   --primary-subtle-bg: var(--yellow-subtle-bg);
   --primary-subtle-bg-hover: var(--yellow-subtle-bg-hover);
   --primary-subtle-bg-active: var(--yellow-subtle-bg-active);
@@ -905,7 +905,7 @@
   --primary-strong-bg-hover: var(--lime-strong-bg-hover);
   --primary-strong-bg-disabled: var(--lime-strong-bg-disabled);
   --primary-strong-fg: var(--lime-strong-fg);
-  --primary-strong-fg-disabled: var(--lime-strong-fg-disabled);
+  --primary-strong-fg-muted: var(--lime-strong-fg-muted);
   --primary-subtle-bg: var(--lime-subtle-bg);
   --primary-subtle-bg-hover: var(--lime-subtle-bg-hover);
   --primary-subtle-bg-active: var(--lime-subtle-bg-active);
@@ -945,7 +945,7 @@
   --primary-strong-bg-hover: var(--mint-strong-bg-hover);
   --primary-strong-bg-disabled: var(--mint-strong-bg-disabled);
   --primary-strong-fg: var(--mint-strong-fg);
-  --primary-strong-fg-disabled: var(--mint-strong-fg-disabled);
+  --primary-strong-fg-muted: var(--mint-strong-fg-muted);
   --primary-subtle-bg: var(--mint-subtle-bg);
   --primary-subtle-bg-hover: var(--mint-subtle-bg-hover);
   --primary-subtle-bg-active: var(--mint-subtle-bg-active);
@@ -985,7 +985,7 @@
   --primary-strong-bg-hover: var(--sky-strong-bg-hover);
   --primary-strong-bg-disabled: var(--sky-strong-bg-disabled);
   --primary-strong-fg: var(--sky-strong-fg);
-  --primary-strong-fg-disabled: var(--sky-strong-fg-disabled);
+  --primary-strong-fg-muted: var(--sky-strong-fg-muted);
   --primary-subtle-bg: var(--sky-subtle-bg);
   --primary-subtle-bg-hover: var(--sky-subtle-bg-hover);
   --primary-subtle-bg-active: var(--sky-subtle-bg-active);

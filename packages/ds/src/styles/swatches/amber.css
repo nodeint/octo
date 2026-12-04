@@ -14,7 +14,8 @@
   --amber-strong-bg-hover: var(--amber-10);
   --amber-strong-bg-disabled: color-mix(in oklab, var(--amber-9) 50%, transparent);
   --amber-strong-fg: var(--amber-contrast);
-  --amber-strong-fg-disabled: color-mix(in oklab, var(--amber-contrast) 50%, transparent);
+  --amber-strong-fg-subtle: color-mix(in oklab, var(--amber-contrast) 80%, transparent);
+  --amber-strong-fg-muted: color-mix(in oklab, var(--amber-contrast) 50%, transparent);
 
   --amber-subtle-bg: var(--amber-3);
   --amber-subtle-bg-hover: var(--amber-4);
@@ -39,11 +40,14 @@
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='amber-'] {
+  --tone-contrast: var(--amber-contrast);
+
   --tone-strong-bg: var(--amber-strong-bg);
   --tone-strong-bg-hover: var(--amber-strong-bg-hover);
   --tone-strong-bg-disabled: var(--amber-strong-bg-disabled);
   --tone-strong-fg: var(--amber-strong-fg);
-  --tone-strong-fg-disabled: var(--amber-strong-fg-disabled);
+  --tone-strong-fg-subtle: var(--amber-strong-fg-subtle);
+  --tone-strong-fg-muted: var(--amber-strong-fg-muted);
 
   --tone-subtle-bg: var(--amber-subtle-bg);
   --tone-subtle-bg-hover: var(--amber-subtle-bg-hover);

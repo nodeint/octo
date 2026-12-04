@@ -22,7 +22,7 @@
   --base-strong-bg-hover: var(--gray-strong-bg-hover);
   --base-strong-bg-disabled: var(--gray-strong-bg-disabled);
   --base-strong-fg: var(--gray-strong-fg);
-  --base-strong-fg-disabled: var(--gray-strong-fg-disabled);
+  --base-strong-fg-muted: var(--gray-strong-fg-muted);
   --base-subtle-bg: var(--gray-subtle-bg);
   --base-subtle-bg-hover: var(--gray-subtle-bg-hover);
   --base-subtle-bg-active: var(--gray-subtle-bg-active);
@@ -60,7 +60,7 @@
   --base-strong-bg-hover: var(--mauve-strong-bg-hover);
   --base-strong-bg-disabled: var(--mauve-strong-bg-disabled);
   --base-strong-fg: var(--mauve-strong-fg);
-  --base-strong-fg-disabled: var(--mauve-strong-fg-disabled);
+  --base-strong-fg-muted: var(--mauve-strong-fg-muted);
   --base-subtle-bg: var(--mauve-subtle-bg);
   --base-subtle-bg-hover: var(--mauve-subtle-bg-hover);
   --base-subtle-bg-active: var(--mauve-subtle-bg-active);
@@ -98,7 +98,7 @@
   --base-strong-bg-hover: var(--slate-strong-bg-hover);
   --base-strong-bg-disabled: var(--slate-strong-bg-disabled);
   --base-strong-fg: var(--slate-strong-fg);
-  --base-strong-fg-disabled: var(--slate-strong-fg-disabled);
+  --base-strong-fg-muted: var(--slate-strong-fg-muted);
   --base-subtle-bg: var(--slate-subtle-bg);
   --base-subtle-bg-hover: var(--slate-subtle-bg-hover);
   --base-subtle-bg-active: var(--slate-subtle-bg-active);
@@ -136,7 +136,7 @@
   --base-strong-bg-hover: var(--sage-strong-bg-hover);
   --base-strong-bg-disabled: var(--sage-strong-bg-disabled);
   --base-strong-fg: var(--sage-strong-fg);
-  --base-strong-fg-disabled: var(--sage-strong-fg-disabled);
+  --base-strong-fg-muted: var(--sage-strong-fg-muted);
   --base-subtle-bg: var(--sage-subtle-bg);
   --base-subtle-bg-hover: var(--sage-subtle-bg-hover);
   --base-subtle-bg-active: var(--sage-subtle-bg-active);
@@ -174,7 +174,7 @@
   --base-strong-bg-hover: var(--olive-strong-bg-hover);
   --base-strong-bg-disabled: var(--olive-strong-bg-disabled);
   --base-strong-fg: var(--olive-strong-fg);
-  --base-strong-fg-disabled: var(--olive-strong-fg-disabled);
+  --base-strong-fg-muted: var(--olive-strong-fg-muted);
   --base-subtle-bg: var(--olive-subtle-bg);
   --base-subtle-bg-hover: var(--olive-subtle-bg-hover);
   --base-subtle-bg-active: var(--olive-subtle-bg-active);
@@ -212,7 +212,7 @@
   --base-strong-bg-hover: var(--sand-strong-bg-hover);
   --base-strong-bg-disabled: var(--sand-strong-bg-disabled);
   --base-strong-fg: var(--sand-strong-fg);
-  --base-strong-fg-disabled: var(--sand-strong-fg-disabled);
+  --base-strong-fg-muted: var(--sand-strong-fg-muted);
   --base-subtle-bg: var(--sand-subtle-bg);
   --base-subtle-bg-hover: var(--sand-subtle-bg-hover);
   --base-subtle-bg-active: var(--sand-subtle-bg-active);

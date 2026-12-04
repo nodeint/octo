@@ -14,7 +14,8 @@
   --slate-strong-bg-hover: var(--slate-10);
   --slate-strong-bg-disabled: color-mix(in oklab, var(--slate-9) 50%, transparent);
   --slate-strong-fg: var(--slate-contrast);
-  --slate-strong-fg-disabled: color-mix(in oklab, var(--slate-contrast) 50%, transparent);
+  --slate-strong-fg-subtle: color-mix(in oklab, var(--slate-contrast) 80%, transparent);
+  --slate-strong-fg-muted: color-mix(in oklab, var(--slate-contrast) 50%, transparent);
 
   --slate-subtle-bg: var(--slate-3);
   --slate-subtle-bg-hover: var(--slate-4);
@@ -38,11 +39,14 @@
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='slate-'] {
+  --tone-contrast: var(--slate-contrast);
+
   --tone-strong-bg: var(--slate-strong-bg);
   --tone-strong-bg-hover: var(--slate-strong-bg-hover);
   --tone-strong-bg-disabled: var(--slate-strong-bg-disabled);
   --tone-strong-fg: var(--slate-strong-fg);
-  --tone-strong-fg-disabled: var(--slate-strong-fg-disabled);
+  --tone-strong-fg-subtle: var(--slate-strong-fg-subtle);
+  --tone-strong-fg-muted: var(--slate-strong-fg-muted);
 
   --tone-subtle-bg: var(--slate-subtle-bg);
   --tone-subtle-bg-hover: var(--slate-subtle-bg-hover);

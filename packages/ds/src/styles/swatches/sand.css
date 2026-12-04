@@ -14,7 +14,8 @@
   --sand-strong-bg-hover: var(--sand-10);
   --sand-strong-bg-disabled: color-mix(in oklab, var(--sand-9) 50%, transparent);
   --sand-strong-fg: var(--sand-contrast);
-  --sand-strong-fg-disabled: color-mix(in oklab, var(--sand-contrast) 50%, transparent);
+  --sand-strong-fg-subtle: color-mix(in oklab, var(--sand-contrast) 80%, transparent);
+  --sand-strong-fg-muted: color-mix(in oklab, var(--sand-contrast) 50%, transparent);
 
   --sand-subtle-bg: var(--sand-3);
   --sand-subtle-bg-hover: var(--sand-4);
@@ -38,11 +39,14 @@
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='sand-'] {
+  --tone-contrast: var(--sand-contrast);
+
   --tone-strong-bg: var(--sand-strong-bg);
   --tone-strong-bg-hover: var(--sand-strong-bg-hover);
   --tone-strong-bg-disabled: var(--sand-strong-bg-disabled);
   --tone-strong-fg: var(--sand-strong-fg);
-  --tone-strong-fg-disabled: var(--sand-strong-fg-disabled);
+  --tone-strong-fg-subtle: var(--sand-strong-fg-subtle);
+  --tone-strong-fg-muted: var(--sand-strong-fg-muted);
 
   --tone-subtle-bg: var(--sand-subtle-bg);
   --tone-subtle-bg-hover: var(--sand-subtle-bg-hover);

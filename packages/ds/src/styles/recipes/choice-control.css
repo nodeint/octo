@@ -62,7 +62,7 @@
     &:is([data-checked], [data-indeterminate]) {
       border-color: var(--primary-border-muted);
       background-color: var(--primary-strong-bg-disabled);
-      color: var(--primary-strong-fg-disabled);
+      color: var(--primary-strong-fg-muted);
     }
   }
 

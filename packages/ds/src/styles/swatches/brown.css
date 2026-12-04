@@ -14,7 +14,8 @@
   --brown-strong-bg-hover: var(--brown-10);
   --brown-strong-bg-disabled: color-mix(in oklab, var(--brown-9) 50%, transparent);
   --brown-strong-fg: var(--brown-contrast);
-  --brown-strong-fg-disabled: color-mix(in oklab, var(--brown-contrast) 50%, transparent);
+  --brown-strong-fg-subtle: color-mix(in oklab, var(--brown-contrast) 80%, transparent);
+  --brown-strong-fg-muted: color-mix(in oklab, var(--brown-contrast) 50%, transparent);
 
   --brown-subtle-bg: var(--brown-3);
   --brown-subtle-bg-hover: var(--brown-4);
@@ -38,11 +39,14 @@
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='brown-'] {
+  --tone-contrast: var(--brown-contrast);
+
   --tone-strong-bg: var(--brown-strong-bg);
   --tone-strong-bg-hover: var(--brown-strong-bg-hover);
   --tone-strong-bg-disabled: var(--brown-strong-bg-disabled);
   --tone-strong-fg: var(--brown-strong-fg);
-  --tone-strong-fg-disabled: var(--brown-strong-fg-disabled);
+  --tone-strong-fg-subtle: var(--brown-strong-fg-subtle);
+  --tone-strong-fg-muted: var(--brown-strong-fg-muted);
 
   --tone-subtle-bg: var(--brown-subtle-bg);
   --tone-subtle-bg-hover: var(--brown-subtle-bg-hover);

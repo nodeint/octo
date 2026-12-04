@@ -14,7 +14,8 @@
   --bronze-strong-bg-hover: var(--bronze-10);
   --bronze-strong-bg-disabled: color-mix(in oklab, var(--bronze-9) 50%, transparent);
   --bronze-strong-fg: var(--bronze-contrast);
-  --bronze-strong-fg-disabled: color-mix(in oklab, var(--bronze-contrast) 50%, transparent);
+  --bronze-strong-fg-subtle: color-mix(in oklab, var(--bronze-contrast) 80%, transparent);
+  --bronze-strong-fg-muted: color-mix(in oklab, var(--bronze-contrast) 50%, transparent);
 
   --bronze-subtle-bg: var(--bronze-3);
   --bronze-subtle-bg-hover: var(--bronze-4);
@@ -38,11 +39,14 @@
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='bronze-'] {
+  --tone-contrast: var(--bronze-contrast);
+
   --tone-strong-bg: var(--bronze-strong-bg);
   --tone-strong-bg-hover: var(--bronze-strong-bg-hover);
   --tone-strong-bg-disabled: var(--bronze-strong-bg-disabled);
   --tone-strong-fg: var(--bronze-strong-fg);
-  --tone-strong-fg-disabled: var(--bronze-strong-fg-disabled);
+  --tone-strong-fg-subtle: var(--bronze-strong-fg-subtle);
+  --tone-strong-fg-muted: var(--bronze-strong-fg-muted);
 
   --tone-subtle-bg: var(--bronze-subtle-bg);
   --tone-subtle-bg-hover: var(--bronze-subtle-bg-hover);

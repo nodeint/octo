@@ -14,7 +14,8 @@
   --green-strong-bg-hover: var(--green-10);
   --green-strong-bg-disabled: color-mix(in oklab, var(--green-9) 50%, transparent);
   --green-strong-fg: var(--green-contrast);
-  --green-strong-fg-disabled: color-mix(in oklab, var(--green-contrast) 50%, transparent);
+  --green-strong-fg-subtle: color-mix(in oklab, var(--green-contrast) 80%, transparent);
+  --green-strong-fg-muted: color-mix(in oklab, var(--green-contrast) 50%, transparent);
 
   --green-subtle-bg: var(--green-3);
   --green-subtle-bg-hover: var(--green-4);
@@ -38,11 +39,14 @@
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='green-'] {
+  --tone-contrast: var(--green-contrast);
+
   --tone-strong-bg: var(--green-strong-bg);
   --tone-strong-bg-hover: var(--green-strong-bg-hover);
   --tone-strong-bg-disabled: var(--green-strong-bg-disabled);
   --tone-strong-fg: var(--green-strong-fg);
-  --tone-strong-fg-disabled: var(--green-strong-fg-disabled);
+  --tone-strong-fg-subtle: var(--green-strong-fg-subtle);
+  --tone-strong-fg-muted: var(--green-strong-fg-muted);
 
   --tone-subtle-bg: var(--green-subtle-bg);
   --tone-subtle-bg-hover: var(--green-subtle-bg-hover);

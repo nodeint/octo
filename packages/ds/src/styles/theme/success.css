@@ -8,7 +8,7 @@
   --success-strong-bg-hover: var(--green-strong-bg-hover);
   --success-strong-bg-disabled: var(--green-strong-bg-disabled);
   --success-strong-fg: var(--green-strong-fg);
-  --success-strong-fg-disabled: var(--green-strong-fg-disabled);
+  --success-strong-fg-muted: var(--green-strong-fg-muted);
 
   --success-subtle-bg: var(--green-subtle-bg);
   --success-subtle-bg-hover: var(--green-subtle-bg-hover);
@@ -36,7 +36,7 @@
   --tone-strong-bg-hover: var(--success-strong-bg-hover);
   --tone-strong-bg-disabled: var(--success-strong-bg-disabled);
   --tone-strong-fg: var(--success-strong-fg);
-  --tone-strong-fg-disabled: var(--success-strong-fg-disabled);
+  --tone-strong-fg-muted: var(--success-strong-fg-muted);
 
   --tone-subtle-bg: var(--success-subtle-bg);
   --tone-subtle-bg-hover: var(--success-subtle-bg-hover);

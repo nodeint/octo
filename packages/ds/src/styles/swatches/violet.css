@@ -14,7 +14,8 @@
   --violet-strong-bg-hover: var(--violet-10);
   --violet-strong-bg-disabled: color-mix(in oklab, var(--violet-9) 50%, transparent);
   --violet-strong-fg: var(--violet-contrast);
-  --violet-strong-fg-disabled: color-mix(in oklab, var(--violet-contrast) 50%, transparent);
+  --violet-strong-fg-subtle: color-mix(in oklab, var(--violet-contrast) 80%, transparent);
+  --violet-strong-fg-muted: color-mix(in oklab, var(--violet-contrast) 50%, transparent);
 
   --violet-subtle-bg: var(--violet-3);
   --violet-subtle-bg-hover: var(--violet-4);
@@ -38,11 +39,14 @@
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='violet-'] {
+  --tone-contrast: var(--violet-contrast);
+
   --tone-strong-bg: var(--violet-strong-bg);
   --tone-strong-bg-hover: var(--violet-strong-bg-hover);
   --tone-strong-bg-disabled: var(--violet-strong-bg-disabled);
   --tone-strong-fg: var(--violet-strong-fg);
-  --tone-strong-fg-disabled: var(--violet-strong-fg-disabled);
+  --tone-strong-fg-subtle: var(--violet-strong-fg-subtle);
+  --tone-strong-fg-muted: var(--violet-strong-fg-muted);
 
   --tone-subtle-bg: var(--violet-subtle-bg);
   --tone-subtle-bg-hover: var(--violet-subtle-bg-hover);

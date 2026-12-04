@@ -14,7 +14,8 @@
   --blue-strong-bg-hover: var(--blue-10);
   --blue-strong-bg-disabled: color-mix(in oklab, var(--blue-9) 50%, transparent);
   --blue-strong-fg: var(--blue-contrast);
-  --blue-strong-fg-disabled: color-mix(in oklab, var(--blue-contrast) 50%, transparent);
+  --blue-strong-fg-subtle: color-mix(in oklab, var(--blue-contrast) 80%, transparent);
+  --blue-strong-fg-muted: color-mix(in oklab, var(--blue-contrast) 50%, transparent);
 
   --blue-subtle-bg: var(--blue-3);
   --blue-subtle-bg-hover: var(--blue-4);
@@ -38,11 +39,14 @@
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='blue-'] {
+  --tone-contrast: var(--blue-contrast);
+
   --tone-strong-bg: var(--blue-strong-bg);
   --tone-strong-bg-hover: var(--blue-strong-bg-hover);
   --tone-strong-bg-disabled: var(--blue-strong-bg-disabled);
   --tone-strong-fg: var(--blue-strong-fg);
-  --tone-strong-fg-disabled: var(--blue-strong-fg-disabled);
+  --tone-strong-fg-subtle: var(--blue-strong-fg-subtle);
+  --tone-strong-fg-muted: var(--blue-strong-fg-muted);
 
   --tone-subtle-bg: var(--blue-subtle-bg);
   --tone-subtle-bg-hover: var(--blue-subtle-bg-hover);

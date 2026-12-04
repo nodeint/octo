@@ -26,7 +26,7 @@
   --primary-strong-bg-hover: var(--teal-strong-bg-hover);
   --primary-strong-bg-disabled: var(--teal-strong-bg-disabled);
   --primary-strong-fg: var(--teal-strong-fg);
-  --primary-strong-fg-disabled: var(--teal-strong-fg-disabled);
+  --primary-strong-fg-muted: var(--teal-strong-fg-muted);
 
   --primary-subtle-bg: var(--teal-subtle-bg);
   --primary-subtle-bg-hover: var(--teal-subtle-bg-hover);
@@ -50,11 +50,13 @@
 
 /* Tone: the shared paint emphasis (paint.css) reads these slots, so a theme only maps its own roles onto them. */
 [data-paint^='primary-'] {
+  --tone-contrast: var(--primary-contrast);
+
   --tone-strong-bg: var(--primary-strong-bg);
   --tone-strong-bg-hover: var(--primary-strong-bg-hover);
   --tone-strong-bg-disabled: var(--primary-strong-bg-disabled);
   --tone-strong-fg: var(--primary-strong-fg);
-  --tone-strong-fg-disabled: var(--primary-strong-fg-disabled);
+  --tone-strong-fg-muted: var(--primary-strong-fg-muted);
 
   --tone-subtle-bg: var(--primary-subtle-bg);
   --tone-subtle-bg-hover: var(--primary-subtle-bg-hover);

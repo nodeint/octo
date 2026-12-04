@@ -14,7 +14,8 @@
   --lime-strong-bg-hover: var(--lime-10);
   --lime-strong-bg-disabled: color-mix(in oklab, var(--lime-9) 50%, transparent);
   --lime-strong-fg: var(--lime-contrast);
-  --lime-strong-fg-disabled: color-mix(in oklab, var(--lime-contrast) 50%, transparent);
+  --lime-strong-fg-subtle: color-mix(in oklab, var(--lime-contrast) 80%, transparent);
+  --lime-strong-fg-muted: color-mix(in oklab, var(--lime-contrast) 50%, transparent);
 
   --lime-subtle-bg: var(--lime-3);
   --lime-subtle-bg-hover: var(--lime-4);
@@ -38,11 +39,14 @@
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='lime-'] {
+  --tone-contrast: var(--lime-contrast);
+
   --tone-strong-bg: var(--lime-strong-bg);
   --tone-strong-bg-hover: var(--lime-strong-bg-hover);
   --tone-strong-bg-disabled: var(--lime-strong-bg-disabled);
   --tone-strong-fg: var(--lime-strong-fg);
-  --tone-strong-fg-disabled: var(--lime-strong-fg-disabled);
+  --tone-strong-fg-subtle: var(--lime-strong-fg-subtle);
+  --tone-strong-fg-muted: var(--lime-strong-fg-muted);
 
   --tone-subtle-bg: var(--lime-subtle-bg);
   --tone-subtle-bg-hover: var(--lime-subtle-bg-hover);
