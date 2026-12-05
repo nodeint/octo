@@ -53,9 +53,8 @@
   --slider-indicator-radius: var(--radius-round);
   --slider-thumb-radius: var(--radius-round);
 
-  /* Avatar: status badge size, and corner radii of the avatar, its status badge, and its count */
+  /* Avatar: status badge size, and how far an avatar in a group overlaps the previous one */
   --avatar-badge-size: 0.75rem;
-  --avatar-radius: var(--radius-round);
 
   /* Scrollbar: thickness, edge inset, and thumb radius */
   --scrollbar-size: 0.625rem;
