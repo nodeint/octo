@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogHeaderContent, AlertDialogHeaderMedia, AlertDialogTitle, AlertDialogTrigger } from '@workspace/ds/alert-dialog';
 import { Button } from '@workspace/ds/button';
+import { LinkButton } from '@workspace/ds/link-button';
 import { Stack } from '@workspace/ds/stack';
 import * as React from 'react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
@@ -120,7 +121,7 @@ export const Destructive: Story = {
           <AlertDialogHeaderContent>
             <AlertDialogTitle>Delete chat?</AlertDialogTitle>
             <AlertDialogDescription>
-              This will permanently delete this chat conversation. View <a href="#">Settings</a> to delete any
+              This will permanently delete this chat conversation. View <LinkButton href="#">Settings</LinkButton> to delete any
               memories saved during this chat.
             </AlertDialogDescription>
           </AlertDialogHeaderContent>
