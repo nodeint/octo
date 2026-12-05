@@ -6,6 +6,7 @@ export * from './components/bubble/Bubble';
 export * from './components/button/Button';
 export * from './components/card/Card';
 export * from './components/checkbox/Checkbox';
+export * from './components/collapsible/Collapsible';
 export * from './components/combobox/Combobox';
 export * from './components/dialog/Dialog';
 export * from './components/field/Field';

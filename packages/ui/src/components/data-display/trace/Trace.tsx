@@ -1,12 +1,8 @@
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@workspace/ds/collapsible';
 import { Icon } from '@workspace/ds/icon';
 import type * as React from 'react';
 
 import { cn } from '../../../lib/utils';
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from '../../layout/collapsible/Collapsible';
 
 type TraceStatus = 'running' | 'error' | 'pending'
 type TraceEmphasis = 'quiet' | 'strong'
@@ -106,6 +102,7 @@ function TraceCollapsible({
     <Collapsible
       data-slot="trace-collapsible"
       className={cn('trace-collapsible', className)}
+      gap="0"
       {...props}
     />
   );

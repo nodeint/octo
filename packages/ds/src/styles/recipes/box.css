@@ -389,7 +389,8 @@
 
 /*
  * bordered: the only way a box draws a border. It is a real border, so it takes layout space (box-sizing is border-box,
- * so the box keeps its size): `all` borders every edge, a side borders that one edge. A paint colors it with its border
+ * so the box keeps its size): `all` borders every edge, a side borders that one edge. `start` and `end` are the inline
+ * edges, so they swap in right-to-left; `left` and `right` stay where they are. A paint colors it with its border
  * color; unpainted, the color falls back to --base-border.
  */
 [data-box-bordered] {
@@ -418,6 +419,14 @@
 
   &[data-box-bordered='left'] {
     border-left-width: var(--box-border-width, var(--surface-border-width));
+  }
+
+  &[data-box-bordered='start'] {
+    border-inline-start-width: var(--box-border-width, var(--surface-border-width));
+  }
+
+  &[data-box-bordered='end'] {
+    border-inline-end-width: var(--box-border-width, var(--surface-border-width));
   }
 }
 

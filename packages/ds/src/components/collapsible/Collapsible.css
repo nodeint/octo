@@ -1,0 +1,62 @@
+/*
+ * Contract: .collapsible (a Stack), .collapsible-trigger, .collapsible-icon, .collapsible-content.
+ * The root is a Stack, so layout is the stack recipe's; this file styles the parts.
+ * The panel animates its height from Base UI's --collapsible-panel-height, with an opacity fade on the start and end
+ * styles. The trigger is headless: bare, it is a plain row; compose it with Button through `render` for a control.
+ * The icon turns by --collapsible-icon-open-rotate (180deg) while its trigger has data-panel-open.
+ */
+/* A bare trigger is a full-width row; one composed with Button (.action) keeps the action's own layout and states. */
+.collapsible-trigger:not(.action) {
+  display: flex;
+  align-items: center;
+  gap: var(--surface-space-sm);
+  cursor: pointer;
+
+  &:focus-visible {
+    box-shadow: var(--state-focus-shadow);
+    outline: var(--focus-width) solid transparent;
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.5;
+  }
+}
+
+.collapsible-icon {
+  transition-property: transform, rotate;
+  transition-duration: var(--motion-duration-fast);
+  transition-timing-function: var(--ease-standard);
+}
+
+.collapsible-trigger[data-panel-open] .collapsible-icon {
+  rotate: var(--collapsible-icon-open-rotate, 180deg);
+}
+
+/* Base UI sets --collapsible-panel-height while measuring; data-starting-style and data-ending-style drive enter and exit. */
+.collapsible-content {
+  overflow: hidden;
+  height: var(--collapsible-panel-height);
+  opacity: 1;
+  outline: none;
+  transition:
+    height var(--motion-duration-slow) var(--ease-standard),
+    width var(--motion-duration-normal) var(--ease-standard);
+}
+
+.collapsible-content[hidden]:not([hidden='until-found']) {
+  display: none;
+}
+
+.collapsible-content[data-starting-style],
+.collapsible-content[data-ending-style] {
+  height: 0;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collapsible-content,
+  .collapsible-icon {
+    transition: none;
+  }
+}

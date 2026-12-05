@@ -20,13 +20,14 @@
   --variant-bg-hover: var(--base-bg-hover);
   --variant-bg-active: var(--base-bg-active);
   --variant-bg-disabled: var(--base-bg-disabled);
-  
+
+  --variant-border: var(--base-border-subtle);
 }
 
 *,
 ::before,
 ::after {
-  border-color: var(--base-border);
+  border-color: var(--base-border-subtle);
   outline-color: color-mix(in oklab, var(--ring) 50%, transparent);
 }
 

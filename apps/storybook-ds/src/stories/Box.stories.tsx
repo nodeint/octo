@@ -59,7 +59,7 @@ const meta = {
     radiusTopEnd: { control: 'select', options: [undefined, ...RADII] , description: 'Rounds the top-end corner.' },
     radiusBottomStart: { control: 'select', options: [undefined, ...RADII] , description: 'Rounds the bottom-start corner.' },
     radiusBottomEnd: { control: 'select', options: [undefined, ...RADII] , description: 'Rounds the bottom-end corner.' },
-    bordered: { control: 'select', options: [undefined, true, 'top', 'right', 'bottom', 'left'] , description: 'Draws every edge, or one side.' },
+    bordered: { control: 'select', options: [undefined, true, 'top', 'right', 'bottom', 'left', 'start', 'end'] , description: 'Draws every edge, or one side. `start` and `end` follow the writing direction.' },
     borderWidth: { control: 'inline-radio', options: [undefined, '0', 'thin', 'thick'] , description: 'The border width; applies only to `bordered`.' },
     borderType: { control: 'inline-radio', options: [undefined, 'solid', 'dashed', 'dotted'] , description: 'The border line style; applies only to `bordered`.' },
     shadow: { control: 'inline-radio', options: [undefined, 'none', 'resting', 'raised', 'floating', 'overlay'] , description: 'The elevation role.' },
@@ -219,7 +219,7 @@ export const Borders: Story = {
     storyWidth: 'md',
     docs: {
       description: {
-        story: '`bordered` draws every edge or one side, `borderWidth` and `borderType` style it, and `outline` carries a border that `bordered={false}` removes.',
+        story: '`bordered` draws every edge or one side (`start` and `end` follow the writing direction), `borderWidth` and `borderType` style it, and `outline` carries a border that `bordered={false}` removes.',
       },
     },
   },
@@ -231,6 +231,8 @@ export const Borders: Story = {
       <Sample bordered="bottom" label='bordered="bottom"' />
       <Sample bordered="left" label='bordered="left"' />
       <Sample bordered="right" label='bordered="right"' />
+      <Sample bordered="start" label='bordered="start"' />
+      <Sample bordered="end" label='bordered="end"' />
       <Sample bordered borderWidth="thin" radius="md" label="thin" />
       <Sample bordered borderWidth="thick" radius="md" label="thick" />
       <Sample bordered borderType="solid" radius="md" label="solid" />
@@ -242,6 +244,29 @@ export const Borders: Story = {
       <Sample variant="outline" radius="md" label="outline: border from the preset" />
       <Sample tone="blue" emphasis="ghost" bordered radius="md" label="blue ghost bordered: paint border color" />
       <Sample variant="primary" bordered borderWidth="thick" radius="md" label="primary bordered thick" />
+    </Stack>
+  ),
+};
+
+export const InlineBorders: Story = {
+  parameters: {
+    storyWidth: 'md',
+    docs: {
+      description: {
+        story: 'In `dir="rtl"`, `start` and `end` swap sides with the writing direction, while `left` and `right` stay put.',
+      },
+    },
+  },
+  render: () => (
+    <Stack gap="lg">
+      {(['ltr', 'rtl'] as const).map((direction) => (
+        <Stack key={direction} dir={direction} gap="sm">
+          <Text variant="caption">{`dir="${direction}"`}</Text>
+          <Sample bordered="start" label='bordered="start"' />
+          <Sample bordered="end" label='bordered="end"' />
+          <Sample bordered="left" label='bordered="left"' />
+        </Stack>
+      ))}
     </Stack>
   ),
 };

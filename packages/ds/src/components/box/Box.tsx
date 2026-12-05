@@ -7,7 +7,8 @@ import { cn } from '../../lib/utils';
 
 /** A corner step; `0` squares the corner, including one that `radius` or a side would round. */
 type BoxRadius = 'xs' | 'sm' | 'md' | 'lg' | '0';
-type BoxBorderSide = 'top' | 'right' | 'bottom' | 'left';
+/** `top`, `right`, `bottom` and `left` are physical edges; `start` and `end` follow the writing direction. */
+type BoxBorderSide = 'top' | 'right' | 'bottom' | 'left' | 'start' | 'end';
 
 /** The border width step; `0` removes the border. */
 type BoxBorderWidth = '0' | 'thin' | 'thick';
