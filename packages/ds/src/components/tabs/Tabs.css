@@ -66,6 +66,29 @@
 .tabs[data-orientation='horizontal'] .tabs-list[data-variant='line'] {
   height: auto;
   padding-block-end: var(--surface-space-sm);
+}
+
+.tabs[data-orientation='vertical'] .tabs-list[data-variant='line'] {
+  --tabs-track-color: var(--base-border);
+}
+
+.tabs[data-orientation='vertical'] .tabs-list[data-variant='line'][data-track='false'] {
+  --tabs-track-color: transparent;
+}
+
+/* Vertical: the track is a border on the chosen side, kept (transparent) when off so the layout does not shift. */
+.tabs[data-orientation='vertical'] .tabs-list[data-variant='line'][data-line-side='end'] {
+  padding-inline-end: var(--surface-space-sm);
+  border-inline-end: var(--surface-border-width) solid var(--tabs-track-color);
+}
+
+.tabs[data-orientation='vertical'] .tabs-list[data-variant='line'][data-line-side='start'] {
+  padding-inline-start: var(--surface-space-sm);
+  border-inline-start: var(--surface-border-width) solid var(--tabs-track-color);
+}
+
+/* The track is drawn only when data-track is not "false"; the indicator stays either way. */
+.tabs[data-orientation='horizontal'] .tabs-list[data-variant='line']:not([data-track='false']) {
   box-shadow: inset 0 calc(var(--surface-border-width) * -1) 0 var(--base-border);
 }
 
@@ -107,14 +130,23 @@
 
 .tabs[data-orientation='horizontal'] .tabs-list[data-variant='line'] .tabs-indicator {
   top: auto;
-  bottom: 0;
+  /* Centered on the track: the track is one border width tall at the bottom edge. */
+  bottom: calc((var(--surface-border-width) - var(--tab-indicator-thickness)) / 2);
   height: var(--tab-indicator-thickness);
 }
 
 .tabs[data-orientation='vertical'] .tabs-list[data-variant='line'] .tabs-indicator {
   left: auto;
-  right: 0;
   width: var(--tab-indicator-thickness);
+}
+
+/* Centered on the track, which is a border just outside the padding box. */
+.tabs[data-orientation='vertical'] .tabs-list[data-variant='line'][data-line-side='end'] .tabs-indicator {
+  inset-inline: auto calc((var(--surface-border-width) + var(--tab-indicator-thickness)) / -2);
+}
+
+.tabs[data-orientation='vertical'] .tabs-list[data-variant='line'][data-line-side='start'] .tabs-indicator {
+  inset-inline: calc((var(--surface-border-width) + var(--tab-indicator-thickness)) / -2) auto;
 }
 
 .tabs-content {

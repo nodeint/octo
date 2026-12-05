@@ -128,6 +128,39 @@ export const Vertical: Story = {
   ),
 };
 
+export const LineVertical: Story = {
+  render: (args) => (
+    <Stack orientation="horizontal" gap="2xl" align="start">
+      {([
+        { track: true, lineSide: 'end' },
+        { track: true, lineSide: 'start' },
+        { track: false, lineSide: 'end' },
+        { track: false, lineSide: 'start' },
+      ] as const).map(({ track, lineSide }) => (
+        <Tabs key={`${track}-${lineSide}`} defaultValue="account" orientation="vertical" {...args}>
+          <TabsList variant="line" track={track} lineSide={lineSide}>
+            <TabsTrigger value="account">Account</TabsTrigger>
+            <TabsTrigger value="password">Password</TabsTrigger>
+            <TabsTrigger value="notifications">Notifications</TabsTrigger>
+          </TabsList>
+        </Tabs>
+      ))}
+    </Stack>
+  ),
+};
+
+export const LineWithoutTrack: Story = {
+  render: (args) => (
+    <Tabs defaultValue="overview" {...args}>
+      <TabsList variant="line" track={false}>
+        <TabsTrigger value="overview">Overview</TabsTrigger>
+        <TabsTrigger value="analytics">Analytics</TabsTrigger>
+        <TabsTrigger value="reports">Reports</TabsTrigger>
+      </TabsList>
+    </Tabs>
+  ),
+};
+
 export const Disabled: Story = {
   render: (args) => (
     <Stack orientation="horizontal" gap="2xl" align="start">

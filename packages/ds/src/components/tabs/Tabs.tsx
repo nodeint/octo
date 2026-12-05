@@ -4,6 +4,7 @@ import { createContext, use } from 'react';
 import { cn } from '../../lib/utils';
 
 type TabsListVariant = 'default' | 'line'
+type TabsLineSide = 'start' | 'end'
 type TabsListSize = 'sm' | 'md' | 'lg'
 type TabsTriggerSize = 'xs' | 'sm' | 'md'
 
@@ -32,17 +33,25 @@ function TabsList({
   className,
   variant = 'default',
   size = 'md',
+  track = true,
+  lineSide = 'end',
   children,
   ...props
 }: TabsPrimitive.List.Props & {
   variant?: TabsListVariant
   /** One step of the control scale; the triggers sit one step below it, inside the list's padding. Default `md`. */
   size?: TabsListSize
+  /** Whether the `line` variant draws its track, the line the indicator lies on. Ignored by `default`. Default `true`. */
+  track?: boolean
+  /** Which side of a vertical `line` list the line sits on, in the writing direction. Default `end`. */
+  lineSide?: TabsLineSide
 }): React.JSX.Element {
   return (
     <TabsPrimitive.List
       data-slot="tabs-list"
       data-variant={variant}
+      data-track={track}
+      data-line-side={lineSide}
       data-group-size={size}
       className={cn('group tabs-list', className)}
       {...props}
@@ -91,4 +100,4 @@ export {
   TabsList,
   TabsTrigger,
 };
-export type { TabsListSize, TabsListVariant };
+export type { TabsLineSide, TabsListSize, TabsListVariant };
