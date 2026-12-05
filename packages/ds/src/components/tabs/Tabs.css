@@ -1,6 +1,6 @@
 /*
- * Contract: .tabs[data-orientation], .tabs-list[data-variant], .tabs-trigger[data-active]; a scrollable list sits
- * in .tabs-list-frame with two .tabs-scroll-button.
+ * Contract: .tabs[data-orientation], .tabs-list[data-variant], .tabs-trigger[data-active]; a scrollable list is
+ * the viewport of a Scrollable (.tabs-list-frame), which owns the fade and the arrows.
  * The trigger is an .action (see styles/recipes/action.css); this file only lays out the list and
  * styles the Base UI indicator, which sits behind the triggers and follows the active one.
  *
@@ -169,14 +169,11 @@
   }
 
   /*
-   * scrollable: a frame (.tabs-list-frame, below) holds what must not fade, and this list inside it scrolls, faded
-   * at each end that still hides triggers (recipes/scroll.css). A scroll container clips the indicator at its edge,
-   * so a line list keeps the indicator inside it and the frame draws the track.
+   * scrollable: the list is the viewport of a Scrollable frame (.tabs-list-frame, below), which fades its ends and
+   * draws the arrows. A scroll container clips the indicator at its edge, so a line list keeps the indicator inside
+   * it and the frame draws the track; the frame also keeps the corner and the segmented fill.
    */
   &[data-scrollable='true'] {
-    flex: 1 1 auto;
-    min-width: 0;
-    min-height: 0;
     background-color: transparent;
 
     .tabs-trigger {
@@ -189,7 +186,7 @@
     bottom: 0;
   }
 
-  /* A tall list clips its content to its own corner, and a 9999px corner would cut the indicator; the frame keeps the corner. */
+  /* A tall list clips its content to its own corner, and a 9999px corner would cut the indicator. */
   .tabs[data-orientation='vertical'] &[data-scrollable='true'] {
     border-radius: 0;
   }
@@ -232,23 +229,15 @@
 }
 
 /*
- * Frame of a scrollable list (.scroll-frame, recipes/scroll.css): it keeps what must not fade (the segmented fill,
- * the corner, the line track, the arrows) while the list inside it scrolls and fades. The arrows lie over the
- * faded ends.
+ * Frame of a scrollable list: a Scrollable (components/scrollable) that keeps what must not fade (the segmented
+ * fill, the corner, the line track) while the list inside it scrolls and fades. Its size and arrows are Scrollable's;
+ * this sets the arrow step to the list's own scale and paints what is Tabs'.
  */
 .tabs-list-frame {
   --scroll-button-size: calc(var(--group-item-height) * 1.5);
   --scroll-button-inset: var(--surface-space-sm);
 
-  width: fit-content;
-  max-width: 100%;
   border-radius: var(--group-radius);
-
-  .tabs[data-orientation='vertical'] & {
-    flex-direction: column;
-    max-height: 100%;
-    min-height: 0;
-  }
 
   &[data-variant='default'] {
     background-color: var(--base-bg-secondary);
@@ -294,16 +283,10 @@
     }
 
     /* The list keeps room under the triggers for the track; the arrows center on the trigger row above it. */
-    .tabs[data-orientation='horizontal'] & .tabs-scroll-button {
+    .tabs[data-orientation='horizontal'] & .scrollable-button {
       padding-block-end: var(--surface-space-sm);
     }
   }
-}
-
-/* Arrow paint; placement, glyph size and the hidden state come from the recipe. */
-.tabs-scroll-button {
-  color: var(--base-fg);
-  cursor: pointer;
 }
 
 .tabs-content {

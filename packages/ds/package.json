@@ -38,6 +38,7 @@
     "./panel": "./src/components/panel/Panel.tsx",
     "./radio-group": "./src/components/radio-group/RadioGroup.tsx",
     "./scroll-area": "./src/components/scroll-area/ScrollArea.tsx",
+    "./scrollable": "./src/components/scrollable/Scrollable.tsx",
     "./select": "./src/components/select/Select.tsx",
     "./separator": "./src/components/separator/Separator.tsx",
     "./stack": "./src/components/stack/Stack.tsx",

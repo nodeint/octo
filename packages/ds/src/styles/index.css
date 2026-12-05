@@ -36,6 +36,7 @@
 /* Components */
 @import "./components.css" layer(components);
 @import "../components/scroll-area/ScrollArea.css" layer(components);
+@import "../components/scrollable/Scrollable.css" layer(components);
 @import "../components/select/Select.css" layer(components);
 @import "../components/input-group/InputGroup.css" layer(components);
 @import "../components/combobox/Combobox.css" layer(components);
