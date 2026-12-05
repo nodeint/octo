@@ -9,13 +9,13 @@
   justify-content: center;
   width: var(--radio-size);
   height: var(--radio-size);
-  border-radius: var(--radio-radius);
+  border-radius: var(--radius-round);
 }
 
 .radio-group-indicator {
   pointer-events: none;
   width: var(--radio-dot-size);
   height: var(--radio-dot-size);
-  border-radius: var(--radio-indicator-radius);
+  border-radius: var(--radius-round);
   background-color: currentColor;
 }

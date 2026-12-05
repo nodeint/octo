@@ -21,7 +21,7 @@
   border-width: var(--field-border-width);
   border-style: solid;
   border-color: var(--choice-control-border, var(--base-border));
-  background-color: var(--choice-control-surface);
+  background-color: var(--choice-control-surface, transparent);
   outline: none;
   transition-property: color, background-color, border-color, box-shadow;
   transition-duration: var(--default-transition-duration);

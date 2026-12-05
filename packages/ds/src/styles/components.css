@@ -38,14 +38,9 @@
   --switch-thumb-checked-background: var(--base-bg);
   --switch-thumb-unchecked-background: var(--base-bg);
 
-  /* Choice controls: the rest fill of the box, read by choice-control.css */
-  --choice-control-surface: transparent;
-
   /* Radio: the box and the dot inside a selected radio */
   --radio-size: 1rem;
   --radio-dot-size: calc(var(--radio-size) / 2); /* half the radio box, 8 */
-  --radio-radius: var(--radius-round);
-  --radio-indicator-radius: var(--radius-round);
 
   /* Checkbox: box size and corner radius */
   --checkbox-size: 1.25rem;
