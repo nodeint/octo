@@ -4,7 +4,7 @@ import { Tabs as TabsPrimitive } from '@base-ui/react/tabs';
 import { createContext, use } from 'react';
 
 import { cn } from '../../lib/utils';
-import { Scrollable, type ScrollableViewportProps } from '../scrollable/Scrollable';
+import { Scrollable, ScrollableArrow, ScrollableViewport } from '../scrollable/Scrollable';
 
 type TabsListVariant = 'default' | 'line' | 'pill'
 type TabsLineSide = 'start' | 'end'
@@ -68,10 +68,9 @@ function TabsList({
 }): React.JSX.Element {
   const orientation = use(TabsOrientationContext);
 
-  const renderList = (viewport?: ScrollableViewportProps): React.JSX.Element => (
+  const renderList = (listProps: React.ComponentProps<'div'>): React.JSX.Element => (
     <TabsPrimitive.List
-      {...viewport}
-      ref={viewport ? viewport.ref : ref}
+      {...listProps}
       data-slot="tabs-list"
       data-variant={variant}
       data-track={track}
@@ -79,7 +78,7 @@ function TabsList({
       data-full-width={fullWidth}
       data-scrollable={scrollable}
       data-group-size={size}
-      className={cn('group tabs-list', viewport?.className, className)}
+      className={cn('group tabs-list', listProps.className, className)}
       {...props}
     >
       <TabsListSizeContext value={TRIGGER_SIZE[size]}>
@@ -90,13 +89,12 @@ function TabsList({
   );
 
   if (!scrollable) {
-    return renderList();
+    return renderList({ ref });
   }
 
   return (
     <Scrollable
       orientation={orientation}
-      viewportRef={ref}
       revealAttribute="aria-selected"
       data-slot="tabs-list-frame"
       data-variant={variant}
@@ -105,7 +103,9 @@ function TabsList({
       data-group-size={size}
       className="group tabs-list-frame"
     >
-      {renderList}
+      <ScrollableArrow edge="start" />
+      <ScrollableViewport ref={ref} render={renderList} />
+      <ScrollableArrow edge="end" />
     </Scrollable>
   );
 }

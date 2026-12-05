@@ -32,17 +32,20 @@
   --group-action-fg-hover: var(--base-fg);
   --group-action-fg-active: var(--base-fg);
 
+  /* Room added around the list for the triggers' focus halo; only a scrollable list needs it (below). */
+  --tabs-halo: 0px;
+
   position: relative;
   isolation: isolate;
   display: inline-flex;
   align-items: center;
   width: fit-content;
-  padding: var(--group-px);
+  padding: calc(var(--group-px) + var(--tabs-halo));
   gap: var(--group-px);
   border-radius: var(--group-radius);
 
   .tabs[data-orientation='horizontal'] & {
-    height: var(--group-height);
+    height: calc(var(--group-height) + 2 * var(--tabs-halo));
   }
 
   .tabs[data-orientation='vertical'] & {
@@ -70,7 +73,7 @@
     --group-action-radius: 9999px;
     --group-action-bg-active: transparent;
 
-    padding: 0;
+    padding: var(--tabs-halo);
     border-radius: 9999px;
 
     .tabs[data-orientation='horizontal'] & {
@@ -83,7 +86,15 @@
       &:hover,
       &:active {
         background-color: transparent;
-        border-color: transparent;
+      }
+
+      /* The focus border stays: it is the ring's inner edge, drawn by the action recipe. */
+      &:not(:focus-visible) {
+        &,
+        &:hover,
+        &:active {
+          border-color: transparent;
+        }
       }
     }
 
@@ -99,7 +110,7 @@
    * The track is drawn only when data-track is not "false"; the indicator stays either way.
    */
   &[data-variant='line'] {
-    padding: 0;
+    padding: var(--tabs-halo);
     border-radius: 0;
 
     .tabs-indicator {
@@ -109,7 +120,7 @@
     /* Horizontal: the track is an inset shadow along the bottom edge, drawn by the frame when the list scrolls. */
     .tabs[data-orientation='horizontal'] & {
       height: auto;
-      padding-block-end: var(--surface-space-sm);
+      padding-block-end: calc(var(--surface-space-sm) + var(--tabs-halo));
 
       &:not([data-track='false'], [data-scrollable='true']) {
         box-shadow: inset 0 calc(var(--surface-border-width) * -1) 0 var(--base-border);
@@ -138,7 +149,7 @@
 
       /* The indicator is centered on the track, which is a border just outside the padding box. */
       &[data-line-side='end'] {
-        padding-inline-end: var(--surface-space-sm);
+        padding-inline-end: calc(var(--surface-space-sm) + var(--tabs-halo));
         border-inline-end: var(--surface-border-width) solid var(--tabs-track-color);
 
         .tabs-indicator {
@@ -147,7 +158,7 @@
       }
 
       &[data-line-side='start'] {
-        padding-inline-start: var(--surface-space-sm);
+        padding-inline-start: calc(var(--surface-space-sm) + var(--tabs-halo));
         border-inline-start: var(--surface-border-width) solid var(--tabs-track-color);
 
         .tabs-indicator {
@@ -176,14 +187,24 @@
   &[data-scrollable='true'] {
     background-color: transparent;
 
+    /*
+     * A scroll container clips at its padding edge, which would cut the focus halo a trigger draws outside itself.
+     * Every variant adds --tabs-halo to its own padding so the halo has room, and a negative margin of the same
+     * width keeps the list's footprint and the triggers' position as they were.
+     */
+    --tabs-halo: var(--focus-width);
+
+    margin: calc(-1 * var(--tabs-halo));
+
     .tabs-trigger {
       flex-shrink: 0;
       white-space: nowrap;
     }
   }
 
+  /* The indicator lies on the list's edge as it was before the halo room, so it moves in by that room. */
   .tabs[data-orientation='horizontal'] &[data-scrollable='true'][data-variant='line'] .tabs-indicator {
-    bottom: 0;
+    bottom: var(--tabs-halo);
   }
 
   /* A tall list clips its content to its own corner, and a 9999px corner would cut the indicator. */
@@ -196,11 +217,11 @@
     border-inline-width: 0;
 
     &[data-line-side='end'] .tabs-indicator {
-      inset-inline: auto 0;
+      inset-inline: auto var(--tabs-halo);
     }
 
     &[data-line-side='start'] .tabs-indicator {
-      inset-inline: 0 auto;
+      inset-inline: var(--tabs-halo) auto;
     }
   }
 }
