@@ -1,5 +1,7 @@
 /* Box follows the control ladder by size: sm is control-sm, default is control-md, lg is control-lg. */
 .avatar {
+  --avatar-ring: 0 0 0 calc(var(--surface-border-width) * 2) var(--base-bg); /* the gap that cuts a badge or an overlapping avatar out of its neighbor */
+
   position: relative;
   display: flex;
   flex-shrink: 0;
@@ -15,7 +17,7 @@
   inset: 0;
   border: var(--surface-border-width) solid var(--base-border);
   border-radius: var(--avatar-radius);
-  mix-blend-mode: var(--avatar-blend-mode);
+  mix-blend-mode: darken;
 }
 
 .avatar[data-size='sm'] {
@@ -64,7 +66,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--avatar-badge-radius);
+  border-radius: var(--radius-round);
   background-color: var(--primary-strong-bg);
   color: var(--primary-strong-fg);
   box-shadow: var(--avatar-ring);
@@ -72,24 +74,22 @@
 }
 
 .avatar[data-size='sm'] .avatar-badge {
-  width: var(--control-gap-md);
-  height: var(--control-gap-md);
+  width: calc(var(--avatar-badge-size) * 0.75);
+  height: calc(var(--avatar-badge-size) * 0.75);
 }
 
 .avatar[data-size='sm'] .avatar-badge > svg {
   display: none;
 }
 
-.avatar[data-size='md'] .avatar-badge,
-.avatar[data-size='lg'] .avatar-badge {
+.avatar[data-size='md'] .avatar-badge{
   width: var(--avatar-badge-size);
   height: var(--avatar-badge-size);
 }
 
-.avatar[data-size='md'] .avatar-badge > svg,
-.avatar[data-size='lg'] .avatar-badge > svg {
-  width: var(--control-gap-md);
-  height: var(--control-gap-md);
+.avatar[data-size='lg'] .avatar-badge {
+  width: calc(var(--avatar-badge-size) * 1.25);
+  height: calc(var(--avatar-badge-size) * 1.25);
 }
 
 .avatar-group {
@@ -112,7 +112,7 @@
   justify-content: center;
   width: var(--control-height-md);
   height: var(--control-height-md);
-  border-radius: var(--avatar-count-radius);
+  border-radius: var(--radius-round);
   background-color: var(--base-bg-secondary);
   font-size: var(--role-description-size);
   line-height: var(--role-description-leading);

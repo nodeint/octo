@@ -1,5 +1,4 @@
 export * from './components/data-display/attachment/Attachment';
-export * from './components/data-display/avatar/Avatar';
 export * from './components/data-display/badge/Badge';
 export * from './components/data-display/bubble/Bubble';
 export * from './components/data-display/empty/Empty';
@@ -33,6 +32,8 @@ export { useListNavigation } from './hooks/use-list-navigation';
 export { cn, isColorName } from './lib/utils';
 export type { AlertDialogActionProps, AlertDialogCancelProps, AlertDialogContentProps, AlertDialogSize } from '@workspace/ds/alert-dialog';
 export { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogHeaderContent, AlertDialogHeaderMedia, AlertDialogOverlay, AlertDialogPortal, AlertDialogTitle, AlertDialogTrigger } from '@workspace/ds/alert-dialog';
+export type { AvatarProps, AvatarSize } from '@workspace/ds/avatar';
+export { Avatar, AvatarBadge, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from '@workspace/ds/avatar';
 export type { BannerActionProps, BannerContentProps, BannerDescriptionProps, BannerMediaProps, BannerProps, BannerTitleProps, BannerVariant } from '@workspace/ds/banner';
 export { Banner, BannerAction, BannerContent, BannerDescription, BannerMedia, BannerTitle } from '@workspace/ds/banner';
 export type { BoxBleed, BoxBordered, BoxBorderSide, BoxBorderType, BoxBorderWidth, BoxGap, BoxPadding, BoxPaddingSide, BoxPaint, BoxProps, BoxRadius, BoxShadow } from '@workspace/ds/box';

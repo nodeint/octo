@@ -1,4 +1,5 @@
 export * from './components/alert-dialog/AlertDialog';
+export * from './components/avatar/Avatar';
 export * from './components/banner/Banner';
 export * from './components/box/Box';
 export * from './components/button/Button';

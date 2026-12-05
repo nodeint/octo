@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Move `Avatar` (with `AvatarImage`, `AvatarFallback`, `AvatarBadge`, `AvatarGroup`, `AvatarGroupCount` and `AvatarSize`)
+  into the design system; all are still exported from `@workspace/ui`. Its stylesheet is imported by
+  `@workspace/ds/styles.css`, so `ui` no longer imports it. The story moves to `storybook-ds` as `Components/Avatar`;
+  the `Dropdown` story is dropped because `ds` has no menu.
 - `Header` renders a `Box`, so it takes the `Box` props (padding, border, paint, and so on).
 - `Media` renders a `Box` and takes `bordered` (off by default), so `variant="outline"` no longer draws a border
   on its own.

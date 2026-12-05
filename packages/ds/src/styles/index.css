@@ -52,6 +52,7 @@
 @import "../components/textarea/Textarea.css" layer(components);
 @import "../components/icon/Icon.css" layer(components);
 @import "../components/table/Table.css" layer(components);
+@import "../components/avatar/Avatar.css" layer(components);
 
 /* Appearance */
 @import "./appearance/index.css" layer(appearance);

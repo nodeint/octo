@@ -16,8 +16,7 @@
  * The rest keep their own value: no step matches, or reading one would tie the part to the wrong scale.
  * Primer defines no size for these parts (only colors).
  * Each part also owns its corner radius (--<part>-radius): a value of its own, or --radius-round (exact semicircle
- * ends). A part's shadow and edge (--switch-thumb-shadow, --avatar-ring, --bubble-edge) are tokens too, so an
- * appearance reshapes them without touching the component.
+ * ends). 
  */
 
 :root {
@@ -62,10 +61,6 @@
   /* Avatar: status badge size, and corner radii of the avatar, its status badge, and its count */
   --avatar-badge-size: 0.75rem;
   --avatar-radius: var(--radius-round);
-  --avatar-badge-radius: var(--radius-round);
-  --avatar-count-radius: var(--radius-round);
-  --avatar-blend-mode: darken;
-  --avatar-ring: 0 0 0 calc(var(--surface-border-width) * 2) var(--base-bg); /* the gap that cuts a badge or an overlapping avatar out of its neighbor */
 
   /* Scrollbar: thickness, edge inset, and thumb radius */
   --scrollbar-size: 0.625rem;
@@ -107,9 +102,9 @@
 
   /* Field: the paint of a text field (input, textarea, select and combobox trigger); read by field-control.css */
   --field-bg: var(--base-bg);
-  --field-bg-hover: var(--card);
-  --field-bg-focus: var(--card);
-  --field-bg-disabled: var(--base-bg-disabled);
+  --field-bg-hover: transparent;
+  --field-bg-focus: transparent;
+  --field-bg-disabled: transparent;
   --field-fg: currentcolor;
   --field-fg-hover: currentcolor;
   --field-fg-disabled: var(--variant-fg-muted);
@@ -133,10 +128,6 @@
 
   /* Choice controls */
   --choice-control-surface: var(--base-bg-secondary);
-
-  /* Field */
-  --field-bg-hover: var(--base-bg-hover);
-  --field-bg-focus: var(--base-bg-active);
 
   /* Avatar */
   --avatar-blend-mode: lighten;
