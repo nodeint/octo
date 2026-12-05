@@ -31,9 +31,9 @@
   border-radius: var(--group-field-radius, var(--field-radius));
   border-style: solid;
   border-width: var(--group-field-border-width, var(--field-border-width));
-  border-color: var(--group-field-border, var(--field-border));
+  border-color: var(--group-field-border, var(--base-border));
   background-color: var(--group-field-bg, var(--field-bg));
-  color: var(--group-field-fg, var(--field-fg));
+  color: var(--group-field-fg, currentcolor);
   font-size: var(--role-field-size);
   line-height: var(--role-field-leading);
   letter-spacing: var(--role-field-tracking);
@@ -51,11 +51,11 @@
     user-select: none;
 
     &[data-placeholder] {
-      color: var(--field-fg-placeholder);
+      color: var(--placeholder);
     }
 
     &:hover {
-      color: var(--group-field-fg-hover, var(--field-fg-hover));
+      color: var(--group-field-fg-hover, currentcolor);
     }
 
     & svg {
@@ -87,29 +87,29 @@
   }
 
   &::placeholder {
-    color: var(--field-fg-placeholder);
+    color: var(--placeholder);
   }
 
   /* Focus: focus border plus a soft halo, matching invalid. The transparent outline still shows in forced-colors mode. */
   &:focus-visible {
-    border-color: var(--field-border-focus);
-    box-shadow: var(--group-field-shadow-focus, var(--field-shadow-focus));
+    border-color: var(--state-focus-border);
+    box-shadow: var(--group-field-shadow-focus, var(--state-focus-shadow));
     outline: var(--focus-width) solid transparent;
   }
 
   /* After the focus rule on purpose: invalid paint wins while focused, so there is one ring. */
   &[aria-invalid='true'] {
-    border-color: var(--field-border-invalid);
-    box-shadow: var(--group-field-shadow-invalid, var(--field-shadow-invalid));
-    caret-color: var(--field-border-invalid);
+    border-color: var(--state-invalid-border);
+    box-shadow: var(--group-field-shadow-invalid, var(--state-invalid-shadow));
+    caret-color: var(--state-invalid-border);
   }
 
   &:disabled,
   &[data-disabled] {
     background-color: var(--group-field-bg-disabled, var(--field-bg-disabled));
     pointer-events: none;
-    border-color: var(--group-field-border-disabled, var(--field-border-disabled));
-    color: var(--field-fg-disabled);
+    border-color: var(--group-field-border-disabled, var(--base-border-muted));
+    color: var(--variant-fg-muted);
   }
 
   /*
@@ -123,12 +123,12 @@
     padding-inline: var(--group-field-padding-inline-start, calc(var(--group-field-px, var(--field-inset)) - var(--field-border-width)))
       var(--group-field-padding-inline-end, var(--file-inset));
     line-height: calc(var(--group-field-height, var(--field-height)) - (var(--field-border-width) + var(--file-inset)) * 2);
-    color: var(--field-fg-placeholder);
+    color: var(--placeholder);
     cursor: pointer;
 
     /* A chosen file name reads as a value, not as a placeholder. */
     &[data-has-value]:not(:disabled) {
-      color: var(--field-fg);
+      color: currentcolor;
     }
 
     &:disabled {

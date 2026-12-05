@@ -104,17 +104,7 @@
   --field-bg: var(--base-bg);
   --field-bg-hover: transparent;
   --field-bg-focus: transparent;
-  --field-bg-disabled: transparent;
-  --field-fg: currentcolor;
-  --field-fg-hover: currentcolor;
-  --field-fg-disabled: var(--variant-fg-muted);
-  --field-fg-placeholder: var(--placeholder);
-  --field-border: var(--base-border);
-  --field-border-disabled: var(--base-border-muted);
-  --field-border-focus: var(--state-focus-border);
-  --field-border-invalid: var(--state-invalid-border);
-  --field-shadow-focus: var(--state-focus-shadow);
-  --field-shadow-invalid: var(--state-invalid-shadow);
+  --field-bg-disabled: var(--base-bg-disabled);
 }
 
 .dark {

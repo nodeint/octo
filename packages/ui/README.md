@@ -210,7 +210,7 @@ An exception applies only while a migration is in progress. A new exception need
   To add a color, copy a tone file, rename the blocks, and import it in `styles/index.css`.
   `Banner` is not an action: it sets `data-paint` to `{variant}-surface`, a static callout.
   Text fields (`field-control`) set no `data-paint`: they paint from the `--field-*` tokens in `styles/components.css`
-  (`--field-bg`, `--field-border`, and so on) beside the size slots. `--group-field-*` still overrides paint inside a group.
+  (`--field-bg`, `--field-bg-hover`, and so on) beside the size slots. `--group-field-*` still overrides paint inside a group.
   Recipes and components read `--variant-*` and never name a tone.
   `Button` and its forwarders keep `variant` as a preset for one approved pair; a caller passes `variant`,
   or `tone` with `emphasis`, never both. Only the five mapped pairs are exposed (`ds/src/lib/paint.ts`).

@@ -96,10 +96,6 @@
   letter-spacing: var(--role-field-tracking);
   font-weight: var(--role-field-weight);
   outline: none;
-
-  &::placeholder {
-    color: var(--field-fg-placeholder);
-  }
 }
 
 /* A clear or trigger button inside a combobox input row keeps its own hover; no pressed fill. */

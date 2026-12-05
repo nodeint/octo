@@ -172,14 +172,14 @@
 .group {
   /* The same condition as the field's own ring (field-control.css), so a field inside a group and a bare field ring alike. */
   &:has(> :focus-visible):not([data-group-variant='ghost']) {
-    --group-focus-border: var(--field-border-focus);
-    --group-focus-shadow: var(--field-shadow-focus);
+    --group-focus-border: var(--state-focus-border);
+    --group-focus-shadow: var(--state-focus-shadow);
     /* Transparent, but forced-colors mode still draws it. */
     --group-focus-outline: var(--focus-width) solid transparent;
   }
 
   &:has([aria-invalid='true']) {
-    --group-invalid-border: var(--field-border-invalid);
-    --group-invalid-shadow: var(--field-shadow-invalid);
+    --group-invalid-border: var(--state-invalid-border);
+    --group-invalid-shadow: var(--state-invalid-shadow);
   }
 }
