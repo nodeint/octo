@@ -43,8 +43,8 @@
   --sand-bg-page: var(--sand-1);
   --sand-bg-elevate: var(--sand-3);
   --sand-bg-secondary: var(--sand-5);
-  --sand-bg-hover: var(--sand-4);
-  --sand-bg-active: var(--sand-5);
+  --sand-bg-hover: var(--sand-6);
+  --sand-bg-active: var(--sand-7);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */

@@ -5,7 +5,7 @@
  */
 [data-paint*='-'] {
   --variant-border-color: var(--tone-border);
-  --variant-border-color-hover: var(--tone-border-subtle);
+  --variant-border-color-hover: var(--tone-border);
   --variant-border-color-disabled: var(--tone-border-muted);
 
   --variant-fg: var(--tone-fg);

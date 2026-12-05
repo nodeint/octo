@@ -43,8 +43,8 @@
   --olive-bg-page: var(--olive-1);
   --olive-bg-elevate: var(--olive-3);
   --olive-bg-secondary: var(--olive-5);
-  --olive-bg-hover: var(--olive-4);
-  --olive-bg-active: var(--olive-5);
+  --olive-bg-hover: var(--olive-6);
+  --olive-bg-active: var(--olive-7);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */

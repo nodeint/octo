@@ -29,30 +29,17 @@
 }
 
 .select-scroll-button {
-  /* Base UI sets position: absolute inline. Pin both edges: 100% width starts at the content box, past the popup padding. */
-  z-index: var(--z-raised);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  inset-inline: 0;
+  /* Placement and glyph size come from recipes/scroll.css; Base UI sets position: absolute inline. */
   background-color: var(--popover);
   cursor: default;
 
-  & svg {
-    flex-shrink: 0;
-    width: var(--icon-md);
-    height: var(--icon-md);
+  &[data-edge='top'] {
+    border-start-start-radius: inherit;
+    border-start-end-radius: inherit;
   }
-}
 
-.select-scroll-up-button {
-  top: 0;
-  border-start-start-radius: inherit;
-  border-start-end-radius: inherit;
-}
-
-.select-scroll-down-button {
-  bottom: 0;
-  border-end-start-radius: inherit;
-  border-end-end-radius: inherit;
+  &[data-edge='bottom'] {
+    border-end-start-radius: inherit;
+    border-end-end-radius: inherit;
+  }
 }

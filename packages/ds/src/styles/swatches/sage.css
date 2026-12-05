@@ -43,8 +43,8 @@
   --sage-bg-page: var(--sage-1);
   --sage-bg-elevate: var(--sage-3);
   --sage-bg-secondary: var(--sage-5);
-  --sage-bg-hover: var(--sage-4);
-  --sage-bg-active: var(--sage-5);
+  --sage-bg-hover: var(--sage-6);
+  --sage-bg-active: var(--sage-7);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */

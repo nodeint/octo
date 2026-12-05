@@ -214,6 +214,23 @@ export const Scrollable: Story = {
   ),
 };
 
+export const ScrollableVertical: Story = {
+  parameters: { docs: { description: { story: 'A vertical `scrollable` list scrolls inside a `Tabs` with a fixed height, with arrows at the hidden ends.' } } },
+  render: (args) => (
+    <Stack orientation="horizontal" gap="2xl" align="start">
+      {(['default', 'line', 'pill'] as const).map((variant) => (
+        <Tabs key={variant} defaultValue="t1" orientation="vertical" style={{ height: 160 }} {...args}>
+          <TabsList variant={variant} scrollable>
+            {Array.from({ length: 8 }, (_, i) => (
+              <TabsTrigger key={i} value={`t${i + 1}`}>{`Section ${i + 1}`}</TabsTrigger>
+            ))}
+          </TabsList>
+        </Tabs>
+      ))}
+    </Stack>
+  ),
+};
+
 export const Disabled: Story = {
   render: (args) => (
     <Stack orientation="horizontal" gap="2xl" align="start">

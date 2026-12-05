@@ -43,8 +43,8 @@
   --mauve-bg-page: var(--mauve-1);
   --mauve-bg-elevate: var(--mauve-3);
   --mauve-bg-secondary: var(--mauve-5);
-  --mauve-bg-hover: var(--mauve-4);
-  --mauve-bg-active: var(--mauve-5);
+  --mauve-bg-hover: var(--mauve-6);
+  --mauve-bg-active: var(--mauve-7);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */

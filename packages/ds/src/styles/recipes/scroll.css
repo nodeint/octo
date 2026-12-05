@@ -1,0 +1,137 @@
+/*
+ * Scroll recipe: what a scrolling surface shares, whatever it scrolls: the faded ends, and the arrow buttons that
+ * sit over them. Select scrolls its popup, Tabs scrolls its list; neither names the other.
+ *
+ * DOM contract:
+ * - frame        .scroll-frame: the positioned box that holds the container and its buttons. It sets
+ *                --scroll-button-size, the length of a faded end and of a button along the scroll axis.
+ * - container    .scroll-fade[data-scroll-axis=x|y] with data-overflow-start / data-overflow-end while triggers or
+ *                rows are still hidden at that end. It hides the scrollbar and fades each hidden end with a mask,
+ *                so it needs no knowledge of the background behind it.
+ * - button       .scroll-button[data-edge=start|end|top|bottom]. start/end sit on the inline axis and are mirrored
+ *                in right-to-left; top/bottom sit on the block axis. data-hidden turns a button off but keeps its
+ *                place, for a button that is always rendered.
+ *
+ * Tokens a component may set on the frame:
+ *   --scroll-button-size   along the axis; leave unset for a button that sizes itself (Select)
+ *   --scroll-button-icon   glyph size, default --icon-md
+ *   --scroll-button-inset  gap between a button's glyph and the edge it sits on, default 0
+ * A component adds its own paint (fill, color, cursor, corner) to the button; the recipe only places it.
+ */
+.scroll-frame {
+  position: relative;
+  display: flex;
+}
+
+.scroll-fade {
+  --scroll-fade-start: 0px;
+  --scroll-fade-end: 0px;
+  --scroll-fade-direction: to right;
+
+  scrollbar-width: none;
+  mask-image: linear-gradient(
+    var(--scroll-fade-direction),
+    transparent calc(var(--scroll-fade-start) * 0.4),
+    #000 var(--scroll-fade-start),
+    #000 calc(100% - var(--scroll-fade-end)),
+    transparent calc(100% - var(--scroll-fade-end) * 0.4)
+  );
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* A revealed item stops clear of the fade and the button, not under them. */
+  &[data-scroll-axis='x'] {
+    overflow-x: auto;
+    scroll-padding-inline: var(--scroll-button-size, 0px);
+
+    &:dir(rtl) {
+      --scroll-fade-direction: to left;
+    }
+  }
+
+  &[data-scroll-axis='y'] {
+    --scroll-fade-direction: to bottom;
+
+    overflow-y: auto;
+    scroll-padding-block: var(--scroll-button-size, 0px);
+  }
+
+  &[data-overflow-start] {
+    --scroll-fade-start: var(--scroll-button-size, 0px);
+  }
+
+  &[data-overflow-end] {
+    --scroll-fade-end: var(--scroll-button-size, 0px);
+  }
+}
+
+.scroll-button {
+  position: absolute;
+  z-index: var(--z-raised);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  transition: opacity var(--default-transition-duration) var(--default-transition-timing-function);
+
+  & svg {
+    flex-shrink: 0;
+    width: var(--scroll-button-icon, var(--icon-md));
+    height: var(--scroll-button-icon, var(--icon-md));
+  }
+
+  &[data-hidden] {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Inline axis: a column the height of the frame, with the glyph toward its edge. */
+  &[data-edge='start'],
+  &[data-edge='end'] {
+    inset-block: 0;
+    width: var(--scroll-button-size, auto);
+  }
+
+  &[data-edge='start'] {
+    inset-inline-start: 0;
+    justify-content: flex-start;
+    padding-inline-start: var(--scroll-button-inset, 0px);
+  }
+
+  &[data-edge='end'] {
+    inset-inline-end: 0;
+    justify-content: flex-end;
+    padding-inline-end: var(--scroll-button-inset, 0px);
+  }
+
+  /* Block axis: a row the width of the frame. */
+  &[data-edge='top'],
+  &[data-edge='bottom'] {
+    inset-inline: 0;
+    height: var(--scroll-button-size, auto);
+  }
+
+  /* The glyph sits toward its edge, as the inline buttons do, so it never lies over the last visible item. */
+  &[data-edge='top'] {
+    top: 0;
+    align-items: flex-start;
+    padding-block-start: var(--scroll-button-inset, 0px);
+  }
+
+  &[data-edge='bottom'] {
+    bottom: 0;
+    align-items: flex-end;
+    padding-block-end: var(--scroll-button-inset, 0px);
+  }
+
+  /* Glyphs that point along the inline axis mirror with the direction. */
+  &[data-edge='start']:dir(rtl) svg,
+  &[data-edge='end']:dir(rtl) svg {
+    scale: -1 1;
+  }
+}
