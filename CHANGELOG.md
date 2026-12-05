@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- Round the items inside a group concentrically: `--group-item-radius` is now the group's corner minus its padding
+  (never below zero) instead of a fixed step, so the curves of a group and the items it holds stay evenly spaced.
+  It applies to `InputGroup`, `Toolbar` and `TabsList`.
+- Move `Tabs` (with `TabsList`, `TabsTrigger`, `TabsContent`, `TabsListSize` and `TabsListVariant`) into the design
+  system; all are still exported from `@workspace/ui`. Its stylesheet is imported by `@workspace/ds/styles.css`, so `ui`
+  no longer imports it. The story moves to `storybook-ds` as `Components/Tabs`. `TabsTrigger` now uses the `action`
+  recipe (`base-ghost` paint), `TabsList` takes `size` (`sm`, `md` or `lg`, default `md`) like the groups do, and the
+  selected tab is drawn by the Base UI `Tabs.Indicator` instead of a pseudo-element. The `--tab-indicator-offset`,
+  `--tab-trigger-shrink` and every `--tab-active-*` and `--tab-line-*` token are removed; the pill behind the active
+  tab uses `--base-bg-elevate`.
 - Move `Bubble` (with `BubbleContent`, `BubbleGroup`, `BubbleAlign`, `BubbleContentProps` and `BubbleProps`) into the design
   system; all are still exported from `@workspace/ui`. Its stylesheet is imported by `@workspace/ds/styles.css`, so
   `ui` no longer imports it. The story moves to `storybook-ds` as `Components/Bubble`; the `Show More / Collapsible`

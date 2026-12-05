@@ -15,10 +15,6 @@
   gap: var(--surface-space-md);
   padding: var(--surface-space-sm) var(--menu-row-px, var(--surface-space-md));
   border-radius: var(--menu-row-radius, var(--surface-radius-sm));
-  font-size: var(--role-body-size);
-  line-height: var(--role-body-leading);
-  letter-spacing: var(--role-body-tracking);
-  font-weight: var(--role-body-weight);
   cursor: default;
   outline: none;
   user-select: none;

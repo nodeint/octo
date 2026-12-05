@@ -20,10 +20,6 @@
 .panel {
   --panel-gap: var(--surface-space-lg);
 
-  font-size: var(--role-body-size);
-  line-height: var(--role-body-leading);
-  letter-spacing: var(--role-body-tracking);
-  font-weight: var(--role-body-weight);
   overflow: hidden;
 
   &[data-panel-transition] {

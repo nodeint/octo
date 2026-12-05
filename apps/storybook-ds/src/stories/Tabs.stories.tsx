@@ -1,19 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardHeaderContent,
-  CardTitle,
-  Icon,
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from '@workspace/ui';
-
-import { storyWidthDecorator } from '../story-width';
+import { Card, CardContent, CardDescription, CardHeader, CardHeaderContent, CardTitle } from '@workspace/ds/card';
+import { Icon } from '@workspace/ds/icon';
+import { Stack } from '@workspace/ds/stack';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@workspace/ds/tabs';
 
 /*
  * Deviations from https://ui.shadcn.com/docs/components/base/tabs:
@@ -23,10 +12,9 @@ import { storyWidthDecorator } from '../story-width';
  */
 
 const meta = {
-  title: 'Navigation/Tabs',
+  title: 'Components/Tabs',
   component: Tabs,
   tags: ['autodocs'],
-  decorators: [storyWidthDecorator],
   parameters: { storyWidth: 'lg' },
 } satisfies Meta<typeof Tabs>;
 
@@ -92,57 +80,89 @@ export const Demo: Story = {
   ),
 };
 
+export const Sizes: Story = {
+  render: (args) => (
+    <Stack gap="lg">
+      {(['sm', 'md', 'lg'] as const).map((size) => (
+        <Tabs key={size} defaultValue="overview" {...args}>
+          <TabsList size={size}>
+            <TabsTrigger value="overview">Overview</TabsTrigger>
+            <TabsTrigger value="analytics">Analytics</TabsTrigger>
+            <TabsTrigger value="reports">Reports</TabsTrigger>
+          </TabsList>
+        </Tabs>
+      ))}
+    </Stack>
+  ),
+};
+
 export const Line: Story = {
   render: (args) => (
-    <Tabs defaultValue="overview" {...args}>
-      <TabsList variant="line">
-        <TabsTrigger value="overview">Overview</TabsTrigger>
-        <TabsTrigger value="analytics">Analytics</TabsTrigger>
-        <TabsTrigger value="reports">Reports</TabsTrigger>
-      </TabsList>
-    </Tabs>
+    <Stack gap="lg">
+      {(['sm', 'md', 'lg'] as const).map((size) => (
+        <Tabs key={size} defaultValue="overview" {...args}>
+          <TabsList variant="line" size={size}>
+            <TabsTrigger value="overview">Overview</TabsTrigger>
+            <TabsTrigger value="analytics">Analytics</TabsTrigger>
+            <TabsTrigger value="reports">Reports</TabsTrigger>
+          </TabsList>
+        </Tabs>
+      ))}
+    </Stack>
   ),
 };
 
 export const Vertical: Story = {
   render: (args) => (
-    <Tabs defaultValue="account" orientation="vertical" {...args}>
-      <TabsList>
-        <TabsTrigger value="account">Account</TabsTrigger>
-        <TabsTrigger value="password">Password</TabsTrigger>
-        <TabsTrigger value="notifications">Notifications</TabsTrigger>
-      </TabsList>
-    </Tabs>
+    <Stack orientation="horizontal" gap="2xl" align="start">
+      {(['sm', 'md', 'lg'] as const).map((size) => (
+        <Tabs key={size} defaultValue="account" orientation="vertical" {...args}>
+          <TabsList size={size}>
+            <TabsTrigger value="account">Account</TabsTrigger>
+            <TabsTrigger value="password">Password</TabsTrigger>
+            <TabsTrigger value="notifications">Notifications</TabsTrigger>
+          </TabsList>
+        </Tabs>
+      ))}
+    </Stack>
   ),
 };
 
 export const Disabled: Story = {
   render: (args) => (
-    <Tabs defaultValue="home" {...args}>
-      <TabsList>
-        <TabsTrigger value="home">Home</TabsTrigger>
-        <TabsTrigger value="settings" disabled>
-          Disabled
-        </TabsTrigger>
-      </TabsList>
-    </Tabs>
+    <Stack orientation="horizontal" gap="2xl" align="start">
+      {(['default', 'line'] as const).map((variant) => (
+        <Tabs key={variant} defaultValue="home" {...args}>
+          <TabsList variant={variant}>
+            <TabsTrigger value="home">Home</TabsTrigger>
+            <TabsTrigger value="settings" disabled>
+              Disabled
+            </TabsTrigger>
+          </TabsList>
+        </Tabs>
+      ))}
+    </Stack>
   ),
 };
 
 export const Icons: Story = {
   render: (args) => (
-    <Tabs defaultValue="preview" {...args}>
-      <TabsList>
-        <TabsTrigger value="preview">
-          <Icon name="app-window" />
-          Preview
-        </TabsTrigger>
-        <TabsTrigger value="code">
-          <Icon name="code-2" />
-          Code
-        </TabsTrigger>
-      </TabsList>
-    </Tabs>
+    <Stack orientation="horizontal" gap="2xl" align="start">
+      {(['default', 'line'] as const).map((variant) => (
+        <Tabs key={variant} defaultValue="preview" {...args}>
+          <TabsList variant={variant}>
+            <TabsTrigger value="preview">
+              <Icon name="app-window" />
+              Preview
+            </TabsTrigger>
+            <TabsTrigger value="code">
+              <Icon name="code-2" />
+              Code
+            </TabsTrigger>
+          </TabsList>
+        </Tabs>
+      ))}
+    </Stack>
   ),
 };
 

@@ -21,10 +21,6 @@
   min-width: 0;
   overflow: hidden;
   overflow-wrap: anywhere;
-  font-size: var(--role-body-size);
-  line-height: var(--role-body-leading);
-  letter-spacing: var(--role-body-tracking);
-  font-weight: var(--role-body-weight);
 }
 
 .bubble-content:is(button, a) {

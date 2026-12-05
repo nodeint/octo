@@ -1,0 +1,123 @@
+/*
+ * Contract: .tabs[data-orientation], .tabs-list[data-variant], .tabs-trigger[data-active].
+ * The trigger is an .action (see styles/recipes/action.css); this file only lays out the list and
+ * styles the Base UI indicator, which sits behind the triggers and follows the active one.
+ */
+.tabs {
+  display: flex;
+  gap: var(--surface-space-md);
+}
+
+.tabs[data-orientation='horizontal'] {
+  flex-direction: column;
+}
+
+/* Size: data-group-size (styles/recipes/group.css). The triggers take the group's item step, one below the list's. */
+.tabs-list {
+  --group-action-height: var(--group-item-height);
+  --group-action-px: var(--group-item-px);
+  --group-action-gap: var(--group-item-gap);
+  --group-action-icon: var(--group-item-icon);
+  --group-action-radius: var(--group-item-radius);
+
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: var(--group-px);
+  gap: var(--group-px);
+  border-radius: var(--group-radius);
+}
+
+.tabs[data-orientation='horizontal'] .tabs-list {
+  height: var(--group-height);
+}
+
+/*
+ * Trigger colors come from the list, as a group hands them to its actions (styles/recipes/group.css).
+ * Text: muted at rest, strong on hover and when active. The active tab has no fill of its own;
+ * the indicator draws it, so a trigger never paints over it.
+ */
+.tabs-list {
+  --group-action-fg: var(--base-fg-muted);
+  --group-action-fg-hover: var(--base-fg);
+  --group-action-fg-active: var(--base-fg);
+}
+
+/* default: segmented. The trigger only colors its text, so every fill slot stays clear. */
+.tabs-list[data-variant='default'] {
+  --group-action-bg: transparent;
+  --group-action-bg-hover: transparent;
+  --group-action-bg-active: transparent;
+
+  background-color: var(--base-bg-secondary);
+}
+
+/*
+ * line: underline. A track runs under the list and the indicator lies on it, a gap below the trigger.
+ * Fill slots are not set, so a hovered trigger takes the fill of its own ghost paint.
+ */
+.tabs-list[data-variant='line'] {
+  padding: 0;
+  border-radius: 0;
+}
+
+.tabs[data-orientation='horizontal'] .tabs-list[data-variant='line'] {
+  height: auto;
+  padding-block-end: var(--surface-space-sm);
+  box-shadow: inset 0 calc(var(--surface-border-width) * -1) 0 var(--base-border);
+}
+
+.tabs[data-orientation='vertical'] .tabs-list {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.tabs[data-orientation='vertical'] .tabs-trigger {
+  justify-content: flex-start;
+}
+
+.tabs-trigger[data-active] {
+  color: var(--group-action-fg-active);
+}
+
+.tabs-indicator {
+  position: absolute;
+  z-index: -1;
+  left: var(--active-tab-left);
+  top: var(--active-tab-top);
+  width: var(--active-tab-width);
+  height: var(--active-tab-height);
+  border-radius: var(--tab-indicator-radius);
+  transition-property: left, top, width, height;
+  transition-duration: var(--default-transition-duration);
+  transition-timing-function: var(--default-transition-timing-function);
+}
+
+.tabs-list[data-variant='default'] .tabs-indicator {
+  border-radius: var(--group-item-radius);
+  background-color: var(--base-bg-elevate);
+  box-shadow: var(--elevation-resting);
+}
+
+.tabs-list[data-variant='line'] .tabs-indicator {
+  background-color: var(--primary-9);
+}
+
+.tabs[data-orientation='horizontal'] .tabs-list[data-variant='line'] .tabs-indicator {
+  top: auto;
+  bottom: 0;
+  height: var(--tab-indicator-thickness);
+}
+
+.tabs[data-orientation='vertical'] .tabs-list[data-variant='line'] .tabs-indicator {
+  left: auto;
+  right: 0;
+  width: var(--tab-indicator-thickness);
+}
+
+.tabs-content {
+  flex: 1 1 0%;
+  outline: none;
+}

@@ -53,9 +53,6 @@
   min-height: var(--group-field-height);
   padding: var(--surface-space-sm) var(--group-field-px);
   gap: var(--group-field-gap);
-  font-size: var(--role-body-size);
-  line-height: var(--role-body-leading);
-  letter-spacing: var(--role-body-tracking);
 }
 
 .combobox-chips:has([data-slot='combobox-chip']) {

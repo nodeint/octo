@@ -30,7 +30,7 @@
   --switch-track-height-sm: 0.875rem;
   --switch-track-width-sm: 1.5rem;
   --switch-thumb-size-sm: 0.625rem; /* 10: 2px inset in the 14px track */
-  --switch-thumb-inset: var(--surface-space-xs); /* 2 */
+  --switch-thumb-inset: var(--surface-space-xs);
   --switch-thumb-shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 0 0 0.5px rgb(0 0 0 / 0.08);
   --switch-radius: var(--radius-round);
   --switch-thumb-radius: var(--radius-round);
@@ -67,21 +67,15 @@
   --tooltip-pad-x: var(--surface-space-md);
   --tooltip-gap: var(--surface-space-sm);
   --tooltip-arrow-size: 0.625rem;
-  --tooltip-arrow-inset: var(--surface-space-xs); /* 2 */
+  --tooltip-arrow-inset: var(--surface-space-xs);
   --tooltip-arrow-radius: 0.1875rem;
 
   /* Floating: how far a panel slides in from its anchor */
   --floating-slide-distance: 0.5rem;
 
-  /* Tab: selected-tab underline and trigger shrink */
-  --tab-indicator-thickness: var(--surface-space-xs); /* 2 */
-  --tab-indicator-offset: -0.3125rem;
-  --tab-trigger-shrink: var(--action-border-width); /* 1, the tab's own border */
-  --tab-active-background: var(--base-bg);
-  --tab-active-border-color: transparent;
-  --tab-active-focus-border-color: var(--state-focus-border);
-  --tab-line-active-border-color: transparent;
-  --tab-line-active-focus-border-color: var(--state-focus-border);
+  /* Tab: the line indicator thickness */
+  --tab-indicator-thickness: var(--surface-space-xs);
+  --tab-indicator-radius: var(--radius-round);
 
   /* Textarea: minimum size */
   --textarea-min-height: 4rem; /* primer: --base-size-64 */
@@ -111,11 +105,4 @@
 
   /* Avatar */
   --avatar-blend-mode: lighten;
-
-  /* Tab */
-  --tab-active-background: var(--base-bg-secondary);
-  --tab-active-border-color: var(--base-border);
-  --tab-active-focus-border-color: var(--base-border);
-  --tab-line-active-border-color: transparent;
-  --tab-line-active-focus-border-color: transparent;
 }

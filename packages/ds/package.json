@@ -42,6 +42,7 @@
     "./separator": "./src/components/separator/Separator.tsx",
     "./stack": "./src/components/stack/Stack.tsx",
     "./switch": "./src/components/switch/Switch.tsx",
+    "./tabs": "./src/components/tabs/Tabs.tsx",
     "./table": "./src/components/table/Table.tsx",
     "./text": "./src/components/text/Text.tsx",
     "./text-highlight": "./src/components/text-highlight/TextHighlight.tsx",

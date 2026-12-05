@@ -7,10 +7,6 @@
 .table {
   width: 100%;
   caption-side: bottom;
-  font-size: var(--role-body-size);
-  line-height: var(--role-body-leading);
-  letter-spacing: var(--role-body-tracking);
-  font-weight: var(--role-body-weight);
 }
 
 .table-header tr {

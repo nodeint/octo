@@ -17,13 +17,19 @@
  *   --group-gap        the space between a group's direct items; a group reads it for its own `gap`. button-group sets it to 0 (its items join)
  *   --group-radius      the group's own corner when it paints a box (input-group, toolbar)
  *   --group-item-*     the step an action takes when it sits inside a group's own border (input-group addon, toolbar):
- *                      one step below the group, xs stays xs. height, px, gap, icon, radius. Such a group aliases these
+ *                      one step below the group, xs stays xs. height, px, gap, icon. The radius is concentric with the group's. Such a group aliases these
  *                      to --group-action-* on its root, so it never copies the set.
  * The steps and their raw values live in dimension.css, as in the size sets in action.css and field-control.css.
  */
 .group {
   --group-gap: var(--surface-space-sm);
   --group-px: calc((var(--group-height) - var(--group-item-height))/2);
+
+  /*
+   * Adaptive radius: an item inside the group's own padding is rounded concentrically, as the group's corner minus
+   * that padding, so the gap between the two curves is even all round. Never negative.
+   */
+  --group-item-radius: max(0px, calc(var(--group-radius) - var(--group-px)));
 
   &[data-group-size='xs'] {
     --group-height: var(--control-height-xs);
@@ -42,7 +48,6 @@
     --group-item-px: var(--action-inset-xs);
     --group-item-gap: var(--control-gap-xs);
     --group-item-icon: var(--icon-xs);
-    --group-item-radius: var(--action-radius-xs);
   }
 
   &[data-group-size='sm'] {
@@ -62,7 +67,6 @@
     --group-item-px: var(--action-inset-xs);
     --group-item-gap: var(--control-gap-xs);
     --group-item-icon: var(--icon-xs);
-    --group-item-radius: var(--action-radius-xs);
   }
 
   &[data-group-size='md'] {
@@ -82,7 +86,6 @@
     --group-item-px: var(--action-inset-sm);
     --group-item-gap: var(--control-gap-sm);
     --group-item-icon: var(--icon-sm);
-    --group-item-radius: var(--action-radius-sm);
   }
 
   &[data-group-size='lg'] {
@@ -104,7 +107,6 @@
     --group-item-px: var(--action-inset-md);
     --group-item-gap: var(--control-gap-md);
     --group-item-icon: var(--icon-md);
-    --group-item-radius: var(--action-radius-md);
   }
 
   /*

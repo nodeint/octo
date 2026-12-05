@@ -24,10 +24,10 @@
   border-color: var(--group-action-border, var(--action-border-color, transparent));
   color: var(--group-action-fg, var(--variant-fg));
   outline-color: var(--variant-ring);
-  font-size: var(--action-font-size, var(--role-action-size));
-  line-height: var(--action-leading, var(--role-action-leading));
-  letter-spacing: var(--action-tracking, var(--role-action-tracking));
-  font-weight: var(--action-font-weight, var(--role-action-weight));
+  font-size: var(--action-font-size);
+  line-height: var(--action-leading);
+  letter-spacing: var(--action-tracking);
+  font-weight: var(--action-font-weight);
   cursor: pointer;
 
   /* bordered: the border is always laid out (transparent) so size never changes; this only gives it the paint's color. */
