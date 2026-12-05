@@ -7,7 +7,7 @@ import { Stack, type StackProps } from '../stack/Stack';
 
 /**
  * A region that opens and closes: a `Collapsible` root, a `CollapsibleTrigger` that toggles it, and a
- * `CollapsibleContent` panel that animates its height.
+ * `CollapsiblePanel` panel that animates its height.
  *
  * The root is a `Stack` and takes its `gap` (default `sm`) to space the trigger from the panel; `0` keeps them flush.
  * The trigger is headless: compose it with `Button` through `render` for the skin of a closed control. Put a
@@ -46,60 +46,46 @@ function CollapsibleTrigger({
   );  
 }
 
-/** The `Box` props a panel takes: a border and padding on its own box, so a nested level can show its hierarchy. */
-type CollapsibleContentBoxProps = Pick<
-  BoxProps,
-  'bordered' | 'borderWidth' | 'borderType' | 'p' | 'px' | 'py' | 'pt' | 'pb' | 'ps' | 'pe'
->
-
-type CollapsibleContentProps = CollapsiblePrimitive.Panel.Props & CollapsibleContentBoxProps & {
-  /** Draws a thick guide line on the inline start edge and indents the content (`bordered`, `borderWidth`, `ps`). */
-  guide?: boolean
-}
+type CollapsiblePanelProps = CollapsiblePrimitive.Panel.Props
 
 /**
- * The panel. It renders a `Box`, so it takes the border and padding props of one: `bordered="start"` draws a guide
- * line along the inline start edge, and `ps` indents the content from it. Both follow the writing direction.
- * `guide` sets defaults (`bordered="start"`, `borderWidth="thick"`, `ps="lg"`); any of them you pass wins.
- * Pass `render` to swap the element; then the `Box` props are ignored.
- *
- * The panel animates its height down to 0, and padding or a border on the block axis would keep it open: use the
- * inline props here and put block spacing on an element inside the panel.
+ * The panel. It animates its height down to 0, so padding or a border on the block axis would keep it open: put
+ * block spacing on an element inside the panel.
  */
-function CollapsibleContent({
+function CollapsiblePanel({
   className,
-  render,
-  guide = false,
-  bordered = guide ? 'start' : undefined,
-  borderWidth = guide ? 'thin' : undefined,
-  borderType,
-  p,
-  px,
-  py,
-  pt,
-  pb,
-  ps = guide ? 'lg' : undefined,
-  pe,
   ...props
-}: CollapsibleContentProps): React.JSX.Element {
+}: CollapsiblePanelProps): React.JSX.Element {
   return (
     <CollapsiblePrimitive.Panel
       data-slot="collapsible-content"
       className={cn('collapsible-content', className)}
-      render={render ?? (
-        <Box
-          bordered={bordered}
-          borderWidth={borderWidth}
-          borderType={borderType}
-          p={p}
-          px={px}
-          py={py}
-          pt={pt}
-          pb={pb}
-          ps={ps}
-          pe={pe}
-        />
-      )}
+      {...props}
+    />
+  );
+}
+
+type CollapsibleGuideProps = BoxProps
+
+/**
+ * A guide line along the inline start edge of the content, which it indents from the line. Put it inside a
+ * `CollapsiblePanel` and the content inside it. It renders a `Box`: `bordered`, `borderWidth` and `ps` default to
+ * `start`, `thin` and `lg`, and any `Box` prop you pass wins. Block spacing goes on it, not on the panel.
+ */
+function CollapsibleGuide({
+  className,
+  bordered = 'start',
+  borderWidth = 'thin',
+  ps = 'lg',
+  ...props
+}: CollapsibleGuideProps): React.JSX.Element {
+  return (
+    <Box
+      data-slot="collapsible-guide"
+      className={cn('collapsible-guide', className)}
+      bordered={bordered}
+      borderWidth={borderWidth}
+      ps={ps}
       {...props}
     />
   );
@@ -123,14 +109,11 @@ function CollapsibleIcon({ name = 'chevron-down', className, ...props }: Collaps
   );
 }
 
-/** The Base UI name of {@link CollapsibleContent}. */
-const CollapsiblePanel = CollapsibleContent;
-
 export {
   Collapsible,
-  CollapsibleContent,
+  CollapsibleGuide,
   CollapsibleIcon,
   CollapsiblePanel,
   CollapsibleTrigger,
 };
-export type { CollapsibleContentProps, CollapsibleIconProps, CollapsibleProps };
+export type { CollapsibleGuideProps, CollapsibleIconProps, CollapsiblePanelProps, CollapsibleProps };

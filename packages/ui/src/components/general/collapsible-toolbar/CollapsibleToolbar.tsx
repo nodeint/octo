@@ -1,5 +1,5 @@
 import type { OmitFromUnion } from '@workspace/ds';
-import { Collapsible, CollapsibleContent } from '@workspace/ds/collapsible';
+import { Collapsible, CollapsiblePanel } from '@workspace/ds/collapsible';
 import { Icon } from '@workspace/ds/icon';
 import { createContext, useContext, useRef } from 'react';
 
@@ -68,11 +68,11 @@ function CollapsibleToolbar({
 function CollapsibleToolbarContent({
   className,
   ...props
-}: Omit<React.ComponentProps<typeof CollapsibleContent>, 'ref' | 'keepMounted'>): React.JSX.Element {
+}: Omit<React.ComponentProps<typeof CollapsiblePanel>, 'ref' | 'keepMounted'>): React.JSX.Element {
   const { contentRef } = useCollapsibleToolbarContext();
 
   return (
-    <CollapsibleContent
+    <CollapsiblePanel
       ref={contentRef}
       keepMounted
       data-slot="collapsible-toolbar-content"

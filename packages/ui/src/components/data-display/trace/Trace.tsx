@@ -1,4 +1,4 @@
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@workspace/ds/collapsible';
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from '@workspace/ds/collapsible';
 import { Icon } from '@workspace/ds/icon';
 import type * as React from 'react';
 
@@ -131,9 +131,9 @@ function TraceCollapsibleContent({
   className,
   children,
   ...props
-}: React.ComponentProps<typeof CollapsibleContent>): React.JSX.Element {
+}: React.ComponentProps<typeof CollapsiblePanel>): React.JSX.Element {
   return (
-    <CollapsibleContent
+    <CollapsiblePanel
       data-slot="trace-collapsible-content"
       className="trace-collapsible-content"
       {...props}
@@ -144,7 +144,7 @@ function TraceCollapsibleContent({
       >
         {children}
       </div>
-    </CollapsibleContent>
+    </CollapsiblePanel>
   );
 }
 
