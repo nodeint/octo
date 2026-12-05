@@ -3,7 +3,7 @@ import { createContext, use } from 'react';
 
 import { cn } from '../../lib/utils';
 
-type TabsListVariant = 'default' | 'line'
+type TabsListVariant = 'default' | 'line' | 'pill'
 type TabsLineSide = 'start' | 'end'
 type TabsListSize = 'sm' | 'md' | 'lg'
 type TabsTriggerSize = 'xs' | 'sm' | 'md'
@@ -35,16 +35,22 @@ function TabsList({
   size = 'md',
   track = true,
   lineSide = 'end',
+  fullWidth = false,
+  scrollable = false,
   children,
   ...props
 }: TabsPrimitive.List.Props & {
   variant?: TabsListVariant
   /** One step of the control scale; the triggers sit one step below it, inside the list's padding. Default `md`. */
   size?: TabsListSize
-  /** Whether the `line` variant draws its track, the line the indicator lies on. Ignored by `default`. Default `true`. */
+  /** Whether the `line` variant draws its track, the line the indicator lies on. Ignored by others. Default `true`. */
   track?: boolean
   /** Which side of a vertical `line` list the line sits on, in the writing direction. Default `end`. */
   lineSide?: TabsLineSide
+  /** Stretch the list to its container and share the width evenly between triggers. Default `false`. */
+  fullWidth?: boolean
+  /** Keep triggers on one row and scroll the list when they overflow. Horizontal only. Default `false`. */
+  scrollable?: boolean
 }): React.JSX.Element {
   return (
     <TabsPrimitive.List
@@ -52,6 +58,8 @@ function TabsList({
       data-variant={variant}
       data-track={track}
       data-line-side={lineSide}
+      data-full-width={fullWidth}
+      data-scrollable={scrollable}
       data-group-size={size}
       className={cn('group tabs-list', className)}
       {...props}

@@ -54,6 +54,32 @@
   background-color: var(--base-bg-secondary);
 }
 
+/* pill: no frame; the indicator is a filled capsule behind the active trigger. Hover keeps the ghost paint's fill. */
+.tabs-list[data-variant='pill'] {
+  --group-action-radius: 9999px;
+  --group-action-bg-active: transparent;
+
+  padding: 0;
+  border-radius: 9999px;
+}
+
+/* The indicator sits behind the triggers, so the active trigger stays clear at rest, hover and press. */
+.tabs-list[data-variant='pill'] .tabs-trigger[data-active],
+.tabs-list[data-variant='pill'] .tabs-trigger[data-active]:hover,
+.tabs-list[data-variant='pill'] .tabs-trigger[data-active]:active {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+.tabs[data-orientation='horizontal'] .tabs-list[data-variant='pill'] {
+  height: auto;
+}
+
+.tabs-list[data-variant='pill'] .tabs-indicator {
+  border-radius: 9999px;
+  background-color: var(--base-bg-active);
+}
+
 /*
  * line: underline. A track runs under the list and the indicator lies on it, a gap below the trigger.
  * Fill slots are not set, so a hovered trigger takes the fill of its own ghost paint.
@@ -147,6 +173,53 @@
 
 .tabs[data-orientation='vertical'] .tabs-list[data-variant='line'][data-line-side='start'] .tabs-indicator {
   inset-inline: calc((var(--surface-border-width) + var(--tab-indicator-thickness)) / -2) auto;
+}
+
+/* fullWidth: the list fills its container and the triggers share it. */
+.tabs-list[data-full-width='true'] {
+  display: flex;
+  width: 100%;
+}
+
+.tabs-list[data-full-width='true'] .tabs-trigger {
+  flex: 1 1 0%;
+  justify-content: center;
+}
+
+/*
+ * scrollable (horizontal): one row that scrolls. A scroll container clips the indicator, so the line variant draws
+ * its track as a background inside the padding box and keeps the indicator inside it, centered on that track.
+ */
+.tabs[data-orientation='horizontal'] .tabs-list[data-scrollable='true'] {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs[data-orientation='horizontal'] .tabs-list[data-scrollable='true']::-webkit-scrollbar {
+  display: none;
+}
+
+.tabs[data-orientation='horizontal'] .tabs-list[data-scrollable='true'] .tabs-trigger {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.tabs[data-orientation='horizontal'] .tabs-list[data-variant='line'][data-scrollable='true'] {
+  box-shadow: none;
+  background:
+    linear-gradient(var(--base-border), var(--base-border))
+    no-repeat
+    left calc((var(--tab-indicator-thickness) - var(--surface-border-width)) / 2) bottom /
+    100% var(--surface-border-width);
+}
+
+.tabs[data-orientation='horizontal'] .tabs-list[data-variant='line'][data-scrollable='true'][data-track='false'] {
+  background: none;
+}
+
+.tabs[data-orientation='horizontal'] .tabs-list[data-variant='line'][data-scrollable='true'] .tabs-indicator {
+  bottom: 0;
 }
 
 .tabs-content {

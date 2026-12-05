@@ -161,10 +161,63 @@ export const LineWithoutTrack: Story = {
   ),
 };
 
+export const Pill: Story = {
+  parameters: { docs: { description: { story: 'The `pill` variant fills the active tab with a capsule and has no frame around the list.' } } },
+  render: (args) => (
+    <Stack gap="lg">
+      {(['sm', 'md', 'lg'] as const).map((size) => (
+        <Tabs key={size} defaultValue="overview" {...args}>
+          <TabsList variant="pill" size={size}>
+            <TabsTrigger value="overview">Overview</TabsTrigger>
+            <TabsTrigger value="analytics">Analytics</TabsTrigger>
+            <TabsTrigger value="reports">Reports</TabsTrigger>
+          </TabsList>
+        </Tabs>
+      ))}
+    </Stack>
+  ),
+};
+
+export const FullWidth: Story = {
+  parameters: { docs: { description: { story: '`fullWidth` stretches the list and shares the width evenly between triggers, for every variant.' } } },
+  render: (args) => (
+    <Stack gap="lg">
+      {(['default', 'line', 'pill'] as const).map((variant) => (
+        <Tabs key={variant} defaultValue="overview" {...args}>
+          <TabsList variant={variant} fullWidth>
+            <TabsTrigger value="overview">Overview</TabsTrigger>
+            <TabsTrigger value="analytics">Analytics</TabsTrigger>
+            <TabsTrigger value="reports">Reports</TabsTrigger>
+          </TabsList>
+        </Tabs>
+      ))}
+    </Stack>
+  ),
+};
+
+export const Scrollable: Story = {
+  parameters: { docs: { description: { story: '`scrollable` keeps triggers on one row and scrolls the list when they overflow.' } } },
+  render: (args) => (
+    <Stack gap="lg">
+      {(['default', 'line', 'pill'] as const).map((variant) => (
+        <div key={variant} style={{ width: 280 }}>
+          <Tabs defaultValue="t1" {...args}>
+            <TabsList variant={variant} scrollable>
+              {Array.from({ length: 8 }, (_, i) => (
+                <TabsTrigger key={i} value={`t${i + 1}`}>{`Section ${i + 1}`}</TabsTrigger>
+              ))}
+            </TabsList>
+          </Tabs>
+        </div>
+      ))}
+    </Stack>
+  ),
+};
+
 export const Disabled: Story = {
   render: (args) => (
     <Stack orientation="horizontal" gap="2xl" align="start">
-      {(['default', 'line'] as const).map((variant) => (
+      {(['default', 'line', 'pill'] as const).map((variant) => (
         <Tabs key={variant} defaultValue="home" {...args}>
           <TabsList variant={variant}>
             <TabsTrigger value="home">Home</TabsTrigger>
@@ -181,7 +234,7 @@ export const Disabled: Story = {
 export const Icons: Story = {
   render: (args) => (
     <Stack orientation="horizontal" gap="2xl" align="start">
-      {(['default', 'line'] as const).map((variant) => (
+      {(['default', 'line', 'pill'] as const).map((variant) => (
         <Tabs key={variant} defaultValue="preview" {...args}>
           <TabsList variant={variant}>
             <TabsTrigger value="preview">
