@@ -134,4 +134,7 @@
   &[data-edge='end']:dir(rtl) svg {
     scale: -1 1;
   }
+  &:focus-visible {
+    outline: transparent;
+  }
 }

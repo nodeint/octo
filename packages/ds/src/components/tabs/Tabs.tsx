@@ -6,7 +6,7 @@ import { createContext, use } from 'react';
 import { cn } from '../../lib/utils';
 import { Scrollable, ScrollableArrow, ScrollableViewport } from '../scrollable/Scrollable';
 
-type TabsListVariant = 'default' | 'line' | 'pill'
+type TabsListVariant = 'default' | 'line' | 'filled'
 type TabsLineSide = 'start' | 'end'
 type TabsListSize = 'sm' | 'md' | 'lg'
 type TabsTriggerSize = 'xs' | 'sm' | 'md'

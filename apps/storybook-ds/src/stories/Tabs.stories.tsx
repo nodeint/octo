@@ -161,13 +161,13 @@ export const LineWithoutTrack: Story = {
   ),
 };
 
-export const Pill: Story = {
-  parameters: { docs: { description: { story: 'The `pill` variant fills the active tab with a capsule and has no frame around the list.' } } },
+export const Filled: Story = {
+  parameters: { docs: { description: { story: 'The `filled` variant fills the active tab with a box, with the same corner as `default`, and has no frame around the list.' } } },
   render: (args) => (
     <Stack gap="lg">
       {(['sm', 'md', 'lg'] as const).map((size) => (
         <Tabs key={size} defaultValue="overview" {...args}>
-          <TabsList variant="pill" size={size}>
+          <TabsList variant="filled" size={size}>
             <TabsTrigger value="overview">Overview</TabsTrigger>
             <TabsTrigger value="analytics">Analytics</TabsTrigger>
             <TabsTrigger value="reports">Reports</TabsTrigger>
@@ -182,7 +182,7 @@ export const FullWidth: Story = {
   parameters: { docs: { description: { story: '`fullWidth` stretches the list and shares the width evenly between triggers, for every variant.' } } },
   render: (args) => (
     <Stack gap="lg">
-      {(['default', 'line', 'pill'] as const).map((variant) => (
+      {(['default', 'line', 'filled'] as const).map((variant) => (
         <Tabs key={variant} defaultValue="overview" {...args}>
           <TabsList variant={variant} fullWidth>
             <TabsTrigger value="overview">Overview</TabsTrigger>
@@ -199,7 +199,7 @@ export const Scrollable: Story = {
   parameters: { docs: { description: { story: '`scrollable` keeps triggers on one row and scrolls the list when they overflow.' } } },
   render: (args) => (
     <Stack gap="lg">
-      {(['default', 'line', 'pill'] as const).map((variant) => (
+      {(['default', 'line', 'filled'] as const).map((variant) => (
         <div key={variant} style={{ width: 280 }}>
           <Tabs defaultValue="t1" {...args}>
             <TabsList variant={variant} scrollable>
@@ -218,7 +218,7 @@ export const ScrollableVertical: Story = {
   parameters: { docs: { description: { story: 'A vertical `scrollable` list scrolls inside a `Tabs` with a fixed height, with arrows at the hidden ends.' } } },
   render: (args) => (
     <Stack orientation="horizontal" gap="2xl" align="start">
-      {(['default', 'line', 'pill'] as const).map((variant) => (
+      {(['default', 'line', 'filled'] as const).map((variant) => (
         <Tabs key={variant} defaultValue="t1" orientation="vertical" style={{ height: 160 }} {...args}>
           <TabsList variant={variant} scrollable>
             {Array.from({ length: 8 }, (_, i) => (
@@ -234,7 +234,7 @@ export const ScrollableVertical: Story = {
 export const Disabled: Story = {
   render: (args) => (
     <Stack orientation="horizontal" gap="2xl" align="start">
-      {(['default', 'line', 'pill'] as const).map((variant) => (
+      {(['default', 'line', 'filled'] as const).map((variant) => (
         <Tabs key={variant} defaultValue="home" {...args}>
           <TabsList variant={variant}>
             <TabsTrigger value="home">Home</TabsTrigger>
@@ -251,7 +251,7 @@ export const Disabled: Story = {
 export const Icons: Story = {
   render: (args) => (
     <Stack orientation="horizontal" gap="2xl" align="start">
-      {(['default', 'line', 'pill'] as const).map((variant) => (
+      {(['default', 'line', 'filled'] as const).map((variant) => (
         <Tabs key={variant} defaultValue="preview" {...args}>
           <TabsList variant={variant}>
             <TabsTrigger value="preview">

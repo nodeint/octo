@@ -7,7 +7,7 @@
  *   --scroll-button-inset  gap between a glyph and the edge it sits on
  */
 .scrollable {
-  --scroll-button-size: var(--control-height-lg);
+  --scroll-button-size: var(--control-height-sm);
 
   width: fit-content;
   max-width: 100%;

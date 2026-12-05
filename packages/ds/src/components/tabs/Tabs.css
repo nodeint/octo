@@ -8,6 +8,8 @@
  * so a selector keeps the specificity it would have written flat.
  */
 .tabs {
+  --tabs-active-bg: var(--base-bg-active);
+
   display: flex;
   gap: var(--surface-space-md);
 
@@ -63,18 +65,18 @@
 
     .tabs-indicator {
       border-radius: var(--group-item-radius);
-      background-color: var(--base-bg-elevate);
       box-shadow: var(--elevation-resting);
     }
   }
 
-  /* pill: no frame; the indicator is a filled capsule behind the active trigger. Hover keeps the ghost paint's fill. */
-  &[data-variant='pill'] {
-    --group-action-radius: 9999px;
+  /*
+   * filled: no frame; the indicator is a filled box behind the active trigger. Hover keeps the ghost paint's fill.
+   * The trigger and the indicator keep the item corner every variant shares, so the box matches `default`'s.
+   */
+  &[data-variant='filled'] {
     --group-action-bg-active: transparent;
 
     padding: var(--tabs-halo);
-    border-radius: 9999px;
 
     .tabs[data-orientation='horizontal'] & {
       height: auto;
@@ -85,7 +87,7 @@
       &,
       &:hover,
       &:active {
-        background-color: transparent;
+        background-color: var(--tabs-active-bg);
       }
 
       /* The focus border stays: it is the ring's inner edge, drawn by the action recipe. */
@@ -99,8 +101,8 @@
     }
 
     .tabs-indicator {
-      border-radius: 9999px;
-      background-color: var(--base-bg-active);
+      border-radius: var(--group-item-radius);
+      background-color: var(--tabs-active-bg);
     }
   }
 
@@ -207,7 +209,7 @@
     bottom: var(--tabs-halo);
   }
 
-  /* A tall list clips its content to its own corner, and a 9999px corner would cut the indicator. */
+  /* A tall list clips its content to its own corner, which would cut the indicator. */
   .tabs[data-orientation='vertical'] &[data-scrollable='true'] {
     border-radius: 0;
   }
@@ -223,6 +225,15 @@
     &[data-line-side='start'] .tabs-indicator {
       inset-inline: var(--tabs-halo) auto;
     }
+  }
+
+  .tabs-trigger {
+      &:hover:not([data-active]) {
+        background-color: var(--base-bg-hover);
+      }
+      &[data-active]:not(:hover) {
+        background-color: transparent;
+      }
   }
 }
 
@@ -243,6 +254,7 @@
   top: var(--active-tab-top);
   width: var(--active-tab-width);
   height: var(--active-tab-height);
+  background-color: var(--tabs-active-bg);
   border-radius: var(--tab-indicator-radius);
   transition-property: left, top, width, height;
   transition-duration: var(--default-transition-duration);
@@ -262,10 +274,6 @@
 
   &[data-variant='default'] {
     background-color: var(--base-bg-secondary);
-  }
-
-  &[data-variant='pill'] {
-    border-radius: 9999px;
   }
 
   /*
