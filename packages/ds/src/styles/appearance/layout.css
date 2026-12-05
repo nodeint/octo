@@ -157,7 +157,6 @@
   /* Parts */
   --switch-thumb-shadow: 0 2px 6px -1px rgb(0 0 0 / 0.25), 0 0 0 0.5px rgb(0 0 0 / 0.06);
   --tooltip-arrow-radius: 0.375rem;
-  --bubble-edge: 0 0 0 var(--surface-border-width) color-mix(in oklab, var(--base-border) 60%, transparent);
 
   /* Box width: a wider scale, in step with the larger controls and space. */
   --surface-w-xs: 9rem;

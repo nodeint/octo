@@ -41,8 +41,3 @@ body {
   letter-spacing: var(--role-body-tracking);
   font-weight: var(--role-body-weight);
 }
-
-button:not(:disabled),
-[role='button']:not(:disabled) {
-  cursor: pointer;
-}

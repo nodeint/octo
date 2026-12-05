@@ -20,7 +20,6 @@
  */
 
 :root {
-  --card: var(--base-1);
   --dialog: var(--base-1);
   --popover: var(--base-1);
 
@@ -62,8 +61,6 @@
   --scrollbar-thumb-radius: var(--radius-round);
   --scrollbar-thumb: var(--base-border);
 
-  /* Bubble: the edge of a bubble that has one */
-  --bubble-edge: 0 0 0 var(--surface-border-width) var(--base-border);
 
   /* Tooltip: its own padding (not a floating step) and the arrow */
   --tooltip-pad-y: var(--surface-space-sm);
@@ -102,7 +99,6 @@
 }
 
 .dark {
-  --card: var(--base-3);
   --dialog: var(--base-3);
   --popover: var(--base-3);
 

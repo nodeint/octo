@@ -1,0 +1,41 @@
+/*
+ * DOM contract: the bubble is a transparent column, and data-slot=bubble-content is the painted box.
+ * Anything else in the column (a show-more control) sits below the box.
+ * The paint, padding and corner radius come from the Box props of the content; this file keeps only the rest.
+ */
+.bubble {
+  position: relative;
+  width: fit-content;
+  max-width: 80%;
+  min-width: 0;
+}
+
+.bubble[data-align='end'] {
+  align-self: flex-end;
+}
+
+.bubble-content {
+  align-items: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-size: var(--role-body-size);
+  line-height: var(--role-body-leading);
+  letter-spacing: var(--role-body-tracking);
+  font-weight: var(--role-body-weight);
+}
+
+.bubble-content:is(button, a) {
+  text-align: start;
+  outline: none;
+}
+
+.bubble[data-align='end'] > .bubble-content {
+  align-self: flex-end;
+}
+
+.bubble-group {
+  min-width: 0;
+}

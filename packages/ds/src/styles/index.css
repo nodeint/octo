@@ -53,6 +53,7 @@
 @import "../components/icon/Icon.css" layer(components);
 @import "../components/table/Table.css" layer(components);
 @import "../components/avatar/Avatar.css" layer(components);
+@import "../components/bubble/Bubble.css" layer(components);
 
 /* Appearance */
 @import "./appearance/index.css" layer(appearance);

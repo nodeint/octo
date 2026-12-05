@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Move `Bubble` (with `BubbleContent`, `BubbleGroup`, `BubbleAlign`, `BubbleContentProps` and `BubbleProps`) into the design
+  system; all are still exported from `@workspace/ui`. Its stylesheet is imported by `@workspace/ds/styles.css`, so
+  `ui` no longer imports it. The story moves to `storybook-ds` as `Components/Bubble`; the `Show More / Collapsible`
+  story is dropped because `ds` has no `Collapsible`.
+- `Bubble` renders `Stack`s and paints with the surface paint: `variant` takes a surface variant (`primary` by default)
+  or `tone` with `emphasis`. The custom variants are gone: `default` is `primary`, `muted` is `subtle`, `ghost` is
+  `plain`, and `tinted` is `tone="primary" emphasis="solid-subtle"`. `BubbleVariant` is removed,
+  `BubbleContent` takes the `Stack` props, and the `--bubble-edge` token is dropped.
 - Move `Avatar` (with `AvatarImage`, `AvatarFallback`, `AvatarBadge`, `AvatarGroup`, `AvatarGroupCount` and `AvatarSize`)
   into the design system; all are still exported from `@workspace/ui`. Its stylesheet is imported by
   `@workspace/ds/styles.css`, so `ui` no longer imports it. The story moves to `storybook-ds` as `Components/Avatar`;

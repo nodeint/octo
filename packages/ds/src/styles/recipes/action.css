@@ -28,6 +28,7 @@
   line-height: var(--action-leading, var(--role-action-leading));
   letter-spacing: var(--action-tracking, var(--role-action-tracking));
   font-weight: var(--action-font-weight, var(--role-action-weight));
+  cursor: pointer;
 
   /* bordered: the border is always laid out (transparent) so size never changes; this only gives it the paint's color. */
   &[data-bordered] {

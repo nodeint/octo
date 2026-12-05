@@ -2,6 +2,7 @@ export * from './components/alert-dialog/AlertDialog';
 export * from './components/avatar/Avatar';
 export * from './components/banner/Banner';
 export * from './components/box/Box';
+export * from './components/bubble/Bubble';
 export * from './components/button/Button';
 export * from './components/card/Card';
 export * from './components/checkbox/Checkbox';

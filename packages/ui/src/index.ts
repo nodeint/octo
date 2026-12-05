@@ -1,6 +1,5 @@
 export * from './components/data-display/attachment/Attachment';
 export * from './components/data-display/badge/Badge';
-export * from './components/data-display/bubble/Bubble';
 export * from './components/data-display/empty/Empty';
 export * from './components/data-display/item/Item';
 export * from './components/data-display/skeleton/Skeleton';
@@ -38,6 +37,8 @@ export type { BannerActionProps, BannerContentProps, BannerDescriptionProps, Ban
 export { Banner, BannerAction, BannerContent, BannerDescription, BannerMedia, BannerTitle } from '@workspace/ds/banner';
 export type { BoxBleed, BoxBordered, BoxBorderSide, BoxBorderType, BoxBorderWidth, BoxGap, BoxPadding, BoxPaddingSide, BoxPaint, BoxProps, BoxRadius, BoxShadow } from '@workspace/ds/box';
 export { Box } from '@workspace/ds/box';
+export type { BubbleAlign, BubbleProps, BubbleVariant } from '@workspace/ds/bubble';
+export { Bubble, BubbleContent, BubbleGroup } from '@workspace/ds/bubble';
 export type { ButtonProps, ButtonShape, ButtonSize } from '@workspace/ds/button';
 export { Button } from '@workspace/ds/button';
 export type { CardProps, CardSize } from '@workspace/ds/card';
