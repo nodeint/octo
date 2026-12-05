@@ -3,31 +3,28 @@ import { Collapsible as CollapsiblePrimitive } from '@base-ui/react/collapsible'
 import { cn } from '../../lib/utils';
 import { Box, type BoxProps } from '../box/Box';
 import { Icon, type IconProps } from '../icon/Icon';
-import { Stack, type StackProps } from '../stack/Stack';
+import { Stack } from '../stack/Stack';
 
 /**
  * A region that opens and closes: a `Collapsible` root, a `CollapsibleTrigger` that toggles it, and a
  * `CollapsiblePanel` panel that animates its height.
  *
- * The root is a `Stack` and takes its `gap` (default `sm`) to space the trigger from the panel; `0` keeps them flush.
+ * The default root is a `Stack` with `sm` spacing. Use `render` to supply a different layout.
  * The trigger is headless: compose it with `Button` through `render` for the skin of a closed control. Put a
  * `CollapsibleIcon` in it to show the state: it turns while the panel is open.
  */
-type CollapsibleStackProps = Pick<StackProps, 'gap'>
-
-type CollapsibleProps = CollapsiblePrimitive.Root.Props & CollapsibleStackProps
+type CollapsibleProps = CollapsiblePrimitive.Root.Props;
 
 function Collapsible({
   className,
   render,
-  gap = 'sm',
   ...props
 }: CollapsibleProps): React.JSX.Element {
   return (
     <CollapsiblePrimitive.Root
       data-slot="collapsible"
       className={cn('collapsible', className)}
-      render={render ?? <Stack gap={gap} />}
+      render={render ?? <Stack gap="sm" />}
       {...props}
     />
   );

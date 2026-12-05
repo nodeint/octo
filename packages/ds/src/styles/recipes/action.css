@@ -3,6 +3,7 @@
  * its own class, so no selector here names a specific control. The border, the default-shape
  * row size (height, inline padding, gap) and the label font live here: the font reads
  * --action-font-* from the size set, and falls back to --role-action-*. Group-only hooks stay in Button.css and Toggle.css.
+ * data-action-justify aligns the contents along the main axis. The default is center.
  *
  * Color comes only from the variant (styles/variants/),
  * or from a group's data-group-variant (styles/recipes/group.css), which wins for the identity slots.
@@ -29,6 +30,26 @@
   letter-spacing: var(--action-tracking);
   font-weight: var(--action-font-weight);
   cursor: pointer;
+
+  &[data-action-justify='flex-start'] {
+    justify-content: flex-start;
+  }
+
+  &[data-action-justify='flex-end'] {
+    justify-content: flex-end;
+  }
+
+  &[data-action-justify='space-between'] {
+    justify-content: space-between;
+  }
+
+  &[data-action-justify='space-around'] {
+    justify-content: space-around;
+  }
+
+  &[data-action-justify='space-evenly'] {
+    justify-content: space-evenly;
+  }
 
   /* bordered: the border is always laid out (transparent) so size never changes; this only gives it the paint's color. */
   &[data-bordered] {

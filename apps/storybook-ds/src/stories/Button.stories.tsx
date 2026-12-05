@@ -11,6 +11,7 @@ import { SEMANTIC_TONES, SWATCH_TONES } from '../support/tones';
 const VARIANTS = ['primary', 'secondary', 'destructive', 'outline', 'plain', 'subtle', 'success', 'warning', 'info'] as const;
 const EMPHASES = ['solid', 'solid-subtle', 'ghost', 'ghost-subtle'] as const;
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
+const JUSTIFICATIONS = ['flex-start', 'center', 'flex-end', 'space-between', 'space-around', 'space-evenly'] as const;
 
 /** The tone and emphasis each variant preset stands for (see `SURFACE_PRESETS` in the design system). */
 const PRESET_AXES = {
@@ -63,6 +64,12 @@ const meta = {
       control: false,
       options: [undefined, 'grow', '1', '2', '3', '4'],
       description: 'The flex item sizing of the action inside a flex container: `grow`, or a weight from 1 to 4. The Demo is not in a flex container, so see the `FlexItems` story.',
+    },
+    justify: {
+      control: false,
+      options: JUSTIFICATIONS,
+      description: 'Aligns the label and icon along the main axis of the button when it has spare space.',
+      table: { defaultValue: { summary: 'center' } },
     },
   },
   parameters: {
@@ -169,6 +176,25 @@ export const FlexItems: Story = {
             <Button flex={flex}>{flex}</Button>
             <Button flex="1" variant="outline">1</Button>
           </div>
+        </Captioned>
+      ))}
+    </div>
+  ),
+};
+
+export const Justifications: Story = {
+  parameters: {
+    storyWidth: 'sm',
+    docs: { description: { story: 'Compare how each value distributes extra space around the label and icon.' } },
+  },
+  render: () => (
+    <div style={{ display: 'grid', gap: '0.75rem' }}>
+      {JUSTIFICATIONS.map((justify) => (
+        <Captioned key={justify} caption={justify}>
+          <Button variant="outline" justify={justify} style={{ justifySelf: 'stretch' }}>
+            <PlusIcon />
+            Add item
+          </Button>
         </Captioned>
       ))}
     </div>

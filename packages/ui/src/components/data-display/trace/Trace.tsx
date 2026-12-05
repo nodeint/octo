@@ -1,5 +1,6 @@
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from '@workspace/ds/collapsible';
 import { Icon } from '@workspace/ds/icon';
+import { Stack } from '@workspace/ds/stack';
 import type * as React from 'react';
 
 import { cn } from '../../../lib/utils';
@@ -102,7 +103,7 @@ function TraceCollapsible({
     <Collapsible
       data-slot="trace-collapsible"
       className={cn('trace-collapsible', className)}
-      gap="0"
+      render={<Stack gap="0" />}
       {...props}
     />
   );

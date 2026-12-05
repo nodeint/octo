@@ -2,19 +2,16 @@
 
 ## Unreleased
 
+- `Button` accepts `justify` to align its contents, for example `justify="space-between"`.
 - `Box` takes `bordered="start"` and `bordered="end"`, the inline edges, which swap in right-to-left; `left` and `right`
-  stay physical. `CollapsibleContent` renders a `Box` and takes its `bordered`, `borderWidth`, `borderType` and padding
-  props, so a level can draw a guide line along its inline start edge (`bordered="start" ps="lg"`).
-  `Collapsible` takes the `Stack` prop `gap`, which defaults to `sm`.
-- Move `Collapsible` (with `CollapsibleTrigger`, `CollapsibleContent`, `CollapsiblePanel` and the new `CollapsibleIcon`)
-  into the design system;
-  all are still exported from `@workspace/ui`. Its stylesheet is imported by `@workspace/ds/styles.css`, so `ui` no
-  longer imports it. The story moves to `storybook-ds` as `Components/Collapsible`. The root renders a `Stack` with no
-  gap instead of declaring its own flex column, and the panel no longer sets its own text role, so it inherits the
-  body text of its container. `CollapsibleIcon` is a `chevron-down` that turns half a turn while the panel is open
-  (`name` picks another glyph, `--collapsible-icon-open-rotate` sets the turn); it replaces wrapping a glyph in
-  `data-slot="collapsible-trigger-icon"`. A trigger that is not composed with `Button` is a plain full-width row.
-  `Trace` and `CollapsibleToolbar` import it from `@workspace/ds/collapsible`.
+  stay physical. `CollapsibleGuide` draws a guide line along the inline start edge and indents its content.
+- Move `Collapsible`, `CollapsibleTrigger`, `CollapsiblePanel`, `CollapsibleGuide` and `CollapsibleIcon`
+  to `@workspace/ds/collapsible`. All remain exported from `@workspace/ui`. The styles load from
+  `@workspace/ds/styles.css` and the stories live under `Components/Collapsible` in Storybook DS.
+  The root renders a `Stack` with `sm` spacing. Pass a custom `Stack` through `render` to set a different gap.
+  The panel inherits its container's text role. The plain trigger spans the row and can render a `Button` for
+  styling. `CollapsibleIcon` turns the default chevron down by 180 degrees when open. Use `name` to pick the glyph
+  and `--collapsible-icon-open-rotate` to set the angle.
 - Round the items inside a group concentrically: `--group-item-radius` is now the group's corner minus its padding
   (never below zero) instead of a fixed step, so the curves of a group and the items it holds stay evenly spaced.
   It applies to `InputGroup`, `Toolbar` and `TabsList`.

@@ -3,6 +3,7 @@ import { Button as ButtonPrimitive } from '@base-ui/react/button';
 import type { FlexItem } from '../../lib/flex';
 import { paintName, resolveSurfacePaint, type SurfacePaint } from '../../lib/paint';
 import { cn } from '../../lib/utils';
+import type { FlexJustify } from '../flex/Flex';
 
 type ButtonSize = 'xs' | 'sm' | 'md' | 'lg';
 type ButtonShape = 'default' | 'icon';
@@ -20,6 +21,8 @@ type ButtonProps = ButtonPrimitive.Props & SurfacePaint & {
   radius?: ButtonRadius;
   /** The flex item sizing of the action inside a flex container. */
   flex?: FlexItem;
+  /** Aligns the contents along the main axis. Defaults to center. */
+  justify?: FlexJustify;
   /**
    * Draws the border in the paint's border color. Without it the action follows its preset
    * (`variant="outline"` draws it); `false` removes the border a preset draws.
@@ -46,6 +49,7 @@ function Button({
   shape = 'default',
   radius,
   flex,
+  justify,
   bordered,
   className,
   render,
@@ -55,6 +59,7 @@ function Button({
   return (
     <ButtonPrimitive
       data-slot="button"
+      data-action-justify={justify}
       {...props}
       data-paint={paintName(paint)}
       data-bordered={(bordered ?? paint.bordered) || undefined}
