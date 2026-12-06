@@ -31,9 +31,14 @@
   --mint-bg-active: var(--mint-5);
   --mint-bg-disabled: color-mix(in oklab, var(--mint-2) 50%, transparent);
 
+  --mint-border: var(--mint-6);
+  --mint-border-subtle: var(--mint-7);
+  --mint-border-muted: color-mix(in oklab, var(--mint-border) 50%, transparent);
+}
+
+.dark {
   --mint-border: var(--mint-8);
   --mint-border-subtle: var(--mint-7);
-  --mint-border-muted: var(--mint-6);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */

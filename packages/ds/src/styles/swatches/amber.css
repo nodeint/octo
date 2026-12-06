@@ -32,9 +32,14 @@
   --amber-bg-active: var(--amber-5);
   --amber-bg-disabled: color-mix(in oklab, var(--amber-2) 50%, transparent);
 
+  --amber-border: var(--amber-6);
+  --amber-border-subtle: var(--amber-7);
+  --amber-border-muted: color-mix(in oklab, var(--amber-border) 50%, transparent);
+}
+
+.dark {
   --amber-border: var(--amber-8);
   --amber-border-subtle: var(--amber-7);
-  --amber-border-muted: var(--amber-6);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */

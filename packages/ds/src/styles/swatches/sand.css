@@ -33,9 +33,9 @@
   --sand-bg-active: var(--sand-5);
   --sand-bg-disabled: color-mix(in oklab, var(--sand-bg-secondary) 50%, transparent);
 
-  --sand-border: var(--sand-8);
+  --sand-border: var(--sand-6);
   --sand-border-subtle: var(--sand-7);
-  --sand-border-muted: var(--sand-6);
+  --sand-border-muted: color-mix(in oklab, var(--sand-border) 50%, transparent);
 }
 
 .dark {
@@ -45,6 +45,9 @@
   --sand-bg-secondary: var(--sand-5);
   --sand-bg-hover: var(--sand-6);
   --sand-bg-active: var(--sand-7);
+
+  --sand-border: var(--sand-8);
+  --sand-border-subtle: var(--sand-7);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */

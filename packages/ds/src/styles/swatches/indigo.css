@@ -31,9 +31,14 @@
   --indigo-bg-active: var(--indigo-5);
   --indigo-bg-disabled: color-mix(in oklab, var(--indigo-2) 50%, transparent);
 
+  --indigo-border: var(--indigo-6);
+  --indigo-border-subtle: var(--indigo-7);
+  --indigo-border-muted: color-mix(in oklab, var(--indigo-border) 50%, transparent);
+}
+
+.dark {
   --indigo-border: var(--indigo-8);
   --indigo-border-subtle: var(--indigo-7);
-  --indigo-border-muted: var(--indigo-6);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */

@@ -31,9 +31,14 @@
   --grass-bg-active: var(--grass-5);
   --grass-bg-disabled: color-mix(in oklab, var(--grass-2) 50%, transparent);
 
+  --grass-border: var(--grass-6);
+  --grass-border-subtle: var(--grass-7);
+  --grass-border-muted: color-mix(in oklab, var(--grass-border) 50%, transparent);
+}
+
+.dark {
   --grass-border: var(--grass-8);
   --grass-border-subtle: var(--grass-7);
-  --grass-border-muted: var(--grass-6);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */

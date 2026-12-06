@@ -31,9 +31,14 @@
   --lime-bg-active: var(--lime-5);
   --lime-bg-disabled: color-mix(in oklab, var(--lime-2) 50%, transparent);
 
+  --lime-border: var(--lime-6);
+  --lime-border-subtle: var(--lime-7);
+  --lime-border-muted: color-mix(in oklab, var(--lime-border) 50%, transparent);
+}
+
+.dark {
   --lime-border: var(--lime-8);
   --lime-border-subtle: var(--lime-7);
-  --lime-border-muted: var(--lime-6);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */

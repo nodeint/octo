@@ -31,9 +31,14 @@
   --jade-bg-active: var(--jade-5);
   --jade-bg-disabled: color-mix(in oklab, var(--jade-2) 50%, transparent);
 
+  --jade-border: var(--jade-6);
+  --jade-border-subtle: var(--jade-7);
+  --jade-border-muted: color-mix(in oklab, var(--jade-border) 50%, transparent);
+}
+
+.dark {
   --jade-border: var(--jade-8);
   --jade-border-subtle: var(--jade-7);
-  --jade-border-muted: var(--jade-6);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */

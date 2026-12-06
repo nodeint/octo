@@ -31,9 +31,14 @@
   --orange-bg-active: var(--orange-5);
   --orange-bg-disabled: color-mix(in oklab, var(--orange-2) 50%, transparent);
 
+  --orange-border: var(--orange-6);
+  --orange-border-subtle: var(--orange-7);
+  --orange-border-muted: color-mix(in oklab, var(--orange-border) 50%, transparent);
+}
+
+.dark {
   --orange-border: var(--orange-8);
   --orange-border-subtle: var(--orange-7);
-  --orange-border-muted: var(--orange-6);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */

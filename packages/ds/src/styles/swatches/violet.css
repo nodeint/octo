@@ -31,9 +31,14 @@
   --violet-bg-active: var(--violet-5);
   --violet-bg-disabled: color-mix(in oklab, var(--violet-2) 50%, transparent);
 
+  --violet-border: var(--violet-6);
+  --violet-border-subtle: var(--violet-7);
+  --violet-border-muted: color-mix(in oklab, var(--violet-border) 50%, transparent);
+}
+
+.dark {
   --violet-border: var(--violet-8);
   --violet-border-subtle: var(--violet-7);
-  --violet-border-muted: var(--violet-6);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */

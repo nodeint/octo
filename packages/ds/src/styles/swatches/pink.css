@@ -31,9 +31,14 @@
   --pink-bg-active: var(--pink-5);
   --pink-bg-disabled: color-mix(in oklab, var(--pink-2) 50%, transparent);
 
+  --pink-border: var(--pink-6);
+  --pink-border-subtle: var(--pink-7);
+  --pink-border-muted: color-mix(in oklab, var(--pink-border) 50%, transparent);
+}
+
+.dark {
   --pink-border: var(--pink-8);
   --pink-border-subtle: var(--pink-7);
-  --pink-border-muted: var(--pink-6);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */

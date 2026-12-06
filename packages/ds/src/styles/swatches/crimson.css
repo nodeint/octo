@@ -31,9 +31,14 @@
   --crimson-bg-active: var(--crimson-5);
   --crimson-bg-disabled: color-mix(in oklab, var(--crimson-2) 50%, transparent);
 
+  --crimson-border: var(--crimson-6);
+  --crimson-border-subtle: var(--crimson-7);
+  --crimson-border-muted: color-mix(in oklab, var(--crimson-border) 50%, transparent);
+}
+
+.dark {
   --crimson-border: var(--crimson-8);
   --crimson-border-subtle: var(--crimson-7);
-  --crimson-border-muted: var(--crimson-6);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */

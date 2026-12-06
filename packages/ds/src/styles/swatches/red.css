@@ -31,9 +31,14 @@
   --red-bg-active: var(--red-5);
   --red-bg-disabled: color-mix(in oklab, var(--red-2) 50%, transparent);
 
+  --red-border: var(--red-6);
+  --red-border-subtle: var(--red-7);
+  --red-border-muted: color-mix(in oklab, var(--red-border) 50%, transparent);
+}
+
+.dark {
   --red-border: var(--red-8);
   --red-border-subtle: var(--red-7);
-  --red-border-muted: var(--red-6);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */

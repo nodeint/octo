@@ -32,9 +32,14 @@
   --sky-bg-active: var(--sky-5);
   --sky-bg-disabled: color-mix(in oklab, var(--sky-2) 50%, transparent);
 
+  --sky-border: var(--sky-6);
+  --sky-border-subtle: var(--sky-7);
+  --sky-border-muted: color-mix(in oklab, var(--sky-border) 50%, transparent);
+}
+
+.dark {
   --sky-border: var(--sky-8);
   --sky-border-subtle: var(--sky-7);
-  --sky-border-muted: var(--sky-6);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */

@@ -33,9 +33,9 @@
   --sage-bg-active: var(--sage-5);
   --sage-bg-disabled: color-mix(in oklab, var(--sage-bg-secondary) 50%, transparent);
 
-  --sage-border: var(--sage-8);
+  --sage-border: var(--sage-6);
   --sage-border-subtle: var(--sage-7);
-  --sage-border-muted: var(--sage-6);
+  --sage-border-muted: color-mix(in oklab, var(--sage-border) 50%, transparent);
 }
 
 .dark {
@@ -45,6 +45,9 @@
   --sage-bg-secondary: var(--sage-5);
   --sage-bg-hover: var(--sage-6);
   --sage-bg-active: var(--sage-7);
+
+  --sage-border: var(--sage-8);
+  --sage-border-subtle: var(--sage-7);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */

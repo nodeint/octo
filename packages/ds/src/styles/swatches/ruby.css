@@ -31,9 +31,14 @@
   --ruby-bg-active: var(--ruby-5);
   --ruby-bg-disabled: color-mix(in oklab, var(--ruby-2) 50%, transparent);
 
+  --ruby-border: var(--ruby-6);
+  --ruby-border-subtle: var(--ruby-7);
+  --ruby-border-muted: color-mix(in oklab, var(--ruby-border) 50%, transparent);
+}
+
+.dark {
   --ruby-border: var(--ruby-8);
   --ruby-border-subtle: var(--ruby-7);
-  --ruby-border-muted: var(--ruby-6);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */

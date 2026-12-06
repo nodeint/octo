@@ -31,9 +31,14 @@
   --green-bg-active: var(--green-5);
   --green-bg-disabled: color-mix(in oklab, var(--green-2) 50%, transparent);
 
+  --green-border: var(--green-6);
+  --green-border-subtle: var(--green-7);
+  --green-border-muted: color-mix(in oklab, var(--green-border) 50%, transparent);
+}
+
+.dark {
   --green-border: var(--green-8);
   --green-border-subtle: var(--green-7);
-  --green-border-muted: var(--green-6);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */

@@ -31,9 +31,14 @@
   --plum-bg-active: var(--plum-5);
   --plum-bg-disabled: color-mix(in oklab, var(--plum-2) 50%, transparent);
 
+  --plum-border: var(--plum-6);
+  --plum-border-subtle: var(--plum-7);
+  --plum-border-muted: color-mix(in oklab, var(--plum-border) 50%, transparent);
+}
+
+.dark {
   --plum-border: var(--plum-8);
   --plum-border-subtle: var(--plum-7);
-  --plum-border-muted: var(--plum-6);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */

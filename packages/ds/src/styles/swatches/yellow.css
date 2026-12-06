@@ -31,9 +31,14 @@
   --yellow-bg-active: var(--yellow-5);
   --yellow-bg-disabled: color-mix(in oklab, var(--yellow-2) 50%, transparent);
 
+  --yellow-border: var(--yellow-6);
+  --yellow-border-subtle: var(--yellow-7);
+  --yellow-border-muted: color-mix(in oklab, var(--yellow-border) 50%, transparent);
+}
+
+.dark {
   --yellow-border: var(--yellow-8);
   --yellow-border-subtle: var(--yellow-7);
-  --yellow-border-muted: var(--yellow-6);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */

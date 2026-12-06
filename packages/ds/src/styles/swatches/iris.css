@@ -31,9 +31,14 @@
   --iris-bg-active: var(--iris-5);
   --iris-bg-disabled: color-mix(in oklab, var(--iris-2) 50%, transparent);
 
+  --iris-border: var(--iris-6);
+  --iris-border-subtle: var(--iris-7);
+  --iris-border-muted: color-mix(in oklab, var(--iris-border) 50%, transparent);
+}
+
+.dark {
   --iris-border: var(--iris-8);
   --iris-border-subtle: var(--iris-7);
-  --iris-border-muted: var(--iris-6);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */

@@ -31,9 +31,14 @@
   --gold-bg-active: var(--gold-5);
   --gold-bg-disabled: color-mix(in oklab, var(--gold-2) 50%, transparent);
 
+  --gold-border: var(--gold-6);
+  --gold-border-subtle: var(--gold-7);
+  --gold-border-muted: color-mix(in oklab, var(--gold-border) 50%, transparent);
+}
+
+.dark {
   --gold-border: var(--gold-8);
   --gold-border-subtle: var(--gold-7);
-  --gold-border-muted: var(--gold-6);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */

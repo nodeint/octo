@@ -33,9 +33,9 @@
   --olive-bg-active: var(--olive-5);
   --olive-bg-disabled: color-mix(in oklab, var(--olive-bg-secondary) 50%, transparent);
 
-  --olive-border: var(--olive-8);
+  --olive-border: var(--olive-6);
   --olive-border-subtle: var(--olive-7);
-  --olive-border-muted: var(--olive-6);
+  --olive-border-muted: color-mix(in oklab, var(--olive-border) 50%, transparent);
 }
 
 .dark {
@@ -45,6 +45,9 @@
   --olive-bg-secondary: var(--olive-5);
   --olive-bg-hover: var(--olive-6);
   --olive-bg-active: var(--olive-7);
+
+  --olive-border: var(--olive-8);
+  --olive-border-subtle: var(--olive-7);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */

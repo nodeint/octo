@@ -31,9 +31,14 @@
   --cyan-bg-active: var(--cyan-5);
   --cyan-bg-disabled: color-mix(in oklab, var(--cyan-2) 50%, transparent);
 
+  --cyan-border: var(--cyan-6);
+  --cyan-border-subtle: var(--cyan-7);
+  --cyan-border-muted: color-mix(in oklab, var(--cyan-border) 50%, transparent);
+}
+
+.dark {
   --cyan-border: var(--cyan-8);
   --cyan-border-subtle: var(--cyan-7);
-  --cyan-border-muted: var(--cyan-6);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */

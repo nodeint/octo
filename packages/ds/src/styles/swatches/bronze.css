@@ -31,9 +31,14 @@
   --bronze-bg-active: var(--bronze-5);
   --bronze-bg-disabled: color-mix(in oklab, var(--bronze-2) 50%, transparent);
 
+  --bronze-border: var(--bronze-6);
+  --bronze-border-subtle: var(--bronze-7);
+  --bronze-border-muted: color-mix(in oklab, var(--bronze-border) 50%, transparent);
+}
+
+.dark {
   --bronze-border: var(--bronze-8);
   --bronze-border-subtle: var(--bronze-7);
-  --bronze-border-muted: var(--bronze-6);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
