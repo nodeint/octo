@@ -4,12 +4,12 @@ import { DirectionProvider } from '@base-ui/react/direction-provider';
 import { Select as SelectPrimitive } from '@base-ui/react/select';
 import * as React from 'react';
 
+import type { FieldWidth } from '../../lib/field-width';
 import { cn } from '../../lib/utils';
 import { Box, type BoxSize } from '../box/Box';
 import { Icon } from '../icon/Icon';
 
 type SelectTriggerSize = 'xs' | 'sm' | 'md' | 'lg'
-type SelectTriggerWidth = 'hug' | 'full'
 
 /** The size the trigger and the popup share, so the popup lines up with the trigger (see `Select.css`). */
 const SelectSizeContext = React.createContext<SelectTriggerSize>('md');
@@ -64,8 +64,8 @@ function SelectTrigger({
 }: SelectPrimitive.Trigger.Props & {
   /** Overrides the size of the `Select`. The popup keeps the size of the `Select`. */
   size?: SelectTriggerSize
-  /** hug = label width (default). full = fill the parent wrapper. */
-  width?: SelectTriggerWidth
+  /** hug = label width (default). full = fill the parent wrapper. A step of the box size scale fixes the width. */
+  width?: FieldWidth
 }): React.JSX.Element {
   const selectSize = React.useContext(SelectSizeContext);
   return (

@@ -3,6 +3,7 @@
 import { Combobox as ComboboxPrimitive } from '@base-ui/react/combobox';
 import * as React from 'react';
 
+import type { FieldWidth } from '../../lib/field-width';
 import { type ButtonPaint, paintName, resolveButtonPaint } from '../../lib/paint';
 import { cn } from '../../lib/utils';
 import { Box, type BoxSize } from '../box/Box';
@@ -102,6 +103,7 @@ function ComboboxInput({
   showTrigger = true,
   showClear = false,
   variant = 'field',
+  width,
   ...props
 }: ComboboxPrimitive.Input.Props & {
   showTrigger?: boolean
@@ -111,11 +113,13 @@ function ComboboxInput({
    * `ghost` has no border, fill or focus ring.
    */
   variant?: InputGroupVariant
+  /** `hug` fits the content; a step of the box size scale fixes the width. Omitted, the input fills its parent. */
+  width?: FieldWidth
 }): React.JSX.Element {
   return (
     <ComboboxPrimitive.InputGroup
-      render={<InputGroup variant={variant} />}
-      className={cn('w-auto', className)}
+      render={<InputGroup variant={variant} width={width} />}
+      className={className}
       // Base UI only reads `disabled` from the root, so a field disabled here would still open on a press in the group.
       onMouseDown={(event) => {
         if (disabled) {
@@ -176,13 +180,17 @@ function ComboboxSearch({
 
 function ComboboxChips({
   className,
+  width,
   ...props
 }: React.ComponentPropsWithRef<typeof ComboboxPrimitive.Chips> &
-  ComboboxPrimitive.Chips.Props): React.JSX.Element {
+  ComboboxPrimitive.Chips.Props & {
+    /** `hug` fits the content; a step of the box size scale fixes the width. Omitted, the chips fill their parent. */
+    width?: FieldWidth
+  }): React.JSX.Element {
   return (
     <ComboboxPrimitive.Chips
       data-slot="combobox-chips"
-      render={<InputGroup variant="field" />}
+      render={<InputGroup variant="field" width={width} />}
       className={cn('combobox-chips', className)}
       {...props}
     />

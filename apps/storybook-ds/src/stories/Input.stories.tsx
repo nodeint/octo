@@ -1,10 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { FieldWidth } from '@workspace/ds';
 import { Input } from '@workspace/ds/input';
 import { expect, fn, userEvent } from 'storybook/test';
 
 import { Captioned } from '../support/matrix';
 
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
+const WIDTHS = ['hug', 'xs', 'sm', 'md', 'full'] as const satisfies readonly FieldWidth[];
 const TYPES = ['text', 'email', 'password', 'number', 'search', 'url', 'tel', 'file'] as const;
 
 const TYPE_SAMPLES: Record<(typeof TYPES)[number], string> = {
@@ -30,6 +32,11 @@ const meta = {
   tags: ['autodocs'],
   argTypes: {
     type: { control: 'select', options: TYPES, description: 'The native input type. Default `text`.' },
+    width: {
+      control: 'select',
+      options: WIDTHS,
+      description: '`hug` fits the content, `full` fills the parent, a step (`xs` to `4xl`) fixes the width. Omitted, it fills the parent.',
+    },
     placeholder: { control: 'text', description: 'Hint shown while the field is empty.' },
     defaultValue: { control: 'text', description: 'Initial value of an uncontrolled field.' },
     disabled: { control: 'boolean', description: 'Blocks input and pointer events and paints the disabled colors.' },
@@ -51,7 +58,7 @@ const meta = {
           'A single-line text field built on the Base UI input. Use it for short free text, numbers, search, and file',
           'choice; use a textarea for several lines, and a select or combobox to pick from a list.',
           '',
-          '- The width is `100%` of its container, so set the width on the parent.',
+          '- The width is `100%` of its container unless `width` sets `hug` or a box size step.',
           '- Size comes from the `data-field-size` attribute (`xs`, `sm`, `md`, `lg`), the same scale the other text fields read.',
           '- Invalid paint follows `aria-invalid`; disabled paint follows `disabled`.',
           '- Inside an input group the group paints the border, fill and focus, and the field only keeps its text.',
@@ -79,6 +86,19 @@ export const Sizes: Story = {
       {SIZES.map((size) => (
         <Captioned key={size} caption={size}>
           <Input {...args} {...{ 'data-field-size': size }} aria-label={size} />
+        </Captioned>
+      ))}
+    </div>
+  ),
+};
+
+export const Widths: Story = {
+  parameters: { docs: { description: { story: '`hug` fits the content, a step fixes the width, `full` fills the parent. Omitted, it fills the parent.' } } },
+  render: () => (
+    <div style={stack}>
+      {WIDTHS.map((width) => (
+        <Captioned key={width} caption={width}>
+          <Input placeholder="Enter text" width={width} aria-label={width} />
         </Captioned>
       ))}
     </div>

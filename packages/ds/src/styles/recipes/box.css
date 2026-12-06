@@ -3,6 +3,12 @@
  * so Stack and Grid share these rules. Nothing here sets display or layout; `gap` only applies when the element is already flex or grid.
  */
 
+/* Not inherited: a nested Box would otherwise paint its ancestor's shadow. */
+@property --box-elevation {
+  syntax: '*';
+  inherits: false;
+}
+
 .box {
   box-shadow: var(--box-elevation, 0 0 #0000);
   &[data-paint] {

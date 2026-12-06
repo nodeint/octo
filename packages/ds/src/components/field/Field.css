@@ -33,10 +33,25 @@
   margin-block-start: 1px;
 }
 
+/* A control with a set width keeps it; the label takes the rest of the row and wraps inside it. */
+.field > [data-field-width] {
+  flex: none;
+}
+
+.field[data-orientation='horizontal']:has(> [data-field-width]) > [data-slot='field-label'] {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
 @container field-group (width >= 28rem) {
   .field[data-field-orientation='responsive'] {
     flex-direction: row;
     align-items: center;
+  }
+
+  .field[data-field-orientation='responsive']:has(> [data-field-width]) > [data-slot='field-label'] {
+    flex: 1 1 0%;
+    min-width: 0;
   }
 
   .field[data-field-orientation='responsive']:has(:is([data-slot='field-content'], [data-slot='field-header'])) {

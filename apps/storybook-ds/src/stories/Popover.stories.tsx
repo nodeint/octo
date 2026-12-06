@@ -1,8 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '@workspace/ds/button';
-import { Field, FieldGroup } from '@workspace/ds/field';
+import { Field, FieldGroup, FieldLabel } from '@workspace/ds/field';
 import { Input } from '@workspace/ds/input';
-import { Label } from '@workspace/ds/label';
 import {
   Popover,
   PopoverContent,
@@ -31,9 +30,13 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
+/** The popover renders open so the screenshot captures its popup. The docs page renders it closed. */
+const OPEN_POPUP = { screenshot: 'popup' } as const;
+
 export const Demo: Story = {
-  render: (args) => (
-    <Popover {...args}>
+  parameters: { ...OPEN_POPUP },
+  render: (args, { viewMode }) => (
+    <Popover defaultOpen={viewMode !== 'docs'} {...args}>
       <PopoverTrigger render={<Button variant="outline" />}>Open popover</PopoverTrigger>
       <PopoverPopup><PopoverContent width="xl">
         <PopoverHeader>
@@ -42,20 +45,20 @@ export const Demo: Story = {
         </PopoverHeader>
         <FieldGroup>
           <Field orientation="horizontal">
-            <Label htmlFor="popover-demo-width">Width</Label>
-            <Input id="popover-demo-width" defaultValue="100%" />
+            <FieldLabel htmlFor="popover-demo-width">Width</FieldLabel>
+            <Input id="popover-demo-width" width="md" defaultValue="100%" />
           </Field>
           <Field orientation="horizontal">
-            <Label htmlFor="popover-demo-max-width">Max. width</Label>
-            <Input id="popover-demo-max-width" defaultValue="300px" />
+            <FieldLabel htmlFor="popover-demo-max-width">Max. width</FieldLabel>
+            <Input id="popover-demo-max-width" width="md" defaultValue="300px" />
           </Field>
           <Field orientation="horizontal">
-            <Label htmlFor="popover-demo-height">Height</Label>
-            <Input id="popover-demo-height" defaultValue="25px" />
+            <FieldLabel htmlFor="popover-demo-height">Height</FieldLabel>
+            <Input id="popover-demo-height" width="md" defaultValue="25px" />
           </Field>
           <Field orientation="horizontal">
-            <Label htmlFor="popover-demo-max-height">Max. height</Label>
-            <Input id="popover-demo-max-height" defaultValue="none" />
+            <FieldLabel htmlFor="popover-demo-max-height">Max. height</FieldLabel>
+            <Input id="popover-demo-max-height" width="md" defaultValue="none" />
           </Field>
         </FieldGroup>
       </PopoverContent></PopoverPopup>
@@ -106,12 +109,12 @@ export const WithForm: Story = {
         </PopoverHeader>
         <FieldGroup>
           <Field orientation="horizontal">
-            <Label htmlFor="popover-width">Width</Label>
-            <Input id="popover-width" defaultValue="100%" />
+            <FieldLabel htmlFor="popover-width">Width</FieldLabel>
+            <Input id="popover-width" width="md" defaultValue="100%" />
           </Field>
           <Field orientation="horizontal">
-            <Label htmlFor="popover-height">Height</Label>
-            <Input id="popover-height" defaultValue="25px" />
+            <FieldLabel htmlFor="popover-height">Height</FieldLabel>
+            <Input id="popover-height" width="md" defaultValue="25px" />
           </Field>
         </FieldGroup>
       </PopoverContent></PopoverPopup>

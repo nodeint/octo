@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { FieldWidth } from '@workspace/ds';
 import { Icon } from '@workspace/ds/icon';
 import { Input } from '@workspace/ds/input';
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupText } from '@workspace/ds/input-group';
@@ -8,6 +9,7 @@ import { expect, userEvent } from 'storybook/test';
 import { Captioned, Matrix } from '../support/matrix';
 
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
+const WIDTHS = ['hug', 'xs', 'sm', 'md', 'full'] as const satisfies readonly FieldWidth[];
 const VARIANTS = ['field', 'outline', 'ghost'] as const;
 const ALIGNS = ['inline-start', 'inline-end', 'block-start', 'block-end'] as const;
 
@@ -27,6 +29,11 @@ const meta = {
       control: 'inline-radio',
       options: SIZES,
       description: 'One step of the control scale. The field inside takes it too. Default `md`.',
+    },
+    width: {
+      control: 'select',
+      options: WIDTHS,
+      description: '`hug` fits the content, `full` fills the parent, a step (`xs` to `4xl`) fixes the width. Omitted, it fills the parent.',
     },
     className: { table: { disable: true } },
     children: { table: { disable: true } },
@@ -105,6 +112,22 @@ export const Sizes: Story = {
         </InputGroup>
       )}
     </Matrix>
+  ),
+};
+
+export const Widths: Story = {
+  parameters: { docs: { description: { story: 'The group takes the width; the input inside fills it.' } } },
+  render: () => (
+    <div style={stack}>
+      {WIDTHS.map((width) => (
+        <Captioned key={width} caption={width}>
+          <InputGroup width={width}>
+            <Input placeholder="Search" aria-label={width} />
+            <InputGroupAddon align="inline-end"><Icon name="search" size="sm" /></InputGroupAddon>
+          </InputGroup>
+        </Captioned>
+      ))}
+    </div>
   ),
 };
 

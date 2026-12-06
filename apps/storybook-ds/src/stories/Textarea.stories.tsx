@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { FieldWidth } from '@workspace/ds';
 import { Button } from '@workspace/ds/button';
 import { Field, FieldDescription, FieldHeader, FieldLabel } from '@workspace/ds/field';
 import { Textarea } from '@workspace/ds/textarea';
@@ -6,6 +7,7 @@ import { expect, fn, userEvent } from 'storybook/test';
 
 import { Captioned } from '../support/matrix';
 
+const WIDTHS = ['hug', 'xs', 'sm', 'md', 'full'] as const satisfies readonly FieldWidth[];
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
 
 const LONG_VALUE = Array.from({ length: 6 }, (_, index) => `Line ${index + 1} of a value taller than the field.`).join('\n');
@@ -19,6 +21,11 @@ const meta = {
   component: Textarea,
   tags: ['autodocs'],
   argTypes: {
+    width: {
+      control: 'select',
+      options: WIDTHS,
+      description: '`hug` fits the content, `full` fills the parent, a step (`xs` to `4xl`) fixes the width. Omitted, it fills the parent.',
+    },
     placeholder: { control: 'text', description: 'Hint shown while the field is empty.' },
     defaultValue: { control: 'text', description: 'Initial value of an uncontrolled field.' },
     rows: { control: 'number', description: 'Minimum visible lines; the field grows with its content.' },
@@ -35,7 +42,7 @@ const meta = {
         component: [
           'A multi-line text field. Use it for free text that runs over several lines; use `Input` for one line.',
           '',
-          '- The width is `100%` of its container, so set the width on the parent.',
+          '- The width is `100%` of its container unless `width` sets `hug` or a box size step.',
           '- The height follows the content (`field-sizing: content`), with a minimum, and the user can resize it.',
           '- Size comes from the `data-field-size` attribute (`xs`, `sm`, `md`, `lg`), the same scale as `Input`.',
           '- Invalid paint follows `aria-invalid`; disabled paint follows `disabled`.',
@@ -61,6 +68,19 @@ export const Sizes: Story = {
       {SIZES.map((size) => (
         <Captioned key={size} caption={size}>
           <Textarea {...args} {...{ 'data-field-size': size }} aria-label={size} />
+        </Captioned>
+      ))}
+    </div>
+  ),
+};
+
+export const Widths: Story = {
+  parameters: { docs: { description: { story: '`hug` fits the content, a step fixes the width, `full` fills the parent. Omitted, it fills the parent.' } } },
+  render: () => (
+    <div style={stack}>
+      {WIDTHS.map((width) => (
+        <Captioned key={width} caption={width}>
+          <Textarea placeholder="Type your message here." width={width} aria-label={width} />
         </Captioned>
       ))}
     </div>

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { FieldWidth } from '@workspace/ds';
 import { Field, FieldDescription, FieldError, FieldGroup, FieldHeader, FieldLabel } from '@workspace/ds/field';
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectPopup, SelectSeparator, SelectTrigger, SelectValue } from '@workspace/ds/select';
 import { Switch } from '@workspace/ds/switch';
@@ -8,7 +9,7 @@ import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { Captioned, Matrix } from '../support/matrix';
 
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
-const WIDTHS = ['hug', 'full'] as const;
+const WIDTHS = ['hug', 'xs', 'sm', 'md', 'full'] as const satisfies readonly FieldWidth[];
 
 const FRUITS = [
   { label: 'Apple', value: 'apple' },
@@ -94,7 +95,7 @@ const meta = {
     width: {
       control: 'inline-radio',
       options: WIDTHS,
-      description: '`hug` fits the label; `full` fills the parent.',
+      description: '`hug` fits the label, `full` fills the parent, a step (`xs` to `4xl`) fixes the width.',
     },
     disabled: { control: 'boolean', description: 'Prevents opening the list and dims the trigger.' },
     className: { table: { disable: true } },
@@ -162,7 +163,7 @@ export const Sizes: Story = {
 };
 
 export const Widths: Story = {
-  parameters: { docs: { description: { story: '`hug` fits the label, `full` fills the parent.' } } },
+  parameters: { docs: { description: { story: '`hug` fits the label, a step fixes the width, `full` fills the parent.' } } },
   render: () => (
     <FieldGroup>
       {WIDTHS.map((width) => (

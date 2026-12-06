@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { FieldWidth } from '@workspace/ds';
 import {
   Combobox,
   ComboboxChip,
@@ -26,6 +27,9 @@ import { Text } from '@workspace/ds/text';
 import * as React from 'react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 
+import { Captioned } from '../support/matrix';
+
+const WIDTHS = ['hug', 'xs', 'sm', 'md', 'full'] as const satisfies readonly FieldWidth[];
 const FRAMEWORKS = ['Next.js', 'SvelteKit', 'Nuxt.js', 'Remix', 'Astro'] as const;
 
 /** Items of `FRAMEWORKS` whose name contains `js`. */
@@ -200,6 +204,22 @@ function MultipleExample(): React.JSX.Element {
     </Combobox>
   );
 }
+
+export const Widths: Story = {
+  parameters: { docs: { description: { story: '`width` on `ComboboxInput` and `ComboboxChips` sets the field; the popup keeps the field width.' } } },
+  render: () => (
+    <div style={{ display: 'grid', gap: '1rem' }}>
+      {WIDTHS.map((width) => (
+        <Captioned key={width} caption={width}>
+          <Combobox items={FRAMEWORKS}>
+            <ComboboxInput width={width} placeholder="Select a framework" aria-label={width} />
+            <FrameworkItems />
+          </Combobox>
+        </Captioned>
+      ))}
+    </div>
+  ),
+};
 
 export const Multiple: Story = {
   parameters: { docs: { description: { story: 'With `multiple`, each pick becomes a chip in a row that the popup anchors to.' } } },

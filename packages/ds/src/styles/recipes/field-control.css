@@ -6,7 +6,7 @@
  * which wins because `components` sits above `recipes`. The class is not `field`: that one is the Field wrapper
  * (Field.css).
  *
- * Hooks: `data-field-width='hug'` fits the width to the content (default is the full width of the parent);
+ * Hooks: `data-field-width` is `hug` (fit the content), `full`, or a box size step `xs`-`4xl` (default is the full width of the parent);
  * `--group-field-*` lets a group override the size set, and `--group-field-flex`, `--group-field-padding-inline-*`
  * are set by the input group.
  *
@@ -19,9 +19,62 @@
  *   shadow-focus, shadow-invalid     focus and invalid halo
  *   fg-placeholder                   placeholder text
  */
+/*
+ * Width hook for a field-like control (field-control, input group): `data-field-width` sets `--field-width`, which the
+ * control reads for its `width`. Not inherited, so an input inside a sized group keeps filling the group.
+ */
+@property --field-width {
+  syntax: '*';
+  inherits: false;
+}
+
+[data-field-width] {
+  max-width: 100%;
+
+  &[data-field-width='hug'] {
+    --field-width: fit-content;
+  }
+
+  &[data-field-width='full'] {
+    --field-width: 100%;
+  }
+
+  &[data-field-width='xs'] {
+    --field-width: var(--surface-w-xs);
+  }
+
+  &[data-field-width='sm'] {
+    --field-width: var(--surface-w-sm);
+  }
+
+  &[data-field-width='md'] {
+    --field-width: var(--surface-w-md);
+  }
+
+  &[data-field-width='lg'] {
+    --field-width: var(--surface-w-lg);
+  }
+
+  &[data-field-width='xl'] {
+    --field-width: var(--surface-w-xl);
+  }
+
+  &[data-field-width='2xl'] {
+    --field-width: var(--surface-w-2xl);
+  }
+
+  &[data-field-width='3xl'] {
+    --field-width: var(--surface-w-3xl);
+  }
+
+  &[data-field-width='4xl'] {
+    --field-width: var(--surface-w-4xl);
+  }
+}
+
 .field-control {
   outline: none;
-  width: 100%;
+  width: var(--field-width, 100%);
   min-width: 0;
   flex: var(--group-field-flex, initial);
   height: var(--group-field-height, var(--field-height));
@@ -64,11 +117,6 @@
       width: var(--icon-md);
       height: var(--icon-md);
     }
-  }
-
-  &[data-field-width='hug'] {
-    width: fit-content;
-    max-width: 100%;
   }
 
   /* A hovered <label> also puts :hover on the control it labels; the pointer is on the label, not the field, so skip the paint. */

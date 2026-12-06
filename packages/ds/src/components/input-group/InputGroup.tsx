@@ -1,5 +1,6 @@
 import * as React from 'react';
 
+import type { FieldWidth } from '../../lib/field-width';
 import { type GroupFieldVariant, resolveGroupPaint } from '../../lib/group-paint';
 import type { OmitFromUnion } from '../../lib/paint';
 import { cn } from '../../lib/utils';
@@ -25,8 +26,9 @@ function InputGroup({
   className,
   variant = 'outline',
   size = 'md',
+  width,
   ...props
-}: React.ComponentProps<'div'> & {
+}: Omit<React.ComponentProps<'div'>, 'width'> & {
   /**
    * Sets the border and fill of the group and the colors of its addons. Defaults to outline.
    * A direct Input or Textarea draws none of its own and takes the group's size.
@@ -36,6 +38,8 @@ function InputGroup({
   variant?: InputGroupVariant
   /** One step of the control scale. The input or textarea inside takes it too. */
   size?: InputGroupSize
+  /** `hug` fits the content; a step of the box size scale fixes the width. Omitted, the group fills its parent. */
+  width?: FieldWidth
 }): React.JSX.Element {
   const paint = resolveGroupPaint(variant);
   return (
@@ -43,6 +47,7 @@ function InputGroup({
       data-slot="input-group"
       data-group-variant={variant}
       data-group-size={size}
+      data-field-width={width}
       data-paint={paint.paint}
       data-bordered={paint.bordered ? '' : undefined}
       role="group"

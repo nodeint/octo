@@ -55,7 +55,7 @@
   position: relative;
   display: flex;
   align-items: center;
-  width: 100%;
+  width: var(--field-width, 100%);
   min-width: 0;
   gap: var(--group-gap);
   height: var(--group-field-height);

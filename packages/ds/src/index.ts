@@ -37,6 +37,7 @@ export * from './components/text/Text';
 export * from './components/text-button/TextButton';
 export * from './components/text-highlight/TextHighlight';
 export * from './components/textarea/Textarea';
+export * from './lib/field-width';
 export * from './lib/flex';
 export * from './lib/group-paint';
 export * from './lib/menu-item';

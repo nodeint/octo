@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add `width` (`FieldWidth`: `hug` or a box size step) to `Input`, `Textarea`, `InputGroup`, `ComboboxInput` and `ComboboxChips`, and widen `SelectTrigger` `width` to the same set. A horizontal `Field` gives the label the rest of the row beside a sized control.
+- Stop `--box-elevation` inheriting, so a `Box`, `Stack` or `Grid` inside a shadowed `Box` no longer paints its ancestor's shadow.
 - Move `Popover` (with its parts) to `@workspace/ds/popover`. All remain exported from `@workspace/ui`. The styles load from `@workspace/ds/styles.css`.
 - Move `DropdownMenu` and `ContextMenu` (with their parts) to `@workspace/ds/dropdown-menu` and `@workspace/ds/context-menu`,
   and `OverlayWidth` to `@workspace/ds`. All remain exported from `@workspace/ui`. Both menus now style only with the shared
