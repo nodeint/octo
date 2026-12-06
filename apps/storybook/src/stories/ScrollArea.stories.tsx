@@ -64,7 +64,7 @@ export const Horizontal: Story = {
             <figure key={artist} style={{ margin: 0, flexShrink: 0 }}>
               <Box
                 radius="sm"
-                surface={index === 0 ? 'muted' : 'accent'}
+                variant={index === 0 ? 'secondary' : 'subtle'}
                 style={{ width: '7.5rem', aspectRatio: '3 / 4' }}
               />
               <Text render={<figcaption />} variant="caption" style={{ paddingBlockStart: '0.5rem' }}>

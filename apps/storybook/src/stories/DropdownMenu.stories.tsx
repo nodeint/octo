@@ -347,7 +347,7 @@ export const AvatarTrigger: Story = {
   name: 'Avatar',
   render: (args) => (
     <DropdownMenu>
-      <DropdownMenuTrigger {...args} variant="ghost" shape="icon" aria-label="Account menu">
+      <DropdownMenuTrigger {...args} tone={undefined} emphasis={undefined} variant="ghost" shape="icon" aria-label="Account menu">
         <Avatar>
           <AvatarImage src={shadcnAvatar} alt="shadcn" />
           <AvatarFallback>LR</AvatarFallback>

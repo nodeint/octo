@@ -37,7 +37,8 @@ export const Demo: Story = {
 export const Focused: Story = {
   args: { defaultValue: 33, max: 100, step: 1 },
   play: ({ canvasElement }) => {
-    canvasElement.querySelector('input')?.focus({ focusVisible: true });
+    const options: FocusOptions & { focusVisible: boolean } = { focusVisible: true };
+    canvasElement.querySelector('input')?.focus(options);
   },
 };
 

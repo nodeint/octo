@@ -7,7 +7,7 @@ import type { FlexJustify } from '../flex/Flex';
 
 type TextButtonUnderline = 'none' | 'hover' | 'always';
 type TextButtonEmphasis = 'ghost' | 'ghost-subtle';
-/** The presets that stay distinct once there is no fill and no border; `Button`'s `outline` and `secondary` read as `ghost`. */
+/** The presets that stay distinct with no fill and no border; `Button`'s `outline` and `secondary` read as `ghost`. */
 type TextButtonVariant = 'default' | 'ghost' | 'muted' | 'destructive' | 'info' | 'success' | 'warning';
 
 const TEXT_BUTTON_PRESETS: Record<TextButtonVariant, { tone: SurfaceTone, emphasis: TextButtonEmphasis }> = {
@@ -60,7 +60,7 @@ type TextButtonProps = ButtonPrimitive.Props & TextButtonPaint & {
  * - it is meant for short labels: it is `inline-flex`, so its label does not wrap.
  */
 function TextButton({
-  variant,
+  variant = 'default',
   tone,
   emphasis,
   underline = 'none',
@@ -70,7 +70,7 @@ function TextButton({
   ...props
 }: TextButtonProps): React.JSX.Element {
   const paint = tone === undefined && emphasis === undefined
-    ? TEXT_BUTTON_PRESETS[variant ?? 'default']
+    ? TEXT_BUTTON_PRESETS[variant]
     : { tone: tone ?? 'primary', emphasis: emphasis ?? 'ghost' };
   return (
     <ButtonPrimitive

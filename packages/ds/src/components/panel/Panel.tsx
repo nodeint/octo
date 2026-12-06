@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-import type { OmitFromUnion, SurfacePaint } from '../../lib/paint';
+import type { OmitFromUnion, SurfaceAxes, SurfacePaint } from '../../lib/paint';
 import { cn } from '../../lib/utils';
 import type { BoxPadding, BoxProps } from '../box/Box';
 import { Box } from '../box/Box';
@@ -27,6 +27,9 @@ import { Stack } from '../stack/Stack';
 
 /** One scale for every panel: space and corner radius (`recipes/panel.css`). */
 type PanelSize = 'xs' | 'sm' | 'md' | 'lg';
+
+/** The paint of a panel that sets none. */
+const DEFAULT_PAINT = { tone: 'base', emphasis: 'surface' } as const satisfies SurfaceAxes;
 
 /** The secondary surface of a filled band. */
 const FILLED_PAINT: SurfacePaint = { tone: 'base', emphasis: 'surface-secondary' };
@@ -57,10 +60,14 @@ function Panel({
   figureBleed,
   revealScope,
   className,
-  tone = 'base',
-  emphasis = 'surface',
+  variant,
+  tone,
+  emphasis,
   ...props
 }: PanelProps): React.JSX.Element {
+  const paint: SurfacePaint = variant === undefined
+    ? { tone: tone ?? DEFAULT_PAINT.tone, emphasis: emphasis ?? DEFAULT_PAINT.emphasis }
+    : { variant };
   return (
     <PanelSizeContext.Provider value={size}>
       <Stack
@@ -74,8 +81,7 @@ function Panel({
         radius={size}
         className={cn('panel', className)}
         bordered={true}
-        tone={tone}
-        emphasis={emphasis}
+        {...paint}
         {...props}
       />
     </PanelSizeContext.Provider>

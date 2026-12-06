@@ -89,7 +89,7 @@ export const Disabled: Story = {
       <Toggle {...args} aria-label="Toggle disabled">
         Disabled
       </Toggle>
-      <Toggle {...args} variant="outline" aria-label="Toggle disabled outline">
+      <Toggle {...args} emphasis={undefined} variant="outline" aria-label="Toggle disabled outline">
         Disabled
       </Toggle>
     </Stack>

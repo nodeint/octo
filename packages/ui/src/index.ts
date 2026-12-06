@@ -35,7 +35,7 @@ export type { BannerActionProps, BannerContentProps, BannerDescriptionProps, Ban
 export { Banner, BannerAction, BannerContent, BannerDescription, BannerMedia, BannerTitle } from '@workspace/ds/banner';
 export type { BoxBleed, BoxBordered, BoxBorderSide, BoxBorderType, BoxBorderWidth, BoxGap, BoxPadding, BoxPaddingSide, BoxPaint, BoxProps, BoxRadius, BoxShadow } from '@workspace/ds/box';
 export { Box } from '@workspace/ds/box';
-export type { BubbleAlign, BubbleProps, BubbleVariant } from '@workspace/ds/bubble';
+export type { BubbleAlign, BubbleProps } from '@workspace/ds/bubble';
 export { Bubble, BubbleContent, BubbleGroup } from '@workspace/ds/bubble';
 export type { ButtonProps, ButtonShape, ButtonSize } from '@workspace/ds/button';
 export { Button } from '@workspace/ds/button';
@@ -62,8 +62,6 @@ export { InputGroup, InputGroupAddon, InputGroupButton, InputGroupText } from '@
 export { Label } from '@workspace/ds/label';
 export type { LinkButtonEmphasis, LinkButtonProps, LinkButtonUnderline } from '@workspace/ds/link-button';
 export { LinkButton } from '@workspace/ds/link-button';
-export type { TextButtonEmphasis, TextButtonProps, TextButtonUnderline, TextButtonVariant } from '@workspace/ds/text-button';
-export { TextButton } from '@workspace/ds/text-button';
 export type { MediaKind, MediaProps, MediaRatio, MediaSize, MediaVariant } from '@workspace/ds/media';
 export { Media } from '@workspace/ds/media';
 export type { PanelProps, PanelScrollAreaProps, PanelSize } from '@workspace/ds/panel';
@@ -84,5 +82,7 @@ export type { TabsListSize, TabsListVariant } from '@workspace/ds/tabs';
 export { Tabs, TabsContent, TabsList, TabsTrigger } from '@workspace/ds/tabs';
 export type { TextAlign, TextOverflow, TextProps, TextRole } from '@workspace/ds/text';
 export { Text } from '@workspace/ds/text';
+export type { TextButtonEmphasis, TextButtonProps, TextButtonUnderline, TextButtonVariant } from '@workspace/ds/text-button';
+export { TextButton } from '@workspace/ds/text-button';
 export { TextHighlight } from '@workspace/ds/text-highlight';
 export { Textarea } from '@workspace/ds/textarea';

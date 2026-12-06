@@ -170,11 +170,11 @@ export const Loading: Story = {
   },
   render: (args) => (
     <Stack orientation="horizontal">
-      <Button {...args} variant="outline" disabled>
+      <Button {...args} {...{ variant: 'outline', tone: undefined, emphasis: undefined }} disabled>
         <Spinner />
         Generating
       </Button>
-      <Button {...args} variant="secondary" disabled>
+      <Button {...args} tone={undefined} emphasis={undefined} variant="secondary" disabled>
         Downloading
         <Spinner />
       </Button>

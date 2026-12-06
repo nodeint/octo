@@ -28,7 +28,7 @@ const SIZES = ['sm', 'md'] as const;
 type Emphasis = NonNullable<BannerProps['emphasis']>;
 
 const EMPHASES = [
-  { emphasis: 'solid', bordered: false, mediaEmphasis: 'contrast', mediaBordered: false },
+  { emphasis: 'solid', bordered: false, mediaEmphasis: 'surface', mediaBordered: false },
   { emphasis: 'solid-subtle', bordered: false, mediaEmphasis: 'solid', mediaBordered: false },
   { emphasis: 'ghost', bordered: true, mediaEmphasis: 'solid-subtle', mediaBordered: false },
 ] as const satisfies readonly {

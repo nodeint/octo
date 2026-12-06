@@ -71,7 +71,7 @@ function AlertDialogHeader(props: React.ComponentProps<typeof PanelHeader>): Rea
 }
 
 function AlertDialogHeaderMedia(props: React.ComponentProps<typeof PanelHeaderMedia>): React.JSX.Element {
-  return <PanelHeaderMedia data-slot="alert-dialog-header-media" variant="secondary" {...props} />;
+  return <PanelHeaderMedia data-slot="alert-dialog-header-media" {...props} />;
 }
 
 function AlertDialogHeaderContent(props: React.ComponentProps<typeof PanelHeaderContent>): React.JSX.Element {
