@@ -72,7 +72,7 @@ function DropdownMenuContent({ className, width = 'sm', ...props }: DropdownMenu
       radius="md"
       shadow="floating"
       bordered={true}
-      className={cn('menu-content', className)}
+      className={cn(' menu-content', className)}
       {...props}
     />
   );
@@ -106,8 +106,7 @@ function DropdownMenuPopup({
       >
         <MenuPrimitive.Popup
           data-slot="dropdown-menu-popup"
-          data-width="anchor"
-          className={cn(className)}
+          className={cn('floating-content', className)}
           {...props}
         />
       </MenuPrimitive.Positioner>
@@ -199,7 +198,6 @@ function DropdownMenuSubContent({
   return (
     <DropdownMenuPopup
       data-slot="dropdown-menu-sub-content"
-      data-width="auto"
       className={cn('menu-sub-content', className)}
       align={align}
       alignOffset={alignOffset}

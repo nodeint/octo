@@ -40,7 +40,7 @@
 }
 
 .menu-checkable {
-  padding-right: var(--surface-space-3xl);
+  padding-inline-end: var(--surface-space-3xl);
 }
 
 /* Rows with an `inset` flag line up under rows that carry an indicator or icon. */
@@ -78,20 +78,20 @@
 .menu-indicator {
   pointer-events: none;
   position: absolute;
-  right: var(--surface-space-md);
+  inset-inline-end: var(--surface-space-md);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-/* Row container inside a floating-content popup: the gap spaces rows. The popup owns the padding (--floating-inset), so the height cap leaves room for it. */
+/* Row container inside a floating-content popup: the gap spaces rows. A surface that pads it sets --inset; a list inside one subtracts it from the height cap. */
 .menu-content {
   --menu-gap: var(--surface-space-sm);
 
   display: flex;
   flex-direction: column;
   gap: var(--menu-gap);
-  max-height: calc(min(var(--surface-h-lg), var(--available-height)) - var(--floating-inset) * 2);
+  max-height: min(var(--surface-h-lg), var(--available-height));
   overflow-x: hidden;
   overflow-y: auto;
   scrollbar-width: none;
@@ -115,7 +115,7 @@
 .menu-separator {
   flex-shrink: 0;
   height: 1px;
-  margin-inline: calc(var(--floating-inset) * -1);
+  margin-inline: calc(var(--inset, 0px) * -1);
   background-color: var(--base-border);
 
   /* Bleeds to the menu edges by default; `inset` keeps it inside the menu padding. */
@@ -150,9 +150,4 @@
 /* The context menu opens on the area, so its text is not selected by the press that opens it. */
 .menu-context-trigger {
   user-select: none;
-}
-
-/* A content with its own `width` sets the popup width: the popup fits it instead of matching the trigger. */
-.floating-content[data-width='anchor']:has(> [data-box-width]) {
-  width: auto;
 }

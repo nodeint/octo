@@ -42,6 +42,7 @@
     "./label": "./src/components/label/Label.tsx",
     "./media": "./src/components/media/Media.tsx",
     "./panel": "./src/components/panel/Panel.tsx",
+    "./popover": "./src/components/popover/Popover.tsx",
     "./radio-group": "./src/components/radio-group/RadioGroup.tsx",
     "./scroll-area": "./src/components/scroll-area/ScrollArea.tsx",
     "./scrollable": "./src/components/scrollable/Scrollable.tsx",

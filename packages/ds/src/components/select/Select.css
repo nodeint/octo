@@ -9,16 +9,44 @@
 }
 
 /*
+ * Base UI sizes the positioner and gives the popup `height: 100%` when it aligns the chosen item with the trigger, and scrolls
+ * the list. The popup, the content and the list pass that height down as a flex chain, so the list is the one box that
+ * shrinks and scrolls. `max-height` caps the popup when it is placed beside the trigger instead.
+ */
+.select-popup {
+  display: flex;
+  flex-direction: column;
+  max-height: min(var(--surface-h-xl), var(--available-height));
+}
+
+/* Without a `width` step the content is as wide as the trigger; the minimum width keeps a narrow trigger from breaking the layout. */
+.select-content:not([data-box-width]) {
+  width: var(--anchor-width);
+  min-width: var(--surface-w-sm);
+}
+
+/*
  * With alignItemWithTrigger the popup shifts so the chosen item's text sits over the trigger's value. The item text is
- * --floating-inset plus the row's inline padding from the popup edge and the value is --field-inset from the trigger edge,
- * so the row padding is their difference and the popup covers the trigger edge to edge at every size.
+ * --inset plus the row's inline padding from the content edge and the value is --field-inset from the trigger edge,
+ * so the row padding is their difference and the content covers the trigger edge to edge at every size.
  * The popup carries the trigger's data-field-size, which gives it --field-inset (recipes/field-control.css).
  */
 .select-content {
-  --menu-item-px: calc(var(--field-inset) - var(--floating-inset));
+  --menu-item-px: calc(var(--field-inset) - var(--inset));
 
   position: relative;
   isolation: isolate;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* Two classes so it beats `.menu-content` whatever the stylesheet order; the list gives up the content padding and shrinks. */
+.select-content .select-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
 }
 
 .select-item-text {

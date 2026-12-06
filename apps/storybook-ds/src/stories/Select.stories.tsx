@@ -1,8 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Field, FieldDescription, FieldError, FieldGroup, FieldHeader, FieldLabel } from '@workspace/ds/field';
-import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSeparator, SelectTrigger, SelectValue } from '@workspace/ds/select';
+import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectPopup, SelectSeparator, SelectTrigger, SelectValue } from '@workspace/ds/select';
 import { Switch } from '@workspace/ds/switch';
 import * as React from 'react';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 import { Captioned, Matrix } from '../support/matrix';
 
@@ -124,7 +125,7 @@ export const Demo: Story = {
       <SelectTrigger {...args}>
         <SelectValue placeholder="Select a fruit" />
       </SelectTrigger>
-      <SelectContent>
+      <SelectPopup><SelectContent>
         <SelectGroup>
           <SelectLabel>Fruits</SelectLabel>
           {FRUITS.map((item) => (
@@ -133,7 +134,7 @@ export const Demo: Story = {
             </SelectItem>
           ))}
         </SelectGroup>
-      </SelectContent>
+      </SelectContent></SelectPopup>
     </Select>
   ),
 };
@@ -147,13 +148,13 @@ export const Sizes: Story = {
           <SelectTrigger width="hug" aria-label={size}>
             <SelectValue />
           </SelectTrigger>
-          <SelectContent>
+          <SelectPopup><SelectContent>
             <SelectGroup>
               {FRUITS.map((item) => (
                 <SelectItem key={item.value} value={item.value}>{item.label}</SelectItem>
               ))}
             </SelectGroup>
-          </SelectContent>
+          </SelectContent></SelectPopup>
         </Select>
       )}
     </Matrix>
@@ -170,13 +171,13 @@ export const Widths: Story = {
             <SelectTrigger width={width} aria-label={width}>
               <SelectValue />
             </SelectTrigger>
-            <SelectContent>
+            <SelectPopup><SelectContent>
               <SelectGroup>
                 {FRUITS.map((item) => (
                   <SelectItem key={item.value} value={item.value}>{item.label}</SelectItem>
                 ))}
               </SelectGroup>
-            </SelectContent>
+            </SelectContent></SelectPopup>
           </Select>
         </Captioned>
       ))}
@@ -191,13 +192,13 @@ export const Disabled: Story = {
       <SelectTrigger {...args}>
         <SelectValue placeholder="Select a fruit" />
       </SelectTrigger>
-      <SelectContent>
+      <SelectPopup><SelectContent>
         <SelectGroup>
           {FRUITS.map((item) => (
             <SelectItem key={item.value} value={item.value}>{item.label}</SelectItem>
           ))}
         </SelectGroup>
-      </SelectContent>
+      </SelectContent></SelectPopup>
     </Select>
   ),
 };
@@ -211,13 +212,13 @@ export const Invalid: Story = {
         <SelectTrigger {...args} id="select-invalid" aria-invalid>
           <SelectValue placeholder="Select a fruit" />
         </SelectTrigger>
-        <SelectContent>
+        <SelectPopup><SelectContent>
           <SelectGroup>
             {FRUITS.map((item) => (
               <SelectItem key={item.value} value={item.value}>{item.label}</SelectItem>
             ))}
           </SelectGroup>
-        </SelectContent>
+        </SelectContent></SelectPopup>
       </Select>
       <FieldError>Please select a fruit.</FieldError>
     </Field>
@@ -225,13 +226,21 @@ export const Invalid: Story = {
 };
 
 export const Groups: Story = {
-  parameters: { docs: { description: { story: 'Groups with labels, split by a separator.' } } },
+  parameters: {
+    screenshot: 'popup',
+    docs: { description: { story: 'Groups with labels, split by a separator.' } },
+  },
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('combobox'));
+    const popup = await within(canvasElement.ownerDocument.body).findByRole('listbox');
+    await waitFor(() => expect(popup).toBeVisible());
+  },
   render: (args) => (
     <Select>
       <SelectTrigger {...args}>
         <SelectValue placeholder="Select a food" />
       </SelectTrigger>
-      <SelectContent>
+      <SelectPopup><SelectContent>
         <SelectGroup>
           <SelectLabel>Fruits</SelectLabel>
           {FRUITS.map((item) => (
@@ -245,7 +254,7 @@ export const Groups: Story = {
             <SelectItem key={item.value} value={item.value}>{item.label}</SelectItem>
           ))}
         </SelectGroup>
-      </SelectContent>
+      </SelectContent></SelectPopup>
     </Select>
   ),
 };
@@ -257,7 +266,7 @@ export const DisabledItem: Story = {
       <SelectTrigger {...args}>
         <SelectValue placeholder="Select a fruit" />
       </SelectTrigger>
-      <SelectContent>
+      <SelectPopup><SelectContent>
         <SelectGroup>
           {FRUITS.map((item) => (
             <SelectItem key={item.value} value={item.value} disabled={item.value === 'grapes'}>
@@ -265,7 +274,7 @@ export const DisabledItem: Story = {
             </SelectItem>
           ))}
         </SelectGroup>
-      </SelectContent>
+      </SelectContent></SelectPopup>
     </Select>
   ),
 };
@@ -295,13 +304,13 @@ export const AlignItem: Story = {
             <SelectTrigger {...args}>
               <SelectValue />
             </SelectTrigger>
-            <SelectContent alignItemWithTrigger={alignItemWithTrigger}>
+            <SelectPopup alignItemWithTrigger={alignItemWithTrigger}><SelectContent>
               <SelectGroup>
                 {FRUITS.map((item) => (
                   <SelectItem key={item.value} value={item.value}>{item.label}</SelectItem>
                 ))}
               </SelectGroup>
-            </SelectContent>
+            </SelectContent></SelectPopup>
           </Select>
         </Field>
       </FieldGroup>
@@ -310,13 +319,21 @@ export const AlignItem: Story = {
 };
 
 export const Scrollable: Story = {
-  parameters: { docs: { description: { story: 'A long list scrolls, with scroll buttons at the edges.' } } },
+  parameters: {
+    screenshot: 'popup',
+    docs: { description: { story: 'A long list is capped to the available height and scrolls, with scroll buttons at the edges.' } },
+  },
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('combobox'));
+    const popup = await within(canvasElement.ownerDocument.body).findByRole('listbox');
+    await waitFor(() => expect(popup).toBeVisible());
+  },
   render: (args) => (
     <Select>
       <SelectTrigger {...args}>
         <SelectValue placeholder="Select a timezone" />
       </SelectTrigger>
-      <SelectContent>
+      <SelectPopup><SelectContent>
         {TIMEZONES.map((region) => (
           <SelectGroup key={region.label}>
             <SelectLabel>{region.label}</SelectLabel>
@@ -325,26 +342,34 @@ export const Scrollable: Story = {
             ))}
           </SelectGroup>
         ))}
-      </SelectContent>
+      </SelectContent></SelectPopup>
     </Select>
   ),
 };
 
 export const Rtl: Story = {
-  parameters: { docs: { description: { story: 'In a right-to-left context the trigger and list mirror.' } } },
+  parameters: {
+    screenshot: 'popup',
+    docs: { description: { story: 'In a right-to-left context the trigger and list mirror.' } },
+  },
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('combobox'));
+    const popup = await within(canvasElement.ownerDocument.body).findByRole('listbox');
+    await waitFor(() => expect(popup).toBeVisible());
+  },
   render: (args) => (
-    <Select items={RTL_LANGUAGES} defaultValue="ar">
+    <Select items={RTL_LANGUAGES} defaultValue="ar" dir="rtl">
       <SelectTrigger {...args} dir="rtl">
         <SelectValue placeholder="اختر لغة" />
       </SelectTrigger>
-      <SelectContent dir="rtl">
+      <SelectPopup dir="rtl"><SelectContent>
         <SelectGroup>
           <SelectLabel>اللغات</SelectLabel>
           {RTL_LANGUAGES.map((item) => (
             <SelectItem key={item.value} value={item.value}>{item.label}</SelectItem>
           ))}
         </SelectGroup>
-      </SelectContent>
+      </SelectContent></SelectPopup>
     </Select>
   ),
 };

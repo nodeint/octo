@@ -24,6 +24,7 @@ export * from './components/label/Label';
 export * from './components/link-button/LinkButton';
 export * from './components/media/Media';
 export * from './components/panel/Panel';
+export * from './components/popover/Popover';
 export * from './components/radio-group/RadioGroup';
 export * from './components/scroll-area/ScrollArea';
 export * from './components/select/Select';

@@ -5,14 +5,14 @@ import {
   ComboboxChips,
   ComboboxChipsInput,
   ComboboxCollection,
-  ComboboxContent,
-  ComboboxEmpty,
+  ComboboxContent,   ComboboxEmpty,
   ComboboxGroup,
   ComboboxInput,
   ComboboxItem,
   ComboboxItemText,
   ComboboxLabel,
   ComboboxList,
+ComboboxPopup,
   ComboboxSearch,
   ComboboxSeparator,
   ComboboxTrigger,
@@ -128,7 +128,7 @@ type Story = StoryObj<typeof meta>;
 
 function FrameworkItems(): React.JSX.Element {
   return (
-    <ComboboxContent>
+    <ComboboxPopup><ComboboxContent>
       <ComboboxEmpty>No items found.</ComboboxEmpty>
       <ComboboxList>
         {(item: string) => (
@@ -137,7 +137,7 @@ function FrameworkItems(): React.JSX.Element {
           </ComboboxItem>
         )}
       </ComboboxList>
-    </ComboboxContent>
+    </ComboboxContent></ComboboxPopup>
   );
 }
 
@@ -187,7 +187,7 @@ function MultipleExample(): React.JSX.Element {
           )}
         </ComboboxValue>
       </ComboboxChips>
-      <ComboboxContent anchor={anchor}>
+      <ComboboxPopup anchor={anchor}><ComboboxContent>
         <ComboboxEmpty>No items found.</ComboboxEmpty>
         <ComboboxList>
           {(item: string) => (
@@ -196,7 +196,7 @@ function MultipleExample(): React.JSX.Element {
             </ComboboxItem>
           )}
         </ComboboxList>
-      </ComboboxContent>
+      </ComboboxContent></ComboboxPopup>
     </Combobox>
   );
 }
@@ -221,7 +221,7 @@ export const Groups: Story = {
   render: () => (
     <Combobox items={TIMEZONES}>
       <ComboboxInput placeholder="Select a timezone" aria-label="Timezone" />
-      <ComboboxContent>
+      <ComboboxPopup><ComboboxContent>
         <ComboboxEmpty>No timezones found.</ComboboxEmpty>
         <ComboboxList>
           {(group: (typeof TIMEZONES)[number], index: number) => (
@@ -238,7 +238,7 @@ export const Groups: Story = {
             </ComboboxGroup>
           )}
         </ComboboxList>
-      </ComboboxContent>
+      </ComboboxContent></ComboboxPopup>
     </Combobox>
   ),
 };
@@ -248,7 +248,7 @@ export const CustomItems: Story = {
   render: () => (
     <Combobox items={COUNTRIES} itemToStringValue={(country: Country) => country.label}>
       <ComboboxInput placeholder="Search countries..." aria-label="Country" />
-      <ComboboxContent>
+      <ComboboxPopup><ComboboxContent>
         <ComboboxEmpty>No countries found.</ComboboxEmpty>
         <ComboboxList>
           {(country: Country) => (
@@ -262,7 +262,7 @@ export const CustomItems: Story = {
             </ComboboxItem>
           )}
         </ComboboxList>
-      </ComboboxContent>
+      </ComboboxContent></ComboboxPopup>
     </Combobox>
   ),
 };
@@ -290,7 +290,7 @@ export const HighlightedMatches: Story = {
   render: () => (
     <Combobox items={FRAMEWORKS} defaultOpen>
       <ComboboxInput placeholder="Select a framework" aria-label="Framework" />
-      <ComboboxContent>
+      <ComboboxPopup><ComboboxContent>
         <ComboboxList>
           {(item: string) => (
             <ComboboxItem key={item} value={item}>
@@ -298,7 +298,7 @@ export const HighlightedMatches: Story = {
             </ComboboxItem>
           )}
         </ComboboxList>
-      </ComboboxContent>
+      </ComboboxContent></ComboboxPopup>
     </Combobox>
   ),
 };
@@ -318,7 +318,7 @@ export const Popup: Story = {
       <ComboboxTrigger>
         <ComboboxValue />
       </ComboboxTrigger>
-      <ComboboxContent>
+      <ComboboxPopup><ComboboxContent>
         <ComboboxSearch placeholder="Search" aria-label="Search countries" />
         <ComboboxEmpty>No items found.</ComboboxEmpty>
         <ComboboxList>
@@ -328,7 +328,7 @@ export const Popup: Story = {
             </ComboboxItem>
           )}
         </ComboboxList>
-      </ComboboxContent>
+      </ComboboxContent></ComboboxPopup>
     </Combobox>
   ),
 };
@@ -351,7 +351,7 @@ export const WithInputGroup: Story = {
           <Icon name="globe" />
         </InputGroupAddon>
       </ComboboxInput>
-      <ComboboxContent>
+      <ComboboxPopup><ComboboxContent>
         <ComboboxEmpty>No timezones found.</ComboboxEmpty>
         <ComboboxList>
           {(group: (typeof TIMEZONES)[number]) => (
@@ -367,7 +367,7 @@ export const WithInputGroup: Story = {
             </ComboboxGroup>
           )}
         </ComboboxList>
-      </ComboboxContent>
+      </ComboboxContent></ComboboxPopup>
     </Combobox>
   ),
 };
@@ -396,7 +396,7 @@ function RtlExample(): React.JSX.Element {
             )}
           </ComboboxValue>
         </ComboboxChips>
-        <ComboboxContent anchor={anchor} dir="rtl">
+        <ComboboxPopup anchor={anchor} dir="rtl"><ComboboxContent>
           <ComboboxEmpty>لم يتم العثور على فئات.</ComboboxEmpty>
           <ComboboxList>
             {(item: (typeof CATEGORIES)[number]) => (
@@ -405,7 +405,7 @@ function RtlExample(): React.JSX.Element {
               </ComboboxItem>
             )}
           </ComboboxList>
-        </ComboboxContent>
+        </ComboboxContent></ComboboxPopup>
       </Combobox>
     </Field>
   );

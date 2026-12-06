@@ -1,9 +1,11 @@
 'use client';
 
+import { DirectionProvider } from '@base-ui/react/direction-provider';
 import { Select as SelectPrimitive } from '@base-ui/react/select';
 import * as React from 'react';
 
 import { cn } from '../../lib/utils';
+import { Box, type BoxSize } from '../box/Box';
 import { Icon } from '../icon/Icon';
 
 type SelectTriggerSize = 'xs' | 'sm' | 'md' | 'lg'
@@ -14,16 +16,23 @@ const SelectSizeContext = React.createContext<SelectTriggerSize>('md');
 
 function Select<Value, Multiple extends boolean | undefined = false>({
   size = 'md',
+  dir,
   ...props
 }: SelectPrimitive.Root.Props<Value, Multiple> & {
   /** The field size of the trigger and the popup. One step of the control scale. */
   size?: SelectTriggerSize
+  /**
+   * The reading direction. Base UI aligns the chosen item with the trigger from this value, not from a `dir` attribute,
+   * so set it here as well as on the trigger and popup.
+   */
+  dir?: 'ltr' | 'rtl'
 }): React.JSX.Element {
-  return (
+  const root = (
     <SelectSizeContext.Provider value={size}>
       <SelectPrimitive.Root {...props} />
     </SelectSizeContext.Provider>
   );
+  return dir ? <DirectionProvider direction={dir}>{root}</DirectionProvider> : root;
 }
 
 function SelectGroup({ className, ...props }: SelectPrimitive.Group.Props): React.JSX.Element {
@@ -75,20 +84,22 @@ function SelectTrigger({
   );
 }
 
-function SelectContent({
+type SelectPopupProps = SelectPrimitive.Popup.Props &
+  Pick<
+    SelectPrimitive.Positioner.Props,
+    'align' | 'alignOffset' | 'side' | 'sideOffset' | 'alignItemWithTrigger'
+  >
+
+/** The select surface in a portal, placed against the trigger. Compose a `SelectContent` inside it. */
+function SelectPopup({
   className,
-  children,
   side = 'bottom',
   sideOffset = 4,
   align = 'start',
   alignOffset = 0,
   alignItemWithTrigger = true,
   ...props
-}: SelectPrimitive.Popup.Props &
-  Pick<
-    SelectPrimitive.Positioner.Props,
-    'align' | 'alignOffset' | 'side' | 'sideOffset' | 'alignItemWithTrigger'
-  >): React.JSX.Element {
+}: SelectPopupProps): React.JSX.Element {
   const size = React.useContext(SelectSizeContext);
   return (
     <SelectPrimitive.Portal>
@@ -101,19 +112,41 @@ function SelectContent({
         className="floating-positioner"
       >
         <SelectPrimitive.Popup
-          data-slot="select-content"
+          data-slot="select-popup"
           data-field-size={size}
-          data-width="anchor"
           data-align-trigger={alignItemWithTrigger}
-          className={cn('floating-content select-content', className)}
+          className={cn('floating-content select-popup', className)}
           {...props}
-        >
-          <SelectScrollUpButton />
-          <SelectPrimitive.List className="menu-content menu-group">{children}</SelectPrimitive.List>
-          <SelectScrollDownButton />
-        </SelectPrimitive.Popup>
+        />
       </SelectPrimitive.Positioner>
     </SelectPrimitive.Portal>
+  );
+}
+
+type SelectContentProps = React.ComponentProps<'div'> & {
+  /** A step of the box size scale. Omitted, the content is as wide as the trigger. */
+  width?: BoxSize
+}
+
+/** The column of items with scroll buttons, as an elevated base surface. Put it inside a `SelectPopup`. */
+function SelectContent({ className, children, width, ...props }: SelectContentProps): React.JSX.Element {
+  return (
+    <Box
+      data-slot="select-content"
+      tone="base"
+      emphasis="surface-elevate"
+      width={width}
+      p="sm"
+      radius="md"
+      shadow="floating"
+      bordered={true}
+      className={cn('select-content', className)}
+      {...props}
+    >
+      <SelectScrollUpButton />
+      <SelectPrimitive.List className="menu-content menu-group select-list">{children}</SelectPrimitive.List>
+      <SelectScrollDownButton />
+    </Box>
   );
 }
 
@@ -204,6 +237,7 @@ export {
   SelectGroup,
   SelectItem,
   SelectLabel,
+  SelectPopup,
   SelectScrollDownButton,
   SelectScrollUpButton,
   SelectSeparator,

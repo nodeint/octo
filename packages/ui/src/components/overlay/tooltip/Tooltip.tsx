@@ -1,4 +1,5 @@
 import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip';
+import { Box } from '@workspace/ds';
 
 import { cn } from '../../../lib/utils';
 
@@ -23,19 +24,21 @@ function TooltipTrigger({ ...props }: TooltipPrimitive.Trigger.Props): React.JSX
   return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />;
 }
 
-function TooltipContent({
+type TooltipPopupProps = TooltipPrimitive.Popup.Props &
+  Pick<
+    TooltipPrimitive.Positioner.Props,
+    'align' | 'alignOffset' | 'side' | 'sideOffset'
+  >
+
+/** The tooltip surface in a portal, placed against the trigger. Compose a `TooltipContent` inside it. */
+function TooltipPopup({
   className,
   side = 'top',
   sideOffset = 4,
   align = 'center',
   alignOffset = 0,
-  children,
   ...props
-}: TooltipPrimitive.Popup.Props &
-  Pick<
-    TooltipPrimitive.Positioner.Props,
-    'align' | 'alignOffset' | 'side' | 'sideOffset'
-  >): React.JSX.Element {
+}: TooltipPopupProps): React.JSX.Element {
   return (
     <TooltipPrimitive.Portal>
       <TooltipPrimitive.Positioner
@@ -43,19 +46,31 @@ function TooltipContent({
         alignOffset={alignOffset}
         side={side}
         sideOffset={sideOffset}
-        className="floating-positioner tooltip-positioner"
+        className="floating-positioner"
       >
         <TooltipPrimitive.Popup
-          data-slot="tooltip-content"
-          className={cn('floating-content tooltip-content', className)}
+          data-slot="tooltip-popup"
+          className={cn('floating-content', className)}
           {...props}
-        >
-          {children}
-          <TooltipPrimitive.Arrow className="tooltip-arrow" />
-        </TooltipPrimitive.Popup>
+        />
       </TooltipPrimitive.Positioner>
     </TooltipPrimitive.Portal>
   );
 }
 
-export { Tooltip, TooltipContent, TooltipProvider,TooltipTrigger };
+/** The label, inverted against the page, with an arrow toward the trigger. Put it inside a `TooltipPopup`. */
+function TooltipContent({ className, children, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
+  return (
+    <Box
+      data-slot="tooltip-content"
+      radius="md"
+      className={cn('tooltip-content', className)}
+      {...props}
+    >
+      {children}
+      <TooltipPrimitive.Arrow className="tooltip-arrow" />
+    </Box>
+  );
+}
+
+export { Tooltip, TooltipContent, TooltipPopup, TooltipProvider, TooltipTrigger };

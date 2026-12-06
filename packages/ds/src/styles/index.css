@@ -38,6 +38,7 @@
 @import "../components/scroll-area/ScrollArea.css" layer(components);
 @import "../components/scrollable/Scrollable.css" layer(components);
 @import "../components/select/Select.css" layer(components);
+@import "../components/popover/Popover.css" layer(components);
 @import "../components/input-group/InputGroup.css" layer(components);
 @import "../components/combobox/Combobox.css" layer(components);
 @import "../components/separator/Separator.css" layer(components);

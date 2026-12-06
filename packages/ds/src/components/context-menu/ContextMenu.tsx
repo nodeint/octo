@@ -37,13 +37,17 @@ type ContextMenuContentProps = React.ComponentProps<'div'> & {
 }
 
 /** The column of items, painted as an elevated base surface. Put it inside a `ContextMenuPopup`, around the items. */
-function ContextMenuContent({ className, width, ...props }: ContextMenuContentProps): React.JSX.Element {
+function ContextMenuContent({ className, width = 'sm', ...props }: ContextMenuContentProps): React.JSX.Element {
   return (
     <Box
       data-slot="context-menu-content"
       tone="base"
       emphasis="surface-elevate"
       width={width}
+      p="sm"
+      radius="md"
+      shadow="floating"
+      bordered={true}
       className={cn('menu-content', className)}
       {...props}
     />

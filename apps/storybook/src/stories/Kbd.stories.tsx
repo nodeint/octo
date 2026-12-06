@@ -9,7 +9,7 @@ import {
   Kbd,
   KbdGroup,
   Tooltip,
-  TooltipContent,
+  TooltipContent, TooltipPopup,
   TooltipTrigger,
 } from '@workspace/ui';
 
@@ -80,19 +80,19 @@ export const WithTooltip: Story = {
     <Flex gap="lg">
       <Tooltip>
         <TooltipTrigger render={<Button variant="outline" />}>Save</TooltipTrigger>
-        <TooltipContent>
+        <TooltipPopup><TooltipContent>
           Save Changes <Kbd>S</Kbd>
-        </TooltipContent>
+        </TooltipContent></TooltipPopup>
       </Tooltip>
       <Tooltip>
         <TooltipTrigger render={<Button variant="outline" />}>Print</TooltipTrigger>
-        <TooltipContent>
+        <TooltipPopup><TooltipContent>
           Print Document{' '}
           <KbdGroup>
             <Kbd>Ctrl</Kbd>
             <Kbd>P</Kbd>
           </KbdGroup>
-        </TooltipContent>
+        </TooltipContent></TooltipPopup>
       </Tooltip>
     </Flex>
   ),

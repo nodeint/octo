@@ -1,28 +1,28 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Button } from '@workspace/ds/button';
+import { Field, FieldGroup } from '@workspace/ds/field';
+import { Input } from '@workspace/ds/input';
+import { Label } from '@workspace/ds/label';
 import {
-  Button,
-  Field,
-  FieldGroup,
-  Input,
-  Label,
   Popover,
   PopoverContent,
   PopoverDescription,
   PopoverHeader,
+  PopoverPopup,
   PopoverTitle,
   PopoverTrigger,
-} from '@workspace/ui';
+} from '@workspace/ds/popover';
 
 /*
  * Deviations from https://ui.shadcn.com/docs/components/base/popover:
- * - Fixed widths use the `size` prop of `PopoverContent` instead of Tailwind width classes.
+ * - Fixed widths use the `width` prop of `PopoverContent` instead of Tailwind width classes.
  * - The Demo fields use `Field orientation="horizontal"` instead of the Tailwind grid.
- * - The RTL story passes `dir="rtl"` to each `PopoverContent` (it renders in a portal) and uses fixed Arabic
+ * - The RTL story passes `dir="rtl"` to each `PopoverPopup` (it renders in a portal) and uses fixed Arabic
  *   strings instead of the shadcn translation helper.
  */
 
 const meta = {
-  title: 'Overlay/Popover',
+  title: 'Components/Popover',
   component: Popover,
   tags: ['autodocs'],
 } satisfies Meta<typeof Popover>;
@@ -35,7 +35,7 @@ export const Demo: Story = {
   render: (args) => (
     <Popover {...args}>
       <PopoverTrigger render={<Button variant="outline" />}>Open popover</PopoverTrigger>
-      <PopoverContent size="md">
+      <PopoverPopup><PopoverContent width="xl">
         <PopoverHeader>
           <PopoverTitle>Dimensions</PopoverTitle>
           <PopoverDescription>Set the dimensions for the layer.</PopoverDescription>
@@ -58,7 +58,7 @@ export const Demo: Story = {
             <Input id="popover-demo-max-height" defaultValue="none" />
           </Field>
         </FieldGroup>
-      </PopoverContent>
+      </PopoverContent></PopoverPopup>
     </Popover>
   ),
 };
@@ -67,12 +67,12 @@ export const Basic: Story = {
   render: (args) => (
     <Popover {...args}>
       <PopoverTrigger render={<Button variant="outline" />}>Open Popover</PopoverTrigger>
-      <PopoverContent align="start">
+      <PopoverPopup align="start"><PopoverContent>
         <PopoverHeader>
           <PopoverTitle>Dimensions</PopoverTitle>
           <PopoverDescription>Set the dimensions for the layer.</PopoverDescription>
         </PopoverHeader>
-      </PopoverContent>
+      </PopoverContent></PopoverPopup>
     </Popover>
   ),
 };
@@ -85,9 +85,9 @@ export const Align: Story = {
           <PopoverTrigger render={<Button variant="outline" size="sm" />}>
             {align.charAt(0).toUpperCase() + align.slice(1)}
           </PopoverTrigger>
-          <PopoverContent align={align} size="xs">
+          <PopoverPopup align={align}><PopoverContent width="md">
             Aligned to {align}
-          </PopoverContent>
+          </PopoverContent></PopoverPopup>
         </Popover>
       ))}
     </div>
@@ -99,7 +99,7 @@ export const WithForm: Story = {
   render: (args) => (
     <Popover {...args}>
       <PopoverTrigger render={<Button variant="outline" />}>Open Popover</PopoverTrigger>
-      <PopoverContent align="start" size="sm">
+      <PopoverPopup align="start"><PopoverContent width="lg">
         <PopoverHeader>
           <PopoverTitle>Dimensions</PopoverTitle>
           <PopoverDescription>Set the dimensions for the layer.</PopoverDescription>
@@ -114,7 +114,7 @@ export const WithForm: Story = {
             <Input id="popover-height" defaultValue="25px" />
           </Field>
         </FieldGroup>
-      </PopoverContent>
+      </PopoverContent></PopoverPopup>
     </Popover>
   ),
 };
@@ -135,12 +135,12 @@ export const Rtl: Story = {
       {RTL_SIDES.map(([side, label]) => (
         <Popover key={side} {...args}>
           <PopoverTrigger render={<Button variant="outline" />}>{label}</PopoverTrigger>
-          <PopoverContent side={side} dir="rtl">
+          <PopoverPopup side={side} dir="rtl"><PopoverContent>
             <PopoverHeader>
               <PopoverTitle>الأبعاد</PopoverTitle>
               <PopoverDescription>تعيين الأبعاد للطبقة.</PopoverDescription>
             </PopoverHeader>
-          </PopoverContent>
+          </PopoverContent></PopoverPopup>
         </Popover>
       ))}
     </div>

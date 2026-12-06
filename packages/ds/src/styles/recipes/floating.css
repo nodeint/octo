@@ -2,12 +2,8 @@
  * Anchored panels: popover, tooltip, dropdown menu, context menu, select and combobox. A component adds the classes it needs
  * beside its own.
  *   floating-positioner  the Base UI positioner: stacking and focus ring
- *   floating-content     the popup: stacking, fill, edge, minimum width, corner, padding, gap, and the slide-in and zoom-out
- *                        motion from the side it opens toward. `data-size` sets width, corner, padding and gap
- *                        (xxs/xs → xs, sm → sm, md → md, lg/xl → lg); none keeps its own width and the sm step
- *   data-width='anchor'  sets the width to the trigger width (`--anchor-width`); the minimum width still applies
- * A component never declares `border-radius`, `padding` or `gap` on the popup; `--floating-radius`, `--floating-inset` and
- * `--floating-gap` override them. A menu puts its rows in a `menu-content` child, which reads `--floating-inset` to bleed separators.
+ *   floating-content     the popup: only the slide-in and zoom-out motion from the side it opens toward. Fill, edge, width,
+ *                        corner, padding and gap belong to the component
  * Motion reads `data-open` / `data-closed` (Base UI) and slides by `--floating-slide-distance`.
  * The `overlay-*` keyframes live in overlay.css.
  */
@@ -18,19 +14,6 @@
 }
 
 .floating-content {
-  z-index: var(--z-floating);
-  --floating-inset: var(--surface-space-md);
-  --floating-gap: var(--surface-space-sm);
-
-  width: var(--floating-size-width, auto);
-  min-width: var(--surface-w-sm);
-  padding: var(--floating-inset);
-  gap: var(--floating-gap);
-  border-radius: var(--floating-radius, var(--floating-size-radius, var(--surface-radius-md)));
-  background-color: var(--popover);
-  color: var(--variant-fg);
-  box-shadow: var(--elevation-floating);
-  outline: none;
   transform-origin: var(--transform-origin);
   animation-duration: var(--motion-duration-fast);
 
@@ -68,53 +51,5 @@
     & {
       animation-duration: 1ms;
     }
-  }
-
-  /* `data-width='anchor'` matches the trigger width; the minimum width stays so a narrow trigger cannot break the content layout. */
-  &[data-width='anchor'] {
-    width: var(--anchor-width);
-  }
-
-  /* Each step only sets the width, corner, padding and gap tokens the surface reads; no data-size keeps its own width and the sm step. */
-  &[data-size='xxs'] {
-    --floating-size-width: var(--surface-w-sm);
-    --floating-size-radius: var(--surface-radius-sm);
-    --floating-inset: var(--surface-space-sm);
-    --floating-gap: var(--surface-space-sm);
-  }
-
-  &[data-size='xs'] {
-    --floating-size-width: var(--surface-w-md);
-    --floating-size-radius: var(--surface-radius-sm);
-    --floating-inset: var(--surface-space-sm);
-    --floating-gap: var(--surface-space-sm);
-  }
-
-  &[data-size='sm'] {
-    --floating-size-width: var(--surface-w-lg);
-    --floating-size-radius: var(--surface-radius-md);
-    --floating-inset: var(--surface-space-md);
-    --floating-gap: var(--surface-space-md);
-  }
-
-  &[data-size='md'] {
-    --floating-size-width: var(--surface-w-xl);
-    --floating-size-radius: var(--surface-radius-lg);
-    --floating-inset: var(--surface-space-lg);
-    --floating-gap: var(--surface-space-lg);
-  }
-
-  &[data-size='lg'] {
-    --floating-size-width: var(--surface-w-3xl);
-    --floating-size-radius: var(--surface-radius-lg);
-    --floating-inset: var(--surface-space-xl);
-    --floating-gap: var(--surface-space-xl);
-  }
-
-  &[data-size='xl'] {
-    --floating-size-width: var(--surface-w-4xl);
-    --floating-size-radius: var(--surface-radius-lg);
-    --floating-inset: var(--surface-space-xl);
-    --floating-gap: var(--surface-space-xl);
   }
 }

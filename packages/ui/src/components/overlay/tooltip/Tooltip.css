@@ -1,15 +1,11 @@
-/* Two classes so the tooltip's own padding beats the floating step whatever the stylesheet order. */
-.floating-content.tooltip-content {
-  --floating-pad: var(--tooltip-pad-y) var(--tooltip-pad-x);
-  --floating-gap: var(--tooltip-gap);
-
-  display: inline-flex;
+.tooltip-content {
+  display: flex;
   align-items: center;
   width: fit-content;
-  min-width: 0;
   max-width: var(--surface-w-lg);
+  padding: var(--tooltip-pad-y) var(--tooltip-pad-x);
+  gap: var(--tooltip-gap);
   background-color: var(--variant-fg);
-  box-shadow: none;
   font-size: var(--role-body-sm-size);
   line-height: var(--role-body-sm-leading);
   letter-spacing: var(--role-body-sm-tracking);

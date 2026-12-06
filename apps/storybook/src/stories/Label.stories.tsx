@@ -13,9 +13,9 @@ import {
   Input,
   Label,
   Select,
-  SelectContent,
-  SelectGroup,
+  SelectContent,   SelectGroup,
   SelectItem,
+SelectPopup,
   SelectTrigger,
   SelectValue,
   Textarea,
@@ -92,7 +92,7 @@ export const LabelInField: Story = {
                   <SelectTrigger id="label-field-month" width="full">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectPopup><SelectContent>
                     <SelectGroup>
                       {MONTHS.map((item) => (
                         <SelectItem key={item.value} value={item.value}>
@@ -100,7 +100,7 @@ export const LabelInField: Story = {
                         </SelectItem>
                       ))}
                     </SelectGroup>
-                  </SelectContent>
+                  </SelectContent></SelectPopup>
                 </Select>
               </Field>
               <Field>
@@ -109,7 +109,7 @@ export const LabelInField: Story = {
                   <SelectTrigger id="label-field-year" width="full">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectPopup><SelectContent>
                     <SelectGroup>
                       {YEARS.map((item) => (
                         <SelectItem key={item.value} value={item.value}>
@@ -117,7 +117,7 @@ export const LabelInField: Story = {
                         </SelectItem>
                       ))}
                     </SelectGroup>
-                  </SelectContent>
+                  </SelectContent></SelectPopup>
                 </Select>
               </Field>
               <Field>

@@ -1,19 +1,20 @@
 .popover-content {
   display: flex;
   flex-direction: column;
+  min-width: var(--surface-w-sm);
   overflow: hidden;
   font-size: var(--role-body-size);
   line-height: var(--role-body-leading);
   letter-spacing: var(--role-body-tracking);
   font-weight: var(--role-body-weight);
-}
 
-/* Two classes so it beats the data-size step whatever the stylesheet order. */
-.floating-content.popover-content[data-inset='none'] {
-  --floating-inset: 0px;
-  --floating-gap: 0px;
+  &[data-width='anchor'] {
+    width: var(--anchor-width);
+  }
 
-  max-height: var(--available-height);
+  &[data-inset='none'] {
+    max-height: var(--available-height);
+  }
 }
 
 .popover-header {

@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Button, Icon, Kbd, Tooltip, TooltipContent, TooltipTrigger } from '@workspace/ui';
+import { Button, Icon, Kbd, Tooltip, TooltipContent, TooltipPopup, TooltipTrigger } from '@workspace/ui';
 
 /*
  * Deviations from https://ui.shadcn.com/docs/components/base/tooltip:
  * - The icon catalog has no save glyph, so the keyboard shortcut story uses the `download` icon.
  * - The disabled trigger wrapper uses an inline style instead of Tailwind classes.
- * - The RTL story passes `dir="rtl"` to each `TooltipContent` (it renders in a portal) and uses fixed Arabic
+ * - The RTL story passes `dir="rtl"` to each `TooltipPopup` (it renders in a portal) and uses fixed Arabic
  *   strings instead of the shadcn translation helper.
  */
 
@@ -25,9 +25,9 @@ export const Demo: Story = {
   render: (args) => (
     <Tooltip {...args}>
       <TooltipTrigger render={<Button variant="outline" />}>Hover</TooltipTrigger>
-      <TooltipContent>
+      <TooltipPopup><TooltipContent>
         <p>Add to library</p>
-      </TooltipContent>
+      </TooltipContent></TooltipPopup>
     </Tooltip>
   ),
 };
@@ -40,9 +40,9 @@ export const Side: Story = {
           <TooltipTrigger render={<Button variant="outline" />}>
             {side.charAt(0).toUpperCase() + side.slice(1)}
           </TooltipTrigger>
-          <TooltipContent side={side}>
+          <TooltipPopup side={side}><TooltipContent>
             <p>Add to library</p>
-          </TooltipContent>
+          </TooltipContent></TooltipPopup>
         </Tooltip>
       ))}
     </div>
@@ -56,9 +56,9 @@ export const WithKeyboardShortcut: Story = {
       <TooltipTrigger render={<Button variant="outline" size="sm" shape="icon" aria-label="Save" />}>
         <Icon name="download" />
       </TooltipTrigger>
-      <TooltipContent>
+      <TooltipPopup><TooltipContent>
         Save Changes <Kbd>S</Kbd>
-      </TooltipContent>
+      </TooltipContent></TooltipPopup>
     </Tooltip>
   ),
 };
@@ -72,9 +72,9 @@ export const DisabledButton: Story = {
           Disabled
         </Button>
       </TooltipTrigger>
-      <TooltipContent>
+      <TooltipPopup><TooltipContent>
         <p>This feature is currently unavailable</p>
-      </TooltipContent>
+      </TooltipContent></TooltipPopup>
     </Tooltip>
   ),
 };
@@ -95,9 +95,9 @@ export const Rtl: Story = {
       {RTL_SIDES.map(([side, label]) => (
         <Tooltip key={side} {...args}>
           <TooltipTrigger render={<Button variant="outline" />}>{label}</TooltipTrigger>
-          <TooltipContent side={side} dir="rtl">
+          <TooltipPopup side={side} dir="rtl"><TooltipContent>
             إضافة إلى المكتبة
-          </TooltipContent>
+          </TooltipContent></TooltipPopup>
         </Tooltip>
       ))}
     </div>

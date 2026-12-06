@@ -1,8 +1,10 @@
+'use client';
+
 import { Popover as PopoverPrimitive } from '@base-ui/react/popover';
-import type { OverlayWidth } from '@workspace/ds';
 import * as React from 'react';
 
-import { cn } from '../../../lib/utils';
+import { cn } from '../../lib/utils';
+import { Box, type BoxSize } from '../box/Box';
 
 function Popover({ ...props }: PopoverPrimitive.Root.Props): React.JSX.Element {
   return <PopoverPrimitive.Root data-slot="popover" {...props} />;
@@ -12,7 +14,14 @@ function PopoverTrigger({ ...props }: PopoverPrimitive.Trigger.Props): React.JSX
   return <PopoverPrimitive.Trigger data-slot="popover-trigger" {...props} />;
 }
 
-function PopoverContent({
+type PopoverPopupProps = PopoverPrimitive.Popup.Props &
+  Pick<
+    PopoverPrimitive.Positioner.Props,
+    'align' | 'alignOffset' | 'side' | 'sideOffset' | 'collisionAvoidance' | 'anchor'
+  >
+
+/** The popover surface in a portal, placed against the trigger. Compose a `PopoverContent` inside it. */
+function PopoverPopup({
   className,
   align = 'center',
   alignOffset = 0,
@@ -20,22 +29,8 @@ function PopoverContent({
   sideOffset = 4,
   collisionAvoidance,
   anchor,
-  size,
-  inset,
-  anchorWidth,
   ...props
-}: PopoverPrimitive.Popup.Props &
-  Pick<
-    PopoverPrimitive.Positioner.Props,
-    'align' | 'alignOffset' | 'side' | 'sideOffset' | 'collisionAvoidance' | 'anchor'
-  > & {
-    /** Fixed width from the overlay scale. Omitted, the popover is as wide as its content. */
-    size?: OverlayWidth
-    /** `none` drops the padding and gap and caps the height to the viewport, for content that paints its own edges. */
-    inset?: 'none'
-    /** Match the width of the anchor, for a panel that opens over its own field. Wins over `size`. */
-    anchorWidth?: boolean
-  }): React.JSX.Element {
+}: PopoverPopupProps): React.JSX.Element {
   return (
     <PopoverPrimitive.Portal>
       <PopoverPrimitive.Positioner
@@ -45,18 +40,46 @@ function PopoverContent({
         sideOffset={sideOffset}
         collisionAvoidance={collisionAvoidance}
         anchor={anchor}
-        className="floating-positioner popover-positioner"
+        className="floating-positioner"
       >
         <PopoverPrimitive.Popup
-          data-slot="popover-content"
-          data-size={size}
-          data-inset={inset}
-          data-width={anchorWidth ? 'anchor' : undefined}
-          className={cn('floating-content popover-content', className)}
+          data-slot="popover-popup"
+          className={cn('floating-content', className)}
           {...props}
         />
       </PopoverPrimitive.Positioner>
     </PopoverPrimitive.Portal>
+  );
+}
+
+type PopoverContentProps = React.ComponentProps<'div'> & {
+  /** A step of the box size scale. Omitted, the popover is as wide as its content. */
+  width?: BoxSize
+  /** `none` drops the padding and caps the height to the viewport, for content that paints its own edges. */
+  inset?: 'none'
+  /** Match the width of the anchor, for a panel that opens over its own field. Use it without `width`. */
+  anchorWidth?: boolean
+}
+
+/** The panel, painted as an elevated base surface. Put it inside a `PopoverPopup`, around the header and body. */
+function PopoverContent({ className, width, inset, anchorWidth, ...props }: PopoverContentProps): React.JSX.Element {
+  return (
+    <Box
+      data-slot="popover-content"
+      data-inset={inset}
+      data-width={anchorWidth ? 'anchor' : undefined}
+      tone="base"
+      emphasis="surface-elevate"
+      width={width}
+      p="md"
+      {...(inset === 'none' && { px: '0', py: '0' })}
+      gap="sm"
+      radius="md"
+      shadow="floating"
+      bordered={true}
+      className={cn('popover-content', className)}
+      {...props}
+    />
   );
 }
 
@@ -119,6 +142,7 @@ export {
   PopoverContent,
   PopoverDescription,
   PopoverHeader,
+  PopoverPopup,
   PopoverTitle,
   PopoverTrigger,
 };

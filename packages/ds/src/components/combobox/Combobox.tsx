@@ -5,6 +5,7 @@ import * as React from 'react';
 
 import { type ButtonPaint, paintName, resolveButtonPaint } from '../../lib/paint';
 import { cn } from '../../lib/utils';
+import { Box, type BoxSize } from '../box/Box';
 import { Button, type ButtonShape, type ButtonSize } from '../button/Button';
 import { Icon } from '../icon/Icon';
 import { Input } from '../input/Input';
@@ -229,7 +230,14 @@ function ComboboxChipsInput({
   );
 }
 
-function ComboboxContent({
+type ComboboxPopupProps = ComboboxPrimitive.Popup.Props &
+  Pick<
+    ComboboxPrimitive.Positioner.Props,
+    'side' | 'align' | 'sideOffset' | 'alignOffset' | 'anchor'
+  >
+
+/** The combobox surface in a portal, placed against the input. Compose a `ComboboxContent` inside it. */
+function ComboboxPopup({
   className,
   side = 'bottom',
   sideOffset = 4,
@@ -237,11 +245,7 @@ function ComboboxContent({
   alignOffset = 0,
   anchor,
   ...props
-}: ComboboxPrimitive.Popup.Props &
-  Pick<
-    ComboboxPrimitive.Positioner.Props,
-    'side' | 'align' | 'sideOffset' | 'alignOffset' | 'anchor'
-  >): React.JSX.Element {
+}: ComboboxPopupProps): React.JSX.Element {
   return (
     <ComboboxPrimitive.Portal>
       <ComboboxPrimitive.Positioner
@@ -253,18 +257,37 @@ function ComboboxContent({
         className="floating-positioner"
       >
         <ComboboxPrimitive.Popup
-          data-slot="combobox-content"
+          data-slot="combobox-popup"
           data-field-size="md"
-          data-width="anchor"
           data-chips={!!anchor}
-          className={cn(
-          'floating-content combobox-content',
-            className
-          )}
+          className={cn('floating-content combobox-popup', className)}
           {...props}
         />
       </ComboboxPrimitive.Positioner>
     </ComboboxPrimitive.Portal>
+  );
+}
+
+type ComboboxContentProps = React.ComponentProps<'div'> & {
+  /** A step of the box size scale. Omitted, the content is as wide as the input. */
+  width?: BoxSize
+}
+
+/** The search, list and empty state, as an elevated base surface. Put it inside a `ComboboxPopup`. */
+function ComboboxContent({ className, width, ...props }: ComboboxContentProps): React.JSX.Element {
+  return (
+    <Box
+      data-slot="combobox-content"
+      tone="base"
+      emphasis="surface-elevate"
+      width={width}
+      p="sm"
+      radius="md"
+      shadow="floating"
+      bordered={true}
+      className={cn('combobox-content', className)}
+      {...props}
+    />
   );
 }
 
@@ -386,6 +409,7 @@ export {
   ComboboxItemText,
   ComboboxLabel,
   ComboboxList,
+  ComboboxPopup,
   ComboboxSearch,
   ComboboxSeparator,
   ComboboxTrigger,

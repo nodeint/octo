@@ -1,7 +1,18 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '@workspace/ds/button';
 import { ButtonGroup, ButtonGroupSeparator } from '@workspace/ds/button-group';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuPopup,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@workspace/ds/dropdown-menu';
+import { Icon } from '@workspace/ds/icon';
 import { Stack } from '@workspace/ds/stack';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 import { ArrowIcon, PlusIcon } from '../support/icons';
 import { Matrix } from '../support/matrix';
@@ -124,5 +135,41 @@ export const Split: Story = {
         </ButtonGroup>
       ))}
     </Stack>
+  ),
+};
+
+export const WithDropdownMenu: Story = {
+  parameters: {
+    screenshot: 'popup',
+    docs: { description: { story: 'A split button whose trailing icon button opens a `DropdownMenu` of related actions.' } },
+  },
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('button', { name: 'More Options' }));
+    const menu = await within(canvasElement.ownerDocument.body).findByRole('menu');
+    await waitFor(() => expect(menu).toBeVisible());
+  },
+  render: () => (
+    <ButtonGroup aria-label="Conversation">
+      <Button variant="outline">Follow</Button>
+      <DropdownMenu>
+        <DropdownMenuTrigger variant="outline" shape="icon" aria-label="More Options">
+          <Icon name="chevron-down" />
+        </DropdownMenuTrigger>
+        <DropdownMenuPopup align="end">
+          <DropdownMenuContent>
+            <DropdownMenuGroup>
+              <DropdownMenuItem><Icon name="eye-off" />Mute Conversation</DropdownMenuItem>
+              <DropdownMenuItem><Icon name="check" />Mark as Read</DropdownMenuItem>
+              <DropdownMenuItem><Icon name="triangle-alert" />Report Conversation</DropdownMenuItem>
+              <DropdownMenuItem><Icon name="copy" />Copy Conversation</DropdownMenuItem>
+            </DropdownMenuGroup>
+            <DropdownMenuSeparator />
+            <DropdownMenuGroup>
+              <DropdownMenuItem variant="destructive"><Icon name="trash" />Delete Conversation</DropdownMenuItem>
+            </DropdownMenuGroup>
+          </DropdownMenuContent>
+        </DropdownMenuPopup>
+      </DropdownMenu>
+    </ButtonGroup>
   ),
 };
