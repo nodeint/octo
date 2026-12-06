@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Move `ButtonGroup` and `ButtonGroupSeparator` to `@workspace/ds/button-group`. All remain exported from
+  `@workspace/ui`. The styles load from `@workspace/ds/styles.css`.
 - Add `Accordion` (`AccordionItem`, `AccordionSeparator`, `AccordionGuide`, `AccordionHeader`, `AccordionTrigger`, `AccordionPanel`, `AccordionIcon`) at `@workspace/ds/accordion`.
   `Collapsible` and `Accordion` share the new `disclosure` recipe for the icon turn and the panel height animation;
   `--collapsible-icon-open-rotate` and `--accordion-icon-open-rotate` still set the turn.

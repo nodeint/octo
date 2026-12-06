@@ -128,7 +128,7 @@
     pointer-events: none;
     background-color: var(--group-action-bg-disabled, var(--variant-bg-disabled));
     border-color: var(--group-action-border-disabled, var(--action-border-color-disabled, transparent));
-    color: var(--variant-fg-disabled);
+    color: var(--group-action-fg-disabled, var(--variant-fg-disabled));
   }
 
   /* sizes: read the set below */

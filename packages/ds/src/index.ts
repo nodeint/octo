@@ -15,6 +15,7 @@ export * from './components/flex/Flex';
 export * from './components/grid/Grid';
 export * from './components/header/Header';
 export * from './components/icon/Icon';
+export * from './components/button-group/ButtonGroup';
 export * from './components/input/Input';
 export * from './components/input-group/InputGroup';
 export * from './components/label/Label';

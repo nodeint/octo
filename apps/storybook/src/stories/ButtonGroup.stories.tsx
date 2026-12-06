@@ -4,7 +4,6 @@ import {
   Button,
   ButtonGroup,
   ButtonGroupSeparator,
-  ButtonGroupText,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
@@ -20,28 +19,14 @@ import {
   FieldDescription,
   FieldLabel,
   Icon,
-  Input,
-  InputGroup,
-  InputGroupAddon,
-  InputGroupButton,
-  Label,
   Popover,
   PopoverContent,
   PopoverDescription,
   PopoverHeader,
   PopoverTitle,
   PopoverTrigger,
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
   Stack,
   Textarea,
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
 } from '@workspace/ui';
 import { useState } from 'react';
 
@@ -53,19 +38,13 @@ const SIZE_LABELS = {
   lg: 'Large',
 } as const satisfies Record<(typeof SIZES)[number], string>;
 
-const CURRENCIES = [
-  { label: 'US Dollar', value: '$' },
-  { label: 'Euro', value: '€' },
-  { label: 'British Pound', value: '£' },
-] as const;
-
 const meta = {
   title: 'General/ButtonGroup',
   component: ButtonGroup,
   tags: ['autodocs'],
   argTypes: {
     orientation: { control: 'inline-radio', options: ['horizontal', 'vertical'] },
-    variant: { control: 'inline-radio', options: ['outline', 'secondary', 'ghost'] },
+    variant: { control: 'inline-radio', options: ['outline', 'secondary', 'primary'] },
   },
 } satisfies Meta<typeof ButtonGroup>;
 
@@ -79,7 +58,7 @@ function MoreOptionsMenu(): React.JSX.Element {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        variant="outline"
+      
         shape="icon"
         aria-label="More Options"
       >
@@ -153,16 +132,16 @@ export const Playground: Story = {
   render: (args) => (
     <ButtonGroup {...args}>
       <ButtonGroup>
-        <Button variant="outline" shape="icon" aria-label="Go Back">
+        <Button shape="icon" aria-label="Go Back">
           <Icon name="arrow-left" />
         </Button>
       </ButtonGroup>
       <ButtonGroup>
-        <Button variant="outline">Archive</Button>
-        <Button variant="outline">Report</Button>
+        <Button>Archive</Button>
+        <Button>Report</Button>
       </ButtonGroup>
       <ButtonGroup>
-        <Button variant="outline">Snooze</Button>
+        <Button>Snooze</Button>
         <MoreOptionsMenu />
       </ButtonGroup>
     </ButtonGroup>
@@ -182,10 +161,10 @@ export const Orientation: Story = {
   args: { orientation: 'vertical', 'aria-label': 'Media controls' },
   render: (args) => (
     <ButtonGroup {...args}>
-      <Button variant="outline" shape="icon" aria-label="Increase">
+      <Button shape="icon" aria-label="Increase">
         <Icon name="plus" />
       </Button>
-      <Button variant="outline" shape="icon" aria-label="Decrease">
+      <Button shape="icon" aria-label="Decrease">
         <Icon name="minus" />
       </Button>
     </ButtonGroup>
@@ -206,17 +185,17 @@ export const Size: Story = {
     <Stack gap="2xl">
       {SIZES.map((size) => (
         <ButtonGroup key={size}>
-          <Button variant="outline" size={size}>
+          <Button size={size}>
             {SIZE_LABELS[size]}
           </Button>
-          <Button variant="outline" size={size}>
+          <Button size={size}>
             Button
           </Button>
-          <Button variant="outline" size={size}>
+          <Button size={size}>
             Group
           </Button>
           <Button
-            variant="outline"
+          
             size={size}
             shape="icon"
             aria-label="Add"
@@ -242,29 +221,13 @@ export const Nested: Story = {
   render: () => (
     <ButtonGroup>
       <ButtonGroup>
-        <Button variant="outline" shape="icon" aria-label="Add">
+        <Button shape="icon" aria-label="Add">
           <Icon name="plus" />
         </Button>
       </ButtonGroup>
       <ButtonGroup>
-        <InputGroup>
-          <Input
-            placeholder="Send a message..."
-            aria-label="Message"
-          />
-          <InputGroupAddon align="inline-end">
-            <Tooltip>
-              <TooltipTrigger
-                render={
-                  <InputGroupButton shape="icon" aria-label="Voice Mode" />
-                }
-              >
-                <Icon name="sparkles" />
-              </TooltipTrigger>
-              <TooltipContent>Voice Mode</TooltipContent>
-            </Tooltip>
-          </InputGroupAddon>
-        </InputGroup>
+        <Button>Archive</Button>
+        <Button>Report</Button>
       </ButtonGroup>
     </ButtonGroup>
   ),
@@ -291,80 +254,6 @@ export const Split: Story = {
   ),
 };
 
-export const WithInput: Story = {
-  name: 'Input',
-  parameters: {
-    docs: {
-      source: { type: 'dynamic' },
-      description: {
-        story: 'Wrap an `Input` component with buttons.',
-      },
-    },
-  },
-  render: () => (
-    <ButtonGroup>
-      <Input placeholder="Search..." aria-label="Search" />
-      <Button variant="outline" shape="icon" aria-label="Search">
-        <Icon name="search" />
-      </Button>
-    </ButtonGroup>
-  ),
-};
-
-export const WithInputGroup: Story = {
-  name: 'Input Group',
-  parameters: {
-    docs: {
-      source: { type: 'dynamic' },
-      description: {
-        story:
-          'Wrap an `InputGroup` component to create complex input layouts.',
-      },
-    },
-  },
-  render: function Render() {
-    const [voiceEnabled, setVoiceEnabled] = useState(false);
-
-    return (
-      <ButtonGroup>
-        <ButtonGroup>
-          <Button variant="outline" shape="icon" aria-label="Add">
-            <Icon name="plus" />
-          </Button>
-        </ButtonGroup>
-        <ButtonGroup>
-          <InputGroup>
-            <Input
-              aria-label="Message"
-              placeholder={
-                voiceEnabled ? 'Record and send audio...' : 'Send a message...'
-              }
-              disabled={voiceEnabled}
-            />
-            <InputGroupAddon align="inline-end">
-              <Tooltip>
-                <TooltipTrigger
-                  render={
-                    <InputGroupButton
-                      shape="icon"
-                      aria-label="Voice Mode"
-                      aria-pressed={voiceEnabled}
-                      onClick={() => setVoiceEnabled(!voiceEnabled)}
-                    />
-                  }
-                >
-                  <Icon name="sparkles" />
-                </TooltipTrigger>
-                <TooltipContent>Voice Mode</TooltipContent>
-              </Tooltip>
-            </InputGroupAddon>
-          </InputGroup>
-        </ButtonGroup>
-      </ButtonGroup>
-    );
-  },
-};
-
 export const WithDropdownMenu: Story = {
   name: 'Dropdown Menu',
   parameters: {
@@ -378,10 +267,10 @@ export const WithDropdownMenu: Story = {
   },
   render: () => (
     <ButtonGroup>
-      <Button variant="outline">Follow</Button>
+      <Button>Follow</Button>
       <DropdownMenu>
         <DropdownMenuTrigger
-          variant="outline"
+        
           shape="icon"
           aria-label="More Options"
         >
@@ -427,84 +316,22 @@ export const WithDropdownMenu: Story = {
   ),
 };
 
-export const WithSelect: Story = {
-  name: 'Select',
-  parameters: {
-    docs: {
-      source: { type: 'dynamic' },
-      description: {
-        story: 'Pair a `Select` with an `Input` and a button.',
-      },
-    },
-  },
-  render: function Render() {
-    const [currency, setCurrency] = useState('$');
-
-    return (
-      <ButtonGroup>
-        <ButtonGroup>
-          <Select
-            value={currency}
-            onValueChange={(value) => {
-              if (value !== null) {
-                setCurrency(value);
-              }
-            }}
-          >
-            <SelectTrigger aria-label="Currency">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectGroup>
-                {CURRENCIES.map((item) => (
-                  <SelectItem key={item.value} value={item.value}>
-                    {item.value} {item.label}
-                  </SelectItem>
-                ))}
-              </SelectGroup>
-            </SelectContent>
-          </Select>
-          <Input placeholder="10.00" pattern="[0-9]*" aria-label="Amount" />
-        </ButtonGroup>
-        <ButtonGroup>
-          <Button variant="outline" shape="icon" aria-label="Send">
-            <Icon name="arrow-right" />
-          </Button>
-        </ButtonGroup>
-      </ButtonGroup>
-    );
-  },
-};
-
 export const Variants: Story = {
   parameters: {
     docs: {
       source: { type: 'dynamic' },
       description: {
         story:
-          'A `variant` on the group sets the fill, text and border of the fields and actions inside, over their own variant. Focus, invalid and disabled paint stay with the child.',
+          'A `variant` on the group sets the fill, text and border of the buttons inside, over their own variant. Focus, invalid and disabled paint stay with the child.',
       },
     },
   },
   render: () => (
     <Stack gap="lg">
-      {(['outline', 'secondary', 'ghost'] as const).map((variant) => (
+      {(['outline', 'secondary', 'primary'] as const).map((variant) => (
         <ButtonGroup key={variant} variant={variant}>
-          <Select defaultValue="$">
-            <SelectTrigger aria-label="Currency" >
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectGroup>
-                {CURRENCIES.map((item) => (
-                  <SelectItem key={item.value} value={item.value}>
-                    {item.value} {item.label}
-                  </SelectItem>
-                ))}
-              </SelectGroup>
-            </SelectContent>
-          </Select>
-          <Input placeholder="10.00" aria-label="Amount" />
+          <Button>Save</Button>
+          <Button>Cancel</Button>
           <Button shape="icon" aria-label="Send">
             <Icon name="arrow-right" />
           </Button>
@@ -529,7 +356,7 @@ export const WithPopover: Story = {
   },
   render: () => (
     <ButtonGroup>
-      <Button variant="outline">
+      <Button>
         <Icon name="bot" />
         Copilot
       </Button>
@@ -537,7 +364,7 @@ export const WithPopover: Story = {
         <PopoverTrigger
           render={
             <Button
-              variant="outline"
+            
               shape="icon"
               aria-label="Open Popover"
             />
@@ -563,25 +390,6 @@ export const WithPopover: Story = {
           </Field>
         </PopoverContent>
       </Popover>
-    </ButtonGroup>
-  ),
-};
-
-export const WithText: Story = {
-  name: 'Text',
-  parameters: {
-    docs: {
-      source: { type: 'dynamic' },
-      description: {
-        story:
-          'Use `ButtonGroupText` to display text within a group. Pass `render` to compose it with another element such as a `Label`.',
-      },
-    },
-  },
-  render: () => (
-    <ButtonGroup>
-      <ButtonGroupText render={<Label htmlFor="name" />}>Text</ButtonGroupText>
-      <Input placeholder="Type something here..." id="name" />
     </ButtonGroup>
   ),
 };

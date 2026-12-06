@@ -1,7 +1,6 @@
 /*
  * DOM contract: stadium join of adjacent [data-slot] children (depth is the join).
- * A nested [data-slot=button-group] gets a gap. A direct input flexes.
- * A direct [data-slot=select-trigger] without a width class is fit-content.
+ * A nested [data-slot=button-group] gets a gap.
  */
 .button-group {
   /* Items join, so none is spaced (a nested group sets its own gap below). */
@@ -12,6 +11,31 @@
   background: transparent;
 }
 
+.button-group {
+  /*
+   * Border: only a bordered group (outline) draws one, in the paint's border color at every state, so hover keeps it.
+   * The other variants have transparent edges: the gap between neighbors is their divider.
+   */
+  --group-action-border: transparent;
+  --group-action-border-hover: transparent;
+  --group-action-border-active: transparent;
+  --group-action-border-disabled: transparent;
+  /* Disabled text follows the group's paint, not the tone of the button inside. */
+  --group-action-fg-disabled: var(--variant-fg-disabled);
+}
+
+.button-group[data-bordered] {
+  --group-action-border: var(--variant-border-color);
+  --group-action-border-hover: var(--variant-border-color-hover);
+  --group-action-border-active: var(--variant-border-color-hover);
+  --group-action-border-disabled: var(--variant-border-color-disabled);
+}
+
+/* A solid fill takes the strong muted text on its disabled fill. */
+.button-group[data-group-variant='primary'] {
+  --group-action-fg-disabled: var(--tone-strong-fg-muted);
+}
+
 .button-group > *:is(:focus-visible, [aria-invalid='true']) {
   position: relative;
   z-index: var(--z-raised);
@@ -19,14 +43,6 @@
 
 .button-group:has([data-slot='button-group']) {
   gap: var(--surface-space-md);
-}
-
-.button-group > input {
-  flex: 1 1 0%;
-}
-
-.button-group > [data-slot='select-trigger']:not([class*='w-']) {
-  width: fit-content;
 }
 
 /* End-caps match the buttons: the group's size sets --group-action-radius, md without one. */
@@ -100,36 +116,6 @@
 .button-group[data-orientation='vertical'] > [data-slot='button-group-separator'] + [data-slot][data-slot] {
   margin-top: 0;
   border-top-width: 0;
-}
-
-/*
- * secondary has no visible border, so its transparent edges are the divider. The overlap above
- * still applies, which keeps the row as long as outline; padding-box keeps each fill off its edge,
- * so the page behind shows as a border-wide gap between neighbors.
- */
-.button-group[data-group-variant='secondary'] > :is(input, [data-slot='select-trigger']) {
-  background-clip: padding-box;
-}
-
-.button-group-text {
-  display: flex;
-  align-items: center;
-  gap: var(--group-action-gap);
-  padding-inline: var(--group-action-px);
-  border: var(--action-border-width) solid var(--group-action-border, var(--base-border));
-  border-radius: var(--group-action-radius, var(--action-radius-md));
-  font-size: var(--role-label-size);
-  line-height: var(--role-label-leading);
-  letter-spacing: var(--role-label-tracking);
-  font-weight: var(--role-label-weight);
-}
-
-.button-group-text svg {
-  --icon-size: var(--icon-md);
-  width: var(--icon-size);
-  height: var(--icon-size);
-  pointer-events: none;
-  flex-shrink: 0;
 }
 
 .button-group-separator {

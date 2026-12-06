@@ -21,6 +21,7 @@
     "./banner": "./src/components/banner/Banner.tsx",
     "./box": "./src/components/box/Box.tsx",
     "./bubble": "./src/components/bubble/Bubble.tsx",
+    "./button-group": "./src/components/button-group/ButtonGroup.tsx",
     "./card": "./src/components/card/Card.tsx",
     "./checkbox": "./src/components/checkbox/Checkbox.tsx",
     "./collapsible": "./src/components/collapsible/Collapsible.tsx",

@@ -1,12 +1,17 @@
-import { mergeProps } from '@base-ui/react/merge-props';
-import { useRender } from '@base-ui/react/use-render';
-import { type GroupVariant, resolveGroupPaint, Separator } from '@workspace/ds';
 
-import { cn } from '../../../lib/utils';
+import type { PaintName } from '../../lib/paint';
+import { cn } from '../../lib/utils';
+import { Separator } from '../separator/Separator';
 
 type ButtonGroupOrientation = 'horizontal' | 'vertical'
-type ButtonGroupVariant = GroupVariant
+type ButtonGroupVariant = 'outline' | 'secondary' | 'primary'
 type ButtonGroupSize = 'xs' | 'sm' | 'md' | 'lg'
+
+const VARIANT_PAINT: Record<ButtonGroupVariant, { paint: PaintName, bordered: boolean }> = {
+  outline: { paint: 'base-ghost', bordered: true },
+  secondary: { paint: 'base-solid-subtle', bordered: false },
+  primary: { paint: 'primary-solid', bordered: false },
+};
 
 function ButtonGroup({
   className,
@@ -17,17 +22,18 @@ function ButtonGroup({
 }: React.ComponentProps<'div'> & {
   orientation?: ButtonGroupOrientation
   /**
-   * Sets the identity colors (fill, text, border) of the fields and actions inside, over their own variant.
-   * Focus, invalid and disabled text paint stay with the child. Defaults to outline.
+   * Sets the identity colors (fill, text, border) of the buttons inside, over their own variant.
+   * Only `outline` draws a border; `secondary` is a subtle fill and `primary` the solid primary fill.
+   * Focus and invalid paint stay with the child. Defaults to outline.
    */
   variant?: ButtonGroupVariant
   /**
-   * One step of the control scale. The buttons and fields inside take it and cannot override it.
+   * One step of the control scale. The buttons inside take it and cannot override it.
    * Without it each child keeps its own.
    */
   size?: ButtonGroupSize
 }): React.JSX.Element {
-  const paint = resolveGroupPaint(variant);
+  const paint = VARIANT_PAINT[variant];
   return (
     <div
       role="group"
@@ -41,26 +47,6 @@ function ButtonGroup({
       {...props}
     />
   );
-}
-
-function ButtonGroupText({
-  className,
-  render,
-  ...props
-}: useRender.ComponentProps<'div'>): React.JSX.Element {
-  return useRender({
-    defaultTagName: 'div',
-    props: mergeProps<'div'>(
-      {
-        className: cn('button-group-text', className),
-      },
-      props
-    ),
-    render,
-    state: {
-      slot: 'button-group-text',
-    },
-    });
 }
 
 function ButtonGroupSeparator({
@@ -81,6 +67,5 @@ function ButtonGroupSeparator({
 export {
   ButtonGroup,
   ButtonGroupSeparator,
-  ButtonGroupText,
 };
 export type { ButtonGroupOrientation, ButtonGroupSize, ButtonGroupVariant };

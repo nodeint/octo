@@ -1,10 +1,10 @@
 import { Toolbar as ToolbarPrimitive } from '@base-ui/react/toolbar';
-import { type ButtonPaint, type ButtonVariant, paintName, resolveButtonPaint, resolveGroupPaint, resolveTogglePaint, type TogglePaint } from '@workspace/ds';
+import { type ButtonPaint, type ButtonVariant, type GroupVariant, paintName, resolveButtonPaint, resolveGroupPaint, resolveTogglePaint, type TogglePaint } from '@workspace/ds';
 import { type ButtonShape, type ButtonSize } from '@workspace/ds/button';
+import { type ButtonGroupSize } from '@workspace/ds/button-group';
 
 import { cn } from '../../../lib/utils';
 import { type ToggleSize } from '../../form/toggle/Toggle';
-import { type ButtonGroupSize, type ButtonGroupVariant } from '../button-group/ButtonGroup';
 
 type ToolbarOrientation = 'horizontal' | 'vertical'
 
@@ -13,7 +13,7 @@ type ToolbarProps = ToolbarPrimitive.Root.Props & {
    * Sets the identity colors of the buttons, toggles and inputs inside, over their own variant,
    * as ButtonGroup does.
    */
-  variant?: ButtonGroupVariant
+  variant?: GroupVariant
   /** One step of the control scale. The items inside take it and cannot override it. */
   size?: ButtonGroupSize
 }
