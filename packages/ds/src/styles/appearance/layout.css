@@ -62,13 +62,10 @@
 
   --elevation-resting: 0 0 0 var(--ring-edge-width) var(--ring-edge);
   --elevation-raised:
-    0 0 0 var(--ring-edge-width) var(--ring-edge),
     0 1px 2px 0 color-mix(in oklab, var(--shadow-color) var(--elevation-raised-a1), transparent);
   --elevation-floating:
-    0 0 0 var(--ring-edge-width) var(--ring-edge),
     0 4px 10px -2px color-mix(in oklab, var(--shadow-color) var(--elevation-floating-a2), transparent);
   --elevation-overlay:
-    0 0 0 var(--ring-edge-width) var(--ring-edge),
     0 12px 24px -6px color-mix(in oklab, var(--shadow-color) var(--elevation-overlay-a), transparent);
 
   /* Ring: a tight, flat, no halo. */

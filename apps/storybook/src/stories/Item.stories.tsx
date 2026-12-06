@@ -9,6 +9,7 @@ import {
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuPopup,
   DropdownMenuTrigger,
   Flex,
   Icon,
@@ -462,7 +463,7 @@ export const DropdownItemLayout: Story = {
           Select
           <Icon name="chevron-down" />
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="center" size="xs">
+        <DropdownMenuPopup align="center"><DropdownMenuContent>
           <DropdownMenuGroup>
             {PEOPLE.map((person) => (
               <DropdownMenuItem key={person.username}>
@@ -481,7 +482,7 @@ export const DropdownItemLayout: Story = {
               </DropdownMenuItem>
             ))}
           </DropdownMenuGroup>
-        </DropdownMenuContent>
+        </DropdownMenuContent></DropdownMenuPopup>
       </DropdownMenu>
     </Flex>
   ),

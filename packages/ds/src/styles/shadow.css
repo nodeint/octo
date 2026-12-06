@@ -51,11 +51,9 @@
     0 1px 1px 0 color-mix(in oklab, var(--shadow-color) var(--elevation-raised-a1), transparent),
     0 3px 6px 0 color-mix(in oklab, var(--shadow-color) var(--elevation-raised-a2), transparent);
   --elevation-floating:
-    0 0 0 var(--ring-edge-width) var(--ring-edge),
     0 6px 12px -3px color-mix(in oklab, var(--shadow-color) var(--elevation-floating-a1), transparent),
     0 6px 18px 0 color-mix(in oklab, var(--shadow-color) var(--elevation-floating-a2), transparent);
   --elevation-overlay:
-    0 0 0 var(--ring-edge-width) var(--ring-edge),
     0 8px 16px -4px color-mix(in oklab, var(--shadow-color) var(--elevation-overlay-a), transparent),
     0 4px 32px -4px color-mix(in oklab, var(--shadow-color) var(--elevation-overlay-a), transparent),
     0 24px 48px -12px color-mix(in oklab, var(--shadow-color) var(--elevation-overlay-a), transparent),

@@ -55,9 +55,9 @@
 
   /* bordered: the border is always laid out (transparent) so size never changes; this only gives it the paint's color. */
   &[data-bordered] {
-    --action-border-color: var(--variant-border-color);
-    --action-border-color-hover: var(--variant-border-color-hover);
-    --action-border-color-disabled: var(--variant-border-color-disabled);
+    --action-border-color: var(--variant-border);
+    --action-border-color-hover: var(--variant-border-hover);
+    --action-border-color-disabled: var(--variant-border-disabled);
   }
 
   /* The row shape. A group's --group-action-* values resize it. */

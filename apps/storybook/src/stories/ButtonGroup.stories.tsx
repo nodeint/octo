@@ -8,6 +8,7 @@ import {
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuPopup,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
@@ -64,7 +65,7 @@ function MoreOptionsMenu(): React.JSX.Element {
       >
         <Icon name="more-horizontal" />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
+      <DropdownMenuPopup align="end"><DropdownMenuContent>
         <DropdownMenuGroup>
           <DropdownMenuItem>
             <Icon name="check" />
@@ -94,7 +95,7 @@ function MoreOptionsMenu(): React.JSX.Element {
               <Icon name="tag" />
               Label As...
             </DropdownMenuSubTrigger>
-            <DropdownMenuSubContent>
+            <DropdownMenuSubContent><DropdownMenuContent>
               <DropdownMenuRadioGroup value={label} onValueChange={setLabel}>
                 <DropdownMenuRadioItem value="personal">
                   Personal
@@ -104,7 +105,7 @@ function MoreOptionsMenu(): React.JSX.Element {
                   Other
                 </DropdownMenuRadioItem>
               </DropdownMenuRadioGroup>
-            </DropdownMenuSubContent>
+            </DropdownMenuContent></DropdownMenuSubContent>
           </DropdownMenuSub>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
@@ -114,7 +115,7 @@ function MoreOptionsMenu(): React.JSX.Element {
             Trash
           </DropdownMenuItem>
         </DropdownMenuGroup>
-      </DropdownMenuContent>
+      </DropdownMenuContent></DropdownMenuPopup>
     </DropdownMenu>
   );
 }
@@ -276,7 +277,7 @@ export const WithDropdownMenu: Story = {
         >
           <Icon name="chevron-down" />
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" size="xs">
+        <DropdownMenuPopup align="end"><DropdownMenuContent>
           <DropdownMenuGroup>
             <DropdownMenuItem>
               <Icon name="eye-off" />
@@ -310,7 +311,7 @@ export const WithDropdownMenu: Story = {
               Delete Conversation
             </DropdownMenuItem>
           </DropdownMenuGroup>
-        </DropdownMenuContent>
+        </DropdownMenuContent></DropdownMenuPopup>
       </DropdownMenu>
     </ButtonGroup>
   ),

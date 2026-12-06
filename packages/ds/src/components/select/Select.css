@@ -15,7 +15,7 @@
  * The popup carries the trigger's data-field-size, which gives it --field-inset (recipes/field-control.css).
  */
 .select-content {
-  --menu-row-px: calc(var(--field-inset) - var(--floating-inset));
+  --menu-item-px: calc(var(--field-inset) - var(--floating-inset));
 
   position: relative;
   isolation: isolate;

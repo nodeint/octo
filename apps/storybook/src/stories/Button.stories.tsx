@@ -8,6 +8,7 @@ import {
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuPopup,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
@@ -214,7 +215,7 @@ export const InButtonGroup: Story = {
           >
             <Icon name="more-horizontal" />
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
+          <DropdownMenuPopup align="end"><DropdownMenuContent>
             <DropdownMenuGroup>
               <DropdownMenuItem>
                 <Icon name="check" />
@@ -244,7 +245,7 @@ export const InButtonGroup: Story = {
                   <Icon name="tag" />
                   Label As...
                 </DropdownMenuSubTrigger>
-                <DropdownMenuSubContent>
+                <DropdownMenuSubContent><DropdownMenuContent>
                   <DropdownMenuRadioGroup defaultValue="personal">
                     <DropdownMenuRadioItem value="personal">
                       Personal
@@ -256,7 +257,7 @@ export const InButtonGroup: Story = {
                       Other
                     </DropdownMenuRadioItem>
                   </DropdownMenuRadioGroup>
-                </DropdownMenuSubContent>
+                </DropdownMenuContent></DropdownMenuSubContent>
               </DropdownMenuSub>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
@@ -266,7 +267,7 @@ export const InButtonGroup: Story = {
                 Trash
               </DropdownMenuItem>
             </DropdownMenuGroup>
-          </DropdownMenuContent>
+          </DropdownMenuContent></DropdownMenuPopup>
         </DropdownMenu>
       </ButtonGroup>
     </ButtonGroup>

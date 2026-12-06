@@ -11,6 +11,7 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuPopup,
   DropdownMenuTrigger,
   Icon,
 } from '@workspace/ui';
@@ -48,11 +49,11 @@ export const Demo: Story = {
               <BreadcrumbEllipsis />
               <span className="sr-only">Toggle menu</span>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="start">
+            <DropdownMenuPopup align="start"><DropdownMenuContent>
               <DropdownMenuItem>Documentation</DropdownMenuItem>
               <DropdownMenuItem>Themes</DropdownMenuItem>
               <DropdownMenuItem>GitHub</DropdownMenuItem>
-            </DropdownMenuContent>
+            </DropdownMenuContent></DropdownMenuPopup>
           </DropdownMenu>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
@@ -123,11 +124,11 @@ export const Dropdown: Story = {
               Components
               <Icon name="chevron-down" size="xs" />
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="start">
+            <DropdownMenuPopup align="start"><DropdownMenuContent>
               <DropdownMenuItem>Documentation</DropdownMenuItem>
               <DropdownMenuItem>Themes</DropdownMenuItem>
               <DropdownMenuItem>GitHub</DropdownMenuItem>
-            </DropdownMenuContent>
+            </DropdownMenuContent></DropdownMenuPopup>
           </DropdownMenu>
         </BreadcrumbItem>
         <BreadcrumbSeparator>·</BreadcrumbSeparator>

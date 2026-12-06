@@ -4,9 +4,10 @@
  * Emphasis: solid, solid-subtle, ghost, ghost-subtle, surface, surface-elevate, surface-secondary. Slots a variant does not declare follow base.css.
  */
 [data-paint*='-'] {
-  --variant-border-color: var(--tone-border);
-  --variant-border-color-hover: var(--tone-border);
-  --variant-border-color-disabled: var(--tone-border-muted);
+  --variant-border: var(--tone-border);
+  --variant-border-hover: var(--tone-border);
+  --variant-border-active: var(--tone-border);
+  --variant-border-disabled: var(--tone-border-muted);
 
   --variant-fg: var(--tone-fg);
   --variant-fg-subtle: var(--tone-fg-subtle);
@@ -71,7 +72,7 @@
 [data-paint$='-surface-secondary'] {
   --variant-fg: var(--tone-fg);
   --variant-fg-subtle: var(--tone-fg-subtle);
-  --variant-border-color: var(--tone-border);
+  --variant-border: var(--tone-border-subtle);
 }
 
 [data-paint$='-surface'] {

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Move `DropdownMenu` and `ContextMenu` (with their parts) to `@workspace/ds/dropdown-menu` and `@workspace/ds/context-menu`,
+  and `OverlayWidth` to `@workspace/ds`. All remain exported from `@workspace/ui`. Both menus now style only with the shared
+  `menu` and `floating` recipes; their own `dropdown-menu-*` and `context-menu-*` classes and CSS files are removed.
 - Move `ButtonGroup` and `ButtonGroupSeparator` to `@workspace/ds/button-group`. All remain exported from
   `@workspace/ui`. The styles load from `@workspace/ds/styles.css`.
 - Add `Accordion` (`AccordionItem`, `AccordionSeparator`, `AccordionGuide`, `AccordionHeader`, `AccordionTrigger`, `AccordionPanel`, `AccordionIcon`) at `@workspace/ds/accordion`.

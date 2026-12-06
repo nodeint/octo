@@ -6,7 +6,7 @@
 .box {
   box-shadow: var(--box-elevation, 0 0 #0000);
   &[data-paint] {
-    --box-border-color: var(--variant-border-color);
+    --box-border-color: var(--variant-border);
     color: var(--variant-fg);
     background-color: var(--variant-bg);
     border-color: var(--box-border-color);
@@ -394,12 +394,8 @@
  * color; unpainted, the color falls back to --base-border.
  */
 [data-box-bordered] {
-  --box-border-color: var(--base-border);
+  --box-border-color: var(--variant-border);
   border: 0 var(--box-border-type, solid) var(--box-border-color);
-
-  &[data-paint] {
-    --box-border-color: var(--variant-border-color);
-  }
 
   &[data-box-bordered='all'] {
     border-width: var(--box-border-width, var(--surface-border-width));

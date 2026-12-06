@@ -286,7 +286,7 @@ function ComboboxItem({
   return (
     <ComboboxPrimitive.Item
       data-slot="combobox-item"
-      className={cn('menu-row menu-checkable combobox-item', className)}
+      className={cn('menu-item menu-checkable combobox-item', className)}
       {...props}
     >
       {children}

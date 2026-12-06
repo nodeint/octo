@@ -138,7 +138,7 @@ function SelectItem({
   return (
     <SelectPrimitive.Item
       data-slot="select-item"
-      className={cn('menu-row menu-checkable', className)}
+      className={cn('menu-item menu-checkable', className)}
       {...props}
     >
       <SelectPrimitive.ItemText className="select-item-text">

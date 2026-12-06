@@ -30,12 +30,12 @@
   --gray-bg-page: var(--gray-2);
   --gray-bg-elevate: var(--gray-1);
   --gray-bg-secondary: var(--gray-3);
-  --gray-bg-hover: var(--gray-4);
-  --gray-bg-active: var(--gray-5);
+  --gray-bg-hover: color-mix(in oklab, var(--gray-4) 80%, transparent);
+  --gray-bg-active: color-mix(in oklab, var(--gray-5) 80%, transparent);
   --gray-bg-disabled: color-mix(in oklab, var(--gray-bg-secondary) 50%, transparent);
 
   --gray-border: var(--gray-6);
-  --gray-border-subtle: var(--gray-7);
+  --gray-border-subtle: var(--gray-8);
   --gray-border-muted: color-mix(in oklab, var(--gray-border) 50%, transparent);
 }
 
@@ -43,13 +43,13 @@
   --gray-bg: var(--gray-2);
   --gray-bg-page: var(--gray-1);
   --gray-bg-elevate: var(--gray-3);
-  --gray-bg-secondary: var(--gray-5);
+  --gray-bg-secondary: var(--gray-4);
 
-  --gray-bg-hover: var(--gray-6);
-  --gray-bg-active: var(--gray-7);
+  --gray-bg-hover: var(--gray-5);
+  --gray-bg-active: var(--gray-6);
 
-  --gray-border: var(--gray-8);
-  --gray-border-subtle: var(--gray-7);
+  --gray-border: var(--gray-7);
+  --gray-border-subtle: var(--gray-6);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */

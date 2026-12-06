@@ -1,8 +1,8 @@
 import { Popover as PopoverPrimitive } from '@base-ui/react/popover';
+import type { OverlayWidth } from '@workspace/ds';
 import * as React from 'react';
 
 import { cn } from '../../../lib/utils';
-import type { OverlayWidth } from '../overlay-width';
 
 function Popover({ ...props }: PopoverPrimitive.Root.Props): React.JSX.Element {
   return <PopoverPrimitive.Root data-slot="popover" {...props} />;

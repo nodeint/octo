@@ -25,10 +25,10 @@
 }
 
 .button-group[data-bordered] {
-  --group-action-border: var(--variant-border-color);
-  --group-action-border-hover: var(--variant-border-color-hover);
-  --group-action-border-active: var(--variant-border-color-hover);
-  --group-action-border-disabled: var(--variant-border-color-disabled);
+  --group-action-border: var(--variant-border);
+  --group-action-border-hover: var(--variant-border-hover);
+  --group-action-border-active: var(--variant-border-hover);
+  --group-action-border-disabled: var(--variant-border-disabled);
 }
 
 /* A solid fill takes the strong muted text on its disabled fill. */

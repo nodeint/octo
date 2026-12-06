@@ -22,7 +22,7 @@ The styles (tokens, recipes, appearance, utilities) live in `@workspace/ds`; see
 
 A recipe is a stylesheet in `src/styles/recipes/` that gives a kind of element its skin. It binds token roles to
 properties and states for every element that opts in by adding the recipe's class
-(`action`, `box`, `chip`, `field-control`, `group`, `header`, `media`, `menu-row`, `panel`, `list`, `stack`).
+(`action`, `box`, `chip`, `field-control`, `group`, `header`, `media`, `menu-item`, `panel`, `list`, `stack`).
 Recipes live in the `recipes` cascade layer, which sits below `components`: a component rule beats a recipe rule
 whatever the specificity, so a component overrides a recipe without raising its selector.
 
@@ -42,7 +42,7 @@ A stylesheet is a recipe when all of these hold:
    `[data-list-item-size]` and `[data-list-item-type]` in `list.css` declare `--row-*` tokens from the control, space and role scales.
    `octo/token-tier` skips custom properties declared in a recipe.
    `group.css` opts in by the `group` class, but it only hands `--group-*` tokens to the actions and fields inside a group.
-4. Owns its own parts only. It may lay out the parts it owns (`.menu-content` stacks `.menu-row`s).
+4. Owns its own parts only. It may lay out the parts it owns (`.menu-content` stacks `.menu-item`s).
    It never lays out or joins another component's children; joins and gaps between group items stay with the group.
 
 Classification test for a reviewer, in order:
@@ -160,7 +160,7 @@ An exception applies only while a migration is in progress. A new exception need
 
 | File | Breaks | Why it stays | Removal condition |
 | --- | --- | --- | --- |
-| `menu.css` | Rule 1, in one selector: `:is(.menu-item, .menu-checkable) > [data-slot='text'][data-overflow='truncate']` names the Text slot | Removing it changes the Text or menu markup | The follow-up gives the row label a recipe-owned hook, or Text exposes a token the row sets |
+| `menu.css` | Rule 1, in one selector: `.menu-item > [data-slot='text'][data-overflow='truncate']` names the Text slot | Removing it changes the Text or menu markup | The follow-up gives the row label a recipe-owned hook, or Text exposes a token the row sets |
 | `panel.css` | Rule 2: `panel-figure`, `panel-figure-action`, `data-panel-transition`, `data-panel-figure-bleed` and `data-panel-reveal-scope` are used by Card only | The user chose to make the card media parts panel parts instead of keeping them in component CSS | A second panel component (dialog, alert dialog or drawer) adopts them, or they go back to `Card.css` |
 
 ## Rules
@@ -196,7 +196,7 @@ An exception applies only while a migration is in progress. A new exception need
   `blue-surface`), or `field` alone. Tones are `base`, `primary`, `destructive`, `success`, `warning`, `info`, and
   the 26 Radix hues from `theme/radix.css`. Emphasis is `solid`, `solid-subtle`, `ghost`, `ghost-subtle`
   for every tone, plus `surface` for every tone except `primary`.
-  A border is not an emphasis: every paint declares `--variant-border-color` (and `-hover`, `-disabled`) from the
+  A border is not an emphasis: every paint declares `--variant-border` (and `-hover`, `-disabled`) from the
   tone's border tokens, and `data-bordered` makes the element show it. `variant="outline"` is `base-ghost` with
   `data-bordered`.
   `ds/src/lib/paint.ts` joins the pair (`paintName`) and resolves it from the public props
