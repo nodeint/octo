@@ -62,6 +62,8 @@ export { InputGroup, InputGroupAddon, InputGroupButton, InputGroupText } from '@
 export { Label } from '@workspace/ds/label';
 export type { LinkButtonEmphasis, LinkButtonProps, LinkButtonUnderline } from '@workspace/ds/link-button';
 export { LinkButton } from '@workspace/ds/link-button';
+export type { TextButtonEmphasis, TextButtonProps, TextButtonUnderline, TextButtonVariant } from '@workspace/ds/text-button';
+export { TextButton } from '@workspace/ds/text-button';
 export type { MediaKind, MediaProps, MediaRatio, MediaSize, MediaVariant } from '@workspace/ds/media';
 export { Media } from '@workspace/ds/media';
 export type { PanelProps, PanelScrollAreaProps, PanelSize } from '@workspace/ds/panel';

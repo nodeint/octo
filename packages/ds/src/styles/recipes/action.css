@@ -1,7 +1,7 @@
 /*
  * Behavior shared by the action controls (button, toggle). Each adds `action` beside
  * its own class, so no selector here names a specific control. The border, the default-shape
- * row size (height, inline padding, gap) and the label font live here: the font reads
+ * row size (height, inline padding, gap; the `text` shape has none of them) and the label font live here: the font reads
  * --action-font-* from the size set, and falls back to --role-action-*. Group-only hooks stay in Button.css and Toggle.css.
  * data-action-justify aligns the contents along the main axis. The default is center.
  *
@@ -145,6 +145,42 @@
   &[data-shape='icon'][data-action-size] {
     width: var(--group-action-height, var(--action-height));
     height: var(--group-action-height, var(--action-height));
+  }
+
+  /*
+   * The text shape: the label alone, with no fill, no border and no padding, so the text sits on the content edge.
+   * The height is the content's, and a text button sets no size, so the font is the parent's. data-underline
+   * says when the text is underlined (always, hover, or none). Every state keeps the fill and the border off; only the text color and the focus
+   * halo (a box-shadow, so it needs no border) change.
+   */
+  &[data-shape='text'] {
+    height: auto;
+    padding: 0;
+    gap: var(--group-action-gap, var(--action-gap, var(--control-gap-md)));
+    border-radius: var(--group-action-radius, var(--action-radius, var(--action-radius-md)));
+    text-underline-offset: 4px;
+
+    &:active:not([aria-haspopup]) {
+      transform: none;
+    }
+
+    &[data-underline='always'],
+    &[data-underline='hover']:hover {
+      text-decoration-line: underline;
+    }
+
+    &,
+    &:hover,
+    &:active,
+    &:focus-visible,
+    &:disabled,
+    &[aria-disabled='true'],
+    &[aria-expanded='true'],
+    &[aria-pressed='true'],
+    &[data-pressed] {
+      background-color: transparent;
+      border-width: 0;
+    }
   }
 }
 

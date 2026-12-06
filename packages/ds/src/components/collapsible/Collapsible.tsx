@@ -4,14 +4,16 @@ import { cn } from '../../lib/utils';
 import { Box, type BoxProps } from '../box/Box';
 import { Icon, type IconProps } from '../icon/Icon';
 import { Stack } from '../stack/Stack';
+import { TextButton } from '../text-button/TextButton';
 
 /**
  * A region that opens and closes: a `Collapsible` root, a `CollapsibleTrigger` that toggles it, and a
  * `CollapsiblePanel` panel that animates its height.
  *
  * The default root is a `Stack` with `sm` spacing. Use `render` to supply a different layout.
- * The trigger is headless: compose it with `Button` through `render` for the skin of a closed control. Put a
- * `CollapsibleIcon` in it to show the state: it turns while the panel is open.
+ * The default trigger is a `TextButton` with the `ghost` variant: text with no fill and no border. Use `render` to
+ * supply another skin, such as `Button`. Put a `CollapsibleIcon` in it to show the state: it turns while the panel
+ * is open.
  */
 type CollapsibleProps = CollapsiblePrimitive.Root.Props;
 
@@ -32,15 +34,17 @@ function Collapsible({
 
 function CollapsibleTrigger({
   className,
+  render,
   ...props
 }: CollapsiblePrimitive.Trigger.Props): React.JSX.Element {
   return (
     <CollapsiblePrimitive.Trigger
       data-slot="collapsible-trigger"
       className={cn('collapsible-trigger', className)}
+      render={render ?? <TextButton variant="ghost" />}
       {...props}
     />
-  );  
+  );
 }
 
 type CollapsiblePanelProps = CollapsiblePrimitive.Panel.Props
@@ -72,7 +76,7 @@ type CollapsibleGuideProps = BoxProps
 function CollapsibleGuide({
   className,
   bordered = 'start',
-  borderWidth = 'thin',
+  borderWidth = 'thick',
   ps = 'lg',
   ...props
 }: CollapsibleGuideProps): React.JSX.Element {

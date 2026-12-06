@@ -43,3 +43,8 @@ body {
   letter-spacing: var(--role-body-tracking);
   font-weight: var(--role-body-weight);
 }
+
+button {
+  cursor: pointer;
+}
+

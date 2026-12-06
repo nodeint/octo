@@ -18,6 +18,7 @@ export * from './components/input/Input';
 export * from './components/input-group/InputGroup';
 export * from './components/label/Label';
 export * from './components/link-button/LinkButton';
+export * from './components/text-button/TextButton';
 export * from './components/media/Media';
 export * from './components/panel/Panel';
 export * from './components/radio-group/RadioGroup';

@@ -2,27 +2,9 @@
  * Contract: .collapsible (a Stack), .collapsible-trigger, .collapsible-icon, .collapsible-content.
  * The root is a Stack, so layout is the stack recipe's; this file styles the parts.
  * The panel animates its height from Base UI's --collapsible-panel-height, with an opacity fade on the start and end
- * styles. The trigger is headless: bare, it is a plain row; compose it with Button through `render` for a control.
+ * styles. The trigger renders a TextButton by default; pass `render` to compose it with Button for a control.
  * The icon turns by --collapsible-icon-open-rotate (180deg) while its trigger has data-panel-open.
  */
-/* A bare trigger is a full-width row; one composed with Button (.action) keeps the action's own layout and states. */
-.collapsible-trigger:not(.action) {
-  display: flex;
-  align-items: center;
-  gap: var(--surface-space-sm);
-  cursor: pointer;
-
-  &:focus-visible {
-    box-shadow: var(--state-focus-shadow);
-    outline: var(--focus-width) solid transparent;
-  }
-
-  &:disabled {
-    cursor: default;
-    opacity: 0.5;
-  }
-}
-
 .collapsible-icon {
   transition-property: transform, rotate;
   transition-duration: var(--motion-duration-fast);
