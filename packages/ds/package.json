@@ -15,6 +15,7 @@
     "./button": "./src/components/button/Button.tsx",
     "./link-button": "./src/components/link-button/LinkButton.tsx",
     "./text-button": "./src/components/text-button/TextButton.tsx",
+    "./accordion": "./src/components/accordion/Accordion.tsx",
     "./alert-dialog": "./src/components/alert-dialog/AlertDialog.tsx",
     "./avatar": "./src/components/avatar/Avatar.tsx",
     "./banner": "./src/components/banner/Banner.tsx",

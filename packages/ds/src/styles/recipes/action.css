@@ -30,6 +30,8 @@
   letter-spacing: var(--action-tracking);
   font-weight: var(--action-font-weight);
   cursor: pointer;
+  gap: var(--group-action-gap, var(--action-gap, var(--control-gap-md)));
+  height: var(--group-action-height, var(--action-height));
 
   &[data-action-justify='flex-start'] {
     justify-content: flex-start;
@@ -60,9 +62,7 @@
 
   /* The row shape. A group's --group-action-* values resize it. */
   &[data-shape='default'][data-action-size] {
-    height: var(--group-action-height, var(--action-height));
     padding-inline: calc(var(--group-action-px, var(--action-inset)) - var(--action-border-width));
-    gap: var(--group-action-gap, var(--action-gap));
   }
 
   /* Icon glyph size beside the text. A size-* class on the svg opts out. */
@@ -156,7 +156,6 @@
   &[data-shape='text'] {
     height: auto;
     padding: 0;
-    gap: var(--group-action-gap, var(--action-gap, var(--control-gap-md)));
     border-radius: var(--group-action-radius, var(--action-radius, var(--action-radius-md)));
     text-underline-offset: 4px;
 

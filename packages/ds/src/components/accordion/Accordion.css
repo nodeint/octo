@@ -1,0 +1,21 @@
+/*
+ * Contract: .accordion (a Stack), .accordion-item, .accordion-header, .accordion-trigger, .accordion-icon,
+ * .accordion-content. The icon and panel add the `disclosure` recipe classes, which own the turn and the height
+ * animation; this file hands the recipe its input tokens. Items have no border; place an AccordionSeparator between them.
+ * --accordion-icon-open-rotate (180deg) sets the turn of the icon while its trigger has data-panel-open.
+ */
+.accordion-header {
+  margin: 0;
+}
+
+.accordion-trigger {
+  width: 100%;
+}
+
+.accordion-icon {
+  --disclosure-icon-open-rotate: var(--accordion-icon-open-rotate, 180deg);
+}
+
+.accordion-content {
+  --disclosure-panel-height: var(--accordion-panel-height);
+}

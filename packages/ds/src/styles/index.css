@@ -57,6 +57,7 @@
 @import "../components/bubble/Bubble.css" layer(components);
 @import "../components/tabs/Tabs.css" layer(components);
 @import "../components/collapsible/Collapsible.css" layer(components);
+@import "../components/accordion/Accordion.css" layer(components);
 
 /* Appearance */
 @import "./appearance/index.css" layer(appearance);

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add `Accordion` (`AccordionItem`, `AccordionSeparator`, `AccordionGuide`, `AccordionHeader`, `AccordionTrigger`, `AccordionPanel`, `AccordionIcon`) at `@workspace/ds/accordion`.
+  `Collapsible` and `Accordion` share the new `disclosure` recipe for the icon turn and the panel height animation;
+  `--collapsible-icon-open-rotate` and `--accordion-icon-open-rotate` still set the turn.
 - `Button` accepts `justify` to align its contents, for example `justify="space-between"`.
 - `Box` takes `bordered="start"` and `bordered="end"`, the inline edges, which swap in right-to-left; `left` and `right`
   stay physical. `CollapsibleGuide` draws a guide line along the inline start edge and indents its content.

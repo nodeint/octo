@@ -64,7 +64,7 @@ function TextButton({
   tone,
   emphasis,
   underline = 'none',
-  size,
+  size = 'md',
   justify = 'flex-start',
   className,
   ...props

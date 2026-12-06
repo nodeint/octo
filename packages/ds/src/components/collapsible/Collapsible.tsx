@@ -60,7 +60,7 @@ function CollapsiblePanel({
   return (
     <CollapsiblePrimitive.Panel
       data-slot="collapsible-content"
-      className={cn('collapsible-content', className)}
+      className={cn('disclosure-panel collapsible-content', className)}
       {...props}
     />
   );
@@ -104,7 +104,7 @@ function CollapsibleIcon({ name = 'chevron-down', className, ...props }: Collaps
       name={name}
       aria-hidden
       data-slot="collapsible-icon"
-      className={cn('collapsible-icon', className)}
+      className={cn('disclosure-icon collapsible-icon', className)}
       {...props}
     />
   );
