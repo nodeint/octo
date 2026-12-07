@@ -67,7 +67,7 @@
   --tooltip-pad-x: var(--surface-space-md);
   --tooltip-gap: var(--surface-space-sm);
   --tooltip-arrow-size: 0.625rem;
-  --tooltip-arrow-inset: var(--surface-space-xs);
+  --tooltip-arrow-reach: 0.25rem; /* how far the tip juts out of the body; at most the popup's side offset */
   --tooltip-arrow-radius: 0.1875rem;
 
   /* Floating: how far a panel slides in from its anchor */

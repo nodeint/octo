@@ -1,7 +1,10 @@
-import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip';
-import { Box } from '@workspace/ds';
+'use client';
 
-import { cn } from '../../../lib/utils';
+import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip';
+import * as React from 'react';
+
+import { cn } from '../../lib/utils';
+import { Box } from '../box/Box';
 
 function TooltipProvider({
   delay = 0,
@@ -27,18 +30,42 @@ function TooltipTrigger({ ...props }: TooltipPrimitive.Trigger.Props): React.JSX
 type TooltipPopupProps = TooltipPrimitive.Popup.Props &
   Pick<
     TooltipPrimitive.Positioner.Props,
-    'align' | 'alignOffset' | 'side' | 'sideOffset'
+    'align' | 'alignOffset' | 'side' | 'sideOffset' | 'arrowPadding'
   >
+
+/** Gap between the trigger and the popup. The arrow's reach (`--tooltip-arrow-reach`) must not exceed it. */
+const TOOLTIP_SIDE_OFFSET = 4;
+
+/** How far the tip of a square turned 45° lies beyond the edge of the unturned square, as a share of its side. */
+const ROTATED_TIP_OVERHANG = 0.2071;
+
+/**
+ * How far the arrow keeps from the ends of the popup edge it sits on: the corner radius of the content, plus what the
+ * turned arrow extends beyond its box. Without it the arrow can land on a rounded corner and jut out of the body.
+ */
+function measureArrowPadding(popup: HTMLElement | null): number | undefined {
+  const content = popup?.querySelector<HTMLElement>('[data-slot="tooltip-content"]');
+  if (!content) return undefined;
+  const radius = Number.parseFloat(getComputedStyle(content).borderTopLeftRadius);
+  const arrow = content.querySelector<HTMLElement>('.tooltip-arrow');
+  const overhang = arrow ? arrow.offsetWidth * ROTATED_TIP_OVERHANG : 0;
+  return Math.ceil((Number.isFinite(radius) ? radius : 0) + overhang);
+}
 
 /** The tooltip surface in a portal, placed against the trigger. Compose a `TooltipContent` inside it. */
 function TooltipPopup({
   className,
   side = 'top',
-  sideOffset = 4,
+  sideOffset = TOOLTIP_SIDE_OFFSET,
   align = 'center',
   alignOffset = 0,
+  arrowPadding,
   ...props
 }: TooltipPopupProps): React.JSX.Element {
+  const [measuredPadding, setMeasuredPadding] = React.useState<number | undefined>(undefined);
+  const measure = React.useCallback((popup: HTMLElement | null): void => {
+    setMeasuredPadding(measureArrowPadding(popup));
+  }, []);
   return (
     <TooltipPrimitive.Portal>
       <TooltipPrimitive.Positioner
@@ -46,9 +73,11 @@ function TooltipPopup({
         alignOffset={alignOffset}
         side={side}
         sideOffset={sideOffset}
+        arrowPadding={arrowPadding ?? measuredPadding}
         className="floating-positioner"
       >
         <TooltipPrimitive.Popup
+          ref={measure}
           data-slot="tooltip-popup"
           className={cn('floating-content', className)}
           {...props}

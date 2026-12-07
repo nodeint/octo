@@ -14,7 +14,6 @@ export * from './components/general/toolbar/Toolbar';
 export * from './components/layout/pane/Pane';
 export * from './components/navigation/breadcrumb/Breadcrumb';
 export * from './components/overlay/drawer/Drawer';
-export * from './components/overlay/tooltip/Tooltip';
 export * from './components/typography/kbd/Kbd';
 export type { ColorName } from './constants';
 export { COLOR_NAMES } from './constants';
@@ -88,3 +87,4 @@ export type { TextButtonEmphasis, TextButtonProps, TextButtonUnderline, TextButt
 export { TextButton } from '@workspace/ds/text-button';
 export { TextHighlight } from '@workspace/ds/text-highlight';
 export { Textarea } from '@workspace/ds/textarea';
+export { Tooltip, TooltipContent, TooltipPopup, TooltipProvider, TooltipTrigger } from '@workspace/ds/tooltip';

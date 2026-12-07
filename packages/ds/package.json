@@ -55,6 +55,7 @@
     "./text": "./src/components/text/Text.tsx",
     "./text-highlight": "./src/components/text-highlight/TextHighlight.tsx",
     "./textarea": "./src/components/textarea/Textarea.tsx",
+    "./tooltip": "./src/components/tooltip/Tooltip.tsx",
     "./styles.css": "./src/styles/index.css"
   },
   "engines": {
