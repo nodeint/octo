@@ -41,6 +41,7 @@
     "./icons/tabler": "./src/components/icon/icons/tabler.ts",
     "./input": "./src/components/input/Input.tsx",
     "./input-group": "./src/components/input-group/InputGroup.tsx",
+    "./kbd": "./src/components/kbd/Kbd.tsx",
     "./label": "./src/components/label/Label.tsx",
     "./media": "./src/components/media/Media.tsx",
     "./panel": "./src/components/panel/Panel.tsx",

@@ -86,19 +86,19 @@
   --control-radius-pill-md: calc(var(--control-height-md) / 2);
   --control-radius-pill-lg: calc(var(--control-height-lg) / 2);
 
-  --surface-radius-xs: 0.575rem;
-  --surface-radius-sm: 0.625rem;
+  --surface-radius-xs: 0.375rem;
+  --surface-radius-sm: 0.525rem;
   --surface-radius-md: 0.75rem;
   --surface-radius-lg: 1rem;
 
-  --field-radius-xs: 0.575rem;
-  --field-radius-sm: 0.625rem;
+  --field-radius-xs: 0.375rem;
+  --field-radius-sm: 0.525rem;
   --field-radius-md: 0.75rem;
   --field-radius-lg: 1rem;
   --field-radius-block: 1rem;
 
-  --action-radius-xs: 0.575rem;
-  --action-radius-sm: 0.625rem;
+  --action-radius-xs: 0.375rem;
+  --action-radius-sm: 0.525rem;
   --action-radius-md: 0.75rem;
   --action-radius-lg: 1rem;
   --action-radius-block: 1rem;

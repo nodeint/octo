@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Move `Kbd` and `KbdGroup` to `@workspace/ds/kbd`. They remain exported from `@workspace/ui`. The styles load from `@workspace/ds/styles.css`.
 - Move `Breadcrumb` (with its parts) to `@workspace/ds/breadcrumb`. All remain exported from `@workspace/ui`. It has no stylesheet of its own.
 - Add the `--icon-xl` token (1.5rem) and an `xl` step to `Icon`.
 - Move `Spinner` to `@workspace/ds/spinner`. It remains exported from `@workspace/ui`. The styles load from `@workspace/ds/styles.css`.

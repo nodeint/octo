@@ -22,6 +22,7 @@ export * from './components/header/Header';
 export * from './components/icon/Icon';
 export * from './components/input/Input';
 export * from './components/input-group/InputGroup';
+export * from './components/kbd/Kbd';
 export * from './components/label/Label';
 export * from './components/link-button/LinkButton';
 export * from './components/media/Media';

@@ -92,7 +92,7 @@ function TooltipContent({ className, children, ...props }: React.ComponentProps<
   return (
     <Box
       data-slot="tooltip-content"
-      radius="md"
+      radius="sm"
       className={cn('tooltip-content', className)}
       {...props}
     >
