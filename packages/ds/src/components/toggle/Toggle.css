@@ -1,0 +1,5 @@
+/* Opt in per control. A pressed stroke icon, such as a star, stays an outline otherwise. */
+.toggle[data-fill-icon][aria-pressed='true'] svg,
+.toggle[data-fill-icon][data-pressed] svg {
+  fill: currentColor;
+}

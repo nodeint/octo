@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Move `Toggle` and `ToggleGroup` to `@workspace/ds/toggle` and `@workspace/ds/toggle-group`. Both remain exported from `@workspace/ui`. The styles load from `@workspace/ds/styles.css`.
 - Move `Drawer` (with its parts) to `@workspace/ds/drawer`. All remain exported from `@workspace/ui`. The styles load from `@workspace/ds/styles.css`.
 - Move `Tooltip` (with its parts) to `@workspace/ds/tooltip`. All remain exported from `@workspace/ui`. The styles load from `@workspace/ds/styles.css`.
   The tooltip arrow now juts out by `--tooltip-arrow-reach` (replaces `--tooltip-arrow-inset`) on every side and layout,

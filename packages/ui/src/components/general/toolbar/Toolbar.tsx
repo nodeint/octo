@@ -2,9 +2,9 @@ import { Toolbar as ToolbarPrimitive } from '@base-ui/react/toolbar';
 import { type ButtonPaint, type ButtonVariant, type GroupVariant, paintName, resolveButtonPaint, resolveGroupPaint, resolveTogglePaint, type TogglePaint } from '@workspace/ds';
 import { type ButtonShape, type ButtonSize } from '@workspace/ds/button';
 import { type ButtonGroupSize } from '@workspace/ds/button-group';
+import { type ToggleSize } from '@workspace/ds/toggle';
 
 import { cn } from '../../../lib/utils';
-import { type ToggleSize } from '../../form/toggle/Toggle';
 
 type ToolbarOrientation = 'horizontal' | 'vertical'
 
