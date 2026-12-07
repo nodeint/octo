@@ -30,7 +30,7 @@ function Media({
   kind,
   ratio = '1:1',
   bordered = false,
-  radius = 'adaptive',
+  radius,
   variant,
   tone,
   emphasis,

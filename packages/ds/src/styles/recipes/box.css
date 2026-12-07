@@ -34,7 +34,9 @@
     margin-block: calc(var(--inset) * -1);
   }
 
-  &[data-box-bleed~='x'] {
+  /* An inline bleed sizes the box by its negative margins, so it wins over `width`. */
+  &[data-box-bleed~='x'],
+  &[data-box-bleed~='all'] {
     width: auto;
   }
 

@@ -1,6 +1,5 @@
 export * from './components/data-display/attachment/Attachment';
 export * from './components/data-display/badge/Badge';
-export * from './components/data-display/empty/Empty';
 export * from './components/data-display/item/Item';
 export * from './components/data-display/trace/Trace';
 export * from './components/form/editable-text/EditableText';
@@ -44,6 +43,8 @@ export { Dialog, DialogBody, DialogClose, DialogContent, DialogDescription, Dial
 export type { DrawerSide } from '@workspace/ds/drawer';
 export { Drawer, DrawerBody, DrawerClose, DrawerCloseButton, DrawerContent, DrawerContentPopup, DrawerDescription, DrawerFooter, DrawerHeader, DrawerHeaderContent, DrawerOverlay, DrawerPortal, DrawerTitle, DrawerTrigger, DrawerViewport } from '@workspace/ds/drawer';
 export { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuPopup, DropdownMenuPortal, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from '@workspace/ds/dropdown-menu';
+export type { EmptyProps } from '@workspace/ds/empty';
+export { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@workspace/ds/empty';
 export type { FieldOrientation, FieldSetTitleVariant } from '@workspace/ds/field';
 export { Field, FieldContent, FieldDescription, FieldError, FieldGroup, FieldLabel, FieldSeparator, FieldSet, FieldSetDescription, FieldSetHeader, FieldSetTitle, FieldTitle } from '@workspace/ds/field';
 export type { FlexAlign, FlexDirection, FlexJustify, FlexProps, FlexWrap } from '@workspace/ds/flex';

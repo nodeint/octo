@@ -15,6 +15,7 @@ export * from './components/context-menu/ContextMenu';
 export * from './components/dialog/Dialog';
 export * from './components/drawer/Drawer';
 export * from './components/dropdown-menu/DropdownMenu';
+export * from './components/empty/Empty';
 export * from './components/field/Field';
 export * from './components/flex/Flex';
 export * from './components/grid/Grid';

@@ -47,24 +47,17 @@ type BoxSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full'
  */
 type BoxPaint = SurfacePaint
 
-type BoxBleedWithoutWidth = 'x' | 'all';
-
-/**
- * `width` and a bleed over the inline axis (`x`, `all`) ask for different widths, so the types allow only one of them.
- */
-type BoxBleedWithWidth = Exclude<BoxBleed, BoxBleedWithoutWidth>;
-type BoxBleedWidth =
-  | { bleed?: BoxBleedWithWidth | readonly BoxBleedWithWidth[]; width?: BoxSize }
-  | { bleed?: BoxBleed | readonly BoxBleed[]; width?: undefined };
-
 type BoxBaseProps<Element extends React.ElementType = 'div'> = useRender.ComponentProps<Element> & BoxPaint & {
   /**
    * Extends the box to the edges of the container that pads it, by a negative margin of `--inset`.
    * The container declares `--inset` with the same value as its padding; without one the bleed is 0.
    * The box does not pad itself again; give it its own padding to keep content aligned.
    * A list bleeds every side it names, such as `['x', 'top']` for a band that reaches the top and both sides.
+   * A bleed over the inline axis (`x`, `all`) sizes the box by its margins and wins over `width`.
    */
   bleed?: BoxBleed | readonly BoxBleed[];
+  /** The width, a step of the `--surface-w-*` scale or `full`. Ignored while `bleed` covers the inline axis. */
+  width?: BoxSize;
   /** The height, a step of the `--surface-h-*` scale or `full`. */
   height?: BoxSize;
   /** The corner radius step on every corner. */
@@ -125,7 +118,7 @@ type BoxBaseProps<Element extends React.ElementType = 'div'> = useRender.Compone
  * `Element` is the tag the box renders (`div` by default). It types the native props of that tag, so
  * `<Box<'fieldset'> render={<fieldset />} disabled>` accepts `disabled`. `render` still swaps the element at run time.
  */
-type BoxProps<Element extends React.ElementType = 'div'> = BoxBaseProps<Element> & BoxBleedWidth;
+type BoxProps<Element extends React.ElementType = 'div'> = BoxBaseProps<Element>;
 
 function BoxRoot({
   variant,
