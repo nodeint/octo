@@ -196,10 +196,27 @@
 .modal-side {
   --modal-side-offscreen-x: 0%;
   --modal-side-offscreen-y: 0%;
+  /* Stacking: each drawer opened over this one scales it down and slides it inward by one step, so it peeks out. */
+  --modal-side-stack-step: 0.05;
+  --modal-side-stack-offset: 3rem;
+  --modal-side-stack-x: 0;
+  --modal-side-stack-y: 0;
+  --modal-side-stack-depth: var(--nested-drawers, 0);
   pointer-events: auto;
-  background-clip: padding-box;
-  transform: translate(var(--drawer-swipe-movement-x, 0px), var(--drawer-swipe-movement-y, 0px));
-  transition-property: transform;
+  display: flex;
+  flex-direction: column;
+  /* The popup takes focus on open; the surface inside it is what the eye sees, so the popup draws no ring. */
+  outline: none;
+  /* The swipe moves the popup first; the stack then shifts and shrinks it toward the edge it opens from. */
+  transform:
+    translate(
+      calc(var(--drawer-swipe-movement-x, 0px) + var(--modal-side-stack-x) * var(--modal-side-stack-depth) * var(--modal-side-stack-offset)),
+      calc(var(--drawer-swipe-movement-y, 0px) + var(--modal-side-stack-y) * var(--modal-side-stack-depth) * var(--modal-side-stack-offset))
+    )
+    scale(calc(1 - var(--modal-side-stack-depth) * var(--modal-side-stack-step)));
+  /* Height moves with the stack on top and bottom; `auto` interpolates only with allow-keywords, or the height would jump first. */
+  interpolate-size: allow-keywords;
+  transition-property: transform, height;
   transition-duration: var(--motion-duration-slow);
   transition-timing-function: var(--ease-standard);
 
@@ -224,10 +241,14 @@
 
   &[data-side='top'] {
     --modal-side-offscreen-y: -100%;
+    --modal-side-stack-y: 1;
+    transform-origin: top center;
   }
 
   &[data-side='bottom'] {
     --modal-side-offscreen-y: 100%;
+    --modal-side-stack-y: -1;
+    transform-origin: bottom center;
   }
 
   &[data-side='left'],
@@ -238,10 +259,40 @@
 
   &[data-side='left'] {
     --modal-side-offscreen-x: -100%;
+    --modal-side-stack-x: 1;
+    transform-origin: center left;
   }
 
   &[data-side='right'] {
     --modal-side-offscreen-x: 100%;
+    --modal-side-stack-x: -1;
+    transform-origin: center right;
+  }
+
+  /*
+   * A drawer behind the frontmost one takes the frontmost height on top and bottom, so every collapsed drawer shows the
+   * same strip. Left and right drawers already fill the height.
+   */
+  &[data-nested-drawer-open][data-side='top'],
+  &[data-nested-drawer-open][data-side='bottom'] {
+    height: var(--drawer-frontmost-height, auto);
+    overflow: hidden;
+  }
+
+  /* The parts of a drawer behind fade out, and return while a nested drawer is swiped. The surface itself stays. */
+  & > .modal-side-content > *,
+  & > .modal-close-button {
+    transition: opacity var(--motion-duration-normal) var(--default-transition-timing-function);
+  }
+
+  &[data-nested-drawer-open] > .modal-side-content > *,
+  &[data-nested-drawer-open] > .modal-close-button {
+    opacity: 0;
+  }
+
+  &[data-nested-drawer-open][data-nested-drawer-swiping] > .modal-side-content > *,
+  &[data-nested-drawer-open][data-nested-drawer-swiping] > .modal-close-button {
+    opacity: 1;
   }
 
   @media (min-width: 40rem) {
@@ -257,7 +308,7 @@
  * so the panel meets the screen without a seam. The panel is a bordered, rounded Box, and box.css comes later in this
  * layer with selectors of the same specificity, so [data-side] is added here to outrank them.
  */
-.modal-content.modal-side[data-side] {
+.modal-content.modal-side-content[data-side] {
   border-width: 0;
   border-radius: 0;
 

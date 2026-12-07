@@ -9,11 +9,16 @@ import {
   DialogTitle,
   DialogTrigger,
   Drawer,
+  DrawerCloseButton,
   DrawerContent,
+  DrawerContentPopup,
   DrawerDescription,
   DrawerHeader,
+  DrawerOverlay,
+  DrawerPortal,
   DrawerTitle,
   DrawerTrigger,
+  DrawerViewport,
   Icon,
   Spinner,
   Stack,
@@ -348,7 +353,7 @@ export const DrawerStory: Story = {
             </TraceIcon>
           </TraceLine>
         </DrawerTrigger>
-        <DrawerContent>
+        <DrawerPortal><DrawerOverlay /><DrawerViewport><DrawerContentPopup><DrawerContent>
           <DrawerHeader>
             <DrawerTitle>Explored 4 files</DrawerTitle>
             <DrawerDescription>
@@ -361,7 +366,7 @@ export const DrawerStory: Story = {
             <li>apps/v4/next.config.mjs</li>
             <li>apps/v4/package.json</li>
           </ul>
-        </DrawerContent>
+        </DrawerContent><DrawerCloseButton /></DrawerContentPopup></DrawerViewport></DrawerPortal>
       </Drawer>
     </Trace>
   ),

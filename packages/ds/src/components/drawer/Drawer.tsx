@@ -6,7 +6,16 @@ import * as React from 'react';
 import { cn } from '../../lib/utils';
 import { Button } from '../button/Button';
 import { Icon } from '../icon/Icon';
-import { Panel, PanelFooter } from '../panel/Panel';
+import type { PanelProps } from '../panel/Panel';
+import {
+  Panel,
+  PanelFooter,
+  PanelHeader,
+  PanelHeaderContent,
+  PanelHeaderDescription,
+  PanelHeaderTitle,
+  PanelScrollArea,
+} from '../panel/Panel';
 
 type DrawerSide = 'top' | 'right' | 'bottom' | 'left'
 
@@ -56,59 +65,82 @@ function DrawerOverlay({ className, ...props }: DrawerPrimitive.Backdrop.Props):
   );
 }
 
-function DrawerContent({
-  className,
-  children,
-  showCloseButton = true,
-  ...props
-}: DrawerPrimitive.Popup.Props & {
-  showCloseButton?: boolean
-}): React.JSX.Element {
+/** Positions the popup on the edge the drawer opens from. Place it in `DrawerPortal`, after `DrawerOverlay`. */
+function DrawerViewport({ className, ...props }: DrawerPrimitive.Viewport.Props): React.JSX.Element {
   const side = React.useContext(DrawerSideContext);
 
   return (
-    <DrawerPortal>
-      <DrawerOverlay />
-      <DrawerPrimitive.Viewport data-slot="drawer-viewport" data-side={side} className="modal-side-viewport">
-        <DrawerPrimitive.Popup
-          data-slot="drawer-content"
-          data-list-item-type="header"
-          data-side={side}
-          render={<Panel tone="base" emphasis="surface-elevate" />}
-          className={cn('modal-content modal-side drawer-content', className)}
-          {...props}
-        >
-          {children}
-          {showCloseButton ? <DrawerPrimitive.Close
-            data-slot="drawer-close"
-            render={
-              <Button
-                variant="plain"
-                className="modal-close-button"
-                size="sm" shape="icon"
-              />
-            }
-          >
-            <Icon name="x" />
-            <span className="sr-only">Close</span>
-          </DrawerPrimitive.Close> : null}
-        </DrawerPrimitive.Popup>
-      </DrawerPrimitive.Viewport>
-    </DrawerPortal>
-  );
-}
-
-function DrawerHeader({ className, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
-  return (
-    <div
-      data-slot="drawer-header"
-      className={cn('drawer-header', className)}
+    <DrawerPrimitive.Viewport
+      data-slot="drawer-viewport"
+      data-side={side}
+      className={cn('modal-side-viewport', className)}
       {...props}
     />
   );
 }
 
-function DrawerFooter({ className, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
+/** The drawer's popup: it places, slides and stacks the drawer. The surface is the `DrawerContent` inside it. */
+function DrawerContentPopup({ className, ...props }: DrawerPrimitive.Popup.Props): React.JSX.Element {
+  const side = React.useContext(DrawerSideContext);
+
+  return (
+    <DrawerPrimitive.Popup
+      data-slot="drawer-content-popup"
+      data-list-item-type="header"
+      data-side={side}
+      className={cn('modal-side drawer-popup', className)}
+      {...props}
+    />
+  );
+}
+
+/** The corner button that closes the drawer. Place it inside `DrawerContentPopup`. */
+function DrawerCloseButton({ ...props }: DrawerPrimitive.Close.Props): React.JSX.Element {
+  return (
+    <DrawerPrimitive.Close
+      data-slot="drawer-close-button"
+      render={<Button variant="plain" className="modal-close-button" size="sm" shape="icon" />}
+      {...props}
+    >
+      <Icon name="x" />
+      <span className="sr-only">Close</span>
+    </DrawerPrimitive.Close>
+  );
+}
+
+/** The drawer's content (`Drawer.Content`): a `Panel`, so its parts are the `Panel` parts. Place it inside `DrawerContentPopup`. */
+function DrawerContent({
+  className,
+  ...props
+}: Omit<DrawerPrimitive.Content.Props, 'render'> & Omit<PanelProps, keyof DrawerPrimitive.Content.Props>): React.JSX.Element {
+  const side = React.useContext(DrawerSideContext);
+
+  return (
+    <DrawerPrimitive.Content
+      data-slot="drawer-content"
+      data-side={side}
+      render={<Panel tone="base" emphasis="surface-elevate" shadow="overlay" />}
+      className={cn('modal-content modal-side-content drawer-content', className)}
+      {...props}
+    />
+  );
+}
+
+/** The header band of the drawer, a `PanelHeader`. Put `DrawerHeaderContent` in it to hold the title and description. */
+function DrawerHeader(props: React.ComponentProps<typeof PanelHeader>): React.JSX.Element {
+  return <PanelHeader data-slot="drawer-header" {...props} />;
+}
+
+function DrawerHeaderContent(props: React.ComponentProps<typeof PanelHeaderContent>): React.JSX.Element {
+  return <PanelHeaderContent data-slot="drawer-header-content" {...props} />;
+}
+
+/** The content between header and footer. It takes the free height and scrolls when the content is taller. */
+function DrawerBody({ className, ...props }: React.ComponentProps<typeof PanelScrollArea>): React.JSX.Element {
+  return <PanelScrollArea data-slot="drawer-body" className={cn('drawer-body', className)} {...props} />;
+}
+
+function DrawerFooter({ className, ...props }: React.ComponentProps<typeof PanelFooter>): React.JSX.Element {
   return (
     <PanelFooter
       data-slot="drawer-footer"
@@ -122,7 +154,8 @@ function DrawerTitle({ className, ...props }: DrawerPrimitive.Title.Props): Reac
   return (
     <DrawerPrimitive.Title
       data-slot="drawer-title"
-      className={cn('list-item-title', className)}
+      render={<PanelHeaderTitle />}
+      className={className}
       {...props}
     />
   );
@@ -135,7 +168,8 @@ function DrawerDescription({
   return (
     <DrawerPrimitive.Description
       data-slot="drawer-description"
-      className={cn('list-item-description', className)}
+      render={<PanelHeaderDescription />}
+      className={className}
       {...props}
     />
   );
@@ -143,14 +177,19 @@ function DrawerDescription({
 
 export {
   Drawer,
+  DrawerBody,
   DrawerClose,
+  DrawerCloseButton,
   DrawerContent,
+  DrawerContentPopup,
   DrawerDescription,
   DrawerFooter,
   DrawerHeader,
+  DrawerHeaderContent,
   DrawerOverlay,
   DrawerPortal,
   DrawerTitle,
   DrawerTrigger,
+  DrawerViewport,
 };
 export type { DrawerSide };

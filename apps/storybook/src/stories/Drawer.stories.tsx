@@ -3,12 +3,17 @@ import {
   Button,
   Drawer,
   DrawerClose,
+  DrawerCloseButton,
   DrawerContent,
+  DrawerContentPopup,
   DrawerDescription,
   DrawerFooter,
   DrawerHeader,
+  DrawerOverlay,
+  DrawerPortal,
   DrawerTitle,
   DrawerTrigger,
+  DrawerViewport,
   Input,
   Label,
 } from '@workspace/ui';
@@ -42,7 +47,7 @@ export const Demo: Story = {
   render: (args) => (
     <Drawer {...args}>
       <DrawerTrigger render={<Button variant="outline" />}>Open</DrawerTrigger>
-      <DrawerContent>
+      <DrawerPortal><DrawerOverlay /><DrawerViewport><DrawerContentPopup><DrawerContent>
         <DrawerHeader>
           <DrawerTitle>Edit profile</DrawerTitle>
           <DrawerDescription>
@@ -63,7 +68,7 @@ export const Demo: Story = {
           <DrawerClose render={<Button variant="outline" />}>Close</DrawerClose>
           <Button type="submit">Save changes</Button>
         </DrawerFooter>
-      </DrawerContent>
+      </DrawerContent><DrawerCloseButton /></DrawerContentPopup></DrawerViewport></DrawerPortal>
     </Drawer>
   ),
 };
@@ -76,7 +81,7 @@ export const Side: Story = {
           <DrawerTrigger render={<Button variant="outline" />}>
             {side.charAt(0).toUpperCase() + side.slice(1)}
           </DrawerTrigger>
-          <DrawerContent style={side === 'top' || side === 'bottom' ? { maxHeight: '50vh' } : undefined}>
+          <DrawerPortal><DrawerOverlay /><DrawerViewport><DrawerContentPopup style={side === 'top' || side === 'bottom' ? { maxHeight: '50vh' } : undefined}><DrawerContent>
             <DrawerHeader>
               <DrawerTitle>Edit profile</DrawerTitle>
               <DrawerDescription>
@@ -94,7 +99,7 @@ export const Side: Story = {
               <DrawerClose render={<Button variant="outline" />}>Cancel</DrawerClose>
               <Button type="submit">Save changes</Button>
             </DrawerFooter>
-          </DrawerContent>
+          </DrawerContent><DrawerCloseButton /></DrawerContentPopup></DrawerViewport></DrawerPortal>
         </Drawer>
       ))}
     </div>
@@ -106,14 +111,14 @@ export const NoCloseButton: Story = {
   render: (args) => (
     <Drawer {...args}>
       <DrawerTrigger render={<Button variant="outline" />}>Open Drawer</DrawerTrigger>
-      <DrawerContent showCloseButton={false}>
+      <DrawerPortal><DrawerOverlay /><DrawerViewport><DrawerContentPopup><DrawerContent>
         <DrawerHeader>
           <DrawerTitle>No Close Button</DrawerTitle>
           <DrawerDescription>
             This drawer doesn&apos;t have a close button in the top-right corner. Click outside to close.
           </DrawerDescription>
         </DrawerHeader>
-      </DrawerContent>
+      </DrawerContent></DrawerContentPopup></DrawerViewport></DrawerPortal>
     </Drawer>
   ),
 };
@@ -124,7 +129,7 @@ export const Rtl: Story = {
     <div dir="rtl">
       <Drawer side="left" {...args}>
         <DrawerTrigger render={<Button variant="outline" />}>فتح</DrawerTrigger>
-        <DrawerContent dir="rtl">
+        <DrawerPortal><DrawerOverlay /><DrawerViewport><DrawerContentPopup dir="rtl"><DrawerContent>
           <DrawerHeader>
             <DrawerTitle>تعديل الملف الشخصي</DrawerTitle>
             <DrawerDescription>
@@ -145,7 +150,7 @@ export const Rtl: Story = {
             <DrawerClose render={<Button variant="outline" />}>إغلاق</DrawerClose>
             <Button type="submit">حفظ التغييرات</Button>
           </DrawerFooter>
-        </DrawerContent>
+        </DrawerContent><DrawerCloseButton /></DrawerContentPopup></DrawerViewport></DrawerPortal>
       </Drawer>
     </div>
   ),

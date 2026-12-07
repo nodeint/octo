@@ -46,7 +46,7 @@ export { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuGr
 export type { DialogCloseProps, DialogContentProps, DialogFooterLayout, DialogFooterProps, DialogSize } from '@workspace/ds/dialog';
 export { Dialog, DialogBody, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogHeaderAction, DialogHeaderContent, DialogHeaderMedia, DialogOverlay, DialogPortal, DialogTitle, DialogTrigger } from '@workspace/ds/dialog';
 export type { DrawerSide } from '@workspace/ds/drawer';
-export { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerOverlay, DrawerPortal, DrawerTitle, DrawerTrigger } from '@workspace/ds/drawer';
+export { Drawer, DrawerClose, DrawerCloseButton, DrawerContent, DrawerContentPopup, DrawerDescription, DrawerFooter, DrawerBody, DrawerHeader, DrawerHeaderContent, DrawerOverlay, DrawerPortal, DrawerTitle, DrawerTrigger, DrawerViewport } from '@workspace/ds/drawer';
 export { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuPopup, DropdownMenuPortal, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from '@workspace/ds/dropdown-menu';
 export type { FieldOrientation, FieldSetTitleVariant } from '@workspace/ds/field';
 export { Field, FieldContent, FieldDescription, FieldError, FieldGroup, FieldLabel, FieldSeparator, FieldSet, FieldSetDescription, FieldSetHeader, FieldSetTitle, FieldTitle } from '@workspace/ds/field';
