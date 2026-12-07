@@ -43,6 +43,7 @@
 @import "../components/drawer/Drawer.css" layer(components);
 @import "../components/toggle/Toggle.css" layer(components);
 @import "../components/toggle-group/ToggleGroup.css" layer(components);
+@import "../components/skeleton/Skeleton.css" layer(components);
 @import "../components/toolbar/Toolbar.css" layer(components);
 @import "../components/input-group/InputGroup.css" layer(components);
 @import "../components/combobox/Combobox.css" layer(components);

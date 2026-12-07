@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Move `Skeleton` to `@workspace/ds/skeleton`. It remains exported from `@workspace/ui`. The styles load from `@workspace/ds/styles.css`.
+  Add `SkeletonText` (`lines`). `SkeletonSize` is now `ButtonSize` (`xs` to `lg`); `xl` is removed.
+  `Skeleton` now renders a `Box`, so it takes `Box` props including `variant`, `tone` and `emphasis` for its paint.
+  Add `shape` (`rect`, `text`, `circle`). `size` now sets only the height, so a `size` skeleton no longer forces `width: 100%`.
+  The skeleton is `aria-hidden`, and its pulse stops under `prefers-reduced-motion`. It no longer takes `children`.
 - Move `Toolbar` (with its parts) to `@workspace/ds/toolbar`. All remain exported from `@workspace/ui`. The styles load from `@workspace/ds/styles.css`.
 - Move `Toggle` and `ToggleGroup` to `@workspace/ds/toggle` and `@workspace/ds/toggle-group`. Both remain exported from `@workspace/ui`. The styles load from `@workspace/ds/styles.css`.
 - Move `Drawer` (with its parts) to `@workspace/ds/drawer`. All remain exported from `@workspace/ui`. The styles load from `@workspace/ds/styles.css`.

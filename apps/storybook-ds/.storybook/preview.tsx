@@ -154,11 +154,12 @@ const matchScreenshot: NonNullable<Preview['afterEach']> = async (context) => {
   if (import.meta.env.MODE !== 'test') return;
   // A transition still running at capture time (a scrollbar fading, a thumb resizing) makes the image unstable.
   // Disabling transitions jumps each one to its end state, so every capture shows the settled UI.
+  // An endless animation (a skeleton pulse) is frozen the same way, or each run would catch it at another frame.
   const doc = context.canvasElement.ownerDocument;
   // A web font still loading changes text width, so the image size differs between runs.
   await doc.fonts.ready;
   const freeze = doc.createElement('style');
-  freeze.textContent = '*, *::before, *::after { transition: none !important; }';
+  freeze.textContent = '*, *::before, *::after { transition: none !important; }\n.skeleton { animation: none !important; }';
   doc.head.append(freeze);
   try {
     await captureScreenshot(context);

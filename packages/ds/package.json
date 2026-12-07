@@ -49,6 +49,7 @@
     "./scrollable": "./src/components/scrollable/Scrollable.tsx",
     "./select": "./src/components/select/Select.tsx",
     "./separator": "./src/components/separator/Separator.tsx",
+    "./skeleton": "./src/components/skeleton/Skeleton.tsx",
     "./stack": "./src/components/stack/Stack.tsx",
     "./switch": "./src/components/switch/Switch.tsx",
     "./tabs": "./src/components/tabs/Tabs.tsx",

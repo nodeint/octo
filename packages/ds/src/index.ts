@@ -30,6 +30,7 @@ export * from './components/radio-group/RadioGroup';
 export * from './components/scroll-area/ScrollArea';
 export * from './components/select/Select';
 export * from './components/separator/Separator';
+export * from './components/skeleton/Skeleton';
 export * from './components/stack/Stack';
 export * from './components/switch/Switch';
 export * from './components/table/Table';
