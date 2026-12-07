@@ -40,6 +40,7 @@ export * from './components/text-highlight/TextHighlight';
 export * from './components/textarea/Textarea';
 export * from './components/toggle/Toggle';
 export * from './components/toggle-group/ToggleGroup';
+export * from './components/toolbar/Toolbar';
 export * from './components/tooltip/Tooltip';
 export * from './lib/field-width';
 export * from './lib/flex';

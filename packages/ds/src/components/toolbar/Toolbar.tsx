@@ -1,19 +1,22 @@
 import { Toolbar as ToolbarPrimitive } from '@base-ui/react/toolbar';
-import { type ButtonPaint, type ButtonVariant, type GroupVariant, paintName, resolveButtonPaint, resolveGroupPaint, resolveTogglePaint, type TogglePaint } from '@workspace/ds';
-import { type ButtonShape, type ButtonSize } from '@workspace/ds/button';
-import { type ButtonGroupSize } from '@workspace/ds/button-group';
-import { type ToggleSize } from '@workspace/ds/toggle';
+import { createContext, useContext } from 'react';
 
-import { cn } from '../../../lib/utils';
+import { type ButtonPaint, type ButtonVariant, paintName, resolveButtonPaint, resolveTogglePaint, type SurfaceEmphasis, type SurfaceTone, type TogglePaint } from '../../lib/paint';
+import { cn } from '../../lib/utils';
+import { type ButtonShape, type ButtonSize } from '../button/Button';
+import { type ButtonGroupSize } from '../button-group/ButtonGroup';
+import { Stack } from '../stack/Stack';
+import { type ToggleSize } from '../toggle/Toggle';
 
 type ToolbarOrientation = 'horizontal' | 'vertical'
 
+const ToolbarOrientationContext = createContext<ToolbarOrientation>('horizontal');
+
 type ToolbarProps = ToolbarPrimitive.Root.Props & {
-  /**
-   * Sets the identity colors of the buttons, toggles and inputs inside, over their own variant,
-   * as ButtonGroup does.
-   */
-  variant?: GroupVariant
+  /** Sets the identity colors of the buttons, toggles and inputs inside, over their own paint, as ButtonGroup does. */
+  tone?: SurfaceTone
+  /** How the rail is painted. */
+  emphasis?: SurfaceEmphasis
   /** One step of the control scale. The items inside take it and cannot override it. */
   size?: ButtonGroupSize
 }
@@ -21,23 +24,24 @@ type ToolbarProps = ToolbarPrimitive.Root.Props & {
 function Toolbar({
   className,
   orientation = 'horizontal',
-  variant = 'outline',
+  tone = 'base',
+  emphasis = 'surface',
   size = 'md',
   ...props
 }: ToolbarProps): React.JSX.Element {
-  const paint = resolveGroupPaint(variant);
   return (
+    <ToolbarOrientationContext.Provider value={orientation}>
     <ToolbarPrimitive.Root
       data-slot="toolbar"
-      data-group-variant={variant}
-      data-paint={paint.paint}
-      data-bordered={paint.bordered ? '' : undefined}
+      data-paint={paintName({ tone, emphasis })}
       data-group-size={size}
       data-orientation={orientation}
       orientation={orientation}
       className={cn('group toolbar', className)}
+      render={<Stack orientation={orientation} align="center" gap="sm" />}
       {...props}
     />
+    </ToolbarOrientationContext.Provider>
   );
 }
 
@@ -45,10 +49,12 @@ function ToolbarGroup({
   className,
   ...props
 }: ToolbarPrimitive.Group.Props): React.JSX.Element {
+  const orientation = useContext(ToolbarOrientationContext);
   return (
     <ToolbarPrimitive.Group
       data-slot="toolbar-group"
       className={cn('toolbar-group', className)}
+      render={<Stack orientation={orientation} align="center" gap="sm" />}
       {...props}
     />
   );

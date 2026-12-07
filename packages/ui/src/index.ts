@@ -8,7 +8,6 @@ export * from './components/data-display/trace/Trace';
 export * from './components/form/editable-text/EditableText';
 export * from './components/form/slider/Slider';
 export * from './components/general/collapsible-toolbar/CollapsibleToolbar';
-export * from './components/general/toolbar/Toolbar';
 export * from './components/layout/pane/Pane';
 export * from './components/navigation/breadcrumb/Breadcrumb';
 export * from './components/typography/kbd/Kbd';
@@ -91,4 +90,6 @@ export type { ToggleProps, ToggleShape, ToggleSize } from '@workspace/ds/toggle'
 export { Toggle } from '@workspace/ds/toggle';
 export type { ToggleGroupVariant } from '@workspace/ds/toggle-group';
 export { ToggleGroup } from '@workspace/ds/toggle-group';
+export type { ToolbarButtonProps, ToolbarButtonShape, ToolbarButtonSize, ToolbarButtonVariant, ToolbarOrientation, ToolbarProps, ToolbarToggleProps } from '@workspace/ds/toolbar';
+export { Toolbar, ToolbarButton, ToolbarGroup, ToolbarInput, ToolbarLink, ToolbarSeparator, ToolbarToggle } from '@workspace/ds/toolbar';
 export { Tooltip, TooltipContent, TooltipPopup, TooltipProvider, TooltipTrigger } from '@workspace/ds/tooltip';

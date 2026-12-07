@@ -1,6 +1,6 @@
 /*
  * A rail for toolbar items. Like a button-group it owns the variant and size of what it holds:
- * data-group-variant sets the --group-action-* / --group-field-* colors (below) and
+ * data-paint sets the --group-action-* / --group-field-* colors (group.css) and
  * data-group-size sets the rail height and its corner (styles/recipes/group.css) and the item step (--group-item-*). Unlike a button-group
  * its items are spaced, not joined, so none of the join rules apply.
  */
@@ -28,9 +28,6 @@
   --group-field-border-disabled: transparent;
 
   /* Size tokens come from data-group-size (styles/recipes/group.css): the rail is a field's height, as an input-group is. */
-  display: flex;
-  align-items: center;
-  gap: var(--group-gap);
   width: fit-content;
   height: var(--group-height);
   border: var(--field-border-width) solid var(--group-border);
@@ -40,15 +37,10 @@
 
   /* A vertical rail grows with its items and is block-shaped. */
   &[data-orientation='vertical'] {
-    flex-direction: column;
     height: auto;
     border-radius: var(--field-radius-block);
     min-width: var(--group-height);
     padding-block: var(--group-px);
-
-    & .toolbar-group {
-      flex-direction: column;
-    }
   }
 
   &[data-disabled] {
@@ -66,20 +58,13 @@
     padding-inline: var(--group-px);
   }
 
-  &[data-group-variant='outline'] {
-    --group-action-border: transparent;
-    --group-action-border-hover: transparent;
-    --group-action-border-active: transparent;
-    --group-action-border-disabled: transparent;
-    --group-field-border-hover: transparent;
-    --group-field-border-active: transparent;
-  }
-}
-
-.toolbar-group {
-  display: flex;
-  align-items: center;
-  gap: var(--group-gap);
+  /* The rail draws the edge; the items inside draw none. */
+  --group-action-border: transparent;
+  --group-action-border-hover: transparent;
+  --group-action-border-active: transparent;
+  --group-action-border-disabled: transparent;
+  --group-field-border-hover: transparent;
+  --group-field-border-active: transparent;
 }
 
 /* The control skin comes from the shared `.button` class on the element. */

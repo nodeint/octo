@@ -1,22 +1,22 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Icon } from '@workspace/ds/icon';
+import { Stack } from '@workspace/ds/stack';
 import {
-  Icon,
-  Stack,
   Toolbar,
   ToolbarButton,
   ToolbarGroup,
   ToolbarInput,
   ToolbarSeparator,
   ToolbarToggle,
-} from '@workspace/ui';
+} from '@workspace/ds/toolbar';
 
 const meta = {
-  title: 'General/Toolbar',
+  title: 'Components/Toolbar',
   component: Toolbar,
   tags: ['autodocs'],
   argTypes: {
     orientation: { control: 'inline-radio', options: ['horizontal', 'vertical'] },
-    variant: { control: 'inline-radio', options: ['outline', 'secondary', 'ghost'] },
+    emphasis: { control: 'inline-radio', options: ['surface', 'solid-subtle', 'ghost'] },
     size: { control: 'inline-radio', options: ['xs', 'sm', 'md', 'lg'] },
   },
 } satisfies Meta<typeof Toolbar>;
@@ -96,25 +96,6 @@ export const Vertical: Story = {
         <Icon name="edit" />
       </ToolbarButton>
     </Toolbar>
-  ),
-};
-
-export const Variants: Story = {
-  render: (args) => (
-    <Stack gap="lg">
-      {(['outline', 'secondary', 'ghost'] as const).map((variant) => (
-        <Toolbar key={variant} {...args} variant={variant}>
-          <ToolbarButton shape="icon" aria-label="Add">
-            <Icon name="plus" />
-          </ToolbarButton>
-          <ToolbarToggle pressed aria-label="Favorite">
-            <Icon name="star" />
-          </ToolbarToggle>
-          <ToolbarSeparator />
-          <ToolbarButton>Share</ToolbarButton>
-        </Toolbar>
-      ))}
-    </Stack>
   ),
 };
 

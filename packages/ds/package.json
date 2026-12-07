@@ -58,6 +58,7 @@
     "./textarea": "./src/components/textarea/Textarea.tsx",
     "./toggle": "./src/components/toggle/Toggle.tsx",
     "./toggle-group": "./src/components/toggle-group/ToggleGroup.tsx",
+    "./toolbar": "./src/components/toolbar/Toolbar.tsx",
     "./tooltip": "./src/components/tooltip/Tooltip.tsx",
     "./styles.css": "./src/styles/index.css"
   },

@@ -1,11 +1,11 @@
 import type { OmitFromUnion } from '@workspace/ds';
 import { Collapsible, CollapsiblePanel } from '@workspace/ds/collapsible';
 import { Icon } from '@workspace/ds/icon';
+import { Toolbar, ToolbarToggle } from '@workspace/ds/toolbar';
 import { createContext, useContext, useRef } from 'react';
 
 import { useCollapsibleToolbar } from '../../../hooks/use-collapsible-toolbar';
 import { cn } from '../../../lib/utils';
-import { Toolbar, ToolbarToggle } from '../toolbar/Toolbar';
 
 type CollapsibleToolbarOrientation = 'horizontal' | 'vertical'
 
