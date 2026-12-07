@@ -1,5 +1,4 @@
 import { Toolbar as ToolbarPrimitive } from '@base-ui/react/toolbar';
-import { createContext, useContext } from 'react';
 
 import { type ButtonPaint, type ButtonVariant, paintName, resolveButtonPaint, resolveTogglePaint, type SurfaceEmphasis, type SurfaceTone, type TogglePaint } from '../../lib/paint';
 import { cn } from '../../lib/utils';
@@ -8,11 +7,8 @@ import { type ButtonGroupSize } from '../button-group/ButtonGroup';
 import { Stack } from '../stack/Stack';
 import { type ToggleSize } from '../toggle/Toggle';
 
-type ToolbarOrientation = 'horizontal' | 'vertical'
-
-const ToolbarOrientationContext = createContext<ToolbarOrientation>('horizontal');
-
-type ToolbarProps = ToolbarPrimitive.Root.Props & {
+/** A horizontal strip; vertical is not supported. */
+type ToolbarProps = Omit<ToolbarPrimitive.Root.Props, 'orientation'> & {
   /** Sets the identity colors of the buttons, toggles and inputs inside, over their own paint, as ButtonGroup does. */
   tone?: SurfaceTone
   /** How the rail is painted. */
@@ -23,25 +19,20 @@ type ToolbarProps = ToolbarPrimitive.Root.Props & {
 
 function Toolbar({
   className,
-  orientation = 'horizontal',
   tone = 'base',
   emphasis = 'surface',
   size = 'md',
   ...props
 }: ToolbarProps): React.JSX.Element {
   return (
-    <ToolbarOrientationContext.Provider value={orientation}>
     <ToolbarPrimitive.Root
       data-slot="toolbar"
       data-paint={paintName({ tone, emphasis })}
       data-group-size={size}
-      data-orientation={orientation}
-      orientation={orientation}
       className={cn('group toolbar', className)}
-      render={<Stack orientation={orientation} align="center" gap="sm" />}
+      render={<Stack orientation="horizontal" gap="0" />}
       {...props}
     />
-    </ToolbarOrientationContext.Provider>
   );
 }
 
@@ -49,12 +40,11 @@ function ToolbarGroup({
   className,
   ...props
 }: ToolbarPrimitive.Group.Props): React.JSX.Element {
-  const orientation = useContext(ToolbarOrientationContext);
   return (
     <ToolbarPrimitive.Group
       data-slot="toolbar-group"
       className={cn('toolbar-group', className)}
-      render={<Stack orientation={orientation} align="center" gap="sm" />}
+      render={<Stack orientation="horizontal" gap="0" />}
       {...props}
     />
   );
@@ -159,22 +149,27 @@ function ToolbarInput({
   return (
     <ToolbarPrimitive.Input
       data-slot="toolbar-input"
-      data-field-size="sm"
       className={cn('field-control', className)}
       {...props}
     />
   );
 }
 
+type ToolbarSeparatorProps = Omit<ToolbarPrimitive.Separator.Props, 'orientation'> & {
+  /** Runs the line the full height of the toolbar. Off by default: the line stops short of the top and bottom edge. */
+  bleed?: boolean
+}
+
 function ToolbarSeparator({
   className,
-  orientation = 'vertical',
+  bleed = false,
   ...props
-}: ToolbarPrimitive.Separator.Props): React.JSX.Element {
+}: ToolbarSeparatorProps): React.JSX.Element {
   return (
     <ToolbarPrimitive.Separator
       data-slot="toolbar-separator"
-      orientation={orientation}
+      data-bleed={bleed ? '' : undefined}
+      orientation="vertical"
       className={cn('toolbar-separator separator', className)}
       {...props}
     />
@@ -199,7 +194,7 @@ export type {
   ToolbarButtonShape,
   ToolbarButtonSize,
   ToolbarButtonVariant,
-  ToolbarOrientation,
   ToolbarProps,
+  ToolbarSeparatorProps,
   ToolbarToggleProps,
 };

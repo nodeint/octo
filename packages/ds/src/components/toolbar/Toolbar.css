@@ -1,75 +1,92 @@
 /*
- * A rail for toolbar items. Like a button-group it owns the variant and size of what it holds:
- * data-paint sets the --group-action-* / --group-field-* colors (group.css) and
- * data-group-size sets the rail height and its corner (styles/recipes/group.css) and the item step (--group-item-*). Unlike a button-group
- * its items are spaced, not joined, so none of the join rules apply.
+ * A strip of toolbar items. The strip owns the paint and the one border; the items inside draw none.
+ *   - data-paint on the root sets the fill and the border color (--variant-*), and the colors the items read
+ *     (--group-action-* / --group-field-*, styles/recipes/group.css). data-group-size sets their height.
+ *   - An item has no border. Neighbors meet edge to edge; a `ToolbarSeparator` is the only line between two. Only the
+ *     first and last item are rounded, with the strip's corner, so a ring drawn on them follows the strip's shape.
+ *   - The strip's border is drawn over the items by ::after, so the strip is exactly the height of one control.
+ *   - Focus and invalid are the control ring (edge in the state color, halo outside) on the item, the same for a button,
+ *     a field and an input-group. The item is raised above the strip's border, so the ring is whole on every side, and
+ *     nothing changes size or position.
+ * A `ToolbarGroup` only collects items. The strip is horizontal only.
  */
 .toolbar {
-  --group-bg: var(--variant-bg);
-  --group-border: var(--variant-border);
+  --group-action-fg-disabled: var(--variant-fg-disabled);
 
-  /* Items take the group's item step (--group-item-*), one below the rail's own. A button's own size prop no longer changes it. */
-  --group-action-height: var(--group-item-height);
-  --group-action-px: var(--group-item-px);
-  --group-action-gap: var(--group-item-gap);
-  --group-action-icon: var(--group-item-icon);
-  --group-action-radius: var(--group-item-radius);
-  
-  --group-field-height: var(--group-item-height);
-  --group-field-px: var(--group-item-px);
-  --group-field-gap: var(--group-item-gap);
-  --group-field-icon: var(--group-item-icon);
-  --group-field-radius: var(--group-item-radius);
-  
-  /* A field inside the rail rests without fill or edge. It is independent: focus and invalid are drawn by the field itself. */
-  --group-field-bg: transparent;
-  --group-field-border: transparent;
-  --group-field-bg-disabled: transparent;
-  --group-field-border-disabled: transparent;
-
-  /* Size tokens come from data-group-size (styles/recipes/group.css): the rail is a field's height, as an input-group is. */
+  position: relative;
   width: fit-content;
-  height: var(--group-height);
-  border: var(--field-border-width) solid var(--group-border);
   border-radius: var(--group-radius);
-  background-color: var(--group-bg);
+  background-color: var(--variant-bg);
   color: var(--variant-fg);
 
-  /* A vertical rail grows with its items and is block-shaped. */
-  &[data-orientation='vertical'] {
-    height: auto;
-    border-radius: var(--field-radius-block);
-    min-width: var(--group-height);
-    padding-block: var(--group-px);
+  /* The strip's border, over the items. A focused item is raised above it, so its ring covers the edge. */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border: var(--field-border-width) solid var(--variant-border);
+    border-radius: inherit;
+    pointer-events: none;
   }
 
   &[data-disabled] {
     pointer-events: none;
     color: var(--variant-fg-muted);
   }
-
-  /*
-   * Horizontal rail: an input runs edge to edge, as a field in a button-group does. The rail's border takes
-   * a border width on each side, so the input grows over it with a negative margin (an input a border
-   * taller than the rail's inner box would otherwise sit inside it with a gap). It is raised on focus so its
-   * ring and border cover the rail's edge, and its outer corners follow the rail's corner, not the field's.
-   */
-  &[data-orientation='horizontal'] {
-    padding-inline: var(--group-px);
-  }
-
-  /* The rail draws the edge; the items inside draw none. */
-  --group-action-border: transparent;
-  --group-action-border-hover: transparent;
-  --group-action-border-active: transparent;
-  --group-action-border-disabled: transparent;
-  --group-field-border-hover: transparent;
-  --group-field-border-active: transparent;
 }
 
-/* The control skin comes from the shared `.button` class on the element. */
-.toolbar-button {
+.toolbar-group {
+  width: fit-content;
+}
+
+/*
+ * Items: no border, no corner and no ring of their own. An input-group would otherwise draw the ring tokens that its
+ * parent strip sets while a sibling holds focus, so the shadow and outline are set here, not inherited.
+ */
+:is(.toolbar, .toolbar-group) > :is(.action, .field-control, .input-group) {
+  border-width: 0;
+  border-radius: 0;
+  box-shadow: none;
+  outline: none;
+}
+
+/* The two ends of the strip take its corner, whether or not a group holds them. */
+.toolbar > :is(.action, .field-control, .input-group):first-child,
+.toolbar > .toolbar-group:first-child > :is(.action, .field-control, .input-group):first-child {
+  border-start-start-radius: var(--group-radius);
+  border-end-start-radius: var(--group-radius);
+}
+
+.toolbar > :is(.action, .field-control, .input-group):last-child,
+.toolbar > .toolbar-group:last-child > :is(.action, .field-control, .input-group):last-child {
+  border-start-end-radius: var(--group-radius);
+  border-end-end-radius: var(--group-radius);
+}
+
+/* A trigger keeps its width; the input takes the squeeze. */
+:is(.toolbar, .toolbar-group) > [data-slot='select-trigger'] {
   flex-shrink: 0;
+}
+
+/*
+ * Focus and invalid: the control ring. With no border to recolor, the edge is an inset line of the border width, and
+ * the halo is the shared ring shadow outside. The item is raised so the ring covers the strip's border.
+ */
+:is(.toolbar, .toolbar-group) > :is(.action, .field-control):focus-visible,
+:is(.toolbar, .toolbar-group) > .input-group:has(:focus-visible) {
+  position: relative;
+  z-index: var(--z-raised);
+  box-shadow: inset 0 0 0 var(--field-border-width) var(--state-focus-border), var(--state-focus-shadow);
+  outline: var(--focus-width) solid transparent;
+}
+
+/* After focus on purpose: invalid paint wins while focused, so there is one ring. */
+:is(.toolbar, .toolbar-group) > :is(.action, .field-control)[aria-invalid='true'],
+:is(.toolbar, .toolbar-group) > .input-group:has([aria-invalid='true']) {
+  position: relative;
+  z-index: var(--z-raised);
+  box-shadow: inset 0 0 0 var(--field-border-width) var(--state-invalid-border), var(--state-invalid-shadow);
 }
 
 .toolbar-link {
@@ -87,19 +104,17 @@
   }
 }
 
-.toolbar-separator {
-  flex-shrink: 0;
-  background-color: var(--base-border);
+/*
+ * The separator is a line of its own between two items, taking its own width. By default it stops short of the
+ * strip's top and bottom edge, so it reads as a divider; `bleed` runs it the full height.
+ */
+:is(.toolbar, .toolbar-group) > .toolbar-separator {
+  --separator-color: var(--variant-border);
 
-  /* Perpendicular to the toolbar axis; Base UI sets the orientation. It stretches across the rail, which has no inset. */
-  &[data-orientation='vertical'] {
-    width: var(--field-border-width);
-    align-self: stretch;
-  }
+  align-self: stretch;
+  margin-block: calc(var(--group-height) / 4);
 
-  &[data-orientation='horizontal'] {
-    width: auto;
-    height: var(--field-border-width);
-    align-self: stretch;
+  &[data-bleed] {
+    margin-block: 0;
   }
 }
