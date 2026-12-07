@@ -24,7 +24,7 @@
 .collapsible-toolbar .collapsible-toolbar-content:not([hidden]) {
   display: flex;
   align-items: center;
-  gap: var(--surface-space-xs);
+  gap: var(--surface-space-sm);
 }
 
 .collapsible-toolbar .collapsible-toolbar-content[data-starting-style],
@@ -35,7 +35,7 @@
 .collapsible-toolbar[data-orientation='vertical'] .collapsible-toolbar-content {
   flex-direction: column;
   width: auto;
-  padding-block-end: var(--surface-space-xs);
+  padding-block-end: var(--surface-space-sm);
 }
 
 .collapsible-toolbar[data-orientation='vertical'] .collapsible-toolbar-content[data-starting-style],
@@ -47,7 +47,7 @@
   flex-direction: row;
   height: auto;
   width: var(--collapsible-panel-width);
-  padding-inline-end: var(--surface-space-xs);
+  padding-inline-end: var(--surface-space-sm);
 }
 
 .collapsible-toolbar[data-orientation='horizontal'] .collapsible-toolbar-content[data-starting-style],

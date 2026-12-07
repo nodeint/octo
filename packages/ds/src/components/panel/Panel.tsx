@@ -35,7 +35,7 @@ const DEFAULT_PAINT = { tone: 'base', emphasis: 'surface' } as const satisfies S
 const FILLED_PAINT: SurfacePaint = { tone: 'base', emphasis: 'surface-secondary' };
 
 /** The padding step of each panel size; the radius takes the size itself. */
-const PANEL_PADDING = { xs: 'sm', sm: 'md', md: 'lg', lg: 'xl' } as const satisfies Record<PanelSize, BoxPadding>;
+const PANEL_PADDING = { xs: 'xs', sm: 'sm', md: 'md', lg: 'lg' } as const satisfies Record<PanelSize, BoxPadding>;
 
 const PanelSizeContext = React.createContext<PanelSize>('md');
 

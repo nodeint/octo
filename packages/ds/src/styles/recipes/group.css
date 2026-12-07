@@ -22,7 +22,7 @@
  * The steps and their raw values live in dimension.css, as in the size sets in action.css and field-control.css.
  */
 .group {
-  --group-gap: var(--surface-space-sm);
+  --group-gap: var(--control-gap-sm);
   --group-px: calc((var(--group-height) - var(--group-item-height))/2);
 
   /*

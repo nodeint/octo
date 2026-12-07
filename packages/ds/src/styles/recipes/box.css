@@ -501,6 +501,11 @@
     padding: var(--inset);
   }
 
+  &[data-box-p='xs'] {
+    --inset: var(--surface-space-xs);
+    padding: var(--inset);
+  }
+
   &[data-box-p='sm'] {
     --inset: var(--surface-space-sm);
     padding: var(--inset);

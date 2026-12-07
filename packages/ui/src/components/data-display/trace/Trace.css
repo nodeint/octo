@@ -7,7 +7,7 @@
 .trace {
   display: flex;
   flex-direction: column;
-  gap: var(--surface-space-md);
+  gap: var(--surface-space-sm);
   width: 100%;
   min-width: 0;
 }
@@ -32,7 +32,7 @@
 .trace-line {
   display: flex;
   align-items: center;
-  gap: var(--surface-space-md);
+  gap: var(--surface-space-sm);
   width: fit-content;
   max-width: 100%;
   min-width: 0;
@@ -173,9 +173,9 @@
 
 .trace-collapsible-content-inner {
   min-width: 0;
-  margin-block: var(--surface-space-md) var(--surface-space-sm);
-  margin-inline-start: var(--surface-space-md);
-  padding-inline: var(--surface-space-xl) var(--surface-space-sm);
+  margin-block: var(--surface-space-sm) var(--surface-space-sm);
+  margin-inline-start: var(--surface-space-sm);
+  padding-inline: var(--surface-space-md) var(--surface-space-sm);
   border-inline-start: var(--surface-border-width) solid var(--base-border);
   overflow-wrap: anywhere;
   font-size: var(--role-body-size);

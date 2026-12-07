@@ -48,7 +48,7 @@
 
 .table-head {
   height: var(--control-height-md);
-  padding-inline: var(--surface-space-md);
+  padding-inline: var(--surface-space-sm);
   text-align: start;
   vertical-align: middle;
   font-size: var(--role-label-size);
@@ -60,7 +60,7 @@
 }
 
 .table-cell {
-  padding: var(--surface-space-md);
+  padding: var(--surface-space-sm);
   vertical-align: middle;
   white-space: nowrap;
 }
@@ -71,7 +71,7 @@
 }
 
 .table-caption {
-  margin-block-start: var(--surface-space-lg);
+  margin-block-start: var(--surface-space-md);
   font-size: var(--role-description-size);
   line-height: var(--role-description-leading);
   letter-spacing: var(--role-description-tracking);

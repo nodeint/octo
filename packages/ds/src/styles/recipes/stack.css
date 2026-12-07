@@ -10,8 +10,8 @@
  * A component never declares display, flex-direction or gap on a stack.
  */
 .stack {
-  --stack-gap: var(--surface-space-lg);
-  --stack-inset: var(--surface-space-lg);
+  --stack-gap: var(--surface-space-md);
+  --stack-inset: var(--surface-space-md);
   --stack-radius: var(--surface-radius-md);
   display: flex;
   flex-direction: column;
@@ -24,14 +24,14 @@
   }
 
   &[data-stack-size='sm'] {
-    --stack-gap: var(--surface-space-md);
-    --stack-inset: var(--surface-space-md);
+    --stack-gap: var(--surface-space-sm);
+    --stack-inset: var(--surface-space-sm);
     --stack-radius: var(--surface-radius-sm);
   }
 
   &[data-stack-size='lg'] {
-    --stack-gap: var(--surface-space-xl);
-    --stack-inset: var(--surface-space-xl);
+    --stack-gap: var(--surface-space-md);
+    --stack-inset: var(--surface-space-md);
     --stack-radius: var(--surface-radius-lg);
   }
 

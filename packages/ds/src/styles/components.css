@@ -30,7 +30,7 @@
   --switch-track-height-sm: 0.875rem;
   --switch-track-width-sm: 1.5rem;
   --switch-thumb-size-sm: 0.625rem; /* 10: 2px inset in the 14px track */
-  --switch-thumb-inset: var(--surface-space-xs);
+  --switch-thumb-inset: 0.125rem;
   --switch-thumb-shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 0 0 0.5px rgb(0 0 0 / 0.08);
   --switch-radius: var(--radius-round);
   --switch-thumb-radius: var(--radius-round);
@@ -47,7 +47,7 @@
 
   /* Slider: track thickness, thumb size, and corner radii */
   --slider-thumb-size: 1rem;
-  --slider-track-height: var(--surface-space-sm); /* 4 */
+  --slider-track-height: 0.25rem; /* 4 */
   --slider-track-radius: var(--radius-round);
   --slider-indicator-radius: var(--radius-round);
   --slider-thumb-radius: var(--radius-round);
@@ -63,9 +63,9 @@
 
 
   /* Tooltip: its own padding (not a floating step) and the arrow */
-  --tooltip-pad-y: var(--surface-space-sm);
-  --tooltip-pad-x: var(--surface-space-md);
-  --tooltip-gap: var(--surface-space-sm);
+  --tooltip-pad-y: var(--control-gap-sm);
+  --tooltip-pad-x: var(--action-inset-xs);
+  --tooltip-gap: var(--control-gap-sm);
   --tooltip-arrow-size: 0.625rem;
   --tooltip-arrow-reach: 0.25rem; /* how far the tip juts out of the body; at most the popup's side offset */
   --tooltip-arrow-radius: 0.1875rem;
@@ -74,7 +74,7 @@
   --floating-slide-distance: 0.5rem;
 
   /* Tab: the line indicator thickness */
-  --tab-indicator-thickness: var(--surface-space-xs);
+  --tab-indicator-thickness: 0.125rem;
   --tab-indicator-radius: var(--radius-round);
 
   /* Textarea: minimum size */

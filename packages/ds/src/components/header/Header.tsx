@@ -6,6 +6,7 @@ import type { BoxProps } from '../box/Box';
 import { Box } from '../box/Box';
 import type { MediaProps } from '../media/Media';
 import { Media } from '../media/Media';
+import { Stack } from '../stack/Stack';
 
 type HeaderSize = 'lg' | 'md' | 'sm';
 
@@ -26,12 +27,14 @@ type HeaderActionProps = React.ComponentProps<'div'>;
 type HeaderTitleProps = useRender.ComponentProps<'div'>;
 type HeaderDescriptionProps = useRender.ComponentProps<'div'>;
 
-function Header({ className, size = 'md', ...props }: HeaderProps): React.JSX.Element {
+function Header({ className, size = 'md', gap ='sm', ...props }: HeaderProps): React.JSX.Element {
   return (
-    <Box
+    <Stack
       data-slot="header"
       data-header-size={size === 'md' ? undefined : size}
       className={cn('header', className)}
+      orientation="horizontal"
+      gap={gap}
       {...props}
     />
   );

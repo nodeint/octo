@@ -8,5 +8,5 @@
 .kbd-group {
   display: inline-flex;
   align-items: center;
-  gap: var(--surface-space-xs);
+  gap: var(--control-gap-xs);
 }

@@ -148,22 +148,20 @@ export const AvatarGroupMedia: Story = {
   parameters: { docs: { description: { story: 'An `AvatarGroup` as the media, with an invite action.' } } },
   render: () => (
     <Empty>
-      <EmptyMedia>
-        <AvatarGroup>
-          <Avatar size="lg">
-            <AvatarImage src={portrait('S', '#6366f1')} alt="" />
-            <AvatarFallback>CN</AvatarFallback>
-          </Avatar>
-          <Avatar size="lg">
-            <AvatarImage src={portrait('M', '#f97316')} alt="" />
-            <AvatarFallback>LR</AvatarFallback>
-          </Avatar>
-          <Avatar size="lg">
-            <AvatarImage src={portrait('E', '#10b981')} alt="" />
-            <AvatarFallback>ER</AvatarFallback>
-          </Avatar>
-        </AvatarGroup>
-      </EmptyMedia>
+      <AvatarGroup>
+        <Avatar size="lg">
+          <AvatarImage src={portrait('S', '#6366f1')} alt="" />
+          <AvatarFallback>CN</AvatarFallback>
+        </Avatar>
+        <Avatar size="lg">
+          <AvatarImage src={portrait('M', '#f97316')} alt="" />
+          <AvatarFallback>LR</AvatarFallback>
+        </Avatar>
+        <Avatar size="lg">
+          <AvatarImage src={portrait('E', '#10b981')} alt="" />
+          <AvatarFallback>ER</AvatarFallback>
+        </Avatar>
+      </AvatarGroup>
       <EmptyHeader>
         <EmptyTitle>No Team Members</EmptyTitle>
         <EmptyDescription>Invite your team to collaborate on this project.</EmptyDescription>
@@ -210,10 +208,10 @@ export const Rtl: Story = {
   parameters: { docs: { description: { story: 'In a right-to-left page the content stays centered and reads from the right.' } } },
   render: () => (
     <Empty dir="rtl">
+      <EmptyMedia size="md">
+        <Icon name="folder" />
+      </EmptyMedia>
       <EmptyHeader>
-        <EmptyMedia size="md">
-          <Icon name="folder" />
-        </EmptyMedia>
         <EmptyTitle>لا توجد مشاريع بعد</EmptyTitle>
         <EmptyDescription>لم تقم بإنشاء أي مشاريع بعد. ابدأ بإنشاء مشروعك الأول.</EmptyDescription>
       </EmptyHeader>

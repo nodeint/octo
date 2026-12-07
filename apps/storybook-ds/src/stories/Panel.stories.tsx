@@ -138,10 +138,8 @@ export const Demo: Story = {
         </Stack>
       </PanelBody>
       <PanelFooter>
-        <Stack orientation="horizontal" gap="md">
-          <Button variant="outline">Cancel</Button>
-          <Button>Save</Button>
-        </Stack>
+        <Button variant="outline">Cancel</Button>
+        <Button>Save</Button>
       </PanelFooter>
     </Panel>
   ),

@@ -86,8 +86,8 @@ A component sets the input tokens listed in the file header on its own root, and
 
 `header.css` is the `header` skin: the strip of media, content and actions at the top of a card or section, and its
 title and description type. The parts are `header`, `header-media`, `header-content`, `header-actions`,
-`header-title` and `header-description`. The gap between parts is `--header-gap` (default `--surface-space-lg`) and the gap
-inside actions is `--header-actions-gap` (default `--surface-space-md`); both are `var()` fallbacks, so a component root or an
+`header-title` and `header-description`. The gap between parts is `--header-gap` (default `--surface-space-md`) and the gap
+inside actions is `--header-actions-gap` (default `--surface-space-sm`); both are `var()` fallbacks, so a component root or an
 ancestor can set them. The strip wraps; the content is at least 8rem wide (capped by the available width), so
 media or actions wrap to their own line before the text can shrink to nothing, at any gap, and a `size="fill"` media
 takes the first line.

@@ -11,7 +11,7 @@
   --tabs-active-bg: var(--base-bg-active);
 
   display: flex;
-  gap: var(--surface-space-md);
+  gap: var(--control-gap-md);
 
   &[data-orientation='horizontal'] {
     flex-direction: column;
@@ -122,7 +122,7 @@
     /* Horizontal: the track is an inset shadow along the bottom edge, drawn by the frame when the list scrolls. */
     .tabs[data-orientation='horizontal'] & {
       height: auto;
-      padding-block-end: calc(var(--surface-space-sm) + var(--tabs-halo));
+      padding-block-end: calc(var(--control-gap-sm) + var(--tabs-halo));
 
       &:not([data-track='false'], [data-scrollable='true']) {
         box-shadow: inset 0 calc(var(--surface-border-width) * -1) 0 var(--base-border);
@@ -151,7 +151,7 @@
 
       /* The indicator is centered on the track, which is a border just outside the padding box. */
       &[data-line-side='end'] {
-        padding-inline-end: calc(var(--surface-space-sm) + var(--tabs-halo));
+        padding-inline-end: calc(var(--control-gap-sm) + var(--tabs-halo));
         border-inline-end: var(--surface-border-width) solid var(--tabs-track-color);
 
         .tabs-indicator {
@@ -160,7 +160,7 @@
       }
 
       &[data-line-side='start'] {
-        padding-inline-start: calc(var(--surface-space-sm) + var(--tabs-halo));
+        padding-inline-start: calc(var(--control-gap-sm) + var(--tabs-halo));
         border-inline-start: var(--surface-border-width) solid var(--tabs-track-color);
 
         .tabs-indicator {
@@ -268,7 +268,7 @@
  */
 .tabs-list-frame {
   --scroll-button-size: calc(var(--group-item-height) * 1.5);
-  --scroll-button-inset: var(--surface-space-sm);
+  --scroll-button-inset: var(--control-gap-sm);
 
   border-radius: var(--group-radius);
 
@@ -313,7 +313,7 @@
 
     /* The list keeps room under the triggers for the track; the arrows center on the trigger row above it. */
     .tabs[data-orientation='horizontal'] & .scrollable-button {
-      padding-block-end: var(--surface-space-sm);
+      padding-block-end: var(--control-gap-sm);
     }
   }
 }

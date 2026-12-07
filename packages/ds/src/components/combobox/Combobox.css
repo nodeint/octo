@@ -36,7 +36,7 @@
   display: none;
   justify-content: center;
   width: 100%;
-  padding-block: var(--surface-space-md);
+  padding-block: var(--control-gap-md);
   text-align: center;
   font-size: var(--role-description-size);
   line-height: var(--role-description-leading);
@@ -58,12 +58,12 @@
   flex-wrap: wrap;
   align-items: center;
   min-height: var(--group-field-height);
-  padding: var(--surface-space-sm) var(--group-field-px);
+  padding: var(--control-gap-sm) var(--group-field-px);
   gap: var(--group-field-gap);
 }
 
 .combobox-chips:has([data-slot='combobox-chip']) {
-  padding-inline: var(--surface-space-sm);
+  padding-inline: var(--control-gap-sm);
 }
 
 .combobox-chip {
@@ -80,7 +80,7 @@
 }
 
 .combobox-chip-remove {
-  margin-inline-start: calc(var(--surface-space-sm) * -1);
+  margin-inline-start: calc(var(--control-gap-sm) * -1);
   opacity: var(--opacity-dim);
 }
 

@@ -23,7 +23,7 @@ type BoxShadow = 'none' | 'resting' | 'raised' | 'floating' | 'overlay';
 /** A step of the gap scale; `0` removes the gap. */
 type BoxGap = 0 | '0' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl';
 
-type BoxPadding = 'sm' | 'md' | 'lg' | 'xl' | '2xl';
+type BoxPadding = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
 
 /**
  * A side or axis takes a step, `0` to clear the padding that `p` or an axis would give it,

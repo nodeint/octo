@@ -31,14 +31,14 @@
   --control-gap-lg: 0.375rem;
   --control-gap-xl: 0.5rem;
 
-  --surface-space-xs: 0.0625rem;
-  --surface-space-sm: 0.125rem;
-  --surface-space-md: 0.25rem;
-  --surface-space-lg: 0.5rem;
-  --surface-space-xl: 0.75rem;
-  --surface-space-2xl: 1rem;
-  --surface-space-3xl: 1.5rem;
-  --surface-space-4xl: 2rem;
+  --surface-space-xs: 0.125rem;
+  --surface-space-sm: 0.25rem;
+  --surface-space-md: 0.5rem;
+  --surface-space-lg: 0.75rem;
+  --surface-space-xl: 1rem;
+  --surface-space-2xl: 1.5rem;
+  --surface-space-3xl: 2rem;
+  --surface-space-4xl: 3rem;
 
   --surface-radius-xs: 0.25rem;
   --surface-radius-sm: 0.3125rem;
@@ -111,14 +111,14 @@
   --control-gap-lg: 0.75rem;
   --control-gap-xl: 0.75rem;
 
-  --surface-space-xs: 0.25rem;
-  --surface-space-sm: 0.375rem;
-  --surface-space-md: 0.75rem;
-  --surface-space-lg: 1rem;
-  --surface-space-xl: 1.5rem;
-  --surface-space-2xl: 2rem;
-  --surface-space-3xl: 3rem;
-  --surface-space-4xl: 4rem;
+  --surface-space-xs: 0.375rem;
+  --surface-space-sm: 0.75rem;
+  --surface-space-md: 1.25rem;
+  --surface-space-lg: 2rem;
+  --surface-space-xl: 2.5rem;
+  --surface-space-2xl: 4rem;
+  --surface-space-3xl: 5rem;
+  --surface-space-4xl: 7.5rem;
 
   --surface-radius-xs: 0.875rem;
   --surface-radius-sm: 1.125rem;

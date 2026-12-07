@@ -1,6 +1,6 @@
 .radio-group {
   display: grid;
-  gap: var(--surface-space-md);
+  gap: var(--control-gap-md);
 }
 
 .radio-group-item {

@@ -5,8 +5,8 @@
   min-height: var(--textarea-min-height);
   resize: var(--group-field-resize, both);
   padding-block: 
-    var(--group-field-padding-block-start, var(--surface-space-md))
-    var(--group-field-padding-block-end, var(--surface-space-md));
+    var(--group-field-padding-block-start, var(--control-gap-md))
+    var(--group-field-padding-block-end, var(--control-gap-md));
 
   padding-inline: 
     var(--group-field-padding-inline-start, var(--group-field-px, var(--field-inset)))

@@ -19,7 +19,7 @@ function Empty({
   bordered = true,
   borderType = 'dashed',
   radius = 'lg',
-  gap = 'xl',
+  gap = 'md',
   ...props
 }: EmptyProps): React.JSX.Element {
   return (

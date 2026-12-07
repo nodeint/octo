@@ -14,7 +14,7 @@
 }
 
 .tooltip-content:has([data-slot='kbd']) {
-  padding-inline-end: var(--surface-space-md);
+  padding-inline-end: var(--action-inset-xs);
 }
 
 .tooltip-content [data-slot='kbd'] {

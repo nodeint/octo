@@ -165,7 +165,7 @@
    * floats to the end edge, which leaves the file name at the start.
    */
   &[type='file'] {
-    --file-inset: var(--surface-space-sm);
+    --file-inset: var(--control-gap-sm);
 
     padding-block: var(--file-inset);
     padding-inline: var(--group-field-padding-inline-start, calc(var(--group-field-px, var(--field-inset)) - var(--field-border-width)))
@@ -189,7 +189,7 @@
       float: inline-end;
       margin: 0;
       margin-inline-start: var(--field-gap);
-      padding-inline: var(--surface-space-sm);
+      padding-inline: var(--control-gap-sm);
       border: 1px solid var(--base-border-subtle);
       border-radius: max(0px, calc(var(--group-field-radius, var(--field-radius)) - var(--field-border-width) - var(--file-inset)));
       background-color: var(--base-bg-secondary);

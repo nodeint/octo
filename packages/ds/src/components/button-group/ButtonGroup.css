@@ -48,7 +48,7 @@
   }
 
   &:has(> [data-slot='button-group']) {
-    gap: var(--surface-space-md);
+    gap: var(--control-gap-md);
     background-color: transparent;
 
     &::after {
