@@ -1,135 +1,140 @@
 /*
- * DOM contract: stadium join of adjacent [data-slot] children (depth is the join).
- * A nested [data-slot=button-group] gets a gap.
+ * A strip of buttons joined edge to edge. The group owns the paint and the one border; the items inside draw none, as in
+ * a toolbar.
+ *   - data-paint on the root sets the fill and the border color (--variant-*), and the colors the items read
+ *     (--group-action-*, styles/recipes/group.css). Only a bordered group (outline) draws a border.
+ *   - An item has no border. Neighbors meet edge to edge; a `ButtonGroupSeparator` is the only line between two. Only the
+ *     first and last item are rounded, with the group's corner, so a ring drawn on them follows the group's shape.
+ *   - The group's border is drawn over the items by ::after, so the group is exactly the height of one control.
+ *   - Focus and invalid are the control ring (edge in the state color, halo outside) on the item. The item is raised
+ *     above the group's border, so the ring is whole on every side, and nothing changes size or position.
+ * A group that holds another group has a gap and paints nothing itself: each nested group is its own strip.
  */
 .button-group {
-  /* Items join, so none is spaced (a nested group sets its own gap below). */
+  /* Items join, so none is spaced (a group that holds another group sets its own gap below). */
   --group-gap: 0;
+  --button-group-radius: var(--group-radius, var(--action-radius-md));
+  --group-action-fg-disabled: var(--variant-fg-disabled);
+  --button-group-separator: var(--base-border);
+
+  position: relative;
   display: flex;
   align-items: stretch;
   width: fit-content;
-  background: transparent;
-}
+  border-radius: var(--button-group-radius);
+  background-color: var(--variant-bg);
+  color: var(--variant-fg);
 
-.button-group {
-  /*
-   * Border: only a bordered group (outline) draws one, in the paint's border color at every state, so hover keeps it.
-   * The other variants have transparent edges: the gap between neighbors is their divider.
-   */
-  --group-action-border: transparent;
-  --group-action-border-hover: transparent;
-  --group-action-border-active: transparent;
-  --group-action-border-disabled: transparent;
-  /* Disabled text follows the group's paint, not the tone of the button inside. */
-  --group-action-fg-disabled: var(--variant-fg-disabled);
-}
+  /* The group's border, over the items. A focused item is raised above it, so its ring covers the edge. */
+  &[data-bordered]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border: var(--action-border-width) solid var(--variant-border);
+    border-radius: inherit;
+    pointer-events: none;
+  }
 
-.button-group[data-bordered] {
-  --group-action-border: var(--variant-border);
-  --group-action-border-hover: var(--variant-border-hover);
-  --group-action-border-active: var(--variant-border-hover);
-  --group-action-border-disabled: var(--variant-border-disabled);
-}
+  &[data-orientation='vertical'] {
+    flex-direction: column;
+  }
 
-/* A solid fill takes the strong muted text on its disabled fill. */
-.button-group[data-group-variant='primary'] {
-  --group-action-fg-disabled: var(--tone-strong-fg-muted);
-}
+  /* A solid fill takes the strong muted text on its disabled fill. */
+  &[data-group-variant='primary'] {
+    --group-action-fg-disabled: var(--tone-strong-fg-muted);
+    /* The divider on a solid fill reads as the muted text on it, not the neutral border. */
+    --button-group-separator: var(--tone-strong-fg-muted);
+  }
 
-.button-group > *:is(:focus-visible, [aria-invalid='true']) {
-  position: relative;
-  z-index: var(--z-raised);
-}
+  &:has(> [data-slot='button-group']) {
+    gap: var(--surface-space-md);
+    background-color: transparent;
 
-.button-group:has([data-slot='button-group']) {
-  gap: var(--surface-space-md);
-}
-
-/* End-caps match the buttons: the group's size sets --group-action-radius, md without one. */
-.button-group[data-orientation='horizontal'] > [data-slot] {
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
-}
-
-.button-group[data-orientation='horizontal'] > [data-slot]:not(:has(~ [data-slot])) {
-  border-top-right-radius: var(--group-action-radius, var(--action-radius-md));
-  border-bottom-right-radius: var(--group-action-radius, var(--action-radius-md));
-}
-
-.button-group[data-orientation='horizontal'] > [data-slot] ~ [data-slot] {
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
+    &::after {
+      content: none;
+    }
+  }
 }
 
 /*
- * Neighbors share one border: each keeps all four edges and the later one overlaps the earlier by a
- * border width. A focused or invalid child is raised above, so it still shows every edge. A nested
- * group has a gap instead, and a separator is its own join.
+ * Items: no border, no corner and no ring of their own. The edge between neighbors is the fill change or a separator.
+ * A nested group is not an item: it is a strip of its own.
+ */
+.button-group > [data-slot]:not([data-slot='button-group'], [data-slot='button-group-separator']) {
+  border-width: 0;
+  border-radius: 0;
+  box-shadow: none;
+  outline: none;
+}
+
+/*
+ * The two ends of the group take its corner. The last item is the one with no `[data-slot]` after it, not `:last-child`:
+ * an open popup trigger gets an unmarked sibling (Base UI), which would leave the real last item square.
  */
 .button-group[data-orientation='horizontal']
-  > [data-slot]
-  ~ [data-slot]:not([data-slot='button-group'], [data-slot='button-group-separator']) {
-  margin-left: calc(var(--action-border-width) * -1);
+  > [data-slot]:not([data-slot='button-group'], [data-slot='button-group-separator']):first-child {
+  border-start-start-radius: var(--button-group-radius);
+  border-end-start-radius: var(--button-group-radius);
 }
 
-.button-group[data-orientation='horizontal'] > [data-slot='button-group-separator'] + [data-slot][data-slot] {
-  margin-left: 0;
-  border-left-width: 0;
-}
-
-/* The separator is the join: drop the border it would sit beside, so a transparent border leaves no gap. */
-.button-group[data-orientation='horizontal'] > [data-slot]:has(+ [data-slot='button-group-separator']) {
-  border-right-width: 0;
-}
-
-.button-group[data-orientation='vertical'] {
-  flex-direction: column;
-}
-
-.button-group[data-orientation='vertical'] > [data-slot]:has(+ [data-slot='button-group-separator']) {
-  border-bottom-width: 0;
-}
-
-.button-group[data-orientation='vertical'] > [data-slot] {
-  border-top-left-radius: 0;
-  border-top-right-radius: 0;
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
-}
-
-.button-group[data-orientation='vertical'] > [data-slot]:first-child {
-  border-top-left-radius: var(--action-radius-block);
-  border-top-right-radius: var(--action-radius-block);
-}
-
-.button-group[data-orientation='vertical'] > [data-slot]:not(:has(~ [data-slot])) {
-  border-bottom-left-radius: var(--action-radius-block);
-  border-bottom-right-radius: var(--action-radius-block);
+.button-group[data-orientation='horizontal']
+  > [data-slot]:not([data-slot='button-group'], [data-slot='button-group-separator']):not(:has(~ [data-slot])) {
+  border-start-end-radius: var(--button-group-radius);
+  border-end-end-radius: var(--button-group-radius);
 }
 
 .button-group[data-orientation='vertical']
-  > [data-slot]
-  ~ [data-slot]:not([data-slot='button-group'], [data-slot='button-group-separator']) {
-  margin-top: calc(var(--action-border-width) * -1);
+  > [data-slot]:not([data-slot='button-group'], [data-slot='button-group-separator']):first-child {
+  border-start-start-radius: var(--button-group-radius);
+  border-start-end-radius: var(--button-group-radius);
 }
 
-.button-group[data-orientation='vertical'] > [data-slot='button-group-separator'] + [data-slot][data-slot] {
-  margin-top: 0;
-  border-top-width: 0;
+.button-group[data-orientation='vertical']
+  > [data-slot]:not([data-slot='button-group'], [data-slot='button-group-separator']):not(:has(~ [data-slot])) {
+  border-end-start-radius: var(--button-group-radius);
+  border-end-end-radius: var(--button-group-radius);
 }
 
+/*
+ * Focus and invalid: the control ring. With no border to recolor, the edge is an inset line of the border width, and
+ * the halo is the shared ring shadow outside. The item is raised so the ring covers the group's border.
+ */
+.button-group > [data-slot]:not([data-slot='button-group'], [data-slot='button-group-separator']):focus-visible {
+  position: relative;
+  z-index: var(--z-raised);
+  box-shadow: inset 0 0 0 var(--action-border-width) var(--state-focus-border), var(--state-focus-shadow);
+  outline: var(--focus-width) solid transparent;
+}
+
+/* After focus on purpose: invalid paint wins while focused, so there is one ring. */
+.button-group > [data-slot]:not([data-slot='button-group'], [data-slot='button-group-separator'])[aria-invalid='true'] {
+  position: relative;
+  z-index: var(--z-raised);
+  box-shadow: inset 0 0 0 var(--action-border-width) var(--state-invalid-border), var(--state-invalid-shadow);
+}
+
+/*
+ * The separator is a line of its own between two items, taking its own width. It stops short of the group's edge, so it
+ * reads as a divider; `bleed` runs it to the edge.
+ */
 .button-group-separator {
   position: relative;
   align-self: stretch;
-  background-color: var(--base-border);
+  --separator-color: var(--button-group-separator, var(--base-border));
 }
 
 .button-group-separator[data-orientation='horizontal'] {
   width: auto;
-  margin-inline: var(--action-border-width);
+  margin-inline: calc(var(--group-height, var(--control-height-md)) / 4);
 }
 
 .button-group-separator[data-orientation='vertical'] {
   height: auto;
-  margin-block: var(--action-border-width);
+  margin-block: calc(var(--group-height, var(--control-height-md)) / 4);
+}
+
+/* `bleed` runs the line the full length of the group. */
+.button-group-separator[data-bleed] {
+  margin: 0;
 }

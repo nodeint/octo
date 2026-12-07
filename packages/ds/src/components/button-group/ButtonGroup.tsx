@@ -49,14 +49,21 @@ function ButtonGroup({
   );
 }
 
+type ButtonGroupSeparatorProps = React.ComponentProps<typeof Separator> & {
+  /** Runs the line the full length of the group. Off by default: the line stops short of the group's edge. */
+  bleed?: boolean
+}
+
 function ButtonGroupSeparator({
   className,
   orientation = 'vertical',
+  bleed = false,
   ...props
-}: React.ComponentProps<typeof Separator>): React.JSX.Element {
+}: ButtonGroupSeparatorProps): React.JSX.Element {
   return (
     <Separator
       data-slot="button-group-separator"
+      data-bleed={bleed ? '' : undefined}
       orientation={orientation}
       className={cn('button-group-separator', className)}
       {...props}
@@ -68,4 +75,4 @@ export {
   ButtonGroup,
   ButtonGroupSeparator,
 };
-export type { ButtonGroupOrientation, ButtonGroupSize, ButtonGroupVariant };
+export type { ButtonGroupOrientation, ButtonGroupSeparatorProps, ButtonGroupSize, ButtonGroupVariant };
