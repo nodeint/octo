@@ -45,8 +45,9 @@ const meta = {
     },
     size: {
       control: 'inline-radio',
-      options: [undefined, ...SIZES],
-      description: 'The gap, icon size, radius and text step of the Button size set. Unset, the font is the parent\'s.',
+      options: SIZES,
+      description: 'The gap, icon size, radius and text step of the Button size set.',
+      table: { defaultValue: { summary: 'md' } },
     },
     justify: {
       control: 'select',
@@ -144,11 +145,10 @@ export const Underlines: Story = {
 
 export const Sizes: Story = {
   parameters: {
-    docs: { description: { story: 'Every size beside the unset default, which inherits the parent\'s font.' } },
+    docs: { description: { story: 'Every size; the default is `md`.' } },
   },
   render: () => (
     <Stack orientation="horizontal" gap="lg">
-      <Captioned caption="unset"><TextButton>Read more <ArrowIcon /></TextButton></Captioned>
       {SIZES.map((size) => (
         <Captioned key={size} caption={size}><TextButton size={size}>Read more <ArrowIcon /></TextButton></Captioned>
       ))}
@@ -156,8 +156,8 @@ export const Sizes: Story = {
   ),
   play: async ({ canvas }) => {
     const buttons = canvas.getAllByRole('button');
-    await expect(buttons[0]).not.toHaveAttribute('data-action-size');
-    await expect(buttons[2]).toHaveAttribute('data-action-size', 'sm');
+    await expect(buttons[0]).toHaveAttribute('data-action-size', 'xs');
+    await expect(buttons[1]).toHaveAttribute('data-action-size', 'sm');
   },
 };
 
@@ -191,7 +191,8 @@ export const Disabled: Story = {
   play: async ({ canvas, args }) => {
     const button = canvas.getByRole('button', { name: 'Disabled' });
     await expect(button).toBeDisabled();
-    await userEvent.click(button);
+    // Skip the pointer-events check so the click is still dispatched; a disabled button must swallow it.
+    await userEvent.setup({ pointerEventsCheck: 0 }).click(button);
     await expect(args.onClick).not.toHaveBeenCalled();
   },
 };

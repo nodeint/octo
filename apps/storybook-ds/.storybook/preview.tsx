@@ -101,10 +101,20 @@ async function matchDialogScreenshot(doc: Document, id: string): Promise<void> {
  * Captures the story content together with its open floating popup: a transparent probe covers the union of both
  * boxes, so the image holds the trigger and the popup with the rings drawn outside their boxes.
  */
+const nextFrame = (): Promise<void> => new Promise((resolve) => { requestAnimationFrame(() => { resolve(); }); });
+
+/** The popup is positioned after it mounts; let two frames pass and its animations end so the measured box is final. */
+async function settleLayout(doc: Document): Promise<void> {
+  await nextFrame();
+  await nextFrame();
+  await Promise.all(doc.getAnimations().map((animation) => animation.finished));
+}
+
 async function matchPopupScreenshot(canvas: HTMLElement, id: string): Promise<void> {
   const { expect } = await import('vitest');
   const { page } = await import('vitest/browser');
   const doc = canvas.ownerDocument;
+  await settleLayout(doc);
   const popup = doc.querySelector('.floating-content');
   // The layout wrappers fill the canvas width; the first slotted element is the story's own content.
   const content = canvas.querySelector('[data-slot]');
@@ -145,6 +155,8 @@ const matchScreenshot: NonNullable<Preview['afterEach']> = async (context) => {
   // A transition still running at capture time (a scrollbar fading, a thumb resizing) makes the image unstable.
   // Disabling transitions jumps each one to its end state, so every capture shows the settled UI.
   const doc = context.canvasElement.ownerDocument;
+  // A web font still loading changes text width, so the image size differs between runs.
+  await doc.fonts.ready;
   const freeze = doc.createElement('style');
   freeze.textContent = '*, *::before, *::after { transition: none !important; }';
   doc.head.append(freeze);
@@ -152,6 +164,8 @@ const matchScreenshot: NonNullable<Preview['afterEach']> = async (context) => {
     await captureScreenshot(context);
   } finally {
     freeze.remove();
+    // A real Tab leaves focus on the element; release it so the focus ring does not leak into the next story.
+    if (doc.activeElement instanceof HTMLElement) doc.activeElement.blur();
   }
 };
 
@@ -173,6 +187,9 @@ async function captureScreenshot(context: Parameters<NonNullable<Preview['afterE
     }
     return;
   }
+  // Layout observers (a scrollbar thumb sizing itself) settle a frame or two after the last interaction.
+  await nextFrame();
+  await nextFrame();
   // The canvas fills the viewport; shrink it so the reference image holds only the story.
   canvas.style.width = 'fit-content';
   canvas.style.height = 'fit-content';

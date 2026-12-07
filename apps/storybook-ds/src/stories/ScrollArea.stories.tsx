@@ -369,6 +369,8 @@ export const Anchors: Story = {
     await expect(noneViewport.scrollTop).toBe(noneBefore);
     await waitForThumbSettled(auto);
     await waitForThumbSettled(none);
+    // The offset must still hold after the thumb settles, or the capture would see a late shift.
+    await expect(noneViewport.scrollTop).toBe(noneBefore);
   },
 };
 
