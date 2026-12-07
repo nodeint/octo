@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Move `Breadcrumb` (with its parts) to `@workspace/ds/breadcrumb`. All remain exported from `@workspace/ui`. It has no stylesheet of its own.
+- Add the `--icon-xl` token (1.5rem) and an `xl` step to `Icon`.
+- Move `Spinner` to `@workspace/ds/spinner`. It remains exported from `@workspace/ui`. The styles load from `@workspace/ds/styles.css`.
+  `Spinner` now draws its own SVG instead of the `loader-2` icon, so it no longer depends on the icon pack.
+  Add `variant` (`ring`, `spokes`, `dots`, `pulse`) and `size` (`xs` to `xl`, the icon steps). `ring` replaces the pack glyph and may differ slightly from it.
+  `role` and `data-slot` can no longer be overridden; `aria-label` still can. Under `prefers-reduced-motion` the turn slows to 4s.
 - Move `Skeleton` to `@workspace/ds/skeleton`. It remains exported from `@workspace/ui`. The styles load from `@workspace/ds/styles.css`.
   Add `SkeletonText` (`lines`). `SkeletonSize` is now `ButtonSize` (`xs` to `lg`); `xl` is removed.
   `Skeleton` now renders a `Box`, so it takes `Box` props including `variant`, `tone` and `emphasis` for its paint.

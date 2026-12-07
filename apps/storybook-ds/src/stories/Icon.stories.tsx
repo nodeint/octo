@@ -7,7 +7,7 @@ import { tablerIconPack } from '@workspace/ds/icons/tabler';
 
 import { Matrix } from '../support/matrix';
 
-const SIZES = ['xs', 'sm', 'md', 'lg'] as const satisfies readonly IconSize[];
+const SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const satisfies readonly IconSize[];
 const PACK_NAMES = ['lucide', 'phosphor', 'tabler'] as const;
 const PACKS = {
   lucide: lucideIconPack,

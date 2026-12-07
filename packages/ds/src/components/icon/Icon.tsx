@@ -13,7 +13,7 @@ export type IconComponent = ComponentType<{ className?: string }>;
 export type { IconName } from './iconNames';
 export type { IconGlyph, IconPack } from './IconProvider';
 export { IconProvider } from './IconProvider';
-export type IconSize = 'xs' | 'sm' | 'md' | 'lg';
+export type IconSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 
 export type IconProps = React.ComponentProps<'svg'> & {
   /**

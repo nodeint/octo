@@ -18,3 +18,8 @@
   width: var(--icon-size, var(--icon-lg));
   height: var(--icon-size, var(--icon-lg));
 }
+
+.icon[data-size='xl'] {
+  width: var(--icon-size, var(--icon-xl));
+  height: var(--icon-size, var(--icon-xl));
+}
