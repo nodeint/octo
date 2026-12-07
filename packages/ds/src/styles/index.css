@@ -40,6 +40,7 @@
 @import "../components/select/Select.css" layer(components);
 @import "../components/popover/Popover.css" layer(components);
 @import "../components/tooltip/Tooltip.css" layer(components);
+@import "../components/drawer/Drawer.css" layer(components);
 @import "../components/input-group/InputGroup.css" layer(components);
 @import "../components/combobox/Combobox.css" layer(components);
 @import "../components/separator/Separator.css" layer(components);

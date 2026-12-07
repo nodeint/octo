@@ -29,6 +29,7 @@
     "./context-menu": "./src/components/context-menu/ContextMenu.tsx",
     "./dialog": "./src/components/dialog/Dialog.tsx",
     "./dropdown-menu": "./src/components/dropdown-menu/DropdownMenu.tsx",
+    "./drawer": "./src/components/drawer/Drawer.tsx",
     "./field": "./src/components/field/Field.tsx",
     "./flex": "./src/components/flex/Flex.tsx",
     "./grid": "./src/components/grid/Grid.tsx",

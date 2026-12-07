@@ -13,7 +13,6 @@ export * from './components/general/collapsible-toolbar/CollapsibleToolbar';
 export * from './components/general/toolbar/Toolbar';
 export * from './components/layout/pane/Pane';
 export * from './components/navigation/breadcrumb/Breadcrumb';
-export * from './components/overlay/drawer/Drawer';
 export * from './components/typography/kbd/Kbd';
 export type { ColorName } from './constants';
 export { COLOR_NAMES } from './constants';
@@ -46,6 +45,8 @@ export { Combobox, ComboboxChip, ComboboxChips, ComboboxChipsInput, ComboboxColl
 export { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuGroup, ContextMenuItem, ContextMenuLabel, ContextMenuPopup, ContextMenuPortal, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuSeparator, ContextMenuShortcut, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger } from '@workspace/ds/context-menu';
 export type { DialogCloseProps, DialogContentProps, DialogFooterLayout, DialogFooterProps, DialogSize } from '@workspace/ds/dialog';
 export { Dialog, DialogBody, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogHeaderAction, DialogHeaderContent, DialogHeaderMedia, DialogOverlay, DialogPortal, DialogTitle, DialogTrigger } from '@workspace/ds/dialog';
+export type { DrawerSide } from '@workspace/ds/drawer';
+export { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerOverlay, DrawerPortal, DrawerTitle, DrawerTrigger } from '@workspace/ds/drawer';
 export { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuPopup, DropdownMenuPortal, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from '@workspace/ds/dropdown-menu';
 export type { FieldOrientation, FieldSetTitleVariant } from '@workspace/ds/field';
 export { Field, FieldContent, FieldDescription, FieldError, FieldGroup, FieldLabel, FieldSeparator, FieldSet, FieldSetDescription, FieldSetHeader, FieldSetTitle, FieldTitle } from '@workspace/ds/field';

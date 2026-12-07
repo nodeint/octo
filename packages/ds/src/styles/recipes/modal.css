@@ -224,12 +224,10 @@
 
   &[data-side='top'] {
     --modal-side-offscreen-y: -100%;
-    border-bottom: var(--surface-border-width) solid var(--base-border);
   }
 
   &[data-side='bottom'] {
     --modal-side-offscreen-y: 100%;
-    border-top: var(--surface-border-width) solid var(--base-border);
   }
 
   &[data-side='left'],
@@ -240,12 +238,10 @@
 
   &[data-side='left'] {
     --modal-side-offscreen-x: -100%;
-    border-right: var(--surface-border-width) solid var(--base-border);
   }
 
   &[data-side='right'] {
     --modal-side-offscreen-x: 100%;
-    border-left: var(--surface-border-width) solid var(--base-border);
   }
 
   @media (min-width: 40rem) {
@@ -253,6 +249,40 @@
     &[data-side='right'] {
       max-width: var(--surface-w-lg);
     }
+  }
+}
+
+/*
+ * Only the edge that faces into the screen keeps its border and rounded corners; the edge on the screen edge is flat,
+ * so the panel meets the screen without a seam. The panel is a bordered, rounded Box, and box.css comes later in this
+ * layer with selectors of the same specificity, so [data-side] is added here to outrank them.
+ */
+.modal-content.modal-side[data-side] {
+  border-width: 0;
+  border-radius: 0;
+
+  &[data-side='top'] {
+    border-bottom-width: var(--surface-border-width);
+    border-bottom-left-radius: var(--box-radius);
+    border-bottom-right-radius: var(--box-radius);
+  }
+
+  &[data-side='bottom'] {
+    border-top-width: var(--surface-border-width);
+    border-top-left-radius: var(--box-radius);
+    border-top-right-radius: var(--box-radius);
+  }
+
+  &[data-side='left'] {
+    border-right-width: var(--surface-border-width);
+    border-top-right-radius: var(--box-radius);
+    border-bottom-right-radius: var(--box-radius);
+  }
+
+  &[data-side='right'] {
+    border-left-width: var(--surface-border-width);
+    border-top-left-radius: var(--box-radius);
+    border-bottom-left-radius: var(--box-radius);
   }
 }
 

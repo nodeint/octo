@@ -13,6 +13,7 @@ export * from './components/combobox/Combobox';
 export * from './components/context-menu/ContextMenu';
 export * from './components/dialog/Dialog';
 export * from './components/dropdown-menu/DropdownMenu';
+export * from './components/drawer/Drawer';
 export * from './components/field/Field';
 export * from './components/flex/Flex';
 export * from './components/grid/Grid';

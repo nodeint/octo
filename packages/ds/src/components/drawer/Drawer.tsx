@@ -1,10 +1,12 @@
+'use client';
+
 import { Drawer as DrawerPrimitive } from '@base-ui/react/drawer';
-import { Panel, PanelFooter } from '@workspace/ds';
-import { Button } from '@workspace/ds/button';
-import { Icon } from '@workspace/ds/icon';
 import * as React from 'react';
 
-import { cn } from '../../../lib/utils';
+import { cn } from '../../lib/utils';
+import { Button } from '../button/Button';
+import { Icon } from '../icon/Icon';
+import { Panel, PanelFooter } from '../panel/Panel';
 
 type DrawerSide = 'top' | 'right' | 'bottom' | 'left'
 
