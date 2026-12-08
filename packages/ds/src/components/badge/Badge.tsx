@@ -31,7 +31,7 @@ function Badge({
     defaultTagName: 'span',
     props: mergeProps<'span'>(
       {
-        className: cn('chip', 'badge', className),
+        className: cn('badge', className),
       },
       props
     ),
