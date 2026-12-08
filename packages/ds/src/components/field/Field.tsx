@@ -61,7 +61,7 @@ function FieldSetHeader({ ...props }: FieldStackProps): React.JSX.Element {
 function FieldGroup({ className, ...props }: FieldStackProps): React.JSX.Element {
   return (
     <Stack
-      gap="xl"
+      gap="md"
       width="full"
       data-slot="field-group"
       className={cn('field-group', className)}

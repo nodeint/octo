@@ -2,45 +2,49 @@ import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 import * as React from 'react';
 
-import type { SurfaceEmphasis } from '../../lib/paint';
 import { cn } from '../../lib/utils';
 import type { BoxGap, BoxPadding, BoxRadius } from '../box/Box';
+import { Media, type MediaProps } from '../media/Media';
 import { Separator } from '../separator/Separator';
 import { Stack, type StackProps } from '../stack/Stack';
 import { Text } from '../text/Text';
 
-type ItemVariant = 'outline' | 'secondary'
-type ItemSize = 'md' | 'sm' | 'xs'
-
-/** The emphasis each variant paints the base tone with. */
-const ITEM_EMPHASIS = {
-  outline: 'ghost',
-  secondary: 'solid-subtle',
-} as const satisfies Record<ItemVariant, SurfaceEmphasis>;
+type ItemSize = 'md'
 
 /** The media step an item hands to its media: the row size picks one step of the media scale. */
-const ITEM_MEDIA_SIZE = { md: 'lg', sm: 'md', xs: 'xs' } as const satisfies Record<ItemSize, string>;
+const ITEM_MEDIA_SIZE = { md: 'md' } as const satisfies Record<ItemSize, string>;
 
 /** The radius, padding and gap steps of a row, one set per size. */
 const ITEM_BOX = {
-  xs: { radius: 'xs', px: 'xs', py: 'xs', gap: 'xs' },
-  sm: { radius: 'sm', px: 'sm', py: 'sm', gap: 'sm' },
   md: { radius: 'md', px: 'md', py: 'md', gap: 'sm' },
 } as const satisfies Record<ItemSize, { radius: BoxRadius, px: BoxPadding, py: BoxPadding, gap: BoxGap }>;
 
 /**
  * The size of the enclosing `ItemGroup`, or null outside one.
- * Inside a group a plain row is a `listitem` of the group's `list`, and takes the group's size.
+ * Inside a group a plain row is a `listitem` of the group's `list`.
+ * It takes the group's size and has no border or corners.
  */
 const ItemGroupContext = React.createContext<ItemSize | null>(null);
 
 type ItemGroupProps = StackProps & { size?: ItemSize };
 
-/** `size` sizes every row in the group. */
-function ItemGroup({ size = 'md', ...props }: ItemGroupProps): React.JSX.Element {
+/**
+ * One bordered surface that holds its rows with no gap. The rows drop their own border and corners;
+ * put an `ItemSeparator` between them. `size` sizes every row in the group.
+ */
+function ItemGroup({ size = 'md', style, ...props }: ItemGroupProps): React.JSX.Element {
   return (
     <ItemGroupContext.Provider value={size}>
-      <Stack role="list" data-slot="item-group" gap="md" p="sm" {...props} />
+      <Stack
+        role="list"
+        gap="0"
+        bordered
+        radius={ITEM_BOX[size].radius}
+        // The rows' fill follows the group's rounded corners.
+        style={{ overflow: 'hidden', ...style }}
+        data-slot="item-group"
+        {...props}
+      />
     </ItemGroupContext.Provider>
   );
 }
@@ -59,6 +63,7 @@ function ItemGroupLabel({ size = 'md', ...props }: ItemGroupLabelProps): React.J
       data-slot="item-group-label"
       data-size={size}
       px={ITEM_BOX[size].px}
+      pt={ITEM_BOX[size].py}
       {...props}
     />
   );
@@ -68,13 +73,10 @@ function ItemSeparator({ ...props }: React.ComponentProps<typeof Separator>): Re
   return <Separator data-slot="item-separator" orientation="horizontal" {...props} />;
 }
 
-type ItemProps = Omit<StackProps, 'variant' | 'tone' | 'emphasis' | 'orientation' | 'wrap'> & {
-  variant?: ItemVariant
-}
+type ItemProps = Omit<StackProps, 'variant' | 'orientation' | 'wrap'>;
 
 /** An `Item` is a horizontal, wrapping `Stack`. It is `md` unless an enclosing `ItemGroup` sizes it. */
 function Item({
-  variant = 'outline',
   render,
   style,
   ...props
@@ -90,21 +92,31 @@ function Item({
       align="center"
       wrap
       tone="base"
-      emphasis={ITEM_EMPHASIS[variant]}
-      bordered={variant === 'outline' ? true : undefined}
+      emphasis="ghost"
+      bordered={groupSize === null ? true : undefined}
       width="full"
-      radius={box.radius}
+      radius={groupSize === null ? box.radius : '0'}
       px={box.px}
       py={box.py}
       gap={box.gap}
       role={role}
       render={render}
-      // The trigger's cover is positioned against the row.
-      style={{ position: 'relative', ...style }}
       data-slot="item"
-      data-variant={variant}
       data-size={size}
-      data-media-size={ITEM_MEDIA_SIZE[size]}
+      {...props}
+    />
+  );
+}
+
+/** The row's mark. It takes the media step of the row's size unless given a `size`. */
+function ItemMedia({ size, radius = 'adaptive', variant = 'secondary', ...props }: MediaProps): React.JSX.Element {
+  const rowSize = React.useContext(ItemGroupContext) ?? 'md';
+  return (
+    <Media
+      size={size ?? ITEM_MEDIA_SIZE[rowSize]}
+      data-slot="item-media"
+      radius={radius}
+      variant={variant}
       {...props}
     />
   );
@@ -114,7 +126,7 @@ function ItemContent({ style, ...props }: StackProps): React.JSX.Element {
   return (
     <Stack
       flex="1"
-      gap="0"
+      gap="xs"
       style={{ minWidth: 0, maxWidth: '100%', ...style }}
       data-slot="item-content"
       {...props}
@@ -135,8 +147,7 @@ function ItemTitle({ children, style, ...props }: StackProps): React.JSX.Element
     <Stack
       orientation="horizontal"
       gap="xs"
-      render={<Text variant="label" />}
-      style={{ width: 'fit-content', maxWidth: '100%', minWidth: 0, ...style }}
+      render={<Text variant="label" lineHeight="none" />}
       data-slot="item-title"
       {...props}
     >
@@ -208,9 +219,10 @@ export {
   ItemGroup,
   ItemGroupLabel,
   ItemHeader,
+  ItemMedia,
   ItemMeta,
   ItemSeparator,
   ItemTitle,
   ItemTrigger,
 };
-export type { ItemGroupLabelProps, ItemGroupProps, ItemProps, ItemSize, ItemTriggerProps, ItemVariant };
+export type { ItemGroupLabelProps, ItemGroupProps, ItemProps, ItemSize, ItemTriggerProps };

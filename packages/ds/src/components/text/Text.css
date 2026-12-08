@@ -126,6 +126,27 @@
   }
 }
 
+/* The line height comes after the roles so it wins over a role's own leading. */
+.text[data-line-height='none'] {
+  line-height: var(--leading-none);
+}
+
+.text[data-line-height='tight'] {
+  line-height: var(--leading-tight);
+}
+
+.text[data-line-height='snug'] {
+  line-height: var(--leading-snug);
+}
+
+.text[data-line-height='normal'] {
+  line-height: var(--leading-normal);
+}
+
+.text[data-line-height='relaxed'] {
+  line-height: var(--leading-relaxed);
+}
+
 /* Tone and level come after the roles so they win over a role's own color. A tone's slots exist only under its data-paint. */
 .text[data-tone] {
   color: var(--tone-fg);

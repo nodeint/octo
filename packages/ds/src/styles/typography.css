@@ -4,7 +4,7 @@
  * family). A role remains the way to get a full text style.
  *   text-xs · sm · base · lg · xl · 2xl (12 · 14 · 16 · 20 · 32 · 40), each with its line-height
  *   text-code-inline, text-code-block: code in prose
- *   font-light · normal · medium · semibold (300 · 400 · 500 · 600); leading-tight … loose
+ *   font-light · normal · medium · semibold (300 · 400 · 500 · 600); leading-none … loose
  *   font-mono: the monospace stack. The sans family stays Inter.
  * The scale stops at 2xl and has no bold weight.
  */
@@ -35,6 +35,7 @@
   --font-weight-medium: 500; /* primer: --base-text-weight-medium */
   --font-weight-semibold: 600; /* primer: --base-text-weight-semibold */
 
+  --leading-none: 1;
   --leading-tight: 1.25; /* primer: --base-text-lineHeight-tight */
   --leading-snug: 1.375; /* primer: --base-text-lineHeight-snug */
   --leading-normal: 1.5; /* primer: --base-text-lineHeight-normal */

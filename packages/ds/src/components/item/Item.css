@@ -1,4 +1,8 @@
 /* The trigger's cover spans the row, so hovering the row hovers the trigger: the row steps to its paint's hover fill. */
+[data-slot='item'] {
+  position: relative;
+}
+
 [data-slot='item']:has(.list-item-trigger) {
   transition-property: background-color;
   transition-duration: var(--motion-duration-fast);

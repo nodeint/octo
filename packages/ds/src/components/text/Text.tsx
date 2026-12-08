@@ -27,6 +27,9 @@ type TextAlign = 'start' | 'center' | 'end';
 /** How strong the text color is within its tone: `strong` is the main text color. */
 type TextToneLevel = 'strong' | 'subtle' | 'muted';
 
+/** A step of the leading scale (`--leading-*`): 1, 1.25, 1.375, 1.5 and 1.625 in that order. */
+type TextLineHeight = 'none' | 'tight' | 'snug' | 'normal' | 'relaxed';
+
 type TextOverflow = 'truncate' | 'clamp-1' | 'clamp-2' | 'clamp-3' | 'break' | 'pre' | 'no-wrap';
 
 /**
@@ -45,6 +48,8 @@ type TextProps<Element extends React.ElementType = 'span'> = useRender.Component
   tone?: SurfaceTone;
   /** The color level within the tone, or within the inherited paint when `tone` is unset. */
   toneLevel?: TextToneLevel;
+  /** The line height step. Left unset, the text keeps the leading of its role. */
+  lineHeight?: TextLineHeight;
   /** How long text behaves when it does not fit. */
   overflow?: TextOverflow;
   italic?: boolean;
@@ -58,6 +63,7 @@ function TextRoot({
   align,
   tone,
   toneLevel,
+  lineHeight,
   overflow,
   italic = false,
   numeric = false,
@@ -70,6 +76,7 @@ function TextRoot({
       {
         className: cn('text', className),
         'data-tone-level': toneLevel,
+        'data-line-height': lineHeight,
         ...(tone === undefined ? {} : { 'data-paint': paintName({ tone, emphasis: 'ghost' }) }),
       } as React.ComponentProps<'span'>,
       props,
@@ -88,4 +95,4 @@ type TextComponent = <Element extends React.ElementType = 'span'>(props: TextPro
 const Text = TextRoot as TextComponent;
 
 export { Text };
-export type { TextAlign, TextOverflow, TextProps, TextRole, TextToneLevel };
+export type { TextAlign, TextLineHeight, TextOverflow, TextProps, TextRole, TextToneLevel };

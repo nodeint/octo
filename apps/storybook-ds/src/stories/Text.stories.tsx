@@ -19,6 +19,9 @@ const ROLE_GROUPS: readonly { name: string; roles: readonly TextRole[] }[] = [
 ];
 
 const ALIGNS = ['start', 'center', 'end'] as const;
+const LINE_HEIGHTS = { none: 1, tight: 1.25, snug: 1.375, normal: 1.5, relaxed: 1.625 } as const;
+const LINE_HEIGHT_STEPS = ['none', 'tight', 'snug', 'normal', 'relaxed'] as const satisfies readonly (keyof typeof LINE_HEIGHTS)[];
+const LINE_HEIGHT_COPY = 'The quick brown fox jumps over the lazy dog while the sun sets slowly behind the distant hills.';
 const OVERFLOWS = ['truncate', 'clamp-1', 'clamp-2', 'clamp-3', 'break', 'pre', 'no-wrap'] as const;
 
 const LONG = 'The quick brown fox jumps over the lazy dog while the sun sets slowly behind the distant hills. '
@@ -45,6 +48,11 @@ const meta = {
       description: 'The text role: size, weight, leading, family, and color come from it. Left unset, the text inherits.',
     },
     align: { control: 'inline-radio', options: [undefined, ...ALIGNS], description: 'Text alignment.' },
+    lineHeight: {
+      control: 'select',
+      options: [undefined, ...LINE_HEIGHT_STEPS],
+      description: 'The line height step. Left unset, the text keeps the leading of its role.',
+    },
     overflow: {
       control: 'select',
       options: [undefined, ...OVERFLOWS],
@@ -163,6 +171,28 @@ export const Alignments: Story = {
       for (const align of ALIGNS) {
         await expect(getComputedStyle(canvas.getByTestId(`align-${dir}-${align}`)).textAlign).toBe(align);
       }
+    }
+  },
+};
+
+export const LineHeights: Story = {
+  parameters: { docs: { description: { story: 'Every `lineHeight` step on the same wrapping paragraph, where the check compares each with its ratio.' } } },
+  render: () => (
+    <Stack gap="lg">
+      {LINE_HEIGHT_STEPS.map((step) => (
+        <div key={step} style={{ width: '20rem' }}>
+          <Text variant="label-sm" render={<div />}>{step} ({LINE_HEIGHTS[step]})</Text>
+          <Text variant="body" lineHeight={step} render={<p data-testid={`line-height-${step}`} />}>
+            {LINE_HEIGHT_COPY}
+          </Text>
+        </div>
+      ))}
+    </Stack>
+  ),
+  play: async ({ canvas }) => {
+    for (const step of LINE_HEIGHT_STEPS) {
+      const style = getComputedStyle(canvas.getByTestId(`line-height-${step}`));
+      await expect(parseFloat(style.lineHeight)).toBeCloseTo(parseFloat(style.fontSize) * LINE_HEIGHTS[step], 1);
     }
   },
 };
