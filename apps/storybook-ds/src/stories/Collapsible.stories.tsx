@@ -96,7 +96,7 @@ export const Demo: Story = {
             {DETAILS_LABEL}
             <CollapsibleIcon />
           </CollapsibleTrigger>
-          <CollapsiblePanel><DeploymentMetadata /></CollapsiblePanel>
+          <CollapsiblePanel><Box pt="sm"><DeploymentMetadata /></Box></CollapsiblePanel>
         </Collapsible>
       </Stack>
     );
@@ -120,7 +120,7 @@ export const OpenStates: Story = {
                   <Text variant="label">Build settings</Text>
                 </CollapsibleTrigger>
                 <CollapsiblePanel>
-                  <Text variant="description">Build command <code>pnpm build</code></Text>
+                  <Box pt="sm"><Text variant="description">Build command <code>pnpm build</code></Text></Box>
                 </CollapsiblePanel>
               </Collapsible>
             </Framed>
@@ -141,7 +141,7 @@ export const FocusVisible: Story = {
         <CollapsibleIcon />
         <Text variant="label">Deployment region</Text>
       </CollapsibleTrigger>
-      <CollapsiblePanel><Text variant="description">Singapore</Text></CollapsiblePanel>
+      <CollapsiblePanel><Box pt="sm"><Text variant="description">Singapore</Text></Box></CollapsiblePanel>
     </Collapsible>
   ),
   play: async ({ canvas }) => {
@@ -174,7 +174,7 @@ function ControlledDeployment(): React.JSX.Element {
           <Text variant="label">{DETAILS_LABEL}</Text>
           <CollapsibleIcon />
         </CollapsibleTrigger>
-        <CollapsiblePanel><DeploymentMetadata /></CollapsiblePanel>
+        <CollapsiblePanel><Box pt="sm"><DeploymentMetadata /></Box></CollapsiblePanel>
       </Collapsible>
     </Stack>
   );
@@ -284,7 +284,7 @@ export const HiddenUntilFound: Story = {
           <CollapsibleIcon />
         </CollapsibleTrigger>
         <CollapsiblePanel hiddenUntilFound>
-          <Text variant="description">Deployment ID <code>DEP-2140</code></Text>
+          <Box pt="sm"><Text variant="description">Deployment ID <code>DEP-2140</code></Text></Box>
         </CollapsiblePanel>
       </Collapsible>
     </Box>
@@ -305,7 +305,7 @@ export const KeepMounted: Story = {
           <CollapsibleIcon />
         </CollapsibleTrigger>
         <CollapsiblePanel keepMounted>
-          <Stack gap="xs">
+          <Stack gap="xs" pt="sm">
             <Text<'label'> render={<label />} variant="label" htmlFor={summaryId}>Summary</Text>
             <Input id={summaryId} placeholder="Summarize this release" />
           </Stack>
@@ -337,7 +337,7 @@ export const Keyboard: Story = {
         <CollapsibleIcon />
         {DETAILS_LABEL}
       </CollapsibleTrigger>
-      <CollapsiblePanel><DeploymentMetadata /></CollapsiblePanel>
+      <CollapsiblePanel><Box pt="sm"><DeploymentMetadata /></Box></CollapsiblePanel>
     </Collapsible>
   ),
   play: async ({ canvas }) => {

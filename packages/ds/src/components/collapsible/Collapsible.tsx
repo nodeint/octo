@@ -10,7 +10,8 @@ import { TextButton } from '../text-button/TextButton';
  * A region that opens and closes: a `Collapsible` root, a `CollapsibleTrigger` that toggles it, and a
  * `CollapsiblePanel` panel that animates its height.
  *
- * The default root is a `Stack` with `sm` spacing. Use `render` to supply a different layout.
+ * The default root is a `Stack` with no gap: the panel animates its height to 0, and a gap would stay and jump when
+ * the panel mounts. Put the spacing inside the panel. Use `render` to supply a different layout.
  * The default trigger is a `TextButton` with the `ghost` variant: text with no fill and no border. Use `render` to
  * supply another skin, such as `Button`. Put a `CollapsibleIcon` in it to show the state: it turns while the panel
  * is open.
@@ -26,7 +27,7 @@ function Collapsible({
     <CollapsiblePrimitive.Root
       data-slot="collapsible"
       className={cn('collapsible', className)}
-      render={render ?? <Stack gap="sm" />}
+      render={render ?? <Stack gap="0" />}
       {...props}
     />
   );
@@ -55,6 +56,7 @@ type CollapsiblePanelProps = CollapsiblePrimitive.Panel.Props
  */
 function CollapsiblePanel({
   className,
+  children,
   ...props
 }: CollapsiblePanelProps): React.JSX.Element {
   return (
@@ -62,7 +64,11 @@ function CollapsiblePanel({
       data-slot="collapsible-content"
       className={cn('disclosure-panel collapsible-content', className)}
       {...props}
-    />
+    >
+      <Box pt="xs">
+        {children}
+      </Box>
+    </CollapsiblePrimitive.Panel>
   );
 }
 

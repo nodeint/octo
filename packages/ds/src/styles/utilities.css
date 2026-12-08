@@ -55,7 +55,7 @@
 
 /*
  * Shimmer: a moving highlight across text, for a step that is still running.
- * Applied by .shimmer below and by the Attachment and Trace title rules.
+ * Applied by .shimmer below and by the Attachment title rule and the Trace title.
  *   inputs   --shimmer-angle, --shimmer-spread, --shimmer-base, --shimmer-highlight
  *   paint    --shimmer-image, --shimmer-size, --shimmer-animation, --shimmer-text-fill: what a consumer reads
  * Set the inputs on :root or .dark only: the paint tokens are derived where they are declared,

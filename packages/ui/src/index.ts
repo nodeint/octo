@@ -1,5 +1,4 @@
 export * from './components/data-display/attachment/Attachment';
-export * from './components/data-display/trace/Trace';
 export * from './components/form/editable-text/EditableText';
 export * from './components/form/slider/Slider';
 export * from './components/general/collapsible-toolbar/CollapsibleToolbar';
@@ -99,3 +98,5 @@ export { ToggleGroup } from '@workspace/ds/toggle-group';
 export type { ToolbarButtonProps, ToolbarButtonShape, ToolbarButtonSize, ToolbarButtonVariant, ToolbarOrientation, ToolbarProps, ToolbarToggleProps } from '@workspace/ds/toolbar';
 export { Toolbar, ToolbarButton, ToolbarGroup, ToolbarInput, ToolbarLink, ToolbarSeparator, ToolbarToggle } from '@workspace/ds/toolbar';
 export { Tooltip, TooltipContent, TooltipPopup, TooltipProvider, TooltipTrigger } from '@workspace/ds/tooltip';
+export type { TraceCollapsibleProps, TraceEmphasis, TraceIconProps, TraceLineProps, TraceStatus } from '@workspace/ds/trace';
+export { Trace, TraceCollapsible, TraceCollapsibleContent, TraceCollapsibleTrigger, TraceDescription, TraceIcon, TraceLine, TraceTitle } from '@workspace/ds/trace';

@@ -31,7 +31,7 @@ function AccordionItem({ className, ...props }: AccordionItemProps): React.JSX.E
     <AccordionPrimitive.Item
       data-slot="accordion-item"
       className={cn('accordion-item', className)}
-      render={<Stack gap="xs" />}
+      render={<Stack gap="0" />}
       {...props}
     />
   );
@@ -76,13 +76,17 @@ function AccordionSeparator({ className, ...props }: AccordionSeparatorProps): R
 type AccordionPanelProps = AccordionPrimitive.Panel.Props;
 
 /** The panel. It animates its height to 0, so put block spacing on an element inside it. */
-function AccordionPanel({ className, ...props }: AccordionPanelProps): React.JSX.Element {
+function AccordionPanel({ className, children, ...props }: AccordionPanelProps): React.JSX.Element {
   return (
     <AccordionPrimitive.Panel
       data-slot="accordion-content"
       className={cn('disclosure-panel accordion-content', className)}
       {...props}
-    />
+    >
+      <Box pt="xs">
+        {children}
+      </Box>
+    </AccordionPrimitive.Panel>
   );
 }
 
@@ -98,7 +102,7 @@ function AccordionGuide({
   bordered = 'start',
   borderWidth = 'thick',
   ps = 'md',
-  py ="sm",
+  py = '0',
   ...props
 }: AccordionGuideProps): React.JSX.Element {
   return (

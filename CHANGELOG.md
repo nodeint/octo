@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- `Box` padding props `px`, `py`, `pt`, `pb`, `ps` and `pe` now take the `xs` step, as `p` already did.
+- `Collapsible` now defaults to a `Stack` with no gap (was `sm`) (breaking). The panel animates its height to 0, so a root gap stayed behind and made the open and close jump. Put the spacing inside `CollapsiblePanel`, for example `pt` on its content.
+- Move `Trace` (with its parts) to `@workspace/ds/trace`. All remain exported from `@workspace/ui`. It is made only of DS components (`Stack`, `Text`, `Collapsible`) and has no stylesheet. `TraceLine` and its `status` and `emphasis` now read through `Text` tones: a `pending` line takes the muted text level instead of a dimmed opacity, the open chevron is the `CollapsibleIcon` `chevron-down` (it turns half a turn instead of a quarter), and a wrapped link or button no longer gets a focus ring of its own. Parts take `Stack` or `Text` props.
 - Add `z` to `Box`, a step of the stacking scale (`base`, `raised`, `chrome`, `floating`, `top`). `BoxZ` is exported from `@workspace/ui`.
 - Move `Item` (with its parts) to `@workspace/ds/item`. All remain exported from `@workspace/ui`. The styles load from `@workspace/ds/styles.css`. The `default` variant is removed (breaking) and `outline` is now the default: a row with no `variant` draws a border. The `bare` prop is removed (breaking); pass `px="0"`, `py="0"` and `bordered={false}` to drop the padding and the border. `Item` and its parts render a `Stack` and carry no custom class, so a row has no focus ring of its own; `ItemTrigger` still covers the row and a row with one takes its paint's hover fill on hover.
 - Move `Badge` to `@workspace/ds/badge`. It remains exported from `@workspace/ui`. The styles load from `@workspace/ds/styles.css`. Add `bordered` to turn the border on or off; unset follows the paint.

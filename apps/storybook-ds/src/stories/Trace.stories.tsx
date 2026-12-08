@@ -1,27 +1,25 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Button } from '@workspace/ds/button';
+import { Dialog, DialogBody, DialogContent, DialogDescription, DialogHeader, DialogHeaderContent, DialogTitle, DialogTrigger } from '@workspace/ds/dialog';
 import {
-  Button,
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogHeaderContent,
-  DialogTitle,
-  DialogTrigger,
   Drawer,
+  DrawerBody,
   DrawerCloseButton,
   DrawerContent,
   DrawerContentPopup,
   DrawerDescription,
   DrawerHeader,
+  DrawerHeaderContent,
   DrawerOverlay,
   DrawerPortal,
   DrawerTitle,
   DrawerTrigger,
   DrawerViewport,
-  Icon,
-  Spinner,
-  Stack,
+} from '@workspace/ds/drawer';
+import { Icon } from '@workspace/ds/icon';
+import { Spinner } from '@workspace/ds/spinner';
+import { Stack } from '@workspace/ds/stack';
+import {
   Trace,
   TraceCollapsible,
   TraceCollapsibleContent,
@@ -30,25 +28,22 @@ import {
   TraceIcon,
   TraceLine,
   TraceTitle,
-} from '@workspace/ui';
+} from '@workspace/ds/trace';
 import * as React from 'react';
-
-import { storyWidthDecorator } from '../story-width';
 
 /*
  * Deviations from https://ui.shadcn.com/docs/components/base/trace:
- * - Icons come from the `@workspace/ui` catalog: `circle-check`, `triangle-alert`, `loader-2`, `square`
+ * - Icons come from the `@workspace/ds` icon catalog: `circle-check`, `triangle-alert`, `loader-2`, `square`
  *   (for the pending circle), `code-2` and `external-link`.
- * - The shadcn `CodeBlock` is not in `@workspace/ui`, so collapsible details use a `pre` element.
+ * - The shadcn `CodeBlock` is not in `@workspace/ds`, so collapsible details use a `pre` element.
  * - The Sources example is omitted: it depends on the shadcn `sources` component.
  */
 
 const meta = {
-  title: 'Data Display/Trace',
+  title: 'Components/Trace',
   component: Trace,
   tags: ['autodocs'],
   parameters: { storyWidth: 'lg' },
-  decorators: [storyWidthDecorator],
 } satisfies Meta<typeof Trace>;
 
 export default meta;
@@ -307,29 +302,31 @@ export const DialogStory: Story = {
                 </DialogDescription>
               </DialogHeaderContent>
             </DialogHeader>
-            <Trace>
-              {results.map((result) => (
-                <a
-                  key={result.url}
-                  href={result.url}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <TraceLine>
-                    <TraceIcon>
-                      <Icon name="globe" />
-                    </TraceIcon>
-                    <TraceTitle>
-                      {result.title}
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    </TraceTitle>
-                    <TraceIcon>
-                      <Icon name="external-link" />
-                    </TraceIcon>
-                  </TraceLine>
-                </a>
-              ))}
-            </Trace>
+            <DialogBody>
+              <Trace>
+                {results.map((result) => (
+                  <a
+                    key={result.url}
+                    href={result.url}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <TraceLine>
+                      <TraceIcon>
+                        <Icon name="globe" />
+                      </TraceIcon>
+                      <TraceTitle>
+                        {result.title}
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </TraceTitle>
+                      <TraceIcon>
+                        <Icon name="external-link" />
+                      </TraceIcon>
+                    </TraceLine>
+                  </a>
+                ))}
+              </Trace>
+            </DialogBody>
           </DialogContent>
         </Dialog>
       </Trace>
@@ -355,17 +352,21 @@ export const DrawerStory: Story = {
         </DrawerTrigger>
         <DrawerPortal><DrawerOverlay /><DrawerViewport><DrawerContentPopup><DrawerContent>
           <DrawerHeader>
-            <DrawerTitle>Explored 4 files</DrawerTitle>
-            <DrawerDescription>
-              Files read while preparing the response.
-            </DrawerDescription>
+            <DrawerHeaderContent>
+              <DrawerTitle>Explored 4 files</DrawerTitle>
+              <DrawerDescription>
+                Files read while preparing the response.
+              </DrawerDescription>
+            </DrawerHeaderContent>
           </DrawerHeader>
-          <ul style={{ fontFamily: 'monospace', fontSize: '0.75rem' }}>
-            <li>apps/v4/lib/docs.ts</li>
-            <li>apps/v4/lib/components.ts</li>
-            <li>apps/v4/next.config.mjs</li>
-            <li>apps/v4/package.json</li>
-          </ul>
+          <DrawerBody>
+            <ul style={{ fontFamily: 'monospace', fontSize: '0.75rem' }}>
+              <li>apps/v4/lib/docs.ts</li>
+              <li>apps/v4/lib/components.ts</li>
+              <li>apps/v4/next.config.mjs</li>
+              <li>apps/v4/package.json</li>
+            </ul>
+          </DrawerBody>
         </DrawerContent><DrawerCloseButton /></DrawerContentPopup></DrawerViewport></DrawerPortal>
       </Drawer>
     </Trace>

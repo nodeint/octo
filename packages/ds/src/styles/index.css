@@ -47,7 +47,6 @@
 @import "../components/spinner/Spinner.css" layer(components);
 @import "../components/kbd/Kbd.css" layer(components);
 @import "../components/badge/Badge.css" layer(components);
-@import "../components/empty/Empty.css" layer(components);
 @import "../components/item/Item.css" layer(components);
 @import "../components/toolbar/Toolbar.css" layer(components);
 @import "../components/input-group/InputGroup.css" layer(components);
