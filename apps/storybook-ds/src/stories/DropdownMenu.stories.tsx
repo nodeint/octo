@@ -19,6 +19,7 @@ import {
   DropdownMenuTrigger,
 } from '@workspace/ds/dropdown-menu';
 import { Icon } from '@workspace/ds/icon';
+import { ListItemContent, ListItemDescription, ListItemTitle } from '@workspace/ds/list';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 import { Matrix } from '../support/matrix';
@@ -185,6 +186,40 @@ export const Icons: Story = {
         <DropdownMenuItem><Icon name="settings" />Settings</DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem variant="destructive"><Icon name="log-out" />Log out</DropdownMenuItem>
+      </DropdownMenuContent></DropdownMenuPopup>
+    </DropdownMenu>
+  ),
+};
+
+export const Descriptions: Story = {
+  parameters: {
+    ...OPEN_POPUP,
+    docs: { description: { story: '`ListItemContent` puts a title and a description in an item, between a leading and a trailing icon.' } },
+  },
+  render: (args, { viewMode }) => (
+    <DropdownMenu defaultOpen={viewMode !== 'docs'}>
+      <DropdownMenuTrigger {...args} />
+      <DropdownMenuPopup><DropdownMenuContent width="md">
+        <DropdownMenuItem>
+          <Icon name="user" />
+          <ListItemContent>
+            <ListItemTitle>Profile</ListItemTitle>
+            <ListItemDescription>Your name and photo</ListItemDescription>
+          </ListItemContent>
+          <Icon name="chevron-right" />
+        </DropdownMenuItem>
+        <DropdownMenuItem>
+          <Icon name="settings" />
+          <ListItemContent>
+            <ListItemTitle>Settings</ListItemTitle>
+            <ListItemDescription>Notifications and privacy</ListItemDescription>
+          </ListItemContent>
+          <Icon name="chevron-right" />
+        </DropdownMenuItem>
+        <DropdownMenuItem variant="destructive">
+          <Icon name="log-out" />
+          <ListItemContent><ListItemTitle>Log out</ListItemTitle></ListItemContent>
+        </DropdownMenuItem>
       </DropdownMenuContent></DropdownMenuPopup>
     </DropdownMenu>
   ),
