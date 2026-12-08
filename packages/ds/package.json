@@ -18,6 +18,7 @@
     "./accordion": "./src/components/accordion/Accordion.tsx",
     "./alert-dialog": "./src/components/alert-dialog/AlertDialog.tsx",
     "./avatar": "./src/components/avatar/Avatar.tsx",
+    "./badge": "./src/components/badge/Badge.tsx",
     "./banner": "./src/components/banner/Banner.tsx",
     "./box": "./src/components/box/Box.tsx",
     "./breadcrumb": "./src/components/breadcrumb/Breadcrumb.tsx",

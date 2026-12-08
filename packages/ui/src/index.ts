@@ -1,5 +1,4 @@
 export * from './components/data-display/attachment/Attachment';
-export * from './components/data-display/badge/Badge';
 export * from './components/data-display/item/Item';
 export * from './components/data-display/trace/Trace';
 export * from './components/form/editable-text/EditableText';
@@ -19,6 +18,8 @@ export type { AlertDialogActionProps, AlertDialogCancelProps, AlertDialogContent
 export { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogHeaderContent, AlertDialogHeaderMedia, AlertDialogOverlay, AlertDialogPortal, AlertDialogTitle, AlertDialogTrigger } from '@workspace/ds/alert-dialog';
 export type { AvatarProps, AvatarSize } from '@workspace/ds/avatar';
 export { Avatar, AvatarBadge, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from '@workspace/ds/avatar';
+export type { BadgeProps, BadgeSize, BadgeVariant } from '@workspace/ds/badge';
+export { Badge } from '@workspace/ds/badge';
 export type { BannerActionProps, BannerContentProps, BannerDescriptionProps, BannerMediaProps, BannerProps, BannerTitleProps, BannerVariant } from '@workspace/ds/banner';
 export { Banner, BannerAction, BannerContent, BannerDescription, BannerMedia, BannerTitle } from '@workspace/ds/banner';
 export type { BoxBleed, BoxBordered, BoxBorderSide, BoxBorderType, BoxBorderWidth, BoxGap, BoxPadding, BoxPaddingSide, BoxPaint, BoxProps, BoxRadius, BoxShadow } from '@workspace/ds/box';

@@ -7,13 +7,18 @@
   --chip-bg: var(--variant-bg);
   --chip-fg: var(--variant-fg);
   --chip-border: var(--action-border-width);
+
   flex-shrink: 0;
   overflow: hidden;
-  border: var(--action-border-width) solid var(--variant-border, transparent);
+  border: var(--action-border-width) solid transparent;
   outline: none;
   transition-property: color, background-color, border-color, box-shadow, transform, opacity;
   transition-duration: var(--default-transition-duration);
   transition-timing-function: var(--default-transition-timing-function);
+}
+
+.badge[data-bordered] {
+  border-color: var(--variant-border);
 }
 
 .badge:focus-visible {
@@ -47,11 +52,4 @@
 .badge svg {
   pointer-events: none;
   flex-shrink: 0;
-}
-
-/* Links step to the variant's hover paint, as a button does. */
-a.badge:hover {
-  background-color: var(--variant-bg-hover);
-  border-color: var(--variant-border-hover);
-  color: var(--variant-fg-hover);
 }

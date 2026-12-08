@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Move `Badge` to `@workspace/ds/badge`. It remains exported from `@workspace/ui`. The styles load from `@workspace/ds/styles.css`. Add `bordered` to turn the border on or off; unset follows the paint.
 - Move `Empty` (with `EmptyMedia` and its other parts) to `@workspace/ds/empty`. All remain exported from `@workspace/ui`. `Empty` now renders a `Box` and takes its props; the `variant` prop and `EmptyVariant` type are removed (breaking): use `bordered={false}` and `radius="0"` in place of `variant="plain"`, and `variant` now paints the box. The styles load from `@workspace/ds/styles.css`.
 - Move `Kbd` and `KbdGroup` to `@workspace/ds/kbd`. They remain exported from `@workspace/ui`. The styles load from `@workspace/ds/styles.css`.
 - Move `Breadcrumb` (with its parts) to `@workspace/ds/breadcrumb`. All remain exported from `@workspace/ui`. It has no stylesheet of its own.

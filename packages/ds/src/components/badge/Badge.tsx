@@ -1,18 +1,20 @@
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
-import { paintName, resolveSurfacePaint, type SurfacePaint, type SurfaceVariant } from '@workspace/ds';
 
-import { cn } from '../../../lib/utils';
+import { paintName, resolveSurfacePaint, type SurfacePaint, type SurfaceVariant } from '../../lib/paint';
+import { cn } from '../../lib/utils';
 
-type BadgeVariant = SurfaceVariant
+type BadgeVariant = SurfaceVariant;
 
 /** Control-h steps only: xs → control-xs · sm → control-sm · md → control-md · lg → control-lg. */
-type BadgeSize = 'xs' | 'sm' | 'md' | 'lg'
+type BadgeSize = 'xs' | 'sm' | 'md' | 'lg';
 
 type BadgeProps = useRender.ComponentProps<'span'> & SurfacePaint & {
   /** Default `sm` (compact status chrome). Use `md` to align with control-md rows. */
-  size?: BadgeSize
-}
+  size?: BadgeSize;
+  /** Draws the paint's border. Unset follows the paint: only `variant="outline"` draws one. */
+  bordered?: boolean;
+};
 
 function Badge({
   className,
@@ -20,10 +22,11 @@ function Badge({
   tone,
   emphasis,
   size = 'xs',
+  bordered,
   render,
   ...props
 }: BadgeProps): React.JSX.Element {
-  const paint = resolveSurfacePaint({ variant, tone, emphasis }, 'primary');
+  const paint = resolveSurfacePaint({ variant, tone, emphasis }, 'outline');
   return useRender({
     defaultTagName: 'span',
     props: mergeProps<'span'>(
@@ -38,10 +41,10 @@ function Badge({
       slot: 'badge',
       size,
       paint: paintName(paint),
-      bordered: paint.bordered || undefined,
+      bordered: (bordered ?? paint.bordered) || undefined,
     },
-    });
+  });
 }
 
 export { Badge };
-export type { BadgeProps, BadgeSize,BadgeVariant };
+export type { BadgeProps, BadgeSize, BadgeVariant };
