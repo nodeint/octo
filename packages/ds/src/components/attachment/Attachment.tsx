@@ -3,6 +3,7 @@ import * as React from 'react';
 import { cn } from '../../lib/utils';
 import { Box, type BoxProps } from '../box/Box';
 import { Button } from '../button/Button';
+import { Float } from '../float/Float';
 import {
   Item,
   ItemActions,
@@ -140,9 +141,9 @@ function AttachmentPreview({
       width="full"
       bleed={bleed ? ['x', 'top'] : undefined}
       radiusTop={bleed ? 'sm' : undefined}
+      position="relative"
+      overflow={bleed ? 'hidden' : undefined}
       style={{
-        position: 'relative',
-        overflow: bleed ? 'hidden' : undefined,
         // A bleed sizes the box by its margins, so its basis spans the row plus both insets to take the whole line.
         flexBasis: bleed ? 'calc(100% + var(--inset) * 2)' : undefined,
         ...style,
@@ -174,23 +175,12 @@ function AttachmentPreview({
 }
 
 /** A control over the preview's top end corner. */
-function AttachmentPreviewAction({ style, ...props }: React.ComponentProps<typeof Button>): React.JSX.Element {
+function AttachmentPreviewAction(props: React.ComponentProps<typeof Button>): React.JSX.Element {
+  // Above the trigger's cover, which sits at the raised step and later in the DOM.
   return (
-    <Button
-      size="xs"
-      shape="icon"
-      variant="plain"
-      style={{
-        position: 'absolute',
-        insetBlockStart: 'var(--inset)',
-        insetInlineEnd: 'var(--inset)',
-        // Above the trigger's cover, which sits at the raised step and later in the DOM.
-        zIndex: 'var(--z-chrome)',
-        ...style,
-      }}
-      data-slot="attachment-preview-action"
-      {...props}
-    />
+    <Float placement="top-end" inside offset="var(--inset)" z="chrome">
+      <Button size="xs" shape="icon" variant="plain" data-slot="attachment-preview-action" {...props} />
+    </Float>
   );
 }
 

@@ -1,0 +1,61 @@
+/*
+ * The element's center sits on the anchor point, so it is translated by half its own size.
+ * --float-tx and --float-ty are those shifts; right-to-left text flips the inline one.
+ */
+.float {
+  --float-tx: 0%;
+  --float-ty: 0%;
+
+  position: absolute;
+  translate: var(--float-tx) var(--float-ty);
+
+  &[data-float-placement^='top'] {
+    inset-block-start: var(--float-offset-y, 0px);
+    --float-ty: -50%;
+  }
+
+  &[data-float-placement^='middle'] {
+    inset-block-start: 50%;
+    --float-ty: -50%;
+  }
+
+  &[data-float-placement^='bottom'] {
+    inset-block-end: var(--float-offset-y, 0px);
+    --float-ty: 50%;
+  }
+
+  &[data-float-placement$='start'] {
+    inset-inline-start: var(--float-offset-x, 0px);
+    --float-tx: -50%;
+  }
+
+  &[data-float-placement$='center'] {
+    inset-inline-start: 50%;
+    --float-tx: -50%;
+  }
+
+  &[data-float-placement$='end'] {
+    inset-inline-end: var(--float-offset-x, 0px);
+    --float-tx: 50%;
+  }
+
+  &:dir(rtl) {
+    &[data-float-placement$='start'] {
+      --float-tx: 50%;
+    }
+
+    &[data-float-placement$='center'] {
+      --float-tx: 50%;
+    }
+
+    &[data-float-placement$='end'] {
+      --float-tx: -50%;
+    }
+  }
+
+  /* After the placement and right-to-left rules, so it wins over them. */
+  &[data-float-inside][data-float-placement][data-float-placement] {
+    --float-tx: 0%;
+    --float-ty: 0%;
+  }
+}

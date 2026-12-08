@@ -59,6 +59,7 @@
 @import "../components/slider/Slider.css" layer(components);
 @import "../components/field/Field.css" layer(components);
 @import "../components/flex/Flex.css" layer(components);
+@import "../components/float/Float.css" layer(components);
 @import "../components/grid/Grid.css" layer(components);
 @import "../components/text/Text.css" layer(components);
 @import "../components/text-highlight/TextHighlight.css" layer(components);

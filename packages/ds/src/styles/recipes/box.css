@@ -479,6 +479,94 @@
   }
 }
 
+[data-box-position] {
+  &[data-box-position='static'] {
+    position: static;
+  }
+
+  &[data-box-position='relative'] {
+    position: relative;
+  }
+
+  &[data-box-position='absolute'] {
+    position: absolute;
+  }
+
+  &[data-box-position='fixed'] {
+    position: fixed;
+  }
+
+  &[data-box-position='sticky'] {
+    position: sticky;
+  }
+}
+
+[data-box-overflow] {
+  &[data-box-overflow='visible'] {
+    overflow: visible;
+  }
+
+  &[data-box-overflow='hidden'] {
+    overflow: hidden;
+  }
+
+  &[data-box-overflow='clip'] {
+    overflow: clip;
+  }
+
+  &[data-box-overflow='auto'] {
+    overflow: auto;
+  }
+
+  &[data-box-overflow='scroll'] {
+    overflow: scroll;
+  }
+}
+
+[data-box-overflow-x] {
+  &[data-box-overflow-x='visible'] {
+    overflow-x: visible;
+  }
+
+  &[data-box-overflow-x='hidden'] {
+    overflow-x: hidden;
+  }
+
+  &[data-box-overflow-x='clip'] {
+    overflow-x: clip;
+  }
+
+  &[data-box-overflow-x='auto'] {
+    overflow-x: auto;
+  }
+
+  &[data-box-overflow-x='scroll'] {
+    overflow-x: scroll;
+  }
+}
+
+[data-box-overflow-y] {
+  &[data-box-overflow-y='visible'] {
+    overflow-y: visible;
+  }
+
+  &[data-box-overflow-y='hidden'] {
+    overflow-y: hidden;
+  }
+
+  &[data-box-overflow-y='clip'] {
+    overflow-y: clip;
+  }
+
+  &[data-box-overflow-y='auto'] {
+    overflow-y: auto;
+  }
+
+  &[data-box-overflow-y='scroll'] {
+    overflow-y: scroll;
+  }
+}
+
 [data-box-gap] {
   &[data-box-gap='0'] {
     gap: 0;

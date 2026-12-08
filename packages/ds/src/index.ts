@@ -20,6 +20,7 @@ export * from './components/dropdown-menu/DropdownMenu';
 export * from './components/empty/Empty';
 export * from './components/field/Field';
 export * from './components/flex/Flex';
+export * from './components/float/Float';
 export * from './components/grid/Grid';
 export * from './components/header/Header';
 export * from './components/icon/Icon';

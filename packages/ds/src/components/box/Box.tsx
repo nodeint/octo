@@ -29,6 +29,12 @@ type BoxGap = 0 | '0' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl'
  */
 type BoxZ = 'base' | 'raised' | 'chrome' | 'floating' | 'top';
 
+/** The CSS `position`. A positioned box anchors a `Float` and takes `z`. */
+type BoxPosition = 'static' | 'relative' | 'absolute' | 'fixed' | 'sticky';
+
+/** What a box does with content that overflows it. `clip` crops without making a scroll container. */
+type BoxOverflow = 'visible' | 'hidden' | 'clip' | 'auto' | 'scroll';
+
 type BoxPadding = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
 
 /**
@@ -89,6 +95,14 @@ type BoxBaseProps<Element extends React.ElementType = 'div'> = useRender.Compone
   shadow?: BoxShadow;
   /** The stacking step. Takes effect on a positioned box or a flex or grid item; see `BoxZ`. */
   z?: BoxZ;
+  /** The positioning scheme. `relative` makes the box the anchor of a `Float` inside it. */
+  position?: BoxPosition;
+  /** Clipping or scrolling of overflowing content on both axes. `overflowX` and `overflowY` win over it. */
+  overflow?: BoxOverflow;
+  /** Overflow on the inline axis. Wins over `overflow`. */
+  overflowX?: BoxOverflow;
+  /** Overflow on the block axis. Wins over `overflow`. */
+  overflowY?: BoxOverflow;
   /** The flex item sizing of the box inside a flex container. */
   flex?: FlexItem;
   /** The space between children. Takes effect on a flex or grid box, such as Stack and Grid. */
@@ -128,6 +142,18 @@ type BoxBaseProps<Element extends React.ElementType = 'div'> = useRender.Compone
  */
 type BoxProps<Element extends React.ElementType = 'div'> = BoxBaseProps<Element>;
 
+/** The paint name and the border edge a box draws: its own `bordered`, else the one its paint carries. */
+function resolveBoxPaint(
+  input: BoxPaint,
+  bordered: BoxBordered | undefined
+): { paint: string | undefined; edge: BoxBordered | undefined } {
+  if (input.variant === undefined && input.tone === undefined) {
+    return { paint: undefined, edge: bordered };
+  }
+  const resolved = resolveSurfacePaint(input, 'primary');
+  return { paint: paintName(resolved), edge: bordered ?? (resolved.bordered ? true : undefined) };
+}
+
 function BoxRoot({
   variant,
   tone,
@@ -146,6 +172,10 @@ function BoxRoot({
   radiusBottomEnd,
   shadow,
   z,
+  position,
+  overflow,
+  overflowX,
+  overflowY,
   flex,
   gap,
   p,
@@ -162,19 +192,10 @@ function BoxRoot({
   render,
   ...props
 }: BoxProps): React.JSX.Element {
-  const resolved = variant === undefined && tone === undefined
-    ? undefined
-    : resolveSurfacePaint({ variant, tone, emphasis }, 'primary');
-  const paint = resolved === undefined ? undefined : paintName(resolved);
-  const edge = bordered ?? (resolved?.bordered === true ? true : undefined);
+  const { paint, edge } = resolveBoxPaint({ variant, tone, emphasis }, bordered);
   return useRender({
     defaultTagName: 'div',
-    props: mergeProps<'div'>(
-      {
-        className: cn('box', className),
-      } as React.ComponentProps<'div'>,
-      props
-    ),
+    props: mergeProps<'div'>({ className: cn('box', className) } as React.ComponentProps<'div'>, props),
     state: {
       'paint': paint,
       'box-bleed': Array.isArray(bleed) ? bleed.join(' ') : bleed,
@@ -191,6 +212,10 @@ function BoxRoot({
       'box-radius-bottom-end': radiusBottomEnd,
       'box-shadow': shadow,
       'box-z': z,
+      'box-position': position,
+      'box-overflow': overflow,
+      'box-overflow-x': overflowX,
+      'box-overflow-y': overflowY,
       'flex': flex,
       'box-gap': gap,
       'box-p': p,
@@ -224,9 +249,11 @@ export type {
   BoxBorderType,
   BoxBorderWidth,
   BoxGap,
+  BoxOverflow,
   BoxPadding,
   BoxPaddingSide,
   BoxPaint,
+  BoxPosition,
   BoxProps,
   BoxRadius,
   BoxShadow,

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add `position` (`static`, `relative`, `absolute`, `fixed`, `sticky`), `overflow`, `overflowX` and `overflowY` (`visible`, `hidden`, `clip`, `auto`, `scroll`) to `Box`. `BoxPosition` and `BoxOverflow` are exported.
+- Add `Float` to `@workspace/ds/float`: anchors an element's center to an edge, corner or center of a positioned container with `placement`, `offsetX`, `offsetY` and `offset`, and `inside` to put its edge, not its center, on the anchor. It follows the writing direction.
+  `AttachmentPreviewAction` is now a `Float`; its look is unchanged.
 - Add `opacity` to `Media` (`dim` fades the frame) and a `none` step to its `radius` (square corners).
 - `Attachment` has no `orientation` (breaking). Put an `AttachmentPreview` first for a picture over the row; `bleed` reaches the top and sides. `AttachmentPreviewAction` is a control over its corner. `AttachmentOrientation` is removed.
 - Add `size` to `Item` with a new `sm` step (smaller padding, corners and media). Unset, a row takes its `ItemGroup`'s size, or `md`. `Attachment` is `sm`.

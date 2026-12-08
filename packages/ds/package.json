@@ -36,6 +36,7 @@
     "./empty": "./src/components/empty/Empty.tsx",
     "./field": "./src/components/field/Field.tsx",
     "./flex": "./src/components/flex/Flex.tsx",
+    "./float": "./src/components/float/Float.tsx",
     "./grid": "./src/components/grid/Grid.tsx",
     "./header": "./src/components/header/Header.tsx",
     "./icon": "./src/components/icon/Icon.tsx",

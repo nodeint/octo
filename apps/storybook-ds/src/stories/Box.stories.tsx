@@ -11,6 +11,8 @@ const PADDING_PROPS = ['p', 'px', 'py', 'pt', 'pb', 'ps', 'pe', 'bleed'] as cons
 const RADII = ['0', 'xs', 'sm', 'md', 'lg'] as const;
 const PADDINGS = ['sm', 'md', 'lg', 'xl', '2xl'] as const;
 const ZS = ['base', 'raised', 'chrome', 'floating', 'top'] as const;
+const POSITIONS = ['static', 'relative', 'absolute', 'fixed', 'sticky'] as const;
+const OVERFLOWS = ['visible', 'hidden', 'clip', 'auto', 'scroll'] as const;
 const GAPS = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl'] as const;
 const SIZES = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl', 'full'] as const;
 const WIDTHS = SIZES;
@@ -65,6 +67,10 @@ const meta = {
     borderType: { control: 'inline-radio', options: [undefined, 'solid', 'dashed', 'dotted'] , description: 'The border line style; applies only to `bordered`.' },
     shadow: { control: 'inline-radio', options: [undefined, 'none', 'resting', 'raised', 'floating', 'overlay'] , description: 'The elevation role.' },
     z: { control: 'inline-radio', options: [undefined, ...ZS], description: 'The stacking step. Takes effect on a positioned box or a flex or grid item.' },
+    position: { control: 'inline-radio', options: [undefined, ...POSITIONS], description: 'The positioning scheme. `relative` anchors a `Float` inside the box.' },
+    overflow: { control: 'inline-radio', options: [undefined, ...OVERFLOWS], description: 'Clipping or scrolling of overflowing content on both axes.' },
+    overflowX: { control: 'inline-radio', options: [undefined, ...OVERFLOWS], description: 'Overflow on the inline axis. Wins over `overflow`.' },
+    overflowY: { control: 'inline-radio', options: [undefined, ...OVERFLOWS], description: 'Overflow on the block axis. Wins over `overflow`.' },
     flex: {
       control: false,
       options: [undefined, 'grow', '1', '2', '3', '4'],
@@ -389,6 +395,47 @@ export const Zs: Story = {
           </div>
         </Captioned>
       ))}
+    </Stack>
+  ),
+};
+
+export const Positions: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story: 'Each box is moved 1rem by `inset` to show its scheme: `static` ignores it, `relative` shifts from its place, `absolute` leaves the flow and anchors to the frame.',
+      },
+    },
+  },
+  render: () => (
+    <Stack orientation="horizontal" gap="xl" align="start">
+      {(['static', 'relative', 'absolute'] as const).map((position) => (
+        <Captioned key={position} caption={`position="${position}"`}>
+          <Box position="relative" variant="outline" radius="md" height="sm" width="sm">
+            <Sample position={position} variant="secondary" radius="md" label={position} style={{ inset: '1rem auto auto 1rem' }} />
+          </Box>
+        </Captioned>
+      ))}
+    </Stack>
+  ),
+};
+
+export const Overflows: Story = {
+  parameters: { docs: { description: { story: 'Content taller and wider than the frame, for each `overflow` value.' } } },
+  render: () => (
+    <Stack orientation="horizontal" gap="4xl" align="start" wrap>
+      {OVERFLOWS.map((overflow) => (
+        <Captioned key={overflow} caption={`overflow="${overflow}"`}>
+          <Box overflow={overflow} variant="outline" radius="md" height="xs" width="xs">
+            <div style={{ width: '10rem', height: '10rem', background: 'var(--surface-muted, #8884)' }}>{overflow}</div>
+          </Box>
+        </Captioned>
+      ))}
+      <Captioned caption='overflowX="hidden" overflowY="auto"'>
+        <Box overflow="scroll" overflowX="hidden" overflowY="auto" variant="outline" radius="md" height="xs" width="xs">
+          <div style={{ width: '10rem', height: '10rem', background: 'var(--surface-muted, #8884)' }}>x hidden, y auto</div>
+        </Box>
+      </Captioned>
     </Stack>
   ),
 };
