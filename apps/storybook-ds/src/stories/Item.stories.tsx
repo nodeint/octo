@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from '@workspace/ds/avatar';
 import { Badge } from '@workspace/ds/badge';
-import { Banner, BannerAction, BannerContent, BannerDescription, BannerIcon, BannerTitle } from '@workspace/ds/banner';
+import { Banner, BannerAction, BannerContent, BannerDescription, BannerTitle } from '@workspace/ds/banner';
 import { Button } from '@workspace/ds/button';
 import { Checkbox } from '@workspace/ds/checkbox';
 import { Field, FieldDescription, FieldGroup, FieldLabel } from '@workspace/ds/field';
@@ -34,7 +34,6 @@ import song2 from '../assets/avatars/song-2.png';
 import song3 from '../assets/avatars/song-3.png';
 import { browserPointer } from '../support/pointer';
 
-const VARIANTS = ['outline', 'secondary'] as const;
 const INITIALS_LENGTH = 2;
 const HALF = 2;
 
@@ -350,7 +349,7 @@ export const WithTrigger: Story = {
       description: {
         story:
           '`ItemTrigger` is the row\'s primary action. It covers the row, so a click anywhere opens it; '
-          + 'the controls in the actions and the footer sit above the cover and act on their own. '
+          + 'the controls in the actions sit above the cover and act on their own. '
           + 'The play check runs only under Vitest: it finds each control under its own center.',
       },
     },
@@ -358,7 +357,7 @@ export const WithTrigger: Story = {
   render: () => <TriggerRows />,
   play: async ({ canvas, canvasElement }) => {
     if (await browserPointer() === undefined) return;
-    const controls = [canvas.getByRole('button', { name: 'Copy shadcn' }), canvas.getAllByRole('button', { name: 'Resend' })[0]];
+    const controls = canvas.getAllByRole('button', { name: /^Copy / });
     for (const control of controls) {
       const { left, top, width, height } = control.getBoundingClientRect();
       const hit = canvasElement.ownerDocument.elementFromPoint(left + width / HALF, top + height / HALF);
