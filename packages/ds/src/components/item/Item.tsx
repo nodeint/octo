@@ -63,6 +63,7 @@ function ItemGroupLabel({ size = 'md', ...props }: ItemGroupLabelProps): React.J
       data-slot="item-group-label"
       data-size={size}
       px={ITEM_BOX[size].inset}
+      pt={ITEM_BOX[size].inset}
       {...props}
     />
   );
@@ -101,6 +102,7 @@ function Item({
       role={role}
       render={render}
       className={cn('item', className)}
+      style={style}
       data-slot="item"
       data-size={size}
       {...props}
