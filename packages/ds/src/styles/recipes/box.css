@@ -457,6 +457,28 @@
   }
 }
 
+[data-box-z] {
+  &[data-box-z='base'] {
+    z-index: var(--z-base);
+  }
+
+  &[data-box-z='raised'] {
+    z-index: var(--z-raised);
+  }
+
+  &[data-box-z='chrome'] {
+    z-index: var(--z-chrome);
+  }
+
+  &[data-box-z='floating'] {
+    z-index: var(--z-floating);
+  }
+
+  &[data-box-z='top'] {
+    z-index: var(--z-top);
+  }
+}
+
 [data-box-gap] {
   &[data-box-gap='0'] {
     gap: 0;

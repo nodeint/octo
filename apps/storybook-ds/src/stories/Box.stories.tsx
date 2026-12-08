@@ -10,6 +10,7 @@ const PADDING_PROPS = ['p', 'px', 'py', 'pt', 'pb', 'ps', 'pe', 'bleed'] as cons
 
 const RADII = ['0', 'xs', 'sm', 'md', 'lg'] as const;
 const PADDINGS = ['sm', 'md', 'lg', 'xl', '2xl'] as const;
+const ZS = ['base', 'raised', 'chrome', 'floating', 'top'] as const;
 const GAPS = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl'] as const;
 const SIZES = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl', 'full'] as const;
 const WIDTHS = SIZES;
@@ -63,6 +64,7 @@ const meta = {
     borderWidth: { control: 'inline-radio', options: [undefined, '0', 'thin', 'thick'] , description: 'The border width; applies only to `bordered`.' },
     borderType: { control: 'inline-radio', options: [undefined, 'solid', 'dashed', 'dotted'] , description: 'The border line style; applies only to `bordered`.' },
     shadow: { control: 'inline-radio', options: [undefined, 'none', 'resting', 'raised', 'floating', 'overlay'] , description: 'The elevation role.' },
+    z: { control: 'inline-radio', options: [undefined, ...ZS], description: 'The stacking step. Takes effect on a positioned box or a flex or grid item.' },
     flex: {
       control: false,
       options: [undefined, 'grow', '1', '2', '3', '4'],
@@ -368,6 +370,29 @@ export const Heights: Story = {
     </Stack>
   ),
 };
+export const Zs: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          '`z` orders a box over its siblings. Each flex item overlaps the next one; it stays on top once its step is above `base`.',
+      },
+    },
+  },
+  render: () => (
+    <Stack gap="xl">
+      {ZS.map((z) => (
+        <Captioned key={z} caption={`z="${z}" over a base sibling`}>
+          <div style={{ display: 'flex' }}>
+            <Sample z={z} variant="secondary" radius="md" label={`z="${z}"`} />
+            <Sample z="base" variant="primary" radius="md" label="base" style={{ marginInlineStart: '-1.5rem' }} />
+          </div>
+        </Captioned>
+      ))}
+    </Stack>
+  ),
+};
+
 export const Gaps: Story = {
   parameters: {
     docs: {

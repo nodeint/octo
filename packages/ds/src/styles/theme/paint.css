@@ -58,6 +58,8 @@
   --variant-bg-active: var(--tone-bg-active);
   --variant-bg-disabled: transparent;
   --variant-fg: var(--tone-fg-subtle);
+  --variant-fg-hover: var(--tone-fg);
+  --variant-fg-active: var(--tone-fg);
 }
 
 /*

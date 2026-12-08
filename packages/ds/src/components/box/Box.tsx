@@ -23,6 +23,12 @@ type BoxShadow = 'none' | 'resting' | 'raised' | 'floating' | 'overlay';
 /** A step of the gap scale; `0` removes the gap. */
 type BoxGap = 0 | '0' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl';
 
+/**
+ * A step of the stacking scale (`--z-*`). It orders a box over its siblings only when the box is positioned
+ * or is a flex or grid item.
+ */
+type BoxZ = 'base' | 'raised' | 'chrome' | 'floating' | 'top';
+
 type BoxPadding = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
 
 /**
@@ -81,6 +87,8 @@ type BoxBaseProps<Element extends React.ElementType = 'div'> = useRender.Compone
   /** The background token. Also sets `--surface` for descendants. */
   /** The elevation role; `none` clears an inherited elevation. */
   shadow?: BoxShadow;
+  /** The stacking step. Takes effect on a positioned box or a flex or grid item; see `BoxZ`. */
+  z?: BoxZ;
   /** The flex item sizing of the box inside a flex container. */
   flex?: FlexItem;
   /** The space between children. Takes effect on a flex or grid box, such as Stack and Grid. */
@@ -137,6 +145,7 @@ function BoxRoot({
   radiusBottomStart,
   radiusBottomEnd,
   shadow,
+  z,
   flex,
   gap,
   p,
@@ -181,6 +190,7 @@ function BoxRoot({
       'box-radius-bottom-start': radiusBottomStart,
       'box-radius-bottom-end': radiusBottomEnd,
       'box-shadow': shadow,
+      'box-z': z,
       'flex': flex,
       'box-gap': gap,
       'box-p': p,
@@ -221,4 +231,5 @@ export type {
   BoxRadius,
   BoxShadow,
   BoxSize,
+  BoxZ,
 };
