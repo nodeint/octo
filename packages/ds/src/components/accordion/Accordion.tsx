@@ -31,7 +31,7 @@ function AccordionItem({ className, ...props }: AccordionItemProps): React.JSX.E
     <AccordionPrimitive.Item
       data-slot="accordion-item"
       className={cn('accordion-item', className)}
-      render={<Stack gap="sm" />}
+      render={<Stack gap="xs" />}
       {...props}
     />
   );
@@ -98,6 +98,7 @@ function AccordionGuide({
   bordered = 'start',
   borderWidth = 'thick',
   ps = 'md',
+  py ="sm",
   ...props
 }: AccordionGuideProps): React.JSX.Element {
   return (
@@ -107,6 +108,7 @@ function AccordionGuide({
       bordered={bordered}
       borderWidth={borderWidth}
       ps={ps}
+      py={py}
       {...props}
     />
   );

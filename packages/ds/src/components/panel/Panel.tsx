@@ -233,6 +233,7 @@ function PanelFooter({ bordered = true, filled = true, className, ...props }: Pa
       bordered={bordered ? 'top' : undefined}
       {...(filled ? FILLED_PAINT : {})}
       className={cn('panel-footer', className)}
+      gap="sm"
       {...props}
     />
   );

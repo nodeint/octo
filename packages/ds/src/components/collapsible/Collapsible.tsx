@@ -77,7 +77,8 @@ function CollapsibleGuide({
   className,
   bordered = 'start',
   borderWidth = 'thick',
-  ps = 'lg',
+  ps = 'md',
+  py = 'xs',
   ...props
 }: CollapsibleGuideProps): React.JSX.Element {
   return (
@@ -87,6 +88,7 @@ function CollapsibleGuide({
       bordered={bordered}
       borderWidth={borderWidth}
       ps={ps}
+      py={py}
       {...props}
     />
   );
