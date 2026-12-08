@@ -1,5 +1,6 @@
 export * from './components/accordion/Accordion';
 export * from './components/alert-dialog/AlertDialog';
+export * from './components/app-shell/AppShell';
 export * from './components/attachment/Attachment';
 export * from './components/avatar/Avatar';
 export * from './components/badge/Badge';
@@ -37,6 +38,7 @@ export * from './components/radio-group/RadioGroup';
 export * from './components/scroll-area/ScrollArea';
 export * from './components/select/Select';
 export * from './components/separator/Separator';
+export * from './components/sidebar/Sidebar';
 export * from './components/skeleton/Skeleton';
 export * from './components/slider/Slider';
 export * from './components/spinner/Spinner';

@@ -1,0 +1,95 @@
+/* The sidebar's own geometry: its width, the icon rail and the resize strip. Header, scroll area, rows and folding come from Panel, Item and Collapsible. */
+.sidebar {
+  flex: none;
+  width: var(--sidebar-width);
+  transition: width var(--motion-duration-fast) var(--default-transition-timing-function);
+
+  &[data-sidebar-resizing] {
+    transition: none;
+  }
+
+  &[data-sidebar-mode='hidden'] {
+    display: none;
+  }
+
+  /* Only the icons stay: the parts a sidebar hides here carry `sidebar-collapse-hide`. */
+  &[data-sidebar-mode='icon'] {
+    width: var(--sidebar-width-icon);
+
+    & .sidebar-collapse-hide {
+      display: none;
+    }
+
+    & .sidebar-item-trigger {
+      justify-content: center;
+    }
+  }
+}
+
+.sidebar-item {
+  & .sidebar-item-actions {
+    opacity: 0;
+    transition: opacity var(--motion-duration-fast) var(--default-transition-timing-function);
+  }
+
+  &:is(:hover, :focus-within) .sidebar-item-actions {
+    opacity: 1;
+  }
+}
+
+/* The trigger fills the row, and `Item` gives it no gap of its own outside a list recipe. */
+.sidebar-item-trigger {
+  width: 100%;
+  gap: var(--surface-space-sm);
+}
+
+.sidebar-item-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-sub-icon {
+  --collapsible-icon-open-rotate: 90deg;
+
+  margin-inline-start: auto;
+}
+
+.sidebar-group-trigger {
+  justify-content: space-between;
+  width: 100%;
+}
+
+/* A strip over the edge that faces the main area. Its line shows on hover, focus and drag. */
+.sidebar-rail {
+  position: absolute;
+  inset-block: 0;
+  z-index: var(--z-raised);
+  width: 0.5rem;
+  cursor: col-resize;
+  outline: none;
+  touch-action: none;
+
+  &[data-sidebar-side='left'] {
+    inset-inline-end: -0.25rem;
+  }
+
+  &[data-sidebar-side='right'] {
+    inset-inline-start: -0.25rem;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(50% - 1px);
+    width: 2px;
+    background-color: transparent;
+    transition: background-color var(--motion-duration-fast) var(--default-transition-timing-function);
+  }
+
+  &:is(:hover, :focus-visible, :active)::after {
+    background-color: var(--base-border);
+  }
+}

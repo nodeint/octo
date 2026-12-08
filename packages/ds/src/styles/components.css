@@ -11,6 +11,7 @@
  *   floating   how far a floating panel slides in from its anchor
  *   tab        the underline that marks the selected tab, and the active trigger's paint
  *   attachment the width of a vertical attachment
+ *   sidebar    the width of a sidebar that shows only icons
  *   choice control surface, switch thumb, avatar blend: paint that differs between light and dark
  * Where a part is the same size as a step of the control icon, space, or border scale, it reads that step.
  * The rest keep their own value: no step matches, or reading one would tie the part to the wrong scale.
@@ -90,6 +91,9 @@
   /* Attachment: vertical width */
   --attachment-vertical-width: var(--surface-w-xs);
   --attachment-vertical-content-width: var(--surface-w-xs); /* a theme can widen the content case */
+
+  /* Sidebar: the icon rail. The expanded width is a value the sidebar sets itself (--sidebar-width), because the user resizes it */
+  --sidebar-width-icon: 3rem;
 
   /* Field: the paint of a text field (input, textarea, select and combobox trigger); read by field-control.css */
   --field-bg: var(--base-bg);
