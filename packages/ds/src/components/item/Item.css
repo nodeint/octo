@@ -1,9 +1,9 @@
 /* The trigger's cover spans the row, so hovering the row hovers the trigger: the row steps to its paint's hover fill. */
-[data-slot='item'] {
+.item {
   position: relative;
 }
 
-[data-slot='item']:has(.item-trigger) {
+.item:has(.item-trigger) {
   transition-property: background-color;
   transition-duration: var(--motion-duration-fast);
   transition-timing-function: var(--default-transition-timing-function);
@@ -21,6 +21,29 @@
     border-color: var(--variant-border-focus, var(--state-focus-border));
     box-shadow: var(--variant-shadow-focus, var(--state-focus-shadow));
     outline: var(--focus-width) solid transparent;
+  }
+}
+
+/* The group does not clip its rows, so a focus halo can show. The first and last row round to the group's inner corner instead. */
+.item-group {
+  --item-group-inner-radius: max(0px, calc(var(--box-radius) - var(--field-border-width)));
+
+  & > .item:first-child {
+    border-start-start-radius: var(--item-group-inner-radius);
+    border-start-end-radius: var(--item-group-inner-radius);
+  }
+
+  /* A row in a group has no border to recolor, so the ring is a shadow around the row, over the group's border. */
+  & > .item:has(.item-trigger:focus-visible) {
+    z-index: var(--z-raised);
+    box-shadow:
+      0 0 0 var(--field-border-width) var(--variant-border-focus, var(--state-focus-border)),
+      0 0 0 calc(var(--field-border-width) + var(--ring-focus-width)) var(--state-focus-halo);
+  }
+
+  & > .item:last-child {
+    border-end-start-radius: var(--item-group-inner-radius);
+    border-end-end-radius: var(--item-group-inner-radius);
   }
 }
 

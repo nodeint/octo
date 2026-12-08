@@ -32,7 +32,7 @@ type ItemGroupProps = StackProps & { size?: ItemSize };
  * One bordered surface that holds its rows with no gap. The rows drop their own border and corners;
  * put an `ItemSeparator` between them. `size` sizes every row in the group.
  */
-function ItemGroup({ size = 'md', style, ...props }: ItemGroupProps): React.JSX.Element {
+function ItemGroup({ size = 'md', style, className, ...props }: ItemGroupProps): React.JSX.Element {
   return (
     <ItemGroupContext.Provider value={size}>
       <Stack
@@ -40,8 +40,8 @@ function ItemGroup({ size = 'md', style, ...props }: ItemGroupProps): React.JSX.
         gap="0"
         bordered
         radius={ITEM_BOX[size].radius}
-        // The rows' fill follows the group's rounded corners.
-        style={{ overflow: 'hidden', ...style }}
+        className={cn('item-group', className)}
+        style={style}
         data-slot="item-group"
         {...props}
       />
@@ -78,6 +78,7 @@ type ItemProps = Omit<StackProps, 'variant' | 'orientation' | 'wrap'>;
 function Item({
   render,
   style,
+  className,
   ...props
 }: ItemProps): React.JSX.Element {
   const groupSize = React.useContext(ItemGroupContext);
@@ -99,6 +100,7 @@ function Item({
       gap={box.gap}
       role={role}
       render={render}
+      className={cn('item', className)}
       data-slot="item"
       data-size={size}
       {...props}
