@@ -65,7 +65,7 @@ function Items({ guide = false }: { guide?: boolean }): React.JSX.Element {
             </AccordionHeader>
             <AccordionPanel>
               {guide
-                ? <AccordionGuide py="sm"><Text variant="description">{item.body}</Text></AccordionGuide>
+                ? <AccordionGuide><Text variant="description">{item.body}</Text></AccordionGuide>
                 : <Text variant="description">{item.body}</Text>}
             </AccordionPanel>
           </AccordionItem>
