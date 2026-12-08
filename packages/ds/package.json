@@ -49,6 +49,7 @@
     "./item": "./src/components/item/Item.tsx",
     "./kbd": "./src/components/kbd/Kbd.tsx",
     "./label": "./src/components/label/Label.tsx",
+    "./list": "./src/components/list/List.tsx",
     "./media": "./src/components/media/Media.tsx",
     "./panel": "./src/components/panel/Panel.tsx",
     "./popover": "./src/components/popover/Popover.tsx",

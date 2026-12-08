@@ -31,6 +31,7 @@ export * from './components/item/Item';
 export * from './components/kbd/Kbd';
 export * from './components/label/Label';
 export * from './components/link-button/LinkButton';
+export * from './components/list/List';
 export * from './components/media/Media';
 export * from './components/panel/Panel';
 export * from './components/popover/Popover';

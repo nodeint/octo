@@ -1,0 +1,29 @@
+/*
+ * A standalone row on the menu-item recipe (styles/recipes/menu.css). The menu items need none of this, so it
+ * selects by data-slot and leaves them as they are: a button does not stretch by itself, a menu has no
+ * keyboard ring beyond its highlight, and its disabled state is Base UI's data-disabled.
+ */
+[data-slot='list-item'] {
+  width: 100%;
+  text-align: start;
+
+  &:focus-visible {
+    box-shadow: var(--variant-shadow-focus);
+    outline: var(--focus-width) solid transparent;
+  }
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    pointer-events: none;
+    background-color: var(--variant-bg, transparent);
+    color: var(--variant-fg-muted);
+  }
+}
+
+/* The text column takes the space between the icons and shrinks so a long title can truncate. */
+[data-slot='list-item-content'] {
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  min-width: 0;
+}
