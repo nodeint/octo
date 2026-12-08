@@ -129,8 +129,8 @@ type SurfaceVariant =
 type SurfaceAxes = { tone: SurfaceTone, emphasis: SurfaceEmphasis }
 
 type SurfacePaint =
-  | { variant?: SurfaceVariant, tone?: never, emphasis?: never }
-  | ({ variant?: never } & SurfaceAxes)
+  | { variant?: SurfaceVariant, tone?: SurfaceTone, emphasis?: SurfaceEmphasis }
+  | ({ variant?: SurfaceVariant } & SurfaceAxes)
 
 const SURFACE_PRESETS: Record<SurfaceVariant, Preset<SurfaceTone, SurfaceEmphasis>> = {
   primary: { tone: 'primary', emphasis: 'solid' },

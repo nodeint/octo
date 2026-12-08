@@ -16,8 +16,8 @@ const ITEM_MEDIA_SIZE = { md: 'md' } as const satisfies Record<ItemSize, string>
 
 /** The radius, padding and gap steps of a row, one set per size. */
 const ITEM_BOX = {
-  md: { radius: 'md', px: 'md', py: 'md', gap: 'sm' },
-} as const satisfies Record<ItemSize, { radius: BoxRadius, px: BoxPadding, py: BoxPadding, gap: BoxGap }>;
+  md: { radius: 'md', inset: 'md', gap: 'sm' },
+} as const satisfies Record<ItemSize, { radius: BoxRadius, inset: BoxPadding, gap: BoxGap }>;
 
 /**
  * The size of the enclosing `ItemGroup`, or null outside one.
@@ -62,8 +62,7 @@ function ItemGroupLabel({ size = 'md', ...props }: ItemGroupLabelProps): React.J
       render={<Text variant="label-sm" />}
       data-slot="item-group-label"
       data-size={size}
-      px={ITEM_BOX[size].px}
-      pt={ITEM_BOX[size].py}
+      px={ITEM_BOX[size].inset}
       {...props}
     />
   );
@@ -96,8 +95,7 @@ function Item({
       bordered={groupSize === null ? true : undefined}
       width="full"
       radius={groupSize === null ? box.radius : '0'}
-      px={box.px}
-      py={box.py}
+      p={box.inset}
       gap={box.gap}
       role={role}
       render={render}
@@ -169,7 +167,7 @@ function ItemTrigger({ className, render, children, ...props }: ItemTriggerProps
     props: mergeProps<'button'>(
       {
         type: render === undefined ? 'button' : undefined,
-        className: cn('list-item-trigger', className),
+        className: cn('item-trigger', className),
         children: React.Children.map(children, wrapTitleText),
       },
       props
