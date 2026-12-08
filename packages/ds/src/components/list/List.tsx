@@ -2,6 +2,7 @@ import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 
 import { menuItemPaint, type MenuItemVariant } from '../../lib/menu-item';
+import { paintName } from '../../lib/paint';
 import { cn } from '../../lib/utils';
 import { Stack, type StackProps } from '../stack/Stack';
 import { Text } from '../text/Text';
@@ -16,12 +17,14 @@ function List(props: ListProps): React.JSX.Element {
 type ListItemProps = useRender.ComponentProps<'button'> & {
   /** `ghost` is a plain row; `destructive` marks one that removes something. Default `ghost`. */
   variant?: MenuItemVariant;
+  /** Marks the row for the page the user is on: it sets `aria-current="page"` and the selected paint. */
+  active?: boolean;
 };
 
 /**
  * A row you can press: an optional leading icon, a `ListItemContent`, and an optional trailing icon.
  * It renders a `<button type="button">`; pass `render` for a link or a router link.
- * It wears the `menu-item` row, so the same content sits in a `DropdownMenuItem`.
+ * It wears the `menu-item` row (plus `list-row`), so the same content sits in a `DropdownMenuItem`.
  *
  * Accessibility contract:
  * - content is phrasing content (text, an inline svg) with no interactive descendants;
@@ -29,18 +32,19 @@ type ListItemProps = useRender.ComponentProps<'button'> & {
  * - disable it with native `disabled`. `aria-disabled` only paints the disabled state and blocks the pointer;
  *   it does not stop Enter or Space from running `onClick`.
  */
-function ListItem({ variant = 'ghost', className, render, ...props }: ListItemProps): React.JSX.Element {
+function ListItem({ variant = 'ghost', active = false, className, render, ...props }: ListItemProps): React.JSX.Element {
   return useRender({
     defaultTagName: 'button',
     props: mergeProps<'button'>(
       {
-        type: render === undefined ? 'button' : undefined,
-        className: cn('menu-item', className),
+        'type': render === undefined ? 'button' : undefined,
+        'aria-current': active ? 'page' : undefined,
+        'className': cn('menu-item list-row', className),
       },
       props
     ),
     render,
-    state: { slot: 'list-item', paint: menuItemPaint(variant) },
+    state: { slot: 'list-item', paint: active ? paintName({ tone: 'base', emphasis: 'solid-subtle' }) : menuItemPaint(variant) },
   });
 }
 

@@ -1,9 +1,11 @@
 /*
  * A standalone row on the menu-item recipe (styles/recipes/menu.css). The menu items need none of this, so it
- * selects by data-slot and leaves them as they are: a button does not stretch by itself, a menu has no
+ * selects by the `list-row` class (a trigger that wraps the row, such as `CollapsibleTrigger`, sets its own data-slot)
+ * and leaves them as they are: a button does not stretch by itself, a menu has no
  * keyboard ring beyond its highlight, and its disabled state is Base UI's data-disabled.
  */
-[data-slot='list-item'] {
+/* `.list-item` is the older strip recipe, so this class is `list-row`. */
+.list-row {
   width: 100%;
   text-align: start;
 

@@ -20,6 +20,7 @@ import { Text } from '@workspace/ds/text';
 import { expect, userEvent, within } from 'storybook/test';
 
 import { openDialog } from '../support/dialog';
+import { browserPointer } from '../support/pointer';
 import { AdminSidebar } from '../support/sidebar-demo';
 
 const meta = {
@@ -129,8 +130,20 @@ export const Overlay: Story = {
   },
 };
 
-export const Chat: Story = {
-  parameters: { docs: { description: { story: 'A chat app: a search field in the header, conversations grouped by day, and actions that show on hover.' } } },
+export const RowActions: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story: 'A chat app: a search field in the header, conversations grouped by day, and `actions` that show over '
+          + 'the end of a hovered row. The hover runs only under Vitest.',
+      },
+    },
+  },
+  play: async ({ canvas }) => {
+    const pointer = await browserPointer();
+    if (pointer === undefined) return;
+    await pointer.hover(canvas.getByRole('button', { name: 'Planning the launch' }));
+  },
   render: () => (
     <SidebarProvider>
       <Frame>

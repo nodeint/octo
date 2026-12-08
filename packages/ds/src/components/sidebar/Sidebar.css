@@ -1,4 +1,4 @@
-/* The sidebar's own geometry: its width, the icon rail and the resize strip. Header, scroll area, rows and folding come from Panel, Item and Collapsible. */
+/* The sidebar's own geometry: its width, the icon rail and the resize strip. Header, scroll area, rows and folding come from Panel, List and Collapsible. */
 .sidebar {
   flex: none;
   width: var(--sidebar-width);
@@ -27,7 +27,12 @@
 }
 
 .sidebar-item {
+  /* Over the end of the row, centered on it, so any number of controls keeps its place. */
   & .sidebar-item-actions {
+    inset-block: 0;
+    inset-inline-end: var(--surface-space-sm);
+    display: flex;
+    align-items: center;
     opacity: 0;
     transition: opacity var(--motion-duration-fast) var(--default-transition-timing-function);
   }
@@ -37,17 +42,9 @@
   }
 }
 
-/* The trigger fills the row, and `Item` gives it no gap of its own outside a list recipe. */
-.sidebar-item-trigger {
-  width: 100%;
-  gap: var(--surface-space-sm);
-}
-
-.sidebar-item-label {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+/* The actions sit over the end of the row, so the row keeps room for one icon button beside its text. */
+.sidebar-item[data-sidebar-actions] .sidebar-item-trigger {
+  padding-inline-end: calc(var(--control-height-sm) + var(--surface-space-md));
 }
 
 .sidebar-sub-icon {
