@@ -55,6 +55,7 @@
     "./select": "./src/components/select/Select.tsx",
     "./separator": "./src/components/separator/Separator.tsx",
     "./skeleton": "./src/components/skeleton/Skeleton.tsx",
+    "./slider": "./src/components/slider/Slider.tsx",
     "./spinner": "./src/components/spinner/Spinner.tsx",
     "./stack": "./src/components/stack/Stack.tsx",
     "./switch": "./src/components/switch/Switch.tsx",

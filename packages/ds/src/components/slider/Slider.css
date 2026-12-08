@@ -14,6 +14,13 @@
   opacity: var(--opacity-dim);
 }
 
+/* Room for the labels, which hang below the track. */
+.slider[data-marks] {
+  padding-block-end: calc(var(--surface-space-sm) + var(--slider-mark-offset) + var(--slider-mark-tick-height) + 1lh);
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+}
+
 .slider-control {
   display: flex;
   align-items: center;
@@ -37,15 +44,16 @@
 .slider-thumb {
   width: var(--slider-thumb-size);
   height: var(--slider-thumb-size);
-  border-width: var(--field-border-width);
+  border-width: var(--slider-thumb-border-width);
   border-style: solid;
-  border-color: var(--primary-border);
+  border-color: var(--slider-thumb-border);
   outline: none;
   transition-property: color, background-color, border-color, box-shadow, transform, translate, opacity;
   transition-duration: var(--default-transition-duration);
   transition-timing-function: var(--default-transition-timing-function);
   border-radius: var(--slider-thumb-radius);
-  background-color: var(--base-bg);
+  background-color: var(--slider-thumb-bg);
+  box-shadow: var(--slider-thumb-shadow);
 }
 
 /* Focus lands on the range input nested in the thumb div, so the thumb itself is never :focus-visible. */
@@ -53,4 +61,37 @@
   border-color: var(--state-focus-border);
   box-shadow: var(--state-focus-shadow);
   outline: var(--focus-width) solid transparent;
+}
+
+.slider-marks {
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  pointer-events: none;
+}
+
+.slider-mark {
+  position: absolute;
+  top: var(--slider-mark-offset);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--surface-space-xs);
+  translate: -50% 0;
+}
+
+/* Physical offsets above are keyed to `dir`, so the centering flips with them. */
+.slider-mark[style*='right'] {
+  translate: 50% 0;
+}
+
+.slider-mark-tick {
+  width: var(--field-border-width);
+  height: var(--slider-mark-tick-height);
+  background-color: var(--base-border);
+}
+
+.slider-mark-label {
+  color: var(--variant-fg-muted);
+  white-space: nowrap;
 }

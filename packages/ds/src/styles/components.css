@@ -6,7 +6,7 @@
  *   checkbox   the box
  *   avatar     the status badge, per avatar size
  *   scrollbar  the thickness, edge inset, and thumb radius of a scrollbar
- *   slider     the thickness of the track and the thumb size
+ *   slider     the thickness of the track, the thumb size, and the marks
  *   tooltip    the padding and the arrow
  *   floating   how far a floating panel slides in from its anchor
  *   tab        the underline that marks the selected tab, and the active trigger's paint
@@ -51,6 +51,12 @@
   --slider-track-radius: var(--radius-round);
   --slider-indicator-radius: var(--radius-round);
   --slider-thumb-radius: var(--radius-round);
+  --slider-mark-offset: 0.5rem; /* gap between the track and the ticks */
+  --slider-mark-tick-height: 0.375rem;
+  --slider-thumb-border: var(--primary-border);
+  --slider-thumb-border-width: 3px;
+  --slider-thumb-bg: var(--primary-strong-fg);
+  --slider-thumb-shadow: var(--elevation-raised);
 
   /* Avatar: status badge size, and how far an avatar in a group overlaps the previous one */
   --avatar-badge-size: 0.75rem;

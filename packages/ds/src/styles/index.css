@@ -56,6 +56,7 @@
 @import "../components/checkbox/Checkbox.css" layer(components);
 @import "../components/radio-group/RadioGroup.css" layer(components);
 @import "../components/switch/Switch.css" layer(components);
+@import "../components/slider/Slider.css" layer(components);
 @import "../components/field/Field.css" layer(components);
 @import "../components/flex/Flex.css" layer(components);
 @import "../components/grid/Grid.css" layer(components);

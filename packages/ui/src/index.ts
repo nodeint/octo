@@ -1,6 +1,5 @@
 export * from './components/data-display/attachment/Attachment';
 export * from './components/form/editable-text/EditableText';
-export * from './components/form/slider/Slider';
 export * from './components/general/collapsible-toolbar/CollapsibleToolbar';
 export * from './components/layout/pane/Pane';
 export type { ColorName } from './constants';
@@ -76,6 +75,8 @@ export type { SeparatorLineStyle, SeparatorProps, SeparatorThickness } from '@wo
 export { Separator } from '@workspace/ds/separator';
 export type { SkeletonProps, SkeletonShape, SkeletonSize, SkeletonTextProps } from '@workspace/ds/skeleton';
 export { Skeleton, SkeletonText } from '@workspace/ds/skeleton';
+export type { SliderMark, SliderProps, SliderValueText } from '@workspace/ds/slider';
+export { Slider } from '@workspace/ds/slider';
 export type { SpinnerProps } from '@workspace/ds/spinner';
 export { Spinner } from '@workspace/ds/spinner';
 export type { StackAlign, StackOrientation, StackProps } from '@workspace/ds/stack';

@@ -36,6 +36,7 @@ export * from './components/scroll-area/ScrollArea';
 export * from './components/select/Select';
 export * from './components/separator/Separator';
 export * from './components/skeleton/Skeleton';
+export * from './components/slider/Slider';
 export * from './components/spinner/Spinner';
 export * from './components/stack/Stack';
 export * from './components/switch/Switch';
