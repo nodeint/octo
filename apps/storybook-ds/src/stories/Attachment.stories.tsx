@@ -7,7 +7,8 @@ import {
   AttachmentDescription,
   AttachmentGroup,
   AttachmentMedia,
-  type AttachmentOrientation,
+  AttachmentPreview,
+  AttachmentPreviewAction,
   type AttachmentState,
   AttachmentTitle,
   AttachmentTrigger,
@@ -25,6 +26,7 @@ import {
 import { Icon } from '@workspace/ds/icon';
 import { Spinner } from '@workspace/ds/spinner';
 import { Stack } from '@workspace/ds/stack';
+import { expect } from 'storybook/test';
 
 /*
  * Deviations from https://ui.shadcn.com/docs/components/base/attachment:
@@ -35,7 +37,6 @@ import { Stack } from '@workspace/ds/stack';
  */
 
 const STATES = ['idle', 'uploading', 'processing', 'error', 'done'] as const satisfies readonly AttachmentState[];
-const ORIENTATIONS = ['horizontal', 'vertical'] as const satisfies readonly AttachmentOrientation[];
 
 function swatch(from: string, to: string): string {
   const svg =
@@ -45,6 +46,8 @@ function swatch(from: string, to: string): string {
 
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 }
+
+const UPLOADING_INDEX = 1;
 
 const IMAGES = [
   { name: 'workspace.png', meta: 'PNG · 820 KB', src: swatch('#6366f1', '#22d3ee'), alt: 'Workspace' },
@@ -57,7 +60,6 @@ const meta = {
   tags: ['autodocs'],
   argTypes: {
     state: { control: 'select', options: STATES },
-    orientation: { control: 'inline-radio', options: ORIENTATIONS },
   },
   parameters: { storyWidth: 'lg' },
 } satisfies Meta<typeof Attachment>;
@@ -71,10 +73,10 @@ export const Demo: Story = {
     <Stack gap="lg">
       <AttachmentGroup>
         {IMAGES.map((image) => (
-          <Attachment key={image.name} orientation="vertical" width="xs">
-            <AttachmentMedia kind="image" size="fill" ratio="4:3">
+          <Attachment key={image.name} width="xs">
+            <AttachmentPreview bleed ratio="4:3">
               <img src={image.src} alt={image.alt} />
-            </AttachmentMedia>
+            </AttachmentPreview>
             <AttachmentContent>
               <AttachmentTitle>{image.name}</AttachmentTitle>
               <AttachmentDescription>{image.meta}</AttachmentDescription>
@@ -117,13 +119,24 @@ export const Demo: Story = {
 };
 
 export const Image: Story = {
+  // The trigger's cover must not sit over the preview action.
+  play: async ({ canvas, canvasElement }) => {
+    const HALF = 2;
+    const control = await canvas.findByRole('button', { name: 'Remove workspace.png' });
+    const { left, top, width, height } = control.getBoundingClientRect();
+    const hit = canvasElement.ownerDocument.elementFromPoint(left + width / HALF, top + height / HALF);
+    await expect(control.contains(hit)).toBe(true);
+  },
   render: () => (
     <AttachmentGroup>
-      {IMAGES.map((image) => (
-        <Attachment key={image.name} orientation="vertical">
-          <AttachmentMedia kind="image" size="fill">
+      {IMAGES.map((image, index) => (
+        <Attachment key={image.name} width="xs" state={index === UPLOADING_INDEX ? 'uploading' : undefined}>
+          <AttachmentPreview bleed={index === 0} ratio="4:3">
             <img src={image.src} alt={image.alt} />
-          </AttachmentMedia>
+            <AttachmentPreviewAction aria-label={`Remove ${image.name}`}>
+              <Icon name="x" />
+            </AttachmentPreviewAction>
+          </AttachmentPreview>
           <AttachmentContent>
             <AttachmentTitle>
               <AttachmentTrigger render={<a href={image.src} target="_blank" rel="noreferrer" />}>
@@ -132,11 +145,6 @@ export const Image: Story = {
             </AttachmentTitle>
             <AttachmentDescription>{image.meta}</AttachmentDescription>
           </AttachmentContent>
-          <AttachmentActions>
-            <AttachmentAction aria-label={`Remove ${image.name}`}>
-              <Icon name="x" />
-            </AttachmentAction>
-          </AttachmentActions>
         </Attachment>
       ))}
     </AttachmentGroup>
@@ -297,7 +305,7 @@ export const Trigger: Story = {
 };
 
 export const Playground: Story = {
-  args: { state: 'done', orientation: 'horizontal' },
+  args: { state: 'done' },
   render: (args) => (
     <Attachment {...args}>
       <AttachmentMedia>

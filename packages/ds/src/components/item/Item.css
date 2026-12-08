@@ -12,11 +12,6 @@
     background-color: var(--variant-bg-hover, var(--base-bg-hover));
   }
 
-  &:has(.item-trigger):hover {
-    background-color: var(--variant-bg-hover, var(--base-bg-hover));
-  }
-
-
   &:has(.item-trigger:focus-visible) {
     border-color: var(--variant-border-focus, var(--state-focus-border));
     box-shadow: var(--variant-shadow-focus, var(--state-focus-shadow));

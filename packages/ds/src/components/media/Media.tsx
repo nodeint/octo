@@ -7,8 +7,10 @@ type MediaVariant = SurfaceVariant
 /** What the media holds: `image` fills the step and clips its img; `default` hugs its content. */
 type MediaRatio = '1:1' | '4:3' | '3:4' | '16:9' | '9:16'
 type MediaKind = 'default' | 'image'
-/** `adaptive` rounds the frame concentrically with the Box around it; unset keeps the step's radius. */
-type MediaRadius = 'adaptive'
+/** `adaptive` rounds the frame with the Box around it; `none` squares it; unset keeps the step's radius. */
+type MediaRadius = 'adaptive' | 'none'
+/** `dim` fades the frame to the dim opacity, for a mark that is not ready; unset leaves it opaque. */
+type MediaOpacity = 'dim'
 
 type MediaProps = React.ComponentProps<'div'> & SurfacePaint & {
   /**
@@ -22,6 +24,7 @@ type MediaProps = React.ComponentProps<'div'> & SurfacePaint & {
   /** Draws the paint's border color around the frame. Off by default, whatever the variant preset says. */
   bordered?: boolean
   radius?: MediaRadius
+  opacity?: MediaOpacity
 }
 
 function Media({
@@ -31,6 +34,7 @@ function Media({
   ratio = '1:1',
   bordered = false,
   radius,
+  opacity,
   variant,
   tone,
   emphasis,
@@ -44,6 +48,7 @@ function Media({
       data-media-kind={kind}
       data-media-ratio={ratio}
       data-media-radius={radius}
+      data-media-opacity={opacity}
       tone={paint.tone}
       emphasis={paint.emphasis}
       bordered={bordered}
@@ -54,4 +59,4 @@ function Media({
 }
 
 export { Media };
-export type { MediaKind, MediaProps, MediaRadius, MediaRatio, MediaSize, MediaVariant };
+export type { MediaKind, MediaOpacity, MediaProps, MediaRadius, MediaRatio, MediaSize, MediaVariant };

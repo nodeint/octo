@@ -62,6 +62,16 @@
   --media-radius: max(var(--surface-radius-xs), calc(var(--box-radius, var(--surface-radius-md)) - var(--inset, 0px)));
 }
 
+/* data-media-radius='none' squares the frame. */
+.media[data-media-radius='none'] {
+  --media-radius: 0px;
+}
+
+/* data-media-opacity='dim' fades the frame. */
+.media[data-media-opacity='dim'] {
+  opacity: var(--opacity-dim);
+}
+
 /*
  * A media tile is a Box: the Box paints it (data-paint) and draws its border (bordered). Only a component that
  * sets --media-background or --media-fg on its own root overrides the paint, by the rule after this one.

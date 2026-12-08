@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add `opacity` to `Media` (`dim` fades the frame) and a `none` step to its `radius` (square corners).
+- `Attachment` has no `orientation` (breaking). Put an `AttachmentPreview` first for a picture over the row; `bleed` reaches the top and sides. `AttachmentPreviewAction` is a control over its corner. `AttachmentOrientation` is removed.
 - Add `size` to `Item` with a new `sm` step (smaller padding, corners and media). Unset, a row takes its `ItemGroup`'s size, or `md`. `Attachment` is `sm`.
 - Move `Attachment` (with its parts) to `@workspace/ds/attachment`. All remain exported from `@workspace/ui`. It is an `Item` painted by its `state` and carries no stylesheet or custom class, so `Attachment` and its parts take `Item` and `Stack` props. The `size` prop and `AttachmentSize` type are removed (breaking): size the mark through `AttachmentMedia`. Add `AttachmentMedia`. `AttachmentAction` now defaults to the base tone with ghost emphasis (was the `subtle` variant). An attachment is `sm` wide by default (pass `width` to change it); `AttachmentGroup` is a wrapping `Stack`.
 - Move `Slider` to `@workspace/ds/slider`. It remains exported from `@workspace/ui`. The styles load from `@workspace/ds/styles.css`. Add `marks`: ticks under the track, each with an optional label. They are decorative and do not snap the thumb.
