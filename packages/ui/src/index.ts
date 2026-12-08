@@ -1,4 +1,3 @@
-export * from './components/data-display/attachment/Attachment';
 export * from './components/form/editable-text/EditableText';
 export * from './components/general/collapsible-toolbar/CollapsibleToolbar';
 export * from './components/layout/pane/Pane';
@@ -13,6 +12,8 @@ export type { MenuItemVariant } from '@workspace/ds';
 export type { ToggleEmphasis, ToggleVariant } from '@workspace/ds';
 export type { AlertDialogActionProps, AlertDialogCancelProps, AlertDialogContentProps, AlertDialogSize } from '@workspace/ds/alert-dialog';
 export { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogHeaderContent, AlertDialogHeaderMedia, AlertDialogOverlay, AlertDialogPortal, AlertDialogTitle, AlertDialogTrigger } from '@workspace/ds/alert-dialog';
+export type { AttachmentOrientation, AttachmentProps, AttachmentState } from '@workspace/ds/attachment';
+export { Attachment, AttachmentAction, AttachmentActions, AttachmentContent, AttachmentDescription, AttachmentGroup, AttachmentMedia, AttachmentTitle, AttachmentTrigger } from '@workspace/ds/attachment';
 export type { AvatarProps, AvatarSize } from '@workspace/ds/avatar';
 export { Avatar, AvatarBadge, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from '@workspace/ds/avatar';
 export type { BadgeProps, BadgeSize, BadgeVariant } from '@workspace/ds/badge';

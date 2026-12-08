@@ -9,13 +9,14 @@ import { Separator } from '../separator/Separator';
 import { Stack, type StackProps } from '../stack/Stack';
 import { Text } from '../text/Text';
 
-type ItemSize = 'md'
+type ItemSize = 'sm' | 'md'
 
 /** The media step an item hands to its media: the row size picks one step of the media scale. */
-const ITEM_MEDIA_SIZE = { md: 'md' } as const satisfies Record<ItemSize, string>;
+const ITEM_MEDIA_SIZE = { sm: 'md', md: 'md' } as const satisfies Record<ItemSize, string>;
 
 /** The radius, padding and gap steps of a row, one set per size. */
 const ITEM_BOX = {
+  sm: { radius: 'sm', inset: 'sm', gap: 'sm' },
   md: { radius: 'md', inset: 'md', gap: 'sm' },
 } as const satisfies Record<ItemSize, { radius: BoxRadius, inset: BoxPadding, gap: BoxGap }>;
 
@@ -25,6 +26,9 @@ const ITEM_BOX = {
  * It takes the group's size and has no border or corners.
  */
 const ItemGroupContext = React.createContext<ItemSize | null>(null);
+
+/** The size of the enclosing `Item`, so its media takes the matching step. */
+const ItemSizeContext = React.createContext<ItemSize | null>(null);
 
 type ItemGroupProps = StackProps & { size?: ItemSize };
 
@@ -73,21 +77,26 @@ function ItemSeparator({ ...props }: React.ComponentProps<typeof Separator>): Re
   return <Separator data-slot="item-separator" orientation="horizontal" {...props} />;
 }
 
-type ItemProps = Omit<StackProps, 'variant' | 'orientation' | 'wrap'>;
+type ItemProps = Omit<StackProps, 'variant' | 'orientation' | 'wrap'> & {
+  /** The row size. Unset, the row takes its enclosing `ItemGroup`'s size, or `md`. */
+  size?: ItemSize;
+};
 
-/** An `Item` is a horizontal, wrapping `Stack`. It is `md` unless an enclosing `ItemGroup` sizes it. */
+/** An `Item` is a horizontal, wrapping `Stack`. It is `md` unless given a `size` or sized by its `ItemGroup`. */
 function Item({
+  size: sizeProp,
   render,
   style,
   className,
   ...props
 }: ItemProps): React.JSX.Element {
   const groupSize = React.useContext(ItemGroupContext);
-  const size = groupSize ?? 'md';
+  const size = sizeProp ?? groupSize ?? 'md';
   // A rendered element (a button, a link) keeps its own role.
   const role = groupSize !== null && render === undefined ? 'listitem' : undefined;
   const box = ITEM_BOX[size];
   return (
+    <ItemSizeContext.Provider value={size}>
     <Stack
       orientation="horizontal"
       align="center"
@@ -107,12 +116,15 @@ function Item({
       data-size={size}
       {...props}
     />
+    </ItemSizeContext.Provider>
   );
 }
 
 /** The row's mark. It takes the media step of the row's size unless given a `size`. */
 function ItemMedia({ size, radius = 'adaptive', variant = 'secondary', ...props }: MediaProps): React.JSX.Element {
-  const rowSize = React.useContext(ItemGroupContext) ?? 'md';
+  const itemSize = React.useContext(ItemSizeContext);
+  const groupSize = React.useContext(ItemGroupContext);
+  const rowSize = itemSize ?? groupSize ?? 'md';
   return (
     <Media
       size={size ?? ITEM_MEDIA_SIZE[rowSize]}

@@ -1,5 +1,6 @@
 export * from './components/accordion/Accordion';
 export * from './components/alert-dialog/AlertDialog';
+export * from './components/attachment/Attachment';
 export * from './components/avatar/Avatar';
 export * from './components/badge/Badge';
 export * from './components/banner/Banner';

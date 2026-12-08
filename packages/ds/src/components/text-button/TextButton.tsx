@@ -1,6 +1,6 @@
 import { Button as ButtonPrimitive } from '@base-ui/react/button';
 
-import { paintName, type SurfaceTone } from '../../lib/paint';
+import { paintName, type ActionEmphasis, type ActionTone, type SurfaceTone } from '../../lib/paint';
 import { cn } from '../../lib/utils';
 import type { ButtonSize } from '../button/Button';
 import type { FlexJustify } from '../flex/Flex';
@@ -20,20 +20,12 @@ const TEXT_BUTTON_PRESETS: Record<TextButtonVariant, { tone: SurfaceTone, emphas
   warning: { tone: 'warning', emphasis: 'ghost' },
 };
 
-type TextButtonPaint =
-  | {
-    /** A preset name, as on `Button`. Default `default`. */
-    variant?: TextButtonVariant;
-    tone?: never;
-    emphasis?: never;
-  }
-  | {
-    variant?: never;
-    /** The paint tone. Default `primary`. */
-    tone?: SurfaceTone;
-    /** `ghost` keeps the full text color; `ghost-subtle` rests subtle. Default `ghost`. */
-    emphasis?: TextButtonEmphasis;
-  };
+type TextButtonPaint = {
+  /** A preset name, as on `Button`. Default `default`. */
+  variant?: TextButtonVariant;
+  tone?: ActionTone;
+  emphasis?: ActionEmphasis;
+};
 
 type TextButtonProps = ButtonPrimitive.Props & TextButtonPaint & {
   /** When the text is underlined. Default `none`. */
