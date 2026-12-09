@@ -5,13 +5,13 @@ import { CollapsibleTrigger } from '@workspace/ds/collapsible';
 import { Flex } from '@workspace/ds/flex';
 import { Icon } from '@workspace/ds/icon';
 import { Input } from '@workspace/ds/input';
-import { ListItemAddon } from '@workspace/ds/list';
 import {
   Sidebar,
   SidebarContent,
   SidebarGroup,
   SidebarHeader,
   SidebarMenu,
+  SidebarMenuAddon,
   SidebarMenuBranch,
   SidebarMenuChevron,
   SidebarMenuGroup,
@@ -164,9 +164,9 @@ export const RowActions: Story = {
                 <SidebarMenuItem selected>
                   <SidebarMenuRow>
                     <SidebarMenuTrigger>Planning the launch</SidebarMenuTrigger>
-                    <ListItemAddon>
+                    <SidebarMenuAddon>
                       <Button variant="ghost" size="sm" shape="icon" aria-label="More"><Icon name="more-horizontal" /></Button>
-                    </ListItemAddon>
+                    </SidebarMenuAddon>
                   </SidebarMenuRow>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
@@ -221,7 +221,7 @@ function File({ name, selected, badge }: FileProps): React.JSX.Element {
         <SidebarMenuIcon name="file" />
         <SidebarMenuTrigger>{name}</SidebarMenuTrigger>
         {badge !== undefined && (
-          <ListItemAddon className="sidebar-collapse-hide"><Badge>{badge}</Badge></ListItemAddon>
+          <SidebarMenuAddon><Badge>{badge}</Badge></SidebarMenuAddon>
         )}
       </SidebarMenuRow>
     </SidebarMenuItem>

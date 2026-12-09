@@ -6,7 +6,7 @@
   layout can hold it. `side` puts it left or right. `SidebarProvider` holds one sidebar's `mode` (`expanded`, `icon`,
   `hidden`) and width, controlled or not, and stores nothing. Parts: `SidebarHeader`, `SidebarContent`,
   `SidebarFooter`, `SidebarGroup`, `SidebarMenu` and its row parts `SidebarMenuItem`, `SidebarMenuBranch`, `SidebarMenuRow`,
-  `SidebarMenuIcon`, `SidebarMenuTrigger`, `SidebarMenuChevron` and `SidebarMenuGroup`, each a thin wrapper of the `Tree` part of
+  `SidebarMenuIcon`, `SidebarMenuTrigger`, `SidebarMenuAddon`, `SidebarMenuChevron` and `SidebarMenuGroup`, each a thin wrapper of the `Tree` part of
   the same name (nested to any depth),
   `SidebarSeparator`, `SidebarTrigger` and `SidebarRail` (resizes by drag or keyboard). `overlay` shows it in a
   `Drawer`; the app decides when. Add `useSidebar` and the `--sidebar-width-icon` token.

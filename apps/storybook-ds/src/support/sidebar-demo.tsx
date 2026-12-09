@@ -1,7 +1,6 @@
 import { Badge } from '@workspace/ds/badge';
 import { CollapsibleTrigger } from '@workspace/ds/collapsible';
 import { Icon } from '@workspace/ds/icon';
-import { ListItemAddon } from '@workspace/ds/list';
 import type { SidebarProps } from '@workspace/ds/sidebar';
 import {
   Sidebar,
@@ -13,6 +12,7 @@ import {
   SidebarHeaderMedia,
   SidebarHeaderTitle,
   SidebarMenu,
+  SidebarMenuAddon,
   SidebarMenuBranch,
   SidebarMenuChevron,
   SidebarMenuGroup,
@@ -45,7 +45,7 @@ function NavItem({ href, icon, selected, badge, tooltip, children }: NavItemProp
         >
           {children}
         </SidebarMenuTrigger>
-        {badge !== undefined && <ListItemAddon className="sidebar-collapse-hide"><Badge>{badge}</Badge></ListItemAddon>}
+        {badge !== undefined && <SidebarMenuAddon><Badge>{badge}</Badge></SidebarMenuAddon>}
       </SidebarMenuRow>
     </SidebarMenuItem>
   );
@@ -84,7 +84,7 @@ export function AdminSidebar(props: SidebarProps): React.JSX.Element {
           </SidebarMenu>
         </SidebarGroup>
       </SidebarContent>
-      <SidebarFooter>
+      <SidebarFooter bordered>
         <SidebarMenu aria-label="Account" width="full">
           <NavItem icon="user" tooltip="Account">Ada Lovelace</NavItem>
         </SidebarMenu>

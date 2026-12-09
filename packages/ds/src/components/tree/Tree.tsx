@@ -9,6 +9,7 @@ import { CollapsibleIcon, type CollapsibleIconProps } from '../collapsible/Colla
 import { Icon, type IconProps } from '../icon/Icon';
 import {
   ListItem,
+  ListItemAddon,
   ListItemContent,
   type ListItemProps,
   ListItemTitle,
@@ -211,7 +212,7 @@ type TreeRowProps = Omit<ListItemProps, 'active' | 'variant' | 'render'>;
 
 /**
  * The row of an item: a `ListItem` that takes the selected paint from its `TreeItem` or `TreeBranch`. Put a
- * `TreeItemIcon`, a `TreeTrigger`, a `TreeChevron` and trailing `ListItemAddon`s in it.
+ * `TreeItemIcon`, a `TreeTrigger`, a `TreeChevron` and trailing `TreeItemAddon`s in it.
  */
 function TreeRow({ className, ...props }: TreeRowProps): React.JSX.Element {
   const { selected } = React.useContext(TreeItemContext);
@@ -273,6 +274,16 @@ function TreeItemIcon({ className, ...props }: IconProps): React.JSX.Element {
   return <Icon ref={ref} aria-hidden data-slot="tree-item-icon" className={cn('tree-item-icon', className)} {...props} />;
 }
 
+type TreeItemAddonProps = React.ComponentProps<typeof ListItemAddon>;
+
+/**
+ * A trailing element of a row, such as a badge or a button: a `ListItemAddon`. Put it after the `TreeTrigger`, so it
+ * stays pressable above the trigger's cover.
+ */
+function TreeItemAddon(props: TreeItemAddonProps): React.JSX.Element {
+  return <ListItemAddon {...props} />;
+}
+
 /**
  * The chevron at the end of a branch row: a `CollapsibleIcon` (`chevron-right`) with no wrapper, which points down
  * while the branch is open. It sits under the row's trigger, so a press on it reaches the trigger.
@@ -306,5 +317,13 @@ function TreeGroup({ className, children, ...props }: TreeGroupProps): React.JSX
   );
 }
 
-export { Tree, TreeBranch, TreeChevron, TreeGroup, TreeItem, TreeItemIcon, TreeRow, TreeTrigger };
-export type { TreeBranchProps, TreeGroupProps, TreeItemProps, TreeProps, TreeRowProps, TreeTriggerProps };
+export { Tree, TreeBranch, TreeChevron, TreeGroup, TreeItem, TreeItemAddon, TreeItemIcon, TreeRow, TreeTrigger };
+export type {
+  TreeBranchProps,
+  TreeGroupProps,
+  TreeItemAddonProps,
+  TreeItemProps,
+  TreeProps,
+  TreeRowProps,
+  TreeTriggerProps,
+};

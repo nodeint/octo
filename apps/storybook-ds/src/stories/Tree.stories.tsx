@@ -2,13 +2,13 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Badge } from '@workspace/ds/badge';
 import { Box } from '@workspace/ds/box';
 import { CollapsibleTrigger } from '@workspace/ds/collapsible';
-import { ListItemAddon } from '@workspace/ds/list';
 import {
   Tree,
   TreeBranch,
   TreeChevron,
   TreeGroup,
   TreeItem,
+  TreeItemAddon,
   TreeItemIcon,
   type TreeProps,
   TreeRow,
@@ -84,7 +84,7 @@ function File({ name, selected, badge, icon = 'file' }: FileProps): React.JSX.El
       <TreeRow>
         {icon !== false && <TreeItemIcon name={icon} />}
         <TreeTrigger>{name}</TreeTrigger>
-        {badge !== undefined && <ListItemAddon><Badge>{badge}</Badge></ListItemAddon>}
+        {badge !== undefined && <TreeItemAddon><Badge>{badge}</Badge></TreeItemAddon>}
       </TreeRow>
     </TreeItem>
   );

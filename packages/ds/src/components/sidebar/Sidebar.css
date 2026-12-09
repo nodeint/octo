@@ -1,10 +1,19 @@
 /*
  * The sidebar's own geometry: its width, the icon rail and the resize strip. Header, scroll area, rows and folding come
  * from Panel, List and Collapsible.
- * --sidebar-motion  the timing of every part of the fold: the width, the labels that fade and the icon that settles.
+ *
+ * The rail hides parts of the sidebar, and a part names how in one class; the mode sets only where it ends up:
+ * .sidebar-fade  fades out and leaves the tab order and the accessibility tree.
+ * .sidebar-fold  does the same and also folds its height to 0, so the rows below leave no gap. Its open height is
+ *                --sidebar-fold-size: the part sets it, since an `auto` size does not animate.
+ * A hidden part stays in the layout, so nothing reflows while the width moves.
+ *
+ * --sidebar-duration  how long the whole fold takes: the width, the fades and the icon that settles.
+ * --sidebar-motion    the duration with the easing, for a `transition`.
  */
 .sidebar {
-  --sidebar-motion: var(--motion-duration-fast) var(--default-transition-timing-function);
+  --sidebar-duration: var(--motion-duration-slow);
+  --sidebar-motion: var(--sidebar-duration) var(--default-transition-timing-function);
 
   flex: none;
   width: var(--sidebar-width);
@@ -23,19 +32,44 @@
     overflow-x: clip;
   }
 
+  /* What holds a hidden part must shrink with the rail instead of wrapping it onto a new line or holding its width. */
+  & .sidebar-header {
+    flex-wrap: nowrap;
+  }
+
+  & :is(.sidebar-header, .sidebar-footer, .sidebar-row) > * {
+    min-width: 0;
+  }
+
   /*
-   * A part the rail hides stays in the layout and fades out with the width, so nothing reflows while the sidebar moves.
-   * It leaves the accessibility tree and the tab order when the fade ends (`visibility` waits for the duration).
+   * The one transition of every hidden part. `visibility` runs the whole duration: it stays visible until the end when
+   * the part hides, and shows at once when it returns. `height` is the panel's own, so a branch opens at its pace.
    */
-  & .sidebar-collapse-hide {
+  & :is(.sidebar-fade, .sidebar-fold) {
     white-space: nowrap;
     transition:
       opacity var(--sidebar-motion),
-      visibility 0s;
+      visibility var(--sidebar-duration),
+      max-height var(--sidebar-motion),
+      padding-block var(--sidebar-motion),
+      height var(--motion-duration-slow) var(--ease-standard);
+  }
+
+  & .sidebar-fold {
+    overflow: clip;
+    max-height: var(--sidebar-fold-size, none);
+  }
+
+  & .sidebar-group-label {
+    --sidebar-fold-size: 1.5em;
+  }
+
+  & .sidebar-group-trigger {
+    --sidebar-fold-size: var(--action-height);
   }
 
   /* A row keeps its layout and only its icon moves: the label is cut by the row, which the narrowing width shrinks. */
-  & .tree-row {
+  & .sidebar-row {
     overflow: clip;
     transition:
       color var(--default-transition-duration) var(--default-transition-timing-function),
@@ -45,69 +79,23 @@
       padding-inline-start var(--sidebar-motion);
   }
 
-  /*
-   * The hidden parts stay in the layout, so what holds them must be free to shrink with the rail: a header that wraps
-   * its content onto a new line, or a footer whose menu will not go narrower than its label, would jump.
-   */
-  & .sidebar-header {
-    flex-wrap: nowrap;
-  }
-
-  & .sidebar-header > .header-content {
-    min-width: 0;
-  }
-
-  & .sidebar-header > *,
-  & .sidebar-footer > *,
-  & .tree-trigger {
-    min-width: 0;
-  }
-
-  /* A label above its rows takes no height once hidden, so the rows below do not leave a gap in the rail. */
-  & .sidebar-collapse-hide:is(.sidebar-group-label, .list-item) {
-    interpolate-size: allow-keywords;
-    overflow: clip;
-    transition:
-      opacity var(--sidebar-motion),
-      block-size var(--sidebar-motion),
-      padding-block var(--sidebar-motion),
-      visibility 0s;
-  }
-
-  /* Only the icons stay: the parts a sidebar hides here carry `sidebar-collapse-hide`. */
+  /* Only the icons stay. */
   &[data-sidebar-mode='icon'] {
     width: var(--sidebar-width-icon);
 
-    & .sidebar-collapse-hide {
+    & :is(.sidebar-fade, .sidebar-fold) {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition:
-        opacity var(--sidebar-motion),
-        visibility 0s linear var(--motion-duration-fast);
     }
 
-    /* The children of an open branch fold up with the rail, so their rows leave no gap. The branch keeps its own state. */
-    & .tree-group.sidebar-collapse-hide {
-      height: 0;
-      transition:
-        height var(--sidebar-motion),
-        opacity var(--sidebar-motion),
-        visibility 0s linear var(--motion-duration-fast);
-    }
-
-    & .sidebar-collapse-hide:is(.sidebar-group-label, .list-item) {
-      block-size: 0;
+    & .sidebar-fold {
+      max-height: 0;
       padding-block: 0;
-      transition:
-        opacity var(--sidebar-motion),
-        block-size var(--sidebar-motion),
-        padding-block var(--sidebar-motion),
-        visibility 0s linear var(--motion-duration-fast);
     }
 
     /* The icon is one control wide on both sides: its start inset is what centers it in the rail. */
-    & .tree-row {
+    & .sidebar-row {
       padding-inline-start: calc((var(--action-height) - var(--action-icon)) / 2 - var(--action-border-width));
     }
   }

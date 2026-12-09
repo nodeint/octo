@@ -52,7 +52,10 @@ function measureArrowPadding(popup: HTMLElement | null): number | undefined {
   return Math.ceil((Number.isFinite(radius) ? radius : 0) + overhang);
 }
 
-/** The tooltip surface in a portal, placed against the trigger, or against `anchor` when it is not the element to point at. Compose a `TooltipContent` inside it. */
+/**
+ * The tooltip surface in a portal, placed against the trigger, or against `anchor` when that is not the element to
+ * point at. Compose a `TooltipContent` inside it.
+ */
 function TooltipPopup({
   className,
   side = 'top',
