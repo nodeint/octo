@@ -18,6 +18,12 @@
   flex-grow: 1;
 }
 
+/* `fill` takes the free space like `1` and may also shrink below its content, so text inside it can truncate. */
+[data-flex='fill'] {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
 [data-flex='1'] {
   flex: 1 1 0%;
 }

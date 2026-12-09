@@ -86,7 +86,6 @@ function DrawerContentPopup({ className, ...props }: DrawerPrimitive.Popup.Props
   return (
     <DrawerPrimitive.Popup
       data-slot="drawer-content-popup"
-      data-list-item-type="header"
       data-side={side}
       className={cn('modal-side drawer-popup', className)}
       {...props}

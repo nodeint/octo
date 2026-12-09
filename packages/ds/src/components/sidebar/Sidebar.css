@@ -19,6 +19,12 @@
     & .sidebar-collapse-hide {
       display: none;
     }
+  }
+}
+
+/* The chevron of a folding row points right when closed and down when open; it sits at the end of the row. */
+.sidebar-sub-icon {
+  --collapsible-icon-open-rotate: 90deg;
 }
 
 /* A strip over the edge that faces the main area. Its line shows on hover, focus and drag. */
@@ -52,5 +58,4 @@
   &:is(:hover, :focus-visible, :active)::after {
     background-color: var(--base-border);
   }
-}
 }

@@ -39,7 +39,6 @@ A stylesheet is a recipe when all of these hold:
    `[data-field-size]` in `field-control.css`, and `[data-group-size]` in `group.css` declare component tokens
    (`--action-*`, `--field-*`, `--group-*`) from the control and radius scales (`--control-*`, `--radius-*`).
    `[data-panel-size]` in `panel.css` declares `--panel-inset` and `--panel-gap` from the `--surface-space-*` scale.
-   `[data-list-item-size]` and `[data-list-item-type]` in `list.css` declare `--row-*` tokens from the control, space and role scales.
    `octo/token-tier` skips custom properties declared in a recipe.
    `group.css` opts in by the `group` class, but it only hands `--group-*` tokens to the actions and fields inside a group.
 4. Owns its own parts only. It may lay out the parts it owns (`.menu-content` stacks `.menu-item`s).
@@ -72,18 +71,6 @@ Read direction:
 A part sets `--media-size` (or `--media-width` and `--media-height`), `--media-radius`, `--media-background`,
 `--media-fg` and `--media-icon-size` on its own root, and an image part adds `data-media-fit="image"`.
 
-`list.css` is the `list` skin: the strip of media, content and actions that item and attachment share, and the
-title and description text that empty and popover also add (`list-item-title`, `list-item-description`).
-`data-list-item-type` on the element that wraps the title and description picks their text roles
-(`content`, `header`, `compact`), and `data-list-item-size` (`xs`, `sm`, `md`) picks the padding and gaps.
-`list` holds rows in a column (`data-orientation="vertical"`, item group) or a scrolling strip
-(`data-orientation="horizontal"`, attachment group); set the orientation always, and the gap follows the size of
-the rows it holds; `--row-lead-gap` is the gap after a leading icon in a grid row.
-The row reads its color from `data-paint` (`--variant-*`), and `data-list-item-invalid` paints the invalid pair.
-Dialog, alert dialog and drawer set the type on their content.
-A component sets the input tokens listed in the file header on its own root, and a state color goes in
-`--row-description-color`. It never re-declares what a type sets and never overrides a `row` property.
-
 `header.css` is the `header` skin: the strip of media, content and actions at the top of a card or section, and its
 title and description type. The parts are `header`, `header-media`, `header-content`, `header-actions`,
 `header-title` and `header-description`. The gap between parts is `--header-gap` (default `--surface-space-md`) and the gap
@@ -94,8 +81,7 @@ takes the first line.
 `data-header-size` picks the type: `sm` is compact (label title, 3-line description) and `lg` is large (title-md,
 body-lg description, 2 lines); without it the header is `md` (title-sm, 2 lines). Every `.header` declares its own
 type, so a nested header never inherits an outer one.
-The recipe has its own text roles because card and section never use the `--row-*` size system; it reads only
-`--role-*` tokens, and `list.css` is the reference its values match.
+It reads only `--role-*` tokens.
 The panel-header band stays in `panel.css`.
 
 `link.css` styles `[data-link]`: `data-link` is `none`, `hover` or `always` for the underline, and a bare `data-link`

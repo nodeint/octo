@@ -25,3 +25,22 @@
   letter-spacing: var(--role-body-tracking);
 }
 
+
+.popover-title {
+  font-size: var(--role-label-size);
+  line-height: var(--role-label-leading);
+  letter-spacing: var(--role-label-tracking);
+  font-weight: var(--role-label-weight);
+}
+
+.popover-description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  font-size: var(--role-description-size);
+  line-height: var(--role-description-leading);
+  letter-spacing: var(--role-description-tracking);
+  font-weight: var(--role-description-weight);
+  color: var(--variant-fg-subtle);
+}

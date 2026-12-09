@@ -311,8 +311,8 @@ function SidebarGroup({
     return (
       <Collapsible defaultOpen={defaultOpen}>
         <CollapsibleTrigger
-          render={<ListItemButton variant="ghost" />}
-          className="sidebar-group-trigger sidebar-collapse-hide"
+          render={<ListItemButton variant="ghost" justify="space-between" />}
+          className="sidebar-collapse-hide"
         >
           {label}
           <CollapsibleIcon />
@@ -399,7 +399,7 @@ function SidebarItem({
       aria-current={undefined}
       {...props}
     >
-      {icon !== undefined && <Icon name={icon} aria-hidden />}
+      {icon !== undefined && <ListItemAddon><Icon name={icon} aria-hidden /></ListItemAddon>}
       <ListItemContent>
         <ListItemTitle>
           {isIconOnly && tooltipLabel !== undefined
@@ -414,9 +414,9 @@ function SidebarItem({
             : trigger}
         </ListItemTitle>
       </ListItemContent>
-      {badge !== undefined && <ListItemAddon position="end" className="sidebar-collapse-hide">{badge}</ListItemAddon>}
+      {badge !== undefined && <ListItemAddon className="sidebar-collapse-hide">{badge}</ListItemAddon>}
       {actions !== undefined && (
-        <ListItemAddon position="end" className="sidebar-collapse-hide">{actions}</ListItemAddon>
+        <ListItemAddon className="sidebar-collapse-hide">{actions}</ListItemAddon>
       )}
     </ListItem>
   );
@@ -438,7 +438,7 @@ function SidebarSub({ label, icon, children, className, ...props }: SidebarSubPr
       <CollapsibleTrigger render={<ListItemButton className="sidebar-item-trigger" />}>
         {icon !== undefined && <Icon name={icon} aria-hidden />}
         <ListItemContent className="sidebar-collapse-hide"><ListItemTitle>{label}</ListItemTitle></ListItemContent>
-        <CollapsibleIcon name="chevron-right" />
+        <CollapsibleIcon name="chevron-right" className="sidebar-sub-icon" />
       </CollapsibleTrigger>
       <CollapsiblePanel className="sidebar-collapse-hide">
         <CollapsibleGuide>

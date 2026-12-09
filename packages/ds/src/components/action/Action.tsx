@@ -5,7 +5,7 @@ import { type ActionPaint, resolveActionPaint } from '../../lib/action';
 import { toBoxState } from '../../lib/box-state';
 import { paintName } from '../../lib/paint';
 import { cn } from '../../lib/utils';
-import type { BoxBordered, BoxPaddingProps, BoxRadius, BoxStyleProps } from '../../types';
+import type { BoxBordered, BoxPaddingProps, BoxRadius, BoxSize, BoxStyleProps } from '../../types';
 import type { FlexJustify } from '../flex/Flex';
 
 /**
@@ -47,6 +47,8 @@ type ActionBaseProps<Element extends React.ElementType = 'div'> = useRender.Comp
     justify?: FlexJustify;
     /** The corner radius on every corner. */
     radius?: ActionRadius;
+    /** The width, a step of the `--surface-w-*` scale or `full`. */
+    width?: BoxSize;
     /** The height, a step of the `--control-height-*` scale or `full`. */
     height?: ActionHeight;
     /** The space between children, a step of the `--control-gap-*` scale. */
@@ -117,7 +119,7 @@ function mergeActionProps(own: ActionOwn, props: React.ComponentProps<'div'>): R
  * Disable it with `aria-disabled`.
  */
 function ActionRoot({
-  variant, tone, emphasis, size, shape, justify, underline, bleed, height,
+  variant, tone, emphasis, size, shape, justify, underline, bleed, width, height,
   radius, radiusTop, radiusBottom, radiusStart, radiusEnd,
   radiusTopStart, radiusTopEnd, radiusBottomStart, radiusBottomEnd,
   shadow, z, position, overflow, overflowX, overflowY, flex, gap,
@@ -133,6 +135,7 @@ function ActionRoot({
       paint,
       edge,
       bleed,
+      width,
       height,
       radius: radius === 'adaptive' ? undefined : radius,
       radiusTop,
@@ -177,17 +180,21 @@ const Action = ActionRoot as ActionComponent;
 type ActionAddonPosition = 'start' | 'end';
 
 type ActionAddonProps = useRender.ComponentProps<'div'> & {
-  /** The side the addon sits on; the action pads that side. Default `start`. */
+  /**
+   * The side the addon sits on; the action pads that side. Without it the order decides:
+   * the first child leads, one after the content trails.
+   */
   position?: ActionAddonPosition;
 };
 
 /**
  * A leading or trailing slot of an `Action` (an icon, a badge, an avatar). Its height is the control step one below
- * the action's size (`--action-addon-height`), and its width follows its content. `position` says the side it sits on,
- * and the action pads that side by `(action height - addon height) / 2`, so the addon is as far from the edge as from
- * the top and the bottom. A padding prop of the action wins over that inset.
+ * the action's size (`--action-addon-height`), and its width follows its content. The side it sits on follows its
+ * order among the children (`position` overrides it), and the action pads that side by
+ * `(action height - addon height) / 2`, so the addon is as far from the edge as from the top and the bottom.
+ * A padding prop of the action wins over that inset.
  */
-function ActionAddon({ position = 'start', className, render, ...props }: ActionAddonProps): React.JSX.Element {
+function ActionAddon({ position, className, render, ...props }: ActionAddonProps): React.JSX.Element {
   return useRender({
     defaultTagName: 'div',
     props: mergeProps<'div'>(

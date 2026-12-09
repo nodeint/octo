@@ -1,4 +1,5 @@
 import type { MenuItemVariant } from '../../lib/menu-item';
+import { cn } from '../../lib/utils';
 import { Action, ActionAddon, type ActionAddonProps, type ActionProps } from '../action/Action';
 import { Stack, type StackProps } from '../stack/Stack';
 import { Text } from '../text/Text';
@@ -37,13 +38,15 @@ function listItemPaint(variant: ListItemVariant, active: boolean): { tone: 'base
  * title to make the whole row act, and place trailing buttons beside the content; they act on their own.
  * For a row that is itself one button or link, use `ListItemButton`.
  */
-function ListItem({ variant = 'ghost', active = false, ...props }: ListItemProps): React.JSX.Element {
+function ListItem({ variant = 'ghost', active = false, className, ...props }: ListItemProps): React.JSX.Element {
   return (
     <Action
       {...listItemPaint(variant, active)}
       size="md"
+      width="full"
       justify="flex-start"
       aria-current={active ? 'page' : undefined}
+      className={cn('list-item', className)}
       data-slot="list-item"
       {...props}
     />
@@ -60,14 +63,16 @@ function ListItem({ variant = 'ghost', active = false, ...props }: ListItemProps
  * - disable it with native `disabled`. `aria-disabled` only paints the disabled state and blocks the pointer;
  *   it does not stop Enter or Space from running `onClick`.
  */
-function ListItemButton({ variant = 'ghost', active = false, render, ...props }: ListItemButtonProps): React.JSX.Element {
+function ListItemButton({ variant = 'ghost', active = false, render, className, ...props }: ListItemButtonProps): React.JSX.Element {
   return (
     <Action<'button'>
       {...listItemPaint(variant, active)}
       size="md"
+      width="full"
       justify="flex-start"
       aria-current={active ? 'page' : undefined}
       render={render ?? <button type="button" />}
+      className={cn('list-item', className)}
       data-slot="list-item-button"
       {...props}
     />
@@ -76,16 +81,15 @@ function ListItemButton({ variant = 'ghost', active = false, render, ...props }:
 
 /**
  * A leading or trailing element of a row, such as an icon, a badge or a button: an `ActionAddon`, one control step
- * smaller than the row. `position` says the side it sits on (default `start`); give `end` to an addon after the
- * content, so the row pads that side. It never shrinks.
+ * smaller than the row. Its side follows its order: before `ListItemContent` it leads, after it it trails, and
+ * the row pads that side. It never shrinks.
  * It sits at the stacking step of a `ListItemTrigger`'s cover, so an addon after the trigger stays pressable
  * and one before it does not block the row.
  */
-function ListItemAddon({ style, ...props }: ActionAddonProps): React.JSX.Element {
+function ListItemAddon(props: ActionAddonProps): React.JSX.Element {
   return (
     <ActionAddon
       render={<span />}
-      style={{ position: 'relative', zIndex: 'var(--z-raised)', gap: 'var(--control-gap-xs)', ...style }}
       data-slot="list-item-addon"
       {...props}
     />
@@ -93,13 +97,12 @@ function ListItemAddon({ style, ...props }: ActionAddonProps): React.JSX.Element
 }
 
 /** The text column of a row. It takes the space between the icons and holds a title and a description. */
-function ListItemContent({ style, ...props }: StackProps): React.JSX.Element {
+function ListItemContent(props: StackProps): React.JSX.Element {
   return (
     <Stack
       render={<span />}
-      flex="1"
+      flex="fill"
       gap="0"
-      align="start"
       data-slot="list-item-content"
       {...props}
     />

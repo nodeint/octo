@@ -324,7 +324,9 @@ export const SplitAction: Story = {
   play: async ({ canvas, canvasElement }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'More publish options' }));
     const popup = within(canvasElement.ownerDocument.body);
-    await expect(await popup.findByRole('menuitem', { name: 'Schedule publication' })).toBeVisible();
+    const item = await popup.findByRole('menuitem', { name: 'Schedule publication' });
+    // The popup fades in; it is visible once the animation has left opacity 0.
+    await waitFor(() => expect(item).toBeVisible());
   },
 };
 

@@ -15,7 +15,7 @@
  *   sm  label role, description clamped to 3 lines
  * Every .header declares its own type, so a nested header never inherits an outer one.
  * A title or description outside a header falls back to the label role and an unclamped muted description.
- * The type values equal the list.css header and content types; this file reads only --role-* tokens.
+ * This file reads only --role-* tokens.
  * Input tokens: --header-gap (default --surface-space-md), --header-actions-gap (default --surface-space-sm), --header-align,
  * --header-content-gap, --header-description-color.
  */

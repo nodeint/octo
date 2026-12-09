@@ -84,7 +84,7 @@ function File({ name, selected, badge, icon = 'file' }: FileProps): React.JSX.El
       <TreeRow>
         {icon !== false && <TreeItemIcon name={icon} />}
         <TreeTrigger>{name}</TreeTrigger>
-        {badge !== undefined && <ListItemAddon position="end"><Badge>{badge}</Badge></ListItemAddon>}
+        {badge !== undefined && <ListItemAddon><Badge>{badge}</Badge></ListItemAddon>}
       </TreeRow>
     </TreeItem>
   );

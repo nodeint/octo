@@ -245,7 +245,7 @@ export const WithTrigger: Story = {
         <ListItemTitle><ListItemTrigger>Starred</ListItemTrigger></ListItemTitle>
         <ListItemDescription>Pages you pinned to the top</ListItemDescription>
       </ListItemContent>
-      <ListItemAddon position="end">
+      <ListItemAddon>
         <Button shape="icon" variant="ghost" aria-label="More"><ArrowIcon /></Button>
       </ListItemAddon>
     </ListItem>
@@ -260,7 +260,7 @@ export const Addons: Story = {
     <ListItemButton>
       <ListItemAddon><StarIcon /></ListItemAddon>
       <ListItemContent><ListItemTitle>Starred</ListItemTitle></ListItemContent>
-      <ListItemAddon position="end"><ArrowIcon /></ListItemAddon>
+      <ListItemAddon><ArrowIcon /></ListItemAddon>
     </ListItemButton>
   ),
 };

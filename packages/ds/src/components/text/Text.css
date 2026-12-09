@@ -183,6 +183,8 @@
 }
 
 .text[data-overflow^='clamp-'] {
+  /* A clamp counts wrapped lines, so it resets the nowrap an Action or a Button passes down. */
+  white-space: normal;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   overflow: hidden;

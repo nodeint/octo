@@ -39,6 +39,7 @@ function CollapsibleTrigger({
   return (
     <CollapsiblePrimitive.Trigger
       data-slot="collapsible-trigger"
+      className={cn('collapsible-trigger', className)}
       {...props}
     />
   );

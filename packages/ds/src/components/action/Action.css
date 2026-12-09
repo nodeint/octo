@@ -71,17 +71,20 @@
   }
 
   /*
-   * An ActionAddon with data-position: the action pads that side by half of the height the addon leaves free,
+   * An ActionAddon on a side: the action pads that side by half of the height the addon leaves free,
    * (action height - addon height) / 2, so the addon is equally far from the top, the bottom and the edge. The border
    * is part of the height, so it is not taken off. A padding prop of the box recipe wins, as over the rule above.
-   * The icon-only and text shapes have no inset.
+   * The side is data-position when the addon has one; else its order: the first child leads, one after a non-addon
+   * child trails. The icon-only and text shapes have no inset.
    */
   &[data-action-size]:not([data-shape='icon'], [data-shape='text']) {
-    &:has(> .action-addon[data-position='start']) {
+    &:has(> .action-addon[data-position='start']),
+    &:has(> .action-addon:not([data-position]):first-child) {
       padding-inline-start: calc((var(--group-action-height, var(--action-height)) - var(--action-addon-height)) / 2);
     }
 
-    &:has(> .action-addon[data-position='end']) {
+    &:has(> .action-addon[data-position='end']),
+    &:has(> :not(.action-addon) ~ .action-addon:not([data-position])) {
       padding-inline-end: calc((var(--group-action-height, var(--action-height)) - var(--action-addon-height)) / 2);
     }
   }
