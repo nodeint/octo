@@ -23,9 +23,9 @@ import {
   SidebarMenuGroup,
   SidebarMenuIcon,
   SidebarMenuItem,
-  SidebarMenuItemButton,
-  SidebarMenuItemButtonAddon,
-  SidebarMenuItemTrigger,
+  SidebarButton,
+  SidebarButtonAddon,
+  SidebarButtonTrigger,
   SidebarMenuSub,
   SidebarProvider,
   SidebarRail,
@@ -170,9 +170,9 @@ export const RowActions: Story = {
             <SidebarGroup label="Today">
               <SidebarMenu aria-label="Today">
                 <SidebarMenuItem selected>
-                  <SidebarMenuItemButton>
-                    <SidebarMenuItemTrigger>Planning the launch</SidebarMenuItemTrigger>
-                    <SidebarMenuItemButtonAddon>
+                  <SidebarButton>
+                    <SidebarButtonTrigger>Planning the launch</SidebarButtonTrigger>
+                    <SidebarButtonAddon>
                       <DropdownMenu>
                         <DropdownMenuTrigger variant="ghost" size="sm" shape="icon" aria-label="More">
                           <Icon name="more-horizontal" />
@@ -184,29 +184,29 @@ export const RowActions: Story = {
                           <DropdownMenuItem variant="destructive"><Icon name="trash" />Delete</DropdownMenuItem>
                         </DropdownMenuContent></DropdownMenuPopup>
                       </DropdownMenu>
-                    </SidebarMenuItemButtonAddon>
-                  </SidebarMenuItemButton>
+                    </SidebarButtonAddon>
+                  </SidebarButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuItemButton>
-                    <SidebarMenuItemTrigger>Pricing page copy</SidebarMenuItemTrigger>
-                  </SidebarMenuItemButton>
+                  <SidebarButton>
+                    <SidebarButtonTrigger>Pricing page copy</SidebarButtonTrigger>
+                  </SidebarButton>
                 </SidebarMenuItem>
               </SidebarMenu>
             </SidebarGroup>
             <SidebarGroup label="Yesterday">
               <SidebarMenu aria-label="Yesterday">
                 <SidebarMenuItem>
-                  <SidebarMenuItemButton>
-                    <SidebarMenuItemTrigger>Weekly report</SidebarMenuItemTrigger>
-                  </SidebarMenuItemButton>
+                  <SidebarButton>
+                    <SidebarButtonTrigger>Weekly report</SidebarButtonTrigger>
+                  </SidebarButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuItemButton>
-                    <SidebarMenuItemTrigger>
+                  <SidebarButton>
+                    <SidebarButtonTrigger>
                       A conversation with a very long title that has to be cut off
-                    </SidebarMenuItemTrigger>
-                  </SidebarMenuItemButton>
+                    </SidebarButtonTrigger>
+                  </SidebarButton>
                 </SidebarMenuItem>
               </SidebarMenu>
             </SidebarGroup>
@@ -233,24 +233,24 @@ export const Buttons: Story = {
       <Frame>
         <Sidebar label="Workspace" collapsedSize="lg">
           <SidebarHeader>
-            <SidebarMenuItemButton size="lg">
-              <SidebarMenuIcon name="building" />
-              <SidebarMenuItemTrigger>New chat</SidebarMenuItemTrigger>
-            </SidebarMenuItemButton>
+            <SidebarButton size="lg">
+              <SidebarMenuIcon name="building"/>
+              <SidebarButtonTrigger>New chat</SidebarButtonTrigger>
+            </SidebarButton>
           </SidebarHeader>
           <SidebarContent>
-            <SidebarMenuItemButton onClick={() => undefined}>
+            <SidebarButton onClick={() => undefined}>
               <SidebarMenuIcon name="plus" />
-              <SidebarMenuItemTrigger>New chat</SidebarMenuItemTrigger>
-            </SidebarMenuItemButton>
+              <SidebarButtonTrigger>New chat</SidebarButtonTrigger>
+            </SidebarButton>
           </SidebarContent>
           <SidebarFooter bordered>
             <DropdownMenu>
               <DropdownMenuTrigger render={(
-                <SidebarMenuItemButton>
+                <SidebarButton>
                   <SidebarMenuIcon name="settings2" />
-                  <SidebarMenuItemTrigger>Settings</SidebarMenuItemTrigger>
-                </SidebarMenuItemButton>
+                  <SidebarButtonTrigger>Settings</SidebarButtonTrigger>
+                </SidebarButton>
               )} />
               <DropdownMenuPopup side='top'>
                 <DropdownMenuContent width="anchor">
@@ -275,11 +275,11 @@ type FolderProps = { name: string, children: React.ReactNode };
 function Folder({ name, children }: FolderProps): React.JSX.Element {
   return (
     <SidebarMenuSub defaultOpen>
-      <SidebarMenuItemButton>
+      <SidebarButton>
         <SidebarMenuIcon name="folder" />
-        <CollapsibleTrigger render={<SidebarMenuItemTrigger>{name}</SidebarMenuItemTrigger>} />
+        <CollapsibleTrigger render={<SidebarButtonTrigger>{name}</SidebarButtonTrigger>} />
         <SidebarMenuChevron />
-      </SidebarMenuItemButton>
+      </SidebarButton>
       <SidebarMenuGroup>{children}</SidebarMenuGroup>
     </SidebarMenuSub>
   );
@@ -290,13 +290,13 @@ type FileProps = { name: string, selected?: boolean, badge?: string };
 function File({ name, selected, badge }: FileProps): React.JSX.Element {
   return (
     <SidebarMenuItem selected={selected}>
-      <SidebarMenuItemButton>
+      <SidebarButton>
         <SidebarMenuIcon name="file" />
-        <SidebarMenuItemTrigger>{name}</SidebarMenuItemTrigger>
+        <SidebarButtonTrigger>{name}</SidebarButtonTrigger>
         {badge !== undefined && (
-          <SidebarMenuItemButtonAddon><Badge>{badge}</Badge></SidebarMenuItemButtonAddon>
+          <SidebarButtonAddon><Badge>{badge}</Badge></SidebarButtonAddon>
         )}
-      </SidebarMenuItemButton>
+      </SidebarButton>
     </SidebarMenuItem>
   );
 }

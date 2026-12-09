@@ -376,7 +376,7 @@ function SidebarMenuSub(props: TreeBranchProps): React.JSX.Element {
 }
 
 /** The row of an item: a `TreeButton`. */
-function SidebarMenuItemButton({ className, ...props }: TreeButtonProps): React.JSX.Element {
+function SidebarButton({ className, ...props }: TreeButtonProps): React.JSX.Element {
   return <TreeButton className={cn('sidebar-menu-item-button', className)} {...props} />;
 }
 
@@ -385,7 +385,7 @@ function SidebarMenuIcon(props: IconProps): React.JSX.Element {
   return <TreeItemIcon {...props} />;
 }
 
-type SidebarMenuItemTriggerProps = TreeTriggerProps & {
+type SidebarButtonTriggerProps = TreeTriggerProps & {
   /** The label of the tooltip shown while the sidebar shows only icons. Defaults to `children` when it is text. */
   tooltip?: string
 };
@@ -394,7 +394,7 @@ type SidebarMenuItemTriggerProps = TreeTriggerProps & {
  * The primary action of a row: a `TreeTrigger` whose label is hidden while the sidebar shows only icons. There it
  * takes the tooltip as its accessible name.
  */
-function SidebarMenuItemTrigger({ tooltip, children, ...props }: SidebarMenuItemTriggerProps): React.JSX.Element {
+function SidebarButtonTrigger({ tooltip, children, ...props }: SidebarButtonTriggerProps): React.JSX.Element {
   const { mode } = useSidebar();
   const side = React.useContext(SidebarSideContext);
   const tooltipLabel = tooltip ?? (typeof children === 'string' ? children : undefined);
@@ -423,8 +423,8 @@ function SidebarMenuItemTrigger({ tooltip, children, ...props }: SidebarMenuItem
  * A trailing element of a row, such as a badge or a button: a `TreeButtonAddon`, hidden while the sidebar shows only
  * icons.
  */
-function SidebarMenuItemButtonAddon({ className, ...props }: TreeButtonAddonProps): React.JSX.Element {
-  return <TreeButtonAddon className={cn('sidebar-fade', className)} {...props} />;
+function SidebarButtonAddon({ className, ...props }: TreeButtonAddonProps): React.JSX.Element {
+  return <TreeButtonAddon className={cn(className)} {...props} />;
 }
 
 /** The chevron at the end of a branch row: a `TreeChevron`, hidden while the sidebar shows only icons. */
@@ -559,9 +559,9 @@ export {
   SidebarMenuGroup,
   SidebarMenuIcon,
   SidebarMenuItem,
-  SidebarMenuItemButton,
-  SidebarMenuItemButtonAddon,
-  SidebarMenuItemTrigger,
+  SidebarButton,
+  SidebarButtonAddon,
+  SidebarButtonTrigger,
   SidebarMenuSub,
   SidebarProvider,
   SidebarRail,
@@ -572,7 +572,7 @@ export {
 export type {
   SidebarCollapsedMode,
   SidebarGroupProps,
-  SidebarMenuItemTriggerProps,
+  SidebarButtonTriggerProps,
   SidebarMode,
   SidebarProps,
   SidebarProviderProps,

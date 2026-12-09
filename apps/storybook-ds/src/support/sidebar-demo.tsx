@@ -16,9 +16,9 @@ import {
   SidebarMenuGroup,
   SidebarMenuIcon,
   SidebarMenuItem,
-  SidebarMenuItemButton,
-  SidebarMenuItemButtonAddon,
-  SidebarMenuItemTrigger,
+  SidebarButton,
+  SidebarButtonAddon,
+  SidebarButtonTrigger,
   SidebarMenuSub,
   SidebarRail,
 } from '@workspace/ds/sidebar';
@@ -36,17 +36,17 @@ type NavItemProps = {
 function NavItem({ href, icon, selected, badge, tooltip, children }: NavItemProps): React.JSX.Element {
   return (
     <SidebarMenuItem selected={selected}>
-      <SidebarMenuItemButton>
+      <SidebarButton>
         {icon !== undefined && <SidebarMenuIcon name={icon} />}
-        <SidebarMenuItemTrigger
+        <SidebarButtonTrigger
           tooltip={tooltip}
           aria-current={selected === true ? 'page' : undefined}
           render={href === undefined ? undefined : <a href={href} />}
         >
           {children}
-        </SidebarMenuItemTrigger>
-        {badge !== undefined && <SidebarMenuItemButtonAddon><Badge>{badge}</Badge></SidebarMenuItemButtonAddon>}
-      </SidebarMenuItemButton>
+        </SidebarButtonTrigger>
+        {badge !== undefined && <SidebarButtonAddon><Badge>{badge}</Badge></SidebarButtonAddon>}
+      </SidebarButton>
     </SidebarMenuItem>
   );
 }
@@ -65,11 +65,11 @@ export function AdminSidebar(props: SidebarProps): React.JSX.Element {
             <NavItem icon="home" selected href="#dashboard">Dashboard</NavItem>
             <NavItem icon="inbox" badge="3" href="#inbox">Inbox</NavItem>
             <SidebarMenuSub defaultOpen>
-              <SidebarMenuItemButton>
+              <SidebarButton>
                 <SidebarMenuIcon name="users" />
-                <CollapsibleTrigger render={<SidebarMenuItemTrigger>Team</SidebarMenuItemTrigger>} />
+                <CollapsibleTrigger render={<SidebarButtonTrigger>Team</SidebarButtonTrigger>} />
                 <SidebarMenuChevron />
-              </SidebarMenuItemButton>
+              </SidebarButton>
               <SidebarMenuGroup>
                 <NavItem href="#members">Members</NavItem>
                 <NavItem href="#roles">Roles</NavItem>
