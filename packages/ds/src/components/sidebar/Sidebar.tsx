@@ -6,6 +6,7 @@ import { withDefaultVariant } from '../../lib/action';
 import { type OmitFromUnion } from '../../lib/paint';
 import { clampWidth, type SidebarSide, widthAfterDrag, widthAfterKey } from '../../lib/sidebar-width';
 import { cn } from '../../lib/utils';
+import type { ActionSize } from '../action/Action';
 import { Box } from '../box/Box';
 import { Button } from '../button/Button';
 import {
@@ -44,17 +45,17 @@ import {
   Tree,
   TreeBranch,
   type TreeBranchProps,
+  TreeButton,
+  TreeButtonAddon,
+  type TreeButtonAddonProps,
+  type TreeButtonProps,
   TreeChevron,
   TreeGroup,
   type TreeGroupProps,
   TreeItem,
-  TreeItemAddon,
-  type TreeItemAddonProps,
   TreeItemIcon,
   type TreeItemProps,
   type TreeProps,
-  TreeRow,
-  type TreeRowProps,
   TreeTrigger,
   type TreeTriggerProps,
 } from '../tree/Tree';
@@ -183,6 +184,12 @@ function SidebarProvider({
 }
 
 type SidebarProps = Omit<PanelProps, 'size'> & {
+  /**
+   * The control size the icon rail is one control wide for. A menu row of this size or smaller stays centered in the
+   * rail while the sidebar is collapsed to `icon`; a row sets its own `size`. Default `md`.
+   */
+  collapsedSize?: ActionSize
+
   /** The edge the sidebar sits on. It sets the border edge, the rail edge and the edge a drawer opens from. */
   side?: SidebarSide
   /**
@@ -201,6 +208,7 @@ type SidebarProps = Omit<PanelProps, 'size'> & {
 function Sidebar({
   side = 'left',
   overlay = false,
+  collapsedSize = 'md',
   label = 'Sidebar',
   className,
   style,
@@ -243,6 +251,7 @@ function Sidebar({
         render={<aside aria-label={label} />}
         data-sidebar-side={side}
         data-sidebar-mode={mode}
+        data-sidebar-collapsed-size={collapsedSize}
         data-sidebar-resizing={isResizing ? '' : undefined}
         className={cn('sidebar', className)}
         style={{ '--sidebar-width': `${width}px`, ...style } as React.CSSProperties}
@@ -362,13 +371,13 @@ function SidebarMenuItem(props: TreeItemProps): React.JSX.Element {
 }
 
 /** An item that opens onto a `SidebarMenuGroup`: a `TreeBranch`. */
-function SidebarMenuBranch(props: TreeBranchProps): React.JSX.Element {
+function SidebarMenuSub(props: TreeBranchProps): React.JSX.Element {
   return <TreeBranch {...props} />;
 }
 
-/** The row of an item: a `TreeRow`. */
-function SidebarMenuRow({ className, ...props }: TreeRowProps): React.JSX.Element {
-  return <TreeRow className={cn('sidebar-row', className)} {...props} />;
+/** The row of an item: a `TreeButton`. */
+function SidebarMenuItemButton({ className, ...props }: TreeButtonProps): React.JSX.Element {
+  return <TreeButton className={cn('sidebar-menu-item-button', className)} {...props} />;
 }
 
 /** The leading icon of a row: a `TreeItemIcon`. It stays visible while the sidebar shows only icons. */
@@ -376,7 +385,7 @@ function SidebarMenuIcon(props: IconProps): React.JSX.Element {
   return <TreeItemIcon {...props} />;
 }
 
-type SidebarMenuTriggerProps = TreeTriggerProps & {
+type SidebarMenuItemTriggerProps = TreeTriggerProps & {
   /** The label of the tooltip shown while the sidebar shows only icons. Defaults to `children` when it is text. */
   tooltip?: string
 };
@@ -385,7 +394,7 @@ type SidebarMenuTriggerProps = TreeTriggerProps & {
  * The primary action of a row: a `TreeTrigger` whose label is hidden while the sidebar shows only icons. There it
  * takes the tooltip as its accessible name.
  */
-function SidebarMenuTrigger({ tooltip, children, ...props }: SidebarMenuTriggerProps): React.JSX.Element {
+function SidebarMenuItemTrigger({ tooltip, children, ...props }: SidebarMenuItemTriggerProps): React.JSX.Element {
   const { mode } = useSidebar();
   const side = React.useContext(SidebarSideContext);
   const tooltipLabel = tooltip ?? (typeof children === 'string' ? children : undefined);
@@ -410,57 +419,12 @@ function SidebarMenuTrigger({ tooltip, children, ...props }: SidebarMenuTriggerP
   );
 }
 
-type SidebarButtonProps = Omit<ListItemButtonProps, 'children'> & {
-  /** The leading icon. It stays visible while the sidebar shows only icons. */
-  icon: IconProps['name']
-  /** The label of the button. */
-  children: React.ReactNode
-  /** The label of the tooltip shown while the sidebar shows only icons. Defaults to `children` when it is text. */
-  tooltip?: string
-};
-
 /**
- * A button that looks like a menu row and sits outside the menu, such as an action in the header or the footer.
- * It is a `ListItemButton` with a leading icon, so `render` makes it the trigger of a menu, a dialog or a link. Its
- * label is hidden while the sidebar shows only icons; there it takes the tooltip as its accessible name.
- */
-function SidebarButton({ icon, tooltip, children, className, ...props }: SidebarButtonProps): React.JSX.Element {
-  const { mode } = useSidebar();
-  const side = React.useContext(SidebarSideContext);
-  const tooltipLabel = tooltip ?? (typeof children === 'string' ? children : undefined);
-  const isIconOnly = mode === 'icon';
-  const button = (
-    <ListItemButton
-      aria-label={isIconOnly ? tooltipLabel : undefined}
-      className={cn('sidebar-row', className)}
-      data-slot="sidebar-button"
-      {...props}
-    >
-      <Icon name={icon} aria-hidden />
-      <ListItemContent>
-        <ListItemTitle className="sidebar-fade">{children}</ListItemTitle>
-      </ListItemContent>
-    </ListItemButton>
-  );
-  // The tooltip wraps the button in every mode, so the label keeps its element when the rail folds and can fade out.
-  return (
-    <Tooltip disabled={!isIconOnly || tooltipLabel === undefined}>
-      <TooltipTrigger render={button} />
-      {tooltipLabel !== undefined && (
-        <TooltipPopup side={side === 'left' ? 'right' : 'left'}>
-          <TooltipContent>{tooltipLabel}</TooltipContent>
-        </TooltipPopup>
-      )}
-    </Tooltip>
-  );
-}
-
-/**
- * A trailing element of a row, such as a badge or a button: a `TreeItemAddon`, hidden while the sidebar shows only
+ * A trailing element of a row, such as a badge or a button: a `TreeButtonAddon`, hidden while the sidebar shows only
  * icons.
  */
-function SidebarMenuAddon({ className, ...props }: TreeItemAddonProps): React.JSX.Element {
-  return <TreeItemAddon className={cn('sidebar-fade', className)} {...props} />;
+function SidebarMenuItemButtonAddon({ className, ...props }: TreeButtonAddonProps): React.JSX.Element {
+  return <TreeButtonAddon className={cn('sidebar-fade', className)} {...props} />;
 }
 
 /** The chevron at the end of a branch row: a `TreeChevron`, hidden while the sidebar shows only icons. */
@@ -582,7 +546,6 @@ function SidebarRail({ className, ...props }: React.ComponentProps<'div'>): Reac
 
 export {
   Sidebar,
-  SidebarButton,
   SidebarContent,
   SidebarFooter,
   SidebarGroup,
@@ -592,14 +555,14 @@ export {
   SidebarHeaderMedia,
   SidebarHeaderTitle,
   SidebarMenu,
-  SidebarMenuAddon,
-  SidebarMenuBranch,
   SidebarMenuChevron,
   SidebarMenuGroup,
   SidebarMenuIcon,
   SidebarMenuItem,
-  SidebarMenuRow,
-  SidebarMenuTrigger,
+  SidebarMenuItemButton,
+  SidebarMenuItemButtonAddon,
+  SidebarMenuItemTrigger,
+  SidebarMenuSub,
   SidebarProvider,
   SidebarRail,
   SidebarSeparator,
@@ -607,10 +570,9 @@ export {
   useSidebar,
 };
 export type {
-  SidebarButtonProps,
   SidebarCollapsedMode,
   SidebarGroupProps,
-  SidebarMenuTriggerProps,
+  SidebarMenuItemTriggerProps,
   SidebarMode,
   SidebarProps,
   SidebarProviderProps,

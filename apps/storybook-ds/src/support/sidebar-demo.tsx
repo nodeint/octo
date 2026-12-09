@@ -12,14 +12,14 @@ import {
   SidebarHeaderMedia,
   SidebarHeaderTitle,
   SidebarMenu,
-  SidebarMenuAddon,
-  SidebarMenuBranch,
   SidebarMenuChevron,
   SidebarMenuGroup,
   SidebarMenuIcon,
   SidebarMenuItem,
-  SidebarMenuRow,
-  SidebarMenuTrigger,
+  SidebarMenuItemButton,
+  SidebarMenuItemButtonAddon,
+  SidebarMenuItemTrigger,
+  SidebarMenuSub,
   SidebarRail,
 } from '@workspace/ds/sidebar';
 
@@ -36,17 +36,17 @@ type NavItemProps = {
 function NavItem({ href, icon, selected, badge, tooltip, children }: NavItemProps): React.JSX.Element {
   return (
     <SidebarMenuItem selected={selected}>
-      <SidebarMenuRow>
+      <SidebarMenuItemButton>
         {icon !== undefined && <SidebarMenuIcon name={icon} />}
-        <SidebarMenuTrigger
+        <SidebarMenuItemTrigger
           tooltip={tooltip}
           aria-current={selected === true ? 'page' : undefined}
           render={href === undefined ? undefined : <a href={href} />}
         >
           {children}
-        </SidebarMenuTrigger>
-        {badge !== undefined && <SidebarMenuAddon><Badge>{badge}</Badge></SidebarMenuAddon>}
-      </SidebarMenuRow>
+        </SidebarMenuItemTrigger>
+        {badge !== undefined && <SidebarMenuItemButtonAddon><Badge>{badge}</Badge></SidebarMenuItemButtonAddon>}
+      </SidebarMenuItemButton>
     </SidebarMenuItem>
   );
 }
@@ -64,17 +64,17 @@ export function AdminSidebar(props: SidebarProps): React.JSX.Element {
           <SidebarMenu aria-label="Platform">
             <NavItem icon="home" selected href="#dashboard">Dashboard</NavItem>
             <NavItem icon="inbox" badge="3" href="#inbox">Inbox</NavItem>
-            <SidebarMenuBranch defaultOpen>
-              <SidebarMenuRow>
+            <SidebarMenuSub defaultOpen>
+              <SidebarMenuItemButton>
                 <SidebarMenuIcon name="users" />
-                <CollapsibleTrigger render={<SidebarMenuTrigger>Team</SidebarMenuTrigger>} />
+                <CollapsibleTrigger render={<SidebarMenuItemTrigger>Team</SidebarMenuItemTrigger>} />
                 <SidebarMenuChevron />
-              </SidebarMenuRow>
+              </SidebarMenuItemButton>
               <SidebarMenuGroup>
                 <NavItem href="#members">Members</NavItem>
                 <NavItem href="#roles">Roles</NavItem>
               </SidebarMenuGroup>
-            </SidebarMenuBranch>
+            </SidebarMenuSub>
           </SidebarMenu>
         </SidebarGroup>
         <SidebarGroup label="Workspace" collapsible>

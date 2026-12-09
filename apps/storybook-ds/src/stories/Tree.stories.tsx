@@ -5,13 +5,13 @@ import { CollapsibleTrigger } from '@workspace/ds/collapsible';
 import {
   Tree,
   TreeBranch,
+  TreeButton,
+  TreeButtonAddon,
   TreeChevron,
   TreeGroup,
   TreeItem,
-  TreeItemAddon,
   TreeItemIcon,
   type TreeProps,
-  TreeRow,
   TreeTrigger,
 } from '@workspace/ds/tree';
 import { expect, userEvent, waitFor } from 'storybook/test';
@@ -37,7 +37,7 @@ const meta = {
     docs: {
       description: {
         component: 'Primitives for a tree of folders and files, or any nested navigation: `Tree` is the root and owns '
-          + 'the keyboard, `TreeBranch` opens onto a `TreeGroup`, `TreeItem` is a leaf, and `TreeRow`, '
+          + 'the keyboard, `TreeBranch` opens onto a `TreeGroup`, `TreeItem` is a leaf, and `TreeButton`, '
           + '`TreeItemIcon`, `TreeTrigger` and `TreeChevron` lay out a row. It holds no data: the caller maps its '
           + 'own nodes onto these parts. Use Sidebar for the navigation of an app shell, and Collapsible for one '
           + 'region that opens.',
@@ -61,11 +61,11 @@ type FolderProps = {
 function Folder({ name, icon = 'folder', defaultOpen = false, selected, children }: FolderProps): React.JSX.Element {
   return (
     <TreeBranch defaultOpen={defaultOpen} selected={selected}>
-      <TreeRow>
+      <TreeButton>
         <TreeItemIcon name={icon} />
         <CollapsibleTrigger render={<TreeTrigger>{name}</TreeTrigger>} />
         <TreeChevron />
-      </TreeRow>
+      </TreeButton>
       <TreeGroup>{children}</TreeGroup>
     </TreeBranch>
   );
@@ -81,11 +81,11 @@ type FileProps = {
 function File({ name, selected, badge, icon = 'file' }: FileProps): React.JSX.Element {
   return (
     <TreeItem selected={selected}>
-      <TreeRow>
+      <TreeButton>
         {icon !== false && <TreeItemIcon name={icon} />}
         <TreeTrigger>{name}</TreeTrigger>
-        {badge !== undefined && <TreeItemAddon><Badge>{badge}</Badge></TreeItemAddon>}
-      </TreeRow>
+        {badge !== undefined && <TreeButtonAddon><Badge>{badge}</Badge></TreeButtonAddon>}
+      </TreeButton>
     </TreeItem>
   );
 }
@@ -123,16 +123,16 @@ export const WithoutIcons: Story = {
   render: () => (
     <Tree aria-label="Sections">
       <TreeBranch defaultOpen>
-        <TreeRow>
+        <TreeButton>
           <CollapsibleTrigger render={<TreeTrigger>Compute</TreeTrigger>} />
           <TreeChevron />
-        </TreeRow>
+        </TreeButton>
         <TreeGroup>
           <TreeBranch defaultOpen>
-            <TreeRow>
+            <TreeButton>
               <CollapsibleTrigger render={<TreeTrigger>Workers and Pages</TreeTrigger>} />
               <TreeChevron />
-            </TreeRow>
+            </TreeButton>
             <TreeGroup>
               <File name="Overview" icon={false} />
               <File name="Workers" icon={false} selected />

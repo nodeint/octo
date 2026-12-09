@@ -1,6 +1,6 @@
 import type { MenuItemVariant } from '../../lib/menu-item';
 import { cn } from '../../lib/utils';
-import { Action, ActionAddon, type ActionAddonProps, type ActionProps } from '../action/Action';
+import { Action, ActionAddon, type ActionAddonProps, type ActionProps, type ActionSize } from '../action/Action';
 import { Stack, type StackProps } from '../stack/Stack';
 import { Text } from '../text/Text';
 
@@ -18,6 +18,8 @@ type ListItemOwnProps = {
   variant?: ListItemVariant;
   /** Marks the row for the page the user is on: it sets `aria-current="page"` and the selected paint. */
   active?: boolean;
+  /** The preset of height, inset, gap and radius of the row. Default `md`. */
+  size?: ActionSize;
 };
 
 type ListItemProps = Omit<ActionProps<'div'>, 'variant' | 'tone' | 'emphasis' | 'size' | 'shape'> & ListItemOwnProps;
@@ -38,11 +40,11 @@ function listItemPaint(variant: ListItemVariant, active: boolean): { tone: 'base
  * title to make the whole row act, and place trailing buttons beside the content; they act on their own.
  * For a row that is itself one button or link, use `ListItemButton`.
  */
-function ListItem({ variant = 'ghost', active = false, className, ...props }: ListItemProps): React.JSX.Element {
+function ListItem({ variant = 'ghost', active = false, size = 'md', className, ...props }: ListItemProps): React.JSX.Element {
   return (
     <Action
       {...listItemPaint(variant, active)}
-      size="md"
+      size={size}
       width="full"
       justify="flex-start"
       aria-current={active ? 'page' : undefined}
@@ -63,11 +65,11 @@ function ListItem({ variant = 'ghost', active = false, className, ...props }: Li
  * - disable it with native `disabled`. `aria-disabled` only paints the disabled state and blocks the pointer;
  *   it does not stop Enter or Space from running `onClick`.
  */
-function ListItemButton({ variant = 'ghost', active = false, render, className, ...props }: ListItemButtonProps): React.JSX.Element {
+function ListItemButton({ variant = 'ghost', active = false, size = 'md', render, className, ...props }: ListItemButtonProps): React.JSX.Element {
   return (
     <Action<'button'>
       {...listItemPaint(variant, active)}
-      size="md"
+      size={size}
       width="full"
       justify="flex-start"
       aria-current={active ? 'page' : undefined}

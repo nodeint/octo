@@ -160,7 +160,7 @@ type TreeItemOwnProps = {
 
 type TreeItemProps = Omit<React.ComponentProps<'li'>, 'role'> & TreeItemOwnProps;
 
-/** A leaf: a `li role="treeitem"` that holds a `TreeRow`. */
+/** A leaf: a `li role="treeitem"` that holds a `TreeButton`. */
 function TreeItem({ selected = false, className, ...props }: TreeItemProps): React.JSX.Element {
   const level = React.useContext(TreeLevelContext);
   const context = React.useMemo(() => ({ selected }), [selected]);
@@ -208,13 +208,13 @@ function TreeBranch({ selected = false, className, ...props }: TreeBranchProps):
   );
 }
 
-type TreeRowProps = Omit<ListItemProps, 'active' | 'variant' | 'render'>;
+type TreeButtonProps = Omit<ListItemProps, 'active' | 'variant' | 'render'>;
 
 /**
  * The row of an item: a `ListItem` that takes the selected paint from its `TreeItem` or `TreeBranch`. Put a
- * `TreeItemIcon`, a `TreeTrigger`, a `TreeChevron` and trailing `TreeItemAddon`s in it.
+ * `TreeItemIcon`, a `TreeTrigger`, a `TreeChevron` and trailing `TreeButtonAddon`s in it.
  */
-function TreeRow({ className, ...props }: TreeRowProps): React.JSX.Element {
+function TreeButton({ className, ...props }: TreeButtonProps): React.JSX.Element {
   const { selected } = React.useContext(TreeItemContext);
   return <ListItem active={selected} aria-current={undefined} className={cn('tree-row', className)} {...props} />;
 }
@@ -274,13 +274,13 @@ function TreeItemIcon({ className, ...props }: IconProps): React.JSX.Element {
   return <Icon ref={ref} aria-hidden data-slot="tree-item-icon" className={cn('tree-item-icon', className)} {...props} />;
 }
 
-type TreeItemAddonProps = React.ComponentProps<typeof ListItemAddon>;
+type TreeButtonAddonProps = React.ComponentProps<typeof ListItemAddon>;
 
 /**
  * A trailing element of a row, such as a badge or a button: a `ListItemAddon`. Put it after the `TreeTrigger`, so it
  * stays pressable above the trigger's cover.
  */
-function TreeItemAddon(props: TreeItemAddonProps): React.JSX.Element {
+function TreeButtonAddon(props: TreeButtonAddonProps): React.JSX.Element {
   return <ListItemAddon {...props} />;
 }
 
@@ -317,13 +317,13 @@ function TreeGroup({ className, children, ...props }: TreeGroupProps): React.JSX
   );
 }
 
-export { Tree, TreeBranch, TreeChevron, TreeGroup, TreeItem, TreeItemAddon, TreeItemIcon, TreeRow, TreeTrigger };
+export { Tree, TreeBranch, TreeButton, TreeButtonAddon, TreeChevron, TreeGroup, TreeItem, TreeItemIcon, TreeTrigger };
 export type {
   TreeBranchProps,
+  TreeButtonAddonProps,
+  TreeButtonProps,
   TreeGroupProps,
-  TreeItemAddonProps,
   TreeItemProps,
   TreeProps,
-  TreeRowProps,
   TreeTriggerProps,
 };

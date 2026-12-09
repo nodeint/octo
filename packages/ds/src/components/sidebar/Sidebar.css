@@ -15,6 +15,22 @@
   --sidebar-duration: var(--motion-duration-slow);
   --sidebar-motion: var(--sidebar-duration) var(--default-transition-timing-function);
 
+  /* The icon rail is one control of the sidebar's size wide, plus the panel inset on both sides and the border. */
+  --sidebar-control: var(--control-height-md);
+  --sidebar-width-icon: calc(var(--sidebar-control) + 2 * var(--surface-space-sm) + 1px);
+
+  &[data-sidebar-collapsed-size='xs'] {
+    --sidebar-control: var(--control-height-xs);
+  }
+
+  &[data-sidebar-collapsed-size='sm'] {
+    --sidebar-control: var(--control-height-sm);
+  }
+
+  &[data-sidebar-collapsed-size='lg'] {
+    --sidebar-control: var(--control-height-lg);
+  }
+
   flex: none;
   width: var(--sidebar-width);
   transition: width var(--sidebar-motion);
@@ -37,7 +53,7 @@
     flex-wrap: nowrap;
   }
 
-  & :is(.sidebar-header, .sidebar-footer, .sidebar-row) > * {
+  & :is(.sidebar-header, .sidebar-footer, .sidebar-menu-item-button) > * {
     min-width: 0;
   }
 
@@ -69,14 +85,16 @@
   }
 
   /* A row keeps its layout and only its icon moves: the label is cut by the row, which the narrowing width shrinks. */
-  & .sidebar-row {
+  & .sidebar-menu-item-button {
     overflow: clip;
     transition:
       color var(--default-transition-duration) var(--default-transition-timing-function),
       background-color var(--default-transition-duration) var(--default-transition-timing-function),
       border-color var(--default-transition-duration) var(--default-transition-timing-function),
       box-shadow var(--default-transition-duration) var(--default-transition-timing-function),
-      padding-inline-start var(--sidebar-motion);
+      padding-inline-start var(--sidebar-motion),
+      margin-inline-start var(--sidebar-motion),
+      width var(--sidebar-motion);
   }
 
   /* Only the icons stay. */
@@ -94,8 +112,13 @@
       padding-block: 0;
     }
 
-    /* The icon is one control wide on both sides: its start inset is what centers it in the rail. */
-    & .sidebar-row {
+    /*
+     * The rail is one control of `collapsedSize` wide and a row is one control of its own size, so the row shrinks to a
+     * square and moves to the middle of the rail; its start inset then centers the icon in that square.
+     */
+    & .sidebar-menu-item-button {
+      width: var(--action-height);
+      margin-inline-start: calc((var(--sidebar-control) - var(--action-height)) / 2);
       padding-inline-start: calc((var(--action-height) - var(--action-icon)) / 2 - var(--action-border-width));
     }
   }

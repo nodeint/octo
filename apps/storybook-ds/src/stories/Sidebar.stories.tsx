@@ -14,20 +14,19 @@ import { Flex } from '@workspace/ds/flex';
 import { Icon } from '@workspace/ds/icon';
 import {
   Sidebar,
-  SidebarButton,
   SidebarContent,
   SidebarFooter,
   SidebarGroup,
   SidebarHeader,
   SidebarMenu,
-  SidebarMenuAddon,
-  SidebarMenuBranch,
   SidebarMenuChevron,
   SidebarMenuGroup,
   SidebarMenuIcon,
   SidebarMenuItem,
-  SidebarMenuRow,
-  SidebarMenuTrigger,
+  SidebarMenuItemButton,
+  SidebarMenuItemButtonAddon,
+  SidebarMenuItemTrigger,
+  SidebarMenuSub,
   SidebarProvider,
   SidebarRail,
   SidebarTrigger,
@@ -171,9 +170,9 @@ export const RowActions: Story = {
             <SidebarGroup label="Today">
               <SidebarMenu aria-label="Today">
                 <SidebarMenuItem selected>
-                  <SidebarMenuRow>
-                    <SidebarMenuTrigger>Planning the launch</SidebarMenuTrigger>
-                    <SidebarMenuAddon>
+                  <SidebarMenuItemButton>
+                    <SidebarMenuItemTrigger>Planning the launch</SidebarMenuItemTrigger>
+                    <SidebarMenuItemButtonAddon>
                       <DropdownMenu>
                         <DropdownMenuTrigger variant="ghost" size="sm" shape="icon" aria-label="More">
                           <Icon name="more-horizontal" />
@@ -185,25 +184,29 @@ export const RowActions: Story = {
                           <DropdownMenuItem variant="destructive"><Icon name="trash" />Delete</DropdownMenuItem>
                         </DropdownMenuContent></DropdownMenuPopup>
                       </DropdownMenu>
-                    </SidebarMenuAddon>
-                  </SidebarMenuRow>
+                    </SidebarMenuItemButtonAddon>
+                  </SidebarMenuItemButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuRow><SidebarMenuTrigger>Pricing page copy</SidebarMenuTrigger></SidebarMenuRow>
+                  <SidebarMenuItemButton>
+                    <SidebarMenuItemTrigger>Pricing page copy</SidebarMenuItemTrigger>
+                  </SidebarMenuItemButton>
                 </SidebarMenuItem>
               </SidebarMenu>
             </SidebarGroup>
             <SidebarGroup label="Yesterday">
               <SidebarMenu aria-label="Yesterday">
                 <SidebarMenuItem>
-                  <SidebarMenuRow><SidebarMenuTrigger>Weekly report</SidebarMenuTrigger></SidebarMenuRow>
+                  <SidebarMenuItemButton>
+                    <SidebarMenuItemTrigger>Weekly report</SidebarMenuItemTrigger>
+                  </SidebarMenuItemButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuRow>
-                    <SidebarMenuTrigger>
+                  <SidebarMenuItemButton>
+                    <SidebarMenuItemTrigger>
                       A conversation with a very long title that has to be cut off
-                    </SidebarMenuTrigger>
-                  </SidebarMenuRow>
+                    </SidebarMenuItemTrigger>
+                  </SidebarMenuItemButton>
                 </SidebarMenuItem>
               </SidebarMenu>
             </SidebarGroup>
@@ -228,21 +231,34 @@ export const Buttons: Story = {
   render: () => (
     <SidebarProvider>
       <Frame>
-        <Sidebar label="Workspace">
+        <Sidebar label="Workspace" collapsedSize="lg">
           <SidebarHeader>
-            <SidebarButton icon="plus" onClick={() => undefined}>New chat</SidebarButton>
+            <SidebarMenuItemButton size="lg">
+              <SidebarMenuIcon name="building" />
+              <SidebarMenuItemTrigger>New chat</SidebarMenuItemTrigger>
+            </SidebarMenuItemButton>
           </SidebarHeader>
-          <SidebarContent />
+          <SidebarContent>
+            <SidebarMenuItemButton onClick={() => undefined}>
+              <SidebarMenuIcon name="plus" />
+              <SidebarMenuItemTrigger>New chat</SidebarMenuItemTrigger>
+            </SidebarMenuItemButton>
+          </SidebarContent>
           <SidebarFooter bordered>
             <DropdownMenu>
-              <DropdownMenuTrigger render={<SidebarButton icon="settings">Settings</SidebarButton>} />
+              <DropdownMenuTrigger render={(
+                <SidebarMenuItemButton>
+                  <SidebarMenuIcon name="settings2" />
+                  <SidebarMenuItemTrigger>Settings</SidebarMenuItemTrigger>
+                </SidebarMenuItemButton>
+              )} />
               <DropdownMenuPopup side='top'>
                 <DropdownMenuContent width="anchor">
-                <DropdownMenuItem><Icon name="user" />Profile</DropdownMenuItem>
-                <DropdownMenuItem><Icon name="settings" />Preferences</DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem variant="destructive"><Icon name="log-out" />Log out</DropdownMenuItem>
-              </DropdownMenuContent>
+                  <DropdownMenuItem><Icon name="user" />Profile</DropdownMenuItem>
+                  <DropdownMenuItem><Icon name="settings" />Preferences</DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem variant="destructive"><Icon name="log-out" />Log out</DropdownMenuItem>
+                </DropdownMenuContent>
               </DropdownMenuPopup>
             </DropdownMenu>
           </SidebarFooter>
@@ -258,14 +274,14 @@ type FolderProps = { name: string, children: React.ReactNode };
 
 function Folder({ name, children }: FolderProps): React.JSX.Element {
   return (
-    <SidebarMenuBranch defaultOpen>
-      <SidebarMenuRow>
+    <SidebarMenuSub defaultOpen>
+      <SidebarMenuItemButton>
         <SidebarMenuIcon name="folder" />
-        <CollapsibleTrigger render={<SidebarMenuTrigger>{name}</SidebarMenuTrigger>} />
+        <CollapsibleTrigger render={<SidebarMenuItemTrigger>{name}</SidebarMenuItemTrigger>} />
         <SidebarMenuChevron />
-      </SidebarMenuRow>
+      </SidebarMenuItemButton>
       <SidebarMenuGroup>{children}</SidebarMenuGroup>
-    </SidebarMenuBranch>
+    </SidebarMenuSub>
   );
 }
 
@@ -274,13 +290,13 @@ type FileProps = { name: string, selected?: boolean, badge?: string };
 function File({ name, selected, badge }: FileProps): React.JSX.Element {
   return (
     <SidebarMenuItem selected={selected}>
-      <SidebarMenuRow>
+      <SidebarMenuItemButton>
         <SidebarMenuIcon name="file" />
-        <SidebarMenuTrigger>{name}</SidebarMenuTrigger>
+        <SidebarMenuItemTrigger>{name}</SidebarMenuItemTrigger>
         {badge !== undefined && (
-          <SidebarMenuAddon><Badge>{badge}</Badge></SidebarMenuAddon>
+          <SidebarMenuItemButtonAddon><Badge>{badge}</Badge></SidebarMenuItemButtonAddon>
         )}
-      </SidebarMenuRow>
+      </SidebarMenuItemButton>
     </SidebarMenuItem>
   );
 }
