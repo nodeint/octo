@@ -5,7 +5,9 @@
 - Add `Sidebar` to `@workspace/ds/sidebar`: a docked column that fills its parent and places nothing itself, so any
   layout can hold it. `side` puts it left or right. `SidebarProvider` holds one sidebar's `mode` (`expanded`, `icon`,
   `hidden`) and width, controlled or not, and stores nothing. Parts: `SidebarHeader`, `SidebarContent`,
-  `SidebarFooter`, `SidebarGroup`, `SidebarMenu`, `SidebarItem`, `SidebarSub` (nested to any depth),
+  `SidebarFooter`, `SidebarGroup`, `SidebarMenu` and its row parts `SidebarMenuItem`, `SidebarMenuBranch`, `SidebarMenuRow`,
+  `SidebarMenuIcon`, `SidebarMenuTrigger`, `SidebarMenuChevron` and `SidebarMenuGroup`, each a thin wrapper of the `Tree` part of
+  the same name (nested to any depth),
   `SidebarSeparator`, `SidebarTrigger` and `SidebarRail` (resizes by drag or keyboard). `overlay` shows it in a
   `Drawer`; the app decides when. Add `useSidebar` and the `--sidebar-width-icon` token.
 - Add `AppShell` to `@workspace/ds/app-shell`: `AppShell`, `AppShellHeader`, `AppShellBody` and `AppShellMain`,

@@ -9,8 +9,8 @@ import { cn } from '../../lib/utils';
 import { Button } from '../button/Button';
 import {
   Collapsible,
-  CollapsibleGuide,
   CollapsibleIcon,
+  type CollapsibleIconProps,
   CollapsiblePanel,
   CollapsibleTrigger,
 } from '../collapsible/Collapsible';
@@ -22,18 +22,9 @@ import {
   DrawerPortal,
   DrawerViewport,
 } from '../drawer/Drawer';
-import { Icon } from '../icon/Icon';
+import { Icon, type IconProps } from '../icon/Icon';
 import { ItemGroupLabel } from '../item/Item';
-import {
-  ListItem,
-  ListItemAddon,
-  ListItemButton,
-  ListItemContent,
-  type ListItemProps,
-  ListItemTitle,
-  ListItemTrigger,
-  type ListItemTriggerProps,
-} from '../list/List';
+import { ListItemButton } from '../list/List';
 import {
   Panel,
   PanelFooter,
@@ -48,6 +39,22 @@ import {
 import { Separator } from '../separator/Separator';
 import { Stack, type StackProps } from '../stack/Stack';
 import { Tooltip, TooltipContent, TooltipPopup, TooltipTrigger } from '../tooltip/Tooltip';
+import {
+  Tree,
+  TreeBranch,
+  type TreeBranchProps,
+  TreeChevron,
+  TreeGroup,
+  type TreeGroupProps,
+  TreeItem,
+  TreeItemIcon,
+  type TreeItemProps,
+  type TreeProps,
+  TreeRow,
+  type TreeRowProps,
+  TreeTrigger,
+  type TreeTriggerProps,
+} from '../tree/Tree';
 
 /**
  * How much of the sidebar shows. `expanded` shows everything, `icon` keeps a narrow rail of icons, and `hidden`
@@ -335,118 +342,74 @@ function SidebarGroup({
   );
 }
 
-/** A list of `SidebarItem` rows. */
-function SidebarMenu(props: StackProps): React.JSX.Element {
-  return <Stack role="list" gap="xs" {...props} />;
+/**
+ * The menu of a sidebar: a `Tree`, with its keyboard and `role="tree"`. Name it with `aria-label` or `aria-labelledby`.
+ * The `SidebarMenu*` parts wrap the `Tree*` parts one to one and add only what the icon rail needs.
+ */
+function SidebarMenu(props: TreeProps): React.JSX.Element {
+  return <Tree {...props} />;
 }
 
-type SidebarItemProps = Omit<ListItemProps, 'render' | 'children' | 'active' | 'variant'> & {
-  /** The row label. */
-  children: React.ReactNode
-  /** The icon before the label. It stays visible while the sidebar shows only icons. */
-  icon?: string
-  /** Marks the row for the page the user is on: it sets `aria-current="page"` and the selected paint. */
-  active?: boolean
-  /** A count or status after the label. */
-  badge?: React.ReactNode
-  /** Controls after the badge that act on this row, such as a menu button. They show on hover and focus. */
-  actions?: React.ReactNode
+/** A leaf of the menu: a `TreeItem`. */
+function SidebarMenuItem(props: TreeItemProps): React.JSX.Element {
+  return <TreeItem {...props} />;
+}
+
+/** An item that opens onto a `SidebarMenuGroup`: a `TreeBranch`. */
+function SidebarMenuBranch(props: TreeBranchProps): React.JSX.Element {
+  return <TreeBranch {...props} />;
+}
+
+/** The row of an item: a `TreeRow`. */
+function SidebarMenuRow(props: TreeRowProps): React.JSX.Element {
+  return <TreeRow {...props} />;
+}
+
+/** The leading icon of a row: a `TreeItemIcon`. It stays visible while the sidebar shows only icons. */
+function SidebarMenuIcon(props: IconProps): React.JSX.Element {
+  return <TreeItemIcon {...props} />;
+}
+
+type SidebarMenuTriggerProps = TreeTriggerProps & {
   /** The label of the tooltip shown while the sidebar shows only icons. Defaults to `children` when it is text. */
   tooltip?: string
-  /** The element of the primary action, such as a router link. Defaults to a button. */
-  render?: ListItemTriggerProps['render']
-  /** Props for the primary action. */
-  triggerProps?: Omit<ListItemTriggerProps, 'render' | 'children'>
-}
+};
 
 /**
- * One row of a menu, built as a `ListItem`: the icon and the badge are `ListItemAddon`s, and the label is the
- * `ListItemTrigger` that acts for the whole row, so `actions` beside it act on their own.
+ * The primary action of a row: a `TreeTrigger` whose label is hidden while the sidebar shows only icons. There it
+ * takes the tooltip as its accessible name.
  */
-function SidebarItem({
-  icon,
-  active = false,
-  badge,
-  actions,
-  tooltip,
-  render,
-  triggerProps,
-  children,
-  className,
-  ...props
-}: SidebarItemProps): React.JSX.Element {
+function SidebarMenuTrigger({ tooltip, children, ...props }: SidebarMenuTriggerProps): React.JSX.Element {
   const { mode } = useSidebar();
   const side = React.useContext(SidebarSideContext);
-  const isIconOnly = mode === 'icon';
   const tooltipLabel = tooltip ?? (typeof children === 'string' ? children : undefined);
-
+  const isIconOnly = mode === 'icon';
   const trigger = (
-    <ListItemTrigger
-      render={render}
-      className="sidebar-item-trigger"
-      aria-current={active ? 'page' : undefined}
-      aria-label={isIconOnly ? tooltipLabel : undefined}
-      {...triggerProps}
-    >
+    <TreeTrigger aria-label={isIconOnly ? tooltipLabel : undefined} {...props}>
       <span className="sidebar-collapse-hide">{children}</span>
-    </ListItemTrigger>
+    </TreeTrigger>
   );
-
+  if (!isIconOnly || tooltipLabel === undefined) {
+    return trigger;
+  }
   return (
-    <ListItem
-      role="listitem"
-      active={active}
-      aria-current={undefined}
-      {...props}
-    >
-      {icon !== undefined && <ListItemAddon><Icon name={icon} aria-hidden /></ListItemAddon>}
-      <ListItemContent>
-        <ListItemTitle>
-          {isIconOnly && tooltipLabel !== undefined
-            ? (
-                <Tooltip>
-                  <TooltipTrigger render={trigger} />
-                  <TooltipPopup side={side === 'left' ? 'right' : 'left'}>
-                    <TooltipContent>{tooltipLabel}</TooltipContent>
-                  </TooltipPopup>
-                </Tooltip>
-              )
-            : trigger}
-        </ListItemTitle>
-      </ListItemContent>
-      {badge !== undefined && <ListItemAddon className="sidebar-collapse-hide">{badge}</ListItemAddon>}
-      {actions !== undefined && (
-        <ListItemAddon className="sidebar-collapse-hide">{actions}</ListItemAddon>
-      )}
-    </ListItem>
+    <Tooltip>
+      <TooltipTrigger render={trigger} />
+      <TooltipPopup side={side === 'left' ? 'right' : 'left'}>
+        <TooltipContent>{tooltipLabel}</TooltipContent>
+      </TooltipPopup>
+    </Tooltip>
   );
 }
 
-type SidebarSubProps = Omit<React.ComponentProps<typeof Collapsible>, 'children'> & {
-  /** The label of the row that folds the rows below it. */
-  label: React.ReactNode
-  /** The icon before the label. */
-  icon?: string
-  /** The rows to fold: `SidebarItem` rows or another `SidebarSub`, to any depth. */
-  children: React.ReactNode
+/** The chevron at the end of a branch row: a `TreeChevron`, hidden while the sidebar shows only icons. */
+function SidebarMenuChevron({ className, ...props }: CollapsibleIconProps): React.ReactNode {
+  return <TreeChevron className={cn('sidebar-collapse-hide', className)} {...props} />;
 }
 
-/** A row that folds a nested list, for a submenu or a folder tree. The nested rows are hidden while only icons show. */
-function SidebarSub({ label, icon, children, className, ...props }: SidebarSubProps): React.JSX.Element {
-  return (
-    <Collapsible className={cn('sidebar-sub', className)} {...props}>
-      <CollapsibleTrigger render={<ListItemButton className="sidebar-item-trigger" />}>
-        {icon !== undefined && <Icon name={icon} aria-hidden />}
-        <ListItemContent className="sidebar-collapse-hide"><ListItemTitle>{label}</ListItemTitle></ListItemContent>
-        <CollapsibleIcon name="chevron-right" className="sidebar-sub-icon" />
-      </CollapsibleTrigger>
-      <CollapsiblePanel className="sidebar-collapse-hide">
-        <CollapsibleGuide>
-          <SidebarMenu>{children}</SidebarMenu>
-        </CollapsibleGuide>
-      </CollapsiblePanel>
-    </Collapsible>
-  );
+/** The children of a branch: a `TreeGroup`, hidden while the sidebar shows only icons. */
+function SidebarMenuGroup({ className, ...props }: TreeGroupProps): React.JSX.Element {
+  return <TreeGroup className={cn('sidebar-collapse-hide', className)} {...props} />;
 }
 
 /** A rule between groups. */
@@ -551,22 +514,26 @@ export {
   SidebarHeaderContent,
   SidebarHeaderMedia,
   SidebarHeaderTitle,
-  SidebarItem,
   SidebarMenu,
+  SidebarMenuBranch,
+  SidebarMenuChevron,
+  SidebarMenuGroup,
+  SidebarMenuIcon,
+  SidebarMenuItem,
+  SidebarMenuRow,
+  SidebarMenuTrigger,
   SidebarProvider,
   SidebarRail,
   SidebarSeparator,
-  SidebarSub,
   SidebarTrigger,
   useSidebar,
 };
 export type {
   SidebarCollapsedMode,
   SidebarGroupProps,
-  SidebarItemProps,
+  SidebarMenuTriggerProps,
   SidebarMode,
   SidebarProps,
   SidebarProviderProps,
-  SidebarSubProps,
   SidebarTriggerProps,
 };

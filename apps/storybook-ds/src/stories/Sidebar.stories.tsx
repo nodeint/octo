@@ -1,19 +1,26 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Badge } from '@workspace/ds/badge';
 import { Button } from '@workspace/ds/button';
+import { CollapsibleTrigger } from '@workspace/ds/collapsible';
 import { Flex } from '@workspace/ds/flex';
 import { Icon } from '@workspace/ds/icon';
 import { Input } from '@workspace/ds/input';
+import { ListItemAddon } from '@workspace/ds/list';
 import {
   Sidebar,
   SidebarContent,
   SidebarGroup,
   SidebarHeader,
-  SidebarItem,
   SidebarMenu,
+  SidebarMenuBranch,
+  SidebarMenuChevron,
+  SidebarMenuGroup,
+  SidebarMenuIcon,
+  SidebarMenuItem,
+  SidebarMenuRow,
+  SidebarMenuTrigger,
   SidebarProvider,
   SidebarRail,
-  SidebarSub,
   SidebarTrigger,
 } from '@workspace/ds/sidebar';
 import { Text } from '@workspace/ds/text';
@@ -153,17 +160,32 @@ export const RowActions: Story = {
           </SidebarHeader>
           <SidebarContent>
             <SidebarGroup label="Today">
-              <SidebarMenu>
-                <SidebarItem active actions={<Button variant="ghost" size="sm" shape="icon" aria-label="More"><Icon name="more-horizontal" /></Button>}>
-                  Planning the launch
-                </SidebarItem>
-                <SidebarItem>Pricing page copy</SidebarItem>
+              <SidebarMenu aria-label="Today">
+                <SidebarMenuItem selected>
+                  <SidebarMenuRow>
+                    <SidebarMenuTrigger>Planning the launch</SidebarMenuTrigger>
+                    <ListItemAddon>
+                      <Button variant="ghost" size="sm" shape="icon" aria-label="More"><Icon name="more-horizontal" /></Button>
+                    </ListItemAddon>
+                  </SidebarMenuRow>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                  <SidebarMenuRow><SidebarMenuTrigger>Pricing page copy</SidebarMenuTrigger></SidebarMenuRow>
+                </SidebarMenuItem>
               </SidebarMenu>
             </SidebarGroup>
             <SidebarGroup label="Yesterday">
-              <SidebarMenu>
-                <SidebarItem>Weekly report</SidebarItem>
-                <SidebarItem>A conversation with a very long title that has to be cut off</SidebarItem>
+              <SidebarMenu aria-label="Yesterday">
+                <SidebarMenuItem>
+                  <SidebarMenuRow><SidebarMenuTrigger>Weekly report</SidebarMenuTrigger></SidebarMenuRow>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                  <SidebarMenuRow>
+                    <SidebarMenuTrigger>
+                      A conversation with a very long title that has to be cut off
+                    </SidebarMenuTrigger>
+                  </SidebarMenuRow>
+                </SidebarMenuItem>
               </SidebarMenu>
             </SidebarGroup>
           </SidebarContent>
@@ -175,6 +197,37 @@ export const RowActions: Story = {
   ),
 };
 
+type FolderProps = { name: string, children: React.ReactNode };
+
+function Folder({ name, children }: FolderProps): React.JSX.Element {
+  return (
+    <SidebarMenuBranch defaultOpen>
+      <SidebarMenuRow>
+        <SidebarMenuIcon name="folder" />
+        <CollapsibleTrigger render={<SidebarMenuTrigger>{name}</SidebarMenuTrigger>} />
+        <SidebarMenuChevron />
+      </SidebarMenuRow>
+      <SidebarMenuGroup>{children}</SidebarMenuGroup>
+    </SidebarMenuBranch>
+  );
+}
+
+type FileProps = { name: string, selected?: boolean, badge?: string };
+
+function File({ name, selected, badge }: FileProps): React.JSX.Element {
+  return (
+    <SidebarMenuItem selected={selected}>
+      <SidebarMenuRow>
+        <SidebarMenuIcon name="file" />
+        <SidebarMenuTrigger>{name}</SidebarMenuTrigger>
+        {badge !== undefined && (
+          <ListItemAddon className="sidebar-collapse-hide"><Badge>{badge}</Badge></ListItemAddon>
+        )}
+      </SidebarMenuRow>
+    </SidebarMenuItem>
+  );
+}
+
 export const FileTree: Story = {
   parameters: { docs: { description: { story: 'An IDE: nested folders to any depth, and a rail that resizes the sidebar by drag or arrow keys.' } } },
   render: () => (
@@ -182,15 +235,15 @@ export const FileTree: Story = {
       <Frame>
         <Sidebar label="Files">
           <SidebarContent>
-            <SidebarMenu>
-              <SidebarSub icon="folder" label="src" defaultOpen>
-                <SidebarSub icon="folder" label="components" defaultOpen>
-                  <SidebarItem icon="file">Button.tsx</SidebarItem>
-                  <SidebarItem icon="file" active>Sidebar.tsx</SidebarItem>
-                </SidebarSub>
-                <SidebarItem icon="file" badge={<Badge>M</Badge>}>index.ts</SidebarItem>
-              </SidebarSub>
-              <SidebarItem icon="file">package.json</SidebarItem>
+            <SidebarMenu aria-label="Files">
+              <Folder name="src">
+                <Folder name="components">
+                  <File name="Button.tsx" />
+                  <File name="Sidebar.tsx" selected />
+                </Folder>
+                <File name="index.ts" badge="M" />
+              </Folder>
+              <File name="package.json" />
             </SidebarMenu>
           </SidebarContent>
           <SidebarRail />
