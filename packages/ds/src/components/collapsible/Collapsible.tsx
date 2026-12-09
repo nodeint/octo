@@ -4,7 +4,6 @@ import { cn } from '../../lib/utils';
 import { Box, type BoxProps } from '../box/Box';
 import { Icon, type IconProps } from '../icon/Icon';
 import { Stack } from '../stack/Stack';
-import { TextButton } from '../text-button/TextButton';
 
 /**
  * A region that opens and closes: a `Collapsible` root, a `CollapsibleTrigger` that toggles it, and a
@@ -12,9 +11,8 @@ import { TextButton } from '../text-button/TextButton';
  *
  * The default root is a `Stack` with no gap: the panel animates its height to 0, and a gap would stay and jump when
  * the panel mounts. Put the spacing inside the panel. Use `render` to supply a different layout.
- * The default trigger is a `TextButton` with the `ghost` variant: text with no fill and no border. Use `render` to
- * supply another skin, such as `Button`. Put a `CollapsibleIcon` in it to show the state: it turns while the panel
- * is open.
+ * The trigger has no default skin: pass `render` with the element you want, such as `Button` or `TextButton`.
+ * Put a `CollapsibleIcon` in it to show the state: it turns while the panel is open.
  */
 type CollapsibleProps = CollapsiblePrimitive.Root.Props;
 
@@ -33,16 +31,15 @@ function Collapsible({
   );
 }
 
+/** The toggle. It renders no skin of its own, a bare `<button>`: pass `render` to wear one, such as `Button` or `ListItemButton`. */
 function CollapsibleTrigger({
   className,
-  render,
   ...props
 }: CollapsiblePrimitive.Trigger.Props): React.JSX.Element {
   return (
     <CollapsiblePrimitive.Trigger
       data-slot="collapsible-trigger"
       className={cn('collapsible-trigger', className)}
-      render={render ?? <TextButton variant="ghost" />}
       {...props}
     />
   );

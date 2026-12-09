@@ -19,43 +19,6 @@
     & .sidebar-collapse-hide {
       display: none;
     }
-
-    & .sidebar-item-trigger {
-      justify-content: center;
-    }
-  }
-}
-
-.sidebar-item {
-  /* Over the end of the row, centered on it, so any number of controls keeps its place. */
-  & .sidebar-item-actions {
-    inset-block: 0;
-    inset-inline-end: var(--surface-space-sm);
-    display: flex;
-    align-items: center;
-    opacity: 0;
-    transition: opacity var(--motion-duration-fast) var(--default-transition-timing-function);
-  }
-
-  &:is(:hover, :focus-within) .sidebar-item-actions {
-    opacity: 1;
-  }
-}
-
-/* The actions sit over the end of the row, so the row keeps room for one icon button beside its text. */
-.sidebar-item[data-sidebar-actions] .sidebar-item-trigger {
-  padding-inline-end: calc(var(--control-height-sm) + var(--surface-space-md));
-}
-
-.sidebar-sub-icon {
-  --collapsible-icon-open-rotate: 90deg;
-
-  margin-inline-start: auto;
-}
-
-.sidebar-group-trigger {
-  justify-content: space-between;
-  width: 100%;
 }
 
 /* A strip over the edge that faces the main area. Its line shows on hover, focus and drag. */
@@ -89,4 +52,5 @@
   &:is(:hover, :focus-visible, :active)::after {
     background-color: var(--base-border);
   }
+}
 }

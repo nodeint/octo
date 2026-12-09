@@ -12,6 +12,7 @@ import {
 } from '../collapsible/Collapsible';
 import { Stack, type StackProps } from '../stack/Stack';
 import { Text, type TextProps } from '../text/Text';
+import { TextButton } from '../text-button/TextButton';
 
 type TraceStatus = 'running' | 'error' | 'pending';
 type TraceEmphasis = 'quiet' | 'strong';
@@ -111,7 +112,7 @@ function TraceCollapsibleTrigger({
   ...props
 }: React.ComponentProps<typeof CollapsibleTrigger>): React.JSX.Element {
   return (
-    <CollapsibleTrigger data-slot="trace-collapsible-trigger" {...props}>
+    <CollapsibleTrigger data-slot="trace-collapsible-trigger" render={<TextButton variant="ghost" />} {...props}>
       {children}
       <CollapsibleIcon />
     </CollapsibleTrigger>

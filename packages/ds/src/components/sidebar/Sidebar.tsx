@@ -6,7 +6,6 @@ import { withDefaultVariant } from '../../lib/action';
 import { type OmitFromUnion } from '../../lib/paint';
 import { clampWidth, type SidebarSide, widthAfterDrag, widthAfterKey } from '../../lib/sidebar-width';
 import { cn } from '../../lib/utils';
-import { Box, type BoxProps } from '../box/Box';
 import { Button } from '../button/Button';
 import {
   Collapsible,
@@ -25,7 +24,16 @@ import {
 } from '../drawer/Drawer';
 import { Icon } from '../icon/Icon';
 import { ItemGroupLabel } from '../item/Item';
-import { ListItem, ListItemContent, type ListItemProps, ListItemTitle } from '../list/List';
+import {
+  ListItem,
+  ListItemAddon,
+  ListItemButton,
+  ListItemContent,
+  type ListItemProps,
+  ListItemTitle,
+  ListItemTrigger,
+  type ListItemTriggerProps,
+} from '../list/List';
 import {
   Panel,
   PanelFooter,
@@ -302,7 +310,10 @@ function SidebarGroup({
   if (collapsible && label !== undefined) {
     return (
       <Collapsible defaultOpen={defaultOpen}>
-        <CollapsibleTrigger className="sidebar-group-trigger sidebar-collapse-hide">
+        <CollapsibleTrigger
+          render={<ListItemButton variant="ghost" />}
+          className="sidebar-group-trigger sidebar-collapse-hide"
+        >
           {label}
           <CollapsibleIcon />
         </CollapsibleTrigger>
@@ -329,7 +340,7 @@ function SidebarMenu(props: StackProps): React.JSX.Element {
   return <Stack role="list" gap="xs" {...props} />;
 }
 
-type SidebarItemProps = Omit<BoxProps, 'render' | 'children'> & {
+type SidebarItemProps = Omit<ListItemProps, 'render' | 'children' | 'active' | 'variant'> & {
   /** The row label. */
   children: React.ReactNode
   /** The icon before the label. It stays visible while the sidebar shows only icons. */
@@ -343,12 +354,15 @@ type SidebarItemProps = Omit<BoxProps, 'render' | 'children'> & {
   /** The label of the tooltip shown while the sidebar shows only icons. Defaults to `children` when it is text. */
   tooltip?: string
   /** The element of the primary action, such as a router link. Defaults to a button. */
-  render?: ListItemProps['render']
+  render?: ListItemTriggerProps['render']
   /** Props for the primary action. */
-  triggerProps?: Omit<ListItemProps, 'render' | 'children' | 'active'>
+  triggerProps?: Omit<ListItemTriggerProps, 'render' | 'children'>
 }
 
-/** One row of a menu: an icon and a label that act as one link or button, with optional badge and actions. */
+/**
+ * One row of a menu, built as a `ListItem`: the icon and the badge are `ListItemAddon`s, and the label is the
+ * `ListItemTrigger` that acts for the whole row, so `actions` beside it act on their own.
+ */
 function SidebarItem({
   icon,
   active = false,
@@ -367,45 +381,45 @@ function SidebarItem({
   const tooltipLabel = tooltip ?? (typeof children === 'string' ? children : undefined);
 
   const trigger = (
-    <ListItem
+    <ListItemTrigger
       render={render}
-      active={active}
       className="sidebar-item-trigger"
+      aria-current={active ? 'page' : undefined}
       aria-label={isIconOnly ? tooltipLabel : undefined}
       {...triggerProps}
     >
-      {icon !== undefined && <Icon name={icon} aria-hidden />}
-      <ListItemContent className="sidebar-collapse-hide"><ListItemTitle>{children}</ListItemTitle></ListItemContent>
-      {badge !== undefined && <span className="sidebar-collapse-hide">{badge}</span>}
-    </ListItem>
+      <span className="sidebar-collapse-hide">{children}</span>
+    </ListItemTrigger>
   );
 
   return (
-    <Box
-      position="relative"
-      width="full"
+    <ListItem
       role="listitem"
-      data-sidebar-active={active ? '' : undefined}
-      data-sidebar-actions={actions === undefined ? undefined : ''}
+      active={active}
+      aria-current={undefined}
       className={cn('sidebar-item', className)}
       {...props}
     >
-      {isIconOnly && tooltipLabel !== undefined
-        ? (
-            <Tooltip>
-              <TooltipTrigger render={trigger} />
-              <TooltipPopup side={side === 'left' ? 'right' : 'left'}>
-                <TooltipContent>{tooltipLabel}</TooltipContent>
-              </TooltipPopup>
-            </Tooltip>
-          )
-        : trigger}
+      {icon !== undefined && <ListItemAddon><Icon name={icon} aria-hidden /></ListItemAddon>}
+      <ListItemContent className="sidebar-item-content">
+        <ListItemTitle>
+          {isIconOnly && tooltipLabel !== undefined
+            ? (
+                <Tooltip>
+                  <TooltipTrigger render={trigger} />
+                  <TooltipPopup side={side === 'left' ? 'right' : 'left'}>
+                    <TooltipContent>{tooltipLabel}</TooltipContent>
+                  </TooltipPopup>
+                </Tooltip>
+              )
+            : trigger}
+        </ListItemTitle>
+      </ListItemContent>
+      {badge !== undefined && <ListItemAddon className="sidebar-collapse-hide">{badge}</ListItemAddon>}
       {actions !== undefined && (
-        <Box position="absolute" z="raised" className="sidebar-item-actions sidebar-collapse-hide">
-          {actions}
-        </Box>
+        <ListItemAddon className="sidebar-item-actions sidebar-collapse-hide">{actions}</ListItemAddon>
       )}
-    </Box>
+    </ListItem>
   );
 }
 
@@ -422,7 +436,7 @@ type SidebarSubProps = Omit<React.ComponentProps<typeof Collapsible>, 'children'
 function SidebarSub({ label, icon, children, className, ...props }: SidebarSubProps): React.JSX.Element {
   return (
     <Collapsible className={cn('sidebar-sub', className)} {...props}>
-      <CollapsibleTrigger render={<ListItem className="sidebar-item-trigger" />}>
+      <CollapsibleTrigger render={<ListItemButton className="sidebar-item-trigger" />}>
         {icon !== undefined && <Icon name={icon} aria-hidden />}
         <ListItemContent className="sidebar-collapse-hide"><ListItemTitle>{label}</ListItemTitle></ListItemContent>
         <CollapsibleIcon name="chevron-right" className="sidebar-collapse-hide sidebar-sub-icon" />

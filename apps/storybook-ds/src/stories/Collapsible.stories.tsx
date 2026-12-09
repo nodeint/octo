@@ -12,6 +12,7 @@ import {
 import { Grid } from '@workspace/ds/grid';
 import { Input } from '@workspace/ds/input';
 import { Stack } from '@workspace/ds/stack';
+import { TextButton } from '@workspace/ds/text-button';
 import { Text } from '@workspace/ds/text';
 import { type ReactNode, useId, useState } from 'react';
 import { useArgs } from 'storybook/preview-api';
@@ -115,7 +116,7 @@ export const OpenStates: Story = {
           {(['Closed', 'Open'] as const).map((state) => (
             <Framed key={state} caption={`${availability} · ${state}`}>
               <Collapsible defaultOpen={state === 'Open'} disabled={availability === 'Disabled'}>
-                <CollapsibleTrigger>
+                <CollapsibleTrigger render={<TextButton variant="ghost" />}>
                   <CollapsibleIcon />
                   <Text variant="label">Build settings</Text>
                 </CollapsibleTrigger>
@@ -137,7 +138,7 @@ export const FocusVisible: Story = {
   },
   render: () => (
     <Collapsible defaultOpen>
-      <CollapsibleTrigger>
+      <CollapsibleTrigger render={<TextButton variant="ghost" />}>
         <CollapsibleIcon />
         <Text variant="label">Deployment region</Text>
       </CollapsibleTrigger>
@@ -170,7 +171,7 @@ function ControlledDeployment(): React.JSX.Element {
         render={<Stack<'section'> render={<section />} bordered radius="md" p="md" gap="sm" />}
         style={{ alignSelf: 'stretch' }}
       >
-        <CollapsibleTrigger style={{ justifyContent: 'space-between' }}>
+        <CollapsibleTrigger render={<TextButton variant="ghost" />} style={{ justifyContent: 'space-between' }}>
           <Text variant="label">{DETAILS_LABEL}</Text>
           <CollapsibleIcon />
         </CollapsibleTrigger>
@@ -197,7 +198,7 @@ export const ControlledOpen: Story = {
 function Group({ label, children }: { label: string; children: ReactNode }): React.JSX.Element {
   return (
     <Collapsible defaultOpen>
-      <CollapsibleTrigger>
+      <CollapsibleTrigger render={<TextButton variant="ghost" />}>
         <CollapsibleIcon name="chevron-right" style={RIGHT_CHEVRON_TURN} />
         <Text variant="label">{label}</Text>
       </CollapsibleTrigger>
@@ -233,7 +234,7 @@ export const Nested: Story = {
 function ReleaseNotes({ children, label }: { children: ReactNode; label: string }): React.JSX.Element {
   return (
     <Collapsible defaultOpen>
-      <CollapsibleTrigger style={{ justifyContent: 'space-between' }}>
+      <CollapsibleTrigger render={<TextButton variant="ghost" />} style={{ justifyContent: 'space-between' }}>
         <Text variant="label">{label}</Text>
         <CollapsibleIcon />
       </CollapsibleTrigger>
@@ -279,7 +280,7 @@ export const HiddenUntilFound: Story = {
   render: () => (
     <Box bordered radius="md" p="md">
       <Collapsible>
-        <CollapsibleTrigger style={{ justifyContent: 'space-between' }}>
+        <CollapsibleTrigger render={<TextButton variant="ghost" />} style={{ justifyContent: 'space-between' }}>
           <Text variant="label">Audit record</Text>
           <CollapsibleIcon />
         </CollapsibleTrigger>

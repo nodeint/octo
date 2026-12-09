@@ -1,30 +1,58 @@
-import { mergeProps } from '@base-ui/react/merge-props';
-import { useRender } from '@base-ui/react/use-render';
-
-import { menuItemPaint, type MenuItemVariant } from '../../lib/menu-item';
-import { paintName } from '../../lib/paint';
-import { cn } from '../../lib/utils';
+import type { MenuItemVariant } from '../../lib/menu-item';
+import { Action, type ActionProps } from '../action/Action';
 import { Stack, type StackProps } from '../stack/Stack';
 import { Text } from '../text/Text';
 
 type ListProps = StackProps;
 
-/** A column of `ListItem` rows. It sets no `role`, so a button in it stays a plain button. */
+/** A column of `ListItem` or `ListItemButton` rows. It sets no `role`, so a button in it stays a plain button. */
 function List(props: ListProps): React.JSX.Element {
   return <Stack data-slot="list" {...props} />;
 }
 
-type ListItemProps = useRender.ComponentProps<'button'> & {
+type ListItemVariant = MenuItemVariant;
+
+type ListItemOwnProps = {
   /** `ghost` is a plain row; `destructive` marks one that removes something. Default `ghost`. */
-  variant?: MenuItemVariant;
+  variant?: ListItemVariant;
   /** Marks the row for the page the user is on: it sets `aria-current="page"` and the selected paint. */
   active?: boolean;
 };
 
+type ListItemProps = Omit<ActionProps<'div'>, 'variant' | 'tone' | 'emphasis' | 'size' | 'shape'> & ListItemOwnProps;
+
+type ListItemButtonProps = Omit<ActionProps<'button'>, 'variant' | 'tone' | 'emphasis' | 'size' | 'shape'> & ListItemOwnProps;
+
+/** The paint of a row: the selected pair for the current page, else the pair of its variant. */
+function listItemPaint(variant: ListItemVariant, active: boolean): { tone: 'base' | 'destructive', emphasis: 'ghost' | 'solid-subtle' } {
+  if (active) {
+    return { tone: 'base', emphasis: 'solid-subtle' };
+  }
+  return { tone: variant === 'destructive' ? 'destructive' : 'base', emphasis: 'ghost' };
+}
+
 /**
- * A row you can press: an optional leading icon, a `ListItemContent`, and an optional trailing icon.
- * It renders a `<button type="button">`; pass `render` for a link or a router link.
- * It wears the `menu-item` row (plus `list-row`), so the same content sits in a `DropdownMenuItem`.
+ * A row of a list: an optional leading icon, a `ListItemContent`, and an optional trailing icon.
+ * It is an `Action` rendered as a `div`, so it takes no click handler of its own. Put a `ListItemTrigger` in its
+ * title to make the whole row act, and place trailing buttons beside the content; they act on their own.
+ * For a row that is itself one button or link, use `ListItemButton`.
+ */
+function ListItem({ variant = 'ghost', active = false, ...props }: ListItemProps): React.JSX.Element {
+  return (
+    <Action
+      {...listItemPaint(variant, active)}
+      size="md"
+      justify="flex-start"
+      aria-current={active ? 'page' : undefined}
+      data-slot="list-item"
+      {...props}
+    />
+  );
+}
+
+/**
+ * A row you can press: a `ListItem` that is one `<button type="button">`. Pass `render` for a link or a router link.
+ * Use it for a short list of commands, such as the rows of a menu.
  *
  * Accessibility contract:
  * - content is phrasing content (text, an inline svg) with no interactive descendants;
@@ -32,25 +60,72 @@ type ListItemProps = useRender.ComponentProps<'button'> & {
  * - disable it with native `disabled`. `aria-disabled` only paints the disabled state and blocks the pointer;
  *   it does not stop Enter or Space from running `onClick`.
  */
-function ListItem({ variant = 'ghost', active = false, className, render, ...props }: ListItemProps): React.JSX.Element {
-  return useRender({
-    defaultTagName: 'button',
-    props: mergeProps<'button'>(
-      {
-        'type': render === undefined ? 'button' : undefined,
-        'aria-current': active ? 'page' : undefined,
-        'className': cn('menu-item list-row', className),
-      },
-      props
-    ),
-    render,
-    state: { slot: 'list-item', paint: active ? paintName({ tone: 'base', emphasis: 'solid-subtle' }) : menuItemPaint(variant) },
-  });
+function ListItemButton({ variant = 'ghost', active = false, render, ...props }: ListItemButtonProps): React.JSX.Element {
+  return (
+    <Action<'button'>
+      {...listItemPaint(variant, active)}
+      size="md"
+      justify="flex-start"
+      aria-current={active ? 'page' : undefined}
+      render={render ?? <button type="button" />}
+      data-slot="list-item-button"
+      {...props}
+    />
+  );
+}
+
+/**
+ * A leading or trailing element of a row, such as an icon, a badge or a button. Its place is its order among
+ * the siblings: before `ListItemContent` it leads, after it it trails. It never shrinks.
+ * It sits at the stacking step of a `ListItemTrigger`'s cover, so an addon after the trigger stays pressable
+ * and one before it does not block the row.
+ */
+function ListItemAddon(props: StackProps): React.JSX.Element {
+  return (
+    <Stack
+      render={<span />}
+      orientation="horizontal"
+      gap="xs"
+      position="relative"
+      z="raised"
+      style={{ flexShrink: 0 }}
+      data-slot="list-item-addon"
+      {...props}
+    />
+  );
 }
 
 /** The text column of a row. It takes the space between the icons and holds a title and a description. */
-function ListItemContent({ className, ...props }: React.ComponentProps<'span'>): React.JSX.Element {
-  return <span data-slot="list-item-content" className={className} {...props} />;
+function ListItemContent({ style, ...props }: StackProps): React.JSX.Element {
+  return (
+    <Stack
+      render={<span />}
+      flex="1"
+      gap="0"
+      style={{ minWidth: 0, ...style }}
+      data-slot="list-item-content"
+      {...props}
+    />
+  );
+}
+
+type ListItemTriggerProps = Omit<ActionProps<'button'>, 'variant' | 'tone' | 'emphasis' | 'size' | 'shape'>;
+
+/**
+ * The primary action of a `ListItem`: a button (or a rendered link) that stretches over the whole row.
+ * Put it in `ListItemTitle`. The row takes no click handler, so trailing buttons act on their own
+ * without stopping propagation, and the row is reachable from the keyboard.
+ */
+function ListItemTrigger({ render, ...props }: ListItemTriggerProps): React.JSX.Element {
+  return (
+    <Action<'button'>
+      variant="ghost"
+      shape="text"
+      render={render ?? <button type="button" />}
+      data-slot="list-item-trigger"
+      {...props}
+    />
+  );
 }
 
 /** The row's label. It truncates on one line. */
@@ -63,5 +138,14 @@ function ListItemDescription(props: React.ComponentProps<'span'>): React.JSX.Ele
   return <Text variant="description" overflow="clamp-1" data-slot="list-item-description" {...props} />;
 }
 
-export { List, ListItem, ListItemContent, ListItemDescription, ListItemTitle };
-export type { ListItemProps, ListProps };
+export {
+  List,
+  ListItem,
+  ListItemAddon,
+  ListItemButton,
+  ListItemContent,
+  ListItemDescription,
+  ListItemTitle,
+  ListItemTrigger,
+};
+export type { ListItemButtonProps, ListItemProps, ListItemTriggerProps, ListProps };

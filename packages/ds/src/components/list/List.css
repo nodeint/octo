@@ -1,31 +1,25 @@
 /*
- * A standalone row on the menu-item recipe (styles/recipes/menu.css). The menu items need none of this, so it
- * selects by the `list-row` class (a trigger that wraps the row, such as `CollapsibleTrigger`, sets its own data-slot)
- * and leaves them as they are: a button does not stretch by itself, a menu has no
- * keyboard ring beyond its highlight, and its disabled state is Base UI's data-disabled.
+ * The row and its parts are components (`Action`, `Stack`, `Text`); this file holds only what a component cannot
+ * express: the trigger's cover over the row and the row's ring, both keyed by `data-slot`.
  */
-/* `.list-item` is the older strip recipe, so this class is `list-row`. */
-.list-row {
-  width: 100%;
-  text-align: start;
 
-  &:focus-visible {
-    box-shadow: var(--variant-shadow-focus);
-    outline: var(--focus-width) solid transparent;
-  }
+/* The trigger stretches over the whole row, so a click anywhere on the row acts and trailing buttons stay above it. */
+[data-slot='list-item-trigger'].action {
+  outline: none;
+  box-shadow: none;
 
-  &:disabled,
-  &[aria-disabled='true'] {
-    pointer-events: none;
-    background-color: var(--variant-bg, transparent);
-    color: var(--variant-fg-muted);
+  &::after {
+    inset: 0;
+    z-index: var(--z-raised);
+    height: auto;
+    min-height: 0;
+    transform: none;
   }
 }
 
-/* The text column takes the space between the icons and shrinks so a long title can truncate. */
-[data-slot='list-item-content'] {
-  display: flex;
-  flex: 1 1 0%;
-  flex-direction: column;
-  min-width: 0;
+/* The ring shows on the row, not on the text of the trigger. */
+[data-slot='list-item']:has([data-slot='list-item-trigger']:focus-visible) {
+  border-color: var(--variant-border-focus);
+  box-shadow: var(--variant-shadow-focus);
+  outline: var(--focus-width) solid transparent;
 }
