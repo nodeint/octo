@@ -1,5 +1,6 @@
 import * as React from 'react';
 
+import { withDefaultVariant } from '../../lib/action';
 import type { FieldWidth } from '../../lib/field-width';
 import { type GroupFieldVariant, resolveGroupPaint } from '../../lib/group-paint';
 import type { OmitFromUnion } from '../../lib/paint';
@@ -90,7 +91,7 @@ function InputGroupButton({
       type={type}
       size={size}
       className={cn('input-group-button', className)}
-      {...(props.tone === undefined ? { ...props, variant: props.variant ?? 'plain' } : props)}
+      {...withDefaultVariant(props, 'ghost')}
     />
   );
 }

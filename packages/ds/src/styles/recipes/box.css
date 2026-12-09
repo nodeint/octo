@@ -3,8 +3,18 @@
  * so Stack and Grid share these rules. Nothing here sets display or layout; `gap` only applies when the element is already flex or grid.
  */
 
-/* Not inherited: a nested Box would otherwise paint its ancestor's shadow. */
+/* Not inherited: a nested Box would otherwise paint its ancestor's shadow, or draw its border in the ancestor's style. */
 @property --box-elevation {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --box-border-type {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --box-border-width {
   syntax: '*';
   inherits: false;
 }
@@ -78,6 +88,10 @@
   box-shadow: var(--box-elevation, 0 0 #0000);
   &[data-paint] {
     --box-border-color: var(--variant-border);
+  }
+
+  /* An action paints itself (styles of components/action/Action.css), with its hover and group colors. */
+  &[data-paint]:not(.action) {
     color: var(--variant-fg);
     background-color: var(--variant-bg);
     border-color: var(--box-border-color);

@@ -2,6 +2,8 @@
 
 import * as React from 'react';
 
+import { withDefaultVariant } from '../../lib/action';
+import { type OmitFromUnion } from '../../lib/paint';
 import { clampWidth, type SidebarSide, widthAfterDrag, widthAfterKey } from '../../lib/sidebar-width';
 import { cn } from '../../lib/utils';
 import { Box, type BoxProps } from '../box/Box';
@@ -439,14 +441,13 @@ function SidebarSeparator(props: React.ComponentProps<typeof Separator>): React.
   return <Separator data-slot="sidebar-separator" {...props} />;
 }
 
-type SidebarTriggerProps = Omit<React.ComponentProps<typeof Button>, 'children'>
+type SidebarTriggerProps = OmitFromUnion<React.ComponentProps<typeof Button>, 'children'>
 
 /** An icon button that collapses an expanded sidebar and expands any other. Place it anywhere under the provider. */
 function SidebarTrigger({ onClick, ...props }: SidebarTriggerProps): React.JSX.Element {
   const { toggle, mode } = useSidebar();
   return (
     <Button
-      variant="plain"
       size="sm"
       shape="icon"
       aria-label="Toggle sidebar"
@@ -455,7 +456,7 @@ function SidebarTrigger({ onClick, ...props }: SidebarTriggerProps): React.JSX.E
         onClick?.(event);
         if (!event.defaultPrevented) toggle();
       }}
-      {...props}
+      {...withDefaultVariant(props, 'ghost')}
     >
       <Icon name="panel-left" />
     </Button>

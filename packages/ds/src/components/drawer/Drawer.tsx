@@ -99,7 +99,7 @@ function DrawerCloseButton({ ...props }: DrawerPrimitive.Close.Props): React.JSX
   return (
     <DrawerPrimitive.Close
       data-slot="drawer-close-button"
-      render={<Button variant="plain" className="modal-close-button" size="sm" shape="icon" />}
+      render={<Button variant="ghost" className="modal-close-button" size="sm" shape="icon" />}
       {...props}
     >
       <Icon name="x" />

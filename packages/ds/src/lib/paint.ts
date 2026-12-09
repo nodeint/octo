@@ -4,82 +4,6 @@
  * The CSS sets live in styles/variants/.
  */
 
-// Action
-type ActionTone = 'base' | 'primary' | 'destructive'
-type ActionEmphasis = 'solid' | 'solid-subtle' | 'ghost' | 'ghost-subtle'
-
-type ButtonVariant =
-  | 'default'
-  | 'outline'
-  | 'secondary'
-  | 'ghost'
-  | 'muted'
-  | 'destructive'
-type ToggleVariant = 'ghost' | 'outline'
-type ToggleEmphasis = 'ghost'
-
-/** The only exposed tone and emphasis pairs. */
-type ButtonAxes =
-  | { tone: 'primary', emphasis: 'solid' }
-  | { tone: 'base', emphasis: 'solid-subtle' | 'ghost' | 'ghost-subtle' }
-  | { tone: 'destructive', emphasis: 'solid-subtle' }
-
-type ButtonPaint =
-  | { variant?: ButtonVariant, tone?: never, emphasis?: never }
-  | ({ variant?: never } & ButtonAxes)
-
-type TogglePaint =
-  | { variant?: ToggleVariant, emphasis?: never }
-  | { variant?: never, emphasis: ToggleEmphasis }
-
-interface LoosePaint {
-  variant?: ButtonVariant
-  tone?: ActionTone
-  emphasis?: ActionEmphasis
-}
-
-const BUTTON_PRESETS: Record<ButtonVariant, Preset<ActionTone, ActionEmphasis>> = {
-  default: { tone: 'primary', emphasis: 'solid' },
-  secondary: { tone: 'base', emphasis: 'solid-subtle' },
-  outline: { tone: 'base', emphasis: 'ghost', bordered: true },
-  ghost: { tone: 'base', emphasis: 'ghost' },
-  muted: { tone: 'base', emphasis: 'ghost-subtle' },
-  destructive: { tone: 'destructive', emphasis: 'solid-subtle' },
-};
-
-/** Resolve a button preset or axis pair; `fallback` is the component's default preset. */
-function resolveButtonPaint(
-  paint: { variant?: ButtonVariant, tone?: ActionTone, emphasis?: ActionEmphasis },
-  fallback: ButtonVariant,
-): ResolvedPaint<ActionTone, ActionEmphasis> {
-  return resolvePreset(BUTTON_PRESETS, paint, fallback);
-}
-
-/** Resolve a toggle preset or emphasis; tone is always base. */
-function resolveTogglePaint(
-  { variant, emphasis }: { variant?: ToggleVariant, emphasis?: ToggleEmphasis },
-  fallback: ToggleVariant,
-): ResolvedPaint<ActionTone, ActionEmphasis> {
-  return { tone: 'base', emphasis: 'ghost', bordered: emphasis === undefined && (variant ?? fallback) === 'outline' };
-}
-
-/** Apply a forwarder's default preset unless the caller chose a preset or an axis pair. */
-function withDefaultVariant<P extends { variant?: ButtonVariant, tone?: ActionTone }>(
-  props: P,
-  fallback: ButtonVariant,
-): P {
-  return props.tone === undefined ? { ...props, variant: props.variant ?? fallback } : props;
-}
-
-function hasAxes(paint: LoosePaint): paint is ButtonAxes & { variant?: undefined } {
-  return paint.tone !== undefined && paint.emphasis !== undefined;
-}
-
-/** Narrow loose destructured paint props back to the exclusive preset-or-axes type. */
-function toButtonPaint(paint: LoosePaint, fallback: ButtonVariant): ButtonPaint {
-  return hasAxes(paint) ? paint : { variant: paint.variant ?? fallback };
-}
-
 /** Omit that keeps each member of a union, so the preset or axes choice survives. */
 type OmitFromUnion<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never
 
@@ -155,7 +79,7 @@ function resolveSurfacePaint(
 /** A preset: one approved tone and emphasis pair, and whether it draws its border. */
 type Preset<T, E> = { tone: T, emphasis: E, bordered?: true }
 
-interface ResolvedPaint<T = ActionTone | SurfaceTone, E = ActionEmphasis | SurfaceEmphasis> {
+interface ResolvedPaint<T = SurfaceTone, E = SurfaceEmphasis> {
   tone: T
   emphasis: E
   /** Whether the preset draws its border; the paint always carries the border color. */
@@ -180,38 +104,26 @@ function resolvePreset<V extends string, T, E>(
  * The name is `{tone}-{emphasis}` (`base-ghost`, `blue-surface`).
  * The type allows every pair; the blocks that exist are the ones in styles/variants/, one file per tone.
  */
-type PaintName = `${ActionTone | SurfaceTone}-${ActionEmphasis | SurfaceEmphasis}`;
+type PaintName = `${SurfaceTone}-${SurfaceEmphasis}`;
 
 /** Join a resolved tone and emphasis into the `data-paint` value. */
 function paintName(paint: {
-  tone: ActionTone | SurfaceTone
-  emphasis: ActionEmphasis | SurfaceEmphasis
+  tone: SurfaceTone
+  emphasis: SurfaceEmphasis
 }): PaintName {
   return `${paint.tone}-${paint.emphasis}`;
 }
 
-export {
-  paintName,
-  resolveButtonPaint,
-  resolveSurfacePaint,
-  resolveTogglePaint,
-  toButtonPaint,
-  withDefaultVariant,
-};
+export { paintName, resolvePreset, resolveSurfacePaint };
 export type {
-  ActionEmphasis,
-  ActionTone,
-  ButtonPaint,
-  ButtonVariant,
   OmitFromUnion,
   PaintName,
+  Preset,
+  ResolvedPaint,
   SurfaceAxes,
   SurfaceEmphasis,
   SurfacePaint,
   SurfaceTone,
   SurfaceVariant,
   SwatchTone,
-  ToggleEmphasis,
-  TogglePaint,
-  ToggleVariant,
 };

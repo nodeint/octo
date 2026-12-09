@@ -238,7 +238,7 @@ export const Group: Story = {
               <ItemDescription>{person.email}</ItemDescription>
             </ItemContent>
             <ItemActions>
-              <Button variant="subtle" size="sm" shape="icon" aria-label={`Invite ${person.username}`}>
+              <Button variant="muted" size="sm" shape="icon" aria-label={`Invite ${person.username}`}>
                 <Icon name="plus" />
               </Button>
             </ItemActions>
@@ -325,7 +325,7 @@ function TriggerRows(): React.JSX.Element {
               </ItemContent>
               <ItemActions>
                 <Button
-                  variant="subtle"
+                  variant="muted"
                   size="sm"
                   shape="icon"
                   aria-label={`Copy ${person.username}`}

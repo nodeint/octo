@@ -1,6 +1,7 @@
 import { Button as ButtonPrimitive } from '@base-ui/react/button';
 
-import { paintName, type ActionEmphasis, type ActionTone, type SurfaceTone } from '../../lib/paint';
+import { type ActionEmphasis, type ActionTone } from '../../lib/action';
+import { paintName, type SurfaceTone } from '../../lib/paint';
 import { cn } from '../../lib/utils';
 import type { ButtonSize } from '../button/Button';
 import type { FlexJustify } from '../flex/Flex';

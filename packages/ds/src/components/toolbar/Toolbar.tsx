@@ -1,6 +1,7 @@
 import { Toolbar as ToolbarPrimitive } from '@base-ui/react/toolbar';
 
-import { type ButtonPaint, type ButtonVariant, paintName, resolveButtonPaint, resolveTogglePaint, type SurfaceEmphasis, type SurfaceTone, type TogglePaint } from '../../lib/paint';
+import { type ActionPaint, type ActionVariant, resolveActionPaint, resolveTogglePaint, type TogglePaint } from '../../lib/action';
+import { paintName, type SurfaceEmphasis, type SurfaceTone } from '../../lib/paint';
 import { cn } from '../../lib/utils';
 import { type ButtonShape, type ButtonSize } from '../button/Button';
 import { type ButtonGroupSize } from '../button-group/ButtonGroup';
@@ -50,7 +51,7 @@ function ToolbarGroup({
   );
 }
 
-type ToolbarButtonProps = ToolbarPrimitive.Button.Props & ButtonPaint & {
+type ToolbarButtonProps = ToolbarPrimitive.Button.Props & ActionPaint & {
   size?: ButtonSize
   shape?: ButtonShape
 }
@@ -69,7 +70,7 @@ function ToolbarButton({
   shape = 'default',
   ...props
 }: ToolbarButtonProps): React.JSX.Element {
-  const paint = resolveButtonPaint({ variant, tone, emphasis }, 'ghost');
+  const paint = resolveActionPaint({ variant, tone, emphasis }, 'ghost');
   return (
     <ToolbarPrimitive.Button
       data-slot="toolbar-button"
@@ -187,7 +188,7 @@ export {
 };
 type ToolbarButtonSize = ButtonSize
 type ToolbarButtonShape = ButtonShape
-type ToolbarButtonVariant = ButtonVariant
+type ToolbarButtonVariant = ActionVariant
 
 export type {
   ToolbarButtonProps,

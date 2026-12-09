@@ -1,8 +1,8 @@
 import { Button as ButtonPrimitive } from '@base-ui/react/button';
 
+import type { ActionPaint } from '../../lib/action';
 import type { FlexItem } from '../../lib/flex';
-import { paintName, resolveSurfacePaint, type SurfacePaint } from '../../lib/paint';
-import { cn } from '../../lib/utils';
+import { Action } from '../action/Action';
 import type { FlexJustify } from '../flex/Flex';
 
 type ButtonSize = 'xs' | 'sm' | 'md' | 'lg';
@@ -10,7 +10,7 @@ type ButtonShape = 'default' | 'icon';
 /** `adaptive` rounds the action concentrically with the Box around it; the default. */
 type ButtonRadius = 'adaptive';
 
-type ButtonProps = ButtonPrimitive.Props & SurfacePaint & {
+type ButtonProps = ButtonPrimitive.Props & ActionPaint & {
   /**
    * The control height, inline padding, gap, radius, icon size and text step (font size and line height).
    * Default `md`.
@@ -31,7 +31,7 @@ type ButtonProps = ButtonPrimitive.Props & SurfacePaint & {
 };
 
 /**
- * A native `<button type="button">` styled only by the `button` recipe.
+ * A native `<button type="button">` rendered by `Action`, so it takes the `action` recipe.
  *
  * Accessibility contract:
  * - content is phrasing content (text, an inline svg) with no interactive descendants;
@@ -42,9 +42,6 @@ type ButtonProps = ButtonPrimitive.Props & SurfacePaint & {
  *   Enter or Space from running `onClick`.
  */
 function Button({
-  variant,
-  tone,
-  emphasis,
   size = 'md',
   shape = 'default',
   radius,
@@ -52,23 +49,20 @@ function Button({
   justify,
   bordered,
   className,
+  style,
   render,
   ...props
 }: ButtonProps): React.JSX.Element {
-  const paint = resolveSurfacePaint({ variant, tone, emphasis }, 'primary');
   return (
-    <ButtonPrimitive
-      data-slot="button"
-      data-action-justify={justify}
+    <Action<'button'>
+      size={size}
+      shape={shape}
+      radius={radius}
+      flex={flex}
+      justify={justify}
+      bordered={bordered}
+      render={<ButtonPrimitive className={className} style={style} render={render} />}
       {...props}
-      data-paint={paintName(paint)}
-      data-bordered={(bordered ?? paint.bordered) || undefined}
-      data-action-size={size}
-      data-shape={shape}
-      data-action-radius={radius}
-      data-flex={flex}
-      className={cn('action', className)}
-      render={render}
     />
   );
 }

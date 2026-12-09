@@ -6,25 +6,29 @@ import { expect, fn, userEvent, waitFor } from 'storybook/test';
 import { PlusIcon } from '../support/icons';
 import { Captioned, Matrix } from '../support/matrix';
 import { browserPointer } from '../support/pointer';
-import { SEMANTIC_TONES, SWATCH_TONES } from '../support/tones';
 
-const VARIANTS = ['primary', 'secondary', 'destructive', 'outline', 'plain', 'subtle', 'success', 'warning', 'info'] as const;
+const VARIANTS = ['default', 'secondary', 'outline', 'ghost', 'muted', 'destructive'] as const;
+const TONES = ['base', 'primary', 'destructive'] as const;
 const EMPHASES = ['solid', 'solid-subtle', 'ghost', 'ghost-subtle'] as const;
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
 const JUSTIFICATIONS = ['flex-start', 'center', 'flex-end', 'space-between', 'space-around', 'space-evenly'] as const;
 
-/** The tone and emphasis each variant preset stands for (see `SURFACE_PRESETS` in the design system). */
+/** The tone and emphasis each variant preset stands for (see `ACTION_PRESETS` in the design system). */
 const PRESET_AXES = {
-  primary: 'primary / solid',
+  default: 'primary / solid',
   secondary: 'base / solid-subtle',
-  destructive: 'destructive / solid-subtle',
   outline: 'base / ghost + bordered',
-  plain: 'base / ghost',
-  subtle: 'base / ghost-subtle',
-  success: 'success / solid-subtle',
-  warning: 'warning / solid-subtle',
-  info: 'info / solid-subtle',
+  ghost: 'base / ghost',
+  muted: 'base / ghost-subtle',
+  destructive: 'destructive / solid-subtle',
 } as const satisfies Record<(typeof VARIANTS)[number], string>;
+
+/** The tone and emphasis pairs `Button` accepts (`ActionAxes` in the design system). */
+const AXES_ALLOWED: Record<(typeof TONES)[number], readonly (typeof EMPHASES)[number][]> = {
+  base: ['solid-subtle', 'ghost', 'ghost-subtle'],
+  primary: ['solid'],
+  destructive: ['solid-subtle'],
+};
 
 const meta = {
   title: 'Components/Button',
@@ -35,12 +39,12 @@ const meta = {
       control: 'select',
       options: VARIANTS,
       description: 'A preset tone and emphasis pair. Do not combine it with `tone` and `emphasis`.',
-      table: { defaultValue: { summary: 'primary' } },
+      table: { defaultValue: { summary: 'default' } },
     },
     tone: {
       control: 'select',
-      options: [...SEMANTIC_TONES, ...SWATCH_TONES],
-      description: 'Which colors. Pass it with `emphasis`; the swatch tones (orange, blue, ...) are also accepted.',
+      options: TONES,
+      description: 'Which colors. Pass it with `emphasis`, as one of the pairs shown in `ToneAndEmphasis`.',
     },
     emphasis: {
       control: 'select',
@@ -104,7 +108,7 @@ export const Demo: Story = {
   parameters: {
     docs: { description: { story: 'The default action, with controls for its paint, size and shape.' } },
   },
-  args: { children: 'Button', variant: 'primary', size: 'md', shape: 'default' },
+  args: { children: 'Button', variant: 'default', size: 'md', shape: 'default' },
 };
 
 export const Variants: Story = {
@@ -122,27 +126,24 @@ export const Variants: Story = {
   ),
 };
 
+function ToneButton({ tone, emphasis }: {
+  tone: (typeof TONES)[number];
+  emphasis: (typeof EMPHASES)[number];
+}): React.JSX.Element {
+  if (!AXES_ALLOWED[tone].includes(emphasis)) return <span aria-hidden="true">–</span>;
+  if (tone === 'primary') return <Button tone="primary" emphasis="solid">Button</Button>;
+  if (tone === 'destructive') return <Button tone="destructive" emphasis="solid-subtle">Button</Button>;
+  return <Button tone="base" emphasis={emphasis === 'solid' ? 'ghost' : emphasis}>Button</Button>;
+}
+
 export const ToneAndEmphasis: Story = {
   parameters: {
-    docs: { description: { story: 'Every semantic tone with every emphasis: the tone sets the colors, the emphasis sets how they are painted.' } },
+    docs: { description: { story: 'Every tone and emphasis pair a button accepts; a dash marks a pair it does not.' } },
   },
   render: () => (
-    <Matrix columns={EMPHASES} rows={SEMANTIC_TONES}>
+    <Matrix columns={EMPHASES} rows={TONES}>
       {(tone, emphasis) => (
-        <Button tone={tone} emphasis={emphasis}>Button</Button>
-      )}
-    </Matrix>
-  ),
-};
-
-export const SwatchTones: Story = {
-  parameters: {
-    docs: { description: { story: 'The swatch tones take the same emphases as the semantic tones.' } },
-  },
-  render: () => (
-    <Matrix columns={EMPHASES} rows={SWATCH_TONES} parts={2}>
-      {(tone, emphasis) => (
-        <Button tone={tone} emphasis={emphasis}>Button</Button>
+        <ToneButton tone={tone} emphasis={emphasis} />
       )}
     </Matrix>
   ),
@@ -292,7 +293,7 @@ export const RenderSwap: Story = {
   play: async ({ canvas }) => {
     const element = canvas.getByText('As a link');
     await expect(element.tagName).toBe('A');
-    await expect(element).toHaveAttribute('data-slot', 'button');
+    await expect(element).toHaveAttribute('data-slot', 'action');
     await expect(element).toHaveAttribute('data-paint', 'primary-solid');
   },
 };

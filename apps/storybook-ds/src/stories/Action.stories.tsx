@@ -21,7 +21,7 @@ const meta = {
   component: Action,
   tags: ['autodocs'],
   argTypes: {
-    variant: { control: 'select', options: VARIANTS, description: 'The paint of one button preset. Default `ghost`.' },
+    variant: { control: 'select', options: VARIANTS, description: 'The paint of one button preset. Default `default`.' },
     size: { control: 'inline-radio', options: SIZES, description: 'A preset of height, inset, gap, radius and text step. A box prop wins over its part.' },
     p: { control: 'select', options: PADDINGS, description: 'Padding on every side, a step of `--action-inset-*`.' },
     gap: { control: 'select', options: GAPS, description: 'Space between children, a step of `--control-gap-*`.' },
@@ -52,7 +52,7 @@ export const Demo: Story = {
 };
 
 export const Variants: Story = {
-  parameters: { docs: { description: { story: 'Every button preset; `outline` draws its border, and unset is `ghost`.' } } },
+  parameters: { docs: { description: { story: 'Every button preset; `outline` draws its border, and unset is `default`.' } } },
   render: () => (
     <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
       {VARIANTS.map((variant) => (

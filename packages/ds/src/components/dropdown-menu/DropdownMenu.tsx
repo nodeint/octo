@@ -3,8 +3,9 @@
 import { Menu as MenuPrimitive } from '@base-ui/react/menu';
 import * as React from 'react';
 
+import { type ActionPaint, resolveActionPaint } from '../../lib/action';
 import { menuItemPaint,type MenuItemVariant } from '../../lib/menu-item';
-import { type ButtonPaint, paintName, resolveButtonPaint } from '../../lib/paint';
+import { paintName } from '../../lib/paint';
 import { cn } from '../../lib/utils';
 import { Box, type BoxSize } from '../box/Box';
 import type { ButtonShape, ButtonSize } from '../button/Button';
@@ -18,7 +19,7 @@ function DropdownMenuPortal({ ...props }: MenuPrimitive.Portal.Props): React.JSX
   return <MenuPrimitive.Portal data-slot="dropdown-menu-portal" {...props} />;
 }
 
-type DropdownMenuTriggerProps = MenuPrimitive.Trigger.Props & ButtonPaint & {
+type DropdownMenuTriggerProps = MenuPrimitive.Trigger.Props & ActionPaint & {
   size?: ButtonSize
   shape?: ButtonShape
 }
@@ -38,7 +39,7 @@ function DropdownMenuTrigger({
   nativeButton = true,
   ...props
 }: DropdownMenuTriggerProps): React.JSX.Element {
-  const paint = resolveButtonPaint({ variant, tone, emphasis }, 'secondary');
+  const paint = resolveActionPaint({ variant, tone, emphasis }, 'secondary');
   return (
     <MenuPrimitive.Trigger
       data-slot="dropdown-menu-trigger"

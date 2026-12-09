@@ -1,13 +1,15 @@
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 
+import { type ActionPaint, resolveActionPaint } from '../../lib/action';
 import { toBoxState } from '../../lib/box-state';
-import { type ButtonPaint, paintName, resolveButtonPaint } from '../../lib/paint';
+import { paintName } from '../../lib/paint';
 import { cn } from '../../lib/utils';
-import type { BoxBordered, BoxPaddingProps, BoxStyleProps } from '../../types';
+import type { BoxBordered, BoxPaddingProps, BoxRadius, BoxStyleProps } from '../../types';
+import type { FlexJustify } from '../flex/Flex';
 
 /**
- * A size is a preset of height, inline inset, gap, radius and text step (`--action-*` in styles/recipes/action.css).
+ * A size is a preset of height, inline inset, gap, radius and text step (`--action-*` in components/action/Action.css).
  * A height, padding, gap or radius prop wins over the part of the preset it names.
  */
 type ActionSize = 'xs' | 'sm' | 'md' | 'lg';
@@ -21,19 +23,25 @@ type ActionGap = 0 | '0' | 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 /** A step of the control height scale (`--control-height-*`), or `full` for 100%. */
 type ActionHeight = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full';
 
-/**
- * `variant` takes the paint of one button preset; `tone` with `emphasis` takes the paint of one approved pair.
- * Without either the action is `ghost`.
- */
-type ActionPaint = ButtonPaint;
+/** The row shapes the action recipe lays out: a row with its inset, an icon-only square, or the label alone. */
+type ActionShape = 'default' | 'icon' | 'text';
+
+/** `adaptive` rounds the action concentrically with the Box around it; else a step of `--action-radius-*`. */
+type ActionRadius = BoxRadius | 'adaptive';
 
 type ActionBaseProps<Element extends React.ElementType = 'div'> = useRender.ComponentProps<Element>
   & ActionPaint
-  & BoxStyleProps
+  & Omit<BoxStyleProps, 'radius'>
   & BoxPaddingProps<ActionPadding>
   & {
     /** The preset of height, inset, gap and radius. Without it the action takes no preset; the props below size it. */
     size?: ActionSize;
+    /** The layout of the row. Without it the action takes no shape. */
+    shape?: ActionShape;
+    /** Aligns the contents along the main axis. Defaults to center. */
+    justify?: FlexJustify;
+    /** The corner radius on every corner. */
+    radius?: ActionRadius;
     /** The height, a step of the `--control-height-*` scale or `full`. */
     height?: ActionHeight;
     /** The space between children, a step of the `--control-gap-*` scale. */
@@ -46,28 +54,50 @@ type ActionBaseProps<Element extends React.ElementType = 'div'> = useRender.Comp
  */
 type ActionProps<Element extends React.ElementType = 'div'> = ActionBaseProps<Element>;
 
-function resolveActionPaint(
+/** The paint name and the border edge an action draws. Without `variant`, `tone` and `emphasis` it is `default`. */
+function resolveActionBoxPaint(
   input: { variant?: ActionPaint['variant'], tone?: ActionPaint['tone'], emphasis?: ActionPaint['emphasis'] },
   bordered: BoxBordered | undefined
 ): { paint: string, edge: BoxBordered | undefined } {
-  const resolved = resolveButtonPaint(input, 'ghost');
+  const resolved = resolveActionPaint(input, 'default');
   return { paint: paintName(resolved), edge: bordered ?? (resolved.bordered ? true : undefined) };
 }
 
-function mergeActionProps(
-  own: { className: string | undefined, edge: BoxBordered | undefined, size: ActionSize | undefined },
-  props: React.ComponentProps<'div'>
-): Record<string, unknown> {
-  return { ...mergeProps<'div'>(
-    {
-      'className': cn('box', 'action', own.className),
-      'data-slot': 'action',
-      'data-box-scale': 'action',
-      'data-action-size': own.size,
-      'data-bordered': own.edge ? true : undefined,
-    } as React.ComponentProps<'div'>,
-    props
-  ) };
+type ActionOwn = {
+  className: string | undefined
+  paint: string
+  edge: BoxBordered | undefined
+  size: ActionSize | undefined
+  shape: ActionShape | undefined
+  justify: FlexJustify | undefined
+  radius: ActionRadius | undefined
+};
+
+/**
+ * The attributes that carry the action's own props win over the same attributes in `props`, so a trigger that renders
+ * an action with its own paint, size or shape does not override what the action was given.
+ */
+function mergeActionProps(own: ActionOwn, props: React.ComponentProps<'div'>): Record<string, unknown> {
+  const owned = {
+    'data-paint': own.paint,
+    'data-bordered': own.edge ? true : undefined,
+    'data-action-size': own.size,
+    'data-shape': own.shape,
+    'data-action-justify': own.justify,
+    'data-action-radius': own.radius === 'adaptive' ? 'adaptive' : undefined,
+  };
+  const defined = Object.entries(owned).filter(([name, value]) => value !== undefined || name === 'data-bordered');
+  return {
+    ...mergeProps<'div'>(
+      {
+        'className': cn('box', 'action', own.className),
+        'data-slot': 'action',
+        'data-box-scale': 'action',
+      } as React.ComponentProps<'div'>,
+      props
+    ),
+    ...Object.fromEntries(defined),
+  };
 }
 
 /**
@@ -80,53 +110,24 @@ function mergeActionProps(
  * Disable it with `aria-disabled`.
  */
 function ActionRoot({
-  variant,
-  tone,
-  emphasis,
-  size,
-  bleed,
-  height,
-  radius,
-  radiusTop,
-  radiusBottom,
-  radiusStart,
-  radiusEnd,
-  radiusTopStart,
-  radiusTopEnd,
-  radiusBottomStart,
-  radiusBottomEnd,
-  shadow,
-  z,
-  position,
-  overflow,
-  overflowX,
-  overflowY,
-  flex,
-  gap,
-  p,
-  px,
-  py,
-  pt,
-  pb,
-  ps,
-  pe,
-  bordered,
-  borderWidth,
-  borderType,
-  className,
-  render,
+  variant, tone, emphasis, size, shape, justify, bleed, height,
+  radius, radiusTop, radiusBottom, radiusStart, radiusEnd,
+  radiusTopStart, radiusTopEnd, radiusBottomStart, radiusBottomEnd,
+  shadow, z, position, overflow, overflowX, overflowY, flex, gap,
+  p, px, py, pt, pb, ps, pe, bordered, borderWidth, borderType,
+  className, render,
   ...props
 }: ActionProps): React.JSX.Element {
-  const { paint, edge } = resolveActionPaint({ variant, tone, emphasis }, bordered);
+  const { paint, edge } = resolveActionBoxPaint({ variant, tone, emphasis }, bordered);
   return useRender({
     defaultTagName: 'div',
-    props: mergeActionProps({ className, edge, size }, props),
+    props: mergeActionProps({ className, paint, edge, size, shape, justify, radius }, props),
     state: toBoxState({
       paint,
       edge,
       bleed,
       height,
-      radius,
+      radius: radius === 'adaptive' ? undefined : radius,
       radiusTop,
       radiusBottom,
       radiusStart,
@@ -166,4 +167,4 @@ type ActionComponent = <Element extends React.ElementType = 'div'>(props: Action
 const Action = ActionRoot as ActionComponent;
 
 export { Action };
-export type { ActionGap, ActionHeight, ActionPadding, ActionPaint, ActionProps, ActionSize };
+export type { ActionGap, ActionHeight, ActionPadding, ActionProps, ActionRadius, ActionShape, ActionSize };

@@ -123,7 +123,7 @@ export const Variants: Story = {
       {VARIANTS.map((variant) => (
         <Captioned key={variant} caption={variant}>
           <ButtonGroup variant={variant} aria-label={`${variant} export actions`}>
-            <Button tone="info" emphasis="solid">Export</Button>
+            <Button variant="default">Export</Button>
             <ButtonGroupSeparator />
             <Button>Download</Button>
           </ButtonGroup>

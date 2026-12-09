@@ -154,7 +154,7 @@ export const RowActions: Story = {
           <SidebarContent>
             <SidebarGroup label="Today">
               <SidebarMenu>
-                <SidebarItem active actions={<Button variant="plain" size="sm" shape="icon" aria-label="More"><Icon name="more-horizontal" /></Button>}>
+                <SidebarItem active actions={<Button variant="ghost" size="sm" shape="icon" aria-label="More"><Icon name="more-horizontal" /></Button>}>
                   Planning the launch
                 </SidebarItem>
                 <SidebarItem>Pricing page copy</SidebarItem>

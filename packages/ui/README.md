@@ -35,7 +35,7 @@ A stylesheet is a recipe when all of these hold:
    `--variant-*` hooks and its own private hooks (for example `--menu-gap`), and no raw color step from
    `theme/radix.css` or a raw `--<hue>-N` step. It declares no theme values: no `:root` or `.dark` block.
    A private hook it declares takes its value from a token.
-   The exception is the sets a recipe owns: `[data-action-size]` in `action.css`,
+   The exception is the sets a recipe owns: `[data-action-size]` in `Action.css`,
    `[data-field-size]` in `field-control.css`, and `[data-group-size]` in `group.css` declare component tokens
    (`--action-*`, `--field-*`, `--group-*`) from the control and radius scales (`--control-*`, `--radius-*`).
    `[data-panel-size]` in `panel.css` declares `--panel-inset` and `--panel-gap` from the `--surface-space-*` scale.
@@ -65,7 +65,7 @@ Read direction:
 - A component never overrides a recipe property. The `recipes` layer sits below `components`, so a component rule
   would win over every recipe state. A component sets the recipe's input tokens instead: `--choice-control-surface` and
   `--choice-control-border` for `choice-control.css`,
-  `--action-radius` and `--icon-size` for `action.css`. A component that sizes a glyph reads `--icon-size`
+  `--action-radius` and `--icon-size` for `Action.css`. A component that sizes a glyph reads `--icon-size`
   with its own step as the fallback.
 
 `media.css` is the `media` skin shared by the media parts of media, empty, item, attachment and alert dialog.
@@ -182,8 +182,8 @@ An exception applies only while a migration is in progress. A new exception need
   tab, and sidebar. It may read any axis.
 - The paint variants live in `styles/variants/`, in the theme layer after the tokens.
   The action, field and group size sets and the group variant sets live with their recipe
-  (`recipes/action.css`, `recipes/field-control.css`, `recipes/group.css`).
-  `action.css` also owns the thin border and the default-shape row size (height, inline padding, gap), so a bare
+  (`components/action/Action.css`, `recipes/field-control.css`, `recipes/group.css`).
+  `Action.css` also owns the thin border and the default-shape row size (height, inline padding, gap), so a bare
   `action` element, such as the DS `Button`, is a complete text button. It also owns the label font
   (`--action-font-size`, `--action-leading` and `--action-font-weight` from the size set: `--role-label-sm-*` for
   `xs` and `sm`, `--role-label-*` for `md` and `lg`). `Toggle.css`
@@ -199,8 +199,8 @@ An exception applies only while a migration is in progress. A new exception need
   A border is not an emphasis: every paint declares `--variant-border` (and `-hover`, `-disabled`) from the
   tone's border tokens, and `data-bordered` makes the element show it. `variant="outline"` is `base-ghost` with
   `data-bordered`.
-  `ds/src/lib/paint.ts` joins the pair (`paintName`) and resolves it from the public props
-  (`resolveButtonPaint`, `resolveSurfacePaint`); `lib/group-paint.ts` does the same for groups.
+  `ds/src/lib/paint.ts` joins the pair (`paintName`) and resolves a surface from the public props
+  (`resolveSurfacePaint`); `lib/action.ts` does the same for actions (`resolveActionPaint`); `lib/group-paint.ts` does the same for groups.
   Each tone has one file in `styles/variants/` (`blue.css`, `base.css`, ...). Each block there matches one
   name exactly (`[data-paint='blue-ghost']`) and declares every `--variant-*` slot itself from the color tokens;
   there is no shared role layer. `paint.css` holds the slots every variant shares: focus, invalid, disabled text,

@@ -57,6 +57,7 @@ export * from './components/toggle-group/ToggleGroup';
 export * from './components/toolbar/Toolbar';
 export * from './components/tooltip/Tooltip';
 export * from './components/trace/Trace';
+export * from './lib/action';
 export * from './lib/field-width';
 export * from './lib/flex';
 export * from './lib/group-paint';

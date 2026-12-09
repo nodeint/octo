@@ -1,7 +1,279 @@
 /*
- * Action: the box recipe sizes it and the action recipe paints it. The action recipe always lays out a transparent
- * border; an Action draws a border only through `bordered`, as a Box does, so it has none otherwise.
+ * Action: the behavior shared by the action controls (Action, button, toggle). Each adds `action` beside
+ * its own class, so no selector here names a specific control. The border, the default-shape
+ * row size (height, inline padding, gap; the `text` shape has none of them) and the label font live here: the font reads
+ * --action-font-* from the size set, and falls back to --role-action-*. Group-only hooks stay in Button.css and Toggle.css.
+ * data-action-justify aligns the contents along the main axis. The default is center.
+ *
+ * Color comes only from the variant (styles/variants/),
+ * or from a group's data-group-variant (styles/recipes/group.css), which wins for the identity slots.
  */
-.action[data-slot='action']:not([data-box-bordered]) {
-  border-width: 0;
+.action {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  background-clip: padding-box;
+  border-width: var(--action-border-width);
+  border-style: solid;
+  white-space: nowrap;
+  outline: none;
+  transition-property: color, background-color, border-color, box-shadow, transform, translate, opacity;
+  transition-duration: var(--default-transition-duration);
+  transition-timing-function: var(--default-transition-timing-function);
+  background-color: var(--group-action-bg, var(--variant-bg));
+  border-color: var(--group-action-border, var(--action-border-color, transparent));
+  color: var(--group-action-fg, var(--variant-fg));
+  outline-color: var(--variant-ring);
+  font-size: var(--action-font-size);
+  line-height: var(--action-leading);
+  letter-spacing: var(--action-tracking);
+  font-weight: var(--action-font-weight);
+  cursor: pointer;
+  gap: var(--group-action-gap, var(--action-gap, var(--control-gap-md)));
+  height: var(--group-action-height, var(--action-height));
+
+  &[data-action-justify='flex-start'] {
+    justify-content: flex-start;
+  }
+
+  &[data-action-justify='flex-end'] {
+    justify-content: flex-end;
+  }
+
+  &[data-action-justify='space-between'] {
+    justify-content: space-between;
+  }
+
+  &[data-action-justify='space-around'] {
+    justify-content: space-around;
+  }
+
+  &[data-action-justify='space-evenly'] {
+    justify-content: space-evenly;
+  }
+
+  /* bordered: the border is always laid out (transparent) so size never changes; this only gives it the paint's color. */
+  &[data-bordered] {
+    --action-border-color: var(--variant-border);
+    --action-border-color-hover: var(--variant-border-hover);
+    --action-border-color-disabled: var(--variant-border-disabled);
+  }
+
+  /* The box recipe's border shorthand resets the color; an Action keeps the group's and the paint's. */
+  &[data-box-bordered] {
+    border-color: var(--group-action-border, var(--action-border-color, transparent));
+  }
+
+  /* The row shape. A group's --group-action-* values resize it. */
+  &[data-shape='default'][data-action-size] {
+    padding-inline: calc(var(--group-action-px, var(--action-inset)) - var(--action-border-width));
+  }
+
+  /*
+   * The Action (a box with data-box-scale='action'): a size gives it the row's inline inset, less the border that
+   * the action always lays out. :where() keeps the specificity at zero, so a padding prop of the box recipe (`p`, `px`, `ps`, `pe`), which loads after this file, wins over the size.
+   * Height, gap and radius need no rule here: the size's --action-* values are read by the rules above, and a box prop wins.
+   */
+  :where(&[data-box-scale='action'][data-action-size]:not([data-shape])) {
+    padding-inline: calc(var(--action-inset) - var(--action-border-width));
+  }
+
+  /* Icon glyph size beside the text. A size-* class on the svg opts out. */
+  & svg {
+    pointer-events: none;
+    flex-shrink: 0;
+    --icon-size: var(--icon-md);
+    width: var(--icon-size);
+    height: var(--icon-size);
+  }
+
+  /*
+   * Touch target: --control-target-min is 44px for a coarse pointer and 16px for a fine one. The pseudo-element
+   * grows the hit area without changing the control's size. :where() keeps the position easy to override.
+   */
+  :where(&) {
+    position: relative;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    height: 100%;
+    min-height: var(--control-target-min);
+    transform: translateY(-50%);
+  }
+
+  &:active:not([aria-haspopup]) {
+    transform: translateY(1px);
+  }
+
+  &:hover {
+    background-color: var(--group-action-bg-hover, var(--variant-bg-hover));
+    border-color: var(--group-action-border-hover, var(--action-border-color-hover, transparent));
+    color: var(--group-action-fg-hover, var(--variant-fg-hover));
+  }
+
+  &:active {
+    background-color: var(--group-action-bg-active, var(--variant-bg-active));
+    border-color: var(--group-action-border-active, var(--action-border-color-hover, transparent));
+    color: var(--group-action-fg-active, var(--variant-fg-active));
+  }
+
+  &[aria-expanded='true'],
+  &[aria-pressed='true'],
+  &[data-pressed] {
+    background-color: var(--group-action-bg-active, var(--variant-bg-active));
+    border-color: var(--group-action-border-active, var(--action-border-color-hover, transparent));
+    color: var(--group-action-fg-active, var(--variant-fg-active));
+  }
+
+  /* Focus: focus border plus a soft halo, matching input. The transparent outline still shows in forced-colors mode. */
+  &:focus-visible {
+    border-color: var(--variant-border-focus);
+    box-shadow: var(--variant-shadow-focus);
+    outline: var(--focus-width) solid transparent;
+  }
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    pointer-events: none;
+    background-color: var(--group-action-bg-disabled, var(--variant-bg-disabled));
+    border-color: var(--group-action-border-disabled, var(--action-border-color-disabled, transparent));
+    color: var(--group-action-fg-disabled, var(--variant-fg-disabled));
+  }
+
+  /* sizes: read the set below */
+  &[data-action-size] {
+    border-radius: var(--group-action-radius, var(--action-radius));
+  }
+
+  &[data-action-size] svg {
+    --icon-size: var(--group-action-icon, var(--action-icon));
+    width: var(--icon-size);
+    height: var(--icon-size);
+  }
+
+  &[data-shape='icon'][data-action-size] {
+    width: var(--group-action-height, var(--action-height));
+    height: var(--group-action-height, var(--action-height));
+  }
+
+  /*
+   * The text shape: the label alone, with no fill, no border and no padding, so the text sits on the content edge.
+   * The height is the content's, and a text button sets no size, so the font is the parent's. data-underline
+   * says when the text is underlined (always, hover, or none). Every state keeps the fill and the border off; only the text color and the focus
+   * halo (a box-shadow, so it needs no border) change.
+   */
+  &[data-shape='text'] {
+    height: auto;
+    padding: 0;
+    border-radius: var(--group-action-radius, var(--action-radius, var(--action-radius-md)));
+    text-underline-offset: 4px;
+
+    &:active:not([aria-haspopup]) {
+      transform: none;
+    }
+
+    &[data-underline='always'],
+    &[data-underline='hover']:hover {
+      text-decoration-line: underline;
+    }
+
+    &,
+    &:hover,
+    &:active,
+    &:focus-visible,
+    &:disabled,
+    &[aria-disabled='true'],
+    &[aria-expanded='true'],
+    &[aria-pressed='true'],
+    &[data-pressed] {
+      background-color: transparent;
+      border-width: 0;
+    }
+  }
+}
+
+/*
+ * Size sets: the app-wide sizes of the actions (button, toggle, toolbar button).
+ * An action never names a step; it reads --action-* and its data-action-size picks the set.
+ * data-action-size is separate from data-size, which other components use for their own scales
+ * (dialog width, card padding, item rows). Text fields have their own sets in field-control.css. Every step defines every slot.
+ *   height          row height, and the side of an icon-only square
+ *   px              inline inset, before the border is taken off
+ *   gap             space between a glyph and its label
+ *   icon            glyph beside a label
+ *   radius          corner of an action (--action-radius-*)
+ *   font-size       label font (--role-action-sm-* for xs and sm, --role-action-* for md and lg),
+ *   leading         its line height
+ *   font-weight     and its weight
+ * The steps and their raw values live in dimension.css.
+ */
+[data-action-size] {
+  &[data-action-size='xs'] {
+    --action-height: var(--control-height-xs);
+    --action-inset: var(--action-inset-xs);
+    --action-gap: var(--control-gap-xs);
+    --action-icon: var(--icon-xs);
+    --action-radius: var(--action-radius-xs);
+    --action-font-size: var(--role-action-sm-size);
+    --action-leading: var(--role-action-sm-leading);
+    --action-tracking: var(--role-action-sm-tracking);
+    --action-font-weight: var(--role-action-sm-weight);
+  }
+
+  &[data-action-size='sm'] {
+    --action-height: var(--control-height-sm);
+    --action-inset: var(--action-inset-sm);
+    --action-gap: var(--control-gap-sm);
+    --action-icon: var(--icon-sm);
+    --action-radius: var(--action-radius-sm);
+    --action-font-size: var(--role-action-sm-size);
+    --action-leading: var(--role-action-sm-leading);
+    --action-tracking: var(--role-action-sm-tracking);
+    --action-font-weight: var(--role-action-sm-weight);
+  }
+
+  &[data-action-size='md'] {
+    --action-height: var(--control-height-md);
+    --action-inset: var(--action-inset-md);
+    --action-gap: var(--control-gap-md);
+    --action-icon: var(--icon-md);
+    --action-radius: var(--action-radius-md);
+    --action-font-size: var(--role-action-size);
+    --action-leading: var(--role-action-leading);
+    --action-tracking: var(--role-action-tracking);
+    --action-font-weight: var(--role-action-weight);
+  }
+
+  &[data-action-size='lg'] {
+    --action-height: var(--control-height-lg);
+    --action-inset: var(--action-inset-lg);
+    --action-gap: var(--control-gap-lg);
+    --action-icon: var(--icon-md);
+    --action-radius: var(--action-radius-lg);
+    --action-font-size: var(--role-action-size);
+    --action-leading: var(--role-action-leading);
+    --action-tracking: var(--role-action-tracking);
+    --action-font-weight: var(--role-action-weight);
+  }
+}
+
+/*
+ * Adaptive radius: data-action-radius='adaptive' rounds the action concentrically with the Box that pads it, as the
+ * outer radius (--box-radius) minus the padding (--inset), never below --action-radius-xs. It sets border-radius
+ * itself, not --action-radius, because a custom property cannot read its own value. Without a Box radius it keeps
+ * the step's radius. A group's radius still wins over it.
+ */
+.action[data-action-radius='adaptive'][data-action-size] {
+  border-radius: var(
+    --group-action-radius,
+    max(
+      var(--action-radius-xs),
+      calc(var(--box-radius, calc(var(--action-radius) + var(--inset, 0px))) - var(--inset, 0px))
+    )
+  );
 }

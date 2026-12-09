@@ -102,8 +102,8 @@ export const Composition: Story = {
             <TableCell>{product.price}</TableCell>
             <TableCell style={END}>
               <Stack orientation="horizontal" gap="sm" style={{ justifyContent: 'flex-end' }}>
-                <Button tone="base" emphasis="ghost" size="sm">Edit</Button>
-                <Button tone="destructive" emphasis="ghost" size="sm">Delete</Button>
+                <Button variant="ghost" size="sm">Edit</Button>
+                <Button variant="destructive" size="sm">Delete</Button>
               </Stack>
             </TableCell>
           </TableRow>

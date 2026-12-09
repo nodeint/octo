@@ -275,7 +275,7 @@ export const MultiLineField: Story = {
       </InputGroupAddon>
       <InputGroupAddon align="block-end">
         <InputGroupText>Line 1, Column 1</InputGroupText>
-        <InputGroupButton variant="primary" size="sm" style={{ marginInlineStart: 'auto' }}>
+        <InputGroupButton variant="default" size="sm" style={{ marginInlineStart: 'auto' }}>
           Run
         </InputGroupButton>
       </InputGroupAddon>

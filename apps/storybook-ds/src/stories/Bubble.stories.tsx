@@ -157,8 +157,7 @@ function Choices() {
         {CHOICES.map((choice) => (
           <Bubble key={choice} align="end">
             <Button
-              tone="primary"
-              emphasis="solid-subtle"
+              variant="secondary"
               onClick={() => {
                 setPicked(choice);
               }}

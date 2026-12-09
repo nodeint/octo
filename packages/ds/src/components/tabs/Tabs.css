@@ -1,7 +1,7 @@
 /*
  * Contract: .tabs[data-orientation], .tabs-list[data-variant], .tabs-trigger[data-active]; a scrollable list is
  * the viewport of a Scrollable (.tabs-list-frame), which owns the fade and the arrows.
- * The trigger is an .action (see styles/recipes/action.css); this file only lays out the list and
+ * The trigger is an .action (see components/action/Action.css); this file only lays out the list and
  * styles the Base UI indicator, which sits behind the triggers and follows the active one.
  *
  * Nesting: one block per element. Rules that depend on the orientation open with `.tabs[data-orientation=...] &`,

@@ -3,8 +3,9 @@
 import { Combobox as ComboboxPrimitive } from '@base-ui/react/combobox';
 import * as React from 'react';
 
+import { type ActionPaint, resolveActionPaint } from '../../lib/action';
 import type { FieldWidth } from '../../lib/field-width';
-import { type ButtonPaint, paintName, resolveButtonPaint } from '../../lib/paint';
+import { paintName } from '../../lib/paint';
 import { cn } from '../../lib/utils';
 import { Box, type BoxSize } from '../box/Box';
 import { Button, type ButtonShape, type ButtonSize } from '../button/Button';
@@ -64,8 +65,8 @@ function ComboboxTrigger({
   shape = 'default',
   children,
   ...props
-}: ComboboxPrimitive.Trigger.Props & ButtonPaint & { size?: ButtonSize, shape?: ButtonShape }): React.JSX.Element {
-  const paint = resolveButtonPaint({ variant, tone, emphasis }, 'default');
+}: ComboboxPrimitive.Trigger.Props & ActionPaint & { size?: ButtonSize, shape?: ButtonShape }): React.JSX.Element {
+  const paint = resolveActionPaint({ variant, tone, emphasis }, 'default');
 
   return (
     <ComboboxPrimitive.Trigger
@@ -87,7 +88,7 @@ function ComboboxClear({ className, ...props }: ComboboxPrimitive.Clear.Props) {
   return (
     <ComboboxPrimitive.Clear
       data-slot="combobox-clear"
-      render={<InputGroupButton variant="subtle" size="xs" shape="icon" />}
+      render={<InputGroupButton variant="muted" size="xs" shape="icon" />}
       className={cn(className)}
       {...props}
     >
@@ -136,7 +137,7 @@ function ComboboxInput({
           <InputGroupButton
             size="xs" 
             shape="icon"
-            variant="plain"
+            variant="ghost"
             // ComboboxTrigger is a bordered field; inside the input the trigger is the group's icon button.
             render={<ComboboxPrimitive.Trigger />}
             data-slot="input-group-button"
@@ -214,7 +215,7 @@ function ComboboxChip({
       {children}
       {showRemove ? (
         <ComboboxPrimitive.ChipRemove
-          render={<Button variant="subtle" size="xs" shape="icon" />}
+          render={<Button variant="muted" size="xs" shape="icon" />}
           className="combobox-chip-remove"
           data-slot="combobox-chip-remove"
         >

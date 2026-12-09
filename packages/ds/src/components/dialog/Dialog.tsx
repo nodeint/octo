@@ -102,7 +102,7 @@ function DialogContent({
         ? (
           <DialogPrimitive.Close
             data-slot="dialog-close-button"
-            render={<Button variant="plain" size="sm" shape="icon" aria-label="Close" className="modal-close-button" />}
+            render={<Button variant="ghost" size="sm" shape="icon" aria-label="Close" className="modal-close-button" />}
           >
             <Icon name="x" />
           </DialogPrimitive.Close>

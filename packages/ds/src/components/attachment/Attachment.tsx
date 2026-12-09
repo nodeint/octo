@@ -1,5 +1,6 @@
 import * as React from 'react';
 
+import { withDefaultVariant } from '../../lib/action';
 import { cn } from '../../lib/utils';
 import { Box, type BoxProps } from '../box/Box';
 import { Button } from '../button/Button';
@@ -179,7 +180,7 @@ function AttachmentPreviewAction(props: React.ComponentProps<typeof Button>): Re
   // Above the trigger's cover, which sits at the raised step and later in the DOM.
   return (
     <Float placement="top-end" inside offset="var(--inset)" z="chrome">
-      <Button size="xs" shape="icon" variant="plain" data-slot="attachment-preview-action" {...props} />
+      <Button size="xs" shape="icon" data-slot="attachment-preview-action" {...withDefaultVariant(props, 'ghost')} />
     </Float>
   );
 }

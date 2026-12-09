@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type { BoxSize, ButtonSize, ButtonVariant, MenuItemVariant } from '@workspace/ds';
+import type { ActionVariant, BoxSize, ButtonSize, MenuItemVariant } from '@workspace/ds';
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -25,7 +25,7 @@ import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { Matrix } from '../support/matrix';
 import { browserPointer } from '../support/pointer';
 
-const VARIANTS = ['default', 'outline', 'secondary', 'ghost', 'muted', 'destructive'] as const satisfies readonly ButtonVariant[];
+const VARIANTS = ['default', 'outline', 'secondary', 'ghost', 'muted', 'destructive'] as const satisfies readonly ActionVariant[];
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const satisfies readonly ButtonSize[];
 const ITEM_VARIANTS = ['ghost', 'destructive'] as const satisfies readonly MenuItemVariant[];
 const WIDTHS = ['xs', 'sm', 'md', 'lg', 'xl'] as const satisfies readonly BoxSize[];
