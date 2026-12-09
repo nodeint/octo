@@ -1,0 +1,7 @@
+/*
+ * Action: the box recipe sizes it and the action recipe paints it. The action recipe always lays out a transparent
+ * border; an Action draws a border only through `bordered`, as a Box does, so it has none otherwise.
+ */
+.action[data-slot='action']:not([data-box-bordered]) {
+  border-width: 0;
+}

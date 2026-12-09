@@ -1,0 +1,146 @@
+import type { FlexItem } from './lib/flex';
+
+/** A corner step; `0` squares the corner, including one that `radius` or a side would round. */
+type BoxRadius = 'xs' | 'sm' | 'md' | 'lg' | '0';
+/** `top`, `right`, `bottom` and `left` are physical edges; `start` and `end` follow the writing direction. */
+type BoxBorderSide = 'top' | 'right' | 'bottom' | 'left' | 'start' | 'end';
+
+/** The border width step; `0` removes the border. */
+type BoxBorderWidth = '0' | 'thin' | 'thick';
+type BoxBorderType = 'solid' | 'dashed' | 'dotted';
+
+/**
+ * `true` draws every edge; a side draws that one edge; `false` removes the border a preset draws.
+ * Without it the box draws no border, except a preset that carries one (`variant="outline"`).
+ */
+type BoxBordered = boolean | BoxBorderSide;
+type BoxShadow = 'none' | 'resting' | 'raised' | 'floating' | 'overlay';
+/** A step of the gap scale; `0` removes the gap. */
+type BoxGap = 0 | '0' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl';
+
+/**
+ * A step of the stacking scale (`--z-*`). It orders a box over its siblings only when the box is positioned
+ * or is a flex or grid item.
+ */
+type BoxZ = 'base' | 'raised' | 'chrome' | 'floating' | 'top';
+
+/** The CSS `position`. A positioned box anchors a `Float` and takes `z`. */
+type BoxPosition = 'static' | 'relative' | 'absolute' | 'fixed' | 'sticky';
+
+/** What a box does with content that overflows it. `clip` crops without making a scroll container. */
+type BoxOverflow = 'visible' | 'hidden' | 'clip' | 'auto' | 'scroll';
+
+type BoxPadding = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
+
+/**
+ * A side or axis takes a step, `0` to clear the padding that `p` or an axis would give it,
+ * or `inset` to pad with the surrounding container's `--inset`.
+ */
+type BoxPaddingSide<Step extends string = BoxPadding> = Step | '0' | 'inset';
+
+/**
+ * Which sides cancel the padding of the surrounding container (`--inset`).
+ * `x`, `y` and `all` take both sides of an axis or every side; `top`, `bottom`, `start` and `end` take one side
+ * (block start, block end, inline start, inline end).
+ */
+type BoxBleed = 'x' | 'y' | 'all' | 'top' | 'bottom' | 'start' | 'end';
+
+/** A step of the box size scale (`--surface-w-*` on width, `--surface-h-*` on height), or `full` for 100%. */
+type BoxSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full';
+
+/**
+ * The props every box-like component takes whatever its scales: the box model, the position and the border.
+ * The padding, gap, width and height scales differ per component and are declared beside it.
+ */
+type BoxStyleProps = {
+  /**
+   * Extends the box to the edges of the container that pads it, by a negative margin of `--inset`.
+   * The container declares `--inset` with the same value as its padding; without one the bleed is 0.
+   * The box does not pad itself again; give it its own padding to keep content aligned.
+   * A list bleeds every side it names, such as `['x', 'top']` for a band that reaches the top and both sides.
+   * A bleed over the inline axis (`x`, `all`) sizes the box by its margins and wins over `width`.
+   */
+  bleed?: BoxBleed | readonly BoxBleed[];
+  /** The corner radius step on every corner. */
+  radius?: BoxRadius;
+  /** The block start side: its two corners. Wins over `radius`. */
+  radiusTop?: BoxRadius;
+  /** The block end side: its two corners. Wins over `radius`. */
+  radiusBottom?: BoxRadius;
+  /** The inline start side: its two corners. Wins over `radius`. */
+  radiusStart?: BoxRadius;
+  /** The inline end side: its two corners. Wins over `radius`. */
+  radiusEnd?: BoxRadius;
+  /** The block start, inline start corner. Wins over a side and `radius`. */
+  radiusTopStart?: BoxRadius;
+  /** The block start, inline end corner. Wins over a side and `radius`. */
+  radiusTopEnd?: BoxRadius;
+  /** The block end, inline start corner. Wins over a side and `radius`. */
+  radiusBottomStart?: BoxRadius;
+  /** The block end, inline end corner. Wins over a side and `radius`. */
+  radiusBottomEnd?: BoxRadius;
+  /** The elevation role; `none` clears an inherited elevation. */
+  shadow?: BoxShadow;
+  /** The stacking step. Takes effect on a positioned box or a flex or grid item; see `BoxZ`. */
+  z?: BoxZ;
+  /** The positioning scheme. `relative` makes the box the anchor of a `Float` inside it. */
+  position?: BoxPosition;
+  /** Clipping or scrolling of overflowing content on both axes. `overflowX` and `overflowY` win over it. */
+  overflow?: BoxOverflow;
+  /** Overflow on the inline axis. Wins over `overflow`. */
+  overflowX?: BoxOverflow;
+  /** Overflow on the block axis. Wins over `overflow`. */
+  overflowY?: BoxOverflow;
+  /** The flex item sizing of the box inside a flex container. */
+  flex?: FlexItem;
+  /**
+   * The border, drawn in the paint's border color (the base border color when unpainted).
+   * Without it the box has no border, except a preset that carries one (`variant="outline"`); `false` removes that one.
+   */
+  bordered?: BoxBordered;
+  /** The border width, used by `bordered`. Default `thin`. */
+  borderWidth?: BoxBorderWidth;
+  /** The border style, used by `bordered`. Default `solid`. */
+  borderType?: BoxBorderType;
+};
+
+/** The padding props over one scale of steps. */
+type BoxPaddingProps<Step extends string = BoxPadding> = {
+  /**
+   * The padding step on every side. Also sets `--inset` for descendants, so a Box `bleed` inside cancels it.
+   * `inset` pads with the `--inset` of the surrounding container (0 when none declares one) and leaves it unchanged,
+   * so a box that bleeds to the container edge can keep its content aligned: `<Box bleed="x" px="inset">`.
+   */
+  p?: Step | 'inset';
+  /** The inline axis, both start and end. Wins over `p`. */
+  px?: BoxPaddingSide<Step>;
+  /** The block axis, both top and bottom. Wins over `p`. */
+  py?: BoxPaddingSide<Step>;
+  /** The block start side. Wins over `py` and `p`. */
+  pt?: BoxPaddingSide<Step>;
+  /** The block end side. Wins over `py` and `p`. */
+  pb?: BoxPaddingSide<Step>;
+  /** The inline start side. Wins over `px` and `p`. */
+  ps?: BoxPaddingSide<Step>;
+  /** The inline end side. Wins over `px` and `p`. */
+  pe?: BoxPaddingSide<Step>;
+};
+
+export type {
+  BoxBleed,
+  BoxBordered,
+  BoxBorderSide,
+  BoxBorderType,
+  BoxBorderWidth,
+  BoxGap,
+  BoxOverflow,
+  BoxPadding,
+  BoxPaddingProps,
+  BoxPaddingSide,
+  BoxPosition,
+  BoxRadius,
+  BoxShadow,
+  BoxSize,
+  BoxStyleProps,
+  BoxZ,
+};

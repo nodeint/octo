@@ -1,0 +1,184 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Action } from '@workspace/ds/action';
+
+import { Captioned, Matrix } from '../support/matrix';
+
+const VARIANTS = ['default', 'secondary', 'outline', 'ghost', 'muted', 'destructive'] as const;
+const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
+const PADDINGS = ['xs', 'sm', 'md', 'lg'] as const;
+const GAPS = ['0', 'xs', 'sm', 'md', 'lg', 'xl'] as const;
+const HEIGHTS = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
+const RADII = ['0', 'xs', 'sm', 'md', 'lg'] as const;
+const HIDDEN = [
+  'tone', 'emphasis', 'px', 'py', 'pt', 'pb', 'ps', 'pe', 'bleed', 'borderWidth', 'borderType', 'radiusTop',
+  'radiusBottom', 'radiusStart', 'radiusEnd', 'radiusTopStart', 'radiusTopEnd', 'radiusBottomStart',
+  'radiusBottomEnd', 'shadow', 'z', 'position', 'overflow', 'overflowX', 'overflowY', 'flex', 'className', 'style',
+  'render',
+] as const;
+
+const meta = {
+  title: 'Components/Action',
+  component: Action,
+  tags: ['autodocs'],
+  argTypes: {
+    variant: { control: 'select', options: VARIANTS, description: 'The paint of one button preset. Default `ghost`.' },
+    size: { control: 'inline-radio', options: SIZES, description: 'A preset of height, inset, gap, radius and text step. A box prop wins over its part.' },
+    p: { control: 'select', options: PADDINGS, description: 'Padding on every side, a step of `--action-inset-*`.' },
+    gap: { control: 'select', options: GAPS, description: 'Space between children, a step of `--control-gap-*`.' },
+    height: { control: 'select', options: HEIGHTS, description: 'Height, a step of `--control-height-*`, or `full`.' },
+    radius: { control: 'select', options: RADII, description: 'Corner radius, a step of `--action-radius-*`.' },
+    bordered: { control: 'boolean', description: 'Draws the border in the paint\'s border color.' },
+    ...Object.fromEntries(HIDDEN.map((name) => [name, { table: { disable: true } }])),
+  },
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'A pressable `div` laid out like `Box` but sized from the control and action scales, with the hover, pressed, focus and disabled paint of a button. '
+          + 'Use it for a custom row or card that acts as a control. Use `Button` for a plain button and `Box` for a surface that does nothing. '
+          + 'A `div` is not focusable: add `role`, `tabIndex` and key handlers, or swap the element with `render`.',
+      },
+    },
+  },
+} satisfies Meta<typeof Action>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const Demo: Story = {
+  args: { variant: 'secondary', size: 'md', children: 'Press me' },
+  parameters: { docs: { description: { story: 'The default action. Use the controls to change its paint and its scales.' } } },
+};
+
+export const Variants: Story = {
+  parameters: { docs: { description: { story: 'Every button preset; `outline` draws its border, and unset is `ghost`.' } } },
+  render: () => (
+    <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+      {VARIANTS.map((variant) => (
+        <Captioned key={variant} caption={variant}>
+          <Action variant={variant} p="md" radius="md">Action</Action>
+        </Captioned>
+      ))}
+      <Captioned caption="unset">
+        <Action p="md" radius="md">Action</Action>
+      </Captioned>
+    </div>
+  ),
+};
+
+export const Sizes: Story = {
+  parameters: { docs: { description: { story: 'Every size, smallest first; each sets height, inset, gap and radius together.' } } },
+  render: () => (
+    <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'flex-end' }}>
+      {SIZES.map((size) => (
+        <Captioned key={size} caption={size}>
+          <Action variant="secondary" size={size}>Action</Action>
+        </Captioned>
+      ))}
+    </div>
+  ),
+};
+
+export const SizeOverrides: Story = {
+  parameters: { docs: { description: { story: 'A box prop wins over its part of the size: here `px` and `radius` replace the `md` inset and radius.' } } },
+  render: () => (
+    <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+      <Captioned caption="md"><Action variant="secondary" size="md">Action</Action></Captioned>
+      <Captioned caption="md, px lg, radius 0">
+        <Action variant="secondary" size="md" px="lg" radius="0">Action</Action>
+      </Captioned>
+      <Captioned caption="md, bordered">
+        <Action variant="secondary" size="md" bordered>Action</Action>
+      </Captioned>
+    </div>
+  ),
+};
+
+export const Paddings: Story = {
+  parameters: { docs: { description: { story: 'Every padding step, read from `--action-inset-*`.' } } },
+  render: () => (
+    <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+      {PADDINGS.map((p) => (
+        <Captioned key={p} caption={p}>
+          <Action variant="secondary" p={p} radius="md">Action</Action>
+        </Captioned>
+      ))}
+    </div>
+  ),
+};
+
+export const Gaps: Story = {
+  parameters: { docs: { description: { story: 'Every gap between children, read from `--control-gap-*`.' } } },
+  render: () => (
+    <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+      {GAPS.map((gap) => (
+        <Captioned key={gap} caption={gap}>
+          <Action variant="secondary" p="md" radius="md" gap={gap}><span>One</span><span>Two</span></Action>
+        </Captioned>
+      ))}
+    </div>
+  ),
+};
+
+export const Heights: Story = {
+  parameters: { docs: { description: { story: 'Every height step, read from `--control-height-*`.' } } },
+  render: () => (
+    <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'flex-end' }}>
+      {HEIGHTS.map((height) => (
+        <Captioned key={height} caption={height}>
+          <Action variant="secondary" px="md" radius="md" height={height}>Action</Action>
+        </Captioned>
+      ))}
+    </div>
+  ),
+};
+
+export const Radii: Story = {
+  parameters: { docs: { description: { story: 'Every corner radius, read from `--action-radius-*`.' } } },
+  render: () => (
+    <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+      {RADII.map((radius) => (
+        <Captioned key={radius} caption={radius}>
+          <Action variant="secondary" p="md" radius={radius}>Action</Action>
+        </Captioned>
+      ))}
+    </div>
+  ),
+};
+
+const BORDER_ROWS = ['secondary', 'outline'] as const;
+const BORDER_COLUMNS = ['unset', 'true', 'false'] as const;
+
+export const Borders: Story = {
+  parameters: { docs: { description: { story: 'Unset draws no border except `outline`; `true` draws one and `false` removes the preset\'s.' } } },
+  render: () => (
+    <Matrix rows={BORDER_ROWS} columns={BORDER_COLUMNS}>
+      {(variant, bordered) => (
+        <Action
+          variant={variant}
+          bordered={bordered === 'unset' ? undefined : bordered === 'true'}
+          p="md"
+          radius="md"
+        >
+          Action
+        </Action>
+      )}
+    </Matrix>
+  ),
+};
+
+export const States: Story = {
+  parameters: { docs: { description: { story: 'The rest, pressed (`aria-pressed`) and disabled (`aria-disabled`) states.' } } },
+  render: () => (
+    <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+      <Captioned caption="rest"><Action variant="secondary" p="md" radius="md">Action</Action></Captioned>
+      <Captioned caption="pressed">
+        <Action variant="secondary" p="md" radius="md" aria-pressed="true">Action</Action>
+      </Captioned>
+      <Captioned caption="disabled">
+        <Action variant="secondary" p="md" radius="md" aria-disabled="true">Action</Action>
+      </Captioned>
+    </div>
+  ),
+};

@@ -9,6 +9,71 @@
   inherits: false;
 }
 
+/*
+ * The scales the rules below read, one set per kind, so a component can give the box its own steps.
+ * A Box reads the surface scales. Action (data-box-scale='action') reads the control and action scales;
+ * its scales stop at the step each of them defines (padding and radius at lg, gap and height at xl) and it has no width scale.
+ */
+.box {
+  --box-pad-xs: var(--surface-space-xs);
+  --box-pad-sm: var(--surface-space-sm);
+  --box-pad-md: var(--surface-space-md);
+  --box-pad-lg: var(--surface-space-lg);
+  --box-pad-xl: var(--surface-space-xl);
+  --box-pad-2xl: var(--surface-space-2xl);
+
+  --box-gap-xs: var(--surface-space-xs);
+  --box-gap-sm: var(--surface-space-sm);
+  --box-gap-md: var(--surface-space-md);
+  --box-gap-lg: var(--surface-space-lg);
+  --box-gap-xl: var(--surface-space-xl);
+  --box-gap-2xl: var(--surface-space-2xl);
+  --box-gap-3xl: var(--surface-space-3xl);
+  --box-gap-4xl: var(--surface-space-4xl);
+
+  --box-h-xs: var(--surface-h-xs);
+  --box-h-sm: var(--surface-h-sm);
+  --box-h-md: var(--surface-h-md);
+  --box-h-lg: var(--surface-h-lg);
+  --box-h-xl: var(--surface-h-xl);
+  --box-h-2xl: var(--surface-h-2xl);
+  --box-h-3xl: var(--surface-h-3xl);
+  --box-h-4xl: var(--surface-h-4xl);
+
+  --box-radius-xs: var(--surface-radius-xs);
+  --box-radius-sm: var(--surface-radius-sm);
+  --box-radius-md: var(--surface-radius-md);
+  --box-radius-lg: var(--surface-radius-lg);
+
+  --box-border-width-default: var(--surface-border-width);
+
+  &[data-box-scale='action'] {
+    --box-pad-xs: var(--action-inset-xs);
+    --box-pad-sm: var(--action-inset-sm);
+    --box-pad-md: var(--action-inset-md);
+    --box-pad-lg: var(--action-inset-lg);
+
+    --box-gap-xs: var(--control-gap-xs);
+    --box-gap-sm: var(--control-gap-sm);
+    --box-gap-md: var(--control-gap-md);
+    --box-gap-lg: var(--control-gap-lg);
+    --box-gap-xl: var(--control-gap-xl);
+
+    --box-h-xs: var(--control-height-xs);
+    --box-h-sm: var(--control-height-sm);
+    --box-h-md: var(--control-height-md);
+    --box-h-lg: var(--control-height-lg);
+    --box-h-xl: var(--control-height-xl);
+
+    --box-radius-xs: var(--action-radius-xs);
+    --box-radius-sm: var(--action-radius-sm);
+    --box-radius-md: var(--action-radius-md);
+    --box-radius-lg: var(--action-radius-lg);
+
+    --box-border-width-default: var(--action-border-width);
+  }
+}
+
 .box {
   box-shadow: var(--box-elevation, 0 0 #0000);
   &[data-paint] {
@@ -99,35 +164,35 @@
 /* height: a step of the box size scale on that axis, or `full` for 100%. */
 [data-box-height] {
   &[data-box-height='xs'] {
-    height: var(--surface-h-xs);
+    height: var(--box-h-xs);
   }
 
   &[data-box-height='sm'] {
-    height: var(--surface-h-sm);
+    height: var(--box-h-sm);
   }
 
   &[data-box-height='md'] {
-    height: var(--surface-h-md);
+    height: var(--box-h-md);
   }
 
   &[data-box-height='lg'] {
-    height: var(--surface-h-lg);
+    height: var(--box-h-lg);
   }
 
   &[data-box-height='xl'] {
-    height: var(--surface-h-xl);
+    height: var(--box-h-xl);
   }
 
   &[data-box-height='2xl'] {
-    height: var(--surface-h-2xl);
+    height: var(--box-h-2xl);
   }
 
   &[data-box-height='3xl'] {
-    height: var(--surface-h-3xl);
+    height: var(--box-h-3xl);
   }
 
   &[data-box-height='4xl'] {
-    height: var(--surface-h-4xl);
+    height: var(--box-h-4xl);
   }
 
   &[data-box-height='full'] {
@@ -144,22 +209,22 @@
  */
 [data-box-radius] {
   &[data-box-radius='xs'] {
-    --box-radius: var(--surface-radius-xs);
+    --box-radius: var(--box-radius-xs);
     border-radius: var(--box-radius);
   }
 
   &[data-box-radius='sm'] {
-    --box-radius: var(--surface-radius-sm);
+    --box-radius: var(--box-radius-sm);
     border-radius: var(--box-radius);
   }
 
   &[data-box-radius='md'] {
-    --box-radius: var(--surface-radius-md);
+    --box-radius: var(--box-radius-md);
     border-radius: var(--box-radius);
   }
 
   &[data-box-radius='lg'] {
-    --box-radius: var(--surface-radius-lg);
+    --box-radius: var(--box-radius-lg);
     border-radius: var(--box-radius);
   }
 
@@ -176,23 +241,23 @@
   }
 
   &[data-box-radius-top='xs'] {
-    border-start-start-radius: var(--surface-radius-xs);
-    border-start-end-radius: var(--surface-radius-xs);
+    border-start-start-radius: var(--box-radius-xs);
+    border-start-end-radius: var(--box-radius-xs);
   }
 
   &[data-box-radius-top='sm'] {
-    border-start-start-radius: var(--surface-radius-sm);
-    border-start-end-radius: var(--surface-radius-sm);
+    border-start-start-radius: var(--box-radius-sm);
+    border-start-end-radius: var(--box-radius-sm);
   }
 
   &[data-box-radius-top='md'] {
-    border-start-start-radius: var(--surface-radius-md);
-    border-start-end-radius: var(--surface-radius-md);
+    border-start-start-radius: var(--box-radius-md);
+    border-start-end-radius: var(--box-radius-md);
   }
 
   &[data-box-radius-top='lg'] {
-    border-start-start-radius: var(--surface-radius-lg);
-    border-start-end-radius: var(--surface-radius-lg);
+    border-start-start-radius: var(--box-radius-lg);
+    border-start-end-radius: var(--box-radius-lg);
   }
 }
 
@@ -203,23 +268,23 @@
   }
 
   &[data-box-radius-bottom='xs'] {
-    border-end-start-radius: var(--surface-radius-xs);
-    border-end-end-radius: var(--surface-radius-xs);
+    border-end-start-radius: var(--box-radius-xs);
+    border-end-end-radius: var(--box-radius-xs);
   }
 
   &[data-box-radius-bottom='sm'] {
-    border-end-start-radius: var(--surface-radius-sm);
-    border-end-end-radius: var(--surface-radius-sm);
+    border-end-start-radius: var(--box-radius-sm);
+    border-end-end-radius: var(--box-radius-sm);
   }
 
   &[data-box-radius-bottom='md'] {
-    border-end-start-radius: var(--surface-radius-md);
-    border-end-end-radius: var(--surface-radius-md);
+    border-end-start-radius: var(--box-radius-md);
+    border-end-end-radius: var(--box-radius-md);
   }
 
   &[data-box-radius-bottom='lg'] {
-    border-end-start-radius: var(--surface-radius-lg);
-    border-end-end-radius: var(--surface-radius-lg);
+    border-end-start-radius: var(--box-radius-lg);
+    border-end-end-radius: var(--box-radius-lg);
   }
 }
 
@@ -230,23 +295,23 @@
   }
 
   &[data-box-radius-start='xs'] {
-    border-start-start-radius: var(--surface-radius-xs);
-    border-end-start-radius: var(--surface-radius-xs);
+    border-start-start-radius: var(--box-radius-xs);
+    border-end-start-radius: var(--box-radius-xs);
   }
 
   &[data-box-radius-start='sm'] {
-    border-start-start-radius: var(--surface-radius-sm);
-    border-end-start-radius: var(--surface-radius-sm);
+    border-start-start-radius: var(--box-radius-sm);
+    border-end-start-radius: var(--box-radius-sm);
   }
 
   &[data-box-radius-start='md'] {
-    border-start-start-radius: var(--surface-radius-md);
-    border-end-start-radius: var(--surface-radius-md);
+    border-start-start-radius: var(--box-radius-md);
+    border-end-start-radius: var(--box-radius-md);
   }
 
   &[data-box-radius-start='lg'] {
-    border-start-start-radius: var(--surface-radius-lg);
-    border-end-start-radius: var(--surface-radius-lg);
+    border-start-start-radius: var(--box-radius-lg);
+    border-end-start-radius: var(--box-radius-lg);
   }
 }
 
@@ -257,23 +322,23 @@
   }
 
   &[data-box-radius-end='xs'] {
-    border-start-end-radius: var(--surface-radius-xs);
-    border-end-end-radius: var(--surface-radius-xs);
+    border-start-end-radius: var(--box-radius-xs);
+    border-end-end-radius: var(--box-radius-xs);
   }
 
   &[data-box-radius-end='sm'] {
-    border-start-end-radius: var(--surface-radius-sm);
-    border-end-end-radius: var(--surface-radius-sm);
+    border-start-end-radius: var(--box-radius-sm);
+    border-end-end-radius: var(--box-radius-sm);
   }
 
   &[data-box-radius-end='md'] {
-    border-start-end-radius: var(--surface-radius-md);
-    border-end-end-radius: var(--surface-radius-md);
+    border-start-end-radius: var(--box-radius-md);
+    border-end-end-radius: var(--box-radius-md);
   }
 
   &[data-box-radius-end='lg'] {
-    border-start-end-radius: var(--surface-radius-lg);
-    border-end-end-radius: var(--surface-radius-lg);
+    border-start-end-radius: var(--box-radius-lg);
+    border-end-end-radius: var(--box-radius-lg);
   }
 }
 
@@ -283,19 +348,19 @@
   }
 
   &[data-box-radius-top-start='xs'] {
-    border-start-start-radius: var(--surface-radius-xs);
+    border-start-start-radius: var(--box-radius-xs);
   }
 
   &[data-box-radius-top-start='sm'] {
-    border-start-start-radius: var(--surface-radius-sm);
+    border-start-start-radius: var(--box-radius-sm);
   }
 
   &[data-box-radius-top-start='md'] {
-    border-start-start-radius: var(--surface-radius-md);
+    border-start-start-radius: var(--box-radius-md);
   }
 
   &[data-box-radius-top-start='lg'] {
-    border-start-start-radius: var(--surface-radius-lg);
+    border-start-start-radius: var(--box-radius-lg);
   }
 }
 
@@ -305,19 +370,19 @@
   }
 
   &[data-box-radius-top-end='xs'] {
-    border-start-end-radius: var(--surface-radius-xs);
+    border-start-end-radius: var(--box-radius-xs);
   }
 
   &[data-box-radius-top-end='sm'] {
-    border-start-end-radius: var(--surface-radius-sm);
+    border-start-end-radius: var(--box-radius-sm);
   }
 
   &[data-box-radius-top-end='md'] {
-    border-start-end-radius: var(--surface-radius-md);
+    border-start-end-radius: var(--box-radius-md);
   }
 
   &[data-box-radius-top-end='lg'] {
-    border-start-end-radius: var(--surface-radius-lg);
+    border-start-end-radius: var(--box-radius-lg);
   }
 }
 
@@ -327,19 +392,19 @@
   }
 
   &[data-box-radius-bottom-start='xs'] {
-    border-end-start-radius: var(--surface-radius-xs);
+    border-end-start-radius: var(--box-radius-xs);
   }
 
   &[data-box-radius-bottom-start='sm'] {
-    border-end-start-radius: var(--surface-radius-sm);
+    border-end-start-radius: var(--box-radius-sm);
   }
 
   &[data-box-radius-bottom-start='md'] {
-    border-end-start-radius: var(--surface-radius-md);
+    border-end-start-radius: var(--box-radius-md);
   }
 
   &[data-box-radius-bottom-start='lg'] {
-    border-end-start-radius: var(--surface-radius-lg);
+    border-end-start-radius: var(--box-radius-lg);
   }
 }
 
@@ -349,19 +414,19 @@
   }
 
   &[data-box-radius-bottom-end='xs'] {
-    border-end-end-radius: var(--surface-radius-xs);
+    border-end-end-radius: var(--box-radius-xs);
   }
 
   &[data-box-radius-bottom-end='sm'] {
-    border-end-end-radius: var(--surface-radius-sm);
+    border-end-end-radius: var(--box-radius-sm);
   }
 
   &[data-box-radius-bottom-end='md'] {
-    border-end-end-radius: var(--surface-radius-md);
+    border-end-end-radius: var(--box-radius-md);
   }
 
   &[data-box-radius-bottom-end='lg'] {
-    border-end-end-radius: var(--surface-radius-lg);
+    border-end-end-radius: var(--box-radius-lg);
   }
 }
 
@@ -372,11 +437,11 @@
   }
 
   &[data-box-border-width='thin'] {
-    --box-border-width: var(--surface-border-width);
+    --box-border-width: var(--box-border-width-default);
   }
 
   &[data-box-border-width='thick'] {
-    --box-border-width: calc(var(--surface-border-width) * 2);
+    --box-border-width: calc(var(--box-border-width-default) * 2);
   }
 }
 
@@ -406,31 +471,31 @@
   border: 0 var(--box-border-type, solid) var(--box-border-color);
 
   &[data-box-bordered='all'] {
-    border-width: var(--box-border-width, var(--surface-border-width));
+    border-width: var(--box-border-width, var(--box-border-width-default));
   }
 
   &[data-box-bordered='top'] {
-    border-top-width: var(--box-border-width, var(--surface-border-width));
+    border-top-width: var(--box-border-width, var(--box-border-width-default));
   }
 
   &[data-box-bordered='right'] {
-    border-right-width: var(--box-border-width, var(--surface-border-width));
+    border-right-width: var(--box-border-width, var(--box-border-width-default));
   }
 
   &[data-box-bordered='bottom'] {
-    border-bottom-width: var(--box-border-width, var(--surface-border-width));
+    border-bottom-width: var(--box-border-width, var(--box-border-width-default));
   }
 
   &[data-box-bordered='left'] {
-    border-left-width: var(--box-border-width, var(--surface-border-width));
+    border-left-width: var(--box-border-width, var(--box-border-width-default));
   }
 
   &[data-box-bordered='start'] {
-    border-inline-start-width: var(--box-border-width, var(--surface-border-width));
+    border-inline-start-width: var(--box-border-width, var(--box-border-width-default));
   }
 
   &[data-box-bordered='end'] {
-    border-inline-end-width: var(--box-border-width, var(--surface-border-width));
+    border-inline-end-width: var(--box-border-width, var(--box-border-width-default));
   }
 }
 
@@ -573,35 +638,35 @@
   }
 
   &[data-box-gap='xs'] {
-    gap: var(--surface-space-xs);
+    gap: var(--box-gap-xs);
   }
 
   &[data-box-gap='sm'] {
-    gap: var(--surface-space-sm);
+    gap: var(--box-gap-sm);
   }
 
   &[data-box-gap='md'] {
-    gap: var(--surface-space-md);
+    gap: var(--box-gap-md);
   }
 
   &[data-box-gap='lg'] {
-    gap: var(--surface-space-lg);
+    gap: var(--box-gap-lg);
   }
 
   &[data-box-gap='xl'] {
-    gap: var(--surface-space-xl);
+    gap: var(--box-gap-xl);
   }
 
   &[data-box-gap='2xl'] {
-    gap: var(--surface-space-2xl);
+    gap: var(--box-gap-2xl);
   }
 
   &[data-box-gap='3xl'] {
-    gap: var(--surface-space-3xl);
+    gap: var(--box-gap-3xl);
   }
 
   &[data-box-gap='4xl'] {
-    gap: var(--surface-space-4xl);
+    gap: var(--box-gap-4xl);
   }
 }
 
@@ -612,32 +677,32 @@
   }
 
   &[data-box-p='xs'] {
-    --inset: var(--surface-space-xs);
+    --inset: var(--box-pad-xs);
     padding: var(--inset);
   }
 
   &[data-box-p='sm'] {
-    --inset: var(--surface-space-sm);
+    --inset: var(--box-pad-sm);
     padding: var(--inset);
   }
 
   &[data-box-p='md'] {
-    --inset: var(--surface-space-md);
+    --inset: var(--box-pad-md);
     padding: var(--inset);
   }
 
   &[data-box-p='lg'] {
-    --inset: var(--surface-space-lg);
+    --inset: var(--box-pad-lg);
     padding: var(--inset);
   }
 
   &[data-box-p='xl'] {
-    --inset: var(--surface-space-xl);
+    --inset: var(--box-pad-xl);
     padding: var(--inset);
   }
 
   &[data-box-p='2xl'] {
-    --inset: var(--surface-space-2xl);
+    --inset: var(--box-pad-2xl);
     padding: var(--inset);
   }
 }
@@ -667,27 +732,27 @@
   }
 
   &[data-box-px='xs'] {
-    padding-inline: var(--surface-space-xs);
+    padding-inline: var(--box-pad-xs);
   }
 
   &[data-box-px='sm'] {
-    padding-inline: var(--surface-space-sm);
+    padding-inline: var(--box-pad-sm);
   }
 
   &[data-box-px='md'] {
-    padding-inline: var(--surface-space-md);
+    padding-inline: var(--box-pad-md);
   }
 
   &[data-box-px='lg'] {
-    padding-inline: var(--surface-space-lg);
+    padding-inline: var(--box-pad-lg);
   }
 
   &[data-box-px='xl'] {
-    padding-inline: var(--surface-space-xl);
+    padding-inline: var(--box-pad-xl);
   }
 
   &[data-box-px='2xl'] {
-    padding-inline: var(--surface-space-2xl);
+    padding-inline: var(--box-pad-2xl);
   }
 }
 
@@ -701,27 +766,27 @@
   }
 
   &[data-box-py='xs'] {
-    padding-block: var(--surface-space-xs);
+    padding-block: var(--box-pad-xs);
   }
 
   &[data-box-py='sm'] {
-    padding-block: var(--surface-space-sm);
+    padding-block: var(--box-pad-sm);
   }
 
   &[data-box-py='md'] {
-    padding-block: var(--surface-space-md);
+    padding-block: var(--box-pad-md);
   }
 
   &[data-box-py='lg'] {
-    padding-block: var(--surface-space-lg);
+    padding-block: var(--box-pad-lg);
   }
 
   &[data-box-py='xl'] {
-    padding-block: var(--surface-space-xl);
+    padding-block: var(--box-pad-xl);
   }
 
   &[data-box-py='2xl'] {
-    padding-block: var(--surface-space-2xl);
+    padding-block: var(--box-pad-2xl);
   }
 }
 
@@ -735,27 +800,27 @@
   }
 
   &[data-box-pt='xs'] {
-    padding-block-start: var(--surface-space-xs);
+    padding-block-start: var(--box-pad-xs);
   }
 
   &[data-box-pt='sm'] {
-    padding-block-start: var(--surface-space-sm);
+    padding-block-start: var(--box-pad-sm);
   }
 
   &[data-box-pt='md'] {
-    padding-block-start: var(--surface-space-md);
+    padding-block-start: var(--box-pad-md);
   }
 
   &[data-box-pt='lg'] {
-    padding-block-start: var(--surface-space-lg);
+    padding-block-start: var(--box-pad-lg);
   }
 
   &[data-box-pt='xl'] {
-    padding-block-start: var(--surface-space-xl);
+    padding-block-start: var(--box-pad-xl);
   }
 
   &[data-box-pt='2xl'] {
-    padding-block-start: var(--surface-space-2xl);
+    padding-block-start: var(--box-pad-2xl);
   }
 }
 
@@ -769,27 +834,27 @@
   }
 
   &[data-box-pb='xs'] {
-    padding-block-end: var(--surface-space-xs);
+    padding-block-end: var(--box-pad-xs);
   }
 
   &[data-box-pb='sm'] {
-    padding-block-end: var(--surface-space-sm);
+    padding-block-end: var(--box-pad-sm);
   }
 
   &[data-box-pb='md'] {
-    padding-block-end: var(--surface-space-md);
+    padding-block-end: var(--box-pad-md);
   }
 
   &[data-box-pb='lg'] {
-    padding-block-end: var(--surface-space-lg);
+    padding-block-end: var(--box-pad-lg);
   }
 
   &[data-box-pb='xl'] {
-    padding-block-end: var(--surface-space-xl);
+    padding-block-end: var(--box-pad-xl);
   }
 
   &[data-box-pb='2xl'] {
-    padding-block-end: var(--surface-space-2xl);
+    padding-block-end: var(--box-pad-2xl);
   }
 }
 
@@ -803,27 +868,27 @@
   }
 
   &[data-box-ps='xs'] {
-    padding-inline-start: var(--surface-space-xs);
+    padding-inline-start: var(--box-pad-xs);
   }
 
   &[data-box-ps='sm'] {
-    padding-inline-start: var(--surface-space-sm);
+    padding-inline-start: var(--box-pad-sm);
   }
 
   &[data-box-ps='md'] {
-    padding-inline-start: var(--surface-space-md);
+    padding-inline-start: var(--box-pad-md);
   }
 
   &[data-box-ps='lg'] {
-    padding-inline-start: var(--surface-space-lg);
+    padding-inline-start: var(--box-pad-lg);
   }
 
   &[data-box-ps='xl'] {
-    padding-inline-start: var(--surface-space-xl);
+    padding-inline-start: var(--box-pad-xl);
   }
 
   &[data-box-ps='2xl'] {
-    padding-inline-start: var(--surface-space-2xl);
+    padding-inline-start: var(--box-pad-2xl);
   }
 }
 
@@ -837,26 +902,26 @@
   }
 
   &[data-box-pe='xs'] {
-    padding-inline-end: var(--surface-space-xs);
+    padding-inline-end: var(--box-pad-xs);
   }
 
   &[data-box-pe='sm'] {
-    padding-inline-end: var(--surface-space-sm);
+    padding-inline-end: var(--box-pad-sm);
   }
 
   &[data-box-pe='md'] {
-    padding-inline-end: var(--surface-space-md);
+    padding-inline-end: var(--box-pad-md);
   }
 
   &[data-box-pe='lg'] {
-    padding-inline-end: var(--surface-space-lg);
+    padding-inline-end: var(--box-pad-lg);
   }
 
   &[data-box-pe='xl'] {
-    padding-inline-end: var(--surface-space-xl);
+    padding-inline-end: var(--box-pad-xl);
   }
 
   &[data-box-pe='2xl'] {
-    padding-inline-end: var(--surface-space-2xl);
+    padding-inline-end: var(--box-pad-2xl);
   }
 }

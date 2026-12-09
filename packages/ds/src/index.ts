@@ -1,4 +1,5 @@
 export * from './components/accordion/Accordion';
+export * from './components/action/Action';
 export * from './components/alert-dialog/AlertDialog';
 export * from './components/app-shell/AppShell';
 export * from './components/attachment/Attachment';

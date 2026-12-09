@@ -1,0 +1,58 @@
+import type { BoxBleed, BoxBordered, BoxPaddingProps, BoxStyleProps } from '../types';
+
+type BoxStateInput = Omit<BoxStyleProps, 'bordered'> & BoxPaddingProps<string> & {
+  /** The `data-paint` name, if the box is painted. */
+  paint: string | undefined;
+  /** The border edge the box draws, already resolved against its paint. */
+  edge: BoxBordered | undefined;
+  width?: string;
+  height?: string;
+  gap?: string | number;
+};
+
+function joinBleed(bleed: BoxBleed | readonly BoxBleed[] | undefined): string | undefined {
+  return typeof bleed === 'string' || bleed === undefined ? bleed : bleed.join(' ');
+}
+
+/**
+ * The `data-*` state that the box recipe (styles/recipes/box.css) reads.
+ * Box and Action share it, so a prop means the same attribute on both.
+ */
+function toBoxState(input: BoxStateInput): Record<string, string | number | undefined> {
+  return {
+    'paint': input.paint,
+    'box-bleed': joinBleed(input.bleed),
+    'box-width': input.width,
+    'box-height': input.height,
+    'box-radius': input.radius,
+    'box-radius-top': input.radiusTop,
+    'box-radius-bottom': input.radiusBottom,
+    'box-radius-start': input.radiusStart,
+    'box-radius-end': input.radiusEnd,
+    'box-radius-top-start': input.radiusTopStart,
+    'box-radius-top-end': input.radiusTopEnd,
+    'box-radius-bottom-start': input.radiusBottomStart,
+    'box-radius-bottom-end': input.radiusBottomEnd,
+    'box-shadow': input.shadow,
+    'box-z': input.z,
+    'box-position': input.position,
+    'box-overflow': input.overflow,
+    'box-overflow-x': input.overflowX,
+    'box-overflow-y': input.overflowY,
+    'flex': input.flex,
+    'box-gap': input.gap,
+    'box-p': input.p,
+    'box-px': input.px,
+    'box-py': input.py,
+    'box-pt': input.pt,
+    'box-pb': input.pb,
+    'box-ps': input.ps,
+    'box-pe': input.pe,
+    'box-bordered': input.edge === true ? 'all' : input.edge || undefined,
+    'box-border-width': input.borderWidth,
+    'box-border-type': input.borderType,
+  };
+}
+
+export { toBoxState };
+export type { BoxStateInput };
