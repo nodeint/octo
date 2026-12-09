@@ -215,7 +215,7 @@ function FieldSeparator({
       {children ? <>
           <Text
             variant="body"
-            toneLevel="muted"
+            emphasis="muted"
             align="center"
             data-slot="field-separator-content"
           >

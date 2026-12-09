@@ -182,7 +182,7 @@ export const WithImage: Story = {
             <ItemContent>
               <ItemTitle>
                 {song.title} -
-                <Text toneLevel="muted">{song.album}</Text>
+                <Text emphasis="muted">{song.album}</Text>
               </ItemTitle>
               <ItemDescription>{song.artist}</ItemDescription>
             </ItemContent>

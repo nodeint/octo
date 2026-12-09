@@ -49,7 +49,7 @@ function TraceLine({ status, emphasis, ...props }: TraceLineProps): React.JSX.El
       <Stack
         orientation="horizontal"
         gap="xs"
-        render={<Text variant="body" tone={status === 'error' ? 'destructive' : 'base'} toneLevel={status === 'pending' ? 'muted' : 'subtle'} />}
+        render={<Text variant="body" tone={status === 'error' ? 'destructive' : 'base'} emphasis={status === 'pending' ? 'muted' : 'subtle'} />}
         data-slot="trace-line"
         data-status={status}
         data-emphasis={emphasis}
@@ -73,7 +73,7 @@ function TraceIcon({ ...props }: TraceIconProps): React.JSX.Element {
       render={
         <Text
           tone={!isError && emphasis === 'strong' ? 'warning' : undefined}
-          toneLevel={isError || emphasis !== 'quiet' ? undefined : 'muted'}
+          emphasis={isError || emphasis !== 'quiet' ? undefined : 'muted'}
         />
       }
       data-slot="trace-icon"
@@ -96,7 +96,7 @@ function TraceTitle({ className, ...props }: TextProps): React.JSX.Element {
 }
 
 function TraceDescription({ ...props }: TextProps): React.JSX.Element {
-  return <Text variant="caption" toneLevel="muted" numeric data-slot="trace-description" {...props} />;
+  return <Text variant="caption" emphasis="muted" numeric data-slot="trace-description" {...props} />;
 }
 
 type TraceCollapsibleProps = CollapsibleProps;

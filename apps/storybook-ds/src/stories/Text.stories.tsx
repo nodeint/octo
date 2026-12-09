@@ -63,7 +63,7 @@ const meta = {
       options: [undefined, 'base', 'primary', 'destructive', 'success', 'warning', 'info'],
       description: 'The color family of the text. Left unset, the text keeps the color it inherits.',
     },
-    toneLevel: {
+    emphasis: {
       control: 'inline-radio',
       options: [undefined, 'strong', 'subtle', 'muted'],
       description: 'The color level within the tone, or within the inherited paint when `tone` is unset.',
@@ -316,17 +316,17 @@ const TONES = ['base', 'primary', 'destructive', 'success', 'warning', 'info'] a
 const TONE_LEVELS = ['strong', 'subtle', 'muted'] as const;
 
 export const Tones: Story = {
-  parameters: { docs: { description: { story: 'Every `tone` at every `toneLevel`, where the check compares each color with the tone slot it reads.' } } },
+  parameters: { docs: { description: { story: 'Every `tone` at every `emphasis`, where the check compares each color with the tone slot it reads.' } } },
   render: () => (
     <Stack gap="sm">
       {TONES.map((tone) => (
         <Stack key={tone} orientation="horizontal" gap="xl">
           {TONE_LEVELS.map((level) => (
-            <Text key={level} tone={tone} toneLevel={level} data-testid={`tone-${tone}-${level}`}>{tone} {level}</Text>
+            <Text key={level} tone={tone} emphasis={level} data-testid={`tone-${tone}-${level}`}>{tone} {level}</Text>
           ))}
         </Stack>
       ))}
-      <Text toneLevel="muted" data-testid="level-only">toneLevel alone keeps the inherited paint</Text>
+      <Text emphasis="muted" data-testid="level-only">emphasis alone keeps the inherited paint</Text>
     </Stack>
   ),
   play: async ({ canvas }) => {

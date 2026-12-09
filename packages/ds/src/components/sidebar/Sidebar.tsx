@@ -349,7 +349,7 @@ function SidebarGroup({
     <Stack role="group" aria-labelledby={label === undefined ? undefined : labelId} gap="xs" {...props}>
       {label !== undefined && (
         <Box px="md" className="sidebar-fold sidebar-group-label">
-          <Text id={labelId} variant="label-sm" toneLevel="subtle">{label}</Text>
+          <Text id={labelId} variant="label-sm" emphasis="subtle">{label}</Text>
         </Box>
       )}
       {children}
