@@ -1,13 +1,22 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Media } from '@workspace/ds';
 import { Badge } from '@workspace/ds/badge';
-import { Button } from '@workspace/ds/button';
 import { CollapsibleTrigger } from '@workspace/ds/collapsible';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuPopup,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@workspace/ds/dropdown-menu';
 import { Flex } from '@workspace/ds/flex';
 import { Icon } from '@workspace/ds/icon';
-import { Input } from '@workspace/ds/input';
 import {
   Sidebar,
+  SidebarButton,
   SidebarContent,
+  SidebarFooter,
   SidebarGroup,
   SidebarHeader,
   SidebarMenu,
@@ -156,7 +165,7 @@ export const RowActions: Story = {
       <Frame>
         <Sidebar label="Conversations">
           <SidebarHeader>
-            <Input placeholder="Search" aria-label="Search conversations" />
+            <Media></Media>
           </SidebarHeader>
           <SidebarContent>
             <SidebarGroup label="Today">
@@ -165,7 +174,17 @@ export const RowActions: Story = {
                   <SidebarMenuRow>
                     <SidebarMenuTrigger>Planning the launch</SidebarMenuTrigger>
                     <SidebarMenuAddon>
-                      <Button variant="ghost" size="sm" shape="icon" aria-label="More"><Icon name="more-horizontal" /></Button>
+                      <DropdownMenu>
+                        <DropdownMenuTrigger variant="ghost" size="sm" shape="icon" aria-label="More">
+                          <Icon name="more-horizontal" />
+                        </DropdownMenuTrigger>
+                        <DropdownMenuPopup><DropdownMenuContent>
+                          <DropdownMenuItem><Icon name="pencil" />Rename</DropdownMenuItem>
+                          <DropdownMenuItem><Icon name="file-archive" />Archive</DropdownMenuItem>
+                          <DropdownMenuSeparator />
+                          <DropdownMenuItem variant="destructive"><Icon name="trash" />Delete</DropdownMenuItem>
+                        </DropdownMenuContent></DropdownMenuPopup>
+                      </DropdownMenu>
                     </SidebarMenuAddon>
                   </SidebarMenuRow>
                 </SidebarMenuItem>
@@ -189,6 +208,44 @@ export const RowActions: Story = {
               </SidebarMenu>
             </SidebarGroup>
           </SidebarContent>
+          <SidebarRail />
+        </Sidebar>
+        <Page />
+      </Frame>
+    </SidebarProvider>
+  ),
+};
+
+export const Buttons: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story: 'A `SidebarButton` is a button in the look of a menu row, outside the menu. Pass `render` to make it the trigger '
+          + 'of a `DropdownMenu`; in `icon` mode its label folds away and a tooltip names it.',
+      },
+    },
+  },
+  render: () => (
+    <SidebarProvider>
+      <Frame>
+        <Sidebar label="Workspace">
+          <SidebarHeader>
+            <SidebarButton icon="plus" onClick={() => undefined}>New chat</SidebarButton>
+          </SidebarHeader>
+          <SidebarContent />
+          <SidebarFooter bordered>
+            <DropdownMenu>
+              <DropdownMenuTrigger render={<SidebarButton icon="settings">Settings</SidebarButton>} />
+              <DropdownMenuPopup side='top'>
+                <DropdownMenuContent width="anchor">
+                <DropdownMenuItem><Icon name="user" />Profile</DropdownMenuItem>
+                <DropdownMenuItem><Icon name="settings" />Preferences</DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem variant="destructive"><Icon name="log-out" />Log out</DropdownMenuItem>
+              </DropdownMenuContent>
+              </DropdownMenuPopup>
+            </DropdownMenu>
+          </SidebarFooter>
           <SidebarRail />
         </Sidebar>
         <Page />

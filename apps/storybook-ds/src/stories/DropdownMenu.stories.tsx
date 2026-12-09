@@ -144,6 +144,22 @@ export const Widths: Story = {
   ),
 };
 
+export const AnchorWidth: Story = {
+  parameters: {
+    ...OPEN_POPUP,
+    docs: { description: { story: '`width="anchor"` makes the menu as wide as its trigger, never narrower than the `sm` step.' } },
+  },
+  render: (args, { viewMode }) => (
+    <DropdownMenu defaultOpen={viewMode !== 'docs'}>
+      <DropdownMenuTrigger {...args} style={{ width: '16rem' }}>A trigger wider than the menu</DropdownMenuTrigger>
+      <DropdownMenuPopup><DropdownMenuContent width="anchor">
+        <DropdownMenuItem>Profile</DropdownMenuItem>
+        <DropdownMenuItem>Billing</DropdownMenuItem>
+      </DropdownMenuContent></DropdownMenuPopup>
+    </DropdownMenu>
+  ),
+};
+
 export const ItemVariants: Story = {
   parameters: {
     ...OPEN_POPUP,

@@ -101,6 +101,12 @@
   }
 }
 
+/* `width="anchor"`: as wide as the trigger, which Base UI publishes on the positioner. The minimum keeps a narrow trigger usable. */
+.menu-content[data-menu-width='anchor'] {
+  width: var(--anchor-width);
+  min-width: var(--surface-w-sm);
+}
+
 /* Submenu popup: the scroll container is its menu-content child. */
 .menu-sub-content {
   overflow: hidden;

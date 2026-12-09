@@ -24,7 +24,7 @@ import {
   DrawerViewport,
 } from '../drawer/Drawer';
 import { Icon, type IconProps } from '../icon/Icon';
-import { ListItemButton } from '../list/List';
+import { ListItemButton, type ListItemButtonProps, ListItemContent, ListItemTitle } from '../list/List';
 import {
   Panel,
   PanelFooter,
@@ -410,6 +410,51 @@ function SidebarMenuTrigger({ tooltip, children, ...props }: SidebarMenuTriggerP
   );
 }
 
+type SidebarButtonProps = Omit<ListItemButtonProps, 'children'> & {
+  /** The leading icon. It stays visible while the sidebar shows only icons. */
+  icon: IconProps['name']
+  /** The label of the button. */
+  children: React.ReactNode
+  /** The label of the tooltip shown while the sidebar shows only icons. Defaults to `children` when it is text. */
+  tooltip?: string
+};
+
+/**
+ * A button that looks like a menu row and sits outside the menu, such as an action in the header or the footer.
+ * It is a `ListItemButton` with a leading icon, so `render` makes it the trigger of a menu, a dialog or a link. Its
+ * label is hidden while the sidebar shows only icons; there it takes the tooltip as its accessible name.
+ */
+function SidebarButton({ icon, tooltip, children, className, ...props }: SidebarButtonProps): React.JSX.Element {
+  const { mode } = useSidebar();
+  const side = React.useContext(SidebarSideContext);
+  const tooltipLabel = tooltip ?? (typeof children === 'string' ? children : undefined);
+  const isIconOnly = mode === 'icon';
+  const button = (
+    <ListItemButton
+      aria-label={isIconOnly ? tooltipLabel : undefined}
+      className={cn('sidebar-row', className)}
+      data-slot="sidebar-button"
+      {...props}
+    >
+      <Icon name={icon} aria-hidden />
+      <ListItemContent>
+        <ListItemTitle className="sidebar-fade">{children}</ListItemTitle>
+      </ListItemContent>
+    </ListItemButton>
+  );
+  // The tooltip wraps the button in every mode, so the label keeps its element when the rail folds and can fade out.
+  return (
+    <Tooltip disabled={!isIconOnly || tooltipLabel === undefined}>
+      <TooltipTrigger render={button} />
+      {tooltipLabel !== undefined && (
+        <TooltipPopup side={side === 'left' ? 'right' : 'left'}>
+          <TooltipContent>{tooltipLabel}</TooltipContent>
+        </TooltipPopup>
+      )}
+    </Tooltip>
+  );
+}
+
 /**
  * A trailing element of a row, such as a badge or a button: a `TreeItemAddon`, hidden while the sidebar shows only
  * icons.
@@ -537,6 +582,7 @@ function SidebarRail({ className, ...props }: React.ComponentProps<'div'>): Reac
 
 export {
   Sidebar,
+  SidebarButton,
   SidebarContent,
   SidebarFooter,
   SidebarGroup,
@@ -561,6 +607,7 @@ export {
   useSidebar,
 };
 export type {
+  SidebarButtonProps,
   SidebarCollapsedMode,
   SidebarGroupProps,
   SidebarMenuTriggerProps,

@@ -62,8 +62,8 @@ function DropdownMenuTrigger({
 }
 
 type DropdownMenuContentProps = React.ComponentProps<'div'> & {
-  /** A step of the box size scale. Omitted, the menu is as wide as the popup around it. */
-  width?: BoxSize
+  /** A step of the box size scale, or `anchor` for the width of the trigger. Default `sm`. */
+  width?: BoxSize | 'anchor'
 }
 
 /** The column of items, painted as an elevated base surface. Put it inside a `DropdownMenuPopup`, around the items. */
@@ -73,7 +73,8 @@ function DropdownMenuContent({ className, width = 'sm', ...props }: DropdownMenu
       data-slot="dropdown-menu-content"
       tone="base"
       emphasis="surface-elevate"
-      width={width}
+      width={width === 'anchor' ? undefined : width}
+      data-menu-width={width === 'anchor' ? 'anchor' : undefined}
       p="sm"
       radius="md"
       shadow="floating"
