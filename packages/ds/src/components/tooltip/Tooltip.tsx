@@ -30,7 +30,7 @@ function TooltipTrigger({ ...props }: TooltipPrimitive.Trigger.Props): React.JSX
 type TooltipPopupProps = TooltipPrimitive.Popup.Props &
   Pick<
     TooltipPrimitive.Positioner.Props,
-    'align' | 'alignOffset' | 'side' | 'sideOffset' | 'arrowPadding'
+    'align' | 'alignOffset' | 'side' | 'sideOffset' | 'arrowPadding' | 'anchor'
   >
 
 /** Gap between the trigger and the popup. The arrow's reach (`--tooltip-arrow-reach`) must not exceed it. */
@@ -52,7 +52,7 @@ function measureArrowPadding(popup: HTMLElement | null): number | undefined {
   return Math.ceil((Number.isFinite(radius) ? radius : 0) + overhang);
 }
 
-/** The tooltip surface in a portal, placed against the trigger. Compose a `TooltipContent` inside it. */
+/** The tooltip surface in a portal, placed against the trigger, or against `anchor` when it is not the element to point at. Compose a `TooltipContent` inside it. */
 function TooltipPopup({
   className,
   side = 'top',
@@ -60,6 +60,7 @@ function TooltipPopup({
   align = 'center',
   alignOffset = 0,
   arrowPadding,
+  anchor,
   ...props
 }: TooltipPopupProps): React.JSX.Element {
   const [measuredPadding, setMeasuredPadding] = React.useState<number | undefined>(undefined);
@@ -74,6 +75,7 @@ function TooltipPopup({
         side={side}
         sideOffset={sideOffset}
         arrowPadding={arrowPadding ?? measuredPadding}
+        anchor={anchor}
         className="floating-positioner"
       >
         <TooltipPrimitive.Popup

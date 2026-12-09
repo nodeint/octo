@@ -1,5 +1,5 @@
 /*
- * Contract: .tree, .tree-branch, .tree-item, .tree-group, .tree-guide, .tree-chevron, .tree-trigger (the column that holds
+ * Contract: .tree, .tree-branch, .tree-item, .tree-row, .tree-group, .tree-guide, .tree-chevron, .tree-trigger (the column that holds
  * a row's trigger).
  * --tree-indent        how far a group sits in from its branch (default control-height-md)
  * --tree-guide-x       where the guide of a group runs, from the inline-start edge of its branch. A TreeItemIcon in the
@@ -47,7 +47,7 @@
   pointer-events: none;
 }
 
-.tree-branch[aria-expanded='true'] > [data-tree-row] .tree-chevron {
+.tree-branch[aria-expanded='true'] > .tree-row .tree-chevron {
   rotate: 90deg;
 }
 
@@ -55,11 +55,11 @@
  * An Action is position: relative, so the cover of the row's trigger would stop at the trigger's own box. Static lets
  * the cover take the row (itself relative) as its box, so the icon and the chevron press through to the trigger.
  */
-[data-tree-row] .list-item-trigger.action {
+.tree-row .list-item-trigger.action {
   position: static;
 }
 
 /* The focus ring is a shadow outside the row: raise the focused row so the rows after it do not paint over it. */
-[data-tree-row]:has([data-tree-trigger]:focus-visible) {
+.tree-row:has([data-tree-trigger]:focus-visible) {
   z-index: var(--z-raised);
 }

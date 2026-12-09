@@ -213,9 +213,9 @@ type TreeRowProps = Omit<ListItemProps, 'active' | 'variant' | 'render'>;
  * The row of an item: a `ListItem` that takes the selected paint from its `TreeItem` or `TreeBranch`. Put a
  * `TreeItemIcon`, a `TreeTrigger`, a `TreeChevron` and trailing `ListItemAddon`s in it.
  */
-function TreeRow(props: TreeRowProps): React.JSX.Element {
+function TreeRow({ className, ...props }: TreeRowProps): React.JSX.Element {
   const { selected } = React.useContext(TreeItemContext);
-  return <ListItem active={selected} aria-current={undefined} data-tree-row="" {...props} />;
+  return <ListItem active={selected} aria-current={undefined} className={cn('tree-row', className)} {...props} />;
 }
 
 type TreeTriggerProps = Omit<ListItemTriggerProps, 'children'> & {

@@ -242,7 +242,7 @@ export const ClickTogglesBranch: Story = {
   render: () => <ProjectFiles />,
   play: async ({ canvas, canvasElement }) => {
     const trigger = canvas.getByRole('button', { name: 'docs' });
-    const row = trigger.closest('[data-tree-row]');
+    const row = trigger.closest('.tree-row');
     for (const part of ['tree-item-icon', 'list-item-title', 'tree-chevron']) {
       const rect = row?.querySelector(`[data-slot="${part}"]`)?.getBoundingClientRect();
       if (!rect) {

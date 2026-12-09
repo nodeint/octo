@@ -253,7 +253,7 @@ function Sidebar({
 
 /** The pinned top of the sidebar, such as a logo, a workspace switcher or a search field. */
 function SidebarHeader({ className, ...props }: React.ComponentProps<typeof PanelHeader>): React.JSX.Element {
-  return <PanelHeader data-slot="sidebar-header" className={className} {...props} />;
+  return <PanelHeader data-slot="sidebar-header" className={cn('sidebar-header', className)} {...props} />;
 }
 
 function SidebarHeaderMedia(props: React.ComponentProps<typeof PanelHeaderMedia>): React.JSX.Element {
@@ -291,9 +291,10 @@ function SidebarContent({ children, ...props }: React.ComponentProps<typeof Pane
 function SidebarFooter({
   bordered = false,
   filled = false,
+  className,
   ...props
 }: React.ComponentProps<typeof PanelFooter>): React.JSX.Element {
-  return <PanelFooter data-slot="sidebar-footer" bordered={bordered} filled={filled} {...props} />;
+  return <PanelFooter data-slot="sidebar-footer" bordered={bordered} filled={filled} className={cn('sidebar-footer', className)} {...props} />;
 }
 
 type SidebarGroupProps = StackProps & {
@@ -335,7 +336,7 @@ function SidebarGroup({
   return (
     <Stack role="group" aria-labelledby={label === undefined ? undefined : labelId} gap="xs" {...props}>
       {label !== undefined && (
-        <ItemGroupLabel id={labelId} size="sm" className="sidebar-collapse-hide">{label}</ItemGroupLabel>
+        <ItemGroupLabel id={labelId} size="sm" className="sidebar-collapse-hide sidebar-group-label">{label}</ItemGroupLabel>
       )}
       {children}
     </Stack>
@@ -384,9 +385,10 @@ function SidebarMenuTrigger({ tooltip, children, ...props }: SidebarMenuTriggerP
   const side = React.useContext(SidebarSideContext);
   const tooltipLabel = tooltip ?? (typeof children === 'string' ? children : undefined);
   const isIconOnly = mode === 'icon';
+  const labelRef = React.useRef<HTMLSpanElement>(null);
   const trigger = (
     <TreeTrigger aria-label={isIconOnly ? tooltipLabel : undefined} {...props}>
-      <span className="sidebar-collapse-hide">{children}</span>
+      <span ref={labelRef} className="sidebar-collapse-hide">{children}</span>
     </TreeTrigger>
   );
   if (!isIconOnly || tooltipLabel === undefined) {
@@ -395,7 +397,8 @@ function SidebarMenuTrigger({ tooltip, children, ...props }: SidebarMenuTriggerP
   return (
     <Tooltip>
       <TooltipTrigger render={trigger} />
-      <TooltipPopup side={side === 'left' ? 'right' : 'left'}>
+      {/* The trigger's own box is the label, which the rail hides: the tooltip points at the row, whose icon stays. */}
+      <TooltipPopup side={side === 'left' ? 'right' : 'left'} anchor={() => labelRef.current?.closest('.tree-row') ?? null}>
         <TooltipContent>{tooltipLabel}</TooltipContent>
       </TooltipPopup>
     </Tooltip>
