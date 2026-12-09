@@ -102,7 +102,6 @@ function ListItemContent({ style, ...props }: StackProps): React.JSX.Element {
       render={<span />}
       flex="1"
       gap="0"
-      style={{ minWidth: 0, ...style }}
       data-slot="list-item-content"
       {...props}
     />

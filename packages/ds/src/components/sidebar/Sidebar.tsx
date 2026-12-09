@@ -401,7 +401,7 @@ function SidebarItem({
       {...props}
     >
       {icon !== undefined && <ListItemAddon><Icon name={icon} aria-hidden /></ListItemAddon>}
-      <ListItemContent className="sidebar-item-content">
+      <ListItemContent>
         <ListItemTitle>
           {isIconOnly && tooltipLabel !== undefined
             ? (
@@ -417,7 +417,7 @@ function SidebarItem({
       </ListItemContent>
       {badge !== undefined && <ListItemAddon className="sidebar-collapse-hide">{badge}</ListItemAddon>}
       {actions !== undefined && (
-        <ListItemAddon className="sidebar-item-actions sidebar-collapse-hide">{actions}</ListItemAddon>
+        <ListItemAddon className="sidebar-collapse-hide">{actions}</ListItemAddon>
       )}
     </ListItem>
   );
@@ -439,7 +439,7 @@ function SidebarSub({ label, icon, children, className, ...props }: SidebarSubPr
       <CollapsibleTrigger render={<ListItemButton className="sidebar-item-trigger" />}>
         {icon !== undefined && <Icon name={icon} aria-hidden />}
         <ListItemContent className="sidebar-collapse-hide"><ListItemTitle>{label}</ListItemTitle></ListItemContent>
-        <CollapsibleIcon name="chevron-right" className="sidebar-collapse-hide sidebar-sub-icon" />
+        <CollapsibleIcon name="chevron-right" />
       </CollapsibleTrigger>
       <CollapsiblePanel className="sidebar-collapse-hide">
         <CollapsibleGuide>
