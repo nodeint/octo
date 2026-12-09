@@ -56,7 +56,7 @@ export function AdminSidebar(props: SidebarProps): React.JSX.Element {
   return (
     <Sidebar label="Main" {...props}>
       <SidebarHeader>
-        <SidebarHeaderMedia><Icon name="sparkles" /></SidebarHeaderMedia>
+        <SidebarHeaderMedia><Icon name="sparkles" tone="primary"/></SidebarHeaderMedia>
         <SidebarHeaderContent><SidebarHeaderTitle>Octo Admin</SidebarHeaderTitle></SidebarHeaderContent>
       </SidebarHeader>
       <SidebarContent>

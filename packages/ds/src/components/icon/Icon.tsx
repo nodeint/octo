@@ -1,8 +1,12 @@
 'use client';
 
+import { mergeProps } from '@base-ui/react/merge-props';
+import { useRender } from '@base-ui/react/use-render';
 import type { ComponentType, ReactNode } from 'react';
 
+import { paintName, type SurfaceTone } from '../../lib/paint';
 import { cn } from '../../lib/utils';
+import type { TextEmphasis } from '../text/Text';
 import { ICON_NAMES, type IconName } from './iconNames';
 import { useIconPack } from './IconProvider';
 
@@ -15,14 +19,30 @@ export type { IconGlyph, IconPack } from './IconProvider';
 export { IconProvider } from './IconProvider';
 export type IconSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 
-export type IconProps = React.ComponentProps<'svg'> & {
+type IconBaseProps = Omit<React.ComponentProps<'svg'>, 'children'> & {
+  /** Control icon size token (`--icon-*`). Omit to size via `className`. */
+  size?: IconSize;
+  /**
+   * The color family of the icon. Left unset, the icon keeps the color it inherits.
+   * Without `emphasis` the icon takes the tone's `strong` level.
+   */
+  tone?: SurfaceTone;
+  /** The color level within the tone, or within the inherited paint when `tone` is unset. */
+  emphasis?: TextEmphasis;
+};
+
+export type IconProps = IconBaseProps & {
   /**
    * Closed catalog id. `undefined` / `null` / empty → renders nothing.
    * Host icon id strings accepted; unknown ids throw in development.
    */
   name?: string | null;
-  /** Control icon size token (`--icon-*`). Omit to size via `className`. */
-  size?: IconSize;
+  /**
+   * A custom SVG element to paint instead of a catalog glyph, such as `<MyLogo />`; it wins over `name`.
+   * It receives the icon's size, tone and `className`, so it must paint with `currentColor`
+   * and pass `className` and `data-*` to its `<svg>`.
+   */
+  render?: React.ReactElement;
 };
 
 function isPresentName(name: IconProps['name']): name is string {
@@ -46,20 +66,30 @@ function resolveCatalogName(name: string): IconName | null {
   return name;
 }
 
-/**
- * Product icon paint SSoT — closed catalog only. Glyphs come from the nearest `IconProvider`.
- *
- * @example
- * ```tsx
- * <Icon name="search" size="md" />
- * <Icon name={page.icon} size="md" />
- * ```
- */
-export function Icon({
-  name,
-  size = 'md',
-  className,
-  ...svgProps }: IconProps): ReactNode {
+function iconPaintProps(
+  { size, tone, emphasis, className }: Pick<IconProps, 'size' | 'tone' | 'emphasis' | 'className'>,
+): Record<string, string | undefined> {
+  return {
+    'data-size': size,
+    'data-tone-level': emphasis,
+    ...(tone === undefined ? {} : { 'data-paint': paintName({ tone, emphasis: 'ghost' }) }),
+    className: cn('icon', className),
+  };
+}
+
+function RenderedIcon(
+  { render, size = 'md', tone, emphasis, className, ...svgProps }: IconBaseProps & { render: React.ReactElement },
+): ReactNode {
+  return useRender({
+    defaultTagName: 'svg',
+    render,
+    props: mergeProps<'svg'>(iconPaintProps({ size, tone, emphasis, className }), svgProps),
+  });
+}
+
+function CatalogIcon(
+  { name, size = 'md', tone, emphasis, className, ...svgProps }: IconBaseProps & { name?: string | null },
+): ReactNode {
   const pack = useIconPack();
 
   if (!isPresentName(name)) {
@@ -73,7 +103,23 @@ export function Icon({
 
   const Glyph = pack[catalogName];
 
-  return (
-    <Glyph {...svgProps} data-size={size} className={cn('icon', className)} />
-  );
+  return <Glyph {...svgProps} {...iconPaintProps({ size, tone, emphasis, className })} />;
+}
+
+/**
+ * Product icon paint SSoT. A catalog `name` takes its glyph from the nearest `IconProvider`;
+ * `render` paints a custom SVG with the same size and tone.
+ *
+ * @example
+ * ```tsx
+ * <Icon name="search" size="md" />
+ * <Icon name={page.icon} size="md" />
+ * <Icon render={<MyLogo />} tone="primary" />
+ * ```
+ */
+export function Icon({ render, ...props }: IconProps): ReactNode {
+  if (render !== undefined) {
+    return <RenderedIcon {...props} render={render} />;
+  }
+  return <CatalogIcon {...props} />;
 }

@@ -14,6 +14,9 @@ import { Flex } from '@workspace/ds/flex';
 import { Icon } from '@workspace/ds/icon';
 import {
   Sidebar,
+  SidebarButton,
+  SidebarButtonAddon,
+  SidebarButtonTrigger,
   SidebarContent,
   SidebarFooter,
   SidebarGroup,
@@ -23,9 +26,6 @@ import {
   SidebarMenuGroup,
   SidebarMenuIcon,
   SidebarMenuItem,
-  SidebarButton,
-  SidebarButtonAddon,
-  SidebarButtonTrigger,
   SidebarMenuSub,
   SidebarProvider,
   SidebarRail,
@@ -234,8 +234,9 @@ export const Buttons: Story = {
         <Sidebar label="Workspace" collapsedSize="lg">
           <SidebarHeader>
             <SidebarButton size="lg">
-              <SidebarMenuIcon name="building"/>
-              <SidebarButtonTrigger>New chat</SidebarButtonTrigger>
+              <SidebarMenuIcon name="building" tone="primary" />
+              <SidebarButtonTrigger>App name</SidebarButtonTrigger>
+              <Icon data-sidebar-fade name="chevron-right" />
             </SidebarButton>
           </SidebarHeader>
           <SidebarContent>

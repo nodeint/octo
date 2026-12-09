@@ -23,3 +23,20 @@
   width: var(--icon-size, var(--icon-xl));
   height: var(--icon-size, var(--icon-xl));
 }
+
+/* Tone and level mirror Text. A tone's slots exist only under its data-paint. */
+.icon[data-paint] {
+  color: var(--tone-fg);
+}
+
+.icon[data-tone-level='strong'] {
+  color: var(--tone-fg, var(--variant-fg));
+}
+
+.icon[data-tone-level='subtle'] {
+  color: var(--tone-fg-subtle, var(--variant-fg-subtle));
+}
+
+.icon[data-tone-level='muted'] {
+  color: var(--tone-fg-muted, var(--variant-fg-muted));
+}
