@@ -225,16 +225,15 @@ type TreeTriggerProps = Omit<ListItemTriggerProps, 'children'> & {
 
 /**
  * The primary action of a row, stretched over the whole row, with its label. It is the stop of the keyboard.
- * It keeps `data-slot="list-item-trigger"`, which the row cover is styled by, even when a `CollapsibleTrigger` renders
- * it. To fold a branch with it, render it from a trigger:
+ * To fold a branch with it, render it from a trigger:
  * `<CollapsibleTrigger render={<TreeTrigger>Name</TreeTrigger>} />`.
  * To open a page, pass `render` a link.
  */
 function TreeTrigger({ children, ...props }: TreeTriggerProps): React.JSX.Element {
   return (
-    <ListItemContent>
+    <ListItemContent className="tree-trigger">
       <ListItemTitle>
-        <ListItemTrigger tabIndex={-1} {...props} data-slot="list-item-trigger" data-tree-trigger="">
+        <ListItemTrigger tabIndex={-1} {...props} data-tree-trigger="">
           {children}
         </ListItemTrigger>
       </ListItemTitle>

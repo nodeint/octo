@@ -93,7 +93,7 @@
   --attachment-vertical-content-width: var(--surface-w-xs); /* a theme can widen the content case */
 
   /* Sidebar: the icon rail. The expanded width is a value the sidebar sets itself (--sidebar-width), because the user resizes it */
-  --sidebar-width-icon: 3rem;
+  --sidebar-width-icon: calc(var(--control-height-md) + 2 * var(--surface-space-sm) + 1px); /* one control, the panel inset on both sides and the border */
 
   /* Field: the paint of a text field (input, textarea, select and combobox trigger); read by field-control.css */
   --field-bg: var(--base-bg);

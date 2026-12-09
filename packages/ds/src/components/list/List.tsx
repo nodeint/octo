@@ -116,12 +116,13 @@ type ListItemTriggerProps = Omit<ActionProps<'button'>, 'variant' | 'tone' | 'em
  * Put it in `ListItemTitle`. The row takes no click handler, so trailing buttons act on their own
  * without stopping propagation, and the row is reachable from the keyboard.
  */
-function ListItemTrigger({ render, ...props }: ListItemTriggerProps): React.JSX.Element {
+function ListItemTrigger({ render, className, ...props }: ListItemTriggerProps): React.JSX.Element {
   return (
     <Action<'button'>
       variant="ghost"
       shape="text"
       render={render ?? <button type="button" />}
+      className={cn('list-item-trigger', className)}
       data-slot="list-item-trigger"
       {...props}
     />

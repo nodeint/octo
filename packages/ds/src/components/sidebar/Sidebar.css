@@ -19,6 +19,18 @@
     & .sidebar-collapse-hide {
       display: none;
     }
+
+    /* A row is one centered icon. Its label is hidden, so its content leaves the layout (and the gap and padding
+       made for it) but keeps covering the row, which keeps the trigger pressable. */
+    & [data-tree-row] {
+      justify-content: center;
+      padding-inline: 0;
+    }
+
+    & [data-tree-row] .tree-trigger {
+      position: absolute;
+      inset: 0;
+    }
   }
 }
 

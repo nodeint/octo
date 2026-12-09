@@ -85,7 +85,7 @@ export function AdminSidebar(props: SidebarProps): React.JSX.Element {
         </SidebarGroup>
       </SidebarContent>
       <SidebarFooter>
-        <SidebarMenu aria-label="Account">
+        <SidebarMenu aria-label="Account" width="full">
           <NavItem icon="user" tooltip="Account">Ada Lovelace</NavItem>
         </SidebarMenu>
       </SidebarFooter>
