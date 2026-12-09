@@ -73,6 +73,7 @@
 @import "../components/tabs/Tabs.css" layer(components);
 @import "../components/collapsible/Collapsible.css" layer(components);
 @import "../components/accordion/Accordion.css" layer(components);
+@import "../components/tree/Tree.css" layer(components);
 @import "../components/button-group/ButtonGroup.css" layer(components);
 
 /* Appearance */

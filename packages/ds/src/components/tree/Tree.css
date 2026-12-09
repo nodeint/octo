@@ -1,0 +1,64 @@
+/*
+ * Contract: .tree, .tree-branch, .tree-item, .tree-group, .tree-guide, .tree-chevron.
+ * --tree-indent        how far a group sits in from its branch (default control-height-md)
+ * --tree-guide-x       where the guide of a group runs, from the inline-start edge of its branch. A TreeItemIcon in the
+ *                      branch's row sets it to the center of the icon; without one it is half of --tree-indent.
+ * --tree-guide-width   the thickness of the guide (default 1px)
+ * --tree-guide-inset   the gap between the guide and the rows above and below it (default control-gap-xs)
+ * A group leaves --ring-focus-width of room around its rows, so its panel does not clip their focus ring.
+ * The chevron turns a quarter while its branch is open (aria-expanded on the branch).
+ */
+.tree {
+  --tree-indent: var(--control-height-md);
+}
+
+.tree-item,
+.tree-branch {
+  /* The row is inline-level; a column makes it fill the width of the tree. */
+  display: flex;
+  flex-direction: column;
+}
+
+.tree-branch {
+  /* A branch without a TreeItemIcon must not take the guide of the branch around it. */
+  --tree-guide-x: initial;
+}
+
+.tree-group {
+  position: relative;
+  padding-inline-start: var(--tree-indent);
+  /* The panel clips what overflows it, and the focus ring of a row is a shadow outside the row: leave room for it. */
+  padding-inline-end: var(--ring-focus-width);
+
+  /* Block room goes on the list inside the panel, since padding on the panel itself would keep it from closing. */
+  > [role='group'] {
+    padding-block: var(--ring-focus-width);
+  }
+}
+
+.tree-guide {
+  position: absolute;
+  inset-block: var(--tree-guide-inset, var(--control-gap-xs));
+  inset-inline-start: var(--tree-guide-x, calc(var(--tree-indent) / 2));
+  inline-size: var(--tree-guide-width, 1px);
+  margin-inline-start: calc(var(--tree-guide-width, 1px) / -2);
+  background: var(--base-border-subtle);
+  pointer-events: none;
+}
+
+.tree-branch[aria-expanded='true'] > [data-tree-row] .tree-chevron {
+  rotate: 90deg;
+}
+
+/*
+ * An Action is position: relative, so the cover of the row's trigger would stop at the trigger's own box. Static lets
+ * the cover take the row (itself relative) as its box, so the icon and the chevron press through to the trigger.
+ */
+[data-tree-row] [data-slot='list-item-trigger'].action {
+  position: static;
+}
+
+/* The focus ring is a shadow outside the row: raise the focused row so the rows after it do not paint over it. */
+[data-tree-row]:has([data-tree-trigger]:focus-visible) {
+  z-index: var(--z-raised);
+}
