@@ -173,8 +173,39 @@ type ActionComponent = <Element extends React.ElementType = 'div'>(props: Action
 
 const Action = ActionRoot as ActionComponent;
 
-export { Action };
+/** The side of the action an addon sits on. */
+type ActionAddonPosition = 'start' | 'end';
+
+type ActionAddonProps = useRender.ComponentProps<'div'> & {
+  /** The side the addon sits on; the action pads that side. Default `start`. */
+  position?: ActionAddonPosition;
+};
+
+/**
+ * A leading or trailing slot of an `Action` (an icon, a badge, an avatar). Its height is the control step one below
+ * the action's size (`--action-addon-height`), and its width follows its content. `position` says the side it sits on,
+ * and the action pads that side by `(action height - addon height) / 2`, so the addon is as far from the edge as from
+ * the top and the bottom. A padding prop of the action wins over that inset.
+ */
+function ActionAddon({ position = 'start', className, render, ...props }: ActionAddonProps): React.JSX.Element {
+  return useRender({
+    defaultTagName: 'div',
+    props: mergeProps<'div'>(
+      {
+        'className': cn('action-addon', className),
+        'data-slot': 'action-addon',
+        'data-position': position,
+      } as React.ComponentProps<'div'>,
+      props
+    ),
+    render,
+  });
+}
+
+export { Action, ActionAddon };
 export type {
+  ActionAddonPosition,
+  ActionAddonProps,
   ActionGap,
   ActionHeight,
   ActionPadding,

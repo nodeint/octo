@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Action } from '@workspace/ds/action';
+import { Action, ActionAddon } from '@workspace/ds/action';
 
+import { PlusIcon } from '../support/icons';
 import { Captioned, Matrix } from '../support/matrix';
 
 const VARIANTS = ['default', 'secondary', 'outline', 'ghost', 'muted', 'destructive'] as const;
@@ -118,6 +119,27 @@ export const Gaps: Story = {
         </Captioned>
       ))}
     </div>
+  ),
+};
+
+export const Addons: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story: 'An `ActionAddon` is one control step smaller than the action. `position` picks the side, and the action pads that side by (action height - addon height) / 2.',
+      },
+    },
+  },
+  render: () => (
+    <Matrix columns={SIZES} rows={['Start', 'End', 'Both'] as const}>
+      {(position, size) => (
+        <Action variant="secondary" size={size}>
+          {position !== 'End' && <ActionAddon><PlusIcon /></ActionAddon>}
+          Action
+          {position !== 'Start' && <ActionAddon position="end"><PlusIcon /></ActionAddon>}
+        </Action>
+      )}
+    </Matrix>
   ),
 };
 

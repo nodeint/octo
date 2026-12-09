@@ -245,7 +245,7 @@ export const WithTrigger: Story = {
         <ListItemTitle><ListItemTrigger>Starred</ListItemTrigger></ListItemTitle>
         <ListItemDescription>Pages you pinned to the top</ListItemDescription>
       </ListItemContent>
-      <ListItemAddon>
+      <ListItemAddon position="end">
         <Button shape="icon" variant="ghost" aria-label="More"><ArrowIcon /></Button>
       </ListItemAddon>
     </ListItem>
@@ -254,13 +254,13 @@ export const WithTrigger: Story = {
 
 export const Addons: Story = {
   parameters: {
-    docs: { description: { story: 'A `ListItemAddon` before the content leads the row; after it, it trails.' } },
+    docs: { description: { story: 'A `ListItemAddon` leads the row at `start` and trails it at `end`.' } },
   },
   render: () => (
     <ListItemButton>
       <ListItemAddon><StarIcon /></ListItemAddon>
       <ListItemContent><ListItemTitle>Starred</ListItemTitle></ListItemContent>
-      <ListItemAddon><ArrowIcon /></ListItemAddon>
+      <ListItemAddon position="end"><ArrowIcon /></ListItemAddon>
     </ListItemButton>
   ),
 };

@@ -397,10 +397,9 @@ function SidebarItem({
       role="listitem"
       active={active}
       aria-current={undefined}
-      className={cn('sidebar-item', className)}
       {...props}
     >
-      {icon !== undefined && <ListItemAddon><Icon name={icon} aria-hidden /></ListItemAddon>}
+      {icon !== undefined && <Icon name={icon} aria-hidden />}
       <ListItemContent>
         <ListItemTitle>
           {isIconOnly && tooltipLabel !== undefined
@@ -415,9 +414,9 @@ function SidebarItem({
             : trigger}
         </ListItemTitle>
       </ListItemContent>
-      {badge !== undefined && <ListItemAddon className="sidebar-collapse-hide">{badge}</ListItemAddon>}
+      {badge !== undefined && <ListItemAddon position="end" className="sidebar-collapse-hide">{badge}</ListItemAddon>}
       {actions !== undefined && (
-        <ListItemAddon className="sidebar-collapse-hide">{actions}</ListItemAddon>
+        <ListItemAddon position="end" className="sidebar-collapse-hide">{actions}</ListItemAddon>
       )}
     </ListItem>
   );

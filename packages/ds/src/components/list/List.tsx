@@ -1,5 +1,5 @@
 import type { MenuItemVariant } from '../../lib/menu-item';
-import { Action, type ActionProps } from '../action/Action';
+import { Action, ActionAddon, type ActionAddonProps, type ActionProps } from '../action/Action';
 import { Stack, type StackProps } from '../stack/Stack';
 import { Text } from '../text/Text';
 
@@ -75,20 +75,17 @@ function ListItemButton({ variant = 'ghost', active = false, render, ...props }:
 }
 
 /**
- * A leading or trailing element of a row, such as an icon, a badge or a button. Its place is its order among
- * the siblings: before `ListItemContent` it leads, after it it trails. It never shrinks.
+ * A leading or trailing element of a row, such as an icon, a badge or a button: an `ActionAddon`, one control step
+ * smaller than the row. `position` says the side it sits on (default `start`); give `end` to an addon after the
+ * content, so the row pads that side. It never shrinks.
  * It sits at the stacking step of a `ListItemTrigger`'s cover, so an addon after the trigger stays pressable
  * and one before it does not block the row.
  */
-function ListItemAddon(props: StackProps): React.JSX.Element {
+function ListItemAddon({ style, ...props }: ActionAddonProps): React.JSX.Element {
   return (
-    <Stack
+    <ActionAddon
       render={<span />}
-      orientation="horizontal"
-      gap="xs"
-      position="relative"
-      z="raised"
-      style={{ flexShrink: 0 }}
+      style={{ position: 'relative', zIndex: 'var(--z-raised)', gap: 'var(--control-gap-xs)', ...style }}
       data-slot="list-item-addon"
       {...props}
     />
@@ -102,6 +99,7 @@ function ListItemContent({ style, ...props }: StackProps): React.JSX.Element {
       render={<span />}
       flex="1"
       gap="0"
+      align="start"
       data-slot="list-item-content"
       {...props}
     />

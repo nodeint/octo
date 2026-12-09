@@ -71,6 +71,22 @@
   }
 
   /*
+   * An ActionAddon with data-position: the action pads that side by half of the height the addon leaves free,
+   * (action height - addon height) / 2, so the addon is equally far from the top, the bottom and the edge. The border
+   * is part of the height, so it is not taken off. A padding prop of the box recipe wins, as over the rule above.
+   * The icon-only and text shapes have no inset.
+   */
+  &[data-action-size]:not([data-shape='icon'], [data-shape='text']) {
+    &:has(> .action-addon[data-position='start']) {
+      padding-inline-start: calc((var(--group-action-height, var(--action-height)) - var(--action-addon-height)) / 2);
+    }
+
+    &:has(> .action-addon[data-position='end']) {
+      padding-inline-end: calc((var(--group-action-height, var(--action-height)) - var(--action-addon-height)) / 2);
+    }
+  }
+
+  /*
    * The Action (a box with data-box-scale='action'): a size gives it the row's inline inset, less the border that
    * the action always lays out. :where() keeps the specificity at zero, so a padding prop of the box recipe (`p`, `px`, `ps`, `pe`), which loads after this file, wins over the size.
    * Height, gap and radius need no rule here: the size's --action-* values are read by the rules above, and a box prop wins.
@@ -197,6 +213,21 @@
   }
 }
 
+/* The addon is a row-high slot: only its height is set, the width follows the content. */
+.action-addon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  height: var(--action-addon-height);
+}
+
+.action[data-action-size] .action-addon svg {
+  --icon-size: var(--action-addon-icon);
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+
 /*
  * Size sets: the app-wide sizes of the actions (button, toggle, toolbar button).
  * An action never names a step; it reads --action-* and its data-action-size picks the set.
@@ -206,6 +237,8 @@
  *   px              inline inset, before the border is taken off
  *   gap             space between a glyph and its label
  *   icon            glyph beside a label
+ *   addon-height    height of an ActionAddon: the control step one below the size (xs keeps xs)
+ *   addon-icon      glyph inside an ActionAddon
  *   radius          corner of an action (--action-radius-*)
  *   font-size       label font (--role-action-sm-* for xs and sm, --role-action-* for md and lg),
  *   leading         its line height
@@ -218,6 +251,8 @@
     --action-inset: var(--action-inset-xs);
     --action-gap: var(--control-gap-xs);
     --action-icon: var(--icon-xs);
+    --action-addon-height: var(--control-height-xs);
+    --action-addon-icon: var(--icon-xs);
     --action-radius: var(--action-radius-xs);
     --action-font-size: var(--role-action-sm-size);
     --action-leading: var(--role-action-sm-leading);
@@ -230,6 +265,8 @@
     --action-inset: var(--action-inset-sm);
     --action-gap: var(--control-gap-sm);
     --action-icon: var(--icon-sm);
+    --action-addon-height: var(--control-height-xs);
+    --action-addon-icon: var(--icon-xs);
     --action-radius: var(--action-radius-sm);
     --action-font-size: var(--role-action-sm-size);
     --action-leading: var(--role-action-sm-leading);
@@ -242,6 +279,8 @@
     --action-inset: var(--action-inset-md);
     --action-gap: var(--control-gap-md);
     --action-icon: var(--icon-md);
+    --action-addon-height: var(--control-height-sm);
+    --action-addon-icon: var(--icon-sm);
     --action-radius: var(--action-radius-md);
     --action-font-size: var(--role-action-size);
     --action-leading: var(--role-action-leading);
@@ -254,6 +293,8 @@
     --action-inset: var(--action-inset-lg);
     --action-gap: var(--control-gap-lg);
     --action-icon: var(--icon-md);
+    --action-addon-height: var(--control-height-md);
+    --action-addon-icon: var(--icon-md);
     --action-radius: var(--action-radius-lg);
     --action-font-size: var(--role-action-size);
     --action-leading: var(--role-action-leading);
