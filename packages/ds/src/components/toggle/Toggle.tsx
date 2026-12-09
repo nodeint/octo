@@ -2,9 +2,9 @@
 
 import { Toggle as TogglePrimitive } from '@base-ui/react/toggle';
 
-import { resolveTogglePaint, type TogglePaint } from '../../lib/action';
-import { paintName } from '../../lib/paint';
+import { resolveToggleVariant, type TogglePaint } from '../../lib/action';
 import { cn } from '../../lib/utils';
+import { Action } from '../action/Action';
 
 type ToggleSize = 'xs' | 'sm' | 'md' | 'lg'
 /** `icon` is a square toggle that holds only a glyph. */
@@ -19,24 +19,24 @@ type ToggleProps = TogglePrimitive.Props & TogglePaint & {
 
 function Toggle({
   className,
+  style,
   variant,
   emphasis,
   size = 'md',
   shape = 'default',
   fillIcon = false,
+  render,
   ...props
 }: ToggleProps): React.JSX.Element {
-  const paint = resolveTogglePaint({ variant, emphasis }, 'ghost');
   return (
-    <TogglePrimitive
-      {...props}
+    <Action<'button'>
       data-slot="toggle"
-      data-paint={paintName(paint)}
-      data-bordered={paint.bordered ? '' : undefined}
-      data-action-size={size}
-      data-shape={shape}
+      variant={resolveToggleVariant({ variant, emphasis }, 'ghost')}
+      size={size}
+      shape={shape}
       data-fill-icon={fillIcon ? '' : undefined}
-      className={cn('action', 'toggle', className)}
+      render={<TogglePrimitive className={cn('toggle', className)} style={style} render={render} />}
+      {...props}
     />
   );
 }

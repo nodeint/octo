@@ -3,10 +3,10 @@
 import { Combobox as ComboboxPrimitive } from '@base-ui/react/combobox';
 import * as React from 'react';
 
-import { type ActionPaint, resolveActionPaint } from '../../lib/action';
+import { type ApprovedActionPaint, withDefaultVariant } from '../../lib/action';
 import type { FieldWidth } from '../../lib/field-width';
-import { paintName } from '../../lib/paint';
 import { cn } from '../../lib/utils';
+import { Action } from '../action/Action';
 import { Box, type BoxSize } from '../box/Box';
 import { Button, type ButtonShape, type ButtonSize } from '../button/Button';
 import { Icon } from '../icon/Icon';
@@ -58,29 +58,26 @@ function ComboboxValue({ ...props }: ComboboxPrimitive.Value.Props): React.JSX.E
 
 function ComboboxTrigger({
   className,
-  variant = 'outline',
-  tone,
-  emphasis,
+  style,
   size = 'md',
   shape = 'default',
   children,
+  render,
   ...props
-}: ComboboxPrimitive.Trigger.Props & ActionPaint & { size?: ButtonSize, shape?: ButtonShape }): React.JSX.Element {
-  const paint = resolveActionPaint({ variant, tone, emphasis }, 'default');
-
+}: ComboboxPrimitive.Trigger.Props
+  & ApprovedActionPaint
+  & { size?: ButtonSize, shape?: ButtonShape }): React.JSX.Element {
   return (
-    <ComboboxPrimitive.Trigger
+    <Action<'button'>
       data-slot="combobox-trigger"
-      data-paint={paintName(paint)}
-      data-bordered={paint.bordered ? '' : undefined}
-      data-action-size={size}
-      data-shape={shape}
-      className={cn('action', 'button', className)}
-      {...props}
+      size={size}
+      shape={shape}
+      render={<ComboboxPrimitive.Trigger className={cn('button', className)} style={style} render={render} />}
+      {...withDefaultVariant(props, 'outline')}
     >
       {children}
       <Icon name="chevron-down" size="sm" className="combobox-icon-muted" />
-    </ComboboxPrimitive.Trigger>
+    </Action>
   );
 }
 

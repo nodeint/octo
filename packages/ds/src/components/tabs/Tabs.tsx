@@ -4,6 +4,7 @@ import { Tabs as TabsPrimitive } from '@base-ui/react/tabs';
 import { createContext, use } from 'react';
 
 import { cn } from '../../lib/utils';
+import { Action } from '../action/Action';
 import { Scrollable, ScrollableArrow, ScrollableViewport } from '../scrollable/Scrollable';
 
 type TabsListVariant = 'default' | 'line' | 'filled'
@@ -115,16 +116,17 @@ function TabsList({
  * item step; its action size, and so its label font, follows the list's size. The active tab is drawn by the
  * list's indicator.
  */
-function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props): React.JSX.Element {
+function TabsTrigger({ className, style, value, render, ...props }: TabsPrimitive.Tab.Props): React.JSX.Element {
   const size = use(TabsListSizeContext);
+  const tabValue: unknown = value;
 
   return (
-    <TabsPrimitive.Tab
+    <Action<'button'>
       data-slot="tabs-trigger"
-      data-paint="base-ghost"
-      data-action-size={size}
-      data-shape="default"
-      className={cn('tabs-trigger action', className)}
+      variant="ghost"
+      size={size}
+      shape="default"
+      render={<TabsPrimitive.Tab value={tabValue} className={cn('tabs-trigger', className)} style={style} render={render} />}
       {...props}
     />
   );

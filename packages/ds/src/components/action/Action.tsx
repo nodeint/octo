@@ -29,6 +29,9 @@ type ActionShape = 'default' | 'icon' | 'text';
 /** `adaptive` rounds the action concentrically with the Box around it; else a step of `--action-radius-*`. */
 type ActionRadius = BoxRadius | 'adaptive';
 
+/** When the label of a `text` shape is underlined. */
+type ActionUnderline = 'none' | 'hover' | 'always';
+
 type ActionBaseProps<Element extends React.ElementType = 'div'> = useRender.ComponentProps<Element>
   & ActionPaint
   & Omit<BoxStyleProps, 'radius'>
@@ -38,6 +41,8 @@ type ActionBaseProps<Element extends React.ElementType = 'div'> = useRender.Comp
     size?: ActionSize;
     /** The layout of the row. Without it the action takes no shape. */
     shape?: ActionShape;
+    /** When the label of a `text` shape is underlined. Default `none`. */
+    underline?: ActionUnderline;
     /** Aligns the contents along the main axis. Defaults to center. */
     justify?: FlexJustify;
     /** The corner radius on every corner. */
@@ -70,6 +75,7 @@ type ActionOwn = {
   size: ActionSize | undefined
   shape: ActionShape | undefined
   justify: FlexJustify | undefined
+  underline: ActionUnderline | undefined
   radius: ActionRadius | undefined
 };
 
@@ -84,6 +90,7 @@ function mergeActionProps(own: ActionOwn, props: React.ComponentProps<'div'>): R
     'data-action-size': own.size,
     'data-shape': own.shape,
     'data-action-justify': own.justify,
+    'data-underline': own.underline,
     'data-action-radius': own.radius === 'adaptive' ? 'adaptive' : undefined,
   };
   const defined = Object.entries(owned).filter(([name, value]) => value !== undefined || name === 'data-bordered');
@@ -110,7 +117,7 @@ function mergeActionProps(own: ActionOwn, props: React.ComponentProps<'div'>): R
  * Disable it with `aria-disabled`.
  */
 function ActionRoot({
-  variant, tone, emphasis, size, shape, justify, bleed, height,
+  variant, tone, emphasis, size, shape, justify, underline, bleed, height,
   radius, radiusTop, radiusBottom, radiusStart, radiusEnd,
   radiusTopStart, radiusTopEnd, radiusBottomStart, radiusBottomEnd,
   shadow, z, position, overflow, overflowX, overflowY, flex, gap,
@@ -121,7 +128,7 @@ function ActionRoot({
   const { paint, edge } = resolveActionBoxPaint({ variant, tone, emphasis }, bordered);
   return useRender({
     defaultTagName: 'div',
-    props: mergeActionProps({ className, paint, edge, size, shape, justify, radius }, props),
+    props: mergeActionProps({ className, paint, edge, size, shape, justify, underline, radius }, props),
     state: toBoxState({
       paint,
       edge,
@@ -167,4 +174,13 @@ type ActionComponent = <Element extends React.ElementType = 'div'>(props: Action
 const Action = ActionRoot as ActionComponent;
 
 export { Action };
-export type { ActionGap, ActionHeight, ActionPadding, ActionProps, ActionRadius, ActionShape, ActionSize };
+export type {
+  ActionGap,
+  ActionHeight,
+  ActionPadding,
+  ActionProps,
+  ActionRadius,
+  ActionShape,
+  ActionSize,
+  ActionUnderline,
+};

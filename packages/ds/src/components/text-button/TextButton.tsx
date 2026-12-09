@@ -1,8 +1,8 @@
 import { Button as ButtonPrimitive } from '@base-ui/react/button';
 
 import { type ActionEmphasis, type ActionTone } from '../../lib/action';
-import { paintName, type SurfaceTone } from '../../lib/paint';
-import { cn } from '../../lib/utils';
+import type { SurfaceTone } from '../../lib/paint';
+import { Action } from '../action/Action';
 import type { ButtonSize } from '../button/Button';
 import type { FlexJustify } from '../flex/Flex';
 
@@ -60,21 +60,24 @@ function TextButton({
   size = 'md',
   justify = 'flex-start',
   className,
+  style,
+  render,
   ...props
 }: TextButtonProps): React.JSX.Element {
   const paint = tone === undefined && emphasis === undefined
     ? TEXT_BUTTON_PRESETS[variant]
     : { tone: tone ?? 'primary', emphasis: emphasis ?? 'ghost' };
   return (
-    <ButtonPrimitive
+    <Action<'button'>
       data-slot="text-button"
+      tone={paint.tone}
+      emphasis={paint.emphasis}
+      shape="text"
+      size={size}
+      justify={justify}
+      underline={underline}
+      render={<ButtonPrimitive className={className} style={style} render={render} />}
       {...props}
-      data-paint={paintName(paint)}
-      data-shape="text"
-      data-underline={underline}
-      data-action-size={size}
-      data-action-justify={justify}
-      className={cn('action', className)}
     />
   );
 }

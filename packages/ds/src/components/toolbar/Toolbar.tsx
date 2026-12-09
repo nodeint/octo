@@ -1,8 +1,9 @@
 import { Toolbar as ToolbarPrimitive } from '@base-ui/react/toolbar';
 
-import { type ActionPaint, type ActionVariant, resolveActionPaint, resolveTogglePaint, type TogglePaint } from '../../lib/action';
+import { type ActionVariant, type ApprovedActionPaint, resolveToggleVariant, type TogglePaint, withDefaultVariant } from '../../lib/action';
 import { paintName, type SurfaceEmphasis, type SurfaceTone } from '../../lib/paint';
 import { cn } from '../../lib/utils';
+import { Action } from '../action/Action';
 import { type ButtonShape, type ButtonSize } from '../button/Button';
 import { type ButtonGroupSize } from '../button-group/ButtonGroup';
 import { Stack } from '../stack/Stack';
@@ -51,7 +52,7 @@ function ToolbarGroup({
   );
 }
 
-type ToolbarButtonProps = ToolbarPrimitive.Button.Props & ActionPaint & {
+type ToolbarButtonProps = ToolbarPrimitive.Button.Props & ApprovedActionPaint & {
   size?: ButtonSize
   shape?: ButtonShape
 }
@@ -63,24 +64,26 @@ type ToolbarButtonProps = ToolbarPrimitive.Button.Props & ActionPaint & {
  */
 function ToolbarButton({
   className,
-  variant,
-  tone,
-  emphasis,
+  style,
   size = 'md',
   shape = 'default',
+  render,
   ...props
 }: ToolbarButtonProps): React.JSX.Element {
-  const paint = resolveActionPaint({ variant, tone, emphasis }, 'ghost');
   return (
-    <ToolbarPrimitive.Button
+    <Action<'button'>
       data-slot="toolbar-button"
-      data-paint={paintName(paint)}
-      data-bordered={paint.bordered ? '' : undefined}
-      data-action-size={size}
-      data-shape={shape}
-      className={cn('action button toolbar-button', className)}
-      focusableWhenDisabled={false}
-      {...props}
+      size={size}
+      shape={shape}
+      render={(
+        <ToolbarPrimitive.Button
+          className={cn('button toolbar-button', className)}
+          style={style}
+          focusableWhenDisabled={false}
+          render={render}
+        />
+      )}
+      {...withDefaultVariant(props, 'ghost')}
     />
   );
 }
@@ -101,29 +104,32 @@ type ToolbarToggleProps = Omit<ToolbarButtonProps, 'aria-pressed' | 'variant' | 
  */
 function ToolbarToggle({
   className,
+  style,
   variant,
   emphasis,
   size = 'md',
   shape = 'icon',
   pressed = false,
   fillIcon = false,
+  render,
   ...props
 }: ToolbarToggleProps): React.JSX.Element {
-  const paint = resolveTogglePaint({ variant, emphasis }, 'ghost');
   return (
-    <ToolbarPrimitive.Button
+    <Action<'button'>
       type="button"
       data-slot="toolbar-toggle"
-      data-paint={paintName(paint)}
-      data-bordered={paint.bordered ? '' : undefined}
-      data-action-size={size}
-      data-shape={shape}
+      variant={resolveToggleVariant({ variant, emphasis }, 'ghost')}
+      size={size}
+      shape={shape}
       data-pressed={pressed ? 'true' : undefined}
       data-fill-icon={fillIcon ? '' : undefined}
       aria-pressed={pressed}
-      className={cn(
-        'action toggle toolbar-button toolbar-toggle',
-        className
+      render={(
+        <ToolbarPrimitive.Button
+          className={cn('toggle toolbar-button toolbar-toggle', className)}
+          style={style}
+          render={render}
+        />
       )}
       {...props}
     />

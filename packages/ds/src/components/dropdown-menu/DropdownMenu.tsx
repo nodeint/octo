@@ -3,10 +3,10 @@
 import { Menu as MenuPrimitive } from '@base-ui/react/menu';
 import * as React from 'react';
 
-import { type ActionPaint, resolveActionPaint } from '../../lib/action';
+import { type ApprovedActionPaint, withDefaultVariant } from '../../lib/action';
 import { menuItemPaint,type MenuItemVariant } from '../../lib/menu-item';
-import { paintName } from '../../lib/paint';
 import { cn } from '../../lib/utils';
+import { Action } from '../action/Action';
 import { Box, type BoxSize } from '../box/Box';
 import type { ButtonShape, ButtonSize } from '../button/Button';
 import { Icon } from '../icon/Icon';
@@ -19,7 +19,7 @@ function DropdownMenuPortal({ ...props }: MenuPrimitive.Portal.Props): React.JSX
   return <MenuPrimitive.Portal data-slot="dropdown-menu-portal" {...props} />;
 }
 
-type DropdownMenuTriggerProps = MenuPrimitive.Trigger.Props & ActionPaint & {
+type DropdownMenuTriggerProps = MenuPrimitive.Trigger.Props & ApprovedActionPaint & {
   size?: ButtonSize
   shape?: ButtonShape
 }
@@ -31,27 +31,32 @@ type DropdownMenuTriggerProps = MenuPrimitive.Trigger.Props & ActionPaint & {
  */
 function DropdownMenuTrigger({
   className,
-  variant,
-  tone,
-  emphasis,
+  style,
   size = 'md',
   shape = 'default',
   nativeButton = true,
+  render,
   ...props
 }: DropdownMenuTriggerProps): React.JSX.Element {
-  const paint = resolveActionPaint({ variant, tone, emphasis }, 'secondary');
+  if (!nativeButton) {
+    return (
+      <MenuPrimitive.Trigger
+        data-slot="dropdown-menu-trigger"
+        nativeButton={false}
+        className={className}
+        style={style}
+        render={render}
+        {...props}
+      />
+    );
+  }
   return (
-    <MenuPrimitive.Trigger
+    <Action<'button'>
       data-slot="dropdown-menu-trigger"
-      nativeButton={nativeButton}
-      {...(nativeButton && {
-        'data-paint': paintName(paint),
-        'data-bordered': paint.bordered ? '' : undefined,
-        'data-action-size': size,
-        'data-shape': shape,
-      })}
-      className={nativeButton ? cn('action button', className) : className}
-      {...props}
+      size={size}
+      shape={shape}
+      render={<MenuPrimitive.Trigger nativeButton className={cn('button', className)} style={style} render={render} />}
+      {...withDefaultVariant(props, 'secondary')}
     />
   );
 }

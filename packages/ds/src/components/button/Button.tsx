@@ -1,6 +1,6 @@
 import { Button as ButtonPrimitive } from '@base-ui/react/button';
 
-import type { ActionPaint } from '../../lib/action';
+import type { ApprovedActionPaint } from '../../lib/action';
 import type { FlexItem } from '../../lib/flex';
 import { Action } from '../action/Action';
 import type { FlexJustify } from '../flex/Flex';
@@ -10,7 +10,7 @@ type ButtonShape = 'default' | 'icon';
 /** `adaptive` rounds the action concentrically with the Box around it; the default. */
 type ButtonRadius = 'adaptive';
 
-type ButtonProps = ButtonPrimitive.Props & ActionPaint & {
+type ButtonProps = ButtonPrimitive.Props & ApprovedActionPaint & {
   /**
    * The control height, inline padding, gap, radius, icon size and text step (font size and line height).
    * Default `md`.
