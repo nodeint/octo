@@ -6,7 +6,7 @@ import { withDefaultVariant } from '../../lib/action';
 import { type OmitFromUnion } from '../../lib/paint';
 import { clampWidth, type SidebarSide, widthAfterDrag, widthAfterKey } from '../../lib/sidebar-width';
 import { cn } from '../../lib/utils';
-import { type ActionBoxProps, type ActionSize } from '../action/Action';
+import { type ActionAddonProps, type ActionBoxProps, type ActionSize } from '../action/Action';
 import { Box, type BoxProps } from '../box/Box';
 import { Button } from '../button/Button';
 import type { CollapsibleIconProps } from '../collapsible/Collapsible';
@@ -19,7 +19,7 @@ import {
   DrawerViewport,
 } from '../drawer/Drawer';
 import { Icon, type IconProps } from '../icon/Icon';
-import { ListGroup, ListGroupHeader, ListGroupLabel, type ListGroupProps } from '../list/List';
+import { ListGroup, ListGroupHeader, ListGroupHeaderActions, ListGroupLabel, type ListGroupProps } from '../list/List';
 import {
   Panel,
   PanelFooter,
@@ -267,10 +267,8 @@ function SidebarHeaderMedia(props: React.ComponentProps<typeof PanelHeaderMedia>
 }
 
 /** The text column of a header. It is hidden while the sidebar shows only icons. */
-function SidebarHeaderContent(
-  { className, ...props }: React.ComponentProps<typeof PanelHeaderContent>
-): React.JSX.Element {
-  return <PanelHeaderContent className={cn('sidebar-fade', className)} {...props} />;
+function SidebarHeaderContent(props: React.ComponentProps<typeof PanelHeaderContent>): React.JSX.Element {
+  return <PanelHeaderContent data-sidebar-collapse="fade" {...props} />;
 }
 
 function SidebarHeaderTitle(props: React.ComponentProps<typeof PanelHeaderTitle>): React.JSX.Element {
@@ -278,10 +276,8 @@ function SidebarHeaderTitle(props: React.ComponentProps<typeof PanelHeaderTitle>
 }
 
 /** The trailing controls of a header. They are hidden while the sidebar shows only icons. */
-function SidebarHeaderAction(
-  { className, ...props }: React.ComponentProps<typeof PanelHeaderAction>
-): React.JSX.Element {
-  return <PanelHeaderAction className={cn('sidebar-fade', className)} {...props} />;
+function SidebarHeaderAction(props: React.ComponentProps<typeof PanelHeaderAction>): React.JSX.Element {
+  return <PanelHeaderAction data-sidebar-collapse="fade" {...props} />;
 }
 
 /** The part that scrolls: the header and footer stay put. Put groups, menus or any long list in it. */
@@ -305,7 +301,12 @@ function SidebarFooter({
 
 /** The row above a group's rows. It folds away while the sidebar shows only icons. Put a `SidebarGroupLabel` in it. */
 function SidebarGroupHeader({ className, ...props }: ActionBoxProps): React.JSX.Element {
-  return <ListGroupHeader className={cn('sidebar-fold sidebar-group-header', className)} {...props} />;
+  return <ListGroupHeader data-sidebar-collapse="fold" className={cn('sidebar-group-header', className)} {...props} />;
+}
+
+/** A trailing slot of a `SidebarGroupHeader` for a button or an icon: a `ListGroupHeaderActions`. */
+function SidebarGroupHeaderActions(props: ActionAddonProps): React.JSX.Element {
+  return <ListGroupHeaderActions {...props} />;
 }
 
 /** The title of a `SidebarGroup`. Give it an `id` and point the group's `aria-labelledby` at it. */
@@ -365,7 +366,7 @@ function SidebarButtonTrigger({ tooltip, children, ...props }: SidebarButtonTrig
   const labelRef = React.useRef<HTMLSpanElement>(null);
   const trigger = (
     <TreeTrigger aria-label={isIconOnly ? tooltipLabel : undefined} {...props}>
-      <span ref={labelRef} className="sidebar-fade">{children}</span>
+      <span ref={labelRef} data-sidebar-collapse="fade">{children}</span>
     </TreeTrigger>
   );
   // The tooltip wraps the trigger in every mode, so the label keeps its element when the rail folds and can fade out.
@@ -391,15 +392,15 @@ function SidebarButtonAddon({ className, ...props }: TreeButtonAddonProps): Reac
 }
 
 /** The chevron at the end of a branch row: a `TreeChevron`, hidden while the sidebar shows only icons. */
-function SidebarMenuChevron({ className, ...props }: CollapsibleIconProps): React.ReactNode {
-  return <TreeChevron className={cn('sidebar-fade', className)} {...props} />;
+function SidebarMenuChevron(props: CollapsibleIconProps): React.ReactNode {
+  return <TreeChevron data-sidebar-collapse="fade" {...props} />;
 }
 
 /**
  * The children of a branch: a `TreeGroup`, folded away while the sidebar shows only icons. An open panel is as tall as
  * `auto`, which cannot animate, so it publishes its content height as `--sidebar-fold-size` for the fold to run on.
  */
-function SidebarMenuGroup({ className, ...props }: Omit<TreeGroupProps, 'ref'>): React.JSX.Element {
+function SidebarMenuGroup(props: Omit<TreeGroupProps, 'ref'>): React.JSX.Element {
   const attach = React.useCallback((panel: HTMLDivElement | null) => {
     if (panel === null) return undefined;
     const publish = (): void => {
@@ -412,7 +413,7 @@ function SidebarMenuGroup({ className, ...props }: Omit<TreeGroupProps, 'ref'>):
     for (const child of panel.children) observer.observe(child);
     return () => observer.disconnect();
   }, []);
-  return <TreeGroup ref={attach} className={cn('sidebar-fold', className)} {...props} />;
+  return <TreeGroup ref={attach} data-sidebar-collapse="fold" {...props} />;
 }
 
 /** A rule between groups. */
@@ -516,6 +517,7 @@ export {
   SidebarFooter,
   SidebarGroup,
   SidebarGroupHeader,
+  SidebarGroupHeaderActions,
   SidebarGroupLabel,
   SidebarHeader,
   SidebarHeaderAction,

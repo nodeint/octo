@@ -3,9 +3,9 @@
  * from Panel, List and Collapsible.
  *
  * The rail hides parts of the sidebar, and a part names how in one class; the mode sets only where it ends up:
- * .sidebar-fade  fades out and leaves the tab order and the accessibility tree.
- * .sidebar-fold  does the same and also folds its height to 0, so the rows below leave no gap. Its open height is
- *                --sidebar-fold-size: the part sets it, since an `auto` size does not animate.
+ * [data-sidebar-collapse='fade']  fades out and leaves the tab order and the accessibility tree.
+ * [data-sidebar-collapse='fold']  does the same and also folds its height to 0, so the rows below leave no gap. Its open height is
+ *                                --sidebar-fold-size: the part sets it, since an `auto` size does not animate.
  * A hidden part stays in the layout, so nothing reflows while the width moves.
  *
  * --sidebar-duration  how long the whole fold takes: the width, the fades and the icon that settles.
@@ -53,15 +53,15 @@
     flex-wrap: nowrap;
   }
 
-  & :is(.sidebar-header, .sidebar-footer, .sidebar-menu-item-button) > * {
-    min-width: 0;
+  & .sidebar-header > .header-media {
+    transition: margin-inline-start var(--sidebar-motion);
   }
 
   /*
    * The one transition of every hidden part. `visibility` runs the whole duration: it stays visible until the end when
    * the part hides, and shows at once when it returns. `height` is the panel's own, so a branch opens at its pace.
    */
-  & :is(.sidebar-fade, .sidebar-fold) {
+  & [data-sidebar-collapse] {
     white-space: nowrap;
     transition:
       opacity var(--sidebar-motion),
@@ -71,9 +71,14 @@
       height var(--motion-duration-slow) var(--ease-standard);
   }
 
-  & .sidebar-fold {
+  & [data-sidebar-collapse='fold'] {
     overflow: clip;
     max-height: var(--sidebar-fold-size, none);
+  }
+
+  /* A group header has a fixed height, so that height is its open size and the fold can animate from it. */
+  & .sidebar-group-header {
+    --sidebar-fold-size: var(--action-height);
   }
 
   /* A row keeps its layout and only its icon moves: the label is cut by the row, which the narrowing width shrinks. */
@@ -93,25 +98,34 @@
   &[data-sidebar-mode='icon'] {
     width: var(--sidebar-width-icon);
 
-    & :is(.sidebar-fade, .sidebar-fold) {
+    & [data-sidebar-collapse] {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
     }
 
-    & .sidebar-fold {
+    & [data-sidebar-collapse='fold'] {
       max-height: 0;
       padding-block: 0;
     }
 
     /*
      * The rail is one control of `collapsedSize` wide and a row is one control of its own size, so the row shrinks to a
-     * square and moves to the middle of the rail; its start inset then centers the icon in that square.
+     * square and moves to the middle of the rail; its start inset then centers the icon in that square. A row that
+     * leads with an addon, such as an avatar, keeps the inset the Action gives that addon: it already centers it.
      */
     & .sidebar-menu-item-button {
       width: var(--action-height);
       margin-inline-start: calc((var(--sidebar-control) - var(--action-height)) / 2);
-      padding-inline-start: calc((var(--action-height) - var(--action-icon)) / 2 - var(--action-border-width));
+
+      &:not(:has(> .action-addon:first-child)) {
+        padding-inline-start: calc((var(--action-height) - var(--action-icon)) / 2 - var(--action-border-width));
+      }
+    }
+
+    /* The header media is the header's icon: it moves to the middle of the rail like a row does. */
+    & .sidebar-header > .header-media {
+      margin-inline-start: calc((var(--sidebar-control) - var(--media-width, var(--media-size))) / 2);
     }
   }
 }

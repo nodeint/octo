@@ -70,21 +70,21 @@
   }
 
   /*
-   * An ActionAddon on a side: the action pads that side by half of the height the addon leaves free,
-   * (action height - addon height) / 2, so the addon is equally far from the top, the bottom and the edge. The border
-   * is part of the height, so it is not taken off. A padding prop of the box recipe wins, as over the rule above.
+   * An ActionAddon on a side: the action pads that side by --action-padding-with-addon, half of the height the addon leaves free,
+   * (action height - addon height) / 2 less the border, so the addon is equally far from the top, the bottom and the
+   * edge: the border is part of the height, and the padding sits inside it. A padding prop of the box recipe wins, as over the rule above.
    * The side is data-position when the addon has one; else its order: the first child leads, one after a non-addon
    * child trails. The icon-only and text shapes have no inset.
    */
   &[data-action-size]:not([data-shape='icon'], [data-shape='text']) {
     &:has(> .action-addon[data-position='start']),
     &:has(> .action-addon:not([data-position]):first-child) {
-      padding-inline-start: calc((var(--group-action-height, var(--action-height)) - var(--action-addon-height)) / 2);
+      padding-inline-start: var(--action-padding-with-addon);
     }
 
     &:has(> .action-addon[data-position='end']),
     &:has(> :not(.action-addon) ~ .action-addon:not([data-position])) {
-      padding-inline-end: calc((var(--group-action-height, var(--action-height)) - var(--action-addon-height)) / 2);
+      padding-inline-end: var(--action-padding-with-addon);
     }
   }
 
@@ -230,9 +230,10 @@
   align-items: center;
   justify-content: center;
   height: var(--action-addon-height);
+  min-width: var(--action-addon-height);
 }
 
-.action[data-action-size] .action-addon svg {
+.action:is([data-action-size], [data-box-height]:not([data-box-height='full'])) .action-addon svg {
   --icon-size: var(--action-addon-icon);
   width: var(--icon-size);
   height: var(--icon-size);
@@ -249,6 +250,7 @@
  *   icon            glyph beside a label
  *   addon-height    height of an ActionAddon: the control step one below the size (xs keeps xs)
  *   addon-icon      glyph inside an ActionAddon
+ *   padding-with-addon  padding of the side an ActionAddon sits on, on the Action itself: (height - addon-height) / 2 less the border (set per size, from the control steps; a height prop does not change it)
  *   radius          corner of an action (--action-radius-*)
  *   font-size       label font (--role-action-sm-* for xs and sm, --role-action-* for md and lg),
  *   leading         its line height
@@ -263,6 +265,7 @@
     --action-icon: var(--icon-xs);
     --action-addon-height: var(--control-height-xs);
     --action-addon-icon: var(--icon-xs);
+    --action-padding-with-addon: calc((var(--control-height-xs) - var(--control-height-xs)) / 2 - var(--action-border-width));
     --action-radius: var(--action-radius-xs);
     --action-font-size: var(--role-action-sm-size);
     --action-leading: var(--role-action-sm-leading);
@@ -277,6 +280,7 @@
     --action-icon: var(--icon-sm);
     --action-addon-height: var(--control-height-xs);
     --action-addon-icon: var(--icon-xs);
+    --action-padding-with-addon: calc((var(--control-height-sm) - var(--control-height-xs)) / 2 - var(--action-border-width));
     --action-radius: var(--action-radius-sm);
     --action-font-size: var(--role-action-sm-size);
     --action-leading: var(--role-action-sm-leading);
@@ -291,6 +295,7 @@
     --action-icon: var(--icon-md);
     --action-addon-height: var(--control-height-sm);
     --action-addon-icon: var(--icon-sm);
+    --action-padding-with-addon: calc((var(--control-height-md) - var(--control-height-sm)) / 2 - var(--action-border-width));
     --action-radius: var(--action-radius-md);
     --action-font-size: var(--role-action-size);
     --action-leading: var(--role-action-leading);
@@ -305,11 +310,70 @@
     --action-icon: var(--icon-md);
     --action-addon-height: var(--control-height-md);
     --action-addon-icon: var(--icon-md);
+    --action-padding-with-addon: calc((var(--control-height-lg) - var(--control-height-md)) / 2 - var(--action-border-width));
     --action-radius: var(--action-radius-lg);
     --action-font-size: var(--role-action-size);
     --action-leading: var(--role-action-leading);
     --action-tracking: var(--role-action-tracking);
     --action-font-weight: var(--role-action-weight);
+  }
+}
+
+/*
+ * Height prop: a `height` step overrides --action-height of the size preset, so the addon and the padding that read
+ * it follow the real height. `full` has no step and keeps the preset's value.
+ */
+.action[data-box-height] {
+  &[data-box-height='xs'] {
+    --action-height: var(--control-height-xs);
+  }
+
+  &[data-box-height='sm'] {
+    --action-height: var(--control-height-sm);
+  }
+
+  &[data-box-height='md'] {
+    --action-height: var(--control-height-md);
+  }
+
+  &[data-box-height='lg'] {
+    --action-height: var(--control-height-lg);
+  }
+
+  &[data-box-height='xl'] {
+    --action-height: var(--control-height-xl);
+  }
+}
+
+/*
+ * The height step sets the addon too: one control step below it (xs keeps xs), as the presets do. It wins over a size
+ * preset by specificity (`.action[data-box-height='…']` over `[data-action-size][data-action-size='…']`), so with both
+ * props the addon follows the height. `full` has no step and leaves the addon to the preset.
+ */
+.action[data-box-height] {
+  &[data-box-height='xs'] {
+    --action-addon-height: var(--control-height-xs);
+    --action-addon-icon: var(--icon-xs);
+  }
+
+  &[data-box-height='sm'] {
+    --action-addon-height: var(--control-height-xs);
+    --action-addon-icon: var(--icon-xs);
+  }
+
+  &[data-box-height='md'] {
+    --action-addon-height: var(--control-height-sm);
+    --action-addon-icon: var(--icon-sm);
+  }
+
+  &[data-box-height='lg'] {
+    --action-addon-height: var(--control-height-md);
+    --action-addon-icon: var(--icon-md);
+  }
+
+  &[data-box-height='xl'] {
+    --action-addon-height: var(--control-height-lg);
+    --action-addon-icon: var(--icon-lg);
   }
 }
 

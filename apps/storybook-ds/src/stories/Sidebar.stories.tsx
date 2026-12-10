@@ -244,7 +244,7 @@ export const Buttons: Story = {
             <SidebarButton size="lg">
               <SidebarMenuIcon name="building" tone="primary" />
               <SidebarButtonTrigger>App name</SidebarButtonTrigger>
-              <Icon data-sidebar-fade name="chevron-right" />
+              <Icon data-sidebar-collapse="fade" name="chevron-right" />
             </SidebarButton>
           </SidebarHeader>
           <SidebarContent>

@@ -10,6 +10,7 @@ import {
   SidebarFooter,
   SidebarGroup,
   SidebarGroupHeader,
+  SidebarGroupHeaderActions,
   SidebarGroupLabel,
   SidebarHeader,
   SidebarHeaderContent,
@@ -76,7 +77,9 @@ export function AdminSidebar(props: SidebarProps): React.JSX.Element {
               <SidebarButton>
                 <SidebarMenuIcon name="users" />
                 <CollapsibleTrigger render={<SidebarButtonTrigger>Team</SidebarButtonTrigger>} />
-                <SidebarMenuChevron />
+                <SidebarButtonAddon position="end">
+                  <SidebarMenuChevron />
+                </SidebarButtonAddon>
               </SidebarButton>
               <SidebarMenuGroup>
                 <NavItem href="#members">Members</NavItem>
@@ -88,9 +91,11 @@ export function AdminSidebar(props: SidebarProps): React.JSX.Element {
         <SidebarGroup aria-labelledby="sidebar-workspace">
           <SidebarGroupHeader justify='space-between'>
             <SidebarGroupLabel id="sidebar-workspace">Workspace</SidebarGroupLabel>
-            <Button variant="muted" shape='icon' size="sm">
-              <Icon name="plus" />
-            </Button>
+            <SidebarGroupHeaderActions>
+              <Button variant="muted" shape='icon' size="sm">
+                <Icon name="plus" />
+              </Button>
+            </SidebarGroupHeaderActions>
           </SidebarGroupHeader>
           <SidebarMenu aria-label="Workspace">
             <NavItem icon="database" href="#data">Data</NavItem>
@@ -104,7 +109,7 @@ export function AdminSidebar(props: SidebarProps): React.JSX.Element {
             <SidebarButtonAddon>
               <Avatar>
                 <AvatarImage src="" alt="" />
-                <AvatarFallback>CN</AvatarFallback>
+                <AvatarFallback>AL</AvatarFallback>
               </Avatar>
             </SidebarButtonAddon>
             <SidebarButtonTrigger tooltip="Account">
