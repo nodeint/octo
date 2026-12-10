@@ -207,7 +207,7 @@ function ComboboxChip({
   return (
     <ComboboxPrimitive.Chip
       data-slot="combobox-chip"
-      className={cn('chip', 'combobox-chip', className)}
+      className={cn('combobox-chip', className)}
       {...props}
     >
       {children}

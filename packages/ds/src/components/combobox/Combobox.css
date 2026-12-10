@@ -54,8 +54,23 @@
   padding-inline: var(--control-gap-sm);
 }
 
+/* A selected-value tag. Inside the input group, the group's --group-item-* step sizes it. */
 .combobox-chip {
-  --chip-fg: var(--variant-fg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--group-item-gap, var(--control-gap-xs));
+  width: fit-content;
+  height: var(--group-item-height, var(--control-height-xs));
+  padding-inline: var(--group-item-px, var(--action-inset-xs));
+  border-radius: var(--group-item-radius, var(--action-radius-xs));
+  background-color: var(--base-bg-secondary);
+  color: var(--variant-fg);
+  font-size: var(--role-body-sm-size);
+  line-height: var(--role-body-sm-leading);
+  letter-spacing: var(--role-body-sm-tracking);
+  font-weight: var(--role-body-sm-weight);
+  white-space: nowrap;
 }
 
 .combobox-chip:has(:disabled) {
