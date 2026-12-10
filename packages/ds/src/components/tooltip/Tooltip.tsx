@@ -84,7 +84,7 @@ function TooltipPopup({
         <TooltipPrimitive.Popup
           ref={measure}
           data-slot="tooltip-popup"
-          className={cn('floating-content', className)}
+          className={cn('floating-popup', className)}
           {...props}
         />
       </TooltipPrimitive.Positioner>

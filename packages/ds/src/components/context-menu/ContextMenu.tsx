@@ -78,7 +78,7 @@ function ContextMenuPopup({
       >
         <ContextMenuPrimitive.Popup
           data-slot="context-menu-popup"
-          className={cn('floating-content', className)}
+          className={cn('floating-popup', className)}
           {...props}
         />
       </ContextMenuPrimitive.Positioner>

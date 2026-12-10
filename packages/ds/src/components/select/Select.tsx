@@ -125,7 +125,7 @@ function SelectPopup({
           data-slot="select-popup"
           data-field-size={size}
           data-align-trigger={alignItemWithTrigger}
-          className={cn('floating-content select-popup', className)}
+          className={cn('floating-popup select-popup', className)}
           {...props}
         />
       </SelectPrimitive.Positioner>

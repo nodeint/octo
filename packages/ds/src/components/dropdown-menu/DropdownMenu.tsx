@@ -104,7 +104,7 @@ function DropdownMenuPopup({
       >
         <MenuPrimitive.Popup
           data-slot="dropdown-menu-popup"
-          className={cn('floating-content', className)}
+          className={cn('floating-popup', className)}
           {...props}
         />
       </MenuPrimitive.Positioner>

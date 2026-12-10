@@ -267,7 +267,7 @@ function ComboboxPopup({
           data-slot="combobox-popup"
           data-field-size="md"
           data-chips={!!anchor}
-          className={cn('floating-content combobox-popup', className)}
+          className={cn('floating-popup combobox-popup', className)}
           {...props}
         />
       </ComboboxPrimitive.Positioner>

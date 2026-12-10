@@ -2,7 +2,7 @@
  * Anchored panels: popover, tooltip, dropdown menu, context menu, select and combobox. A component adds the classes it needs
  * beside its own.
  *   floating-positioner  the Base UI positioner: stacking and focus ring
- *   floating-content     the popup: only the slide-in and zoom-out motion from the side it opens toward. Fill, edge, width,
+ *   floating-popup     the popup: only the slide-in and zoom-out motion from the side it opens toward. Fill, edge, width,
  *                        corner, padding and gap belong to the component
  * Motion reads `data-open` / `data-closed` (Base UI) and slides by `--floating-slide-distance`.
  * The `overlay-*` keyframes live in overlay.css.
@@ -13,7 +13,9 @@
   outline: none;
 }
 
-.floating-content {
+.floating-popup {
+  /* Base UI focuses the popup itself when it opens; the rows and fields in it show the focus, not the surface. */
+  outline: none;
   transform-origin: var(--transform-origin);
   animation-duration: var(--motion-duration-fast);
 

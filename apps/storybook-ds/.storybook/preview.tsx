@@ -115,7 +115,7 @@ async function matchPopupScreenshot(canvas: HTMLElement, id: string): Promise<vo
   const { page } = await import('vitest/browser');
   const doc = canvas.ownerDocument;
   await settleLayout(doc);
-  const popup = doc.querySelector('.floating-content');
+  const popup = doc.querySelector('.floating-popup');
   // The layout wrappers fill the canvas width; the first slotted element is the story's own content.
   const content = canvas.querySelector('[data-slot]');
   if (popup === null) throw new Error('No open popup to screenshot.');
@@ -148,7 +148,7 @@ async function matchPopupScreenshot(canvas: HTMLElement, id: string): Promise<vo
  * By default only the story canvas is captured. A story that leaves a portal popup open sets
  * `parameters.screenshot`: `'page'` captures the whole page (the popup and its scrim), `'dialog'` captures
  * the open `dialog` or `alertdialog` with its border, and `'popup'` captures the story content with its open
- * floating popup (`.floating-content`).
+ * floating popup (`.floating-popup`).
  */
 const matchScreenshot: NonNullable<Preview['afterEach']> = async (context) => {
   if (import.meta.env.MODE !== 'test') return;
