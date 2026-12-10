@@ -71,7 +71,7 @@ function iconPaintProps(
 ): Record<string, string | undefined> {
   return {
     'data-size': size,
-    'data-tone-level': emphasis,
+    'data-emphasis': emphasis,
     ...(tone === undefined ? {} : { 'data-paint': paintName({ tone, emphasis: 'ghost' }) }),
     className: cn('icon', className),
   };

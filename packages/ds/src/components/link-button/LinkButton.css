@@ -29,8 +29,6 @@
   &:focus-visible {
     text-decoration-line: underline;
     text-decoration-style: dotted;
-    box-shadow: var(--variant-shadow-focus);
-    outline: var(--focus-width) solid transparent;
   }
 
   &[aria-disabled='true'] {

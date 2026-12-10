@@ -75,7 +75,7 @@ function TextRoot({
     props: mergeProps<'span'>(
       {
         className: cn('text', className),
-        'data-tone-level': emphasis,
+        'data-emphasis': emphasis,
         'data-line-height': lineHeight,
         ...(tone === undefined ? {} : { 'data-paint': paintName({ tone, emphasis: 'ghost' }) }),
       } as React.ComponentProps<'span'>,

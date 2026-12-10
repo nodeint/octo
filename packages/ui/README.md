@@ -72,17 +72,14 @@ item, attachment and alert dialog.
 A part sets `--media-size` (or `--media-width` and `--media-height`), `--media-radius`, `--media-background`,
 `--media-fg` and `--media-icon-size` on its own root, and an image part adds `data-media-fit="image"`.
 
-`header.css` is the `header` skin: the strip of media, content and actions at the top of a card or section, and its
-title and description type. The parts are `header`, `header-media`, `header-content`, `header-actions`,
-`header-title` and `header-description`. The gap between parts is `--header-gap` (default `--surface-space-md`) and the gap
-inside actions is `--header-actions-gap` (default `--surface-space-sm`); both are `var()` fallbacks, so a component root or an
-ancestor can set them. The strip wraps; the content is at least 8rem wide (capped by the available width), so
+`components/header/Header.css` (in the `components` layer) is the `header` skin: the layout of the strip of media, content and actions at the top of a card or section
+that `Stack` and `Text` cannot express. `Header` is a wrapping `Stack` (`gap` prop, `sm` by default), and its title and
+description are `Text` whose role follows `size` through a context: `sm` is compact (label title, 3-line description),
+`lg` is large (title-md, body-lg description, 2 lines), and `md` (the default) is title-sm with a 2-line description.
+Outside a `Header` the title is a label and the description is unclamped. The parts are `header`, `header-media`,
+`header-icon`, `header-content` (a vertical `Stack`) and `header-actions`. The content is at least 8rem wide (capped by the available width), so
 media or actions wrap to their own line before the text can shrink to nothing, at any gap, and a `size="fill"` media
 takes the first line.
-`data-header-size` picks the type: `sm` is compact (label title, 3-line description) and `lg` is large (title-md,
-body-lg description, 2 lines); without it the header is `md` (title-sm, 2 lines). Every `.header` declares its own
-type, so a nested header never inherits an outer one.
-It reads only `--role-*` tokens.
 The panel-header band stays in `Panel.css`.
 
 `LinkButton.css` (in the `components` layer) styles `[data-link]`: `data-link` is `none`, `hover` or `always` for the

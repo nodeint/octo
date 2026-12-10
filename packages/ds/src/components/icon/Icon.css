@@ -29,14 +29,14 @@
   color: var(--tone-fg);
 }
 
-.icon[data-tone-level='strong'] {
-  color: var(--tone-fg, var(--variant-fg));
+.icon[data-emphasis='strong'] {
+  color: var(--variant-fg, var(--tone-fg));
 }
 
-.icon[data-tone-level='subtle'] {
-  color: var(--tone-fg-subtle, var(--variant-fg-subtle));
+.icon[data-emphasis='subtle'] {
+  color: var(--variant-fg-subtle, var(--tone-fg-subtle));
 }
 
-.icon[data-tone-level='muted'] {
-  color: var(--tone-fg-muted, var(--variant-fg-muted));
+.icon[data-emphasis='muted'] {
+  color: var(--variant-fg-muted, var(--tone-fg-muted));
 }

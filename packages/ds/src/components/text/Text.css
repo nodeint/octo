@@ -152,16 +152,16 @@
   color: var(--tone-fg);
 }
 
-.text[data-tone-level='strong'] {
-  color: var(--tone-fg, var(--variant-fg));
+.text[data-emphasis='strong'] {
+  color: var(--variant-fg, var(--tone-fg));
 }
 
-.text[data-tone-level='subtle'] {
-  color: var(--tone-fg-subtle, var(--variant-fg-subtle));
+.text[data-emphasis='subtle'] {
+  color: var(--variant-fg-subtle, var(--tone-fg-subtle));
 }
 
-.text[data-tone-level='muted'] {
-  color: var(--tone-fg-muted, var(--variant-fg-muted));
+.text[data-emphasis='muted'] {
+  color: var(--variant-fg-muted, var(--tone-fg-muted));
 }
 
 .text[data-align='start'] {

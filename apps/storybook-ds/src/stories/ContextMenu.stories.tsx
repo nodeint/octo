@@ -164,8 +164,16 @@ export const Widths: Story = {
       <Area />
       <ContextMenuPopup>
         <ContextMenuContent width="sm">
-          <ContextMenuItem>Back</ContextMenuItem>
-          <ContextMenuItem>Reload</ContextMenuItem>
+          <ContextMenuItem>
+            <ContextMenuItemTitle>
+              Back
+            </ContextMenuItemTitle>
+          </ContextMenuItem>
+          <ContextMenuItem>
+            <ContextMenuItemTitle>
+              Reload
+            </ContextMenuItemTitle>
+          </ContextMenuItem>
         </ContextMenuContent>
       </ContextMenuPopup>
     </ContextMenu>
@@ -194,20 +202,49 @@ export const Groups: Story = {
   render: () => (
     <ContextMenu>
       <Area />
-      <ContextMenuPopup><ContextMenuContent>
-        <ContextMenuGroup>
-          <ContextMenuLabel>File</ContextMenuLabel>
-          <ContextMenuItem>New File<ContextMenuShortcut>⌘N</ContextMenuShortcut></ContextMenuItem>
-          <ContextMenuItem>Open File<ContextMenuShortcut>⌘O</ContextMenuShortcut></ContextMenuItem>
-        </ContextMenuGroup>
-        <ContextMenuSeparator />
-        <ContextMenuGroup>
-          <ContextMenuLabel>Edit</ContextMenuLabel>
-          <ContextMenuItem>Undo<ContextMenuShortcut>⌘Z</ContextMenuShortcut></ContextMenuItem>
-        </ContextMenuGroup>
-        <ContextMenuSeparator />
-        <ContextMenuItem variant="destructive">Delete<ContextMenuShortcut>⌫</ContextMenuShortcut></ContextMenuItem>
-      </ContextMenuContent></ContextMenuPopup>
+      <ContextMenuPopup>
+        <ContextMenuContent>
+          <ContextMenuGroup>
+            <ContextMenuLabel>File</ContextMenuLabel>
+            <ContextMenuItem>
+              <ContextMenuItemContent>
+                <ContextMenuItemTitle>
+                  New File
+                </ContextMenuItemTitle>
+              </ContextMenuItemContent>
+              <ContextMenuShortcut>⌘N</ContextMenuShortcut>
+            </ContextMenuItem>
+            <ContextMenuItem>
+              <ContextMenuItemContent>
+                <ContextMenuItemTitle>
+                  Open File
+                </ContextMenuItemTitle>
+              </ContextMenuItemContent>
+              <ContextMenuShortcut>⌘O</ContextMenuShortcut>
+            </ContextMenuItem>
+          </ContextMenuGroup>
+          <ContextMenuSeparator />
+          <ContextMenuGroup>
+            <ContextMenuLabel>Edit</ContextMenuLabel>
+            <ContextMenuItem>
+              <ContextMenuItemContent>
+                <ContextMenuItemTitle>
+                  Undo
+                </ContextMenuItemTitle>
+              </ContextMenuItemContent>
+              <ContextMenuShortcut>⌘Z</ContextMenuShortcut></ContextMenuItem>
+          </ContextMenuGroup>
+          <ContextMenuSeparator />
+          <ContextMenuItem variant="destructive">
+            <ContextMenuItemContent>
+              <ContextMenuItemTitle>
+                Delete
+              </ContextMenuItemTitle>
+            </ContextMenuItemContent>
+            <ContextMenuShortcut>⌫</ContextMenuShortcut>
+          </ContextMenuItem>
+        </ContextMenuContent>
+      </ContextMenuPopup>
     </ContextMenu>
   ),
 };

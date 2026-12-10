@@ -3,7 +3,6 @@ import { Button } from '@workspace/ds/button';
 import { Card, CardContent, CardHeader, CardHeaderContent } from '@workspace/ds/card';
 import { Header, HeaderAction, HeaderContent, HeaderDescription, HeaderMedia, HeaderTitle } from '@workspace/ds/header';
 import { Stack } from '@workspace/ds/stack';
-import * as React from 'react';
 
 import { Framed } from '../support/matrix';
 
@@ -19,7 +18,7 @@ const meta = {
     },
   },
   parameters: {
-    storyWidth: 'md',
+    storyWidth: 'lg',
     docs: {
       description: {
         component:
@@ -33,9 +32,6 @@ const meta = {
 export default meta;
 
 type Story = StoryObj<typeof meta>;
-
-const noGapStyle: React.CSSProperties & Record<'--header-gap', string> = { '--header-gap': '0' };
-const wideGapStyle: React.CSSProperties & Record<'--header-gap', string> = { '--header-gap': '2rem' };
 
 const LONG_TEXT =
   'A long description that keeps going so it runs past several lines and shows how the header clamps its text at '
@@ -165,7 +161,7 @@ export const FillMedia: Story = {
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 14rem)', gap: '1.5rem' }}>
       {GAPS.flatMap((gap) => ACTIONS.map((actions) => (
         <Framed key={`${gap}-${actions}`} caption={`${gap}, ${actions}`}>
-          <Header style={gap === 'no gap' ? { ...noGapStyle, width: '100%' } : { width: '100%' }}>
+          <Header gap={gap === 'no gap' ? '0' : undefined} style={{ width: '100%' }}>
             <HeaderMedia size="fill">A</HeaderMedia>
             <HeaderContent>
               <HeaderTitle>Title</HeaderTitle>
@@ -179,9 +175,9 @@ export const FillMedia: Story = {
   ),
 };
 export const GapOverride: Story = {
-  parameters: { docs: { description: { story: 'Set `--header-gap` on the header to replace the gap between its parts.' } } },
+  parameters: { docs: { description: { story: 'Set `gap` on the header to replace the gap between its parts.' } } },
   render: (args) => (
-    <Header {...args} style={wideGapStyle}>
+    <Header {...args} gap="2xl">
       <HeaderMedia size="lg">A</HeaderMedia>
       <HeaderContent>
         <HeaderTitle>Title</HeaderTitle>

@@ -49,7 +49,7 @@ const BannerToneContext = React.createContext<SurfaceTone>('base');
 type BannerSize = 'sm' | 'md'
 
 /** The padding step of each banner size; the radius takes the size itself. */
-const BANNER_PADDING = { sm: 'md', md: 'lg' } as const satisfies Record<BannerSize, BoxPadding>;
+const BANNER_PADDING = { sm: 'sm', md: 'md' } as const satisfies Record<BannerSize, BoxPadding>;
 
 type BannerProps = React.ComponentProps<'div'> & {
   variant?: BannerVariant

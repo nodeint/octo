@@ -3,10 +3,12 @@ import * as React from 'react';
 
 import { cn } from '../../lib/utils';
 import type { BoxProps } from '../box/Box';
-import { Box } from '../box/Box';
 import type { MediaProps } from '../media/Media';
 import { Media } from '../media/Media';
+import type { StackProps } from '../stack/Stack';
 import { Stack } from '../stack/Stack';
+import type { TextOverflow, TextRole } from '../text/Text';
+import { Text } from '../text/Text';
 
 type HeaderSize = 'lg' | 'md' | 'sm';
 
@@ -22,21 +24,32 @@ type HeaderMediaProps = MediaProps & {
   placement?: HeaderMediaPlacement;
 };
 type HeaderIconProps = React.ComponentProps<'div'>;
-type HeaderContentProps = React.ComponentProps<'div'>;
-type HeaderActionProps = React.ComponentProps<'div'>;
+type HeaderContentProps = StackProps;
+type HeaderActionProps = StackProps;
 type HeaderTitleProps = useRender.ComponentProps<'div'>;
 type HeaderDescriptionProps = useRender.ComponentProps<'div'>;
 
-function Header({ className, size = 'md', gap ='sm', ...props }: HeaderProps): React.JSX.Element {
+/** The size the nearest Header hands down. Outside a Header it is unset and the title and description fall back. */
+const HeaderSizeContext = React.createContext<HeaderSize | undefined>(undefined);
+
+const TITLE_ROLE: Record<HeaderSize, TextRole> = { lg: 'title-md', md: 'title-sm', sm: 'label' };
+const DESCRIPTION_ROLE: Record<HeaderSize, TextRole> = { lg: 'body-lg', md: 'description', sm: 'description' };
+const DESCRIPTION_OVERFLOW: Record<HeaderSize, TextOverflow> = { lg: 'clamp-2', md: 'clamp-2', sm: 'clamp-3' };
+
+function Header({ className, size = 'md', gap = 'sm', ...props }: HeaderProps): React.JSX.Element {
   return (
-    <Stack
-      data-slot="header"
-      data-header-size={size === 'md' ? undefined : size}
-      className={cn('header', className)}
-      orientation="horizontal"
-      gap={gap}
-      {...props}
-    />
+    <HeaderSizeContext value={size}>
+      <Stack
+        data-slot="header"
+        data-header-size={size === 'md' ? undefined : size}
+        className={cn('header', className)}
+        orientation="horizontal"
+        align="center"
+        wrap
+        gap={gap}
+        {...props}
+      />
+    </HeaderSizeContext>
   );
 }
 
@@ -64,9 +77,11 @@ function HeaderIcon({ className, ...props }: HeaderIconProps): React.JSX.Element
 
 function HeaderContent({ className, ...props }: HeaderContentProps): React.JSX.Element {
   return (
-    <div
+    <Stack
       data-slot="header-content"
+      gap="0"
       className={cn('header-content', className)}
+      flex='1'
       {...props}
     />
   );
@@ -74,28 +89,40 @@ function HeaderContent({ className, ...props }: HeaderContentProps): React.JSX.E
 
 function HeaderAction({ className, ...props }: HeaderActionProps): React.JSX.Element {
   return (
-    <div
+    <Stack
       data-slot="header-action"
       className={cn('header-actions', className)}
+      orientation="horizontal"
+      gap="sm"
       {...props}
     />
   );
 }
 
-function HeaderTitle({ className, render, ...props }: HeaderTitleProps): React.JSX.Element {
-  return useRender({
-    defaultTagName: 'div',
-    props: { 'data-slot': 'header-title', ...props, className: cn('header-title', className) },
-    render,
-  });
+function HeaderTitle({ render = <div />, ...props }: HeaderTitleProps): React.JSX.Element {
+  const size = React.use(HeaderSizeContext);
+  return (
+    <Text<'div'>
+      data-slot="header-title"
+      variant={size === undefined ? 'label' : TITLE_ROLE[size]}
+      render={render}
+      {...props}
+    />
+  );
 }
 
-function HeaderDescription({ className, render, ...props }: HeaderDescriptionProps): React.JSX.Element {
-  return useRender({
-    defaultTagName: 'div',
-    props: { 'data-slot': 'header-description', ...props, className: cn('header-description', className) },
-    render,
-  });
+function HeaderDescription({ render = <div />, ...props }: HeaderDescriptionProps): React.JSX.Element {
+  const size = React.use(HeaderSizeContext);
+  return (
+    <Text<'div'>
+      data-slot="header-description"
+      variant={size === undefined ? 'description' : DESCRIPTION_ROLE[size]}
+      emphasis="subtle"
+      overflow={size === undefined ? undefined : DESCRIPTION_OVERFLOW[size]}
+      render={render}
+      {...props}
+    />
+  );
 }
 
 export { Header, HeaderAction, HeaderContent, HeaderDescription, HeaderIcon, HeaderMedia, HeaderTitle };
