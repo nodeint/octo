@@ -84,7 +84,7 @@ type, so a nested header never inherits an outer one.
 It reads only `--role-*` tokens.
 The panel-header band stays in `panel.css`.
 
-`link.css` styles `[data-link]`: `data-link` is `none`, `hover` or `always` for the underline, and a bare `data-link`
+`LinkButton.css` (in the `components` layer) styles `[data-link]`: `data-link` is `none`, `hover` or `always` for the underline, and a bare `data-link`
 draws none. It forces a transparent background and no border in every state and shows the paint's focus halo, so a
 component sets `data-paint` beside it. A link has one size: it is `inline-flex` for short labels and sets no font
 (it inherits the parent's), with the `md` gap, icon and radius, and adds no height or padding.

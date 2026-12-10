@@ -47,6 +47,7 @@
 @import "../components/spinner/Spinner.css" layer(components);
 @import "../components/kbd/Kbd.css" layer(components);
 @import "../components/badge/Badge.css" layer(components);
+@import "../components/link-button/LinkButton.css" layer(components);
 @import "../components/item/Item.css" layer(components);
 @import "../components/list/List.css" layer(components);
 @import "../components/sidebar/Sidebar.css" layer(components);
