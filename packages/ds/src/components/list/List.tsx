@@ -1,6 +1,7 @@
 import type { MenuItemVariant } from '../../lib/menu-item';
 import { cn } from '../../lib/utils';
 import { Action, ActionAddon, type ActionAddonProps, ActionBox, type ActionBoxProps, type ActionProps, type ActionSize } from '../action/Action';
+import { Icon, type IconProps } from '../icon/Icon';
 import { Stack, type StackProps } from '../stack/Stack';
 import { Text, type TextProps } from '../text/Text';
 
@@ -120,6 +121,17 @@ function ListItemAddon(props: ActionAddonProps): React.JSX.Element {
   );
 }
 
+type ListIconProps = IconProps;
+
+/** The leading icon of a row: an `Icon` in a `ListItemAddon` at the start. It takes the props of `Icon`. */
+function ListIcon(props: ListIconProps): React.JSX.Element {
+  return (
+    <ListItemAddon align="start" data-slot="list-icon">
+      <Icon {...props} />
+    </ListItemAddon>
+  );
+}
+
 /** The text column of a row. It takes the space between the icons and holds a title and a description. */
 function ListItemContent(props: StackProps): React.JSX.Element {
   return (
@@ -169,6 +181,7 @@ export {
   ListGroupHeader,
   ListGroupHeaderActions,
   ListGroupLabel,
+  ListIcon,
   ListItem,
   ListItemAddon,
   ListItemButton,
@@ -177,4 +190,4 @@ export {
   ListItemTitle,
   ListItemTrigger,
 };
-export type { ListGroupProps, ListItemButtonProps, ListItemProps, ListItemTriggerProps, ListProps };
+export type { ListGroupProps, ListIconProps, ListItemButtonProps, ListItemProps, ListItemTriggerProps, ListProps };

@@ -8,7 +8,7 @@ import {
   ContextMenuGroup,
   ContextMenuItem,
   ContextMenuItemContent,
-  ContextMenuItemDescription,
+  ContextMenuItemIcon,
   ContextMenuItemTitle,
   ContextMenuLabel,
   ContextMenuPopup,
@@ -17,11 +17,10 @@ import {
   ContextMenuSeparator,
   ContextMenuShortcut,
   ContextMenuSub,
-  ContextMenuSubContent,
+  ContextMenuSubPopup,
   ContextMenuSubTrigger,
   ContextMenuTrigger,
 } from '@workspace/ds/context-menu';
-import { Icon } from '@workspace/ds/icon';
 import * as React from 'react';
 import { expect, fireEvent, waitFor, within } from 'storybook/test';
 
@@ -88,17 +87,17 @@ export const Demo: Story = {
         <ContextMenuContent width="md">
           <ContextMenuGroup>
             <ContextMenuItem>
-              <Icon name="arrow-left" />
+              <ContextMenuItemIcon name="arrow-left" />
               <ContextMenuItemContent><ContextMenuItemTitle>Back</ContextMenuItemTitle></ContextMenuItemContent>
               <ContextMenuShortcut>⌘[</ContextMenuShortcut>
             </ContextMenuItem>
             <ContextMenuItem disabled>
-              <Icon name="arrow-right" />
+              <ContextMenuItemIcon name="arrow-right" />
               <ContextMenuItemContent><ContextMenuItemTitle>Forward</ContextMenuItemTitle></ContextMenuItemContent>
               <ContextMenuShortcut>⌘]</ContextMenuShortcut>
             </ContextMenuItem>
             <ContextMenuItem>
-              <Icon name="refresh-cw" />
+              <ContextMenuItemIcon name="refresh-cw" />
               <ContextMenuItemContent><ContextMenuItemTitle>Reload</ContextMenuItemTitle></ContextMenuItemContent>
               <ContextMenuShortcut>⌘R</ContextMenuShortcut>
             </ContextMenuItem>
@@ -106,15 +105,21 @@ export const Demo: Story = {
           <ContextMenuSeparator />
           <ContextMenuSub>
             <ContextMenuSubTrigger>
-              <Icon name="copy" />
+              <ContextMenuItemIcon name="copy" />
               <ContextMenuItemContent>
                 <ContextMenuItemTitle>Share</ContextMenuItemTitle>
               </ContextMenuItemContent>
             </ContextMenuSubTrigger>
-            <ContextMenuSubContent><ContextMenuContent>
-              <ContextMenuItem><ContextMenuItemTitle>Copy link</ContextMenuItemTitle></ContextMenuItem>
-              <ContextMenuItem><ContextMenuItemTitle>Email</ContextMenuItemTitle></ContextMenuItem>
-            </ContextMenuContent></ContextMenuSubContent>
+            <ContextMenuSubPopup>
+              <ContextMenuContent>
+                <ContextMenuItem>
+                  <ContextMenuItemTitle>Copy link</ContextMenuItemTitle>
+                </ContextMenuItem>
+                <ContextMenuItem>
+                  <ContextMenuItemTitle>Email</ContextMenuItemTitle>
+                </ContextMenuItem>
+              </ContextMenuContent>
+            </ContextMenuSubPopup>
           </ContextMenuSub>
           <ContextMenuSeparator />
           <ContextMenuGroup>
@@ -125,7 +130,7 @@ export const Demo: Story = {
           </ContextMenuGroup>
           <ContextMenuSeparator />
           <ContextMenuItem variant="destructive">
-            <Icon name="trash" />
+            <ContextMenuItemIcon name="trash" />
             <ContextMenuItemContent><ContextMenuItemTitle>Clear history</ContextMenuItemTitle></ContextMenuItemContent>
           </ContextMenuItem>
         </ContextMenuContent>
@@ -214,10 +219,10 @@ export const Icons: Story = {
     <ContextMenu>
       <Area />
       <ContextMenuPopup><ContextMenuContent>
-        <ContextMenuItem><Icon name="copy" />Copy</ContextMenuItem>
-        <ContextMenuItem><Icon name="scissors" />Cut</ContextMenuItem>
+        <ContextMenuItem><ContextMenuItemIcon name="copy" />Copy</ContextMenuItem>
+        <ContextMenuItem><ContextMenuItemIcon name="scissors" />Cut</ContextMenuItem>
         <ContextMenuSeparator />
-        <ContextMenuItem variant="destructive"><Icon name="trash" />Delete</ContextMenuItem>
+        <ContextMenuItem variant="destructive"><ContextMenuItemIcon name="trash" />Delete</ContextMenuItem>
       </ContextMenuContent></ContextMenuPopup>
     </ContextMenu>
   ),
@@ -270,11 +275,11 @@ export const Submenu: Story = {
         <ContextMenuItem>Copy<ContextMenuShortcut>⌘C</ContextMenuShortcut></ContextMenuItem>
         <ContextMenuSub>
           <ContextMenuSubTrigger>More Tools</ContextMenuSubTrigger>
-          <ContextMenuSubContent><ContextMenuContent>
+          <ContextMenuSubPopup><ContextMenuContent>
             <ContextMenuItem>Save Page...</ContextMenuItem>
             <ContextMenuSeparator />
             <ContextMenuItem variant="destructive">Delete</ContextMenuItem>
-          </ContextMenuContent></ContextMenuSubContent>
+          </ContextMenuContent></ContextMenuSubPopup>
         </ContextMenuSub>
       </ContextMenuContent></ContextMenuPopup>
     </ContextMenu>

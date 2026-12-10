@@ -14,6 +14,7 @@ import {
   ListGroup,
   ListGroupHeader,
   ListGroupLabel,
+  ListIcon,
   ListItemAddon,
   ListItemButton,
   ListItemContent,
@@ -86,8 +87,9 @@ function DropdownMenuContent({ width = 'sm', style, ...props }: DropdownMenuCont
       tone="base"
       emphasis="surface-elevate"
       width={width === 'anchor' ? undefined : width}
-      p="sm"
-      radius="md"
+      p="xs"
+      gap="xs"
+      radius="sm"
       shadow="floating"
       bordered={true}
       overflowY="auto"
@@ -200,7 +202,7 @@ function DropdownMenuSubTrigger({
   );
 }
 
-function DropdownMenuSubContent({
+function DropdownMenuSubPopup({
   align = 'start',
   alignOffset = -3,
   side = 'right',
@@ -279,11 +281,12 @@ function DropdownMenuShortcut({ style, ...props }: ActionAddonProps): React.JSX.
   return <ListItemAddon align="end" data-slot="dropdown-menu-shortcut" style={{ marginInlineStart: 'auto', ...style }} {...props} />;
 }
 
-/** `ListItemAddon`, `ListItemContent`, `ListItemTitle` and `ListItemDescription`, so an item composes a rich layout. */
+/** Aliases of the `List` parts (addon, icon, content, title, description) to compose a rich item. */
 const DropdownMenuItemAddon = ListItemAddon;
 const DropdownMenuItemContent = ListItemContent;
 const DropdownMenuItemTitle = ListItemTitle;
 const DropdownMenuItemDescription = ListItemDescription;
+const DropdownMenuItemIcon = ListIcon;
 
 export {
   DropdownMenu,
@@ -294,6 +297,7 @@ export {
   DropdownMenuItemAddon,
   DropdownMenuItemContent,
   DropdownMenuItemDescription,
+  DropdownMenuItemIcon,
   DropdownMenuItemTitle,
   DropdownMenuLabel,
   DropdownMenuPopup,
@@ -303,7 +307,7 @@ export {
   DropdownMenuSeparator,
   DropdownMenuShortcut,
   DropdownMenuSub,
-  DropdownMenuSubContent,
+  DropdownMenuSubPopup,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 };

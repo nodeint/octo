@@ -8,10 +8,12 @@ import { cn } from '../../lib/utils';
 import type { ActionAddonAlign, ActionAddonProps, ActionSize } from '../action/Action';
 import type { BoxSize } from '../box/Box';
 import { Icon } from '../icon/Icon';
+import { Kbd } from '../kbd/Kbd';
 import {
   ListGroup,
   ListGroupHeader,
   ListGroupLabel,
+  ListIcon,
   ListItemAddon,
   ListItemButton,
   ListItemContent,
@@ -20,7 +22,6 @@ import {
 } from '../list/List';
 import { Separator } from '../separator/Separator';
 import { Stack } from '../stack/Stack';
-import { Kbd } from '../kbd/Kbd';
 
 function ContextMenu({ ...props }: ContextMenuPrimitive.Root.Props): React.JSX.Element {
   return <ContextMenuPrimitive.Root data-slot="context-menu" {...props} />;
@@ -58,11 +59,11 @@ function ContextMenuContent({ width = 'sm', style, ...props }: ContextMenuConten
       tone="base"
       emphasis="surface-elevate"
       width={width}
-      p="sm"
-      radius="md"
+      p="xs"
+      gap="xs"
+      radius="sm"
       shadow="floating"
       bordered={true}
-      overflowY="auto"
       {...props}
     />
   );
@@ -169,7 +170,7 @@ function ContextMenuSubTrigger({
   );
 }
 
-function ContextMenuSubContent({
+function ContextMenuSubPopup({
   className,
   ...props
 }: React.ComponentProps<typeof ContextMenuPopup>): React.JSX.Element {
@@ -245,11 +246,12 @@ function ContextMenuShortcut({ children, ...props }: ActionAddonProps): React.JS
   );
 }
 
-/** `ListItemAddon`, `ListItemContent`, `ListItemTitle` and `ListItemDescription`, so an item composes a rich layout. */
+/** Aliases of the `List` parts (addon, icon, content, title, description) to compose a rich item. */
 const ContextMenuItemAddon = ListItemAddon;
 const ContextMenuItemContent = ListItemContent;
 const ContextMenuItemTitle = ListItemTitle;
 const ContextMenuItemDescription = ListItemDescription;
+const ContextMenuItemIcon = ListIcon;
 
 export {
   ContextMenu,
@@ -260,6 +262,7 @@ export {
   ContextMenuItemAddon,
   ContextMenuItemContent,
   ContextMenuItemDescription,
+  ContextMenuItemIcon,
   ContextMenuItemTitle,
   ContextMenuLabel,
   ContextMenuPopup,
@@ -269,7 +272,7 @@ export {
   ContextMenuSeparator,
   ContextMenuShortcut,
   ContextMenuSub,
-  ContextMenuSubContent,
+  ContextMenuSubPopup,
   ContextMenuSubTrigger,
   ContextMenuTrigger,
 };

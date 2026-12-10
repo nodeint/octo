@@ -6,8 +6,10 @@ import {
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuItemAddon,
   DropdownMenuItemContent,
   DropdownMenuItemDescription,
+  DropdownMenuItemIcon,
   DropdownMenuItemTitle,
   DropdownMenuLabel,
   DropdownMenuPopup,
@@ -17,7 +19,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuShortcut,
   DropdownMenuSub,
-  DropdownMenuSubContent,
+  DropdownMenuSubPopup,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from '@workspace/ds/dropdown-menu';
@@ -200,10 +202,10 @@ export const Icons: Story = {
     <DropdownMenu defaultOpen={viewMode !== 'docs'}>
       <DropdownMenuTrigger {...args} />
       <DropdownMenuPopup><DropdownMenuContent>
-        <DropdownMenuItem><Icon name="user" />Profile</DropdownMenuItem>
-        <DropdownMenuItem><Icon name="settings" />Settings</DropdownMenuItem>
+        <DropdownMenuItem><DropdownMenuItemIcon name="user" />Profile</DropdownMenuItem>
+        <DropdownMenuItem><DropdownMenuItemIcon name="settings" />Settings</DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuItem variant="destructive"><Icon name="log-out" />Log out</DropdownMenuItem>
+        <DropdownMenuItem variant="destructive"><DropdownMenuItemIcon name="log-out" />Log out</DropdownMenuItem>
       </DropdownMenuContent></DropdownMenuPopup>
     </DropdownMenu>
   ),
@@ -219,20 +221,20 @@ export const Descriptions: Story = {
       <DropdownMenuTrigger {...args} />
       <DropdownMenuPopup><DropdownMenuContent width="md">
         <DropdownMenuItem size="lg">
-          <Icon name="user" />
+          <DropdownMenuItemIcon name="user" />
           <DropdownMenuItemContent>
             <DropdownMenuItemTitle>Profile</DropdownMenuItemTitle>
             <DropdownMenuItemDescription>Your name and photo</DropdownMenuItemDescription>
           </DropdownMenuItemContent>
-          <Icon name="chevron-right" />
+          <DropdownMenuItemAddon><Icon name="chevron-right" /></DropdownMenuItemAddon>
         </DropdownMenuItem>
         <DropdownMenuItem size="lg">
-          <Icon name="settings" />
+          <DropdownMenuItemIcon name="settings" />
           <DropdownMenuItemContent>
             <DropdownMenuItemTitle>Settings</DropdownMenuItemTitle>
             <DropdownMenuItemDescription>Notifications and privacy</DropdownMenuItemDescription>
           </DropdownMenuItemContent>
-          <Icon name="chevron-right" />
+          <DropdownMenuItemAddon><Icon name="chevron-right" /></DropdownMenuItemAddon>
         </DropdownMenuItem>
       </DropdownMenuContent></DropdownMenuPopup>
     </DropdownMenu>
@@ -295,12 +297,12 @@ export const Submenu: Story = {
         <DropdownMenuSub defaultOpen={viewMode !== 'docs'}>
           <DropdownMenuSubTrigger>Invite users</DropdownMenuSubTrigger>
           <DropdownMenuPortal>
-            <DropdownMenuSubContent><DropdownMenuContent>
+            <DropdownMenuSubPopup><DropdownMenuContent>
               <DropdownMenuItem>Email</DropdownMenuItem>
               <DropdownMenuItem>Message</DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem>Advanced...</DropdownMenuItem>
-            </DropdownMenuContent></DropdownMenuSubContent>
+            </DropdownMenuContent></DropdownMenuSubPopup>
           </DropdownMenuPortal>
         </DropdownMenuSub>
       </DropdownMenuContent></DropdownMenuPopup>

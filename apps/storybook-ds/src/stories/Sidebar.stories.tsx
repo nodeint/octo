@@ -6,6 +6,7 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuItemIcon,
   DropdownMenuPopup,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
@@ -183,10 +184,10 @@ export const RowActions: Story = {
                           <Icon name="more-horizontal" />
                         </DropdownMenuTrigger>
                         <DropdownMenuPopup><DropdownMenuContent>
-                          <DropdownMenuItem><Icon name="pencil" />Rename</DropdownMenuItem>
-                          <DropdownMenuItem><Icon name="file-archive" />Archive</DropdownMenuItem>
+                          <DropdownMenuItem><DropdownMenuItemIcon name="pencil" />Rename</DropdownMenuItem>
+                          <DropdownMenuItem><DropdownMenuItemIcon name="file-archive" />Archive</DropdownMenuItem>
                           <DropdownMenuSeparator />
-                          <DropdownMenuItem variant="destructive"><Icon name="trash" />Delete</DropdownMenuItem>
+                          <DropdownMenuItem variant="destructive"><DropdownMenuItemIcon name="trash" />Delete</DropdownMenuItem>
                         </DropdownMenuContent></DropdownMenuPopup>
                       </DropdownMenu>
                     </SidebarButtonAddon>
@@ -263,10 +264,10 @@ export const Buttons: Story = {
               )} />
               <DropdownMenuPopup side='top'>
                 <DropdownMenuContent width="anchor">
-                  <DropdownMenuItem><Icon name="user" />Profile</DropdownMenuItem>
-                  <DropdownMenuItem><Icon name="settings" />Preferences</DropdownMenuItem>
+                  <DropdownMenuItem><DropdownMenuItemIcon name="user" />Profile</DropdownMenuItem>
+                  <DropdownMenuItem><DropdownMenuItemIcon name="settings" />Preferences</DropdownMenuItem>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem variant="destructive"><Icon name="log-out" />Log out</DropdownMenuItem>
+                  <DropdownMenuItem variant="destructive"><DropdownMenuItemIcon name="log-out" />Log out</DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenuPopup>
             </DropdownMenu>
