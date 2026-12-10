@@ -1,11 +1,10 @@
 /*
- * Menu rows and container layout, shared by dropdown-menu, context-menu, select and combobox and free of any floating behavior,
+ * Menu rows and container layout, shared by select and combobox and free of any floating behavior,
  * so an inline menu can reuse them. A floating menu adds the floating.css classes beside these.
- *   menu-item        every interactive row (item, sub-trigger, checkbox and radio item)
- *   menu-sub-trigger  submenu trigger     menu-checkable  checkbox and radio item
+ *   menu-item        every interactive row (select and combobox item)     menu-checkable  checkable item
  * `--menu-item-px` (default `--surface-space-md`) is the inline padding of a row and a label; a component sets it on its popup.
  * `--menu-item-radius` (default `--surface-radius-sm`) is the corner of a row; a component sets it on its popup.
- *   menu-label, menu-separator, menu-shortcut, menu-indicator, menu-group, menu-content, menu-sub-content, menu-chevron
+ *   menu-label, menu-separator, menu-indicator, menu-group, menu-content
  */
 .menu-item {
   position: relative;
@@ -57,13 +56,6 @@
   color: var(--variant-fg-muted);
 }
 
-.menu-sub-trigger {
-  &:is([data-popup-open], [data-open]) {
-    background-color: var(--variant-bg-active);
-    color: var(--variant-fg);
-  }
-}
-
 .menu-item[data-disabled]:not([data-disabled='false']) {
   pointer-events: none;
   color: var(--variant-fg-muted);
@@ -101,17 +93,6 @@
   }
 }
 
-/* `width="anchor"`: as wide as the trigger, which Base UI publishes on the positioner. The minimum keeps a narrow trigger usable. */
-.menu-content[data-menu-width='anchor'] {
-  width: var(--anchor-width);
-  min-width: var(--surface-w-sm);
-}
-
-/* Submenu popup: the scroll container is its menu-content child. */
-.menu-sub-content {
-  overflow: hidden;
-}
-
 .menu-group {
   display: flex;
   flex-direction: column;
@@ -130,30 +111,8 @@
   }
 }
 
-.menu-shortcut {
-  margin-inline-start: auto;
-  font-size: var(--role-caption-size);
-  line-height: var(--role-caption-leading);
-  letter-spacing: var(--role-caption-tracking);
-  font-weight: var(--role-caption-weight);
-  color: var(--variant-fg-subtle);
-
-  :focus > & {
-    color: var(--variant-fg);
-  }
-}
-
-/* A glyph pushed to the end of a menu row. */
-.menu-chevron {
-  margin-inline-start: auto;
-}
-
 /* A closing menu popup clips its rows while it animates out. */
 .floating-content:has(> .menu-content)[data-closed] {
   overflow: hidden;
 }
 
-/* The context menu opens on the area, so its text is not selected by the press that opens it. */
-.menu-context-trigger {
-  user-select: none;
-}

@@ -7,6 +7,9 @@ import {
   ContextMenuContent,
   ContextMenuGroup,
   ContextMenuItem,
+  ContextMenuItemContent,
+  ContextMenuItemDescription,
+  ContextMenuItemTitle,
   ContextMenuLabel,
   ContextMenuPopup,
   ContextMenuRadioGroup,
@@ -69,18 +72,64 @@ function Area({ children, ...props }: React.ComponentProps<typeof ContextMenuTri
 }
 
 export const Demo: Story = {
-  parameters: { docs: { description: { story: 'Right click the area. A disabled item stays in the list but cannot be picked.' } } },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Right click the area. It composes icons, titles with descriptions, shortcuts, checkbox and radio groups, '
+          + 'a submenu, and a destructive item. A disabled item stays in the list but cannot be picked.',
+      },
+    },
+  },
   play: openOnRightClick,
   render: () => (
     <ContextMenu>
       <Area />
-      <ContextMenuPopup><ContextMenuContent>
-        <ContextMenuGroup>
-          <ContextMenuItem>Back</ContextMenuItem>
-          <ContextMenuItem disabled>Forward</ContextMenuItem>
-          <ContextMenuItem>Reload</ContextMenuItem>
-        </ContextMenuGroup>
-      </ContextMenuContent></ContextMenuPopup>
+      <ContextMenuPopup>
+        <ContextMenuContent width="md">
+          <ContextMenuGroup>
+            <ContextMenuItem>
+              <Icon name="arrow-left" />
+              <ContextMenuItemContent><ContextMenuItemTitle>Back</ContextMenuItemTitle></ContextMenuItemContent>
+              <ContextMenuShortcut>⌘[</ContextMenuShortcut>
+            </ContextMenuItem>
+            <ContextMenuItem disabled>
+              <Icon name="arrow-right" />
+              <ContextMenuItemContent><ContextMenuItemTitle>Forward</ContextMenuItemTitle></ContextMenuItemContent>
+              <ContextMenuShortcut>⌘]</ContextMenuShortcut>
+            </ContextMenuItem>
+            <ContextMenuItem>
+              <Icon name="refresh-cw" />
+              <ContextMenuItemContent><ContextMenuItemTitle>Reload</ContextMenuItemTitle></ContextMenuItemContent>
+              <ContextMenuShortcut>⌘R</ContextMenuShortcut>
+            </ContextMenuItem>
+          </ContextMenuGroup>
+          <ContextMenuSeparator />
+          <ContextMenuSub>
+            <ContextMenuSubTrigger>
+              <Icon name="copy" />
+              <ContextMenuItemContent>
+                <ContextMenuItemTitle>Share</ContextMenuItemTitle>
+              </ContextMenuItemContent>
+            </ContextMenuSubTrigger>
+            <ContextMenuSubContent><ContextMenuContent>
+              <ContextMenuItem><ContextMenuItemTitle>Copy link</ContextMenuItemTitle></ContextMenuItem>
+              <ContextMenuItem><ContextMenuItemTitle>Email</ContextMenuItemTitle></ContextMenuItem>
+            </ContextMenuContent></ContextMenuSubContent>
+          </ContextMenuSub>
+          <ContextMenuSeparator />
+          <ContextMenuGroup>
+            <ContextMenuCheckboxItem checkIndicatorAlign='start' defaultChecked>
+              <ContextMenuItemTitle>Show Bookmarks Bar</ContextMenuItemTitle>
+            </ContextMenuCheckboxItem>
+            <ContextMenuCheckboxItem checkIndicatorAlign='start'><ContextMenuItemTitle>Show Full URLs</ContextMenuItemTitle></ContextMenuCheckboxItem>
+          </ContextMenuGroup>
+          <ContextMenuSeparator />
+          <ContextMenuItem variant="destructive">
+            <Icon name="trash" />
+            <ContextMenuItemContent><ContextMenuItemTitle>Clear history</ContextMenuItemTitle></ContextMenuItemContent>
+          </ContextMenuItem>
+        </ContextMenuContent>
+      </ContextMenuPopup>
     </ContextMenu>
   ),
 };
@@ -181,8 +230,10 @@ export const Checkboxes: Story = {
     <ContextMenu>
       <Area />
       <ContextMenuPopup><ContextMenuContent>
-        <ContextMenuCheckboxItem defaultChecked>Show Bookmarks Bar</ContextMenuCheckboxItem>
-        <ContextMenuCheckboxItem>Show Full URLs</ContextMenuCheckboxItem>
+        <ContextMenuCheckboxItem defaultChecked>
+          <ContextMenuItemTitle>Show Bookmarks Bar</ContextMenuItemTitle>
+        </ContextMenuCheckboxItem>
+        <ContextMenuCheckboxItem><ContextMenuItemTitle>Show Full URLs</ContextMenuItemTitle></ContextMenuCheckboxItem>
       </ContextMenuContent></ContextMenuPopup>
     </ContextMenu>
   ),
@@ -198,8 +249,10 @@ export const RadioGroup: Story = {
         <ContextMenuGroup>
           <ContextMenuLabel>Theme</ContextMenuLabel>
           <ContextMenuRadioGroup defaultValue="light">
-            <ContextMenuRadioItem value="light">Light</ContextMenuRadioItem>
-            <ContextMenuRadioItem value="dark">Dark</ContextMenuRadioItem>
+            <ContextMenuRadioItem value="light">
+              <ContextMenuItemTitle>Light</ContextMenuItemTitle>
+            </ContextMenuRadioItem>
+            <ContextMenuRadioItem value="dark"><ContextMenuItemTitle>Dark</ContextMenuItemTitle></ContextMenuRadioItem>
           </ContextMenuRadioGroup>
         </ContextMenuGroup>
       </ContextMenuContent></ContextMenuPopup>
@@ -237,7 +290,9 @@ export const Rtl: Story = {
     <ContextMenu>
       <Area dir="rtl">{TRIGGER_NAME}</Area>
       <ContextMenuPopup dir="rtl"><ContextMenuContent>
-        <ContextMenuCheckboxItem defaultChecked>إظهار الإشارات المرجعية</ContextMenuCheckboxItem>
+        <ContextMenuCheckboxItem defaultChecked>
+          <ContextMenuItemTitle>إظهار الإشارات المرجعية</ContextMenuItemTitle>
+        </ContextMenuCheckboxItem>
         <ContextMenuSeparator />
         <ContextMenuItem variant="destructive">حذف</ContextMenuItem>
       </ContextMenuContent></ContextMenuPopup>

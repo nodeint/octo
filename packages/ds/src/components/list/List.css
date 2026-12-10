@@ -53,3 +53,15 @@
   box-shadow: var(--variant-shadow-focus);
   outline: var(--focus-width) solid transparent;
 }
+
+/* A row of a Base UI menu is highlighted by keyboard or pointer, which `:hover` does not cover. */
+.list-item[data-highlighted] {
+  background-color: var(--variant-bg-hover);
+  color: var(--variant-fg-hover);
+}
+
+.list-item[data-disabled]:not([data-disabled='false']) {
+  pointer-events: none;
+  background-color: var(--variant-bg-disabled);
+  color: var(--variant-fg-disabled);
+}

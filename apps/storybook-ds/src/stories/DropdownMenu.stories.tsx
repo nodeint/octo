@@ -6,6 +6,9 @@ import {
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuItemContent,
+  DropdownMenuItemDescription,
+  DropdownMenuItemTitle,
   DropdownMenuLabel,
   DropdownMenuPopup,
   DropdownMenuPortal,
@@ -19,7 +22,6 @@ import {
   DropdownMenuTrigger,
 } from '@workspace/ds/dropdown-menu';
 import { Icon } from '@workspace/ds/icon';
-import { ListItemContent, ListItemDescription, ListItemTitle } from '@workspace/ds/list';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 import { Matrix } from '../support/matrix';
@@ -210,48 +212,28 @@ export const Icons: Story = {
 export const Descriptions: Story = {
   parameters: {
     ...OPEN_POPUP,
-    docs: { description: { story: '`ListItemContent` puts a title and a description in an item, between a leading and a trailing icon.' } },
+    docs: { description: { story: '`DropdownMenuItemContent` holds a `DropdownMenuItemTitle` and a `DropdownMenuItemDescription` in an item, between a leading and a trailing icon.' } },
   },
   render: (args, { viewMode }) => (
     <DropdownMenu defaultOpen={viewMode !== 'docs'}>
       <DropdownMenuTrigger {...args} />
       <DropdownMenuPopup><DropdownMenuContent width="md">
-        <DropdownMenuItem>
+        <DropdownMenuItem size="lg">
           <Icon name="user" />
-          <ListItemContent>
-            <ListItemTitle>Profile</ListItemTitle>
-            <ListItemDescription>Your name and photo</ListItemDescription>
-          </ListItemContent>
+          <DropdownMenuItemContent>
+            <DropdownMenuItemTitle>Profile</DropdownMenuItemTitle>
+            <DropdownMenuItemDescription>Your name and photo</DropdownMenuItemDescription>
+          </DropdownMenuItemContent>
           <Icon name="chevron-right" />
         </DropdownMenuItem>
-        <DropdownMenuItem>
+        <DropdownMenuItem size="lg">
           <Icon name="settings" />
-          <ListItemContent>
-            <ListItemTitle>Settings</ListItemTitle>
-            <ListItemDescription>Notifications and privacy</ListItemDescription>
-          </ListItemContent>
+          <DropdownMenuItemContent>
+            <DropdownMenuItemTitle>Settings</DropdownMenuItemTitle>
+            <DropdownMenuItemDescription>Notifications and privacy</DropdownMenuItemDescription>
+          </DropdownMenuItemContent>
           <Icon name="chevron-right" />
         </DropdownMenuItem>
-        <DropdownMenuItem variant="destructive">
-          <Icon name="log-out" />
-          <ListItemContent><ListItemTitle>Log out</ListItemTitle></ListItemContent>
-        </DropdownMenuItem>
-      </DropdownMenuContent></DropdownMenuPopup>
-    </DropdownMenu>
-  ),
-};
-
-export const SeparatorInset: Story = {
-  parameters: { ...OPEN_POPUP, docs: { description: { story: 'A separator bleeds to the menu edges; `inset` keeps it inside the padding.' } } },
-  render: (args, { viewMode }) => (
-    <DropdownMenu defaultOpen={viewMode !== 'docs'}>
-      <DropdownMenuTrigger {...args} />
-      <DropdownMenuPopup><DropdownMenuContent>
-        <DropdownMenuItem>Profile</DropdownMenuItem>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem>Billing</DropdownMenuItem>
-        <DropdownMenuSeparator inset />
-        <DropdownMenuItem>Settings</DropdownMenuItem>
       </DropdownMenuContent></DropdownMenuPopup>
     </DropdownMenu>
   ),
@@ -265,9 +247,13 @@ export const Checkboxes: Story = {
       <DropdownMenuPopup><DropdownMenuContent>
         <DropdownMenuGroup>
           <DropdownMenuLabel>Appearance</DropdownMenuLabel>
-          <DropdownMenuCheckboxItem defaultChecked>Status Bar</DropdownMenuCheckboxItem>
-          <DropdownMenuCheckboxItem disabled>Activity Bar</DropdownMenuCheckboxItem>
-          <DropdownMenuCheckboxItem>Panel</DropdownMenuCheckboxItem>
+          <DropdownMenuCheckboxItem defaultChecked>
+            <DropdownMenuItemTitle>Status Bar</DropdownMenuItemTitle>
+          </DropdownMenuCheckboxItem>
+          <DropdownMenuCheckboxItem disabled>
+            <DropdownMenuItemTitle>Activity Bar</DropdownMenuItemTitle>
+          </DropdownMenuCheckboxItem>
+          <DropdownMenuCheckboxItem><DropdownMenuItemTitle>Panel</DropdownMenuItemTitle></DropdownMenuCheckboxItem>
         </DropdownMenuGroup>
       </DropdownMenuContent></DropdownMenuPopup>
     </DropdownMenu>
@@ -283,9 +269,15 @@ export const RadioGroup: Story = {
         <DropdownMenuGroup>
           <DropdownMenuLabel>Panel Position</DropdownMenuLabel>
           <DropdownMenuRadioGroup defaultValue="bottom">
-            <DropdownMenuRadioItem value="top">Top</DropdownMenuRadioItem>
-            <DropdownMenuRadioItem value="bottom">Bottom</DropdownMenuRadioItem>
-            <DropdownMenuRadioItem value="right">Right</DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="top">
+              <DropdownMenuItemTitle>Top</DropdownMenuItemTitle>
+            </DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="bottom">
+              <DropdownMenuItemTitle>Bottom</DropdownMenuItemTitle>
+            </DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="right">
+              <DropdownMenuItemTitle>Right</DropdownMenuItemTitle>
+            </DropdownMenuRadioItem>
           </DropdownMenuRadioGroup>
         </DropdownMenuGroup>
       </DropdownMenuContent></DropdownMenuPopup>
@@ -338,8 +330,10 @@ export const Rtl: Story = {
       <DropdownMenuPopup align="end" dir="rtl"><DropdownMenuContent>
         <DropdownMenuGroup>
           <DropdownMenuLabel>عرض</DropdownMenuLabel>
-          <DropdownMenuCheckboxItem defaultChecked>شريط الحالة</DropdownMenuCheckboxItem>
-          <DropdownMenuCheckboxItem>اللوحة</DropdownMenuCheckboxItem>
+          <DropdownMenuCheckboxItem defaultChecked>
+            <DropdownMenuItemTitle>شريط الحالة</DropdownMenuItemTitle>
+          </DropdownMenuCheckboxItem>
+          <DropdownMenuCheckboxItem><DropdownMenuItemTitle>اللوحة</DropdownMenuItemTitle></DropdownMenuCheckboxItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem variant="destructive">تسجيل الخروج</DropdownMenuItem>

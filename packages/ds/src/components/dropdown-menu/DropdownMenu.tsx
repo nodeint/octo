@@ -4,12 +4,24 @@ import { Menu as MenuPrimitive } from '@base-ui/react/menu';
 import * as React from 'react';
 
 import { type ApprovedActionPaint, withDefaultVariant } from '../../lib/action';
-import { menuItemPaint,type MenuItemVariant } from '../../lib/menu-item';
+import type { MenuItemVariant } from '../../lib/menu-item';
 import { cn } from '../../lib/utils';
-import { Action } from '../action/Action';
-import { Box, type BoxSize } from '../box/Box';
+import { Action, type ActionAddonAlign, type ActionAddonProps, type ActionSize } from '../action/Action';
+import type { BoxSize } from '../box/Box';
 import type { ButtonShape, ButtonSize } from '../button/Button';
 import { Icon } from '../icon/Icon';
+import {
+  ListGroup,
+  ListGroupHeader,
+  ListGroupLabel,
+  ListItemAddon,
+  ListItemButton,
+  ListItemContent,
+  ListItemDescription,
+  ListItemTitle,
+} from '../list/List';
+import { Separator } from '../separator/Separator';
+import { Stack } from '../stack/Stack';
 
 function DropdownMenu({ ...props }: MenuPrimitive.Root.Props): React.JSX.Element {
   return <MenuPrimitive.Root data-slot="dropdown-menu" {...props} />;
@@ -67,19 +79,23 @@ type DropdownMenuContentProps = React.ComponentProps<'div'> & {
 }
 
 /** The column of items, painted as an elevated base surface. Put it inside a `DropdownMenuPopup`, around the items. */
-function DropdownMenuContent({ className, width = 'sm', ...props }: DropdownMenuContentProps): React.JSX.Element {
+function DropdownMenuContent({ width = 'sm', style, ...props }: DropdownMenuContentProps): React.JSX.Element {
   return (
-    <Box
+    <Stack
       data-slot="dropdown-menu-content"
       tone="base"
       emphasis="surface-elevate"
       width={width === 'anchor' ? undefined : width}
-      data-menu-width={width === 'anchor' ? 'anchor' : undefined}
       p="sm"
       radius="md"
       shadow="floating"
       bordered={true}
-      className={cn(' menu-content', className)}
+      overflowY="auto"
+      style={{
+        maxHeight: 'min(var(--surface-h-lg), var(--available-height))',
+        ...(width === 'anchor' ? { width: 'var(--anchor-width)', minWidth: 'var(--surface-w-sm)' } : undefined),
+        ...style,
+      }}
       {...props}
     />
   );
@@ -121,75 +137,65 @@ function DropdownMenuPopup({
   );
 }
 
-function DropdownMenuGroup({ className, ...props }: MenuPrimitive.Group.Props): React.JSX.Element {
+function DropdownMenuGroup(props: MenuPrimitive.Group.Props): React.JSX.Element {
+  return <MenuPrimitive.Group data-slot="dropdown-menu-group" render={<ListGroup />} {...props} />;
+}
+
+/** The title of a group, in a `ListGroupHeader`. */
+function DropdownMenuLabel({ children, ...props }: MenuPrimitive.GroupLabel.Props): React.JSX.Element {
   return (
-    <MenuPrimitive.Group
-      data-slot="dropdown-menu-group"
-      className={cn('menu-group', className)}
-      {...props}
-    />
+    <MenuPrimitive.GroupLabel data-slot="dropdown-menu-label" render={<ListGroupHeader />} {...props}>
+      <ListGroupLabel>{children}</ListGroupLabel>
+    </MenuPrimitive.GroupLabel>
   );
 }
 
-function DropdownMenuLabel({
-  className,
-  inset,
-  ...props
-}: MenuPrimitive.GroupLabel.Props & {
-  inset?: boolean
-}): React.JSX.Element {
-  return (
-    <MenuPrimitive.GroupLabel
-      data-slot="dropdown-menu-label"
-      data-inset={inset}
-      className={cn('menu-label', className)}
-      {...props}
-    />
-  );
-}
-
-/** A row that runs an action. `destructive` marks one that removes something. */
-function DropdownMenuItem({
-  className,
-  inset,
-  variant = 'ghost',
-  ...props
-}: MenuPrimitive.Item.Props & {
-  inset?: boolean
+type DropdownMenuItemOwnProps = {
+  /** `destructive` marks an action that removes something. Default `ghost`. */
   variant?: MenuItemVariant
-}): React.JSX.Element {
+  size?: ActionSize
+}
+
+type DropdownMenuCheckableItemOwnProps = DropdownMenuItemOwnProps & {
+  /** The end of the row the check indicator sits at. Default `end`. */
+  checkIndicatorAlign?: ActionAddonAlign
+}
+
+/** A row that runs an action: a `ListItemButton`. Compose its parts with the `DropdownMenuItem*` aliases. */
+function DropdownMenuItem({
+  variant = 'ghost',
+  size,
+  ...props
+}: MenuPrimitive.Item.Props & DropdownMenuItemOwnProps): React.JSX.Element {
   return (
     <MenuPrimitive.Item
       data-slot="dropdown-menu-item"
-      data-inset={inset}
-      data-paint={menuItemPaint(variant)}
-      className={cn('menu-item', className)}
+      nativeButton
+      render={<ListItemButton variant={variant} size={size} />}
       {...props}
     />
   );
 }
 
-function DropdownMenuSub({ ...props }: MenuPrimitive.SubmenuRoot.Props): React.JSX.Element {
+function DropdownMenuSub(props: MenuPrimitive.SubmenuRoot.Props): React.JSX.Element {
   return <MenuPrimitive.SubmenuRoot data-slot="dropdown-menu-sub" {...props} />;
 }
 
 function DropdownMenuSubTrigger({
-  className,
-  inset,
   children,
+  variant = 'ghost',
+  size,
   ...props
-}: MenuPrimitive.SubmenuTrigger.Props & {
-  inset?: boolean
-}): React.JSX.Element {
+}: MenuPrimitive.SubmenuTrigger.Props & DropdownMenuItemOwnProps): React.JSX.Element {
   return (
     <MenuPrimitive.SubmenuTrigger
       data-slot="dropdown-menu-sub-trigger"
-      data-inset={inset}
-      className={cn('menu-item menu-sub-trigger', className)}
+      nativeButton
+      render={<ListItemButton variant={variant} size={size} />}
       {...props}
     >
       {children}
-      <Icon name="chevron-right" className="menu-chevron" />
+      <ListItemAddon align="end"><Icon name="chevron-right" /></ListItemAddon>
     </MenuPrimitive.SubmenuTrigger>
   );
 }
@@ -205,7 +211,7 @@ function DropdownMenuSubContent({
   return (
     <DropdownMenuPopup
       data-slot="dropdown-menu-sub-content"
-      className={cn('menu-sub-content', className)}
+      className={className}
       align={align}
       alignOffset={alignOffset}
       side={side}
@@ -216,106 +222,68 @@ function DropdownMenuSubContent({
 }
 
 function DropdownMenuCheckboxItem({
-  className,
   children,
-  checked,
-  inset,
+  variant = 'ghost',
+  size,
+  checkIndicatorAlign = 'end',
   ...props
-}: MenuPrimitive.CheckboxItem.Props & {
-  inset?: boolean
-}): React.JSX.Element {
+}: MenuPrimitive.CheckboxItem.Props & DropdownMenuCheckableItemOwnProps): React.JSX.Element {
   return (
     <MenuPrimitive.CheckboxItem
       data-slot="dropdown-menu-checkbox-item"
-      data-inset={inset}
-      className={cn('menu-item menu-checkable', className)}
-      checked={checked}
+      nativeButton
+      render={<ListItemButton variant={variant} size={size} />}
       {...props}
     >
-      <span
-        className="menu-indicator"
-        data-slot="dropdown-menu-checkbox-item-indicator"
-      >
-        <MenuPrimitive.CheckboxItemIndicator>
-          <Icon name="check" />
-        </MenuPrimitive.CheckboxItemIndicator>
-      </span>
-      {children}
+      <ListItemContent>{children}</ListItemContent>
+      <ListItemAddon align={checkIndicatorAlign} data-slot="dropdown-menu-checkbox-item-indicator">
+        <MenuPrimitive.CheckboxItemIndicator><Icon name="check" /></MenuPrimitive.CheckboxItemIndicator>
+      </ListItemAddon>
     </MenuPrimitive.CheckboxItem>
   );
 }
 
-function DropdownMenuRadioGroup({
-  className,
-  ...props
-}: MenuPrimitive.RadioGroup.Props): React.JSX.Element {
-  return (
-    <MenuPrimitive.RadioGroup
-      data-slot="dropdown-menu-radio-group"
-      className={cn('menu-group', className)}
-      {...props}
-    />
-  );
+function DropdownMenuRadioGroup(props: MenuPrimitive.RadioGroup.Props): React.JSX.Element {
+  return <MenuPrimitive.RadioGroup data-slot="dropdown-menu-radio-group" render={<ListGroup />} {...props} />;
 }
 
 function DropdownMenuRadioItem({
-  className,
   children,
-  inset,
+  variant = 'ghost',
+  size,
+  checkIndicatorAlign = 'end',
   ...props
-}: MenuPrimitive.RadioItem.Props & {
-  inset?: boolean
-}): React.JSX.Element {
+}: MenuPrimitive.RadioItem.Props & DropdownMenuCheckableItemOwnProps): React.JSX.Element {
   return (
     <MenuPrimitive.RadioItem
       data-slot="dropdown-menu-radio-item"
-      data-inset={inset}
-      className={cn('menu-item menu-checkable', className)}
+      nativeButton
+      render={<ListItemButton variant={variant} size={size} />}
       {...props}
     >
-      <span
-        className="menu-indicator"
-        data-slot="dropdown-menu-radio-item-indicator"
-      >
-        <MenuPrimitive.RadioItemIndicator>
-          <Icon name="check" />
-        </MenuPrimitive.RadioItemIndicator>
-      </span>
-      {children}
+      <ListItemContent>{children}</ListItemContent>
+      <ListItemAddon align={checkIndicatorAlign} data-slot="dropdown-menu-radio-item-indicator">
+        <MenuPrimitive.RadioItemIndicator><Icon name="check" /></MenuPrimitive.RadioItemIndicator>
+      </ListItemAddon>
     </MenuPrimitive.RadioItem>
   );
 }
 
-function DropdownMenuSeparator({
-  className,
-  inset,
-  ...props
-}: MenuPrimitive.Separator.Props & {
-  /** Keeps the line inside the menu padding instead of bleeding to the edges. */
-  inset?: boolean
-}): React.JSX.Element {
-  return (
-    <MenuPrimitive.Separator
-      data-slot="dropdown-menu-separator"
-      data-inset={inset}
-      className={cn('menu-separator', className)}
-      {...props}
-    />
-  );
+/** A line between rows. It bleeds to the menu edges. */
+function DropdownMenuSeparator(props: MenuPrimitive.Separator.Props): React.JSX.Element {
+  return <MenuPrimitive.Separator data-slot="dropdown-menu-separator" render={<Separator />} {...props} />;
 }
 
-function DropdownMenuShortcut({
-  className,
-  ...props
-}: React.ComponentProps<'span'>): React.JSX.Element {
-  return (
-    <span
-      data-slot="dropdown-menu-shortcut"
-      className={cn('menu-shortcut', className)}
-      {...props}
-    />
-  );
+/** A key hint at the end of a row. */
+function DropdownMenuShortcut({ style, ...props }: ActionAddonProps): React.JSX.Element {
+  return <ListItemAddon align="end" data-slot="dropdown-menu-shortcut" style={{ marginInlineStart: 'auto', ...style }} {...props} />;
 }
+
+/** `ListItemAddon`, `ListItemContent`, `ListItemTitle` and `ListItemDescription`, so an item composes a rich layout. */
+const DropdownMenuItemAddon = ListItemAddon;
+const DropdownMenuItemContent = ListItemContent;
+const DropdownMenuItemTitle = ListItemTitle;
+const DropdownMenuItemDescription = ListItemDescription;
 
 export {
   DropdownMenu,
@@ -323,6 +291,10 @@ export {
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuItemAddon,
+  DropdownMenuItemContent,
+  DropdownMenuItemDescription,
+  DropdownMenuItemTitle,
   DropdownMenuLabel,
   DropdownMenuPopup,
   DropdownMenuPortal,

@@ -30,7 +30,7 @@ function ListGroupHeaderActions(props: ActionAddonProps): React.JSX.Element {
 
 /** The title of a `ListGroup`. Give it an `id` and point the group's `aria-labelledby` at it. */
 function ListGroupLabel(props: TextProps): React.JSX.Element {
-  return <Text variant="body" emphasis="subtle" data-slot="list-group-label" {...props} />;
+  return <Text variant="label-sm" emphasis="subtle" data-slot="list-group-label" {...props} />;
 }
 
 type ListItemVariant = MenuItemVariant;

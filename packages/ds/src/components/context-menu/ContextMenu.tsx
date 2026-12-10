@@ -3,10 +3,24 @@
 import { ContextMenu as ContextMenuPrimitive } from '@base-ui/react/context-menu';
 import * as React from 'react';
 
-import { menuItemPaint,type MenuItemVariant } from '../../lib/menu-item';
+import type { MenuItemVariant } from '../../lib/menu-item';
 import { cn } from '../../lib/utils';
-import { Box, type BoxSize } from '../box/Box';
+import type { ActionAddonAlign, ActionAddonProps, ActionSize } from '../action/Action';
+import type { BoxSize } from '../box/Box';
 import { Icon } from '../icon/Icon';
+import {
+  ListGroup,
+  ListGroupHeader,
+  ListGroupLabel,
+  ListItemAddon,
+  ListItemButton,
+  ListItemContent,
+  ListItemDescription,
+  ListItemTitle,
+} from '../list/List';
+import { Separator } from '../separator/Separator';
+import { Stack } from '../stack/Stack';
+import { Kbd } from '../kbd/Kbd';
 
 function ContextMenu({ ...props }: ContextMenuPrimitive.Root.Props): React.JSX.Element {
   return <ContextMenuPrimitive.Root data-slot="context-menu" {...props} />;
@@ -19,27 +33,27 @@ function ContextMenuPortal({ ...props }: ContextMenuPrimitive.Portal.Props): Rea
 }
 
 function ContextMenuTrigger({
-  className,
+  style,
   ...props
 }: ContextMenuPrimitive.Trigger.Props): React.JSX.Element {
   return (
     <ContextMenuPrimitive.Trigger
       data-slot="context-menu-trigger"
-      className={cn('menu-context-trigger', className)}
+      style={{ userSelect: 'none', ...style }}
       {...props}
     />
   );
 }
 
 type ContextMenuContentProps = React.ComponentProps<'div'> & {
-  /** A step of the box size scale. Omitted, the menu is as wide as its items. */
+  /** A step of the box size scale. Default `sm`. */
   width?: BoxSize
 }
 
 /** The column of items, painted as an elevated base surface. Put it inside a `ContextMenuPopup`, around the items. */
-function ContextMenuContent({ className, width = 'sm', ...props }: ContextMenuContentProps): React.JSX.Element {
+function ContextMenuContent({ width = 'sm', style, ...props }: ContextMenuContentProps): React.JSX.Element {
   return (
-    <Box
+    <Stack
       data-slot="context-menu-content"
       tone="base"
       emphasis="surface-elevate"
@@ -48,7 +62,7 @@ function ContextMenuContent({ className, width = 'sm', ...props }: ContextMenuCo
       radius="md"
       shadow="floating"
       bordered={true}
-      className={cn('menu-content', className)}
+      overflowY="auto"
       {...props}
     />
   );
@@ -92,80 +106,65 @@ function ContextMenuPopup({
   );
 }
 
-function ContextMenuGroup({
-  className,
-  ...props
-}: ContextMenuPrimitive.Group.Props): React.JSX.Element {
+function ContextMenuGroup(props: ContextMenuPrimitive.Group.Props): React.JSX.Element {
+  return <ContextMenuPrimitive.Group data-slot="context-menu-group" render={<ListGroup />} {...props} />;
+}
+
+/** The title of a group, in a `ListGroupHeader`. */
+function ContextMenuLabel({ children, ...props }: ContextMenuPrimitive.GroupLabel.Props): React.JSX.Element {
   return (
-    <ContextMenuPrimitive.Group
-      data-slot="context-menu-group"
-      className={cn('menu-group', className)}
-      {...props}
-    />
+    <ContextMenuPrimitive.GroupLabel data-slot="context-menu-label" render={<ListGroupHeader />} {...props}>
+      <ListGroupLabel>{children}</ListGroupLabel>
+    </ContextMenuPrimitive.GroupLabel>
   );
 }
 
-function ContextMenuLabel({
-  className,
-  inset,
-  ...props
-}: ContextMenuPrimitive.GroupLabel.Props & {
-  inset?: boolean
-}): React.JSX.Element {
-  return (
-    <ContextMenuPrimitive.GroupLabel
-      data-slot="context-menu-label"
-      data-inset={inset}
-      className={cn('menu-label', className)}
-      {...props}
-    />
-  );
-}
-
-/** A row that runs an action. `destructive` marks one that removes something. */
-function ContextMenuItem({
-  className,
-  inset,
-  variant = 'ghost',
-  ...props
-}: ContextMenuPrimitive.Item.Props & {
-  inset?: boolean
+type ContextMenuItemOwnProps = {
+  /** `destructive` marks an action that removes something. Default `ghost`. */
   variant?: MenuItemVariant
-}): React.JSX.Element {
+  size?: ActionSize
+}
+
+type ContextMenuCheckableItemOwnProps = ContextMenuItemOwnProps & {
+  /** The end of the row the check indicator sits at. Default `end`. */
+  checkIndicatorAlign?: ActionAddonAlign
+}
+
+/** A row that runs an action: a `ListItemButton`. Compose its parts with the `ContextMenuItem*` aliases. */
+function ContextMenuItem({
+  variant = 'ghost',
+  size,
+  ...props
+}: ContextMenuPrimitive.Item.Props & ContextMenuItemOwnProps): React.JSX.Element {
   return (
     <ContextMenuPrimitive.Item
       data-slot="context-menu-item"
-      data-inset={inset}
-      data-paint={menuItemPaint(variant)}
-      className={cn('menu-item', className)}
+      nativeButton
+      render={<ListItemButton variant={variant} size={size} />}
       {...props}
     />
   );
 }
 
-function ContextMenuSub({ ...props }: ContextMenuPrimitive.SubmenuRoot.Props): React.JSX.Element {
-  return (
-    <ContextMenuPrimitive.SubmenuRoot data-slot="context-menu-sub" {...props} />
-  );
+function ContextMenuSub(props: ContextMenuPrimitive.SubmenuRoot.Props): React.JSX.Element {
+  return <ContextMenuPrimitive.SubmenuRoot data-slot="context-menu-sub" {...props} />;
 }
 
 function ContextMenuSubTrigger({
-  className,
-  inset,
   children,
+  variant = 'ghost',
+  size,
   ...props
-}: ContextMenuPrimitive.SubmenuTrigger.Props & {
-  inset?: boolean
-}): React.JSX.Element {
+}: ContextMenuPrimitive.SubmenuTrigger.Props & ContextMenuItemOwnProps): React.JSX.Element {
   return (
     <ContextMenuPrimitive.SubmenuTrigger
       data-slot="context-menu-sub-trigger"
-      data-inset={inset}
-      className={cn('menu-item menu-sub-trigger', className)}
+      nativeButton
+      render={<ListItemButton variant={variant} size={size} />}
       {...props}
     >
       {children}
-      <Icon name="chevron-right" className="menu-chevron" />
+      <ListItemAddon align="end"><Icon name="chevron-right" /></ListItemAddon>
     </ContextMenuPrimitive.SubmenuTrigger>
   );
 }
@@ -177,7 +176,7 @@ function ContextMenuSubContent({
   return (
     <ContextMenuPopup
       data-slot="context-menu-sub-content"
-      className={cn('menu-sub-content', className)}
+      className={className}
       side="right"
       {...props}
     />
@@ -185,100 +184,72 @@ function ContextMenuSubContent({
 }
 
 function ContextMenuCheckboxItem({
-  className,
   children,
-  checked,
-  inset,
+  variant = 'ghost',
+  size,
+  checkIndicatorAlign = 'end',
   ...props
-}: ContextMenuPrimitive.CheckboxItem.Props & {
-  inset?: boolean
-}): React.JSX.Element {
+}: ContextMenuPrimitive.CheckboxItem.Props & ContextMenuCheckableItemOwnProps): React.JSX.Element {
   return (
     <ContextMenuPrimitive.CheckboxItem
       data-slot="context-menu-checkbox-item"
-      data-inset={inset}
-      className={cn('menu-item menu-checkable', className)}
-      checked={checked}
+      nativeButton
+      render={<ListItemButton variant={variant} size={size} />}
       {...props}
     >
-      <span className="menu-indicator">
-        <ContextMenuPrimitive.CheckboxItemIndicator>
-          <Icon name="check" />
-        </ContextMenuPrimitive.CheckboxItemIndicator>
-      </span>
-      {children}
+      <ListItemContent>{children}</ListItemContent>
+      <ListItemAddon align={checkIndicatorAlign} data-slot="context-menu-checkbox-item-indicator">
+        <ContextMenuPrimitive.CheckboxItemIndicator><Icon name="check" /></ContextMenuPrimitive.CheckboxItemIndicator>
+      </ListItemAddon>
     </ContextMenuPrimitive.CheckboxItem>
   );
 }
 
-function ContextMenuRadioGroup({
-  className,
-  ...props
-}: ContextMenuPrimitive.RadioGroup.Props): React.JSX.Element {
-  return (
-    <ContextMenuPrimitive.RadioGroup
-      data-slot="context-menu-radio-group"
-      className={cn('menu-group', className)}
-      {...props}
-    />
-  );
+function ContextMenuRadioGroup(props: ContextMenuPrimitive.RadioGroup.Props): React.JSX.Element {
+  return <ContextMenuPrimitive.RadioGroup data-slot="context-menu-radio-group" render={<ListGroup />} {...props} />;
 }
 
 function ContextMenuRadioItem({
-  className,
   children,
-  inset,
+  variant = 'ghost',
+  size,
+  checkIndicatorAlign = 'end',
   ...props
-}: ContextMenuPrimitive.RadioItem.Props & {
-  inset?: boolean
-}): React.JSX.Element {
+}: ContextMenuPrimitive.RadioItem.Props & ContextMenuCheckableItemOwnProps): React.JSX.Element {
   return (
     <ContextMenuPrimitive.RadioItem
       data-slot="context-menu-radio-item"
-      data-inset={inset}
-      className={cn('menu-item menu-checkable', className)}
+      nativeButton
+      render={<ListItemButton variant={variant} size={size} />}
       {...props}
     >
-      <span className="menu-indicator">
-        <ContextMenuPrimitive.RadioItemIndicator>
-          <Icon name="check" />
-        </ContextMenuPrimitive.RadioItemIndicator>
-      </span>
-      {children}
+      <ListItemContent>{children}</ListItemContent>
+      <ListItemAddon align={checkIndicatorAlign} data-slot="context-menu-radio-item-indicator">
+        <ContextMenuPrimitive.RadioItemIndicator><Icon name="check" /></ContextMenuPrimitive.RadioItemIndicator>
+      </ListItemAddon>
     </ContextMenuPrimitive.RadioItem>
   );
 }
 
-function ContextMenuSeparator({
-  className,
-  inset,
-  ...props
-}: ContextMenuPrimitive.Separator.Props & {
-  /** Keeps the line inside the menu padding instead of bleeding to the edges. */
-  inset?: boolean
-}): React.JSX.Element {
+/** A line between rows. It bleeds to the menu edges. */
+function ContextMenuSeparator(props: ContextMenuPrimitive.Separator.Props): React.JSX.Element {
+  return <ContextMenuPrimitive.Separator data-slot="context-menu-separator" render={<Separator />} {...props} />;
+}
+
+/** A key hint at the end of a row. */
+function ContextMenuShortcut({ children, ...props }: ActionAddonProps): React.JSX.Element {
   return (
-    <ContextMenuPrimitive.Separator
-      data-slot="context-menu-separator"
-      data-inset={inset}
-      className={cn('menu-separator', className)}
-      {...props}
-    />
+    <ListItemAddon align="end" data-slot="context-menu-shortcut" {...props}>
+      <Kbd>{children}</Kbd>
+    </ListItemAddon>
   );
 }
 
-function ContextMenuShortcut({
-  className,
-  ...props
-}: React.ComponentProps<'span'>): React.JSX.Element {
-  return (
-    <span
-      data-slot="context-menu-shortcut"
-      className={cn('menu-shortcut', className)}
-      {...props}
-    />
-  );
-}
+/** `ListItemAddon`, `ListItemContent`, `ListItemTitle` and `ListItemDescription`, so an item composes a rich layout. */
+const ContextMenuItemAddon = ListItemAddon;
+const ContextMenuItemContent = ListItemContent;
+const ContextMenuItemTitle = ListItemTitle;
+const ContextMenuItemDescription = ListItemDescription;
 
 export {
   ContextMenu,
@@ -286,6 +257,10 @@ export {
   ContextMenuContent,
   ContextMenuGroup,
   ContextMenuItem,
+  ContextMenuItemAddon,
+  ContextMenuItemContent,
+  ContextMenuItemDescription,
+  ContextMenuItemTitle,
   ContextMenuLabel,
   ContextMenuPopup,
   ContextMenuPortal,
