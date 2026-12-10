@@ -6,7 +6,7 @@ import { withDefaultVariant } from '../../lib/action';
 import { type OmitFromUnion } from '../../lib/paint';
 import { clampWidth, type SidebarSide, widthAfterDrag, widthAfterKey } from '../../lib/sidebar-width';
 import { cn } from '../../lib/utils';
-import type { ActionSize } from '../action/Action';
+import { ActionBox, type ActionBoxProps, type ActionSize } from '../action/Action';
 import { Box, type BoxProps } from '../box/Box';
 import { Button } from '../button/Button';
 import type { CollapsibleIconProps } from '../collapsible/Collapsible';
@@ -303,8 +303,8 @@ function SidebarFooter({
 }
 
 /** The row above a group's rows. It folds away while the sidebar shows only icons. Put a `SidebarGroupLabel` in it. */
-function SidebarGroupHeader({ className, ...props }: BoxProps): React.JSX.Element {
-  return <Box px="sm" className={cn('sidebar-fold sidebar-group-header', className)} {...props} />;
+function SidebarGroupHeader({ className, ...props }: ActionBoxProps): React.JSX.Element {
+  return <ActionBox ps="md" className={cn('sidebar-fold sidebar-group-header', className)} {...props} />;
 }
 
 /** The title of a `SidebarGroup`. Give it an `id` and point the group's `aria-labelledby` at it. */

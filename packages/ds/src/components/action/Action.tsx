@@ -1,7 +1,7 @@
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 
-import { type ActionPaint, resolveActionPaint } from '../../lib/action';
+import { type ActionPaint, resolveActionPaint, withDefaultVariant } from '../../lib/action';
 import { toBoxState } from '../../lib/box-state';
 import { paintName } from '../../lib/paint';
 import { cn } from '../../lib/utils';
@@ -32,7 +32,7 @@ type ActionRadius = BoxRadius | 'adaptive';
 /** When the label of a `text` shape is underlined. */
 type ActionUnderline = 'none' | 'hover' | 'always';
 
-type ActionBaseProps<Element extends React.ElementType = 'div'> = useRender.ComponentProps<Element>
+type ActionBoxBaseProps<Element extends React.ElementType = 'div'> = useRender.ComponentProps<Element>
   & ActionPaint
   & Omit<BoxStyleProps, 'radius'>
   & BoxPaddingProps<ActionPadding>
@@ -59,7 +59,10 @@ type ActionBaseProps<Element extends React.ElementType = 'div'> = useRender.Comp
  * `Element` is the tag the action renders (`div` by default). It types the native props of that tag, so
  * `<Action<'a'> render={<a />} href="/">` accepts `href`. `render` still swaps the element at run time.
  */
-type ActionProps<Element extends React.ElementType = 'div'> = ActionBaseProps<Element>;
+type ActionBoxProps<Element extends React.ElementType = 'div'> = ActionBoxBaseProps<Element>;
+
+/** An `Action` takes the props of an `ActionBox`: it differs by behavior, not by input. */
+type ActionProps<Element extends React.ElementType = 'div'> = ActionBoxProps<Element>;
 
 /** The paint name and the border edge an action draws. Without `variant`, `tone` and `emphasis` it is `default`. */
 function resolveActionBoxPaint(
@@ -71,6 +74,7 @@ function resolveActionBoxPaint(
 }
 
 type ActionOwn = {
+  interactive: boolean
   className: string | undefined
   paint: string
   edge: BoxBordered | undefined
@@ -99,8 +103,8 @@ function mergeActionProps(own: ActionOwn, props: React.ComponentProps<'div'>): R
   return {
     ...mergeProps<'div'>(
       {
-        'className': cn('box', 'action', own.className),
-        'data-slot': 'action',
+        'className': cn('box', 'action', own.interactive && 'action-interactive', own.className),
+        'data-slot': own.interactive ? 'action' : 'action-box',
         'data-box-scale': 'action',
       } as React.ComponentProps<'div'>,
       props
@@ -109,16 +113,9 @@ function mergeActionProps(own: ActionOwn, props: React.ComponentProps<'div'>): R
   };
 }
 
-/**
- * A `div` that a person can press, laid out like a `Box` but sized from the control and action scales:
- * padding reads `--action-inset-*`, gap `--control-gap-*`, height `--control-height-*`, radius and border width
- * `--action-*`. It takes the `action` recipe, so it has the hover, pressed, focus and disabled paint of a button.
- *
- * Accessibility contract: a `div` is neither focusable nor announced as pressable. The caller gives it
- * `role`, `tabIndex` and the key handlers, or swaps the element with `render` (`<Action render={<a href />} />`).
- * Disable it with `aria-disabled`.
- */
-function ActionRoot({
+/** The props, the paint and the layout that `Action` and `ActionBox` share; `interactive` is the only difference. */
+function renderAction({
+  interactive,
   variant, tone, emphasis, size, shape, justify, underline, bleed, width, height,
   radius, radiusTop, radiusBottom, radiusStart, radiusEnd,
   radiusTopStart, radiusTopEnd, radiusBottomStart, radiusBottomEnd,
@@ -126,11 +123,11 @@ function ActionRoot({
   p, px, py, pt, pb, ps, pe, bordered, borderWidth, borderType,
   className, render,
   ...props
-}: ActionProps): React.JSX.Element {
+}: ActionProps & { interactive: boolean }): React.JSX.Element {
   const { paint, edge } = resolveActionBoxPaint({ variant, tone, emphasis }, bordered);
   return useRender({
     defaultTagName: 'div',
-    props: mergeActionProps({ className, paint, edge, size, shape, justify, underline, radius }, props),
+    props: mergeActionProps({ interactive, className, paint, edge, size, shape, justify, underline, radius }, props),
     state: toBoxState({
       paint,
       edge,
@@ -169,11 +166,36 @@ function ActionRoot({
 }
 
 /**
- * `Action` types its props from the tag it renders. The implementation cannot narrow that,
+ * `Action` and `ActionBox` type their props from the tag they render. The implementation cannot narrow that,
  * so the signature is declared here.
  */
 type ActionComponent = <Element extends React.ElementType = 'div'>(props: ActionProps<Element>) => React.JSX.Element;
 
+type ActionBoxComponent = <Element extends React.ElementType = 'div'>(props: ActionBoxProps<Element>) => React.JSX.Element;
+
+/**
+ * A `div` laid out like a `Box` but sized from the control and action scales: padding reads `--action-inset-*`,
+ * gap `--control-gap-*`, height `--control-height-*`, radius and border width `--action-*`. It paints like an
+ * `Action` but is not pressable: no pointer, touch target, hover, pressed, focus or disabled paint. Use it for a
+ * label, a chip or a status that must match the controls beside it. Without `variant` or `tone` it is `ghost`.
+ */
+function ActionBoxRoot(props: ActionBoxProps): React.JSX.Element {
+  return renderAction({ ...withDefaultVariant(props, 'ghost'), interactive: false });
+}
+
+/**
+ * An `ActionBox` that a person can press. It takes the `action-interactive` recipe, so it has the pointer, the
+ * touch target and the hover, pressed, focus and disabled paint of a button.
+ *
+ * Accessibility contract: a `div` is neither focusable nor announced as pressable. The caller gives it
+ * `role`, `tabIndex` and the key handlers, or swaps the element with `render` (`<Action render={<a href />} />`).
+ * Disable it with `aria-disabled`.
+ */
+function ActionRoot(props: ActionProps): React.JSX.Element {
+  return renderAction({ ...props, interactive: true });
+}
+
+const ActionBox = ActionBoxRoot as ActionBoxComponent;
 const Action = ActionRoot as ActionComponent;
 
 /** The side of the action an addon sits on. */
@@ -209,10 +231,11 @@ function ActionAddon({ position, className, render, ...props }: ActionAddonProps
   });
 }
 
-export { Action, ActionAddon };
+export { Action, ActionAddon, ActionBox };
 export type {
   ActionAddonPosition,
   ActionAddonProps,
+  ActionBoxProps,
   ActionGap,
   ActionHeight,
   ActionPadding,

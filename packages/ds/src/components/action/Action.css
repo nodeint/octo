@@ -1,5 +1,5 @@
 /*
- * Action: the behavior shared by the action controls (Action, button, toggle). Each adds `action` beside
+ * Action: the layout and paint shared by the action controls (Action, ActionBox, button, toggle); `.action-interactive` adds what makes one pressable. Each adds `action` beside
  * its own class, so no selector here names a specific control. The border, the default-shape
  * row size (height, inline padding, gap; the `text` shape has none of them) and the label font live here: the font reads
  * --action-font-* from the size set, and falls back to --role-action-*. Group-only hooks stay in Button.css and Toggle.css.
@@ -29,7 +29,6 @@
   line-height: var(--action-leading);
   letter-spacing: var(--action-tracking);
   font-weight: var(--action-font-weight);
-  cursor: pointer;
   gap: var(--group-action-gap, var(--action-gap, var(--control-gap-md)));
   height: var(--group-action-height, var(--action-height));
 
@@ -115,53 +114,61 @@
     position: relative;
   }
 
-  &::after {
-    content: '';
-    position: absolute;
-    inset-inline: 0;
-    top: 50%;
-    height: 100%;
-    min-height: var(--control-target-min);
-    transform: translateY(-50%);
-  }
+  /*
+   * Interactive: what makes an Action pressable (the pointer, the touch target and the hover, pressed, focus and disabled
+   * paint). An ActionBox has the layout and paint above without it. :where() keeps the specificity of `.action`.
+   */
+  &:where(.action-interactive) {
+    cursor: pointer;
 
-  &:active:not([aria-haspopup]) {
-    transform: translateY(1px);
-  }
+    &::after {
+      content: '';
+      position: absolute;
+      inset-inline: 0;
+      top: 50%;
+      height: 100%;
+      min-height: var(--control-target-min);
+      transform: translateY(-50%);
+    }
 
-  &:hover {
-    background-color: var(--group-action-bg-hover, var(--variant-bg-hover));
-    border-color: var(--group-action-border-hover, var(--action-border-color-hover, transparent));
-    color: var(--group-action-fg-hover, var(--variant-fg-hover));
-  }
+    &:active:not([aria-haspopup]) {
+      transform: translateY(1px);
+    }
 
-  &:active {
-    background-color: var(--group-action-bg-active, var(--variant-bg-active));
-    border-color: var(--group-action-border-active, var(--action-border-color-hover, transparent));
-    color: var(--group-action-fg-active, var(--variant-fg-active));
-  }
+    &:hover {
+      background-color: var(--group-action-bg-hover, var(--variant-bg-hover));
+      border-color: var(--group-action-border-hover, var(--action-border-color-hover, transparent));
+      color: var(--group-action-fg-hover, var(--variant-fg-hover));
+    }
 
-  &[aria-expanded='true'],
-  &[aria-pressed='true'],
-  &[data-pressed] {
-    background-color: var(--group-action-bg-active, var(--variant-bg-active));
-    border-color: var(--group-action-border-active, var(--action-border-color-hover, transparent));
-    color: var(--group-action-fg-active, var(--variant-fg-active));
-  }
+    &:active {
+      background-color: var(--group-action-bg-active, var(--variant-bg-active));
+      border-color: var(--group-action-border-active, var(--action-border-color-hover, transparent));
+      color: var(--group-action-fg-active, var(--variant-fg-active));
+    }
 
-  /* Focus: focus border plus a soft halo, matching input. The transparent outline still shows in forced-colors mode. */
-  &:focus-visible {
-    border-color: var(--variant-border-focus);
-    box-shadow: var(--variant-shadow-focus);
-    outline: var(--focus-width) solid transparent;
-  }
+    &[aria-expanded='true'],
+    &[aria-pressed='true'],
+    &[data-pressed] {
+      background-color: var(--group-action-bg-active, var(--variant-bg-active));
+      border-color: var(--group-action-border-active, var(--action-border-color-hover, transparent));
+      color: var(--group-action-fg-active, var(--variant-fg-active));
+    }
 
-  &:disabled,
-  &[aria-disabled='true'] {
-    pointer-events: none;
-    background-color: var(--group-action-bg-disabled, var(--variant-bg-disabled));
-    border-color: var(--group-action-border-disabled, var(--action-border-color-disabled, transparent));
-    color: var(--group-action-fg-disabled, var(--variant-fg-disabled));
+    /* Focus: focus border plus a soft halo, matching input. The transparent outline still shows in forced-colors mode. */
+    &:focus-visible {
+      border-color: var(--variant-border-focus);
+      box-shadow: var(--variant-shadow-focus);
+      outline: var(--focus-width) solid transparent;
+    }
+
+    &:disabled,
+    &[aria-disabled='true'] {
+      pointer-events: none;
+      background-color: var(--group-action-bg-disabled, var(--variant-bg-disabled));
+      border-color: var(--group-action-border-disabled, var(--action-border-color-disabled, transparent));
+      color: var(--group-action-fg-disabled, var(--variant-fg-disabled));
+    }
   }
 
   /* sizes: read the set below */
