@@ -15,11 +15,19 @@
   color: var(--variant-fg);
 }
 
-/* An addon after a trigger stays pressable; one before it does not block the row. */
+/*
+ * An addon sits above the trigger's cover so a button in it stays pressable. The addon itself lets the pointer through,
+ * so one with only an icon or a badge does not block the row; only what a person can press in it takes the pointer.
+ */
 [data-slot='list-item-addon'] {
   position: relative;
   z-index: var(--z-raised);
   gap: var(--control-gap-xs);
+  pointer-events: none;
+
+  & :is(a[href], button, input, select, textarea, summary, [role='button'], [role='checkbox'], [role='switch'], [tabindex]) {
+    pointer-events: auto;
+  }
 }
 
 /*

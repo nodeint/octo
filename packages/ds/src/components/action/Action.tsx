@@ -199,31 +199,31 @@ const ActionBox = ActionBoxRoot as ActionBoxComponent;
 const Action = ActionRoot as ActionComponent;
 
 /** The side of the action an addon sits on. */
-type ActionAddonPosition = 'start' | 'end';
+type ActionAddonAlign = 'start' | 'end';
 
 type ActionAddonProps = useRender.ComponentProps<'div'> & {
   /**
-   * The side the addon sits on; the action pads that side. Without it the order decides:
-   * the first child leads, one after the content trails.
+   * The end of the action the addon is placed at, whatever its place among the children, and the side the action pads.
+   * Without it the order decides: the first child leads, one after the content trails.
    */
-  position?: ActionAddonPosition;
+  align?: ActionAddonAlign;
 };
 
 /**
  * A leading or trailing slot of an `Action` (an icon, a badge, an avatar). Its height is the control step one below
  * the action's size (`--action-addon-height`), and its width follows its content. The side it sits on follows its
- * order among the children (`position` overrides it), and the action pads that side by
+ * order among the children (`align` overrides it), and the action pads that side by
  * `(action height - addon height) / 2`, so the addon is as far from the edge as from the top and the bottom.
  * A padding prop of the action wins over that inset.
  */
-function ActionAddon({ position, className, render, ...props }: ActionAddonProps): React.JSX.Element {
+function ActionAddon({ align, className, render, ...props }: ActionAddonProps): React.JSX.Element {
   return useRender({
     defaultTagName: 'div',
     props: mergeProps<'div'>(
       {
         'className': cn('action-addon', className),
         'data-slot': 'action-addon',
-        'data-position': position,
+        'data-align': align,
       } as React.ComponentProps<'div'>,
       props
     ),
@@ -233,7 +233,7 @@ function ActionAddon({ position, className, render, ...props }: ActionAddonProps
 
 export { Action, ActionAddon, ActionBox };
 export type {
-  ActionAddonPosition,
+  ActionAddonAlign,
   ActionAddonProps,
   ActionBoxProps,
   ActionGap,

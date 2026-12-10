@@ -77,7 +77,7 @@ export function AdminSidebar(props: SidebarProps): React.JSX.Element {
               <SidebarButton>
                 <SidebarMenuIcon name="users" />
                 <CollapsibleTrigger render={<SidebarButtonTrigger>Team</SidebarButtonTrigger>} />
-                <SidebarButtonAddon position="end">
+                <SidebarButtonAddon align="end">
                   <SidebarMenuChevron />
                 </SidebarButtonAddon>
               </SidebarButton>

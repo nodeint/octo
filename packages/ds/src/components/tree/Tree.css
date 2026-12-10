@@ -10,7 +10,7 @@
  * The chevron turns a quarter while its branch is open (aria-expanded on the branch).
  */
 .tree {
-  --tree-indent: var(--control-height-md);
+  --tree-indent: var(--control-height-sm);
 }
 
 .tree-item,

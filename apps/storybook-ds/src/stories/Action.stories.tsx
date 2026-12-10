@@ -126,7 +126,7 @@ export const Addons: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'An `ActionAddon` is one control step smaller than the action. `position` picks the side, and the action pads that side by (action height - addon height) / 2.',
+        story: 'An `ActionAddon` is one control step smaller than the action. `align` picks the side, and the action pads that side by (action height - addon height) / 2.',
       },
     },
   },
@@ -136,7 +136,7 @@ export const Addons: Story = {
         <Action variant="secondary" size={size}>
           {position !== 'End' && <ActionAddon><PlusIcon /></ActionAddon>}
           Action
-          {position !== 'Start' && <ActionAddon position="end"><PlusIcon /></ActionAddon>}
+          {position !== 'Start' && <ActionAddon align="end"><PlusIcon /></ActionAddon>}
         </Action>
       )}
     </Matrix>

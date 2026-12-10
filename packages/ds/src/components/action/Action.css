@@ -73,17 +73,17 @@
    * An ActionAddon on a side: the action pads that side by --action-padding-with-addon, half of the height the addon leaves free,
    * (action height - addon height) / 2 less the border, so the addon is equally far from the top, the bottom and the
    * edge: the border is part of the height, and the padding sits inside it. A padding prop of the box recipe wins, as over the rule above.
-   * The side is data-position when the addon has one; else its order: the first child leads, one after a non-addon
+   * The side is data-align when the addon has one; else its order: the first child leads, one after a non-addon
    * child trails. The icon-only and text shapes have no inset.
    */
   &[data-action-size]:not([data-shape='icon'], [data-shape='text']) {
-    &:has(> .action-addon[data-position='start']),
-    &:has(> .action-addon:not([data-position]):first-child) {
+    &:has(> .action-addon[data-align='start']),
+    &:has(> .action-addon:not([data-align]):first-child) {
       padding-inline-start: var(--action-padding-with-addon);
     }
 
-    &:has(> .action-addon[data-position='end']),
-    &:has(> :not(.action-addon) ~ .action-addon:not([data-position])) {
+    &:has(> .action-addon[data-align='end']),
+    &:has(> :not(.action-addon) ~ .action-addon:not([data-align])) {
       padding-inline-end: var(--action-padding-with-addon);
     }
   }
@@ -231,6 +231,15 @@
   justify-content: center;
   height: var(--action-addon-height);
   min-width: var(--action-addon-height);
+
+  /* `align` places the addon at that end of the action, wherever it is among the children (the DOM order is unchanged). */
+  &[data-align='start'] {
+    order: -1;
+  }
+
+  &[data-align='end'] {
+    order: 1;
+  }
 }
 
 .action:is([data-action-size], [data-box-height]:not([data-box-height='full'])) .action-addon svg {
