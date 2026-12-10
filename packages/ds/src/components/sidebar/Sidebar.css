@@ -76,10 +76,6 @@
     max-height: var(--sidebar-fold-size, none);
   }
 
-  & .sidebar-group-header {
-    --sidebar-fold-size: 1.5em;
-  }
-
   /* A row keeps its layout and only its icon moves: the label is cut by the row, which the narrowing width shrinks. */
   & .sidebar-menu-item-button {
     overflow: clip;

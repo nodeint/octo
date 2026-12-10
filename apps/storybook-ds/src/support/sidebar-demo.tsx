@@ -1,4 +1,5 @@
 import { Badge } from '@workspace/ds/badge';
+import { Button } from '@workspace/ds/button';
 import { CollapsibleTrigger } from '@workspace/ds/collapsible';
 import { Icon } from '@workspace/ds/icon';
 import type { SidebarProps } from '@workspace/ds/sidebar';
@@ -83,8 +84,11 @@ export function AdminSidebar(props: SidebarProps): React.JSX.Element {
           </SidebarMenu>
         </SidebarGroup>
         <SidebarGroup aria-labelledby="sidebar-workspace">
-          <SidebarGroupHeader>
+          <SidebarGroupHeader justify='space-between'>
             <SidebarGroupLabel id="sidebar-workspace">Workspace</SidebarGroupLabel>
+            <Button variant="muted" shape='icon' size="sm">
+              <Icon name="plus" />
+            </Button>
           </SidebarGroupHeader>
           <SidebarMenu aria-label="Workspace">
             <NavItem icon="database" href="#data">Data</NavItem>

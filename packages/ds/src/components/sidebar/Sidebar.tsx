@@ -304,7 +304,7 @@ function SidebarFooter({
 
 /** The row above a group's rows. It folds away while the sidebar shows only icons. Put a `SidebarGroupLabel` in it. */
 function SidebarGroupHeader({ className, ...props }: ActionBoxProps): React.JSX.Element {
-  return <ActionBox ps="md" className={cn('sidebar-fold sidebar-group-header', className)} {...props} />;
+  return <ActionBox justify='space-between'  ps="md" className={cn('sidebar-fold sidebar-group-header', className)} {...props} />;
 }
 
 /** The title of a `SidebarGroup`. Give it an `id` and point the group's `aria-labelledby` at it. */
