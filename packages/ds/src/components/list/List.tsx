@@ -1,14 +1,31 @@
 import type { MenuItemVariant } from '../../lib/menu-item';
 import { cn } from '../../lib/utils';
-import { Action, ActionAddon, type ActionAddonProps, type ActionProps, type ActionSize } from '../action/Action';
+import { Action, ActionAddon, type ActionAddonProps, ActionBox, type ActionBoxProps, type ActionProps, type ActionSize } from '../action/Action';
 import { Stack, type StackProps } from '../stack/Stack';
-import { Text } from '../text/Text';
+import { Text, type TextProps } from '../text/Text';
 
 type ListProps = StackProps;
 
 /** A column of `ListItem` or `ListItemButton` rows. It sets no `role`, so a button in it stays a plain button. */
 function List(props: ListProps): React.JSX.Element {
   return <Stack data-slot="list" {...props} />;
+}
+
+type ListGroupProps = StackProps;
+
+/** A set of rows. Put a `ListGroupHeader` first and name the group with `aria-labelledby` pointing at its `id`. */
+function ListGroup(props: ListGroupProps): React.JSX.Element {
+  return <Stack role="group" gap="xs" data-slot="list-group" {...props} />;
+}
+
+/** The row above a group's rows. Put a `ListGroupLabel` in it, and an optional trailing button beside it. */
+function ListGroupHeader(props: ActionBoxProps): React.JSX.Element {
+  return <ActionBox justify="space-between" ps="md" data-slot="list-group-header" {...props} />;
+}
+
+/** The title of a `ListGroup`. Give it an `id` and point the group's `aria-labelledby` at it. */
+function ListGroupLabel(props: TextProps): React.JSX.Element {
+  return <Text variant="body" emphasis="subtle" data-slot="list-group-label" {...props} />;
 }
 
 type ListItemVariant = MenuItemVariant;
@@ -143,6 +160,9 @@ function ListItemDescription(props: React.ComponentProps<'span'>): React.JSX.Ele
 
 export {
   List,
+  ListGroup,
+  ListGroupHeader,
+  ListGroupLabel,
   ListItem,
   ListItemAddon,
   ListItemButton,
@@ -151,4 +171,4 @@ export {
   ListItemTitle,
   ListItemTrigger,
 };
-export type { ListItemButtonProps, ListItemProps, ListItemTriggerProps, ListProps };
+export type { ListGroupProps, ListItemButtonProps, ListItemProps, ListItemTriggerProps, ListProps };

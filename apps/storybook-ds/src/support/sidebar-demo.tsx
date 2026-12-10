@@ -1,3 +1,4 @@
+import { Avatar, AvatarFallback, AvatarImage } from '@workspace/ds';
 import { Badge } from '@workspace/ds/badge';
 import { Button } from '@workspace/ds/button';
 import { CollapsibleTrigger } from '@workspace/ds/collapsible';
@@ -24,6 +25,7 @@ import {
   SidebarButtonTrigger,
   SidebarMenuSub,
   SidebarRail,
+  SidebarTrigger,
 } from '@workspace/ds/sidebar';
 
 type NavItemProps = {
@@ -57,9 +59,9 @@ function NavItem({ href, icon, selected, badge, tooltip, children }: NavItemProp
 /** An admin sidebar: grouped links, a submenu, a badge and the user. The Sidebar and AppShell stories share it. */
 export function AdminSidebar(props: SidebarProps): React.JSX.Element {
   return (
-    <Sidebar label="Main" {...props}>
+    <Sidebar label="Main" collapsedSize="lg" {...props}>
       <SidebarHeader>
-        <SidebarHeaderMedia><Icon name="sparkles" tone="primary"/></SidebarHeaderMedia>
+        <SidebarHeaderMedia><Icon name="sparkles" tone="primary" /></SidebarHeaderMedia>
         <SidebarHeaderContent><SidebarHeaderTitle>Octo Admin</SidebarHeaderTitle></SidebarHeaderContent>
       </SidebarHeader>
       <SidebarContent>
@@ -98,7 +100,17 @@ export function AdminSidebar(props: SidebarProps): React.JSX.Element {
       </SidebarContent>
       <SidebarFooter bordered>
         <SidebarMenu aria-label="Account" width="full">
-          <NavItem icon="user" tooltip="Account">Ada Lovelace</NavItem>
+          <SidebarButton size="lg">
+            <SidebarButtonAddon>
+              <Avatar>
+                <AvatarImage src="" alt="" />
+                <AvatarFallback>CN</AvatarFallback>
+              </Avatar>
+            </SidebarButtonAddon>
+            <SidebarButtonTrigger tooltip="Account">
+              Ada Lovelace
+            </SidebarButtonTrigger>
+          </SidebarButton>
         </SidebarMenu>
       </SidebarFooter>
       <SidebarRail />

@@ -6,7 +6,7 @@ import { withDefaultVariant } from '../../lib/action';
 import { type OmitFromUnion } from '../../lib/paint';
 import { clampWidth, type SidebarSide, widthAfterDrag, widthAfterKey } from '../../lib/sidebar-width';
 import { cn } from '../../lib/utils';
-import { ActionBox, type ActionBoxProps, type ActionSize } from '../action/Action';
+import { type ActionBoxProps, type ActionSize } from '../action/Action';
 import { Box, type BoxProps } from '../box/Box';
 import { Button } from '../button/Button';
 import type { CollapsibleIconProps } from '../collapsible/Collapsible';
@@ -19,6 +19,7 @@ import {
   DrawerViewport,
 } from '../drawer/Drawer';
 import { Icon, type IconProps } from '../icon/Icon';
+import { ListGroup, ListGroupHeader, ListGroupLabel, type ListGroupProps } from '../list/List';
 import {
   Panel,
   PanelFooter,
@@ -31,8 +32,8 @@ import {
   PanelScrollArea,
 } from '../panel/Panel';
 import { Separator } from '../separator/Separator';
-import { Stack, type StackProps } from '../stack/Stack';
-import { Text, type TextProps } from '../text/Text';
+import { Stack } from '../stack/Stack';
+import type { TextProps } from '../text/Text';
 import { Tooltip, TooltipContent, TooltipPopup, TooltipTrigger } from '../tooltip/Tooltip';
 import {
   Tree,
@@ -304,19 +305,19 @@ function SidebarFooter({
 
 /** The row above a group's rows. It folds away while the sidebar shows only icons. Put a `SidebarGroupLabel` in it. */
 function SidebarGroupHeader({ className, ...props }: ActionBoxProps): React.JSX.Element {
-  return <ActionBox justify='space-between'  ps="md" className={cn('sidebar-fold sidebar-group-header', className)} {...props} />;
+  return <ListGroupHeader className={cn('sidebar-fold sidebar-group-header', className)} {...props} />;
 }
 
 /** The title of a `SidebarGroup`. Give it an `id` and point the group's `aria-labelledby` at it. */
 function SidebarGroupLabel(props: TextProps): React.JSX.Element {
-  return <Text variant="body" emphasis="subtle" {...props} />;
+  return <ListGroupLabel {...props} />;
 }
 
-type SidebarGroupProps = StackProps;
+type SidebarGroupProps = ListGroupProps;
 
 /** A set of rows. Put a `SidebarGroupHeader` first and name the group with `aria-labelledby` pointing at its `id`. */
 function SidebarGroup(props: SidebarGroupProps): React.JSX.Element {
-  return <Stack role="group" gap="xs" {...props} />;
+  return <ListGroup {...props} />;
 }
 
 /**
