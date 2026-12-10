@@ -330,8 +330,13 @@
 
 /*
  * Height prop: a `height` step overrides --action-height of the size preset, so the addon and the padding that read
- * it follow the real height. `full` has no step and keeps the preset's value.
+ * it follow the real height. `full` has no step and keeps the preset's value. `auto` sizes the action to its content
+ * and keeps the preset's value too. The icon shape keeps its square.
  */
+.action[data-box-height='auto'] {
+  height: auto;
+}
+
 .action[data-box-height] {
   &[data-box-height='xs'] {
     --action-height: var(--control-height-xs);

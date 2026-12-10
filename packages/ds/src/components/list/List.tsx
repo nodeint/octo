@@ -48,7 +48,7 @@ function ListGroup(props: ListGroupProps): React.JSX.Element {
 
 /** The row above a group's rows. Put a `ListGroupLabel` in it, and an optional trailing button beside it. */
 function ListGroupHeader(props: ActionBoxProps): React.JSX.Element {
-  return <ActionBox justify="space-between" size="md" height="sm" data-slot="list-group-header" {...props} />;
+  return <ActionBox justify="space-between" size="md" height="auto" pt="sm" data-slot="list-group-header" {...props} />;
 }
 
 /** A trailing slot of a `ListGroupHeader` for a button or an icon: an `ActionAddon`, so the header pads its side. */

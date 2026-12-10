@@ -60,6 +60,12 @@
   color: var(--variant-fg-hover);
 }
 
+/* A Base UI menu moves focus onto the row under the pointer; the hover highlight is enough, so keep the ring for keyboard only. */
+.list-item[data-highlighted]:hover:focus-visible {
+  border-color: transparent;
+  box-shadow: none;
+}
+
 .list-item[data-disabled]:not([data-disabled='false']) {
   pointer-events: none;
   background-color: var(--variant-bg-disabled);

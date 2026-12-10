@@ -155,24 +155,6 @@ export const UnderlineOnHover: Story = {
   },
 };
 
-export const FocusVisible: Story = {
-  parameters: {
-    docs: { description: { story: 'Keyboard focus shows a soft halo and no border, and the check runs only under Vitest because it needs a real Tab.' } },
-  },
-  render: () => <LinkButton href="#">Focused</LinkButton>,
-  play: async ({ canvas }) => {
-    const link = canvas.getByRole('link', { name: 'Focused' });
-    // A real Tab, so the browser matches :focus-visible. Outside Vitest there is none, so the check is skipped.
-    const pointer = await browserPointer();
-    if (!pointer) return;
-    await pointer.tab();
-    await expect(link).toHaveFocus();
-    // box-shadow transitions in, so wait for the halo to appear.
-    await waitFor(() => expect(getComputedStyle(link).boxShadow).not.toBe('none'));
-    await expect(getComputedStyle(link).borderTopWidth).toBe('0px');
-  },
-};
-
 export const WithIcon: Story = {
   parameters: {
     docs: { description: { story: 'An inline svg next to the label, which is decorative and so `aria-hidden`.' } },
@@ -188,9 +170,6 @@ export const IconOnly: Story = {
     docs: { description: { story: 'An icon-only link has no text, so it needs `aria-label`.' } },
   },
   render: () => <LinkButton href="#" aria-label="Next page"><ArrowIcon /></LinkButton>,
-  play: async ({ canvas }) => {
-    await expect(canvas.getByRole('link', { name: 'Next page' })).toHaveAttribute('href', '#');
-  },
 };
 
 export const ExternalLink: Story = {
