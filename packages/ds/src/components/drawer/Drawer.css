@@ -1,4 +1,4 @@
-/* Placement, slide, stack and swipe come from modal-side in recipes/modal.css; the parts from panel.css. This file keeps the drawer's own layout. */
+/* Placement, slide, stack and swipe come from modal-side in recipes/modal.css; the parts from recipes/panel.css. This file keeps the drawer's own layout. */
 
 /* The content fills the popup, so the body takes the free height and the footer sits at the bottom edge. */
 .drawer-content {

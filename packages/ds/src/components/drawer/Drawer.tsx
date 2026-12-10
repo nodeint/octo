@@ -144,6 +144,7 @@ function DrawerFooter({ className, ...props }: React.ComponentProps<typeof Panel
     <PanelFooter
       data-slot="drawer-footer"
       className={cn('modal-footer drawer-footer', className)}
+      justify='flex-end'
       {...props}
     />
   );

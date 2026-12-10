@@ -22,7 +22,7 @@ The styles (tokens, recipes, appearance, utilities) live in `@workspace/ds`; see
 
 A recipe is a stylesheet in `src/styles/recipes/` that gives a kind of element its skin. It binds token roles to
 properties and states for every element that opts in by adding the recipe's class
-(`action`, `box`, `field-control`, `group`, `header`, `media`, `panel`, `list`, `stack`).
+(`action`, `box`, `field-control`, `group`, `header`, `media`, `list`, `stack`).
 Recipes live in the `recipes` cascade layer, which sits below `components`: a component rule beats a recipe rule
 whatever the specificity, so a component overrides a recipe without raising its selector.
 
@@ -38,7 +38,7 @@ A stylesheet is a recipe when all of these hold:
    The exception is the sets a recipe owns: `[data-action-size]` in `Action.css`,
    `[data-field-size]` in `field-control.css`, and `[data-group-size]` in `group.css` declare component tokens
    (`--action-*`, `--field-*`, `--group-*`) from the control and radius scales (`--control-*`, `--radius-*`).
-   `[data-panel-size]` in `panel.css` declares `--panel-inset` and `--panel-gap` from the `--surface-space-*` scale.
+   `[data-panel-size]` in `Panel.css` declares `--panel-inset` and `--panel-gap` from the `--surface-space-*` scale.
    `octo/token-tier` skips custom properties declared in a recipe.
    `group.css` opts in by the `group` class, but it only hands `--group-*` tokens to the actions and fields inside a group.
 4. Owns its own parts only. It may lay out the parts it owns (`.stack` lays out its children).
@@ -82,12 +82,13 @@ takes the first line.
 body-lg description, 2 lines); without it the header is `md` (title-sm, 2 lines). Every `.header` declares its own
 type, so a nested header never inherits an outer one.
 It reads only `--role-*` tokens.
-The panel-header band stays in `panel.css`.
+The panel-header band stays in `Panel.css`.
 
-`LinkButton.css` (in the `components` layer) styles `[data-link]`: `data-link` is `none`, `hover` or `always` for the underline, and a bare `data-link`
-draws none. It forces a transparent background and no border in every state and shows the paint's focus halo, so a
-component sets `data-paint` beside it. A link has one size: it is `inline-flex` for short labels and sets no font
-(it inherits the parent's), with the `md` gap, icon and radius, and adds no height or padding.
+`LinkButton.css` (in the `components` layer) styles `[data-link]`: `data-link` is `none`, `hover` or `always` for the
+underline, and a bare `data-link` draws none. It forces a transparent background and no border in every state and
+shows the paint's focus halo, so a component sets `data-paint` beside it. A link has one size: it is `inline-flex`
+for short labels and sets no font (it inherits the parent's), with the `md` gap, icon and radius, and adds no height
+or padding.
 
 `stack.css` is the `stack` flex container: `data-stack-size` (`xs`, `sm`, `md`, `lg`; `md` without the attribute)
 sets the gap and `data-orientation` (`vertical`, `horizontal`) the axis and `data-stack-align` the cross axis.
@@ -95,12 +96,13 @@ A size also declares `--stack-inset` and `--stack-radius`, which a padded or rou
 A component never declares `display`, `flex-direction` or `gap` on a stack. The `Stack` component adds the class itself.
 
 `overlay.css` holds only the `overlay-*` keyframes shared by modal and anchored overlays; it has no selectors.
-`panel.css` is the `panel` shell (flex column, inset, gap) and the `panel-footer` band that card, dialog, alert dialog and
-drawer share. It owns the panel size: `data-panel-size` (`xs`, `sm`, `md`, `lg`; `md` without the attribute) sets
+`Panel.css` (in the `components` layer) is the `panel` shell (flex column, inset, gap) and the `panel-footer` band that
+card, dialog, alert dialog and drawer share. It owns the panel size: `data-panel-size` (`xs`, `sm`, `md`, `lg`; `md`
+without the attribute) sets
 `--panel-inset`, `--panel-gap` and `--panel-radius` (from the `--surface-radius-*` scale), and no component declares them;
 a component reads `--panel-radius` for its own corners.
 `data-panel-size` is separate from `data-size`.
-`panel.css` also owns the panel body type, which no component declares, and the media parts: `panel-figure` and
+`Panel.css` also owns the panel body type, which no component declares, and the media parts: `panel-figure` and
 `panel-figure-action`. Three opt-in hooks on a component root switch behavior on: `data-panel-transition` (the surface
 transition), `data-panel-figure-bleed` (direct `panel-figure` children bleed to the edge) and `data-panel-reveal-scope`
 (hover or focus inside it reveals a `data-reveal='hover-keep-pressed'` media action).
@@ -144,9 +146,7 @@ starts from. Review a recipe against these checks:
 An exception applies only while a migration is in progress. A new exception needs the same record
 (what it breaks, why it stays, when it ends), and a reviewer rejects a rule break that has none.
 
-| File | Breaks | Why it stays | Removal condition |
-| --- | --- | --- | --- |
-| `panel.css` | Rule 2: `panel-figure`, `panel-figure-action`, `data-panel-transition`, `data-panel-figure-bleed` and `data-panel-reveal-scope` are used by Card only | The user chose to make the card media parts panel parts instead of keeping them in component CSS | A second panel component (dialog, alert dialog or drawer) adopts them, or they go back to `Card.css` |
+There are none.
 
 ## Rules
 

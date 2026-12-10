@@ -14,7 +14,7 @@
  *
  * Input tokens a component may set on its own root:
  *   --modal-shadow
- * Shell layout, inset, radius and the footer band come from Panel and panel.css: a modal adds `panel` and `panel-footer`.
+ * Shell layout, inset, radius and the footer band come from Panel and recipes/panel.css: a modal adds `panel` and `panel-footer`.
  */
 
 /* Scrim paint. */
@@ -334,31 +334,6 @@
     border-left-width: var(--surface-border-width);
     border-top-left-radius: var(--box-radius);
     border-bottom-left-radius: var(--box-radius);
-  }
-}
-
-/*
- * Footer: the band itself is .panel-footer. Actions stack with the primary last on a phone and sit right-aligned
- * in a row from 40rem, for every modal. data-layout='stack' keeps the column at every width.
- */
-/* PanelFooter is a Stack, so the selector is raised above the stack and box rules for direction, gap and alignment. */
-.panel-footer.modal-footer {
-  flex-direction: column;
-  align-items: stretch;
-  gap: var(--control-gap-sm);
-
-  @media (min-width: 40rem) {
-    & {
-      flex-direction: row;
-      align-items: center;
-      justify-content: flex-end;
-    }
-  }
-
-  &[data-layout='stack'] {
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: flex-start;
   }
 }
 

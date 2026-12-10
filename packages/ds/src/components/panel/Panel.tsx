@@ -4,6 +4,8 @@ import type { OmitFromUnion, SurfaceAxes, SurfacePaint } from '../../lib/paint';
 import { cn } from '../../lib/utils';
 import type { BoxPadding, BoxProps } from '../box/Box';
 import { Box } from '../box/Box';
+import type { FlexProps } from '../flex/Flex';
+import { Flex } from '../flex/Flex';
 import type {
   HeaderActionProps,
   HeaderContentProps,
@@ -52,7 +54,8 @@ type PanelProps = StackProps & {
 
 /**
  * A vertical Stack with no gap. The Box props pad it (`p`) and round it (`radius`) by the size step, which also
- * declares `--inset` and `--box-radius` for the parts inside; `panel.css` keeps only the rules a Box prop cannot say.
+ * declares `--inset` and `--box-radius` for the parts inside; `recipes/panel.css` keeps only the rules a Box prop
+ * cannot say.
  */
 function Panel({
   size = 'md',
@@ -207,7 +210,7 @@ function PanelFigureAction({ className, ...props }: React.ComponentProps<'div'>)
   );
 }
 
-type PanelFooterProps = OmitFromUnion<StackProps, 'bordered' | 'bleed' | 'width' | 'variant' | 'tone' | 'emphasis'> & {
+type PanelFooterProps = OmitFromUnion<FlexProps, 'bordered' | 'bleed' | 'width' | 'variant' | 'tone' | 'emphasis'> & {
   /** Draws the top rule. Defaults to `true`. */
   bordered?: boolean;
   /** Paints the muted fill. Defaults to `true`. */
@@ -215,15 +218,17 @@ type PanelFooterProps = OmitFromUnion<StackProps, 'bordered' | 'bleed' | 'width'
 };
 
 /**
- * A horizontal `Stack` band. With a rule or a fill it bleeds to the bottom and sides, pads itself by the size step,
- * and draws its rule, surface fill and bottom corners with Box props. Both are on unless turned off.
+ * A horizontal `Flex` band: `justify` and `align` place the actions, `direction="column"` stacks them. With a rule or
+ * a fill it bleeds to the bottom and sides, pads itself by the size step, and draws its rule, surface fill and bottom
+ * corners with Box props. Both are on unless turned off.
  */
 function PanelFooter({ bordered = true, filled = true, className, ...props }: PanelFooterProps): React.JSX.Element {
   const size = React.useContext(PanelSizeContext);
   const isBand = bordered || filled;
   return (
-    <Stack
-      orientation="horizontal"
+    <Flex
+      direction="row"
+      align="center"
       data-slot="panel-footer"
       data-panel-footer-bordered={bordered ? '' : undefined}
       data-panel-footer-filled={filled ? '' : undefined}

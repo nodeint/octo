@@ -125,7 +125,7 @@ export const Sizes: Story = {
               ))}
             </Stack>
           </CardContent>
-          <CardFooter orientation="vertical">
+          <CardFooter direction="column" align="stretch">
             <Button size="sm">Set up scheduled reports</Button>
             <Button variant="outline" size="sm">See what&apos;s new</Button>
           </CardFooter>

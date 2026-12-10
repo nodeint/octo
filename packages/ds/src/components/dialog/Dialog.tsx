@@ -158,17 +158,14 @@ function DialogBody(props: Omit<BoxProps, 'maxHeight'>): React.JSX.Element {
     : <PanelBody data-slot="dialog-body" {...props} />;
 }
 
-type DialogFooterProps = React.ComponentProps<typeof PanelFooter> & {
-  /** `end` right-aligns the actions in a row; `stack` lays them out in a column. Default `end`. */
-  layout?: DialogFooterLayout;
-};
+type DialogFooterProps = React.ComponentProps<typeof PanelFooter>;
 
-function DialogFooter({ className, layout = 'end', ...props }: DialogFooterProps): React.JSX.Element {
+function DialogFooter({ className, ...props }: DialogFooterProps): React.JSX.Element {
   return (
     <PanelFooter
       data-slot="dialog-footer"
-      data-layout={layout}
       className={cn('modal-footer', className)}
+      justify="flex-end"
       {...props}
     />
   );

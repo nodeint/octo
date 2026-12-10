@@ -4,7 +4,6 @@
 @import "./field-control.css";
 @import "./group.css";
 @import "./overlay.css";
-@import "./panel.css";
 @import "./modal.css";
 @import "./floating.css";
 @import "./media.css";
@@ -14,3 +13,4 @@
 @import "./box.css";
 @import "./icon.css";
 @import "./disclosure.css";
+@import "./panel.css";

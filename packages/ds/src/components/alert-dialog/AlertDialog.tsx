@@ -103,6 +103,7 @@ function AlertDialogFooter({ className, ...props }: React.ComponentProps<typeof 
     <PanelFooter
       data-slot="alert-dialog-footer"
       className={cn('modal-footer', className)}
+      justify="flex-end"
       {...props}
     />
   );
