@@ -64,8 +64,6 @@ function DialogOverlay({ className, ...props }: DialogPrimitive.Backdrop.Props):
 type DialogContentProps = DialogPrimitive.Popup.Props & {
   /** The width of the dialog; `full` covers the whole screen. Default `md`. */
   size?: DialogSize;
-  /** Draws a close action in the corner. Default `true`. */
-  showCloseButton?: boolean;
   /**
    * Where a tall dialog scrolls. `inside` fixes the height to the viewport and scrolls `DialogBody`;
    * `outside` lets the dialog grow and scrolls the page-wide viewport behind it. Default `none`, which a `full`
@@ -79,7 +77,6 @@ function DialogContent({
   className,
   children,
   size = 'md',
-  showCloseButton = true,
   scroll: scrollProp = 'none',
   ...props
 }: DialogContentProps): React.JSX.Element {
@@ -98,16 +95,6 @@ function DialogContent({
       {...props}
     >
       <DialogScrollInsideContext.Provider value={scroll === 'inside'}>{children}</DialogScrollInsideContext.Provider>
-      {showCloseButton
-        ? (
-          <DialogPrimitive.Close
-            data-slot="dialog-close-button"
-            render={<Button variant="ghost" size="sm" shape="icon" aria-label="Close" className="modal-close-button" />}
-          >
-            <Icon name="x" />
-          </DialogPrimitive.Close>
-        )
-        : null}
     </DialogPrimitive.Popup>
   );
   return (
@@ -177,10 +164,27 @@ function DialogClose(props: DialogCloseProps): React.JSX.Element {
   return <Button data-slot="dialog-close" render={<DialogPrimitive.Close />} {...paint} />;
 }
 
+/**
+ * The icon button that closes the dialog. Place it inside `DialogContent`; it sets no position, so the consumer
+ * places it, for example in a `Float` with `inside` and `top-end`.
+ */
+function DialogCloseButton(props: DialogPrimitive.Close.Props): React.JSX.Element {
+  return (
+    <DialogPrimitive.Close
+      data-slot="dialog-close-button"
+      render={<Button variant="ghost" size="sm" shape="icon" aria-label="Close" />}
+      {...props}
+    >
+      <Icon name="x" />
+    </DialogPrimitive.Close>
+  );
+}
+
 export {
   Dialog,
   DialogBody,
   DialogClose,
+  DialogCloseButton,
   DialogContent,
   DialogDescription,
   DialogFooter,

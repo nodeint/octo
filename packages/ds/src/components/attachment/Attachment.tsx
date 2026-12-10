@@ -179,7 +179,7 @@ function AttachmentPreview({
 function AttachmentPreviewAction(props: React.ComponentProps<typeof Button>): React.JSX.Element {
   // Above the trigger's cover, which sits at the raised step and later in the DOM.
   return (
-    <Float placement="top-end" inside offset="var(--inset)" z="chrome">
+    <Float placement="top-end" inside offset="inset" z="chrome">
       <Button size="xs" shape="icon" data-slot="attachment-preview-action" {...withDefaultVariant(props, 'ghost')} />
     </Float>
   );

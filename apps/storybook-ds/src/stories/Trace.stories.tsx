@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '@workspace/ds/button';
-import { Dialog, DialogBody, DialogContent, DialogDescription, DialogHeader, DialogHeaderContent, DialogTitle, DialogTrigger } from '@workspace/ds/dialog';
+import { Dialog, DialogBody, DialogCloseButton, DialogContent, DialogDescription, DialogHeader, DialogHeaderContent, DialogTitle, DialogTrigger } from '@workspace/ds/dialog';
 import {
   Drawer,
   DrawerBody,
@@ -16,6 +16,7 @@ import {
   DrawerTrigger,
   DrawerViewport,
 } from '@workspace/ds/drawer';
+import { Float } from '@workspace/ds/float';
 import { Icon } from '@workspace/ds/icon';
 import { Spinner } from '@workspace/ds/spinner';
 import { Stack } from '@workspace/ds/stack';
@@ -327,6 +328,7 @@ export const DialogStory: Story = {
                 ))}
               </Trace>
             </DialogBody>
+            <Float placement="top-end" inside offset="sm"><DialogCloseButton /></Float>
           </DialogContent>
         </Dialog>
       </Trace>
@@ -367,7 +369,7 @@ export const DrawerStory: Story = {
               <li>apps/v4/package.json</li>
             </ul>
           </DrawerBody>
-        </DrawerContent><DrawerCloseButton /></DrawerContentPopup></DrawerViewport></DrawerPortal>
+        </DrawerContent><Float placement="top-end" inside offset="sm" className="modal-close-button"><DrawerCloseButton /></Float></DrawerContentPopup></DrawerViewport></DrawerPortal>
       </Drawer>
     </Trace>
   ),

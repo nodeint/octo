@@ -345,8 +345,3 @@
   overflow: hidden;
 }
 
-.modal-close-button {
-  position: absolute;
-  top: var(--surface-space-sm);
-  inset-inline-end: var(--surface-space-sm);
-}

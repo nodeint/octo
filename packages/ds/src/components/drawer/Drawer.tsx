@@ -93,12 +93,15 @@ function DrawerContentPopup({ className, ...props }: DrawerPrimitive.Popup.Props
   );
 }
 
-/** The corner button that closes the drawer. Place it inside `DrawerContentPopup`. */
+/**
+ * The button that closes the drawer. Place it inside `DrawerContentPopup`; it sets no position, so the consumer
+ * places it, for example in a `Float` with `inside` and `top-end`.
+ */
 function DrawerCloseButton({ ...props }: DrawerPrimitive.Close.Props): React.JSX.Element {
   return (
     <DrawerPrimitive.Close
       data-slot="drawer-close-button"
-      render={<Button variant="ghost" className="modal-close-button" size="sm" shape="icon" />}
+      render={<Button variant="ghost" size="sm" shape="icon" />}
       {...props}
     >
       <Icon name="x" />

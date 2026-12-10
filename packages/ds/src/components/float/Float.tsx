@@ -14,6 +14,24 @@ type FloatPlacement =
   | 'bottom-center'
   | 'bottom-end';
 
+/**
+ * A named distance, or any CSS length. `inset` is the padding the nearest container gives its children;
+ * the sizes are the surface space scale.
+ */
+type FloatOffset = 'inset' | 'xs' | 'sm' | 'md' | 'lg' | (string & {});
+
+const OFFSET_TOKENS: Record<string, string> = {
+  inset: 'var(--inset)',
+  xs: 'var(--surface-space-xs)',
+  sm: 'var(--surface-space-sm)',
+  md: 'var(--surface-space-md)',
+  lg: 'var(--surface-space-lg)',
+};
+
+function resolveOffset(offset: FloatOffset | undefined): string | undefined {
+  return offset === undefined ? undefined : OFFSET_TOKENS[offset] ?? offset;
+}
+
 type FloatProps = BoxProps & {
   /** Which edge, corner or center of the container the element's own center sits on. Default `top-end`. */
   placement?: FloatPlacement;
@@ -22,12 +40,12 @@ type FloatProps = BoxProps & {
    * distance from the container's edge. Default `false`.
    */
   inside?: boolean;
-  /** Moves the element inward along the inline axis, as any CSS length. Wins over `offset`. */
-  offsetX?: string;
-  /** Moves the element inward along the block axis, as any CSS length. Wins over `offset`. */
-  offsetY?: string;
-  /** Moves the element along both axes, as any CSS length. */
-  offset?: string;
+  /** Moves the element inward along the inline axis: a named distance or any CSS length. Wins over `offset`. */
+  offsetX?: FloatOffset;
+  /** Moves the element inward along the block axis: a named distance or any CSS length. Wins over `offset`. */
+  offsetY?: FloatOffset;
+  /** Moves the element along both axes: a named distance or any CSS length. */
+  offset?: FloatOffset;
 };
 
 /**
@@ -50,8 +68,8 @@ function Float({
     <Box
       className={cn('float', className)}
       style={{
-        '--float-offset-x': offsetX ?? offset,
-        '--float-offset-y': offsetY ?? offset,
+        '--float-offset-x': resolveOffset(offsetX ?? offset),
+        '--float-offset-y': resolveOffset(offsetY ?? offset),
         ...style,
       } as React.CSSProperties}
       data-slot="float"
@@ -63,4 +81,4 @@ function Float({
 }
 
 export { Float };
-export type { FloatPlacement, FloatProps };
+export type { FloatOffset, FloatPlacement, FloatProps };

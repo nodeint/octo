@@ -16,6 +16,7 @@ import {
 import { Button } from '@workspace/ds/button';
 import {
   Dialog,
+  DialogCloseButton,
   DialogContent,
   DialogDescription,
   DialogHeader,
@@ -23,6 +24,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@workspace/ds/dialog';
+import { Float } from '@workspace/ds/float';
 import { Icon } from '@workspace/ds/icon';
 import { Spinner } from '@workspace/ds/spinner';
 import { Stack } from '@workspace/ds/stack';
@@ -299,6 +301,7 @@ export const Trigger: Story = {
             </DialogDescription>
           </DialogHeaderContent>
         </DialogHeader>
+        <Float placement="top-end" inside offset="sm"><DialogCloseButton /></Float>
       </DialogContent>
     </Dialog>
   ),

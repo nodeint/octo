@@ -32,10 +32,11 @@
 
 /* Recipes */
 @import "./recipes/index.css" layer(recipes);
-@import "../components/media/Media.css" layer(recipes);
 
 /* Components */
 @import "./components.css" layer(components);
+@import "../components/action/Action.css" layer(components);
+@import "../components/media/Media.css" layer(components);
 @import "../components/scroll-area/ScrollArea.css" layer(components);
 @import "../components/scrollable/Scrollable.css" layer(components);
 @import "../components/select/Select.css" layer(components);

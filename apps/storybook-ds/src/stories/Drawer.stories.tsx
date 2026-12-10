@@ -19,6 +19,7 @@ import {
   DrawerViewport,
 } from '@workspace/ds/drawer';
 import { Field, FieldGroup, FieldLabel } from '@workspace/ds/field';
+import { Float } from '@workspace/ds/float';
 import { Input } from '@workspace/ds/input';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 
@@ -60,27 +61,27 @@ function Profile({ side, showCloseButton = true, dir }: {
       <DrawerPortal>
         <DrawerOverlay />
         <DrawerViewport>
-        <DrawerContentPopup dir={dir}>
-        <DrawerContent>
-          <DrawerHeader><DrawerHeaderContent><DrawerTitle>Edit profile</DrawerTitle>
-            <DrawerDescription>Make changes to your profile here. Click save when you&apos;re done.</DrawerDescription></DrawerHeaderContent></DrawerHeader>
-          <DrawerBody><FieldGroup>
-            <Field>
-              <FieldLabel htmlFor="drawer-name">Name</FieldLabel>
-              <Input id="drawer-name" defaultValue="Pedro Duarte" />
-            </Field>
-            <Field>
-              <FieldLabel htmlFor="drawer-username">Username</FieldLabel>
-              <Input id="drawer-username" defaultValue="@peduarte" />
-            </Field>
-          </FieldGroup></DrawerBody>
-          <DrawerFooter>
-            <DrawerClose render={<Button variant="outline" />}>Cancel</DrawerClose>
-            <Button>Save changes</Button>
-          </DrawerFooter>
-        </DrawerContent>
-        {showCloseButton ? <DrawerCloseButton /> : null}
-        </DrawerContentPopup>
+          <DrawerContentPopup dir={dir}>
+            <DrawerContent>
+              <DrawerHeader><DrawerHeaderContent><DrawerTitle>Edit profile</DrawerTitle>
+                <DrawerDescription>Make changes to your profile here. Click save when you&apos;re done.</DrawerDescription></DrawerHeaderContent></DrawerHeader>
+              <DrawerBody><FieldGroup>
+                <Field>
+                  <FieldLabel htmlFor="drawer-name">Name</FieldLabel>
+                  <Input id="drawer-name" defaultValue="Pedro Duarte" />
+                </Field>
+                <Field>
+                  <FieldLabel htmlFor="drawer-username">Username</FieldLabel>
+                  <Input id="drawer-username" defaultValue="@peduarte" />
+                </Field>
+              </FieldGroup></DrawerBody>
+              <DrawerFooter>
+                <DrawerClose render={<Button variant="outline" />}>Cancel</DrawerClose>
+                <Button>Save changes</Button>
+              </DrawerFooter>
+              {showCloseButton ? <Float placement="top-end" inside offset="sm" className="modal-close-button"><DrawerCloseButton /></Float> : null}
+            </DrawerContent>
+          </DrawerContentPopup>
         </DrawerViewport>
       </DrawerPortal>
     </Drawer>
@@ -158,13 +159,13 @@ function NestedProfile({ side }: { side: DrawerSide }): React.JSX.Element {
                           <Button>Update password</Button>
                         </DrawerFooter>
                       </DrawerContent>
-                      <DrawerCloseButton />
+                      <Float placement="top-end" inside offset="sm" className="modal-close-button"><DrawerCloseButton /></Float>
                     </DrawerContentPopup>
                   </DrawerViewport>
                 </DrawerPortal>
               </Drawer>
             </DrawerContent>
-            <DrawerCloseButton />
+            <Float placement="top-end" inside offset="sm" className="modal-close-button"><DrawerCloseButton /></Float>
           </DrawerContentPopup>
         </DrawerViewport>
       </DrawerPortal>
@@ -247,7 +248,7 @@ function LongProfile(): React.JSX.Element {
                 <Button>Save changes</Button>
               </DrawerFooter>
             </DrawerContent>
-            <DrawerCloseButton />
+            <Float placement="top-end" inside offset="sm" className="modal-close-button"><DrawerCloseButton /></Float>
           </DrawerContentPopup>
         </DrawerViewport>
       </DrawerPortal>

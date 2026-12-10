@@ -67,7 +67,8 @@ Read direction:
   `--action-radius` and `--icon-size` for `Action.css`. A component that sizes a glyph reads `--icon-size`
   with its own step as the fallback.
 
-`components/media/Media.css` is the `media` skin shared by the media parts of media, empty, item, attachment and alert dialog.
+`components/media/Media.css` (in the `components` layer) is the `media` skin shared by the media parts of media, empty,
+item, attachment and alert dialog.
 A part sets `--media-size` (or `--media-width` and `--media-height`), `--media-radius`, `--media-background`,
 `--media-fg` and `--media-icon-size` on its own root, and an image part adds `data-media-fit="image"`.
 
@@ -109,7 +110,7 @@ transition), `data-panel-figure-bleed` (direct `panel-figure` children bleed to 
 
 `modal.css` is the modal skin (`modal-overlay`, `modal-content`, `modal-footer`,
 `modal-close-button`) that dialog, alert dialog and drawer opt into by class, next to `panel` and `panel-footer`.
-It keeps only the scrim, position, animation, close button and footer direction. A component sets its input tokens
+It keeps only the scrim, position, animation, the drawer close-button fade and footer direction. A drawer consumer places its close button, for example in a `Float`. A component sets its input tokens
 (`--modal-background`, `--modal-shadow`) on its own root.
 
 ### Writing a recipe

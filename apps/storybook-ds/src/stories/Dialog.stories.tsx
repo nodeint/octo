@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '@workspace/ds/button';
-import { Dialog, DialogBody, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogHeaderContent, DialogHeaderMedia, DialogTitle, DialogTrigger } from '@workspace/ds/dialog';
+import { Dialog, DialogBody, DialogClose, DialogCloseButton, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogHeaderContent, DialogHeaderMedia, DialogTitle, DialogTrigger } from '@workspace/ds/dialog';
 import { Field, FieldGroup, FieldLabel } from '@workspace/ds/field';
+import { Float } from '@workspace/ds/float';
 import { Input } from '@workspace/ds/input';
 import { Stack } from '@workspace/ds/stack';
 import * as React from 'react';
@@ -25,7 +26,6 @@ const meta = {
   tags: ['autodocs'],
   argTypes: {
     size: { control: 'inline-radio', options: SIZES, description: 'The width of the dialog. Default `md`.' },
-    showCloseButton: { control: 'boolean', description: 'Draws a close action in the corner. Default `true`.' },
     scroll: {
       control: 'inline-radio',
       options: SCROLLS,
@@ -55,7 +55,7 @@ const openProfile: NonNullable<Story['play']> = async ({ canvasElement }) => {
   await openDialog(canvasElement, 'Open dialog');
 };
 
-function Profile({ size, showCloseButton, scroll }: {
+function Profile({ size, showCloseButton = true, scroll }: {
   size?: (typeof SIZES)[number];
   showCloseButton?: boolean;
   scroll?: (typeof SCROLLS)[number];
@@ -63,7 +63,7 @@ function Profile({ size, showCloseButton, scroll }: {
   return (
     <Dialog>
       <DialogTrigger render={<Button variant="outline">Open dialog</Button>} />
-      <DialogContent size={size} showCloseButton={showCloseButton} scroll={scroll}>
+      <DialogContent size={size} scroll={scroll}>
         <DialogHeader>
           <DialogHeaderContent>
             <DialogTitle>Edit profile</DialogTitle>
@@ -86,15 +86,16 @@ function Profile({ size, showCloseButton, scroll }: {
           <DialogClose>Cancel</DialogClose>
           <Button>Save changes</Button>
         </DialogFooter>
+        {showCloseButton ? <Float placement="top-end" inside offset="sm"><DialogCloseButton /></Float> : null}
       </DialogContent>
     </Dialog>
   );
 }
 
 export const Demo: Story = {
-  args: { size: 'md', showCloseButton: true, scroll: 'none' },
+  args: { size: 'md', scroll: 'none' },
   parameters: { docs: { description: { story: 'A form dialog with a header, body and footer. Use the controls to change it.' } } },
-  render: (args) => <Profile size={args.size} showCloseButton={args.showCloseButton} scroll={args.scroll} />,
+  render: (args) => <Profile size={args.size} scroll={args.scroll} />,
 };
 
 export const SizeSm: Story = {
@@ -176,6 +177,7 @@ function Share({ layout }: { layout: 'end' | 'stack' }): React.JSX.Element {
           <DialogClose>Cancel</DialogClose>
           <Button>Copy link</Button>
         </DialogFooter>
+        <Float placement="top-end" inside offset="sm"><DialogCloseButton /></Float>
       </DialogContent>
     </Dialog>
   );
@@ -216,6 +218,7 @@ function LongDialog({ scroll, size }: { scroll?: 'inside' | 'outside'; size?: (t
         <DialogFooter>
           <DialogClose>Close</DialogClose>
         </DialogFooter>
+        <Float placement="top-end" inside offset="sm"><DialogCloseButton /></Float>
       </DialogContent>
     </Dialog>
   );
@@ -256,6 +259,7 @@ export const Rtl: Story = {
             <DialogClose>إلغاء</DialogClose>
             <Button>حفظ التغييرات</Button>
           </DialogFooter>
+          <Float placement="top-end" inside offset="sm"><DialogCloseButton /></Float>
         </DialogContent>
       </Dialog>
     </Stack>
