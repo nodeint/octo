@@ -10,16 +10,7 @@
   max-width: var(--available-width);
 }
 
-/*
- * The item text sits --field-inset from the input edge, split between the content's inset and the row's inline padding,
- * so the rows nearly span the content and the text lines up with the input text.
- * A row's corner is the content's radius less the inset, so it stays concentric with the content corner.
- * The popup carries the input's data-field-size, which gives it --field-inset (recipes/field-control.css).
- */
 .combobox-content {
-  --menu-item-px: calc(var(--field-inset) - var(--inset));
-  --menu-item-radius: max(0px, calc(var(--box-radius) - var(--inset)));
-
   position: relative;
   display: flex;
   flex-direction: column;
@@ -29,7 +20,14 @@
 
 .combobox-list {
   max-height: calc(min(var(--surface-h-lg), var(--available-height)) - var(--inset) * 2);
+  overflow-x: hidden;
+  overflow-y: auto;
   overscroll-behavior: contain;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 .combobox-empty {

@@ -12,6 +12,8 @@ import { Button, type ButtonShape, type ButtonSize } from '../button/Button';
 import { Icon } from '../icon/Icon';
 import { Input } from '../input/Input';
 import { InputGroup, InputGroupAddon, InputGroupButton, type InputGroupVariant } from '../input-group/InputGroup';
+import { List, ListGroup, ListGroupHeader, ListGroupLabel, ListItem, ListItemAddon, ListItemContent } from '../list/List';
+import { Separator } from '../separator/Separator';
 import { TextHighlight } from '../text-highlight/TextHighlight';
 
 /** The text in the search input, shared with `ComboboxItemText` so it can mark the matching part. */
@@ -297,33 +299,23 @@ function ComboboxContent({ className, width, ...props }: ComboboxContentProps): 
   );
 }
 
-function ComboboxList({ className, ...props }: ComboboxPrimitive.List.Props): React.JSX.Element {
+function ComboboxList(props: ComboboxPrimitive.List.Props): React.JSX.Element {
   return (
     <ComboboxPrimitive.List
       data-slot="combobox-list"
-      className={cn('menu-content combobox-list', className)}
+      render={<List gap="xs" className="combobox-list" />}
       {...props}
     />
   );
 }
 
-function ComboboxItem({
-  className,
-  children,
-  ...props
-}: ComboboxPrimitive.Item.Props): React.JSX.Element {
+function ComboboxItem({ children, ...props }: ComboboxPrimitive.Item.Props): React.JSX.Element {
   return (
-    <ComboboxPrimitive.Item
-      data-slot="combobox-item"
-      className={cn('menu-item menu-checkable combobox-item', className)}
-      {...props}
-    >
-      {children}
-      <ComboboxPrimitive.ItemIndicator
-        render={<span className="menu-indicator" />}
-      >
-        <Icon name="check" />
-      </ComboboxPrimitive.ItemIndicator>
+    <ComboboxPrimitive.Item data-slot="combobox-item" render={<ListItem />} {...props}>
+      <ListItemContent>{children}</ListItemContent>
+      <ListItemAddon align="end" data-slot="combobox-item-indicator">
+        <ComboboxPrimitive.ItemIndicator render={<Icon name="check" />} />
+      </ListItemAddon>
     </ComboboxPrimitive.Item>
   );
 }
@@ -346,26 +338,16 @@ function ComboboxItemText({
   );
 }
 
-function ComboboxGroup({ className, ...props }: ComboboxPrimitive.Group.Props): React.JSX.Element {
-  return (
-    <ComboboxPrimitive.Group
-      data-slot="combobox-group"
-      className={cn('menu-group', className)}
-      {...props}
-    />
-  );
+function ComboboxGroup(props: ComboboxPrimitive.Group.Props): React.JSX.Element {
+  return <ComboboxPrimitive.Group data-slot="combobox-group" render={<ListGroup />} {...props} />;
 }
 
-function ComboboxLabel({
-  className,
-  ...props
-}: ComboboxPrimitive.GroupLabel.Props): React.JSX.Element {
+/** The title of a group, in a `ListGroupHeader`. */
+function ComboboxLabel({ children, ...props }: ComboboxPrimitive.GroupLabel.Props): React.JSX.Element {
   return (
-    <ComboboxPrimitive.GroupLabel
-      data-slot="combobox-label"
-      className={cn('menu-label', className)}
-      {...props}
-    />
+    <ComboboxPrimitive.GroupLabel data-slot="combobox-label" render={<ListGroupHeader />} {...props}>
+      <ListGroupLabel>{children}</ListGroupLabel>
+    </ComboboxPrimitive.GroupLabel>
   );
 }
 
@@ -388,17 +370,8 @@ function ComboboxEmpty({ className, ...props }: ComboboxPrimitive.Empty.Props): 
   );
 }
 
-function ComboboxSeparator({
-  className,
-  ...props
-}: ComboboxPrimitive.Separator.Props): React.JSX.Element {
-  return (
-    <ComboboxPrimitive.Separator
-      data-slot="combobox-separator"
-      className={cn('menu-separator', className)}
-      {...props}
-    />
-  );
+function ComboboxSeparator(props: ComboboxPrimitive.Separator.Props): React.JSX.Element {
+  return <ComboboxPrimitive.Separator data-slot="combobox-separator" render={<Separator />} {...props} />;
 }
 
 export {

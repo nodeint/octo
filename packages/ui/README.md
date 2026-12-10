@@ -22,7 +22,7 @@ The styles (tokens, recipes, appearance, utilities) live in `@workspace/ds`; see
 
 A recipe is a stylesheet in `src/styles/recipes/` that gives a kind of element its skin. It binds token roles to
 properties and states for every element that opts in by adding the recipe's class
-(`action`, `box`, `chip`, `field-control`, `group`, `header`, `media`, `menu-item`, `panel`, `list`, `stack`).
+(`action`, `box`, `chip`, `field-control`, `group`, `header`, `media`, `panel`, `list`, `stack`).
 Recipes live in the `recipes` cascade layer, which sits below `components`: a component rule beats a recipe rule
 whatever the specificity, so a component overrides a recipe without raising its selector.
 
@@ -32,7 +32,7 @@ A stylesheet is a recipe when all of these hold:
    No selector names a component's own class or `data-slot`.
 2. Shared. At least two components add the recipe's classes. One component with variants is component CSS.
 3. Reads like component CSS. It reads theme roles, layout and component tokens, the documented `--group-*` and
-   `--variant-*` hooks and its own private hooks (for example `--menu-gap`), and no raw color step from
+   `--variant-*` hooks and its own private hooks (for example `--group-gap`), and no raw color step from
    `theme/radix.css` or a raw `--<hue>-N` step. It declares no theme values: no `:root` or `.dark` block.
    A private hook it declares takes its value from a token.
    The exception is the sets a recipe owns: `[data-action-size]` in `Action.css`,
@@ -41,7 +41,7 @@ A stylesheet is a recipe when all of these hold:
    `[data-panel-size]` in `panel.css` declares `--panel-inset` and `--panel-gap` from the `--surface-space-*` scale.
    `octo/token-tier` skips custom properties declared in a recipe.
    `group.css` opts in by the `group` class, but it only hands `--group-*` tokens to the actions and fields inside a group.
-4. Owns its own parts only. It may lay out the parts it owns (`.menu-content` stacks `.menu-item`s).
+4. Owns its own parts only. It may lay out the parts it owns (`.stack` lays out its children).
    It never lays out or joins another component's children; joins and gaps between group items stay with the group.
 
 Classification test for a reviewer, in order:
@@ -146,7 +146,6 @@ An exception applies only while a migration is in progress. A new exception need
 
 | File | Breaks | Why it stays | Removal condition |
 | --- | --- | --- | --- |
-| `menu.css` | Rule 1, in one selector: `.menu-item > [data-slot='text'][data-overflow='truncate']` names the Text slot | Removing it changes the Text or menu markup | The follow-up gives the row label a recipe-owned hook, or Text exposes a token the row sets |
 | `panel.css` | Rule 2: `panel-figure`, `panel-figure-action`, `data-panel-transition`, `data-panel-figure-bleed` and `data-panel-reveal-scope` are used by Card only | The user chose to make the card media parts panel parts instead of keeping them in component CSS | A second panel component (dialog, alert dialog or drawer) adopts them, or they go back to `Card.css` |
 
 ## Rules

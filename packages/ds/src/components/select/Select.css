@@ -32,8 +32,6 @@
  * The popup carries the trigger's data-field-size, which gives it --field-inset (recipes/field-control.css).
  */
 .select-content {
-  --menu-item-px: calc(var(--field-inset) - var(--inset));
-
   position: relative;
   isolation: isolate;
   display: flex;
@@ -42,18 +40,17 @@
   min-height: 0;
 }
 
-/* Two classes so it beats `.menu-content` whatever the stylesheet order; the list gives up the content padding and shrinks. */
+/* The list gives up the content padding and shrinks; it scrolls without a visible bar. */
 .select-content .select-list {
   flex: 1 1 auto;
   min-height: 0;
-  max-height: none;
-}
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
 
-.select-item-text {
-  display: flex;
-  flex: 1 1 0%;
-  flex-shrink: 0;
-  white-space: nowrap;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 .select-scroll-button {

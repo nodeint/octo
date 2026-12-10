@@ -8,6 +8,17 @@ import type { FieldWidth } from '../../lib/field-width';
 import { cn } from '../../lib/utils';
 import { Box, type BoxSize } from '../box/Box';
 import { Icon } from '../icon/Icon';
+import {
+  List,
+  ListGroup,
+  ListGroupHeader,
+  ListGroupLabel,
+  ListItem,
+  ListItemAddon,
+  ListItemContent,
+  ListItemTitle,
+} from '../list/List';
+import { Separator } from '../separator/Separator';
 
 type SelectTriggerSize = 'xs' | 'sm' | 'md' | 'lg'
 
@@ -35,14 +46,8 @@ function Select<Value, Multiple extends boolean | undefined = false>({
   return dir ? <DirectionProvider direction={dir}>{root}</DirectionProvider> : root;
 }
 
-function SelectGroup({ className, ...props }: SelectPrimitive.Group.Props): React.JSX.Element {
-  return (
-    <SelectPrimitive.Group
-      data-slot="select-group"
-      className={cn('menu-group', className)}
-      {...props}
-    />
-  );
+function SelectGroup(props: SelectPrimitive.Group.Props): React.JSX.Element {
+  return <SelectPrimitive.Group data-slot="select-group" render={<ListGroup />} {...props} />;
 }
 
 function SelectValue({ className, ...props }: SelectPrimitive.Value.Props): React.JSX.Element {
@@ -144,59 +149,36 @@ function SelectContent({ className, children, width, ...props }: SelectContentPr
       {...props}
     >
       <SelectScrollUpButton />
-      <SelectPrimitive.List className="menu-content menu-group select-list">{children}</SelectPrimitive.List>
+      <SelectPrimitive.List render={<List gap="xs" className="select-list" />}>{children}</SelectPrimitive.List>
       <SelectScrollDownButton />
     </Box>
   );
 }
 
-function SelectLabel({
-  className,
-  ...props
-}: SelectPrimitive.GroupLabel.Props): React.JSX.Element {
+/** The title of a group, in a `ListGroupHeader`. */
+function SelectLabel({ children, ...props }: SelectPrimitive.GroupLabel.Props): React.JSX.Element {
   return (
-    <SelectPrimitive.GroupLabel
-      data-slot="select-label"
-      className={cn('menu-label', className)}
-      {...props}
-    />
+    <SelectPrimitive.GroupLabel data-slot="select-label" render={<ListGroupHeader />} {...props}>
+      <ListGroupLabel>{children}</ListGroupLabel>
+    </SelectPrimitive.GroupLabel>
   );
 }
 
-function SelectItem({
-  className,
-  children,
-  ...props
-}: SelectPrimitive.Item.Props): React.JSX.Element {
+function SelectItem({ children, ...props }: SelectPrimitive.Item.Props): React.JSX.Element {
   return (
-    <SelectPrimitive.Item
-      data-slot="select-item"
-      className={cn('menu-item menu-checkable', className)}
-      {...props}
-    >
-      <SelectPrimitive.ItemText className="select-item-text">
-        {children}
-      </SelectPrimitive.ItemText>
-      <SelectPrimitive.ItemIndicator
-        render={<span className="menu-indicator" />}
-      >
-        <Icon name="check" />
-      </SelectPrimitive.ItemIndicator>
+    <SelectPrimitive.Item data-slot="select-item" render={<ListItem />} {...props}>
+      <ListItemContent>
+        <SelectPrimitive.ItemText render={<ListItemTitle />}>{children}</SelectPrimitive.ItemText>
+      </ListItemContent>
+      <ListItemAddon align="end" data-slot="select-item-indicator">
+        <SelectPrimitive.ItemIndicator render={<Icon name="check" />} />
+      </ListItemAddon>
     </SelectPrimitive.Item>
   );
 }
 
-function SelectSeparator({
-  className,
-  ...props
-}: SelectPrimitive.Separator.Props): React.JSX.Element {
-  return (
-    <SelectPrimitive.Separator
-      data-slot="select-separator"
-      className={cn('menu-separator', className)}
-      {...props}
-    />
-  );
+function SelectSeparator(props: SelectPrimitive.Separator.Props): React.JSX.Element {
+  return <SelectPrimitive.Separator data-slot="select-separator" render={<Separator />} {...props} />;
 }
 
 function SelectScrollUpButton({
