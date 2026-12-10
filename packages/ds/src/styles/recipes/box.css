@@ -136,7 +136,7 @@
   }
 }
 
-/* width: a step of the box size scale on that axis, or `full` for 100%. */
+/* width: a step of the box size scale on that axis, `full` for 100%, or `anchor` for the width of a popup's anchor. */
 [data-box-width] {
   &[data-box-width='xs'] {
     width: var(--surface-w-xs);
@@ -172,6 +172,12 @@
 
   &[data-box-width='full'] {
     width: 100%;
+  }
+
+  /* --anchor-width is set by Base UI on a popup; the minimum keeps a narrow anchor from breaking the layout. */
+  &[data-box-width='anchor'] {
+    width: var(--anchor-width);
+    min-width: var(--surface-w-sm);
   }
 }
 
@@ -211,6 +217,50 @@
 
   &[data-box-height='full'] {
     height: 100%;
+  }
+}
+
+/* maxHeight: a step of the box size scale on the block axis, `full` for 100%, or `available` for the space a popup has left. */
+[data-box-max-height] {
+  &[data-box-max-height='xs'] {
+    max-height: var(--box-h-xs);
+  }
+
+  &[data-box-max-height='sm'] {
+    max-height: var(--box-h-sm);
+  }
+
+  &[data-box-max-height='md'] {
+    max-height: var(--box-h-md);
+  }
+
+  &[data-box-max-height='lg'] {
+    max-height: var(--box-h-lg);
+  }
+
+  &[data-box-max-height='xl'] {
+    max-height: var(--box-h-xl);
+  }
+
+  &[data-box-max-height='2xl'] {
+    max-height: var(--box-h-2xl);
+  }
+
+  &[data-box-max-height='3xl'] {
+    max-height: var(--box-h-3xl);
+  }
+
+  &[data-box-max-height='4xl'] {
+    max-height: var(--box-h-4xl);
+  }
+
+  &[data-box-max-height='full'] {
+    max-height: 100%;
+  }
+
+  /* --available-height is set by Base UI on a popup. */
+  &[data-box-max-height='available'] {
+    max-height: var(--available-height);
   }
 }
 

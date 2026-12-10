@@ -6,7 +6,6 @@ import * as React from 'react';
 import type { MenuItemVariant } from '../../lib/menu-item';
 import { cn } from '../../lib/utils';
 import type { ActionAddonAlign, ActionAddonProps, ActionSize } from '../action/Action';
-import type { BoxSize } from '../box/Box';
 import { Icon } from '../icon/Icon';
 import { Kbd } from '../kbd/Kbd';
 import {
@@ -19,9 +18,9 @@ import {
   ListItemContent,
   ListItemDescription,
   ListItemTitle,
+  ListPopupContent,
 } from '../list/List';
 import { Separator } from '../separator/Separator';
-import { Stack } from '../stack/Stack';
 
 function ContextMenu({ ...props }: ContextMenuPrimitive.Root.Props): React.JSX.Element {
   return <ContextMenuPrimitive.Root data-slot="context-menu" {...props} />;
@@ -46,28 +45,8 @@ function ContextMenuTrigger({
   );
 }
 
-type ContextMenuContentProps = React.ComponentProps<'div'> & {
-  /** A step of the box size scale. Default `sm`. */
-  width?: BoxSize
-}
-
-/** The column of items, painted as an elevated base surface. Put it inside a `ContextMenuPopup`, around the items. */
-function ContextMenuContent({ width = 'sm', style, ...props }: ContextMenuContentProps): React.JSX.Element {
-  return (
-    <Stack
-      data-slot="context-menu-content"
-      tone="base"
-      emphasis="surface-elevate"
-      width={width}
-      p="xs"
-      gap="xs"
-      radius="sm"
-      shadow="floating"
-      bordered={true}
-      {...props}
-    />
-  );
-}
+/** The surface of the items, a `ListPopupContent`. Put it inside a `ContextMenuPopup`, around the items. */
+const ContextMenuContent = ListPopupContent;
 
 type ContextMenuPopupProps = ContextMenuPrimitive.Popup.Props &
   Pick<

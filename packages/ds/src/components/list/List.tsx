@@ -12,6 +12,33 @@ function List(props: ListProps): React.JSX.Element {
   return <Stack data-slot="list" {...props} />;
 }
 
+type ListPopupContentProps = StackProps;
+
+/**
+ * The surface of a popup of rows: an elevated base column. It grows with its rows and scrolls only when the popup
+ * runs out of room in the viewport; pass `maxHeight` to cap it sooner.
+ * Put it inside the popup of a menu, select or combobox, around the `List` parts.
+ * `width="anchor"` makes it as wide as the trigger.
+ */
+function ListPopupContent({ width = 'sm', ...props }: ListPopupContentProps): React.JSX.Element {
+  return (
+    <Stack
+      data-slot="list-popup-content"
+      tone="base"
+      emphasis="surface-elevate"
+      width={width}
+      p="xs"
+      gap="xs"
+      radius="sm"
+      shadow="floating"
+      bordered={true}
+      maxHeight="available"
+      overflowY="auto"
+      {...props}
+    />
+  );
+}
+
 type ListGroupProps = StackProps;
 
 /** A set of rows. Put a `ListGroupHeader` first and name the group with `aria-labelledby` pointing at its `id`. */
@@ -189,5 +216,6 @@ export {
   ListItemDescription,
   ListItemTitle,
   ListItemTrigger,
+  ListPopupContent,
 };
-export type { ListGroupProps, ListIconProps, ListItemButtonProps, ListItemProps, ListItemTriggerProps, ListProps };
+export type { ListGroupProps, ListIconProps, ListItemButtonProps, ListItemProps, ListItemTriggerProps, ListPopupContentProps, ListProps };

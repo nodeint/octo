@@ -11,6 +11,7 @@ import type {
   BoxBorderType,
   BoxBorderWidth,
   BoxGap,
+  BoxMaxHeight,
   BoxOverflow,
   BoxPadding,
   BoxPaddingProps,
@@ -20,6 +21,7 @@ import type {
   BoxShadow,
   BoxSize,
   BoxStyleProps,
+  BoxWidth,
   BoxZ,
 } from '../../types';
 
@@ -34,10 +36,18 @@ type BoxBaseProps<Element extends React.ElementType = 'div'> = useRender.Compone
   & BoxStyleProps
   & BoxPaddingProps
   & {
-    /** The width, a step of the `--surface-w-*` scale or `full`. Ignored while `bleed` covers the inline axis. */
-    width?: BoxSize;
+    /**
+     * The width, a step of the `--surface-w-*` scale, `full`, or `anchor` for the width of the anchor of a popup
+     * (`--anchor-width`, at least `--surface-w-sm`). Ignored while `bleed` covers the inline axis.
+     */
+    width?: BoxWidth;
     /** The height, a step of the `--surface-h-*` scale or `full`. */
     height?: BoxSize;
+    /**
+     * The tallest the box grows: a step of the `--surface-h-*` scale, `full`, or `available` for the space a popup has
+     * left in the viewport (`--available-height`). Pair with `overflowY` to scroll.
+     */
+    maxHeight?: BoxMaxHeight;
     /** The space between children. Takes effect on a flex or grid box, such as Stack and Grid. */
     gap?: BoxGap;
   };
@@ -67,6 +77,7 @@ function BoxRoot({
   bleed,
   width,
   height,
+  maxHeight,
   radius,
   radiusTop,
   radiusBottom,
@@ -108,6 +119,7 @@ function BoxRoot({
       bleed,
       width,
       height,
+      maxHeight,
       radius,
       radiusTop,
       radiusBottom,
@@ -164,5 +176,6 @@ export type {
   BoxRadius,
   BoxShadow,
   BoxSize,
+  BoxWidth,
   BoxZ,
 };

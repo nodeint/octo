@@ -6,7 +6,6 @@ import * as React from 'react';
 
 import type { FieldWidth } from '../../lib/field-width';
 import { cn } from '../../lib/utils';
-import { Box, type BoxSize } from '../box/Box';
 import { Icon } from '../icon/Icon';
 import {
   List,
@@ -17,6 +16,8 @@ import {
   ListItemAddon,
   ListItemContent,
   ListItemTitle,
+  ListPopupContent,
+  type ListPopupContentProps,
 } from '../list/List';
 import { Separator } from '../separator/Separator';
 
@@ -95,14 +96,18 @@ type SelectPopupProps = SelectPrimitive.Popup.Props &
     'align' | 'alignOffset' | 'side' | 'sideOffset' | 'alignItemWithTrigger'
   >
 
-/** The select surface in a portal, placed against the trigger. Compose a `SelectContent` inside it. */
+/**
+ * The select surface in a portal, placed against the trigger. Compose a `SelectContent` inside it.
+ * It opens below the trigger. `alignItemWithTrigger` moves the popup so the chosen item's text sits over
+ * the trigger's value; the popup then overhangs the trigger by the difference of their insets.
+ */
 function SelectPopup({
   className,
   side = 'bottom',
   sideOffset = 4,
   align = 'start',
   alignOffset = 0,
-  alignItemWithTrigger = true,
+  alignItemWithTrigger = false,
   ...props
 }: SelectPopupProps): React.JSX.Element {
   const size = React.useContext(SelectSizeContext);
@@ -128,30 +133,24 @@ function SelectPopup({
   );
 }
 
-type SelectContentProps = React.ComponentProps<'div'> & {
-  /** A step of the box size scale. Omitted, the content is as wide as the trigger. */
-  width?: BoxSize
-}
+type SelectContentProps = ListPopupContentProps
 
-/** The column of items with scroll buttons, as an elevated base surface. Put it inside a `SelectPopup`. */
-function SelectContent({ className, children, width, ...props }: SelectContentProps): React.JSX.Element {
+/** The column of items with scroll buttons, a `ListPopupContent`. Put it inside a `SelectPopup`. */
+function SelectContent({ className, children, width = 'anchor', style, ...props }: SelectContentProps): React.JSX.Element {
   return (
-    <Box
+    <ListPopupContent
       data-slot="select-content"
-      tone="base"
-      emphasis="surface-elevate"
       width={width}
-      p="sm"
-      radius="md"
-      shadow="floating"
-      bordered={true}
+      overflowY="hidden"
       className={cn('select-content', className)}
+      // The popup caps the height and the list scrolls, so the content fills the popup instead of capping itself.
+      style={{ maxHeight: 'none', ...style }}
       {...props}
     >
       <SelectScrollUpButton />
       <SelectPrimitive.List render={<List gap="xs" className="select-list" />}>{children}</SelectPrimitive.List>
       <SelectScrollDownButton />
-    </Box>
+    </ListPopupContent>
   );
 }
 

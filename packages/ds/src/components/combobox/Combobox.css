@@ -1,10 +1,4 @@
 
-/* Without a `width` step the content is as wide as the input; the minimum width keeps a narrow input from breaking the layout. */
-.combobox-content:not([data-box-width]) {
-  width: var(--anchor-width);
-  min-width: var(--surface-w-sm);
-}
-
 .combobox-popup {
   max-height: var(--available-height);
   max-width: var(--available-width);
@@ -12,10 +6,6 @@
 
 .combobox-content {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  max-height: var(--available-height);
-  overflow: hidden;
 }
 
 .combobox-list {

@@ -7,12 +7,11 @@ import { type ApprovedActionPaint, withDefaultVariant } from '../../lib/action';
 import type { FieldWidth } from '../../lib/field-width';
 import { cn } from '../../lib/utils';
 import { Action } from '../action/Action';
-import { Box, type BoxSize } from '../box/Box';
 import { Button, type ButtonShape, type ButtonSize } from '../button/Button';
 import { Icon } from '../icon/Icon';
 import { Input } from '../input/Input';
 import { InputGroup, InputGroupAddon, InputGroupButton, type InputGroupVariant } from '../input-group/InputGroup';
-import { List, ListGroup, ListGroupHeader, ListGroupLabel, ListItem, ListItemAddon, ListItemContent } from '../list/List';
+import { List, ListGroup, ListGroupHeader, ListGroupLabel, ListItem, ListItemAddon, ListItemContent, ListPopupContent, type ListPopupContentProps } from '../list/List';
 import { Separator } from '../separator/Separator';
 import { TextHighlight } from '../text-highlight/TextHighlight';
 
@@ -276,23 +275,15 @@ function ComboboxPopup({
   );
 }
 
-type ComboboxContentProps = React.ComponentProps<'div'> & {
-  /** A step of the box size scale. Omitted, the content is as wide as the input. */
-  width?: BoxSize
-}
+type ComboboxContentProps = ListPopupContentProps
 
-/** The search, list and empty state, as an elevated base surface. Put it inside a `ComboboxPopup`. */
-function ComboboxContent({ className, width, ...props }: ComboboxContentProps): React.JSX.Element {
+/** The search, list and empty state, a `ListPopupContent`. Put it inside a `ComboboxPopup`. */
+function ComboboxContent({ className, width = 'anchor', ...props }: ComboboxContentProps): React.JSX.Element {
   return (
-    <Box
+    <ListPopupContent
       data-slot="combobox-content"
-      tone="base"
-      emphasis="surface-elevate"
       width={width}
-      p="sm"
-      radius="md"
-      shadow="floating"
-      bordered={true}
+      overflowY="hidden"
       className={cn('combobox-content', className)}
       {...props}
     />

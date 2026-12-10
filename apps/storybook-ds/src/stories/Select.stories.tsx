@@ -285,7 +285,7 @@ export const AlignItem: Story = {
     docs: { description: { story: 'The list can align the chosen item over the trigger or open below it.' } },
   },
   render: function AlignItemDemo(args: React.ComponentProps<typeof SelectTrigger>): React.JSX.Element {
-    const [alignItemWithTrigger, setAlignItemWithTrigger] = React.useState(true);
+    const [alignItemWithTrigger, setAlignItemWithTrigger] = React.useState(false);
 
     return (
       <FieldGroup>

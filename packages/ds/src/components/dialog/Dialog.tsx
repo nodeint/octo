@@ -151,7 +151,7 @@ function DialogDescription(props: DialogPrimitive.Description.Props): React.JSX.
 }
 
 /** The content between header and footer. With `scroll="inside"` it is the part that scrolls. */
-function DialogBody(props: BoxProps): React.JSX.Element {
+function DialogBody(props: Omit<BoxProps, 'maxHeight'>): React.JSX.Element {
   const isScrollInside = React.useContext(DialogScrollInsideContext);
   return isScrollInside
     ? <PanelScrollArea data-slot="dialog-body" {...props} />

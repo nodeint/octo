@@ -7,7 +7,6 @@ import { type ApprovedActionPaint, withDefaultVariant } from '../../lib/action';
 import type { MenuItemVariant } from '../../lib/menu-item';
 import { cn } from '../../lib/utils';
 import { Action, type ActionAddonAlign, type ActionAddonProps, type ActionSize } from '../action/Action';
-import type { BoxSize } from '../box/Box';
 import type { ButtonShape, ButtonSize } from '../button/Button';
 import { Icon } from '../icon/Icon';
 import {
@@ -20,9 +19,9 @@ import {
   ListItemContent,
   ListItemDescription,
   ListItemTitle,
+  ListPopupContent,
 } from '../list/List';
 import { Separator } from '../separator/Separator';
-import { Stack } from '../stack/Stack';
 
 function DropdownMenu({ ...props }: MenuPrimitive.Root.Props): React.JSX.Element {
   return <MenuPrimitive.Root data-slot="dropdown-menu" {...props} />;
@@ -74,34 +73,8 @@ function DropdownMenuTrigger({
   );
 }
 
-type DropdownMenuContentProps = React.ComponentProps<'div'> & {
-  /** A step of the box size scale, or `anchor` for the width of the trigger. Default `sm`. */
-  width?: BoxSize | 'anchor'
-}
-
-/** The column of items, painted as an elevated base surface. Put it inside a `DropdownMenuPopup`, around the items. */
-function DropdownMenuContent({ width = 'sm', style, ...props }: DropdownMenuContentProps): React.JSX.Element {
-  return (
-    <Stack
-      data-slot="dropdown-menu-content"
-      tone="base"
-      emphasis="surface-elevate"
-      width={width === 'anchor' ? undefined : width}
-      p="xs"
-      gap="xs"
-      radius="sm"
-      shadow="floating"
-      bordered={true}
-      overflowY="auto"
-      style={{
-        maxHeight: 'min(var(--surface-h-lg), var(--available-height))',
-        ...(width === 'anchor' ? { width: 'var(--anchor-width)', minWidth: 'var(--surface-w-sm)' } : undefined),
-        ...style,
-      }}
-      {...props}
-    />
-  );
-}
+/** The surface of the items, a `ListPopupContent`. Put it inside a `DropdownMenuPopup`, around the items. */
+const DropdownMenuContent = ListPopupContent;
 
 type DropdownMenuPopupProps = MenuPrimitive.Popup.Props &
   Pick<

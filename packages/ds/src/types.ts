@@ -48,6 +48,12 @@ type BoxBleed = 'x' | 'y' | 'all' | 'top' | 'bottom' | 'start' | 'end';
 /** A step of the box size scale (`--surface-w-*` on width, `--surface-h-*` on height), or `full` for 100%. */
 type BoxSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full';
 
+/** A box width: a step of the box size scale, or `anchor` for the width of the element a popup is anchored to. */
+type BoxWidth = BoxSize | 'anchor';
+
+/** A box max height: a step of the box size scale, or `available` for the space a popup has left in the viewport. */
+type BoxMaxHeight = BoxSize | 'available';
+
 /**
  * The props every box-like component takes whatever its scales: the box model, the position and the border.
  * The padding, gap, width and height scales differ per component and are declared beside it.
@@ -133,6 +139,7 @@ export type {
   BoxBorderType,
   BoxBorderWidth,
   BoxGap,
+  BoxMaxHeight,
   BoxOverflow,
   BoxPadding,
   BoxPaddingProps,
@@ -142,5 +149,6 @@ export type {
   BoxShadow,
   BoxSize,
   BoxStyleProps,
+  BoxWidth,
   BoxZ,
 };
