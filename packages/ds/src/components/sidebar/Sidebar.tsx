@@ -7,15 +7,9 @@ import { type OmitFromUnion } from '../../lib/paint';
 import { clampWidth, type SidebarSide, widthAfterDrag, widthAfterKey } from '../../lib/sidebar-width';
 import { cn } from '../../lib/utils';
 import type { ActionSize } from '../action/Action';
-import { Box } from '../box/Box';
+import { Box, type BoxProps } from '../box/Box';
 import { Button } from '../button/Button';
-import {
-  Collapsible,
-  CollapsibleIcon,
-  type CollapsibleIconProps,
-  CollapsiblePanel,
-  CollapsibleTrigger,
-} from '../collapsible/Collapsible';
+import type { CollapsibleIconProps } from '../collapsible/Collapsible';
 import {
   Drawer,
   DrawerContent,
@@ -25,7 +19,6 @@ import {
   DrawerViewport,
 } from '../drawer/Drawer';
 import { Icon, type IconProps } from '../icon/Icon';
-import { ListItemButton, type ListItemButtonProps, ListItemContent, ListItemTitle } from '../list/List';
 import {
   Panel,
   PanelFooter,
@@ -39,7 +32,7 @@ import {
 } from '../panel/Panel';
 import { Separator } from '../separator/Separator';
 import { Stack, type StackProps } from '../stack/Stack';
-import { Text } from '../text/Text';
+import { Text, type TextProps } from '../text/Text';
 import { Tooltip, TooltipContent, TooltipPopup, TooltipTrigger } from '../tooltip/Tooltip';
 import {
   Tree,
@@ -309,52 +302,21 @@ function SidebarFooter({
   return <PanelFooter data-slot="sidebar-footer" bordered={bordered} filled={filled} className={cn('sidebar-footer', className)} {...props} />;
 }
 
-type SidebarGroupProps = StackProps & {
-  /** The group title. Without it the group is a bare list. */
-  label?: React.ReactNode
-  /** Lets the title fold the group. */
-  collapsible?: boolean
-  /** Whether a collapsible group starts open. */
-  defaultOpen?: boolean
+/** The row above a group's rows. It folds away while the sidebar shows only icons. Put a `SidebarGroupLabel` in it. */
+function SidebarGroupHeader({ className, ...props }: BoxProps): React.JSX.Element {
+  return <Box px="sm" className={cn('sidebar-fold sidebar-group-header', className)} {...props} />;
 }
 
-/** A titled set of rows. */
-function SidebarGroup({
-  label,
-  collapsible = false,
-  defaultOpen = true,
-  children,
-  ...props
-}: SidebarGroupProps): React.JSX.Element {
-  const labelId = React.useId();
-  if (collapsible && label !== undefined) {
-    return (
-      <Collapsible defaultOpen={defaultOpen}>
-        <CollapsibleTrigger
-          render={<ListItemButton variant="ghost" justify="space-between" />}
-          className="sidebar-fold sidebar-group-trigger"
-        >
-          {label}
-          <CollapsibleIcon />
-        </CollapsibleTrigger>
-        <CollapsiblePanel>
-          <Stack role="group" aria-label={typeof label === 'string' ? label : undefined} gap="xs" {...props}>
-            {children}
-          </Stack>
-        </CollapsiblePanel>
-      </Collapsible>
-    );
-  }
-  return (
-    <Stack role="group" aria-labelledby={label === undefined ? undefined : labelId} gap="xs" {...props}>
-      {label !== undefined && (
-        <Box px="md" className="sidebar-fold sidebar-group-label">
-          <Text id={labelId} variant="label-sm" emphasis="subtle">{label}</Text>
-        </Box>
-      )}
-      {children}
-    </Stack>
-  );
+/** The title of a `SidebarGroup`. Give it an `id` and point the group's `aria-labelledby` at it. */
+function SidebarGroupLabel(props: TextProps): React.JSX.Element {
+  return <Text variant="body" emphasis="subtle" {...props} />;
+}
+
+type SidebarGroupProps = StackProps;
+
+/** A set of rows. Put a `SidebarGroupHeader` first and name the group with `aria-labelledby` pointing at its `id`. */
+function SidebarGroup(props: SidebarGroupProps): React.JSX.Element {
+  return <Stack role="group" gap="xs" {...props} />;
 }
 
 /**
@@ -382,7 +344,7 @@ function SidebarButton({ className, ...props }: TreeButtonProps): React.JSX.Elem
 
 /** The leading icon of a row: a `TreeItemIcon`. It stays visible while the sidebar shows only icons. */
 function SidebarMenuIcon(props: IconProps): React.JSX.Element {
-  return <TreeItemIcon {...props} />;
+  return <TreeItemIcon emphasis='subtle' {...props} />;
 }
 
 type SidebarButtonTriggerProps = TreeTriggerProps & {
@@ -546,9 +508,14 @@ function SidebarRail({ className, ...props }: React.ComponentProps<'div'>): Reac
 
 export {
   Sidebar,
+  SidebarButton,
+  SidebarButtonAddon,
+  SidebarButtonTrigger,
   SidebarContent,
   SidebarFooter,
   SidebarGroup,
+  SidebarGroupHeader,
+  SidebarGroupLabel,
   SidebarHeader,
   SidebarHeaderAction,
   SidebarHeaderContent,
@@ -559,9 +526,6 @@ export {
   SidebarMenuGroup,
   SidebarMenuIcon,
   SidebarMenuItem,
-  SidebarButton,
-  SidebarButtonAddon,
-  SidebarButtonTrigger,
   SidebarMenuSub,
   SidebarProvider,
   SidebarRail,
@@ -570,9 +534,9 @@ export {
   useSidebar,
 };
 export type {
+  SidebarButtonTriggerProps,
   SidebarCollapsedMode,
   SidebarGroupProps,
-  SidebarButtonTriggerProps,
   SidebarMode,
   SidebarProps,
   SidebarProviderProps,

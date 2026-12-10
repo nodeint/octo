@@ -76,12 +76,8 @@
     max-height: var(--sidebar-fold-size, none);
   }
 
-  & .sidebar-group-label {
+  & .sidebar-group-header {
     --sidebar-fold-size: 1.5em;
-  }
-
-  & .sidebar-group-trigger {
-    --sidebar-fold-size: var(--action-height);
   }
 
   /* A row keeps its layout and only its icon moves: the label is cut by the row, which the narrowing width shrinks. */

@@ -20,6 +20,8 @@ import {
   SidebarContent,
   SidebarFooter,
   SidebarGroup,
+  SidebarGroupHeader,
+  SidebarGroupLabel,
   SidebarHeader,
   SidebarMenu,
   SidebarMenuChevron,
@@ -167,7 +169,10 @@ export const RowActions: Story = {
             <Media></Media>
           </SidebarHeader>
           <SidebarContent>
-            <SidebarGroup label="Today">
+            <SidebarGroup aria-labelledby="sidebar-today">
+              <SidebarGroupHeader>
+                <SidebarGroupLabel id="sidebar-today">Today</SidebarGroupLabel>
+              </SidebarGroupHeader>
               <SidebarMenu aria-label="Today">
                 <SidebarMenuItem selected>
                   <SidebarButton>
@@ -194,7 +199,10 @@ export const RowActions: Story = {
                 </SidebarMenuItem>
               </SidebarMenu>
             </SidebarGroup>
-            <SidebarGroup label="Yesterday">
+            <SidebarGroup aria-labelledby="sidebar-yesterday">
+              <SidebarGroupHeader>
+                <SidebarGroupLabel id="sidebar-yesterday">Yesterday</SidebarGroupLabel>
+              </SidebarGroupHeader>
               <SidebarMenu aria-label="Yesterday">
                 <SidebarMenuItem>
                   <SidebarButton>

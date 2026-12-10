@@ -7,6 +7,8 @@ import {
   SidebarContent,
   SidebarFooter,
   SidebarGroup,
+  SidebarGroupHeader,
+  SidebarGroupLabel,
   SidebarHeader,
   SidebarHeaderContent,
   SidebarHeaderMedia,
@@ -60,7 +62,10 @@ export function AdminSidebar(props: SidebarProps): React.JSX.Element {
         <SidebarHeaderContent><SidebarHeaderTitle>Octo Admin</SidebarHeaderTitle></SidebarHeaderContent>
       </SidebarHeader>
       <SidebarContent>
-        <SidebarGroup label="Platform">
+        <SidebarGroup aria-labelledby="sidebar-platform">
+          <SidebarGroupHeader>
+            <SidebarGroupLabel id="sidebar-platform">Platform</SidebarGroupLabel>
+          </SidebarGroupHeader>
           <SidebarMenu aria-label="Platform">
             <NavItem icon="home" selected href="#dashboard">Dashboard</NavItem>
             <NavItem icon="inbox" badge="3" href="#inbox">Inbox</NavItem>
@@ -77,7 +82,10 @@ export function AdminSidebar(props: SidebarProps): React.JSX.Element {
             </SidebarMenuSub>
           </SidebarMenu>
         </SidebarGroup>
-        <SidebarGroup label="Workspace" collapsible>
+        <SidebarGroup aria-labelledby="sidebar-workspace">
+          <SidebarGroupHeader>
+            <SidebarGroupLabel id="sidebar-workspace">Workspace</SidebarGroupLabel>
+          </SidebarGroupHeader>
           <SidebarMenu aria-label="Workspace">
             <NavItem icon="database" href="#data">Data</NavItem>
             <NavItem icon="settings" href="#settings">Settings</NavItem>
