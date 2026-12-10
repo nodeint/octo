@@ -32,6 +32,7 @@
 
 /* Recipes */
 @import "./recipes/index.css" layer(recipes);
+@import "../components/media/Media.css" layer(recipes);
 
 /* Components */
 @import "./components.css" layer(components);

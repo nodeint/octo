@@ -67,7 +67,7 @@ Read direction:
   `--action-radius` and `--icon-size` for `Action.css`. A component that sizes a glyph reads `--icon-size`
   with its own step as the fallback.
 
-`media.css` is the `media` skin shared by the media parts of media, empty, item, attachment and alert dialog.
+`components/media/Media.css` is the `media` skin shared by the media parts of media, empty, item, attachment and alert dialog.
 A part sets `--media-size` (or `--media-width` and `--media-height`), `--media-radius`, `--media-background`,
 `--media-fg` and `--media-icon-size` on its own root, and an image part adds `data-media-fit="image"`.
 
@@ -95,7 +95,7 @@ sets the gap and `data-orientation` (`vertical`, `horizontal`) the axis and `dat
 A size also declares `--stack-inset` and `--stack-radius`, which a padded or rounded box reads on its own root.
 A component never declares `display`, `flex-direction` or `gap` on a stack. The `Stack` component adds the class itself.
 
-`overlay.css` holds only the `overlay-*` keyframes shared by modal and anchored overlays; it has no selectors.
+The `overlay-*` keyframes shared by modal and anchored overlays live in `utilities.css`.
 `Panel.css` (in the `components` layer) is the `panel` shell (flex column, inset, gap) and the `panel-footer` band that
 card, dialog, alert dialog and drawer share. It owns the panel size: `data-panel-size` (`xs`, `sm`, `md`, `lg`; `md`
 without the attribute) sets

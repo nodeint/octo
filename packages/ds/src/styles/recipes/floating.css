@@ -5,7 +5,7 @@
  *   floating-popup     the popup: only the slide-in and zoom-out motion from the side it opens toward. Fill, edge, width,
  *                        corner, padding and gap belong to the component
  * Motion reads `data-open` / `data-closed` (Base UI) and slides by `--floating-slide-distance`.
- * The `overlay-*` keyframes live in overlay.css.
+ * The `overlay-*` keyframes live in utilities.css.
  */
 .floating-positioner {
   isolation: isolate;

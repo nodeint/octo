@@ -1,6 +1,6 @@
 /*
  * Modal skin: scrim, panel surface, footer band and close button, shared by dialog,
- * alert dialog and drawer. A component adds the classes it needs. Keyframes live in overlay.css.
+ * alert dialog and drawer. A component adds the classes it needs. Keyframes live in utilities.css.
  *
  * Placement is a second class next to `modal-content`, which paints only: `modal-centered` for a panel in the middle
  * of the screen, `modal-side` (with `modal-side-viewport` around it and `modal-side-overlay` on the scrim) for a panel
