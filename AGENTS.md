@@ -47,6 +47,7 @@ Explicit user instructions take precedence over skill guidance.
 | [`eslint`](.agents/skills/eslint/SKILL.md) | Creating or changing `.ts` or `.tsx`, reviewing those files against repository lint rules, or validating ESLint |
 | [`testing`](.agents/skills/testing/SKILL.md) | Writing, changing, reviewing, or deleting tests, or deciding what a test should cover |
 | [`storybook-stories`](.agents/skills/storybook-stories/SKILL.md) | Creating, changing, or reviewing a story file in `apps/storybook-ds` |
+| [`design-system`](.agents/skills/design-system/SKILL.md) | Building UI with `@workspace/ds` components, or checking which components exist |
 | [`typescript`](.agents/skills/typescript/SKILL.md) | Creating, changing, or reviewing `.ts` or `.tsx` files against TypeScript coding standards |
 | [`create-issue`](.agents/skills/create-issue/SKILL.md) | Creating or rewriting a repository GitHub issue |
 | [`checkout-issue`](.agents/skills/checkout-issue/SKILL.md) | Reading or starting work on a repository GitHub issue |
