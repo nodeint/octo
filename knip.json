@@ -46,11 +46,6 @@
         "src/utils/index.ts"
       ]
     },
-    "packages/ui": {
-      "project": [
-        "src/**/*.{ts,tsx}"
-      ]
-    },
     "packages/ds": {
       "entry": [
         "scripts/*.mjs"

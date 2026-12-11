@@ -6,6 +6,9 @@ import { Icon } from '@workspace/ds/icon';
 import type { SidebarProps } from '@workspace/ds/sidebar';
 import {
   Sidebar,
+  SidebarButton,
+  SidebarButtonAddon,
+  SidebarButtonTrigger,
   SidebarContent,
   SidebarFooter,
   SidebarGroup,
@@ -21,12 +24,8 @@ import {
   SidebarMenuGroup,
   SidebarMenuIcon,
   SidebarMenuItem,
-  SidebarButton,
-  SidebarButtonAddon,
-  SidebarButtonTrigger,
   SidebarMenuSub,
   SidebarRail,
-  SidebarTrigger,
 } from '@workspace/ds/sidebar';
 
 type NavItemProps = {

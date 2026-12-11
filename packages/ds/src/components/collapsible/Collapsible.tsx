@@ -30,7 +30,10 @@ function Collapsible({
   );
 }
 
-/** The toggle. It renders no skin of its own, a bare `<button>`: pass `render` to wear one, such as `Button` or `ListItemButton`. */
+/**
+ * The toggle. It renders no skin of its own, a bare `<button>`:
+ * pass `render` to wear one, such as `Button` or `ListItemButton`.
+ */
 function CollapsibleTrigger({
   className,
   ...props

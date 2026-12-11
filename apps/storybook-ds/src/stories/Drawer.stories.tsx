@@ -64,7 +64,10 @@ function Profile({ side, showCloseButton = true, dir }: {
           <DrawerContentPopup dir={dir}>
             <DrawerContent>
               <DrawerHeader><DrawerHeaderContent><DrawerTitle>Edit profile</DrawerTitle>
-                <DrawerDescription>Make changes to your profile here. Click save when you&apos;re done.</DrawerDescription></DrawerHeaderContent></DrawerHeader>
+                <DrawerDescription>
+                  Make changes to your profile here. Click save when you&apos;re done.
+                </DrawerDescription>
+              </DrawerHeaderContent></DrawerHeader>
               <DrawerBody><FieldGroup>
                 <Field>
                   <FieldLabel htmlFor="drawer-name">Name</FieldLabel>
@@ -139,7 +142,8 @@ function NestedProfile({ side }: { side: DrawerSide }): React.JSX.Element {
           <DrawerContentPopup>
             <DrawerContent>
               <DrawerHeader><DrawerHeaderContent><DrawerTitle>Account</DrawerTitle>
-                <DrawerDescription>Manage your account settings.</DrawerDescription></DrawerHeaderContent></DrawerHeader>
+                <DrawerDescription>Manage your account settings.</DrawerDescription>
+              </DrawerHeaderContent></DrawerHeader>
               <Drawer side={side}>
                 <DrawerTrigger render={<Button variant="outline">Change password</Button>} />
                 <DrawerPortal>
@@ -147,7 +151,8 @@ function NestedProfile({ side }: { side: DrawerSide }): React.JSX.Element {
                     <DrawerContentPopup>
                       <DrawerContent>
                         <DrawerHeader><DrawerHeaderContent><DrawerTitle>Change password</DrawerTitle>
-                          <DrawerDescription>Enter a new password for your account.</DrawerDescription></DrawerHeaderContent></DrawerHeader>
+                          <DrawerDescription>Enter a new password for your account.</DrawerDescription>
+                        </DrawerHeaderContent></DrawerHeader>
                         <DrawerBody>
                           <Field>
                             <FieldLabel htmlFor="drawer-nested-password">New password</FieldLabel>

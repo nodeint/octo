@@ -116,7 +116,10 @@ function DrawerCloseButton({ ...props }: DrawerPrimitive.Close.Props): React.JSX
   );
 }
 
-/** The drawer's content (`Drawer.Content`): a `Panel`, so its parts are the `Panel` parts. Place it inside `DrawerContentPopup`. */
+/**
+ * The drawer's content (`Drawer.Content`): a `Panel`, so its parts are the `Panel` parts.
+ * Place it inside `DrawerContentPopup`.
+ */
 function DrawerContent({
   className,
   ...props
@@ -136,7 +139,10 @@ function DrawerContent({
   );
 }
 
-/** The header band of the drawer, a `PanelHeader`. Put `DrawerHeaderContent` in it to hold the title and description. */
+/**
+ * The header band of the drawer, a `PanelHeader`.
+ * Put `DrawerHeaderContent` in it to hold the title and description.
+ */
 function DrawerHeader(props: React.ComponentProps<typeof PanelHeader>): React.JSX.Element {
   return <PanelHeader data-drawer="header" {...props} />;
 }

@@ -5,7 +5,7 @@ import { Tooltip, TooltipContent, TooltipPopup, TooltipTrigger } from '@workspac
 
 /*
  * Deviations from https://ui.shadcn.com/docs/components/base/tooltip:
- * - The keyboard shortcut story shows the key as plain text, because `Kbd` lives in `@workspace/ui`.
+ * - The keyboard shortcut story shows the key as plain text.
  * - The disabled trigger wrapper uses an inline style instead of Tailwind classes.
  * - Each side is its own story, and the RTL story shows one side only.
  * - The RTL story passes `dir="rtl"` to the `TooltipPopup` (it renders in a portal) and uses a fixed Arabic

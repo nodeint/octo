@@ -162,6 +162,8 @@ export const CloseButtonHidden: Story = {
 };
 
 function Share({ layout }: { layout: 'end' | 'stack' }): React.JSX.Element {
+  const footerProps: React.ComponentProps<typeof DialogFooter> =
+    layout === 'stack' ? { direction: 'column' } : { justify: 'flex-end' };
   return (
     <Dialog>
       <DialogTrigger render={<Button variant="outline">Open dialog</Button>} />
@@ -173,7 +175,7 @@ function Share({ layout }: { layout: 'end' | 'stack' }): React.JSX.Element {
             <DialogDescription>Anyone who has this link will be able to view this.</DialogDescription>
           </DialogHeaderContent>
         </DialogHeader>
-        <DialogFooter layout={layout}>
+        <DialogFooter {...footerProps}>
           <DialogClose>Cancel</DialogClose>
           <Button>Copy link</Button>
         </DialogFooter>

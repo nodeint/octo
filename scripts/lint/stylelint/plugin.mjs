@@ -1,5 +1,5 @@
 /**
- * Local Stylelint plugin for the `@workspace/ui` token axes.
+ * Local Stylelint plugin for the `@workspace/ds` token axes.
  *
  * - `octo/token-tier`: a component, recipe, `base.css` or `utilities.css` must not read a raw color scale
  *   (`styles/swatches/` and the `--base-<n>` steps in `styles/theme/base.css`); it reads a theme role. A theme file
@@ -9,7 +9,7 @@
  * - `octo/data-hook-selector`: component, recipe, and `base.css` files must not select a class or `data-slot`;
  *   they select a part by its `data-<component>` attribute. `utilities.css` keeps its classes.
  *
- * A token's axis is the place of the file that declares it in `packages/ds`: `styles/theme/` and `styles/swatches/` are the theme axis, `styles/dimension.css` is the layout axis; component CSS in `packages/ui` has no sibling `styles/`, so it reads the `packages/ds` one.
+ * A token's axis is the place of the file that declares it in `packages/ds`: `styles/theme/` and `styles/swatches/` are the theme axis, `styles/dimension.css` is the layout axis.
  * A custom property declared in `styles/recipes/` is a component token: it may read any token.
  * The other declarations of a recipe are consumer reads.
  * `typography.css`, `components.css`, `variants.css` and `appearance/` are not checked.
@@ -113,7 +113,7 @@ export function classifyFile(file, pathApi = path) {
   }
 }
 
-/** `packages/ui` has no `styles/` of its own: its components read the design system's, in `packages/ds`. */
+/** A package without a `styles/` of its own reads the `packages/ds` one. */
 function resolveStylesDir(stylesDir) {
   if (existsSync(stylesDir)) return stylesDir;
   return join(stylesDir, '..', '..', '..', 'ds', 'src', 'styles');

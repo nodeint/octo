@@ -5,7 +5,7 @@
  */
 
 :root {
-  /* Space: one scale for padding and for the gap between children. Outside @workspace/ui, spacing reads a step of it. */
+  /* Space: one scale for padding and for the gap between children. Outside the design system, spacing reads a step of it. */
   --surface-space-xs: 0.25rem;
   --surface-space-sm: 0.5rem;
   --surface-space-md: 1rem;

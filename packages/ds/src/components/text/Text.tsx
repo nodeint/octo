@@ -95,4 +95,4 @@ type TextComponent = <Element extends React.ElementType = 'span'>(props: TextPro
 const Text = TextRoot as TextComponent;
 
 export { Text };
-export type { TextAlign, TextLineHeight, TextOverflow, TextProps, TextRole, TextEmphasis };
+export type { TextAlign, TextEmphasis,TextLineHeight, TextOverflow, TextProps, TextRole };

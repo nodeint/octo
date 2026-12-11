@@ -7,7 +7,6 @@ import { type OmitFromUnion } from '../../lib/paint';
 import { clampWidth, type SidebarSide, widthAfterDrag, widthAfterKey } from '../../lib/sidebar-width';
 import { cn } from '../../lib/utils';
 import { type ActionAddonProps, type ActionBoxProps, type ActionSize } from '../action/Action';
-import { Box, type BoxProps } from '../box/Box';
 import { Button } from '../button/Button';
 import type { CollapsibleIconProps } from '../collapsible/Collapsible';
 import {

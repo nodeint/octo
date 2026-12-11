@@ -1,6 +1,6 @@
 # storybook-ds
 
-Storybook app for browsing and developing `@workspace/ds` components. It does not depend on `@workspace/ui`.
+Storybook app for browsing and developing `@workspace/ds` components.
 
 | Path | Purpose |
 | --- | --- |
@@ -19,7 +19,7 @@ pnpm --filter storybook-ds test:update
 ## Rules
 
 - Private and never published; it only consumes `@workspace/ds` by package name.
-- Stories use plain HTML elements for content, never `@workspace/ui`.
+- Stories use plain HTML elements for content.
 - Set `title` to `Components/<Component>`.
 - Story files follow the [`storybook-stories`](../../.agents/skills/storybook-stories/SKILL.md) skill.
   Shared helpers are in `src/support/`.

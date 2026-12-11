@@ -57,4 +57,3 @@ function toBoxState(input: BoxStateInput): Record<string, string | number | unde
 }
 
 export { toBoxState };
-export type { BoxStateInput };

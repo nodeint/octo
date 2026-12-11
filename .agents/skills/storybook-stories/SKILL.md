@@ -70,7 +70,7 @@ Shared helpers live in `apps/storybook-ds/src/support/`; layout and the docs pag
    container needs one. Never add a layout decorator; `storyLayoutDecorator` is global.
 9. **helpers**: Import shared helpers from `support/` and do not copy them.
    A helper used by one file stays in that file. Move it to `support/` when a second file needs it.
-10. **content**: Use plain HTML or `@workspace/ds` components only, never `@workspace/ui`.
+10. **content**: Use plain HTML elements or `@workspace/ds` components only.
 11. **screenshots**: After adding or renaming a story, run `test:update`, review the images,
     delete baselines for removed IDs, and commit the light and dark images.
     Before committing, `pnpm test:storybook:ds` must pass and leave `git status --porcelain apps/storybook-ds`

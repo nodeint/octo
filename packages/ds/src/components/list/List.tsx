@@ -76,8 +76,11 @@ type ListItemProps = Omit<ActionProps<'div'>, 'variant' | 'tone' | 'emphasis' | 
 type ListItemButtonProps = Omit<ActionProps<'button'>, 'variant' | 'tone' | 'emphasis' | 'size' | 'shape'> & ListItemOwnProps;
 
 /** The paint of a row: the selected pair for the current page, else the pair of its variant. */
-function listItemPaint(variant: ListItemVariant, active: boolean): { tone: 'base' | 'destructive', emphasis: 'ghost' | 'solid-subtle' } {
-  if (active) {
+function listItemPaint(
+  variant: ListItemVariant,
+  isActive: boolean,
+): { tone: 'base' | 'destructive', emphasis: 'ghost' | 'solid-subtle' } {
+  if (isActive) {
     return { tone: 'base', emphasis: 'solid-subtle' };
   }
   return { tone: variant === 'destructive' ? 'destructive' : 'base', emphasis: 'ghost' };
@@ -217,4 +220,12 @@ export {
   ListItemTrigger,
   ListPopupContent,
 };
-export type { ListGroupProps, ListIconProps, ListItemButtonProps, ListItemProps, ListItemTriggerProps, ListPopupContentProps, ListProps };
+export type {
+  ListGroupProps,
+  ListIconProps,
+  ListItemButtonProps,
+  ListItemProps,
+  ListItemTriggerProps,
+  ListPopupContentProps,
+  ListProps,
+};

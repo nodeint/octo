@@ -14,54 +14,100 @@
   layout can hold it. `side` puts it left or right. `SidebarProvider` holds one sidebar's `mode` (`expanded`, `icon`,
   `hidden`) and width, controlled or not, and stores nothing. Parts: `SidebarHeader`, `SidebarContent`,
   `SidebarFooter`, `SidebarGroup`, `SidebarMenu` and its row parts `SidebarMenuItem`, `SidebarMenuSub`, `SidebarButton`,
-  `SidebarMenuIcon`, `SidebarButtonTrigger`, `SidebarButtonAddon`, `SidebarMenuChevron` and `SidebarMenuGroup`, each a thin wrapper of the `Tree` part of
+  `SidebarMenuIcon`, `SidebarButtonTrigger`, `SidebarButtonAddon`, `SidebarMenuChevron` and `SidebarMenuGroup`, each a
+  thin wrapper of the `Tree` part of
   the same name (nested to any depth),
   `SidebarSeparator`, `SidebarTrigger` and `SidebarRail` (resizes by drag or keyboard). `overlay` shows it in a
   `Drawer`; the app decides when. Add `useSidebar` and the `--sidebar-width-icon` token.
 - Add `AppShell` to `@workspace/ds/app-shell`: `AppShell`, `AppShellHeader`, `AppShellBody` and `AppShellMain`,
   a basic admin frame to try a sidebar in.
-- Add `position` (`static`, `relative`, `absolute`, `fixed`, `sticky`), `overflow`, `overflowX` and `overflowY` (`visible`, `hidden`, `clip`, `auto`, `scroll`) to `Box`. `BoxPosition` and `BoxOverflow` are exported.
-- Add `Float` to `@workspace/ds/float`: anchors an element's center to an edge, corner or center of a positioned container with `placement`, `offsetX`, `offsetY` and `offset`, and `inside` to put its edge, not its center, on the anchor. It follows the writing direction.
+- Add `position` (`static`, `relative`, `absolute`, `fixed`, `sticky`), `overflow`, `overflowX` and `overflowY`
+  (`visible`, `hidden`, `clip`, `auto`, `scroll`) to `Box`. `BoxPosition` and `BoxOverflow` are exported.
+- Add `Float` to `@workspace/ds/float`: anchors an element's center to an edge, corner or center of a positioned
+  container with `placement`, `offsetX`, `offsetY` and `offset`, and `inside` to put its edge, not its center, on the
+  anchor. It follows the writing direction.
   `AttachmentPreviewAction` is now a `Float`; its look is unchanged.
 - Add `opacity` to `Media` (`dim` fades the frame) and a `none` step to its `radius` (square corners).
-- `Attachment` has no `orientation` (breaking). Put an `AttachmentPreview` first for a picture over the row; `bleed` reaches the top and sides. `AttachmentPreviewAction` is a control over its corner. `AttachmentOrientation` is removed.
-- Add `size` to `Item` with a new `sm` step (smaller padding, corners and media). Unset, a row takes its `ItemGroup`'s size, or `md`. `Attachment` is `sm`.
-- Move `Attachment` (with its parts) to `@workspace/ds/attachment`. All remain exported from `@workspace/ui`. It is an `Item` painted by its `state` and carries no stylesheet or custom class, so `Attachment` and its parts take `Item` and `Stack` props. The `size` prop and `AttachmentSize` type are removed (breaking): size the mark through `AttachmentMedia`. Add `AttachmentMedia`. `AttachmentAction` now defaults to the base tone with ghost emphasis (was the `subtle` variant). An attachment is `sm` wide by default (pass `width` to change it); `AttachmentGroup` is a wrapping `Stack`.
-- Move `Slider` to `@workspace/ds/slider`. It remains exported from `@workspace/ui`. The styles load from `@workspace/ds/styles.css`. Add `marks`: ticks under the track, each with an optional label. They are decorative and do not snap the thumb.
+- `Attachment` has no `orientation` (breaking). Put an `AttachmentPreview` first for a picture over the row; `bleed`
+  reaches the top and sides. `AttachmentPreviewAction` is a control over its corner. `AttachmentOrientation` is removed.
+- Add `size` to `Item` with a new `sm` step (smaller padding, corners and media). Unset, a row takes its `ItemGroup`'s
+  size, or `md`. `Attachment` is `sm`.
+- Move `Attachment` (with its parts) to `@workspace/ds/attachment`. All remain exported from `@workspace/ui`. It is an
+  `Item` painted by its `state` and carries no stylesheet or custom class, so `Attachment` and its parts take `Item` and
+  `Stack` props. The `size` prop and `AttachmentSize` type are removed (breaking): size the mark through
+  `AttachmentMedia`. Add `AttachmentMedia`. `AttachmentAction` now defaults to the base tone with ghost emphasis (was
+  the `subtle` variant). An attachment is `sm` wide by default (pass `width` to change it); `AttachmentGroup` is a
+  wrapping `Stack`.
+- Move `Slider` to `@workspace/ds/slider`. It remains exported from `@workspace/ui`. The styles load from
+  `@workspace/ds/styles.css`. Add `marks`: ticks under the track, each with an optional label. They are decorative and
+  do not snap the thumb.
 - `Box` padding props `px`, `py`, `pt`, `pb`, `ps` and `pe` now take the `xs` step, as `p` already did.
-- `Collapsible` now defaults to a `Stack` with no gap (was `sm`) (breaking). The panel animates its height to 0, so a root gap stayed behind and made the open and close jump. Put the spacing inside `CollapsiblePanel`, for example `pt` on its content.
-- Move `Trace` (with its parts) to `@workspace/ds/trace`. All remain exported from `@workspace/ui`. It is made only of DS components (`Stack`, `Text`, `Collapsible`) and has no stylesheet. `TraceLine` and its `status` and `emphasis` now read through `Text` tones: a `pending` line takes the muted text level instead of a dimmed opacity, the open chevron is the `CollapsibleIcon` `chevron-down` (it turns half a turn instead of a quarter), and a wrapped link or button no longer gets a focus ring of its own. Parts take `Stack` or `Text` props.
-- Add `z` to `Box`, a step of the stacking scale (`base`, `raised`, `chrome`, `floating`, `top`). `BoxZ` is exported from `@workspace/ui`.
-- Move `Item` (with its parts) to `@workspace/ds/item`. All remain exported from `@workspace/ui`. The styles load from `@workspace/ds/styles.css`. The `default` variant is removed (breaking) and `outline` is now the default: a row with no `variant` draws a border. The `bare` prop is removed (breaking); pass `px="0"`, `py="0"` and `bordered={false}` to drop the padding and the border. `Item` and its parts render a `Stack` and carry no custom class, so a row has no focus ring of its own; `ItemTrigger` still covers the row and a row with one takes its paint's hover fill on hover.
-- Move `Badge` to `@workspace/ds/badge`. It remains exported from `@workspace/ui`. The styles load from `@workspace/ds/styles.css`. Add `bordered` to turn the border on or off; unset follows the paint.
-- Move `Empty` (with `EmptyMedia` and its other parts) to `@workspace/ds/empty`. All remain exported from `@workspace/ui`. `Empty` now renders a `Box` and takes its props; the `variant` prop and `EmptyVariant` type are removed (breaking): use `bordered={false}` and `radius="0"` in place of `variant="plain"`, and `variant` now paints the box. The styles load from `@workspace/ds/styles.css`.
-- Move `Kbd` and `KbdGroup` to `@workspace/ds/kbd`. They remain exported from `@workspace/ui`. The styles load from `@workspace/ds/styles.css`.
-- Move `Breadcrumb` (with its parts) to `@workspace/ds/breadcrumb`. All remain exported from `@workspace/ui`. It has no stylesheet of its own.
+- `Collapsible` now defaults to a `Stack` with no gap (was `sm`) (breaking). The panel animates its height to 0, so a
+  root gap stayed behind and made the open and close jump. Put the spacing inside `CollapsiblePanel`, for example `pt`
+  on its content.
+- Move `Trace` (with its parts) to `@workspace/ds/trace`. All remain exported from `@workspace/ui`. It is made only of
+  DS components (`Stack`, `Text`, `Collapsible`) and has no stylesheet. `TraceLine` and its `status` and `emphasis` now
+  read through `Text` tones: a `pending` line takes the muted text level instead of a dimmed opacity, the open chevron
+  is the `CollapsibleIcon` `chevron-down` (it turns half a turn instead of a quarter), and a wrapped link or button no
+  longer gets a focus ring of its own. Parts take `Stack` or `Text` props.
+- Add `z` to `Box`, a step of the stacking scale (`base`, `raised`, `chrome`, `floating`, `top`). `BoxZ` is exported
+  from `@workspace/ui`.
+- Move `Item` (with its parts) to `@workspace/ds/item`. All remain exported from `@workspace/ui`. The styles load from
+  `@workspace/ds/styles.css`. The `default` variant is removed (breaking) and `outline` is now the default: a row with
+  no `variant` draws a border. The `bare` prop is removed (breaking); pass `px="0"`, `py="0"` and `bordered={false}` to
+  drop the padding and the border. `Item` and its parts render a `Stack` and carry no custom class, so a row has no
+  focus ring of its own; `ItemTrigger` still covers the row and a row with one takes its paint's hover fill on hover.
+- Move `Badge` to `@workspace/ds/badge`. It remains exported from `@workspace/ui`. The styles load from
+  `@workspace/ds/styles.css`. Add `bordered` to turn the border on or off; unset follows the paint.
+- Move `Empty` (with `EmptyMedia` and its other parts) to `@workspace/ds/empty`. All remain exported from
+  `@workspace/ui`. `Empty` now renders a `Box` and takes its props; the `variant` prop and `EmptyVariant` type are
+  removed (breaking): use `bordered={false}` and `radius="0"` in place of `variant="plain"`, and `variant` now paints
+  the box. The styles load from `@workspace/ds/styles.css`.
+- Move `Kbd` and `KbdGroup` to `@workspace/ds/kbd`. They remain exported from `@workspace/ui`. The styles load from
+  `@workspace/ds/styles.css`.
+- Move `Breadcrumb` (with its parts) to `@workspace/ds/breadcrumb`. All remain exported from `@workspace/ui`. It has no
+  stylesheet of its own.
 - Add the `--icon-xl` token (1.5rem) and an `xl` step to `Icon`.
-- Move `Spinner` to `@workspace/ds/spinner`. It remains exported from `@workspace/ui`. The styles load from `@workspace/ds/styles.css`.
+- Move `Spinner` to `@workspace/ds/spinner`. It remains exported from `@workspace/ui`. The styles load from
+  `@workspace/ds/styles.css`.
   `Spinner` now draws its own SVG instead of the `loader-2` icon, so it no longer depends on the icon pack.
-  Add `variant` (`ring`, `spokes`, `dots`, `pulse`) and `size` (`xs` to `xl`, the icon steps). `ring` replaces the pack glyph and may differ slightly from it.
-  `role` and `data-slot` can no longer be overridden; `aria-label` still can. Under `prefers-reduced-motion` the turn slows to 4s.
-- Move `Skeleton` to `@workspace/ds/skeleton`. It remains exported from `@workspace/ui`. The styles load from `@workspace/ds/styles.css`.
+  Add `variant` (`ring`, `spokes`, `dots`, `pulse`) and `size` (`xs` to `xl`, the icon steps). `ring` replaces the pack
+  glyph and may differ slightly from it.
+  `role` and `data-slot` can no longer be overridden; `aria-label` still can. Under `prefers-reduced-motion` the turn
+  slows to 4s.
+- Move `Skeleton` to `@workspace/ds/skeleton`. It remains exported from `@workspace/ui`. The styles load from
+  `@workspace/ds/styles.css`.
   Add `SkeletonText` (`lines`). `SkeletonSize` is now `ButtonSize` (`xs` to `lg`); `xl` is removed.
   `Skeleton` now renders a `Box`, so it takes `Box` props including `variant`, `tone` and `emphasis` for its paint.
-  Add `shape` (`rect`, `text`, `circle`). `size` now sets only the height, so a `size` skeleton no longer forces `width: 100%`.
+  Add `shape` (`rect`, `text`, `circle`). `size` now sets only the height, so a `size` skeleton no longer forces `width:
+  100%`.
   The skeleton is `aria-hidden`, and its pulse stops under `prefers-reduced-motion`. It no longer takes `children`.
-- Move `Toolbar` (with its parts) to `@workspace/ds/toolbar`. All remain exported from `@workspace/ui`. The styles load from `@workspace/ds/styles.css`.
-- Move `Toggle` and `ToggleGroup` to `@workspace/ds/toggle` and `@workspace/ds/toggle-group`. Both remain exported from `@workspace/ui`. The styles load from `@workspace/ds/styles.css`.
-- Move `Drawer` (with its parts) to `@workspace/ds/drawer`. All remain exported from `@workspace/ui`. The styles load from `@workspace/ds/styles.css`.
-- Move `Tooltip` (with its parts) to `@workspace/ds/tooltip`. All remain exported from `@workspace/ui`. The styles load from `@workspace/ds/styles.css`.
+- Move `Toolbar` (with its parts) to `@workspace/ds/toolbar`. All remain exported from `@workspace/ui`. The styles load
+  from `@workspace/ds/styles.css`.
+- Move `Toggle` and `ToggleGroup` to `@workspace/ds/toggle` and `@workspace/ds/toggle-group`. Both remain exported from
+  `@workspace/ui`. The styles load from `@workspace/ds/styles.css`.
+- Move `Drawer` (with its parts) to `@workspace/ds/drawer`. All remain exported from `@workspace/ui`. The styles load
+  from `@workspace/ds/styles.css`.
+- Move `Tooltip` (with its parts) to `@workspace/ds/tooltip`. All remain exported from `@workspace/ui`. The styles load
+  from `@workspace/ds/styles.css`.
   The tooltip arrow now juts out by `--tooltip-arrow-reach` (replaces `--tooltip-arrow-inset`) on every side and layout,
   and keeps clear of the content's rounded corners.
-- Add `width` (`FieldWidth`: `hug` or a box size step) to `Input`, `Textarea`, `InputGroup`, `ComboboxInput` and `ComboboxChips`, and widen `SelectTrigger` `width` to the same set. A horizontal `Field` gives the label the rest of the row beside a sized control.
-- Stop `--box-elevation` inheriting, so a `Box`, `Stack` or `Grid` inside a shadowed `Box` no longer paints its ancestor's shadow.
-- Move `Popover` (with its parts) to `@workspace/ds/popover`. All remain exported from `@workspace/ui`. The styles load from `@workspace/ds/styles.css`.
-- Move `DropdownMenu` and `ContextMenu` (with their parts) to `@workspace/ds/dropdown-menu` and `@workspace/ds/context-menu`,
-  and `OverlayWidth` to `@workspace/ds`. All remain exported from `@workspace/ui`. Both menus now style only with the shared
+- Add `width` (`FieldWidth`: `hug` or a box size step) to `Input`, `Textarea`, `InputGroup`, `ComboboxInput` and
+  `ComboboxChips`, and widen `SelectTrigger` `width` to the same set. A horizontal `Field` gives the label the rest of
+  the row beside a sized control.
+- Stop `--box-elevation` inheriting, so a `Box`, `Stack` or `Grid` inside a shadowed `Box` no longer paints its
+  ancestor's shadow.
+- Move `Popover` (with its parts) to `@workspace/ds/popover`. All remain exported from `@workspace/ui`. The styles load
+  from `@workspace/ds/styles.css`.
+- Move `DropdownMenu` and `ContextMenu` (with their parts) to `@workspace/ds/dropdown-menu` and
+  `@workspace/ds/context-menu`,
+  and `OverlayWidth` to `@workspace/ds`. All remain exported from `@workspace/ui`. Both menus now style only with the
+  shared
   `menu` and `floating` recipes; their own `dropdown-menu-*` and `context-menu-*` classes and CSS files are removed.
 - Move `ButtonGroup` and `ButtonGroupSeparator` to `@workspace/ds/button-group`. All remain exported from
   `@workspace/ui`. The styles load from `@workspace/ds/styles.css`.
-- Add `Accordion` (`AccordionItem`, `AccordionSeparator`, `AccordionGuide`, `AccordionHeader`, `AccordionTrigger`, `AccordionPanel`, `AccordionIcon`) at `@workspace/ds/accordion`.
+- Add `Accordion` (`AccordionItem`, `AccordionSeparator`, `AccordionGuide`, `AccordionHeader`, `AccordionTrigger`,
+  `AccordionPanel`, `AccordionIcon`) at `@workspace/ds/accordion`.
   `Collapsible` and `Accordion` share the new `disclosure` recipe for the icon turn and the panel height animation;
   `--collapsible-icon-open-rotate` and `--accordion-icon-open-rotate` still set the turn.
 - `Button` accepts `justify` to align its contents, for example `justify="space-between"`.
@@ -84,7 +130,8 @@
   selected tab is drawn by the Base UI `Tabs.Indicator` instead of a pseudo-element. The `--tab-indicator-offset`,
   `--tab-trigger-shrink` and every `--tab-active-*` and `--tab-line-*` token are removed; the pill behind the active
   tab uses `--base-bg-elevate`.
-- Move `Bubble` (with `BubbleContent`, `BubbleGroup`, `BubbleAlign`, `BubbleContentProps` and `BubbleProps`) into the design
+- Move `Bubble` (with `BubbleContent`, `BubbleGroup`, `BubbleAlign`, `BubbleContentProps` and `BubbleProps`) into the
+  design
   system; all are still exported from `@workspace/ui`. Its stylesheet is imported by `@workspace/ds/styles.css`, so
   `ui` no longer imports it. The story moves to `storybook-ds` as `Components/Bubble`; the `Show More / Collapsible`
   story is dropped because `ds` has no `Collapsible`.
@@ -92,7 +139,8 @@
   or `tone` with `emphasis`. The custom variants are gone: `default` is `primary`, `muted` is `subtle`, `ghost` is
   `plain`, and `tinted` is `tone="primary" emphasis="solid-subtle"`. `BubbleVariant` is removed,
   `BubbleContent` takes the `Stack` props, and the `--bubble-edge` token is dropped.
-- Move `Avatar` (with `AvatarImage`, `AvatarFallback`, `AvatarBadge`, `AvatarGroup`, `AvatarGroupCount` and `AvatarSize`)
+- Move `Avatar` (with `AvatarImage`, `AvatarFallback`, `AvatarBadge`, `AvatarGroup`, `AvatarGroupCount` and
+  `AvatarSize`)
   into the design system; all are still exported from `@workspace/ui`. Its stylesheet is imported by
   `@workspace/ds/styles.css`, so `ui` no longer imports it. The story moves to `storybook-ds` as `Components/Avatar`;
   the `Dropdown` story is dropped because `ds` has no menu.
@@ -116,16 +164,20 @@
   names become `text-highlight` and `text-highlight-mark`, and the `data-slot` values follow. The story moves to
   `storybook-ds` as `Components/TextHighlight`.
 - Move the focus and invalid ring of a group into the `group` recipe and remove the `state-ring-group` class. The recipe
-  sets `--group-focus-*` and `--group-invalid-*` tokens that `InputGroup` reads on its own border, shadow and outline, so
+  sets `--group-focus-*` and `--group-invalid-*` tokens that `InputGroup` reads on its own border, shadow and outline,
+  so
   the ring no longer depends on layer order. A `ghost` `InputGroup` draws no focus ring.
 - Add `ComboboxSearch`, the search box for a `ComboboxContent` popup, and a `variant` prop on `ComboboxInput`.
   `ComboboxChips` is now an `InputGroup`, so it shares its ring and size tokens.
-- Move `Combobox` (with `ComboboxInput`, `ComboboxChips`, `ComboboxContent`, `ComboboxItem` and the rest) into the design
+- Move `Combobox` (with `ComboboxInput`, `ComboboxChips`, `ComboboxContent`, `ComboboxItem` and the rest) into the
+  design
   system; all are still exported from `@workspace/ui`. Its stylesheet is imported by `@workspace/ds/styles.css`, so `ui`
   no longer imports it. The story moves to `storybook-ds` as `Components/Combobox`.
 - Move `Textarea` into the design system; it is still exported from `@workspace/ui`. Its stylesheet is imported by
-  `@workspace/ds/styles.css`, so `ui` no longer imports it. The `textarea` class is kept. The story moves to `storybook-ds`.
-- Move `InputGroup` (with `InputGroupAddon`, `InputGroupButton` and `InputGroupText`) and the group paint helpers into the
+  `@workspace/ds/styles.css`, so `ui` no longer imports it. The `textarea` class is kept. The story moves to
+  `storybook-ds`.
+- Move `InputGroup` (with `InputGroupAddon`, `InputGroupButton` and `InputGroupText`) and the group paint helpers into
+  the
   design system; all are still exported from `@workspace/ui`. Its stylesheet is imported by `@workspace/ds/styles.css`,
   so `ui` no longer imports it. `InputGroupButton` is now built on `Action`, so its `variant` takes `Action` presets
   (`plain` replaces `ghost`, `subtle` replaces `muted`) and it ignores `Button`-only props.
@@ -174,7 +226,8 @@
   `data-appearance-base` takes `gray`, `mauve`, `slate`, `sage`, `olive` or `sand`. Role slots such as
   `--primary-strong-bg` keep their names; the `--base-0` … `--base-1000` scale is now `--base-1` … `--base-12`.
 - Move `Input` from `@workspace/ui` to `@workspace/ds`; `@workspace/ui` still re-exports it.
-- Move `Separator` from `@workspace/ui` to `@workspace/ds`; `@workspace/ui` still re-exports it. `Separator` also takes `thickness` (`thin`, `thick`) and `lineStyle` (`solid`, `dashed`, `dotted`).
+- Move `Separator` from `@workspace/ui` to `@workspace/ds`; `@workspace/ui` still re-exports it. `Separator` also takes
+  `thickness` (`thin`, `thick`) and `lineStyle` (`solid`, `dashed`, `dotted`).
 - Add `autoHide` to `ScrollArea`: `false` keeps the scrollbar visible instead of showing it only on hover or while
   scrolling.
 - Remove `Section` and its parts, `SectionBodyProps`, `SectionBodyWidth`, `SectionFooterProps`, `SectionFooterAlign` and
@@ -184,7 +237,8 @@
   is removed from `ActionEmphasis` (the Button preset `muted` still maps to `ghost-subtle`). Every paint now carries
   its tone's border color; `variant="outline"` is `ghost` with a border, and `Box` draws a border only through
   `bordered` (the paint ring is removed; `bordered={false}` removes the border of an `outline` preset).
-- Replace the `--panel-w-*`, `--panel-h-*` and `--box-size-*` tokens with one size scale on two axes, `--surface-w-*` and
+- Replace the `--panel-w-*`, `--panel-h-*` and `--box-size-*` tokens with one size scale on two axes, `--surface-w-*`
+  and
   `--surface-h-*`, from `xs` (8rem) to `4xl` (60rem) (breaking, no alias). Floating, modal, tooltip, empty, menu and
   attachment min-width keep their sizes. The vertical attachment widens from 6 and 7rem to 8rem, and `ScrollArea`
   `max-height` `lg` goes from 27 to 30rem and `xl` from 37.5 to 40rem.
