@@ -31,7 +31,6 @@ function FieldSet(props: FieldSetProps): React.JSX.Element {
     <Stack<'fieldset'>
       gap="xl"
       render={<FieldsetPrimitive.Root />}
-      data-slot="field-set"
       data-field="set"
       {...props}
     />
@@ -47,7 +46,6 @@ function FieldSetTitle({
     <Text
       variant={variant === 'legend' ? 'body-lg' : 'body'}
       render={<FieldsetPrimitive.Legend />}
-      data-slot="field-set-title"
       data-field="set-title"
       {...props}
     />
@@ -56,7 +54,7 @@ function FieldSetTitle({
 
 /** Groups a `FieldSetTitle` and a `FieldSetDescription` so they sit closer than the fields of the set. */
 function FieldSetHeader({ ...props }: FieldStackProps): React.JSX.Element {
-  return <Stack gap="0" data-slot="field-set-header" data-field="set-header" {...props} />;
+  return <Stack gap="0" data-field="set-header" {...props} />;
 }
 
 function FieldGroup({ className, ...props }: FieldStackProps): React.JSX.Element {
@@ -64,7 +62,6 @@ function FieldGroup({ className, ...props }: FieldStackProps): React.JSX.Element
     <Stack
       gap="md"
       width="full"
-      data-slot="field-group"
       data-field="group"
       className={className}
       {...props}
@@ -93,7 +90,6 @@ function Field({
       width="full"
       render={<FieldPrimitive.Root />}
       role="group"
-      data-slot="field"
       data-field="root"
       data-field-orientation={orientation}
       orientation={orientation === 'horizontal' ? 'horizontal' : 'vertical'}
@@ -107,7 +103,6 @@ function FieldContent({ className, ...props }: StackProps): React.JSX.Element {
   return (
     <Stack
       gap="sm"
-      data-slot="field-content"
       data-field="content"
       className={className}
       {...props}
@@ -120,7 +115,6 @@ function FieldHeader({ className, ...props }: StackProps): React.JSX.Element {
   return (
     <Stack
       gap="0"
-      data-slot="field-header"
       data-field="header"
       className={className}
       {...props}
@@ -136,7 +130,6 @@ function FieldLabel({
     <Text<'label'>
       variant="body"
       render={<FieldPrimitive.Label />}
-      data-slot="field-label"
       data-field="label"
       data-label="root"
       className={className}
@@ -160,7 +153,6 @@ function FieldChoiceCard({
       bordered
       radius="sm"
       width="full"
-      data-slot="field-choice-card"
       data-field="choice-card"
       className={className}
       {...props}
@@ -173,7 +165,6 @@ function FieldTitle({ className, ...props }: StackProps): React.JSX.Element {
     <Stack
       orientation="horizontal"
       render={<Text variant="label" />}
-      data-slot="field-label"
       data-field="title"
       className={className}
       {...props}
@@ -186,7 +177,6 @@ function FieldDescription({ className, ...props }: Omit<TextProps, 'variant' | '
     <Text
       variant="description"
       render={<FieldPrimitive.Description />}
-      data-slot="field-description"
       data-field="description"
       className={className}
       {...props}
@@ -200,7 +190,6 @@ function FieldSetDescription({ className, ...props }: Omit<TextProps, 'variant' 
     <Text
       variant="description"
       render={<p />}
-      data-slot="field-description"
       data-field="description"
       className={className}
       {...props}
@@ -218,7 +207,6 @@ function FieldSeparator({
   return (
     <Stack
       orientation="horizontal"
-      data-slot="field-separator"
       data-field="separator"
       className={className}
       {...props}
@@ -229,7 +217,6 @@ function FieldSeparator({
             variant="body"
             emphasis="muted"
             align="center"
-            data-slot="field-separator-content"
             data-field="separator-content"
           >
             {children}
@@ -301,7 +288,6 @@ function FieldError({
               tone="destructive"
               render={<FieldPrimitive.Error match />}
               role="alert"
-              data-slot="field-error"
               data-field="error"
               className={className}
               {...props}

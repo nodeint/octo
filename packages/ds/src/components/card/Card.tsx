@@ -28,7 +28,6 @@ function Card({
 }: CardProps): React.JSX.Element {
   return (
     <Panel
-      data-slot="card"
       size={size}
       transition
       figureBleed
@@ -42,7 +41,6 @@ function Card({
 function CardHeader({ className, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
   return (
     <PanelHeader
-      data-slot="card-header"
       className={className}
       {...props}
     />
@@ -52,7 +50,6 @@ function CardHeader({ className, ...props }: React.ComponentProps<'div'>): React
 function CardHeaderMedia({ className, ...props }: MediaProps): React.JSX.Element {
   return (
     <PanelHeaderMedia
-      data-slot="card-header-media"
       className={className}
       {...props}
     />
@@ -62,7 +59,6 @@ function CardHeaderMedia({ className, ...props }: MediaProps): React.JSX.Element
 function CardHeaderContent({ className, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
   return (
     <PanelHeaderContent
-      data-slot="card-header-content"
       className={className}
       {...props}
     />
@@ -72,7 +68,6 @@ function CardHeaderContent({ className, ...props }: React.ComponentProps<'div'>)
 function CardHeaderAction({ className, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
   return (
     <PanelHeaderAction
-      data-slot="card-header-action"
       className={className}
       {...props}
     />
@@ -82,7 +77,6 @@ function CardHeaderAction({ className, ...props }: React.ComponentProps<'div'>):
 function CardTitle({ className, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
   return (
     <PanelHeaderTitle
-      data-slot="card-title"
       className={className}
       {...props}
     />
@@ -92,7 +86,6 @@ function CardTitle({ className, ...props }: React.ComponentProps<'div'>): React.
 function CardDescription({ className, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
   return (
     <PanelHeaderDescription
-      data-slot="card-description"
       className={className}
       {...props}
     />
@@ -102,7 +95,6 @@ function CardDescription({ className, ...props }: React.ComponentProps<'div'>): 
 function CardMedia({ className, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
   return (
     <PanelFigure
-      data-slot="card-media"
       className={className}
       {...props}
     />
@@ -112,7 +104,6 @@ function CardMedia({ className, ...props }: React.ComponentProps<'div'>): React.
 function CardMediaAction({ className, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
   return (
     <PanelFigureAction
-      data-slot="card-media-action"
       className={className}
       {...props}
     />
@@ -122,7 +113,6 @@ function CardMediaAction({ className, ...props }: React.ComponentProps<'div'>): 
 function CardContent({ className, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
   return (
     <PanelBody
-      data-slot="card-content"
       className={className}
       {...props}
     />
@@ -132,7 +122,6 @@ function CardContent({ className, ...props }: React.ComponentProps<'div'>): Reac
 function CardFooter({ className, ...props }: React.ComponentProps<typeof PanelFooter>): React.JSX.Element {
   return (
     <PanelFooter
-      data-slot="card-footer"
       className={className}
       {...props}
     />

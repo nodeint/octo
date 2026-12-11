@@ -12,7 +12,6 @@ import { ScrollArea, type ScrollAreaProps } from '../scroll-area/ScrollArea';
 function AppShell({ className, ...props }: FlexProps): React.JSX.Element {
   return (
     <Flex
-      data-slot="app-shell"
       direction="column"
       height="full"
       width="full"
@@ -30,7 +29,6 @@ function AppShellHeader({ className, ...props }: FlexProps): React.JSX.Element {
   return (
     <Flex
       render={<header />}
-      data-slot="app-shell-header"
       align="center"
       gap="md"
       px="lg"
@@ -46,7 +44,6 @@ function AppShellHeader({ className, ...props }: FlexProps): React.JSX.Element {
 function AppShellBody({ className, ...props }: FlexProps): React.JSX.Element {
   return (
     <Flex
-      data-slot="app-shell-body"
       flex="1"
       overflow="hidden"
       className={cn('app-shell-body', className)}
@@ -58,7 +55,7 @@ function AppShellBody({ className, ...props }: FlexProps): React.JSX.Element {
 /** The main area. It takes the free width and scrolls on its own, so the sidebars stay put. */
 function AppShellMain({ className, children, ...props }: ScrollAreaProps): React.JSX.Element {
   return (
-    <ScrollArea render={<main />} data-slot="app-shell-main" className={cn('app-shell-main', className)} {...props}>
+    <ScrollArea render={<main />} className={cn('app-shell-main', className)} {...props}>
       {children}
     </ScrollArea>
   );

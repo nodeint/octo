@@ -72,7 +72,6 @@ function Float({
         '--float-offset-y': resolveOffset(offsetY ?? offset),
         ...style,
       } as React.CSSProperties}
-      data-slot="float"
       data-float-placement={placement}
       data-float-inside={inside || undefined}
       {...props}

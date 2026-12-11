@@ -34,7 +34,6 @@ function Skeleton({ className, shape = 'rect', size, ...props }: SkeletonProps):
   const painted = isUnpainted ? { ...props, variant: 'secondary' as const } : props;
   return (
     <Box
-      data-slot="skeleton"
       data-skeleton="root"
       data-shape={shape}
       data-size={size}
@@ -54,7 +53,7 @@ type SkeletonTextProps = OmitFromUnion<StackProps, 'children' | 'orientation' | 
 /** A paragraph of `text` skeleton lines. The last line is three quarters wide, unless there is only one. */
 function SkeletonText({ lines = 3, gap = 'sm', ...props }: SkeletonTextProps): React.JSX.Element {
   return (
-    <Stack data-slot="skeleton-text" data-skeleton="text" gap={gap} {...props}>
+    <Stack data-skeleton="text" gap={gap} {...props}>
       {Array.from({ length: lines }, (_, index) => (
         <Skeleton
           key={index}

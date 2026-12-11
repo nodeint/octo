@@ -305,7 +305,7 @@ export const HighlightedMatches: Story = {
   play: async ({ canvasElement }) => {
     await userEvent.type(within(canvasElement).getByRole('combobox'), 'js');
     const popup = await within(canvasElement.ownerDocument.body).findByRole('listbox');
-    await waitFor(() => expect(popup.querySelectorAll('[data-slot="text-highlight-mark"]')).toHaveLength(JS_MATCHES));
+    await waitFor(() => expect(popup.querySelectorAll('[data-text-highlight="mark"]')).toHaveLength(JS_MATCHES));
   },
   render: () => (
     <Combobox items={FRAMEWORKS} defaultOpen>

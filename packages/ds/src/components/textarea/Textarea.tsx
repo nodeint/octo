@@ -10,7 +10,6 @@ type TextareaProps = React.ComponentProps<'textarea'> & {
 function Textarea({ className, width, ...props }: TextareaProps): React.JSX.Element {
   return (
     <textarea
-      data-slot="textarea"
       data-textarea="root"
       data-field-size="md"
       data-field-width={width}

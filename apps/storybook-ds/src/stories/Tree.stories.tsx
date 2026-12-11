@@ -215,9 +215,9 @@ export const GuideRunsThroughIcon: Story = {
   },
   render: () => <ProjectFiles />,
   play: async ({ canvasElement }) => {
-    const branch = canvasElement.querySelector('[data-slot="tree-branch"]');
-    const icon = branch?.querySelector('[data-slot="tree-item-icon"]');
-    const guide = branch?.querySelector('[data-slot="tree-guide"]');
+    const branch = canvasElement.querySelector('[data-tree="branch"]');
+    const icon = branch?.querySelector('[data-tree="item-icon"]');
+    const guide = branch?.querySelector('[data-tree="guide"]');
     if (!icon || !guide) {
       throw new Error('The first branch has no icon or guide');
     }
@@ -243,8 +243,8 @@ export const ClickTogglesBranch: Story = {
   play: async ({ canvas, canvasElement }) => {
     const trigger = canvas.getByRole('button', { name: 'docs' });
     const row = trigger.closest("[data-tree='row']");
-    for (const part of ['tree-item-icon', 'list-item-title', 'tree-chevron']) {
-      const rect = row?.querySelector(`[data-slot="${part}"]`)?.getBoundingClientRect();
+    for (const part of ['[data-tree="item-icon"]', '[data-list="item-title"]', '[data-tree="chevron"]']) {
+      const rect = row?.querySelector(part)?.getBoundingClientRect();
       if (!rect) {
         throw new Error(`The row has no ${part}`);
       }

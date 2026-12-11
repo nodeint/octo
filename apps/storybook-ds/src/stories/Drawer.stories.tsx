@@ -177,7 +177,7 @@ const openNestedProfile: NonNullable<Story['play']> = async ({ canvasElement }) 
   const body = within(canvasElement.ownerDocument.body);
   await openDialog(canvasElement, 'Open drawer');
   await userEvent.click(await body.findByRole('button', { name: 'Change password' }));
-  await waitFor(() => expect(body.getByText('Change password', { selector: '[data-slot="drawer-title"]' })).toBeVisible());
+  await waitFor(() => expect(body.getByText('Change password', { selector: '[data-drawer="title"]' })).toBeVisible());
 };
 
 export const Nested: Story = {
@@ -265,7 +265,7 @@ export const ScrollContent: Story = {
   play: async ({ canvasElement }) => {
     const body = within(canvasElement.ownerDocument.body);
     await openDialog(canvasElement, 'Open drawer');
-    const viewport = canvasElement.ownerDocument.querySelector<HTMLElement>('[data-slot="drawer-body"] [data-slot="scroll-area-viewport"]');
+    const viewport = canvasElement.ownerDocument.querySelector<HTMLElement>('[data-drawer="body"] [data-scroll-area="viewport"]');
     await expect(viewport).not.toBeNull();
     await expect(viewport?.scrollHeight).toBeGreaterThan(viewport?.clientHeight ?? 0);
     await expect(body.getByRole('button', { name: 'Save changes' })).toBeVisible();

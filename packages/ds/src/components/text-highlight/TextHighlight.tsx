@@ -13,7 +13,6 @@ function TextHighlight({
 
   return (
     <span
-      data-slot="text-highlight"
       data-text-highlight="root"
       className={className}
       {...props}
@@ -21,7 +20,6 @@ function TextHighlight({
       {segments.map((segment, index) => (
         <span
           key={`${segment.highlighted}-${index}`}
-          data-slot={segment.highlighted ? 'text-highlight-mark' : undefined}
           data-text-highlight={segment.highlighted ? 'mark' : undefined}
         >
           {segment.text}

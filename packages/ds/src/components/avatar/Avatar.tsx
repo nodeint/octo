@@ -28,7 +28,6 @@ function Avatar({
   return (
     <AvatarPrimitive.Root
       {...props}
-      data-slot="avatar"
       data-avatar="root"
       data-size={groupSize ?? size ?? 'md'}
       className={className}
@@ -39,7 +38,6 @@ function Avatar({
 function AvatarImage({ className, ...props }: AvatarPrimitive.Image.Props): React.JSX.Element {
   return (
     <AvatarPrimitive.Image
-      data-slot="avatar-image"
       data-avatar="image"
       className={className}
       {...props}
@@ -54,7 +52,6 @@ function AvatarFallback({
   return (
     <AvatarPrimitive.Fallback
       render={<Box variant="secondary" />}
-      data-slot="avatar-fallback"
       data-avatar="fallback"
       className={className}
       {...props}
@@ -71,7 +68,6 @@ function AvatarBadge({
     <Box<'span'>
       variant="primary"
       render={render ?? <span />}
-      data-slot="avatar-badge"
       data-avatar="badge"
       className={className}
       {...props}
@@ -103,7 +99,6 @@ function AvatarGroupCount({
     <Box<'div'>
       variant="secondary"
       render={render ?? <div />}
-      data-slot="avatar-group-count"
       data-avatar="group-count"
       className={className}
       {...props}

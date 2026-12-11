@@ -19,7 +19,6 @@ function Pane({
     <Flex
       p={p}
       radius={radius}
-      data-slot="pane"
       data-pane="root"
       tone={paint.tone}
       emphasis={paint.emphasis}
@@ -37,13 +36,13 @@ type OmitFromEach<Props, Key extends PropertyKey> = Props extends unknown ? Omit
 type PaneEdgeProps = OmitFromEach<BoxProps, 'bleed' | 'width'> & { bleed?: BoxBleed; width?: undefined };
 
 function PaneHeader({ className, ...props }: PaneEdgeProps): React.JSX.Element {
-  return <Box bleed="x" px="inset" py="inset" data-slot="pane-header" data-pane="header" className={className} {...props} />;
+  return <Box bleed="x" px="inset" py="inset" data-pane="header" className={className} {...props} />;
 }
 
 /** The body takes the free space and scrolls with the design system scrollbar, which sits on the pane edge. */
 function PaneBody({ className, children, ...props }: ScrollAreaProps): React.JSX.Element {
   return (
-    <ScrollArea data-slot="pane-body" data-pane="body" data-box-bleed="x" className={className} {...props}>
+    <ScrollArea data-pane="body" data-box-bleed="x" className={className} {...props}>
       <Box px="inset" data-pane="body-content">{children}</Box>
     </ScrollArea>
   );
@@ -51,11 +50,11 @@ function PaneBody({ className, children, ...props }: ScrollAreaProps): React.JSX
 
 /** A rule between regions that bleeds to the pane edges. A body next to it pads that side with the inset. */
 function PaneSeparator({ className, ...props }: React.ComponentProps<typeof Separator>): React.JSX.Element {
-  return <Separator data-slot="pane-separator" data-box-bleed="x" data-pane="separator" className={className} {...props} />;
+  return <Separator data-box-bleed="x" data-pane="separator" className={className} {...props} />;
 }
 
 function PaneFooter({ className, ...props }: PaneEdgeProps): React.JSX.Element {
-  return <Box bleed="x" px="inset" py="inset" data-slot="pane-footer" data-pane="footer" className={className} {...props} />;
+  return <Box bleed="x" px="inset" py="inset" data-pane="footer" className={className} {...props} />;
 }
 
 export { Pane, PaneBody, PaneFooter, PaneHeader, PaneSeparator };

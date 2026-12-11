@@ -69,7 +69,6 @@ function TextButton({
     : { tone: tone ?? 'primary', emphasis: emphasis ?? 'ghost' };
   return (
     <Action<'button'>
-      data-slot="text-button"
       tone={paint.tone}
       emphasis={paint.emphasis}
       shape="text"

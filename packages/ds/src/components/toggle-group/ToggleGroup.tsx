@@ -34,7 +34,6 @@ function ToggleGroup<Value extends string = string>({
   const paint = resolveGroupPaint(variant);
   return (
     <ToggleGroupPrimitive
-      data-slot="toggle-group"
       data-group-variant={variant}
       data-paint={paint.paint}
       data-bordered={paint.bordered ? '' : undefined}

@@ -8,7 +8,6 @@ function Breadcrumb({ className, ...props }: React.ComponentProps<'nav'>): React
   return (
     <nav
       aria-label="breadcrumb"
-      data-slot="breadcrumb"
       className={cn(className)}
       {...props}
     />
@@ -19,7 +18,6 @@ function BreadcrumbList(props: StackProps): React.JSX.Element {
   return (
     <Stack
       render={<ol />}
-      data-slot="breadcrumb-list"
       orientation="horizontal"
       gap="sm"
       {...props}
@@ -31,7 +29,6 @@ function BreadcrumbItem(props: StackProps): React.JSX.Element {
   return (
     <Stack
       render={<li />}
-      data-slot="breadcrumb-item"
       orientation="horizontal"
       gap="sm"
       {...props}
@@ -45,7 +42,6 @@ type BreadcrumbLinkProps = Omit<LinkButtonProps, 'tone' | 'emphasis'>;
 function BreadcrumbLink(props: BreadcrumbLinkProps): React.JSX.Element {
   return (
     <LinkButton
-      data-slot="breadcrumb-link"
       tone="base"
       emphasis="ghost-subtle"
       {...props}
@@ -65,7 +61,6 @@ type BreadcrumbButtonProps = Omit<TextButtonProps, 'tone' | 'emphasis' | 'varian
 function BreadcrumbButton(props: BreadcrumbButtonProps): React.JSX.Element {
   return (
     <TextButton
-      data-slot="breadcrumb-button"
       variant="muted"
       {...props}
     />
@@ -75,7 +70,6 @@ function BreadcrumbButton(props: BreadcrumbButtonProps): React.JSX.Element {
 function BreadcrumbPage({ className, ...props }: React.ComponentProps<'span'>): React.JSX.Element {
   return (
     <span
-      data-slot="breadcrumb-page"
       role="link"
       aria-disabled="true"
       aria-current="page"
@@ -90,7 +84,6 @@ function BreadcrumbSeparator({
 }: React.ComponentProps<'li'>): React.JSX.Element {
   return (
     <li
-      data-slot="breadcrumb-separator"
       data-paint="base-ghost-subtle"
       role="presentation"
       aria-hidden="true"
@@ -106,7 +99,6 @@ function BreadcrumbEllipsis({
 }: React.ComponentProps<'span'>): React.JSX.Element {
   return (
     <span
-      data-slot="breadcrumb-ellipsis"
       role="presentation"
       aria-hidden="true"
       data-icon-size="md"

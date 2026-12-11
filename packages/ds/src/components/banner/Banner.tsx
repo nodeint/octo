@@ -94,7 +94,6 @@ function Banner({
         p={BANNER_PADDING[size]}
         radius={size}
         bordered={bordered}
-        data-slot="banner"
         data-variant={variant}
         className={className}
         {...props}
@@ -110,7 +109,6 @@ function BannerMedia({ className, emphasis = 'solid', radius = 'adaptive', ...pr
       tone={tone}
       emphasis={emphasis}
       radius={radius}
-      data-slot="banner-media"
       className={cn('banner-media', className)}
       {...props}
     />
@@ -118,23 +116,23 @@ function BannerMedia({ className, emphasis = 'solid', radius = 'adaptive', ...pr
 }
 
 function BannerIcon({ className, ...props }: BannerIconProps): React.JSX.Element {
-  return <HeaderIcon data-slot="banner-icon" className={cn('banner-icon', className)} {...props} />;
+  return <HeaderIcon className={cn('banner-icon', className)} {...props} />;
 }
 
 function BannerContent({ className, ...props }: BannerContentProps): React.JSX.Element {
-  return <HeaderContent data-slot="banner-content" className={cn('banner-content', className)} {...props} />;
+  return <HeaderContent className={cn('banner-content', className)} {...props} />;
 }
 
 function BannerTitle({ className, ...props }: BannerTitleProps): React.JSX.Element {
-  return <HeaderTitle data-slot="banner-title" className={cn('banner-title', className)} {...props} />;
+  return <HeaderTitle className={cn('banner-title', className)} {...props} />;
 }
 
 function BannerDescription({ className, ...props }: BannerDescriptionProps): React.JSX.Element {
-  return <HeaderDescription data-slot="banner-description" className={cn('banner-description', className)} {...props} />;
+  return <HeaderDescription className={cn('banner-description', className)} {...props} />;
 }
 
 function BannerAction({ className, ...props }: BannerActionProps): React.JSX.Element {
-  return <HeaderAction data-slot="banner-action" className={cn('banner-action', className)} {...props} />;
+  return <HeaderAction className={cn('banner-action', className)} {...props} />;
 }
 
 export { Banner, BannerAction, BannerContent, BannerDescription, BannerIcon, BannerMedia, BannerTitle };

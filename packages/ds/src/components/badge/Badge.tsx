@@ -36,7 +36,7 @@ function Badge({
       props
     ),
     render,
-    // Base UI maps state keys → data-* (data-slot, data-size, data-paint)
+    // Base UI maps state keys → data-* (data-size, data-paint)
     state: {
       slot: 'badge',
       size,

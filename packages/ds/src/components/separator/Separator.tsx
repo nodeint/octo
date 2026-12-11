@@ -22,7 +22,6 @@ function Separator({
 }: SeparatorProps): React.JSX.Element {
   return (
     <SeparatorPrimitive
-      data-slot="separator"
       data-separator="root"
       data-thickness={thickness}
       data-line-style={lineStyle}

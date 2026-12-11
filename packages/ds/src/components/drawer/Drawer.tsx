@@ -44,21 +44,20 @@ function Drawer({
 }
 
 function DrawerTrigger({ ...props }: DrawerPrimitive.Trigger.Props): React.JSX.Element {
-  return <DrawerPrimitive.Trigger data-slot="drawer-trigger" data-drawer="trigger" {...props} />;
+  return <DrawerPrimitive.Trigger data-drawer="trigger" {...props} />;
 }
 
 function DrawerClose({ ...props }: DrawerPrimitive.Close.Props): React.JSX.Element {
-  return <DrawerPrimitive.Close data-slot="drawer-close" data-drawer="close" {...props} />;
+  return <DrawerPrimitive.Close data-drawer="close" {...props} />;
 }
 
 function DrawerPortal({ ...props }: DrawerPrimitive.Portal.Props): React.JSX.Element {
-  return <DrawerPrimitive.Portal data-slot="drawer-portal" data-drawer="portal" {...props} />;
+  return <DrawerPrimitive.Portal data-drawer="portal" {...props} />;
 }
 
 function DrawerOverlay({ className, ...props }: DrawerPrimitive.Backdrop.Props): React.JSX.Element {
   return (
     <DrawerPrimitive.Backdrop
-      data-slot="drawer-overlay"
       data-drawer="overlay"
       data-modal="overlay"
       data-modal-placement="side"
@@ -74,7 +73,6 @@ function DrawerViewport({ className, ...props }: DrawerPrimitive.Viewport.Props)
 
   return (
     <DrawerPrimitive.Viewport
-      data-slot="drawer-viewport"
       data-drawer="viewport"
       data-side={side}
       data-modal="viewport"
@@ -91,7 +89,6 @@ function DrawerContentPopup({ className, ...props }: DrawerPrimitive.Popup.Props
 
   return (
     <DrawerPrimitive.Popup
-      data-slot="drawer-content-popup"
       data-side={side}
       data-modal="popup"
       data-modal-placement="side"
@@ -109,7 +106,6 @@ function DrawerContentPopup({ className, ...props }: DrawerPrimitive.Popup.Props
 function DrawerCloseButton({ ...props }: DrawerPrimitive.Close.Props): React.JSX.Element {
   return (
     <DrawerPrimitive.Close
-      data-slot="drawer-close-button"
       data-drawer="close-button"
       render={<Button variant="ghost" size="sm" shape="icon" />}
       {...props}
@@ -129,7 +125,6 @@ function DrawerContent({
 
   return (
     <DrawerPrimitive.Content
-      data-slot="drawer-content"
       data-drawer="content"
       data-side={side}
       render={<Panel tone="base" emphasis="surface-elevate" shadow="overlay" />}
@@ -143,22 +138,21 @@ function DrawerContent({
 
 /** The header band of the drawer, a `PanelHeader`. Put `DrawerHeaderContent` in it to hold the title and description. */
 function DrawerHeader(props: React.ComponentProps<typeof PanelHeader>): React.JSX.Element {
-  return <PanelHeader data-slot="drawer-header" data-drawer="header" {...props} />;
+  return <PanelHeader data-drawer="header" {...props} />;
 }
 
 function DrawerHeaderContent(props: React.ComponentProps<typeof PanelHeaderContent>): React.JSX.Element {
-  return <PanelHeaderContent data-slot="drawer-header-content" data-drawer="header-content" {...props} />;
+  return <PanelHeaderContent data-drawer="header-content" {...props} />;
 }
 
 /** The content between header and footer. It takes the free height and scrolls when the content is taller. */
 function DrawerBody({ className, ...props }: React.ComponentProps<typeof PanelScrollArea>): React.JSX.Element {
-  return <PanelScrollArea data-slot="drawer-body" data-drawer="body" className={className} {...props} />;
+  return <PanelScrollArea data-drawer="body" className={className} {...props} />;
 }
 
 function DrawerFooter({ className, ...props }: React.ComponentProps<typeof PanelFooter>): React.JSX.Element {
   return (
     <PanelFooter
-      data-slot="drawer-footer"
       data-drawer="footer"
       className={cn('modal-footer', className)}
       justify='flex-end'
@@ -170,7 +164,6 @@ function DrawerFooter({ className, ...props }: React.ComponentProps<typeof Panel
 function DrawerTitle({ className, ...props }: DrawerPrimitive.Title.Props): React.JSX.Element {
   return (
     <DrawerPrimitive.Title
-      data-slot="drawer-title"
       data-drawer="title"
       render={<PanelHeaderTitle />}
       className={className}
@@ -185,7 +178,6 @@ function DrawerDescription({
 }: DrawerPrimitive.Description.Props): React.JSX.Element {
   return (
     <DrawerPrimitive.Description
-      data-slot="drawer-description"
       data-drawer="description"
       render={<PanelHeaderDescription />}
       className={className}

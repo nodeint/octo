@@ -51,7 +51,6 @@ function Attachment({ state = 'done', ...props }: AttachmentProps): React.JSX.El
         tone={isError ? 'destructive' : 'base'}
         emphasis="surface"
         borderType={state === 'idle' ? 'dashed' : 'solid'}
-        data-slot="attachment"
         data-state={state}
         {...props}
       />
@@ -67,7 +66,6 @@ function AttachmentMedia({ kind, ...props }: MediaProps): React.JSX.Element {
     <ItemMedia
       kind={kind}
       variant={state === 'error' ? 'destructive' : undefined}
-      data-slot="attachment-media"
       opacity={kind === 'image' && isBusy ? 'dim' : undefined}
       {...props}
     />
@@ -75,13 +73,13 @@ function AttachmentMedia({ kind, ...props }: MediaProps): React.JSX.Element {
 }
 
 function AttachmentContent({ ...props }: StackProps): React.JSX.Element {
-  return <ItemContent data-slot="attachment-content" {...props} />;
+  return <ItemContent {...props} />;
 }
 
 function AttachmentTitle({ className, ...props }: StackProps): React.JSX.Element {
   const { state } = React.useContext(AttachmentContext);
   const isBusy = state === 'uploading' || state === 'processing';
-  return <ItemTitle className={cn(isBusy && 'shimmer', className)} data-slot="attachment-title" {...props} />;
+  return <ItemTitle className={cn(isBusy && 'shimmer', className)} {...props} />;
 }
 
 function AttachmentDescription({ ...props }: React.ComponentProps<'p'>): React.JSX.Element {
@@ -92,7 +90,6 @@ function AttachmentDescription({ ...props }: React.ComponentProps<'p'>): React.J
       variant="description"
       tone={state === 'error' ? 'destructive' : undefined}
       overflow="clamp-3"
-      data-slot="attachment-description"
       {...props}
     />
   );
@@ -100,11 +97,11 @@ function AttachmentDescription({ ...props }: React.ComponentProps<'p'>): React.J
 
 /** Controls beside the file. */
 function AttachmentActions({ ...props }: StackProps): React.JSX.Element {
-  return <ItemActions data-slot="attachment-actions" {...props} />;
+  return <ItemActions {...props} />;
 }
 
 function AttachmentAction({ ...props }: React.ComponentProps<typeof TextButton>): React.JSX.Element {
-  return <TextButton size="sm" data-slot="attachment-action" variant="muted" {...props} />;
+  return <TextButton size="sm" variant="muted" {...props} />;
 }
 
 /**
@@ -112,7 +109,7 @@ function AttachmentAction({ ...props }: React.ComponentProps<typeof TextButton>)
  * It covers the whole attachment, and the controls in `AttachmentActions` act on their own above it.
  */
 function AttachmentTrigger({ ...props }: React.ComponentProps<typeof ItemTrigger>): React.JSX.Element {
-  return <ItemTrigger data-slot="attachment-trigger" {...props} />;
+  return <ItemTrigger {...props} />;
 }
 
 type AttachmentPreviewProps = Omit<BoxProps, 'bleed'> & {
@@ -149,7 +146,6 @@ function AttachmentPreview({
         flexBasis: bleed ? 'calc(100% + var(--inset) * 2)' : undefined,
         ...style,
       }}
-      data-slot="attachment-preview"
       {...props}
     >
       <Media
@@ -166,7 +162,6 @@ function AttachmentPreview({
           align="center"
           gap="0"
           style={{ position: 'absolute', inset: 0, justifyContent: 'center', pointerEvents: 'none' }}
-          data-slot="attachment-preview-spinner"
         >
           <Spinner aria-label={state === 'uploading' ? 'Uploading' : 'Processing'} />
         </Stack>
@@ -180,14 +175,14 @@ function AttachmentPreviewAction(props: React.ComponentProps<typeof Button>): Re
   // Above the trigger's cover, which sits at the raised step and later in the DOM.
   return (
     <Float placement="top-end" inside offset="inset" z="chrome">
-      <Button size="xs" shape="icon" data-slot="attachment-preview-action" {...withDefaultVariant(props, 'ghost')} />
+      <Button size="xs" shape="icon" {...withDefaultVariant(props, 'ghost')} />
     </Float>
   );
 }
 
 /** A wrapping row of attachments. */
 function AttachmentGroup({ ...props }: StackProps): React.JSX.Element {
-  return <Stack orientation="horizontal" gap="sm" wrap align="start" width="full" data-slot="attachment-group" {...props} />;
+  return <Stack orientation="horizontal" gap="sm" wrap align="start" width="full" {...props} />;
 }
 
 export {

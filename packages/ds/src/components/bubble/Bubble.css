@@ -1,5 +1,5 @@
 /*
- * DOM contract: the bubble is a transparent column, and data-slot=bubble-content is the painted box.
+ * DOM contract: the bubble is a transparent column, and data-bubble="content" is the painted box.
  * Anything else in the column (a show-more control) sits below the box.
  * The paint, padding and corner radius come from the Box props of the content; this file keeps only the rest.
  */

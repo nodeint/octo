@@ -46,7 +46,6 @@ function ItemGroup({ size = 'md', style, className, ...props }: ItemGroupProps):
         data-item="group"
         className={className}
         style={style}
-        data-slot="item-group"
         {...props}
       />
     </ItemGroupContext.Provider>
@@ -64,7 +63,6 @@ function ItemGroupLabel({ size = 'md', ...props }: ItemGroupLabelProps): React.J
   return (
     <Stack
       render={<Text variant="label-sm" />}
-      data-slot="item-group-label"
       data-item="group-label"
       data-size={size}
       px={ITEM_BOX[size].inset}
@@ -75,7 +73,7 @@ function ItemGroupLabel({ size = 'md', ...props }: ItemGroupLabelProps): React.J
 }
 
 function ItemSeparator({ ...props }: React.ComponentProps<typeof Separator>): React.JSX.Element {
-  return <Separator data-slot="item-separator" data-item="separator" orientation="horizontal" {...props} />;
+  return <Separator data-item="separator" orientation="horizontal" {...props} />;
 }
 
 type ItemProps = Omit<StackProps, 'variant' | 'orientation' | 'wrap'> & {
@@ -114,7 +112,6 @@ function Item({
       data-item="root"
       className={className}
       style={style}
-      data-slot="item"
       data-size={size}
       {...props}
     />
@@ -130,7 +127,6 @@ function ItemMedia({ size, radius = 'adaptive', variant = 'secondary', ...props 
   return (
     <Media
       size={size ?? ITEM_MEDIA_SIZE[rowSize]}
-      data-slot="item-media"
       data-item="media"
       radius={radius}
       variant={variant}
@@ -145,7 +141,6 @@ function ItemContent({ style, ...props }: StackProps): React.JSX.Element {
       flex="1"
       gap="xs"
       style={{ minWidth: 0, maxWidth: '100%', ...style }}
-      data-slot="item-content"
       data-item="content"
       {...props}
     />
@@ -166,7 +161,6 @@ function ItemTitle({ children, style, ...props }: StackProps): React.JSX.Element
       orientation="horizontal"
       gap="xs"
       render={<Text variant="label" lineHeight="none" />}
-      data-slot="item-title"
       data-item="title"
       {...props}
     >
@@ -201,19 +195,19 @@ function ItemTrigger({ className, render, children, ...props }: ItemTriggerProps
 
 /** Metadata under the description, such as a time or a count. One step quieter than `ItemDescription`. */
 function ItemMeta({ ...props }: React.ComponentProps<'p'>): React.JSX.Element {
-  return <Text<'p'> render={<p />} variant="caption" overflow="clamp-1" data-slot="item-meta" data-item="meta" {...props} />;
+  return <Text<'p'> render={<p />} variant="caption" overflow="clamp-1" data-item="meta" {...props} />;
 }
 
 function ItemDescription({ ...props }: React.ComponentProps<'p'>): React.JSX.Element {
-  return <Text<'p'> render={<p />} variant="description" overflow="clamp-3" data-slot="item-description" data-item="description" {...props} />;
+  return <Text<'p'> render={<p />} variant="description" overflow="clamp-3" data-item="description" {...props} />;
 }
 
 function ItemActions({ ...props }: StackProps): React.JSX.Element {
-  return <Stack orientation="horizontal" gap="sm" z="raised" data-slot="item-actions" data-item="actions" {...props} />;
+  return <Stack orientation="horizontal" gap="sm" z="raised" data-item="actions" {...props} />;
 }
 
 function ItemHeader({ ...props }: StackProps): React.JSX.Element {
-  return <Stack data-slot="item-header" data-item="header" {...props} />;
+  return <Stack data-item="header" {...props} />;
 }
 
 function ItemFooter({ style, ...props }: StackProps): React.JSX.Element {
@@ -224,7 +218,6 @@ function ItemFooter({ style, ...props }: StackProps): React.JSX.Element {
       gap="sm"
       z="raised"
       style={{ justifyContent: 'space-between', ...style }}
-      data-slot="item-footer"
       data-item="footer"
       {...props}
     />

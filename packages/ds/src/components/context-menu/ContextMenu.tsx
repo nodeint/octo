@@ -22,12 +22,12 @@ import {
 import { Separator } from '../separator/Separator';
 
 function ContextMenu({ ...props }: ContextMenuPrimitive.Root.Props): React.JSX.Element {
-  return <ContextMenuPrimitive.Root data-slot="context-menu" {...props} />;
+  return <ContextMenuPrimitive.Root {...props} />;
 }
 
 function ContextMenuPortal({ ...props }: ContextMenuPrimitive.Portal.Props): React.JSX.Element {
   return (
-    <ContextMenuPrimitive.Portal data-slot="context-menu-portal" {...props} />
+    <ContextMenuPrimitive.Portal {...props} />
   );
 }
 
@@ -37,7 +37,6 @@ function ContextMenuTrigger({
 }: ContextMenuPrimitive.Trigger.Props): React.JSX.Element {
   return (
     <ContextMenuPrimitive.Trigger
-      data-slot="context-menu-trigger"
       style={{ userSelect: 'none', ...style }}
       {...props}
     />
@@ -76,7 +75,6 @@ function ContextMenuPopup({
         positionMethod={positionMethod}
       >
         <ContextMenuPrimitive.Popup
-          data-slot="context-menu-popup"
           data-floating="popup"
           className={className}
           {...props}
@@ -87,13 +85,13 @@ function ContextMenuPopup({
 }
 
 function ContextMenuGroup(props: ContextMenuPrimitive.Group.Props): React.JSX.Element {
-  return <ContextMenuPrimitive.Group data-slot="context-menu-group" render={<ListGroup />} {...props} />;
+  return <ContextMenuPrimitive.Group render={<ListGroup />} {...props} />;
 }
 
 /** The title of a group, in a `ListGroupHeader`. */
 function ContextMenuLabel({ children, ...props }: ContextMenuPrimitive.GroupLabel.Props): React.JSX.Element {
   return (
-    <ContextMenuPrimitive.GroupLabel data-slot="context-menu-label" render={<ListGroupHeader />} {...props}>
+    <ContextMenuPrimitive.GroupLabel render={<ListGroupHeader />} {...props}>
       <ListGroupLabel>{children}</ListGroupLabel>
     </ContextMenuPrimitive.GroupLabel>
   );
@@ -118,7 +116,6 @@ function ContextMenuItem({
 }: ContextMenuPrimitive.Item.Props & ContextMenuItemOwnProps): React.JSX.Element {
   return (
     <ContextMenuPrimitive.Item
-      data-slot="context-menu-item"
       nativeButton
       render={<ListItemButton variant={variant} size={size} />}
       {...props}
@@ -127,7 +124,7 @@ function ContextMenuItem({
 }
 
 function ContextMenuSub(props: ContextMenuPrimitive.SubmenuRoot.Props): React.JSX.Element {
-  return <ContextMenuPrimitive.SubmenuRoot data-slot="context-menu-sub" {...props} />;
+  return <ContextMenuPrimitive.SubmenuRoot {...props} />;
 }
 
 function ContextMenuSubTrigger({
@@ -138,7 +135,6 @@ function ContextMenuSubTrigger({
 }: ContextMenuPrimitive.SubmenuTrigger.Props & ContextMenuItemOwnProps): React.JSX.Element {
   return (
     <ContextMenuPrimitive.SubmenuTrigger
-      data-slot="context-menu-sub-trigger"
       nativeButton
       render={<ListItemButton variant={variant} size={size} />}
       {...props}
@@ -155,7 +151,6 @@ function ContextMenuSubPopup({
 }: React.ComponentProps<typeof ContextMenuPopup>): React.JSX.Element {
   return (
     <ContextMenuPopup
-      data-slot="context-menu-sub-content"
       className={className}
       side="right"
       {...props}
@@ -172,13 +167,12 @@ function ContextMenuCheckboxItem({
 }: ContextMenuPrimitive.CheckboxItem.Props & ContextMenuCheckableItemOwnProps): React.JSX.Element {
   return (
     <ContextMenuPrimitive.CheckboxItem
-      data-slot="context-menu-checkbox-item"
       nativeButton
       render={<ListItemButton variant={variant} size={size} />}
       {...props}
     >
       <ListItemContent>{children}</ListItemContent>
-      <ListItemAddon align={checkIndicatorAlign} data-slot="context-menu-checkbox-item-indicator">
+      <ListItemAddon align={checkIndicatorAlign}>
         <ContextMenuPrimitive.CheckboxItemIndicator><Icon name="check" /></ContextMenuPrimitive.CheckboxItemIndicator>
       </ListItemAddon>
     </ContextMenuPrimitive.CheckboxItem>
@@ -186,7 +180,7 @@ function ContextMenuCheckboxItem({
 }
 
 function ContextMenuRadioGroup(props: ContextMenuPrimitive.RadioGroup.Props): React.JSX.Element {
-  return <ContextMenuPrimitive.RadioGroup data-slot="context-menu-radio-group" render={<ListGroup />} {...props} />;
+  return <ContextMenuPrimitive.RadioGroup render={<ListGroup />} {...props} />;
 }
 
 function ContextMenuRadioItem({
@@ -198,13 +192,12 @@ function ContextMenuRadioItem({
 }: ContextMenuPrimitive.RadioItem.Props & ContextMenuCheckableItemOwnProps): React.JSX.Element {
   return (
     <ContextMenuPrimitive.RadioItem
-      data-slot="context-menu-radio-item"
       nativeButton
       render={<ListItemButton variant={variant} size={size} />}
       {...props}
     >
       <ListItemContent>{children}</ListItemContent>
-      <ListItemAddon align={checkIndicatorAlign} data-slot="context-menu-radio-item-indicator">
+      <ListItemAddon align={checkIndicatorAlign}>
         <ContextMenuPrimitive.RadioItemIndicator><Icon name="check" /></ContextMenuPrimitive.RadioItemIndicator>
       </ListItemAddon>
     </ContextMenuPrimitive.RadioItem>
@@ -213,13 +206,13 @@ function ContextMenuRadioItem({
 
 /** A line between rows. It bleeds to the menu edges. */
 function ContextMenuSeparator(props: ContextMenuPrimitive.Separator.Props): React.JSX.Element {
-  return <ContextMenuPrimitive.Separator data-slot="context-menu-separator" render={<Separator />} {...props} />;
+  return <ContextMenuPrimitive.Separator render={<Separator />} {...props} />;
 }
 
 /** A key hint at the end of a row. */
 function ContextMenuShortcut({ children, ...props }: ActionAddonProps): React.JSX.Element {
   return (
-    <ListItemAddon align="end" data-slot="context-menu-shortcut" {...props}>
+    <ListItemAddon align="end" {...props}>
       <Kbd>{children}</Kbd>
     </ListItemAddon>
   );

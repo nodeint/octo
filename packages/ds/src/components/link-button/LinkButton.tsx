@@ -38,7 +38,6 @@ function LinkButton({
     defaultTagName: 'a',
     props: mergeProps<'a'>({}, props),
     state: {
-      'slot': 'action-link',
       'paint': paintName({ tone, emphasis }),
       'link': underline,
     },

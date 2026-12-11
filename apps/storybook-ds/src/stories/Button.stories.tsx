@@ -293,7 +293,7 @@ export const RenderSwap: Story = {
   play: async ({ canvas }) => {
     const element = canvas.getByText('As a link');
     await expect(element.tagName).toBe('A');
-    await expect(element).toHaveAttribute('data-slot', 'action');
+    await expect(element).toHaveAttribute('data-action', 'root');
     await expect(element).toHaveAttribute('data-paint', 'primary-solid');
   },
 };

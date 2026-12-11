@@ -28,17 +28,16 @@ function AlertDialog(props: AlertDialogPrimitive.Root.Props): React.JSX.Element 
 }
 
 function AlertDialogTrigger(props: AlertDialogPrimitive.Trigger.Props): React.JSX.Element {
-  return <AlertDialogPrimitive.Trigger data-slot="alert-dialog-trigger" {...props} />;
+  return <AlertDialogPrimitive.Trigger {...props} />;
 }
 
 function AlertDialogPortal(props: AlertDialogPrimitive.Portal.Props): React.JSX.Element {
-  return <AlertDialogPrimitive.Portal data-slot="alert-dialog-portal" {...props} />;
+  return <AlertDialogPrimitive.Portal {...props} />;
 }
 
 function AlertDialogOverlay({ className, ...props }: AlertDialogPrimitive.Backdrop.Props): React.JSX.Element {
   return (
     <AlertDialogPrimitive.Backdrop
-      data-slot="alert-dialog-overlay"
       data-modal="overlay"
       data-modal-placement="centered"
       className={className}
@@ -58,7 +57,6 @@ function AlertDialogContent({ className, size = 'md', ...props }: AlertDialogCon
     <AlertDialogPortal>
       <AlertDialogOverlay />
       <AlertDialogPrimitive.Popup
-        data-slot="alert-dialog-content"
         data-size={size}
         render={<Panel tone="base" emphasis="surface-elevate" />}
         data-modal="content"
@@ -71,21 +69,20 @@ function AlertDialogContent({ className, size = 'md', ...props }: AlertDialogCon
 }
 
 function AlertDialogHeader(props: React.ComponentProps<typeof PanelHeader>): React.JSX.Element {
-  return <PanelHeader data-slot="alert-dialog-header" {...props} />;
+  return <PanelHeader {...props} />;
 }
 
 function AlertDialogHeaderMedia(props: React.ComponentProps<typeof PanelHeaderMedia>): React.JSX.Element {
-  return <PanelHeaderMedia data-slot="alert-dialog-header-media" {...props} />;
+  return <PanelHeaderMedia {...props} />;
 }
 
 function AlertDialogHeaderContent(props: React.ComponentProps<typeof PanelHeaderContent>): React.JSX.Element {
-  return <PanelHeaderContent data-slot="alert-dialog-header-content" {...props} />;
+  return <PanelHeaderContent {...props} />;
 }
 
 function AlertDialogTitle(props: AlertDialogPrimitive.Title.Props): React.JSX.Element {
   return (
     <AlertDialogPrimitive.Title
-      data-slot="alert-dialog-title"
       render={<PanelHeaderTitle />}
       {...props}
     />
@@ -95,7 +92,6 @@ function AlertDialogTitle(props: AlertDialogPrimitive.Title.Props): React.JSX.El
 function AlertDialogDescription(props: AlertDialogPrimitive.Description.Props): React.JSX.Element {
   return (
     <AlertDialogPrimitive.Description
-      data-slot="alert-dialog-description"
       render={<PanelHeaderDescription />}
       {...props}
     />
@@ -105,7 +101,6 @@ function AlertDialogDescription(props: AlertDialogPrimitive.Description.Props): 
 function AlertDialogFooter({ className, ...props }: React.ComponentProps<typeof PanelFooter>): React.JSX.Element {
   return (
     <PanelFooter
-      data-slot="alert-dialog-footer"
       className={cn('modal-footer', className)}
       justify="flex-end"
       {...props}
@@ -115,7 +110,7 @@ function AlertDialogFooter({ className, ...props }: React.ComponentProps<typeof 
 
 /** An `Button` with the primary paint. It does not close the dialog; the caller decides what confirming does. */
 function AlertDialogAction(props: AlertDialogActionProps): React.JSX.Element {
-  return <Button data-slot="alert-dialog-action" {...props} />;
+  return <Button {...props} />;
 }
 
 /** An `Button` that closes the dialog. Its paint is `outline` unless the caller picks one. */
@@ -123,7 +118,6 @@ function AlertDialogCancel(props: AlertDialogCancelProps): React.JSX.Element {
   const paint = props.tone === undefined ? { variant: 'outline' as const, ...props } : props;
   return (
     <Button
-      data-slot="alert-dialog-cancel"
       render={<AlertDialogPrimitive.Close />}
       {...paint}
     />

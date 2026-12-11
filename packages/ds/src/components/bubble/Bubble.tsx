@@ -33,7 +33,6 @@ function Bubble({
   return (
     <BubblePaintContext value={paint}>
       <Stack
-        data-slot="bubble"
         data-bubble="root"
         data-align={align}
         gap="xs"
@@ -49,7 +48,6 @@ function BubbleContent({ className, ...props }: BubbleContentProps): React.JSX.E
 
   return (
     <Stack
-      data-slot="bubble-content"
       data-bubble="content"
       gap="xs"
       px="lg"
@@ -66,7 +64,7 @@ function BubbleContent({ className, ...props }: BubbleContentProps): React.JSX.E
 
 /** Consecutive bubbles from one sender. Set `align` on each bubble, not on the group. */
 function BubbleGroup({ className, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
-  return <Stack data-slot="bubble-group" gap="xs" data-bubble="group" className={className} {...props} />;
+  return <Stack gap="xs" data-bubble="group" className={className} {...props} />;
 }
 
 export { Bubble, BubbleContent, BubbleGroup };

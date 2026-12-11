@@ -15,7 +15,6 @@ type AccordionProps = AccordionPrimitive.Root.Props;
 function Accordion({ className, render, ...props }: AccordionProps): React.JSX.Element {
   return (
     <AccordionPrimitive.Root
-      data-slot="accordion"
       data-accordion="root"
       className={className}
       render={render ?? <Stack gap="sm" />}
@@ -29,7 +28,6 @@ type AccordionItemProps = AccordionPrimitive.Item.Props;
 function AccordionItem({ className, ...props }: AccordionItemProps): React.JSX.Element {
   return (
     <AccordionPrimitive.Item
-      data-slot="accordion-item"
       data-accordion="item"
       className={className}
       render={<Stack gap="0" />}
@@ -44,7 +42,6 @@ type AccordionHeaderProps = AccordionPrimitive.Header.Props;
 function AccordionHeader({ className, ...props }: AccordionHeaderProps): React.JSX.Element {
   return (
     <AccordionPrimitive.Header
-      data-slot="accordion-header"
       data-accordion="header"
       className={className}
       {...props}
@@ -60,7 +57,6 @@ function AccordionTrigger({
 }: AccordionPrimitive.Trigger.Props): React.JSX.Element {
   return (
     <AccordionPrimitive.Trigger
-      data-slot="accordion-trigger"
       data-accordion="trigger"
       className={className}
       render={render ?? <TextButton variant="ghost" justify="space-between" />}
@@ -73,7 +69,7 @@ type AccordionSeparatorProps = SeparatorProps;
 
 /** A line between two items. Items have no border of their own; place this between them as a child of `Accordion`. */
 function AccordionSeparator({ className, ...props }: AccordionSeparatorProps): React.JSX.Element {
-  return <Separator data-slot="accordion-separator" data-accordion="separator" className={className} {...props} />;
+  return <Separator data-accordion="separator" className={className} {...props} />;
 }
 
 type AccordionPanelProps = AccordionPrimitive.Panel.Props;
@@ -82,7 +78,6 @@ type AccordionPanelProps = AccordionPrimitive.Panel.Props;
 function AccordionPanel({ className, children, ...props }: AccordionPanelProps): React.JSX.Element {
   return (
     <AccordionPrimitive.Panel
-      data-slot="accordion-content"
       data-accordion="content"
       data-disclosure="panel"
       className={className}
@@ -112,7 +107,6 @@ function AccordionGuide({
 }: AccordionGuideProps): React.JSX.Element {
   return (
     <Box
-      data-slot="accordion-guide"
       data-accordion="guide"
       className={className}
       bordered={bordered}
@@ -132,7 +126,6 @@ function AccordionIcon({ name = 'chevron-down', className, ...props }: Accordion
     <Icon
       name={name}
       aria-hidden
-      data-slot="accordion-icon"
       data-accordion="icon"
       data-disclosure="icon"
       className={className}

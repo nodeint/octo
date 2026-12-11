@@ -70,7 +70,7 @@ function Shape({ variant }: { variant: SpinnerVariant }): React.JSX.Element {
  * It draws its own SVG in `currentColor`, so it needs no icon pack. Pass `aria-label` to translate or reword
  * the name. Pass `aria-hidden="true"` where the surrounding text already says the wait, such as a button labelled
  * "Loading...", or where many spinners would announce at once.
- * `role` and `data-slot` are fixed. Use `Skeleton` instead when the shape of the content that loads is known.
+ * `role` is fixed. Use `Skeleton` instead when the shape of the content that loads is known.
  */
 function Spinner({ className, variant = 'ring', size = 'md', ...props }: SpinnerProps): React.JSX.Element {
   return (
@@ -78,7 +78,6 @@ function Spinner({ className, variant = 'ring', size = 'md', ...props }: Spinner
       viewBox="0 0 24 24"
       aria-label="Loading"
       {...props}
-      data-slot="spinner"
       data-spinner="root"
       data-variant={variant}
       data-size={size}

@@ -42,7 +42,6 @@ function Media({
   const paint = resolveSurfacePaint({ variant, tone, emphasis }, 'secondary');
   return (
     <Box
-      data-slot="media"
       data-media="root"
       data-media-size={size}
       data-media-kind={kind}

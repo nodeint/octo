@@ -22,7 +22,6 @@ function Collapsible({
 }: CollapsibleProps): React.JSX.Element {
   return (
     <CollapsiblePrimitive.Root
-      data-slot="collapsible"
       data-collapsible="root"
       className={className}
       render={render ?? <Stack gap="0" />}
@@ -38,7 +37,6 @@ function CollapsibleTrigger({
 }: CollapsiblePrimitive.Trigger.Props): React.JSX.Element {
   return (
     <CollapsiblePrimitive.Trigger
-      data-slot="collapsible-trigger"
       data-collapsible="trigger"
       className={className}
       {...props}
@@ -59,7 +57,6 @@ function CollapsiblePanel({
 }: CollapsiblePanelProps): React.JSX.Element {
   return (
     <CollapsiblePrimitive.Panel
-      data-slot="collapsible-content"
       data-collapsible="content"
       data-disclosure="panel"
       className={className}
@@ -89,7 +86,6 @@ function CollapsibleGuide({
 }: CollapsibleGuideProps): React.JSX.Element {
   return (
     <Box
-      data-slot="collapsible-guide"
       data-collapsible="guide"
       className={className}
       bordered={bordered}
@@ -112,7 +108,6 @@ function CollapsibleIcon({ name = 'chevron-down', className, ...props }: Collaps
     <Icon
       name={name}
       aria-hidden
-      data-slot="collapsible-icon"
       data-collapsible="icon"
       data-disclosure="icon"
       className={className}

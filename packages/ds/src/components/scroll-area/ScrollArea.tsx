@@ -44,7 +44,6 @@ function ScrollArea({
 }: ScrollAreaProps): React.JSX.Element {
   return (
     <ScrollAreaPrimitive.Root
-      data-slot="scroll-area"
       data-scroll-area="root"
       data-orientation={orientation}
       data-auto-hide={autoHide ? undefined : 'false'}
@@ -53,7 +52,6 @@ function ScrollArea({
     >
       <ScrollAreaPrimitive.Viewport
         ref={viewportRef}
-        data-slot="scroll-area-viewport"
         data-scroll-area="viewport"
         data-anchor={anchor}
         data-max-height={maxHeight}
@@ -74,7 +72,6 @@ function ScrollBar({
 }: ScrollAreaPrimitive.Scrollbar.Props): React.JSX.Element {
   return (
     <ScrollAreaPrimitive.Scrollbar
-      data-slot="scroll-area-scrollbar"
       data-scroll-area="scrollbar"
       data-orientation={orientation}
       orientation={orientation}
@@ -82,7 +79,6 @@ function ScrollBar({
       {...props}
     >
       <ScrollAreaPrimitive.Thumb
-        data-slot="scroll-area-thumb"
         data-scroll-area="thumb"
       />
     </ScrollAreaPrimitive.Scrollbar>

@@ -291,7 +291,7 @@ export const OutsideScrollsViewport: Story = {
     await userEvent.click(canvas.getByRole('button', { name: 'Open dialog' }));
     const dialog = await body.findByRole('dialog');
     await waitFor(() => expect(dialog).toBeVisible());
-    const viewport = dialog.closest<HTMLElement>('[data-slot="dialog-viewport"]');
+    const viewport = dialog.closest<HTMLElement>('[data-modal="viewport"]');
     if (viewport === null) throw new Error('The dialog is not inside a viewport.');
     await expect(viewport.scrollHeight).toBeGreaterThan(viewport.clientHeight);
     await expect(dialog.scrollHeight).toBe(dialog.clientHeight);
@@ -334,7 +334,7 @@ export const FullScreenOutsideScrolls: Story = {
     await userEvent.click(canvas.getByRole('button', { name: 'Open dialog' }));
     const dialog = await body.findByRole('dialog');
     await waitFor(() => expect(dialog).toBeVisible());
-    const viewport = dialog.closest<HTMLElement>('[data-slot="dialog-viewport"]');
+    const viewport = dialog.closest<HTMLElement>('[data-modal="viewport"]');
     if (viewport === null) throw new Error('The dialog is not inside a viewport.');
     await expect(viewport.scrollHeight).toBeGreaterThan(viewport.clientHeight);
     await expect(dialog.scrollHeight).toBe(dialog.clientHeight);

@@ -106,7 +106,6 @@ function mergeActionProps(own: ActionOwn, props: React.ComponentProps<'div'>): R
         'data-action': 'root',
         'data-action-interactive': own.interactive ? '' : undefined,
         'data-box': 'root',
-        'data-slot': own.interactive ? 'action' : 'action-box',
         'data-box-scale': 'action',
       } as React.ComponentProps<'div'>,
       props
@@ -225,7 +224,6 @@ function ActionAddon({ align, className, render, ...props }: ActionAddonProps): 
       {
         className,
         'data-action': 'addon',
-        'data-slot': 'action-addon',
         'data-align': align,
       } as React.ComponentProps<'div'>,
       props

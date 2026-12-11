@@ -260,7 +260,7 @@ function Sidebar({
 
 /** The pinned top of the sidebar, such as a logo, a workspace switcher or a search field. */
 function SidebarHeader({ className, ...props }: React.ComponentProps<typeof PanelHeader>): React.JSX.Element {
-  return <PanelHeader data-slot="sidebar-header" data-sidebar="header" className={className} {...props} />;
+  return <PanelHeader data-sidebar="header" className={className} {...props} />;
 }
 
 function SidebarHeaderMedia(props: React.ComponentProps<typeof PanelHeaderMedia>): React.JSX.Element {
@@ -284,7 +284,7 @@ function SidebarHeaderAction(props: React.ComponentProps<typeof PanelHeaderActio
 /** The part that scrolls: the header and footer stay put. Put groups, menus or any long list in it. */
 function SidebarContent({ children, ...props }: React.ComponentProps<typeof PanelScrollArea>): React.JSX.Element {
   return (
-    <PanelScrollArea data-slot="sidebar-content" data-sidebar="content" {...props}>
+    <PanelScrollArea data-sidebar="content" {...props}>
       <Stack gap="md">{children}</Stack>
     </PanelScrollArea>
   );
@@ -297,7 +297,7 @@ function SidebarFooter({
   className,
   ...props
 }: React.ComponentProps<typeof PanelFooter>): React.JSX.Element {
-  return <PanelFooter data-slot="sidebar-footer" bordered={bordered} filled={filled} data-sidebar="footer" className={className} {...props} />;
+  return <PanelFooter bordered={bordered} filled={filled} data-sidebar="footer" className={className} {...props} />;
 }
 
 /** The row above a group's rows. It folds away while the sidebar shows only icons. Put a `SidebarGroupLabel` in it. */
@@ -419,7 +419,7 @@ function SidebarMenuGroup(props: Omit<TreeGroupProps, 'ref'>): React.JSX.Element
 
 /** A rule between groups. */
 function SidebarSeparator(props: React.ComponentProps<typeof Separator>): React.JSX.Element {
-  return <Separator data-slot="sidebar-separator" data-sidebar="separator" {...props} />;
+  return <Separator data-sidebar="separator" {...props} />;
 }
 
 type SidebarTriggerProps = OmitFromUnion<React.ComponentProps<typeof Button>, 'children'>
@@ -464,7 +464,6 @@ function SidebarRail({ className, ...props }: React.ComponentProps<'div'>): Reac
       aria-valuemin={minWidth}
       aria-valuemax={maxWidth}
       tabIndex={0}
-      data-slot="sidebar-rail"
       data-sidebar="rail"
       data-sidebar-side={side}
       className={className}

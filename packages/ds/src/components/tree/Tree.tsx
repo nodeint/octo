@@ -142,7 +142,6 @@ function Tree({ onKeyDown, className, ...props }: TreeProps): React.JSX.Element 
       render={<ul />}
       role="tree"
       gap="0"
-      data-slot="tree"
       data-tree="root"
       className={className}
       ref={rootRef}
@@ -170,7 +169,6 @@ function TreeItem({ selected = false, className, ...props }: TreeItemProps): Rea
         role="treeitem"
         aria-level={level}
         aria-selected={selected}
-        data-slot="tree-item"
         data-tree="item"
         className={className}
         {...props}
@@ -192,7 +190,6 @@ function TreeBranch({ selected = false, className, ...props }: TreeBranchProps):
   return (
     <TreeItemContext value={context}>
       <CollapsiblePrimitive.Root
-        data-slot="tree-branch"
         data-tree="branch"
         className={className}
         render={(rootProps, state) => (
@@ -253,9 +250,9 @@ function TreeItemIcon({ className, ...props }: IconProps): React.JSX.Element {
 
   React.useLayoutEffect(() => {
     const icon = ref.current;
-    const owner = icon?.closest('[data-slot="tree-item"], [data-slot="tree-branch"]');
+    const owner = icon?.closest('[data-tree="item"], [data-tree="branch"]');
     // An icon of a leaf has no group to guide, and must not move the guide of the branch around it.
-    if (icon === null || !(owner instanceof HTMLElement) || owner.dataset.slot !== 'tree-branch') {
+    if (icon === null || !(owner instanceof HTMLElement) || owner.dataset.tree !== 'branch') {
       return undefined;
     }
     const publish = (): void => {
@@ -273,7 +270,7 @@ function TreeItemIcon({ className, ...props }: IconProps): React.JSX.Element {
     };
   }, []);
 
-  return <Icon ref={ref} aria-hidden data-slot="tree-item-icon" data-tree="item-icon" className={className} {...props} />;
+  return <Icon ref={ref} aria-hidden data-tree="item-icon" className={className} {...props} />;
 }
 
 type TreeButtonAddonProps = React.ComponentProps<typeof ListItemAddon>;
@@ -291,7 +288,7 @@ function TreeButtonAddon(props: TreeButtonAddonProps): React.JSX.Element {
  * while the branch is open. It sits under the row's trigger, so a press on it reaches the trigger.
  */
 function TreeChevron({ className, ...props }: CollapsibleIconProps): React.ReactNode {
-  return <CollapsibleIcon name="chevron-right" className={className} data-slot="tree-chevron" data-tree="chevron" {...props} />;
+  return <CollapsibleIcon name="chevron-right" className={className} data-tree="chevron" {...props} />;
 }
 
 type TreeGroupProps = Omit<CollapsiblePrimitive.Panel.Props, 'render'>;
@@ -305,14 +302,13 @@ function TreeGroup({ className, children, ...props }: TreeGroupProps): React.JSX
   const level = React.useContext(TreeLevelContext);
   return (
     <CollapsiblePrimitive.Panel
-      data-slot="tree-group"
       data-tree="group"
       data-disclosure="panel"
       data-collapsible="content"
       className={className}
       {...props}
     >
-      <span aria-hidden data-slot="tree-guide" data-tree="guide" />
+      <span aria-hidden data-tree="guide" />
       <TreeLevelContext value={level + 1}>
         <Stack<'ul'> render={<ul />} role="group" gap="0">
           {children}

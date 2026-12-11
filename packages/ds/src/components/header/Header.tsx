@@ -39,7 +39,6 @@ function Header({ className, size = 'md', gap = 'sm', ...props }: HeaderProps): 
   return (
     <HeaderSizeContext value={size}>
       <Stack
-        data-slot="header"
         data-header="root"
         data-header-size={size === 'md' ? undefined : size}
         className={className}
@@ -56,7 +55,6 @@ function Header({ className, size = 'md', gap = 'sm', ...props }: HeaderProps): 
 function HeaderMedia({ placement = 'start', className, ...props }: HeaderMediaProps): React.JSX.Element {
   return (
     <Media
-      data-slot="header-media"
       data-header="media"
       data-header-media-placement={placement === 'top' ? 'top' : undefined}
       className={className}
@@ -69,7 +67,6 @@ function HeaderMedia({ placement = 'start', className, ...props }: HeaderMediaPr
 function HeaderIcon({ className, ...props }: HeaderIconProps): React.JSX.Element {
   return (
     <div
-      data-slot="header-icon"
       data-header="icon"
       className={className}
       {...props}
@@ -80,7 +77,6 @@ function HeaderIcon({ className, ...props }: HeaderIconProps): React.JSX.Element
 function HeaderContent({ className, ...props }: HeaderContentProps): React.JSX.Element {
   return (
     <Stack
-      data-slot="header-content"
       data-header="content"
       gap="0"
       className={className}
@@ -93,7 +89,6 @@ function HeaderContent({ className, ...props }: HeaderContentProps): React.JSX.E
 function HeaderAction({ className, ...props }: HeaderActionProps): React.JSX.Element {
   return (
     <Stack
-      data-slot="header-action"
       data-header="actions"
       className={className}
       orientation="horizontal"
@@ -107,7 +102,6 @@ function HeaderTitle({ render = <div />, ...props }: HeaderTitleProps): React.JS
   const size = React.use(HeaderSizeContext);
   return (
     <Text<'div'>
-      data-slot="header-title"
       data-header="title"
       variant={size === undefined ? 'label' : TITLE_ROLE[size]}
       render={render}
@@ -120,7 +114,6 @@ function HeaderDescription({ render = <div />, ...props }: HeaderDescriptionProp
   const size = React.use(HeaderSizeContext);
   return (
     <Text<'div'>
-      data-slot="header-description"
       data-header="description"
       variant={size === undefined ? 'description' : DESCRIPTION_ROLE[size]}
       emphasis="subtle"

@@ -47,7 +47,6 @@ function FlexRoot({
 }: FlexProps): React.JSX.Element {
   return (
     <Box
-      data-slot="flex"
       data-flex-direction={direction}
       data-flex-align={align}
       data-flex-justify={justify}
@@ -70,7 +69,6 @@ const Flex = FlexRoot as FlexComponent;
 function Spacer({ className, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
   return (
     <div
-      data-slot="spacer"
       aria-hidden="true"
       data-layout="spacer"
       className={className}

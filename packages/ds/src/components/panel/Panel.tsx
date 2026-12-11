@@ -73,7 +73,6 @@ function Panel({
   return (
     <PanelSizeContext.Provider value={size}>
       <Stack
-        data-slot="panel"
         data-panel-size={size}
         data-panel-transition={transition ? '' : undefined}
         data-panel-figure-bleed={figureBleed ? '' : undefined}
@@ -114,7 +113,6 @@ function PanelHeader({ bordered, filled, className, ...props }: PanelHeaderProps
   return (
     <Header
       size={size === 'md' || size === 'lg' ? 'md' : 'sm'}
-      data-slot="panel-header"
       data-panel-header-bordered={bordered ? '' : undefined}
       data-panel-header-filled={filled ? '' : undefined}
       bleed={isBand ? ['x', 'top'] : undefined}
@@ -130,32 +128,32 @@ function PanelHeader({ bordered, filled, className, ...props }: PanelHeaderProps
 
 /** The header media. It adds no panel styling: `Header` owns the layout, so a `fill` size puts it above the title. */
 function PanelHeaderMedia(props: PanelHeaderMediaProps): React.JSX.Element {
-  return <HeaderMedia data-slot="panel-header-media" {...props} />;
+  return <HeaderMedia {...props} />;
 }
 
 /** The text column of a panel header. `Header` owns its layout. */
 function PanelHeaderContent(props: PanelHeaderContentProps): React.JSX.Element {
-  return <HeaderContent data-slot="panel-header-content" {...props} />;
+  return <HeaderContent {...props} />;
 }
 
 /** The trailing actions of a panel header. `Header` owns its layout. */
 function PanelHeaderAction(props: PanelHeaderActionProps): React.JSX.Element {
-  return <HeaderAction data-slot="panel-header-action" {...props} />;
+  return <HeaderAction {...props} />;
 }
 
 /** The title of a panel header. `Header` owns its type, which follows the size `PanelHeader` hands down. */
 function PanelHeaderTitle(props: PanelHeaderTitleProps): React.JSX.Element {
-  return <HeaderTitle data-slot="panel-header-title" {...props} />;
+  return <HeaderTitle {...props} />;
 }
 
 /** The description of a panel header. `Header` owns its type, which follows the size `PanelHeader` hands down. */
 function PanelHeaderDescription(props: PanelHeaderDescriptionProps): React.JSX.Element {
-  return <HeaderDescription data-slot="panel-header-description" {...props} />;
+  return <HeaderDescription {...props} />;
 }
 
 /** A `Box` for the content between header and footer. It pads its block axis with the panel gap. */
 function PanelBody({ className, ...props }: BoxProps): React.JSX.Element {
-  return <Box data-slot="panel-body" data-panel="body" className={className} {...props} />;
+  return <Box data-panel="body" className={className} {...props} />;
 }
 
 type PanelScrollAreaProps = ScrollAreaProps;
@@ -167,7 +165,6 @@ type PanelScrollAreaProps = ScrollAreaProps;
 function PanelScrollArea({ className, ...props }: PanelScrollAreaProps): React.JSX.Element {
   return (
     <ScrollArea
-      data-slot="panel-scroll-area"
       data-box-bleed="x"
       data-panel="scroll-area"
       className={className}
@@ -194,7 +191,6 @@ type PanelFigureProps = React.ComponentProps<'div'> & {
 function PanelFigure({ placement, className, ...props }: PanelFigureProps): React.JSX.Element {
   return (
     <div
-      data-slot="panel-figure"
       data-panel-figure-placement={placement}
       data-panel="figure"
       className={className}
@@ -206,7 +202,6 @@ function PanelFigure({ placement, className, ...props }: PanelFigureProps): Reac
 function PanelFigureAction({ className, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
   return (
     <div
-      data-slot="panel-figure-action"
       data-panel="figure-action"
       className={className}
       {...props}
@@ -233,7 +228,6 @@ function PanelFooter({ bordered = true, filled = true, className, ...props }: Pa
     <Flex
       direction="row"
       align="center"
-      data-slot="panel-footer"
       data-panel-footer-bordered={bordered ? '' : undefined}
       data-panel-footer-filled={filled ? '' : undefined}
       bleed={isBand ? ['x', 'bottom'] : undefined}

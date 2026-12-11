@@ -108,7 +108,7 @@ export const Demo: Story = {
     const link = canvas.getByRole('link', { name: 'Docs' });
     await expect(link.tagName).toBe('A');
     await expect(link).toHaveAttribute('href', '/docs');
-    await expect(link).toHaveAttribute('data-slot', 'action-link');
+    await expect(link).toHaveAttribute('data-link');
     await expect(link).toHaveAttribute('data-paint', 'primary-ghost');
   },
 };
@@ -195,7 +195,7 @@ export const RenderSwap: Story = {
     const element = canvas.getByRole('link', { name: 'Router link' });
     await expect(element).toHaveAttribute('data-router-link');
     await expect(element).toHaveAttribute('href', '/x');
-    await expect(element).toHaveAttribute('data-slot', 'action-link');
+    await expect(element).toHaveAttribute('data-link');
     await expect(element).toHaveAttribute('data-paint', 'primary-ghost');
   },
 };

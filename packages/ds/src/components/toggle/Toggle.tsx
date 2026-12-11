@@ -29,7 +29,6 @@ function Toggle({
 }: ToggleProps): React.JSX.Element {
   return (
     <Action<'button'>
-      data-slot="toggle"
       data-toggle="root"
       variant={resolveToggleVariant({ variant, emphasis }, 'ghost')}
       size={size}

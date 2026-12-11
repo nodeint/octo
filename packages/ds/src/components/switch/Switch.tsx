@@ -15,14 +15,12 @@ function Switch({
   return (
     <SwitchPrimitive.Root
       {...props}
-      data-slot="switch"
       data-switch="root"
       data-size={size}
       data-choice-control="root"
       className={className}
     >
       <SwitchPrimitive.Thumb
-        data-slot="switch-thumb"
         data-switch="thumb"
       />
     </SwitchPrimitive.Root>

@@ -52,7 +52,6 @@ function CollapsibleToolbar({
     <CollapsibleToolbarContext value={{ orientation, isOpen, isPinned, toggle, contentRef }}>
       <Collapsible open={isOpen} data-collapsible-toolbar="root">
         <Toolbar
-          data-slot="collapsible-toolbar"
           data-collapsible-toolbar="toolbar"
           orientation={orientation}
           className={className}
@@ -75,7 +74,6 @@ function CollapsibleToolbarContent({
     <CollapsiblePanel
       ref={contentRef}
       keepMounted
-      data-slot="collapsible-toolbar-content"
       data-collapsible-toolbar="content"
       className={className}
       {...props}
@@ -96,7 +94,6 @@ function CollapsibleToolbarTrigger({
 
   return (
     <ToolbarToggle
-      data-slot="collapsible-toolbar-trigger"
       data-collapsible-toolbar="trigger"
       pressed={isPinned}
       onClick={toggle}

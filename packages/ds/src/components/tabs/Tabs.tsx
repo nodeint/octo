@@ -30,7 +30,6 @@ function Tabs({
   return (
     <TabsOrientationContext value={orientation}>
       <TabsPrimitive.Root
-        data-slot="tabs"
         data-tabs="root"
         data-orientation={orientation}
         className={className}
@@ -73,7 +72,6 @@ function TabsList({
   const renderList = (listProps: React.ComponentProps<'div'>): React.JSX.Element => (
     <TabsPrimitive.List
       {...listProps}
-      data-slot="tabs-list"
       data-tabs="list"
       data-variant={variant}
       data-track={track}
@@ -86,7 +84,7 @@ function TabsList({
       {...props}
     >
       <TabsListSizeContext value={TRIGGER_SIZE[size]}>
-        <TabsPrimitive.Indicator data-slot="tabs-indicator" data-tabs="indicator" />
+        <TabsPrimitive.Indicator data-tabs="indicator" />
         {children}
       </TabsListSizeContext>
     </TabsPrimitive.List>
@@ -100,7 +98,6 @@ function TabsList({
     <Scrollable
       orientation={orientation}
       revealAttribute="aria-selected"
-      data-slot="tabs-list-frame"
       data-tabs="list-frame"
       data-variant={variant}
       data-track={track}
@@ -126,7 +123,6 @@ function TabsTrigger({ className, style, value, render, ...props }: TabsPrimitiv
 
   return (
     <Action<'button'>
-      data-slot="tabs-trigger"
       data-tabs="trigger"
       variant="ghost"
       size={size}
@@ -140,7 +136,6 @@ function TabsTrigger({ className, style, value, render, ...props }: TabsPrimitiv
 function TabsContent({ className, ...props }: TabsPrimitive.Panel.Props): React.JSX.Element {
   return (
     <TabsPrimitive.Panel
-      data-slot="tabs-content"
       data-tabs="content"
       className={className}
       {...props}

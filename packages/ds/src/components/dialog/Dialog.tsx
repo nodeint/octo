@@ -44,17 +44,16 @@ function Dialog(props: DialogPrimitive.Root.Props): React.JSX.Element {
 }
 
 function DialogTrigger(props: DialogPrimitive.Trigger.Props): React.JSX.Element {
-  return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />;
+  return <DialogPrimitive.Trigger {...props} />;
 }
 
 function DialogPortal(props: DialogPrimitive.Portal.Props): React.JSX.Element {
-  return <DialogPrimitive.Portal data-slot="dialog-portal" {...props} />;
+  return <DialogPrimitive.Portal {...props} />;
 }
 
 function DialogOverlay({ className, ...props }: DialogPrimitive.Backdrop.Props): React.JSX.Element {
   return (
     <DialogPrimitive.Backdrop
-      data-slot="dialog-overlay"
       data-modal="overlay"
       data-modal-placement="centered"
       className={className}
@@ -89,7 +88,6 @@ function DialogContent({
       ref={popupRef}
       // Focusing the first tabbable control would scroll the viewport to a footer action; focus the dialog instead.
       initialFocus={scroll === 'outside' ? popupRef : undefined}
-      data-slot="dialog-content"
       data-size={size}
       data-modal-scroll={scroll === 'none' ? undefined : scroll}
       render={<Panel tone="base" emphasis="surface-elevate" />}
@@ -105,36 +103,35 @@ function DialogContent({
     <DialogPortal>
       <DialogOverlay />
       {scroll === 'outside'
-        ? <DialogPrimitive.Viewport data-slot="dialog-viewport" data-size={size} data-modal="viewport" data-modal-placement="centered">{popup}</DialogPrimitive.Viewport>
+        ? <DialogPrimitive.Viewport data-size={size} data-modal="viewport" data-modal-placement="centered">{popup}</DialogPrimitive.Viewport>
         : popup}
     </DialogPortal>
   );
 }
 
 function DialogHeader(props: React.ComponentProps<typeof PanelHeader>): React.JSX.Element {
-  return <PanelHeader data-slot="dialog-header" {...props} />;
+  return <PanelHeader {...props} />;
 }
 
 function DialogHeaderMedia(props: React.ComponentProps<typeof PanelHeaderMedia>): React.JSX.Element {
-  return <PanelHeaderMedia data-slot="dialog-header-media" {...props} />;
+  return <PanelHeaderMedia {...props} />;
 }
 
 function DialogHeaderContent(props: React.ComponentProps<typeof PanelHeaderContent>): React.JSX.Element {
-  return <PanelHeaderContent data-slot="dialog-header-content" {...props} />;
+  return <PanelHeaderContent {...props} />;
 }
 
 function DialogHeaderAction(props: React.ComponentProps<typeof PanelHeaderAction>): React.JSX.Element {
-  return <PanelHeaderAction data-slot="dialog-header-action" {...props} />;
+  return <PanelHeaderAction {...props} />;
 }
 
 function DialogTitle(props: DialogPrimitive.Title.Props): React.JSX.Element {
-  return <DialogPrimitive.Title data-slot="dialog-title" render={<PanelHeaderTitle />} {...props} />;
+  return <DialogPrimitive.Title render={<PanelHeaderTitle />} {...props} />;
 }
 
 function DialogDescription(props: DialogPrimitive.Description.Props): React.JSX.Element {
   return (
     <DialogPrimitive.Description
-      data-slot="dialog-description"
       render={<PanelHeaderDescription />}
       {...props}
     />
@@ -145,8 +142,8 @@ function DialogDescription(props: DialogPrimitive.Description.Props): React.JSX.
 function DialogBody(props: Omit<BoxProps, 'maxHeight'>): React.JSX.Element {
   const isScrollInside = React.useContext(DialogScrollInsideContext);
   return isScrollInside
-    ? <PanelScrollArea data-slot="dialog-body" {...props} />
-    : <PanelBody data-slot="dialog-body" {...props} />;
+    ? <PanelScrollArea {...props} />
+    : <PanelBody {...props} />;
 }
 
 type DialogFooterProps = React.ComponentProps<typeof PanelFooter>;
@@ -154,7 +151,6 @@ type DialogFooterProps = React.ComponentProps<typeof PanelFooter>;
 function DialogFooter({ className, ...props }: DialogFooterProps): React.JSX.Element {
   return (
     <PanelFooter
-      data-slot="dialog-footer"
       className={cn('modal-footer', className)}
       justify="flex-end"
       {...props}
@@ -165,7 +161,7 @@ function DialogFooter({ className, ...props }: DialogFooterProps): React.JSX.Ele
 /** An `Button` that closes the dialog. Its paint is `outline` unless the caller picks one. */
 function DialogClose(props: DialogCloseProps): React.JSX.Element {
   const paint = props.tone === undefined ? { variant: 'outline' as const, ...props } : props;
-  return <Button data-slot="dialog-close" render={<DialogPrimitive.Close />} {...paint} />;
+  return <Button render={<DialogPrimitive.Close />} {...paint} />;
 }
 
 /**
@@ -175,7 +171,6 @@ function DialogClose(props: DialogCloseProps): React.JSX.Element {
 function DialogCloseButton(props: DialogPrimitive.Close.Props): React.JSX.Element {
   return (
     <DialogPrimitive.Close
-      data-slot="dialog-close-button"
       render={<Button variant="ghost" size="sm" shape="icon" aria-label="Close" />}
       {...props}
     >

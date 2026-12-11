@@ -28,7 +28,6 @@ function Toolbar({
 }: ToolbarProps): React.JSX.Element {
   return (
     <ToolbarPrimitive.Root
-      data-slot="toolbar"
       data-toolbar="root"
       data-paint={paintName({ tone, emphasis })}
       data-group-size={size}
@@ -46,7 +45,6 @@ function ToolbarGroup({
 }: ToolbarPrimitive.Group.Props): React.JSX.Element {
   return (
     <ToolbarPrimitive.Group
-      data-slot="toolbar-group"
       data-toolbar="group"
       className={className}
       render={<Stack orientation="horizontal" gap="0" />}
@@ -75,7 +73,6 @@ function ToolbarButton({
 }: ToolbarButtonProps): React.JSX.Element {
   return (
     <Action<'button'>
-      data-slot="toolbar-button"
       data-toolbar="button"
       size={size}
       shape={shape}
@@ -121,7 +118,6 @@ function ToolbarToggle({
   return (
     <Action<'button'>
       type="button"
-      data-slot="toolbar-toggle"
       data-toolbar="toggle"
       data-toggle="root"
       variant={resolveToggleVariant({ variant, emphasis }, 'ghost')}
@@ -148,7 +144,6 @@ function ToolbarLink({
 }: ToolbarPrimitive.Link.Props): React.JSX.Element {
   return (
     <ToolbarPrimitive.Link
-      data-slot="toolbar-link"
       data-toolbar="link"
       className={className}
       {...props}
@@ -162,7 +157,6 @@ function ToolbarInput({
 }: ToolbarPrimitive.Input.Props): React.JSX.Element {
   return (
     <ToolbarPrimitive.Input
-      data-slot="toolbar-input"
       data-field-control="root"
       className={className}
       {...props}
@@ -182,7 +176,6 @@ function ToolbarSeparator({
 }: ToolbarSeparatorProps): React.JSX.Element {
   return (
     <ToolbarPrimitive.Separator
-      data-slot="toolbar-separator"
       data-toolbar="separator"
       data-bleed={bleed ? '' : undefined}
       orientation="vertical"

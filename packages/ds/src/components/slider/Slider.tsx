@@ -32,7 +32,6 @@ function Slider({
     <SliderPrimitive.Root
       {...props}
       dir={dir}
-      data-slot="slider"
       data-slider="root"
       className={className}
       data-marks={marks?.length ? '' : undefined}
@@ -68,7 +67,6 @@ function SliderMarks({ marks, min, max, dir }: {
         return (
           <span
             key={mark.value}
-            data-slot="slider-mark"
             data-slider="mark"
             style={dir === 'rtl' ? { right: offset } : { left: offset }}
           >

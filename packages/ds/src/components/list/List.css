@@ -1,6 +1,6 @@
 /*
  * The row and its parts are components (`Action`, `Stack`, `Text`); this file holds only what a component cannot
- * express: the trigger's cover over the row and the row's ring, keyed by the `list-item` class (a render prop can replace `data-slot`) or `data-slot`.
+ * express: the trigger's cover over the row and the row's ring, keyed by `data-list` hooks.
  */
 
 /* A row may be a button, which centers its text; the row's text starts at the inline start. */
@@ -32,7 +32,7 @@
 
 /*
  * The trigger stretches over the whole row, so a click anywhere on the row acts and trailing buttons stay above it.
- * Keyed by the class, not `data-slot`: a render prop that merges props over the trigger can replace `data-slot`.
+ * Keyed by `data-list` and `data-action`, which a render prop that merges props over the trigger does not replace.
  */
 [data-list='item-trigger'][data-action='root'] {
   outline: none;

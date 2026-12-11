@@ -28,7 +28,7 @@ const TraceLineContext = React.createContext<TraceLineState>({});
  * button, a `DialogTrigger` or a `TraceCollapsible` to make it act.
  */
 function Trace({ ...props }: StackProps): React.JSX.Element {
-  return <Stack gap="sm" align="start" width="full" data-slot="trace" {...props} />;
+  return <Stack gap="sm" align="start" width="full" {...props} />;
 }
 
 type TraceLineProps = StackProps & {
@@ -50,7 +50,6 @@ function TraceLine({ status, emphasis, ...props }: TraceLineProps): React.JSX.El
         orientation="horizontal"
         gap="xs"
         render={<Text variant="body" tone={status === 'error' ? 'destructive' : 'base'} emphasis={status === 'pending' ? 'muted' : 'subtle'} />}
-        data-slot="trace-line"
         data-status={status}
         data-emphasis={emphasis}
         {...props}
@@ -76,7 +75,6 @@ function TraceIcon({ ...props }: TraceIconProps): React.JSX.Element {
           emphasis={isError || emphasis !== 'quiet' ? undefined : 'muted'}
         />
       }
-      data-slot="trace-icon"
       {...props}
     />
   );
@@ -89,21 +87,20 @@ function TraceTitle({ className, ...props }: TextProps): React.JSX.Element {
       variant={emphasis === 'strong' && status !== 'error' ? 'label' : undefined}
       overflow="truncate"
       className={cn(status === 'running' && 'shimmer', className)}
-      data-slot="trace-title"
       {...props}
     />
   );
 }
 
 function TraceDescription({ ...props }: TextProps): React.JSX.Element {
-  return <Text variant="caption" emphasis="muted" numeric data-slot="trace-description" {...props} />;
+  return <Text variant="caption" emphasis="muted" numeric {...props} />;
 }
 
 type TraceCollapsibleProps = CollapsibleProps;
 
 /** A line that opens to show its details. Put a `TraceLine` in the trigger and the details in the content. */
 function TraceCollapsible({ ...props }: TraceCollapsibleProps): React.JSX.Element {
-  return <Collapsible data-slot="trace-collapsible" {...props} />;
+  return <Collapsible {...props} />;
 }
 
 /** The trigger takes the line as its child and adds the chevron that turns while the content is open. */
@@ -112,7 +109,7 @@ function TraceCollapsibleTrigger({
   ...props
 }: React.ComponentProps<typeof CollapsibleTrigger>): React.JSX.Element {
   return (
-    <CollapsibleTrigger data-slot="trace-collapsible-trigger" render={<TextButton variant="ghost" />} {...props}>
+    <CollapsibleTrigger render={<TextButton variant="ghost" />} {...props}>
       {children}
       <CollapsibleIcon />
     </CollapsibleTrigger>
@@ -121,7 +118,7 @@ function TraceCollapsibleTrigger({
 
 function TraceCollapsibleContent({ children, ...props }: CollapsiblePanelProps): React.JSX.Element {
   return (
-    <CollapsiblePanel data-slot="trace-collapsible-content" {...props}>
+    <CollapsiblePanel {...props}>
       <CollapsibleGuide py="xs">
         {children}
       </CollapsibleGuide>

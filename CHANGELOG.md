@@ -5,8 +5,11 @@
 - Select parts by `data-<component>` attributes instead of classes and `data-slot`. The recipe classes `action`, `box`,
   `stack`, `group`, `icon`, `field-control`, `choice-control`, `disclosure-*`, `floating-*`, `scroll-*`, `panel-*` and
   `modal-*` become `data-action="root"`, `data-panel="header"`, `data-modal="content"` and so on; the modal's
-  `data-scroll` becomes `data-modal-scroll`. A consumer selector on an old class or on `data-slot` of these parts must
-  follow. `pnpm lint:css` gains `octo/data-hook-selector`, with a baseline of files that have not migrated.
+  `data-scroll` becomes `data-modal-scroll`; `Flex`, its spacer and `Grid` use `data-layout`, and the scrollable `Tabs`
+  state is `data-tabs-scrollable`. Components no longer render `data-slot`, and the classes of `@workspace/ui`'s
+  `EditableText`, `CollapsibleToolbar` and `Pane` go the same way. A consumer selector on an old class or on
+  `data-slot` must follow. `pnpm lint:css` gains `octo/data-hook-selector`, which rejects a class or `data-slot`
+  selector in component CSS.
 - Add `Sidebar` to `@workspace/ds/sidebar`: a docked column that fills its parent and places nothing itself, so any
   layout can hold it. `side` puts it left or right. `SidebarProvider` holds one sidebar's `mode` (`expanded`, `icon`,
   `hidden`) and width, controlled or not, and stores nothing. Parts: `SidebarHeader`, `SidebarContent`,

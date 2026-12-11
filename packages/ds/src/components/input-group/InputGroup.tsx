@@ -44,7 +44,6 @@ function InputGroup({
   const paint = resolveGroupPaint(variant);
   return (
     <div
-      data-slot="input-group"
       data-group-variant={variant}
       data-group-size={size}
       data-field-width={width}
@@ -69,7 +68,6 @@ function InputGroupAddon({
   return (
     <div
       role="group"
-      data-slot="input-group-addon"
       data-input-group="addon"
       data-align={align}
       className={className}

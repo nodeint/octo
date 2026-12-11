@@ -116,8 +116,8 @@ async function matchPopupScreenshot(canvas: HTMLElement, id: string): Promise<vo
   const doc = canvas.ownerDocument;
   await settleLayout(doc);
   const popup = doc.querySelector("[data-floating='popup']");
-  // The layout wrappers fill the canvas width; the first slotted element is the story's own content.
-  const content = canvas.querySelector('[data-slot]');
+  // The layout wrappers fill the canvas width; the first component root is the story's own content.
+  const content = Array.from(canvas.querySelectorAll<HTMLElement>('*')).find((element) => Object.values(element.dataset).includes('root')) ?? null;
   if (popup === null) throw new Error('No open popup to screenshot.');
   if (content === null) throw new Error('No story content to screenshot.');
   const rects = [content.getBoundingClientRect(), popup.getBoundingClientRect()];

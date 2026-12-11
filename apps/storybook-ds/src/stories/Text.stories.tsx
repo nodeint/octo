@@ -120,7 +120,7 @@ export const Demo: Story = {
   play: async ({ canvas }) => {
     const text = canvas.getByText('Text sets the type role of a run of text.');
     await expect(text.tagName).toBe('SPAN');
-    await expect(text).toHaveAttribute('data-slot', 'text');
+    await expect(text).toHaveAttribute('data-text', 'root');
     await expect(text).toHaveAttribute('data-text', 'root');
     await expect(text).toHaveAttribute('data-variant', 'body');
   },
@@ -385,7 +385,7 @@ export const SemanticElements: Story = {
       const element = canvas.getByTestId(`el-${tag}`);
       await expect(element.tagName).toBe(tag.toUpperCase());
       await expect(element).toHaveAttribute('data-text', 'root');
-      await expect(element).toHaveAttribute('data-slot', 'text');
+      await expect(element).toHaveAttribute('data-text', 'root');
       await expect(element).toHaveAttribute('data-variant', variant);
     }
     await expect(canvas.getByLabelText('A label')).toHaveAttribute('id', 'el-label-input');

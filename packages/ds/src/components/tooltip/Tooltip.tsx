@@ -11,7 +11,6 @@ function TooltipProvider({
 }: TooltipPrimitive.Provider.Props): React.JSX.Element {
   return (
     <TooltipPrimitive.Provider
-      data-slot="tooltip-provider"
       data-tooltip="provider"
       delay={delay}
       {...props}
@@ -20,11 +19,11 @@ function TooltipProvider({
 }
 
 function Tooltip({ ...props }: TooltipPrimitive.Root.Props): React.JSX.Element {
-  return <TooltipPrimitive.Root data-slot="tooltip" data-tooltip="root" {...props} />;
+  return <TooltipPrimitive.Root data-tooltip="root" {...props} />;
 }
 
 function TooltipTrigger({ ...props }: TooltipPrimitive.Trigger.Props): React.JSX.Element {
-  return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" data-tooltip="trigger" {...props} />;
+  return <TooltipPrimitive.Trigger data-tooltip="trigger" {...props} />;
 }
 
 type TooltipPopupProps = TooltipPrimitive.Popup.Props &
@@ -83,7 +82,6 @@ function TooltipPopup({
       >
         <TooltipPrimitive.Popup
           ref={measure}
-          data-slot="tooltip-popup"
           data-tooltip="popup"
           data-floating="popup"
           className={className}
@@ -98,7 +96,6 @@ function TooltipPopup({
 function TooltipContent({ className, children, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
   return (
     <Box
-      data-slot="tooltip-content"
       data-tooltip="content"
       radius="sm"
       className={className}

@@ -24,7 +24,6 @@ function Empty({
 }: EmptyProps): React.JSX.Element {
   return (
     <Stack
-      data-slot="empty"
       data-stack-size="lg"
       p="xl"
       align='center'
@@ -45,7 +44,6 @@ type EmptyHeaderProps = HeaderProps;
 function EmptyHeader({ ...props }: EmptyHeaderProps): React.JSX.Element {
   return (
     <Stack
-      data-slot="empty-header"
       gap="0"
       align='center'
       {...props}
@@ -59,7 +57,6 @@ type EmptyMediaProps = HeaderMediaProps;
 function EmptyMedia({ className, ...props }: EmptyMediaProps): React.JSX.Element {
   return (
     <Media
-      data-slot="empty-media"
       className={cn('empty-media', className)}
       {...props}
     />
@@ -69,7 +66,6 @@ function EmptyMedia({ className, ...props }: EmptyMediaProps): React.JSX.Element
 function EmptyTitle({ ...props }: HeaderTitleProps): React.JSX.Element {
   return (
     <Text
-      data-slot="empty-title"
       variant='title-sm'
       align='center'
       {...props}
@@ -80,7 +76,6 @@ function EmptyTitle({ ...props }: HeaderTitleProps): React.JSX.Element {
 function EmptyDescription({ ...props }: HeaderDescriptionProps): React.JSX.Element {
   return (
     <Text
-      data-slot="empty-title"
       variant='description'
       align='center'
       {...props}
@@ -91,7 +86,6 @@ function EmptyDescription({ ...props }: HeaderDescriptionProps): React.JSX.Eleme
 function EmptyContent({ className, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
   return (
     <div
-      data-slot="empty-content"
       data-stack="root"
       data-stack-size="sm"
       className={cn('empty-content', className)}

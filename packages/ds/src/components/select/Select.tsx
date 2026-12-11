@@ -47,13 +47,12 @@ function Select<Value, Multiple extends boolean | undefined = false>({
 }
 
 function SelectGroup(props: SelectPrimitive.Group.Props): React.JSX.Element {
-  return <SelectPrimitive.Group data-slot="select-group" data-select="group" render={<ListGroup />} {...props} />;
+  return <SelectPrimitive.Group data-select="group" render={<ListGroup />} {...props} />;
 }
 
 function SelectValue({ className, ...props }: SelectPrimitive.Value.Props): React.JSX.Element {
   return (
     <SelectPrimitive.Value
-      data-slot="select-value"
       data-select="value"
       className={className}
       {...props}
@@ -76,7 +75,6 @@ function SelectTrigger({
   const selectSize = React.useContext(SelectSizeContext);
   return (
     <SelectPrimitive.Trigger
-      data-slot="select-trigger"
       data-select="trigger"
       data-field-size={size ?? selectSize}
       data-field-width={width}
@@ -124,7 +122,6 @@ function SelectPopup({
         data-floating="positioner"
       >
         <SelectPrimitive.Popup
-          data-slot="select-popup"
           data-select="popup"
           data-field-size={size}
           data-align-trigger={alignItemWithTrigger}
@@ -143,7 +140,6 @@ type SelectContentProps = ListPopupContentProps
 function SelectContent({ className, children, width = 'anchor', style, ...props }: SelectContentProps): React.JSX.Element {
   return (
     <ListPopupContent
-      data-slot="select-content"
       data-select="content"
       width={width}
       overflowY="hidden"
@@ -162,7 +158,7 @@ function SelectContent({ className, children, width = 'anchor', style, ...props 
 /** The title of a group, in a `ListGroupHeader`. */
 function SelectLabel({ children, ...props }: SelectPrimitive.GroupLabel.Props): React.JSX.Element {
   return (
-    <SelectPrimitive.GroupLabel data-slot="select-label" data-select="label" render={<ListGroupHeader />} {...props}>
+    <SelectPrimitive.GroupLabel data-select="label" render={<ListGroupHeader />} {...props}>
       <ListGroupLabel>{children}</ListGroupLabel>
     </SelectPrimitive.GroupLabel>
   );
@@ -170,11 +166,11 @@ function SelectLabel({ children, ...props }: SelectPrimitive.GroupLabel.Props): 
 
 function SelectItem({ children, ...props }: SelectPrimitive.Item.Props): React.JSX.Element {
   return (
-    <SelectPrimitive.Item data-slot="select-item" data-select="item" render={<ListItem />} {...props}>
+    <SelectPrimitive.Item data-select="item" render={<ListItem />} {...props}>
       <ListItemContent>
         <SelectPrimitive.ItemText render={<ListItemTitle />}>{children}</SelectPrimitive.ItemText>
       </ListItemContent>
-      <ListItemAddon align="end" data-slot="select-item-indicator" data-select="item-indicator">
+      <ListItemAddon align="end" data-select="item-indicator">
         <SelectPrimitive.ItemIndicator render={<Icon name="check" />} />
       </ListItemAddon>
     </SelectPrimitive.Item>
@@ -182,7 +178,7 @@ function SelectItem({ children, ...props }: SelectPrimitive.Item.Props): React.J
 }
 
 function SelectSeparator(props: SelectPrimitive.Separator.Props): React.JSX.Element {
-  return <SelectPrimitive.Separator data-slot="select-separator" data-select="separator" render={<Separator />} {...props} />;
+  return <SelectPrimitive.Separator data-select="separator" render={<Separator />} {...props} />;
 }
 
 function SelectScrollUpButton({
@@ -191,7 +187,6 @@ function SelectScrollUpButton({
 }: React.ComponentProps<typeof SelectPrimitive.ScrollUpArrow>): React.JSX.Element {
   return (
     <SelectPrimitive.ScrollUpArrow
-      data-slot="select-scroll-up-button"
       data-edge="top"
       data-scroll="button"
       data-select="scroll-button"
@@ -209,7 +204,6 @@ function SelectScrollDownButton({
 }: React.ComponentProps<typeof SelectPrimitive.ScrollDownArrow>): React.JSX.Element {
   return (
     <SelectPrimitive.ScrollDownArrow
-      data-slot="select-scroll-down-button"
       data-edge="bottom"
       data-scroll="button"
       data-select="scroll-button"

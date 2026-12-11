@@ -171,7 +171,6 @@ function Scrollable({
   return (
     <ScrollableContext value={context}>
       <div
-        data-slot="scrollable"
         data-scrollable="root"
         data-orientation={orientation}
         data-scroll="frame"
@@ -198,7 +197,6 @@ function ScrollableViewport({ ref, className, render, ...props }: ScrollableView
       {
         'className': className,
         'data-scroll': 'fade',
-        'data-slot': 'scrollable-viewport',
         'data-scroll-axis': AXIS[orientation],
         'data-overflow-start': overflow.start || undefined,
         'data-overflow-end': overflow.end || undefined,
@@ -240,7 +238,6 @@ function ScrollableArrow({ edge, className, children, render, ...props }: Scroll
         'type': 'button',
         'tabIndex': -1,
         'aria-hidden': true,
-        'data-slot': 'scrollable-button',
         'data-edge': placed,
         'data-hidden': !overflow[edge] || undefined,
         'className': className,

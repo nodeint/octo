@@ -6,11 +6,11 @@ import * as React from 'react';
 import { Box, type BoxSize } from '../box/Box';
 
 function Popover({ ...props }: PopoverPrimitive.Root.Props): React.JSX.Element {
-  return <PopoverPrimitive.Root data-slot="popover" data-popover="root" {...props} />;
+  return <PopoverPrimitive.Root data-popover="root" {...props} />;
 }
 
 function PopoverTrigger({ ...props }: PopoverPrimitive.Trigger.Props): React.JSX.Element {
-  return <PopoverPrimitive.Trigger data-slot="popover-trigger" data-popover="trigger" {...props} />;
+  return <PopoverPrimitive.Trigger data-popover="trigger" {...props} />;
 }
 
 type PopoverPopupProps = PopoverPrimitive.Popup.Props &
@@ -42,7 +42,6 @@ function PopoverPopup({
         data-floating="positioner"
       >
         <PopoverPrimitive.Popup
-          data-slot="popover-popup"
           data-popover="popup"
           data-floating="popup"
           className={className}
@@ -66,7 +65,6 @@ type PopoverContentProps = React.ComponentProps<'div'> & {
 function PopoverContent({ className, width, inset, anchorWidth, ...props }: PopoverContentProps): React.JSX.Element {
   return (
     <Box
-      data-slot="popover-content"
       data-popover="content"
       data-inset={inset}
       data-width={anchorWidth ? 'anchor' : undefined}
@@ -88,7 +86,6 @@ function PopoverContent({ className, width, inset, anchorWidth, ...props }: Popo
 function PopoverHeader({ className, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
   return (
     <div
-      data-slot="popover-header"
       data-popover="header"
       className={className}
       {...props}
@@ -99,7 +96,6 @@ function PopoverHeader({ className, ...props }: React.ComponentProps<'div'>): Re
 function PopoverTitle({ className, ...props }: PopoverPrimitive.Title.Props): React.JSX.Element {
   return (
     <PopoverPrimitive.Title
-      data-slot="popover-title"
       data-popover="title"
       className={className}
       {...props}
@@ -113,7 +109,6 @@ function PopoverDescription({
 }: PopoverPrimitive.Description.Props): React.JSX.Element {
   return (
     <PopoverPrimitive.Description
-      data-slot="popover-description"
       data-popover="description"
       className={className}
       {...props}
@@ -132,7 +127,6 @@ function PopoverAnchor({
 }: PopoverPrimitive.Trigger.Props): React.JSX.Element {
   return (
     <PopoverPrimitive.Trigger
-      data-slot="popover-anchor"
       data-popover="anchor"
       nativeButton={false}
       className={className}

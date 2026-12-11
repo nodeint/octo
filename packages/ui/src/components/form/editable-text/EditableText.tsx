@@ -110,7 +110,6 @@ function EditableText({
   return (
     <div
       {...props}
-      data-slot="editable-text"
       data-editable-text="root"
       data-stack="root"
       data-stack-size="sm"

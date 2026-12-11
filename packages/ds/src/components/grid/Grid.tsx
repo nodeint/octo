@@ -20,7 +20,6 @@ function GridRoot({ className, columns = 1, gap = 'md', ...props }: GridProps): 
   const responsive: GridResponsiveColumns = typeof columns === 'number' ? { base: columns } : columns;
   return (
     <Box
-      data-slot="grid"
       gap={gap}
       data-columns={responsive.base}
       data-columns-sm={responsive.sm}

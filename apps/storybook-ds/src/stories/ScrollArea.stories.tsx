@@ -19,7 +19,7 @@ const PREPENDED_ROWS = 3;
 const STABLE_FRAMES = 2;
 const ANCHOR_ROWS = 12;
 
-const SCROLLBAR_SELECTOR = '[data-slot="scroll-area-scrollbar"]';
+const SCROLLBAR_SELECTOR = '[data-scroll-area="scrollbar"]';
 
 const ACTIVITIES = [
   ['Deploy to production', 'Ava Chen, 2 minutes ago'],
@@ -88,7 +88,7 @@ async function scrollToMiddle(viewport: HTMLElement, axis: 'vertical' | 'horizon
 }
 
 function viewportOf(root: HTMLElement): HTMLElement {
-  const viewport = root.querySelector('[data-slot="scroll-area-viewport"]');
+  const viewport = root.querySelector('[data-scroll-area="viewport"]');
   if (!(viewport instanceof HTMLElement)) throw new Error('The scroll area did not render.');
   return viewport;
 }
@@ -114,7 +114,7 @@ function nextFrame(): Promise<void> {
 /** The thumb is sized after layout and scroll events, so wait until its box holds still for two frames. */
 async function waitForThumbSettled(root: HTMLElement): Promise<void> {
   const box = (): string => {
-    const thumb = root.querySelector('[data-slot="scroll-area-thumb"]');
+    const thumb = root.querySelector('[data-scroll-area="thumb"]');
     if (!(thumb instanceof HTMLElement)) throw new Error('The thumb did not render.');
     const { top, left, width, height } = thumb.getBoundingClientRect();
     return [top, left, width, height].join(',');
@@ -245,7 +245,7 @@ export const Orientations: Story = {
     </Grid2>
   ),
   play: async ({ canvasElement }) => {
-    const [vertical, horizontal] = Array.from(canvasElement.querySelectorAll<HTMLElement>('[data-slot="scroll-area-viewport"]'));
+    const [vertical, horizontal] = Array.from(canvasElement.querySelectorAll<HTMLElement>('[data-scroll-area="viewport"]'));
     await scrollToMiddle(vertical, 'vertical');
     await scrollToMiddle(horizontal, 'horizontal');
   },
@@ -266,7 +266,7 @@ export const MaxHeights: Story = {
     </Grid2>
   ),
   play: async ({ canvasElement }) => {
-    for (const viewport of canvasElement.querySelectorAll<HTMLElement>('[data-slot="scroll-area-viewport"]')) {
+    for (const viewport of canvasElement.querySelectorAll<HTMLElement>('[data-scroll-area="viewport"]')) {
       await scrollToMiddle(viewport, 'vertical');
     }
   },

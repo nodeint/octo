@@ -36,7 +36,6 @@ function ButtonGroup({
   return (
     <div
       role="group"
-      data-slot="button-group"
       data-orientation={orientation}
       data-group-variant={variant}
       data-paint={paint.paint}
@@ -63,7 +62,6 @@ function ButtonGroupSeparator({
 }: ButtonGroupSeparatorProps): React.JSX.Element {
   return (
     <Separator
-      data-slot="button-group-separator"
       data-button-group="separator"
       data-bleed={bleed ? '' : undefined}
       orientation={orientation}

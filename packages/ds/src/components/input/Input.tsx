@@ -23,7 +23,6 @@ function Input({ className, type, width, onChange, ...props }: InputProps): Reac
   return (
     <InputPrimitive
       type={type}
-      data-slot="input"
       data-field-size="md"
       data-field-width={width}
       data-has-value={type === 'file' && hasFiles ? '' : undefined}

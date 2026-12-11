@@ -8,7 +8,7 @@ type ListProps = StackProps;
 
 /** A column of `ListItem` or `ListItemButton` rows. It sets no `role`, so a button in it stays a plain button. */
 function List(props: ListProps): React.JSX.Element {
-  return <Stack data-list="root" data-slot="list" {...props} />;
+  return <Stack data-list="root" {...props} />;
 }
 
 type ListPopupContentProps = StackProps;
@@ -22,7 +22,7 @@ type ListPopupContentProps = StackProps;
 function ListPopupContent({ width = 'sm', ...props }: ListPopupContentProps): React.JSX.Element {
   return (
     <Stack
-      data-list="popup-content" data-slot="list-popup-content"
+      data-list="popup-content"
       tone="base"
       emphasis="surface-elevate"
       width={width}
@@ -42,22 +42,22 @@ type ListGroupProps = StackProps;
 
 /** A set of rows. Put a `ListGroupHeader` first and name the group with `aria-labelledby` pointing at its `id`. */
 function ListGroup(props: ListGroupProps): React.JSX.Element {
-  return <Stack role="group" gap="xs" data-list="group" data-slot="list-group" {...props} />;
+  return <Stack role="group" gap="xs" data-list="group" {...props} />;
 }
 
 /** The row above a group's rows. Put a `ListGroupLabel` in it, and an optional trailing button beside it. */
 function ListGroupHeader(props: ActionBoxProps): React.JSX.Element {
-  return <ActionBox justify="space-between" size="md" height="auto" pt="sm" data-list="group-header" data-slot="list-group-header" {...props} />;
+  return <ActionBox justify="space-between" size="md" height="auto" pt="sm" data-list="group-header" {...props} />;
 }
 
 /** A trailing slot of a `ListGroupHeader` for a button or an icon: an `ActionAddon`, so the header pads its side. */
 function ListGroupHeaderActions(props: ActionAddonProps): React.JSX.Element {
-  return <ActionAddon data-list="group-header-actions" data-slot="list-group-header-actions" {...props} />;
+  return <ActionAddon data-list="group-header-actions" {...props} />;
 }
 
 /** The title of a `ListGroup`. Give it an `id` and point the group's `aria-labelledby` at it. */
 function ListGroupLabel(props: TextProps): React.JSX.Element {
-  return <Text variant="label-sm" emphasis="subtle" data-list="group-label" data-slot="list-group-label" {...props} />;
+  return <Text variant="label-sm" emphasis="subtle" data-list="group-label" {...props} />;
 }
 
 type ListItemVariant = MenuItemVariant;
@@ -99,7 +99,6 @@ function ListItem({ variant = 'ghost', active = false, size = 'md', className, .
       aria-current={active ? 'page' : undefined}
       className={className}
       data-list="item"
-      data-slot="list-item"
       {...props}
     />
   );
@@ -126,7 +125,6 @@ function ListItemButton({ variant = 'ghost', active = false, size = 'md', render
       render={render ?? <button type="button" />}
       className={className}
       data-list="item"
-      data-slot="list-item-button"
       {...props}
     />
   );
@@ -143,7 +141,7 @@ function ListItemAddon(props: ActionAddonProps): React.JSX.Element {
   return (
     <ActionAddon
       render={<span />}
-      data-list="item-addon" data-slot="list-item-addon"
+      data-list="item-addon"
       {...props}
     />
   );
@@ -154,7 +152,7 @@ type ListIconProps = IconProps;
 /** The leading icon of a row: an `Icon` in a `ListItemAddon` at the start. It takes the props of `Icon`. */
 function ListIcon(props: ListIconProps): React.JSX.Element {
   return (
-    <ListItemAddon align="start" data-slot="list-icon">
+    <ListItemAddon align="start">
       <Icon {...props} />
     </ListItemAddon>
   );
@@ -167,7 +165,7 @@ function ListItemContent(props: StackProps): React.JSX.Element {
       render={<span />}
       flex="fill"
       gap="0"
-      data-list="item-content" data-slot="list-item-content"
+      data-list="item-content"
       {...props}
     />
   );
@@ -188,7 +186,6 @@ function ListItemTrigger({ render, className, ...props }: ListItemTriggerProps):
       render={render ?? <button type="button" />}
       className={className}
       data-list="item-trigger"
-      data-slot="list-item-trigger"
       {...props}
     />
   );
@@ -196,12 +193,12 @@ function ListItemTrigger({ render, className, ...props }: ListItemTriggerProps):
 
 /** The row's label. It truncates on one line. */
 function ListItemTitle(props: React.ComponentProps<'span'>): React.JSX.Element {
-  return <Text variant="label" overflow="truncate" data-list="item-title" data-slot="list-item-title" {...props} />;
+  return <Text variant="label" overflow="truncate" data-list="item-title" {...props} />;
 }
 
 /** A quieter line under the title. It clamps to one line. */
 function ListItemDescription(props: React.ComponentProps<'span'>): React.JSX.Element {
-  return <Text variant="description" overflow="clamp-1" data-list="item-description" data-slot="list-item-description" {...props} />;
+  return <Text variant="description" overflow="clamp-1" data-list="item-description" {...props} />;
 }
 
 export {
