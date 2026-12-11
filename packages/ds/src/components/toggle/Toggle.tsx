@@ -3,7 +3,6 @@
 import { Toggle as TogglePrimitive } from '@base-ui/react/toggle';
 
 import { resolveToggleVariant, type TogglePaint } from '../../lib/action';
-import { cn } from '../../lib/utils';
 import { Action } from '../action/Action';
 
 type ToggleSize = 'xs' | 'sm' | 'md' | 'lg'
@@ -31,11 +30,12 @@ function Toggle({
   return (
     <Action<'button'>
       data-slot="toggle"
+      data-toggle="root"
       variant={resolveToggleVariant({ variant, emphasis }, 'ghost')}
       size={size}
       shape={shape}
       data-fill-icon={fillIcon ? '' : undefined}
-      render={<TogglePrimitive className={cn('toggle', className)} style={style} render={render} />}
+      render={<TogglePrimitive className={className} style={style} render={render} />}
       {...props}
     />
   );

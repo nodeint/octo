@@ -1,5 +1,5 @@
 /* min-width 0 and truncation: a flex item may shrink inside a constrained parent. */
-.select-value {
+[data-select='value'] {
   min-width: 0;
   flex: 1 1 0%;
   overflow: hidden;
@@ -13,14 +13,14 @@
  * the list. The popup, the content and the list pass that height down as a flex chain, so the list is the one box that
  * shrinks and scrolls. `max-height` caps the popup when it is placed beside the trigger instead.
  */
-.select-popup {
+[data-select='popup'] {
   display: flex;
   flex-direction: column;
   max-height: min(var(--surface-h-xl), var(--available-height));
 }
 
 /* The content is the popup's column: the list shrinks and scrolls inside it. */
-.select-content {
+[data-select='content'] {
   position: relative;
   isolation: isolate;
   flex: 1 1 auto;
@@ -28,7 +28,7 @@
 }
 
 /* The list gives up the content padding and shrinks; it scrolls without a visible bar. */
-.select-content .select-list {
+[data-select='content'] [data-select='list'] {
   flex: 1 1 auto;
   min-height: 0;
   overflow-x: hidden;
@@ -40,7 +40,7 @@
   }
 }
 
-.select-scroll-button {
+[data-select='scroll-button'] {
   /* Placement and glyph size come from recipes/scroll.css; Base UI sets position: absolute inline. */
   background-color: var(--popover);
   cursor: default;

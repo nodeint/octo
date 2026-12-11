@@ -8,110 +8,110 @@
  * Direct-child [role=checkbox|radio]: depth is the control and label contract.
  */
 
-.field-group {
+[data-field='group'] {
   container-type: inline-size;
   container-name: field-group;
 }
 
 /* field-content present: align to the start; the label flexes */
-.field[data-orientation='horizontal']:has(:is([data-slot='field-content'], [data-slot='field-header'])) {
+[data-field='root'][data-orientation='horizontal']:has(:is([data-field='content'], [data-field='header'])) {
   align-items: flex-start;
 }
 
-.field[data-orientation='horizontal']:has(:is([data-slot='field-content'], [data-slot='field-header'])) > [data-slot='field-label'] {
+[data-field='root'][data-orientation='horizontal']:has(:is([data-field='content'], [data-field='header'])) > :is([data-field='label'], [data-field='title']) {
   flex: 1 1 auto;
 }
 
 /* a text field beside field-content shares the row with it instead of keeping its own width */
-.field[data-orientation='horizontal']:has(:is([data-slot='field-content'], [data-slot='field-header'])) > [data-field-control='root'] {
+[data-field='root'][data-orientation='horizontal']:has(:is([data-field='content'], [data-field='header'])) > [data-field-control='root'] {
   flex: 1 1 0%;
   min-width: 0;
 }
 
 /* control beside label: the role is intentional (checkbox or radio), not the slot */
-.field[data-orientation='horizontal']:has(:is([data-slot='field-content'], [data-slot='field-header'])) > :is([role='checkbox'], [role='radio']) {
+[data-field='root'][data-orientation='horizontal']:has(:is([data-field='content'], [data-field='header'])) > :is([role='checkbox'], [role='radio']) {
   margin-block-start: 1px;
 }
 
 /* A control with a set width keeps it; the label takes the rest of the row and wraps inside it. */
-.field > [data-field-width] {
+[data-field='root'] > [data-field-width] {
   flex: none;
 }
 
-.field[data-orientation='horizontal']:has(> [data-field-width]) > [data-slot='field-label'] {
+[data-field='root'][data-orientation='horizontal']:has(> [data-field-width]) > :is([data-field='label'], [data-field='title']) {
   flex: 1 1 0%;
   min-width: 0;
 }
 
 @container field-group (width >= 28rem) {
-  .field[data-field-orientation='responsive'] {
+  [data-field='root'][data-field-orientation='responsive'] {
     flex-direction: row;
     align-items: center;
   }
 
-  .field[data-field-orientation='responsive']:has(> [data-field-width]) > [data-slot='field-label'] {
+  [data-field='root'][data-field-orientation='responsive']:has(> [data-field-width]) > :is([data-field='label'], [data-field='title']) {
     flex: 1 1 0%;
     min-width: 0;
   }
 
-  .field[data-field-orientation='responsive']:has(:is([data-slot='field-content'], [data-slot='field-header'])) {
+  [data-field='root'][data-field-orientation='responsive']:has(:is([data-field='content'], [data-field='header'])) {
     align-items: flex-start;
   }
 
-  .field[data-field-orientation='responsive']:has(:is([data-slot='field-content'], [data-slot='field-header'])) > [data-slot='field-label'] {
+  [data-field='root'][data-field-orientation='responsive']:has(:is([data-field='content'], [data-field='header'])) > :is([data-field='label'], [data-field='title']) {
     flex: 1 1 auto;
   }
 
-  .field[data-field-orientation='responsive']:has(:is([data-slot='field-content'], [data-slot='field-header'])) > [data-field-control='root'] {
+  [data-field='root'][data-field-orientation='responsive']:has(:is([data-field='content'], [data-field='header'])) > [data-field-control='root'] {
     flex: 1 1 0%;
     min-width: 0;
   }
 
-  .field[data-field-orientation='responsive']:has(:is([data-slot='field-content'], [data-slot='field-header'])) > :is([role='checkbox'], [role='radio']) {
+  [data-field='root'][data-field-orientation='responsive']:has(:is([data-field='content'], [data-field='header'])) > :is([role='checkbox'], [role='radio']) {
     margin-block-start: 1px;
   }
 }
 
 /* Base UI puts the field state (data-invalid, data-disabled) on the label itself. */
-.field-label[data-invalid] {
+[data-field='label'][data-invalid] {
   color: var(--destructive-fg);
 }
 
-.field-label[data-disabled],
-.field[data-disabled] .field-title {
+[data-field='label'][data-disabled],
+[data-field='root'][data-disabled] [data-field='title'] {
   color: var(--variant-fg-muted);
 }
 
-.field-content,
-.field-header {
+[data-field='content'],
+[data-field='header'] {
   flex: 1 1 0%;
 }
 
-.field-title,
-.field-label {
+[data-field='title'],
+[data-field='label'] {
   width: fit-content;
 }
 
-.field-choice-card:has([data-checked]) {
+[data-field='choice-card']:has([data-checked]) {
   --box-border-color: var(--primary-border);
   background-color: var(--primary-subtle-bg);
 }
 
-.field-description {
+[data-field='description'] {
   text-align: start;
 }
 
-.field[data-orientation='horizontal'] .field-description {
+[data-field='root'][data-orientation='horizontal'] [data-field='description'] {
   text-wrap: balance;
 }
 
 /* The rules on either side of the text share the row; with no text, the one rule fills it. Long text wraps before it takes the rules' place. */
-.field-separator > [data-slot='separator'] {
+[data-field='separator'] > [data-separator='root'] {
   flex: 1 1 0%;
   min-width: var(--surface-space-md);
 }
 
-.field-error-list {
+[data-field='error-list'] {
   margin-inline-start: var(--surface-space-md);
   list-style: disc;
 }

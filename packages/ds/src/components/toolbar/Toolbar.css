@@ -10,7 +10,7 @@
  *     nothing changes size or position.
  * A `ToolbarGroup` only collects items. The strip is horizontal only.
  */
-.toolbar {
+[data-toolbar='root'] {
   --group-action-fg-disabled: var(--variant-fg-disabled);
 
   position: relative;
@@ -36,7 +36,7 @@
   }
 }
 
-.toolbar-group {
+[data-toolbar='group'] {
   width: fit-content;
 }
 
@@ -44,7 +44,7 @@
  * Items: no border, no corner and no ring of their own. An input-group would otherwise draw the ring tokens that its
  * parent strip sets while a sibling holds focus, so the shadow and outline are set here, not inherited.
  */
-:is(.toolbar, .toolbar-group) > :is([data-action='root'], [data-field-control='root'], .input-group) {
+:is([data-toolbar='root'], [data-toolbar='group']) > :is([data-action='root'], [data-field-control='root'], [data-input-group='root']) {
   border-width: 0;
   border-radius: 0;
   box-shadow: none;
@@ -52,20 +52,20 @@
 }
 
 /* The two ends of the strip take its corner, whether or not a group holds them. */
-.toolbar > :is([data-action='root'], [data-field-control='root'], .input-group):first-child,
-.toolbar > .toolbar-group:first-child > :is([data-action='root'], [data-field-control='root'], .input-group):first-child {
+[data-toolbar='root'] > :is([data-action='root'], [data-field-control='root'], [data-input-group='root']):first-child,
+[data-toolbar='root'] > [data-toolbar='group']:first-child > :is([data-action='root'], [data-field-control='root'], [data-input-group='root']):first-child {
   border-start-start-radius: var(--group-radius);
   border-end-start-radius: var(--group-radius);
 }
 
-.toolbar > :is([data-action='root'], [data-field-control='root'], .input-group):last-child,
-.toolbar > .toolbar-group:last-child > :is([data-action='root'], [data-field-control='root'], .input-group):last-child {
+[data-toolbar='root'] > :is([data-action='root'], [data-field-control='root'], [data-input-group='root']):last-child,
+[data-toolbar='root'] > [data-toolbar='group']:last-child > :is([data-action='root'], [data-field-control='root'], [data-input-group='root']):last-child {
   border-start-end-radius: var(--group-radius);
   border-end-end-radius: var(--group-radius);
 }
 
 /* A trigger keeps its width; the input takes the squeeze. */
-:is(.toolbar, .toolbar-group) > [data-slot='select-trigger'] {
+:is([data-toolbar='root'], [data-toolbar='group']) > [data-select='trigger'] {
   flex-shrink: 0;
 }
 
@@ -73,8 +73,8 @@
  * Focus and invalid: the control ring. With no border to recolor, the edge is an inset line of the border width, and
  * the halo is the shared ring shadow outside. The item is raised so the ring covers the strip's border.
  */
-:is(.toolbar, .toolbar-group) > :is([data-action='root'], [data-field-control='root']):focus-visible,
-:is(.toolbar, .toolbar-group) > .input-group:has(:focus-visible) {
+:is([data-toolbar='root'], [data-toolbar='group']) > :is([data-action='root'], [data-field-control='root']):focus-visible,
+:is([data-toolbar='root'], [data-toolbar='group']) > [data-input-group='root']:has(:focus-visible) {
   position: relative;
   z-index: var(--z-raised);
   box-shadow: inset 0 0 0 var(--field-border-width) var(--state-focus-border), var(--state-focus-shadow);
@@ -82,14 +82,14 @@
 }
 
 /* After focus on purpose: invalid paint wins while focused, so there is one ring. */
-:is(.toolbar, .toolbar-group) > :is([data-action='root'], [data-field-control='root'])[aria-invalid='true'],
-:is(.toolbar, .toolbar-group) > .input-group:has([aria-invalid='true']) {
+:is([data-toolbar='root'], [data-toolbar='group']) > :is([data-action='root'], [data-field-control='root'])[aria-invalid='true'],
+:is([data-toolbar='root'], [data-toolbar='group']) > [data-input-group='root']:has([aria-invalid='true']) {
   position: relative;
   z-index: var(--z-raised);
   box-shadow: inset 0 0 0 var(--field-border-width) var(--state-invalid-border), var(--state-invalid-shadow);
 }
 
-.toolbar-link {
+[data-toolbar='link'] {
   display: inline-flex;
   align-items: center;
   font-size: var(--role-description-size);
@@ -108,7 +108,7 @@
  * The separator is a line of its own between two items, taking its own width. By default it stops short of the
  * strip's top and bottom edge, so it reads as a divider; `bleed` runs it the full height.
  */
-:is(.toolbar, .toolbar-group) > .toolbar-separator {
+:is([data-toolbar='root'], [data-toolbar='group']) > [data-toolbar='separator'] {
   --separator-color: var(--variant-border);
 
   align-self: stretch;

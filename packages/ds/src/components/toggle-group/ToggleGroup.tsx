@@ -3,7 +3,6 @@
 import { ToggleGroup as ToggleGroupPrimitive } from '@base-ui/react/toggle-group';
 
 import { type GroupVariant, resolveGroupPaint } from '../../lib/group-paint';
-import { cn } from '../../lib/utils';
 import { Stack } from '../stack/Stack';
 import type { ToggleSize } from '../toggle/Toggle';
 
@@ -43,7 +42,8 @@ function ToggleGroup<Value extends string = string>({
       data-orientation={orientation}
       data-wrap={wrap ? '' : undefined}
       data-group="root"
-      className={cn('toggle-group', className)}
+      data-toggle-group="root"
+      className={className}
       render={render ?? <Stack gap="xs" orientation={orientation} wrap={wrap} />}
       {...props}
     />

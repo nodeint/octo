@@ -54,7 +54,7 @@ function useComboboxAnchor(): React.RefObject<HTMLDivElement | null> {
 }
 
 function ComboboxValue({ ...props }: ComboboxPrimitive.Value.Props): React.JSX.Element {
-  return <ComboboxPrimitive.Value data-slot="combobox-value" {...props} />;
+  return <ComboboxPrimitive.Value data-slot="combobox-value" data-combobox="value" {...props} />;
 }
 
 function ComboboxTrigger({
@@ -71,13 +71,14 @@ function ComboboxTrigger({
   return (
     <Action<'button'>
       data-slot="combobox-trigger"
+      data-combobox="trigger"
       size={size}
       shape={shape}
       render={<ComboboxPrimitive.Trigger className={cn('button', className)} style={style} render={render} />}
       {...withDefaultVariant(props, 'outline')}
     >
       {children}
-      <Icon name="chevron-down" size="sm" className="combobox-icon-muted" />
+      <Icon name="chevron-down" size="sm" data-combobox="icon-muted" />
     </Action>
   );
 }
@@ -86,11 +87,12 @@ function ComboboxClear({ className, ...props }: ComboboxPrimitive.Clear.Props) {
   return (
     <ComboboxPrimitive.Clear
       data-slot="combobox-clear"
+      data-combobox="clear"
       render={<InputGroupButton variant="muted" size="xs" shape="icon" />}
       className={cn(className)}
       {...props}
     >
-      <Icon name="x" className="combobox-icon" />
+      <Icon name="x" data-combobox="icon" />
     </ComboboxPrimitive.Clear>
   );
 }
@@ -139,10 +141,11 @@ function ComboboxInput({
             // ComboboxTrigger is a bordered field; inside the input the trigger is the group's icon button.
             render={<ComboboxPrimitive.Trigger />}
             data-slot="input-group-button"
-            className="combobox-pressed-reset"
+            data-combobox="input-trigger"
+            data-combobox-pressed-reset=""
             disabled={disabled}
           >
-            <Icon name="chevron-down" size="sm" className="combobox-icon-muted" />
+            <Icon name="chevron-down" size="sm" data-combobox="icon-muted" />
           </InputGroupButton>
         ) : null}
         {showClear ? <ComboboxClear disabled={disabled} /> : null}
@@ -164,13 +167,14 @@ function ComboboxSearch({
   return (
     <ComboboxInput
       data-slot="combobox-search"
+      data-combobox="search"
       variant="ghost"
       showTrigger={false}
-      className={cn('combobox-search', className)}
+      className={className}
       {...props}
     >
       <InputGroupAddon align="inline-start">
-        <Icon name="search" className="combobox-icon-muted" />
+        <Icon name="search" data-combobox="icon-muted" />
       </InputGroupAddon>
       {children}
     </ComboboxInput>
@@ -189,8 +193,9 @@ function ComboboxChips({
   return (
     <ComboboxPrimitive.Chips
       data-slot="combobox-chips"
+      data-combobox="chips"
       render={<InputGroup variant="field" width={width} />}
-      className={cn('combobox-chips', className)}
+      className={className}
       {...props}
     />
   );
@@ -207,17 +212,18 @@ function ComboboxChip({
   return (
     <ComboboxPrimitive.Chip
       data-slot="combobox-chip"
-      className={cn('combobox-chip', className)}
+      data-combobox="chip"
+      className={className}
       {...props}
     >
       {children}
       {showRemove ? (
         <ComboboxPrimitive.ChipRemove
           render={<Button variant="muted" size="xs" shape="icon" />}
-          className="combobox-chip-remove"
+          data-combobox="chip-remove"
           data-slot="combobox-chip-remove"
         >
-          <Icon name="x" className="combobox-icon" />
+          <Icon name="x" data-combobox="icon" />
         </ComboboxPrimitive.ChipRemove>
       ) : null}
     </ComboboxPrimitive.Chip>
@@ -231,7 +237,8 @@ function ComboboxChipsInput({
   return (
     <ComboboxPrimitive.Input
       data-slot="combobox-chip-input"
-      className={cn('combobox-chips-input', className)}
+      data-combobox="chips-input"
+      className={className}
       {...props}
     />
   );
@@ -265,10 +272,11 @@ function ComboboxPopup({
       >
         <ComboboxPrimitive.Popup
           data-slot="combobox-popup"
+          data-combobox="popup"
           data-field-size="md"
           data-chips={!!anchor}
           data-floating="popup"
-          className={cn('combobox-popup', className)}
+          className={className}
           {...props}
         />
       </ComboboxPrimitive.Positioner>
@@ -283,9 +291,10 @@ function ComboboxContent({ className, width = 'anchor', ...props }: ComboboxCont
   return (
     <ListPopupContent
       data-slot="combobox-content"
+      data-combobox="content"
       width={width}
       overflowY="hidden"
-      className={cn('combobox-content', className)}
+      className={className}
       {...props}
     />
   );
@@ -295,7 +304,8 @@ function ComboboxList(props: ComboboxPrimitive.List.Props): React.JSX.Element {
   return (
     <ComboboxPrimitive.List
       data-slot="combobox-list"
-      render={<List gap="xs" className="combobox-list" />}
+      data-combobox="list"
+      render={<List gap="xs"  />}
       {...props}
     />
   );
@@ -303,9 +313,9 @@ function ComboboxList(props: ComboboxPrimitive.List.Props): React.JSX.Element {
 
 function ComboboxItem({ children, ...props }: ComboboxPrimitive.Item.Props): React.JSX.Element {
   return (
-    <ComboboxPrimitive.Item data-slot="combobox-item" render={<ListItem />} {...props}>
+    <ComboboxPrimitive.Item data-slot="combobox-item" data-combobox="item" render={<ListItem />} {...props}>
       <ListItemContent>{children}</ListItemContent>
-      <ListItemAddon align="end" data-slot="combobox-item-indicator">
+      <ListItemAddon align="end" data-slot="combobox-item-indicator" data-combobox="item-indicator">
         <ComboboxPrimitive.ItemIndicator render={<Icon name="check" />} />
       </ListItemAddon>
     </ComboboxPrimitive.Item>
@@ -324,20 +334,20 @@ function ComboboxItemText({
   const query = React.use(ComboboxQueryContext);
 
   return (
-    <span data-slot="combobox-item-text" className={cn('combobox-item-text', className)} {...props}>
+    <span data-slot="combobox-item-text" data-combobox="item-text" className={className} {...props}>
       {typeof children === 'string' ? <TextHighlight text={children} query={query} /> : children}
     </span>
   );
 }
 
 function ComboboxGroup(props: ComboboxPrimitive.Group.Props): React.JSX.Element {
-  return <ComboboxPrimitive.Group data-slot="combobox-group" render={<ListGroup />} {...props} />;
+  return <ComboboxPrimitive.Group data-slot="combobox-group" data-combobox="group" render={<ListGroup />} {...props} />;
 }
 
 /** The title of a group, in a `ListGroupHeader`. */
 function ComboboxLabel({ children, ...props }: ComboboxPrimitive.GroupLabel.Props): React.JSX.Element {
   return (
-    <ComboboxPrimitive.GroupLabel data-slot="combobox-label" render={<ListGroupHeader />} {...props}>
+    <ComboboxPrimitive.GroupLabel data-slot="combobox-label" data-combobox="label" render={<ListGroupHeader />} {...props}>
       <ListGroupLabel>{children}</ListGroupLabel>
     </ComboboxPrimitive.GroupLabel>
   );
@@ -345,7 +355,7 @@ function ComboboxLabel({ children, ...props }: ComboboxPrimitive.GroupLabel.Prop
 
 function ComboboxCollection({ ...props }: ComboboxPrimitive.Collection.Props): React.JSX.Element {
   return (
-    <ComboboxPrimitive.Collection data-slot="combobox-collection" {...props} />
+    <ComboboxPrimitive.Collection data-slot="combobox-collection" data-combobox="collection" {...props} />
   );
 }
 
@@ -353,17 +363,15 @@ function ComboboxEmpty({ className, ...props }: ComboboxPrimitive.Empty.Props): 
   return (
     <ComboboxPrimitive.Empty
       data-slot="combobox-empty"
-      className={cn(
-        'combobox-empty',
-        className
-      )}
+      data-combobox="empty"
+      className={className}
       {...props}
     />
   );
 }
 
 function ComboboxSeparator(props: ComboboxPrimitive.Separator.Props): React.JSX.Element {
-  return <ComboboxPrimitive.Separator data-slot="combobox-separator" render={<Separator />} {...props} />;
+  return <ComboboxPrimitive.Separator data-slot="combobox-separator" data-combobox="separator" render={<Separator />} {...props} />;
 }
 
 export {

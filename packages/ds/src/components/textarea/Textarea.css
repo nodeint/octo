@@ -1,4 +1,4 @@
-.textarea {
+[data-textarea='root'] {
   display: flex;
   field-sizing: content;
   height: auto;

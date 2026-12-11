@@ -1,7 +1,7 @@
 /*
  * DOM contract:
- * - root data-slot=input-group, data-group-variant=field|outline|ghost, data-disabled
- * - addon data-slot=input-group-addon, data-align=inline-start|inline-end|block-start|block-end
+ * - root data-input-group=root, data-group-variant=field|outline|ghost, data-disabled
+ * - addon data-input-group=addon, data-align=inline-start|inline-end|block-start|block-end
  * - fields: direct children with the field-control class. The group paints the border, fill and focus and hands its
  *   fields tokens (--group-field-*) that turn their own paint off and pass the group's size and addon insets.
  *   The group never names a field's element or class.
@@ -9,7 +9,7 @@
  * Multi line (textarea or block addon): auto height, a column, stretched items, so the width is
  * definite for field-sizing and for a Collapsible's measured height.
  */
-.input-group {
+[data-input-group='root'] {
   /* Tokens for the fields inside: no paint of their own and a flexing width. Size comes from data-group-size (styles/recipes/group.css). */
   --group-field-bg: transparent;
   /* The group paints hover and focus fill on itself (field variant, below); a field inside never fills on its own. */
@@ -120,7 +120,7 @@
   /* Multi line (block addon or textarea): auto height and stretched items, with the block corner. */
   &:has(> [data-align='block-end']),
   &:has(> [data-align='block-start']),
-  &:has(> [data-slot='textarea']) {
+  &:has(> [data-textarea='root']) {
     height: auto;
     align-items: stretch;
     border-radius: var(--field-radius-block);
@@ -153,7 +153,7 @@
   }
 }
 
-.input-group-addon {
+[data-input-group='addon'] {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -204,11 +204,11 @@
 
 }
 
-.input-group-button {
+[data-input-group='button'] {
   display: flex;
 }
 
-.input-group-text {
+[data-input-group='text'] {
   display: flex;
   align-items: center;
   gap: var(--group-gap);

@@ -1,6 +1,5 @@
 
 import type { PaintName } from '../../lib/paint';
-import { cn } from '../../lib/utils';
 import { Separator } from '../separator/Separator';
 
 type ButtonGroupOrientation = 'horizontal' | 'vertical'
@@ -44,7 +43,8 @@ function ButtonGroup({
       data-bordered={paint.bordered ? '' : undefined}
       data-group-size={size}
       data-group="root"
-      className={cn('button-group', className)}
+      data-button-group="root"
+      className={className}
       {...props}
     />
   );
@@ -64,9 +64,10 @@ function ButtonGroupSeparator({
   return (
     <Separator
       data-slot="button-group-separator"
+      data-button-group="separator"
       data-bleed={bleed ? '' : undefined}
       orientation={orientation}
-      className={cn('button-group-separator', className)}
+      className={className}
       {...props}
     />
   );

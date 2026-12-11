@@ -1,7 +1,6 @@
 import { DirectionProvider } from '@base-ui/react/direction-provider';
 import { Slider as SliderPrimitive } from '@base-ui/react/slider';
 
-import { cn } from '../../lib/utils';
 
 const FULL_SCALE = 100;
 
@@ -34,17 +33,18 @@ function Slider({
       {...props}
       dir={dir}
       data-slot="slider"
-      className={cn('slider', className)}
+      data-slider="root"
+      className={className}
       data-marks={marks?.length ? '' : undefined}
     >
-      <SliderPrimitive.Control className="slider-control">
-        <SliderPrimitive.Track className="slider-track">
-          <SliderPrimitive.Indicator className="slider-indicator" />
+      <SliderPrimitive.Control data-slider="control">
+        <SliderPrimitive.Track data-slider="track">
+          <SliderPrimitive.Indicator data-slider="indicator" />
           {marks?.length
             ? <SliderMarks marks={marks} min={props.min ?? 0} max={props.max ?? FULL_SCALE} dir={dir} />
             : null}
           <SliderPrimitive.Thumb
-            className="slider-thumb"
+            data-slider="thumb"
             getAriaValueText={getAriaValueText}
           />
         </SliderPrimitive.Track>
@@ -62,18 +62,18 @@ function SliderMarks({ marks, min, max, dir }: {
 }): React.JSX.Element {
   const span = max - min;
   return (
-    <div className="slider-marks" aria-hidden>
+    <div data-slider="marks" aria-hidden>
       {marks.map((mark) => {
         const offset = `${String(span > 0 ? Math.min(FULL_SCALE, Math.max(0, ((mark.value - min) / span) * FULL_SCALE)) : 0)}%`;
         return (
           <span
             key={mark.value}
             data-slot="slider-mark"
-            className="slider-mark"
+            data-slider="mark"
             style={dir === 'rtl' ? { right: offset } : { left: offset }}
           >
-            <span className="slider-mark-tick" />
-            {mark.label === undefined ? null : <span className="slider-mark-label">{mark.label}</span>}
+            <span data-slider="mark-tick" />
+            {mark.label === undefined ? null : <span data-slider="mark-label">{mark.label}</span>}
           </span>
         );
       })}

@@ -1,6 +1,5 @@
 import { Switch as SwitchPrimitive } from '@base-ui/react/switch';
 
-import { cn } from '../../lib/utils';
 
 type SwitchSize = 'md' | 'sm'
 
@@ -17,13 +16,14 @@ function Switch({
     <SwitchPrimitive.Root
       {...props}
       data-slot="switch"
+      data-switch="root"
       data-size={size}
       data-choice-control="root"
-      className={cn('switch', className)}
+      className={className}
     >
       <SwitchPrimitive.Thumb
         data-slot="switch-thumb"
-        className="switch-thumb"
+        data-switch="thumb"
       />
     </SwitchPrimitive.Root>
   );

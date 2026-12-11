@@ -4,7 +4,6 @@ import { withDefaultVariant } from '../../lib/action';
 import type { FieldWidth } from '../../lib/field-width';
 import { type GroupFieldVariant, resolveGroupPaint } from '../../lib/group-paint';
 import type { OmitFromUnion } from '../../lib/paint';
-import { cn } from '../../lib/utils';
 import { Button, type ButtonProps } from '../button/Button';
 
 type InputGroupAddonAlign = 'inline-start' | 'inline-end' | 'block-start' | 'block-end'
@@ -53,7 +52,8 @@ function InputGroup({
       data-bordered={paint.bordered ? '' : undefined}
       role="group"
       data-group="root"
-      className={cn('input-group', className)}
+      data-input-group="root"
+      className={className}
       {...props}
     />
   );
@@ -70,8 +70,9 @@ function InputGroupAddon({
     <div
       role="group"
       data-slot="input-group-addon"
+      data-input-group="addon"
       data-align={align}
-      className={cn('input-group-addon', className)}
+      className={className}
       onClick={focusGroupedInput}
       {...props}
     />
@@ -91,7 +92,8 @@ function InputGroupButton({
     <Button
       type={type}
       size={size}
-      className={cn('input-group-button', className)}
+      data-input-group="button"
+      className={className}
       {...withDefaultVariant(props, 'ghost')}
     />
   );
@@ -100,7 +102,8 @@ function InputGroupButton({
 function InputGroupText({ className, ...props }: React.ComponentProps<'span'>): React.JSX.Element {
   return (
     <span
-      className={cn('input-group-text', className)}
+      data-input-group="text"
+      className={className}
       {...props}
     />
   );

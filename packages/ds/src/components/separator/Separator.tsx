@@ -24,6 +24,7 @@ function Separator({
   return (
     <SeparatorPrimitive
       data-slot="separator"
+      data-separator="root"
       data-thickness={thickness}
       data-line-style={lineStyle}
       orientation={orientation}

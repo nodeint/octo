@@ -29,10 +29,11 @@ function Toolbar({
   return (
     <ToolbarPrimitive.Root
       data-slot="toolbar"
+      data-toolbar="root"
       data-paint={paintName({ tone, emphasis })}
       data-group-size={size}
       data-group="root"
-      className={cn('toolbar', className)}
+      className={className}
       render={<Stack orientation="horizontal" gap="0" />}
       {...props}
     />
@@ -46,7 +47,8 @@ function ToolbarGroup({
   return (
     <ToolbarPrimitive.Group
       data-slot="toolbar-group"
-      className={cn('toolbar-group', className)}
+      data-toolbar="group"
+      className={className}
       render={<Stack orientation="horizontal" gap="0" />}
       {...props}
     />
@@ -74,11 +76,12 @@ function ToolbarButton({
   return (
     <Action<'button'>
       data-slot="toolbar-button"
+      data-toolbar="button"
       size={size}
       shape={shape}
       render={(
         <ToolbarPrimitive.Button
-          className={cn('button toolbar-button', className)}
+          className={cn('button', className)}
           style={style}
           focusableWhenDisabled={false}
           render={render}
@@ -119,6 +122,8 @@ function ToolbarToggle({
     <Action<'button'>
       type="button"
       data-slot="toolbar-toggle"
+      data-toolbar="toggle"
+      data-toggle="root"
       variant={resolveToggleVariant({ variant, emphasis }, 'ghost')}
       size={size}
       shape={shape}
@@ -127,7 +132,7 @@ function ToolbarToggle({
       aria-pressed={pressed}
       render={(
         <ToolbarPrimitive.Button
-          className={cn('toggle toolbar-button toolbar-toggle', className)}
+          className={className}
           style={style}
           render={render}
         />
@@ -144,7 +149,8 @@ function ToolbarLink({
   return (
     <ToolbarPrimitive.Link
       data-slot="toolbar-link"
-      className={cn('toolbar-link', className)}
+      data-toolbar="link"
+      className={className}
       {...props}
     />
   );
@@ -177,9 +183,10 @@ function ToolbarSeparator({
   return (
     <ToolbarPrimitive.Separator
       data-slot="toolbar-separator"
+      data-toolbar="separator"
       data-bleed={bleed ? '' : undefined}
       orientation="vertical"
-      className={cn('toolbar-separator separator', className)}
+      className={cn('separator', className)}
       {...props}
     />
   );

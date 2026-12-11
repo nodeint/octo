@@ -1,4 +1,4 @@
-.slider {
+[data-slider='root'] {
   display: flex;
   align-items: center;
   width: 100%;
@@ -8,27 +8,27 @@
   user-select: none;
 }
 
-.slider:has(input:disabled) {
+[data-slider='root']:has(input:disabled) {
   pointer-events: none;
   color: var(--variant-fg-muted);
   opacity: var(--opacity-dim);
 }
 
 /* Room for the labels, which hang below the track. */
-.slider[data-marks] {
+[data-slider='root'][data-marks] {
   padding-block-end: calc(var(--surface-space-sm) + var(--slider-mark-offset) + var(--slider-mark-tick-height) + 1lh);
   font-size: var(--text-xs);
   line-height: var(--text-xs--line-height);
 }
 
-.slider-control {
+[data-slider='control'] {
   display: flex;
   align-items: center;
   width: 100%;
   min-width: 0;
 }
 
-.slider-track {
+[data-slider='track'] {
   position: relative;
   width: 100%;
   height: var(--slider-track-height);
@@ -36,12 +36,12 @@
   background-color: var(--base-bg-secondary);
 }
 
-.slider-indicator {
+[data-slider='indicator'] {
   border-radius: var(--slider-indicator-radius);
   background-color: var(--primary-strong-bg);
 }
 
-.slider-thumb {
+[data-slider='thumb'] {
   width: var(--slider-thumb-size);
   height: var(--slider-thumb-size);
   border-width: var(--slider-thumb-border-width);
@@ -57,20 +57,20 @@
 }
 
 /* Focus lands on the range input nested in the thumb div, so the thumb itself is never :focus-visible. */
-.slider-thumb:has(input:focus-visible) {
+[data-slider='thumb']:has(input:focus-visible) {
   border-color: var(--state-focus-border);
   box-shadow: var(--state-focus-shadow);
   outline: var(--focus-width) solid transparent;
 }
 
-.slider-marks {
+[data-slider='marks'] {
   position: absolute;
   inset-inline: 0;
   top: 100%;
   pointer-events: none;
 }
 
-.slider-mark {
+[data-slider='mark'] {
   position: absolute;
   top: var(--slider-mark-offset);
   display: flex;
@@ -81,17 +81,17 @@
 }
 
 /* Physical offsets above are keyed to `dir`, so the centering flips with them. */
-.slider-mark[style*='right'] {
+[data-slider='mark'][style*='right'] {
   translate: 50% 0;
 }
 
-.slider-mark-tick {
+[data-slider='mark-tick'] {
   width: var(--field-border-width);
   height: var(--slider-mark-tick-height);
   background-color: var(--base-border);
 }
 
-.slider-mark-label {
+[data-slider='mark-label'] {
   color: var(--variant-fg-muted);
   white-space: nowrap;
 }

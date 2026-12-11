@@ -1,4 +1,4 @@
-.switch {
+[data-switch='root'] {
   --choice-control-border: transparent;
   --choice-control-surface: var(--base-border);
   --switch-thumb-direction: 1;
@@ -11,12 +11,12 @@
   border-radius: var(--switch-radius);
 }
 
-.switch:dir(rtl) {
+[data-switch='root']:dir(rtl) {
   --switch-thumb-direction: -1;
 }
 
 /* Track and thumb come from the switch part tokens, not the control height. */
-.switch[data-size='md'] {
+[data-switch='root'][data-size='md'] {
   height: var(--switch-track-height-md);
   width: var(--switch-track-width-md);
   --switch-thumb-travel: calc(
@@ -24,7 +24,7 @@
   );
 }
 
-.switch[data-size='sm'] {
+[data-switch='root'][data-size='sm'] {
   height: var(--switch-track-height-sm);
   width: var(--switch-track-width-sm);
   --switch-thumb-travel: calc(
@@ -32,7 +32,7 @@
   );
 }
 
-.switch-thumb {
+[data-switch='thumb'] {
   pointer-events: none;
   display: block;
   border-radius: var(--switch-thumb-radius);
@@ -43,34 +43,34 @@
   transition-timing-function: var(--default-transition-timing-function);
 }
 
-.switch-thumb[data-checked] {
+[data-switch='thumb'][data-checked] {
   background-color: var(--switch-thumb-checked-background);
 }
 
-.switch-thumb[data-unchecked] {
+[data-switch='thumb'][data-unchecked] {
   background-color: var(--switch-thumb-unchecked-background);
 }
 
-.switch[data-size='md'] > .switch-thumb {
+[data-switch='root'][data-size='md'] > [data-switch='thumb'] {
   width: var(--switch-thumb-size-md);
   height: var(--switch-thumb-size-md);
 }
 
-.switch[data-size='sm'] > .switch-thumb {
+[data-switch='root'][data-size='sm'] > [data-switch='thumb'] {
   width: var(--switch-thumb-size-sm);
   height: var(--switch-thumb-size-sm);
 }
 
 /* A disabled thumb takes the muted mark color the recipe sets, so it stays visible on the muted track. */
-.switch[data-disabled] > .switch-thumb {
+[data-switch='root'][data-disabled] > [data-switch='thumb'] {
   background-color: currentColor;
 }
 
 /* translate is physical: the thumb starts at the inline start, so it travels toward the inline end (negative X in RTL). */
-.switch > .switch-thumb[data-checked] {
+[data-switch='root'] > [data-switch='thumb'][data-checked] {
   translate: calc(var(--switch-thumb-travel) * var(--switch-thumb-direction)) 0;
 }
 
-.switch > .switch-thumb[data-unchecked] {
+[data-switch='root'] > [data-switch='thumb'][data-unchecked] {
   translate: 0 0;
 }

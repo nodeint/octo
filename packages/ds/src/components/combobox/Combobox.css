@@ -1,14 +1,14 @@
 
-.combobox-popup {
+[data-combobox='popup'] {
   max-height: var(--available-height);
   max-width: var(--available-width);
 }
 
-.combobox-content {
+[data-combobox='content'] {
   position: relative;
 }
 
-.combobox-list {
+[data-combobox='list'] {
   max-height: calc(min(var(--surface-h-lg), var(--available-height)) - var(--inset) * 2);
   overflow-x: hidden;
   overflow-y: auto;
@@ -20,7 +20,7 @@
   }
 }
 
-.combobox-empty {
+[data-combobox='empty'] {
   display: none;
   justify-content: center;
   width: 100%;
@@ -32,15 +32,15 @@
   color: var(--variant-fg-subtle);
 }
 
-.combobox-popup[data-empty] .combobox-empty {
+[data-combobox='popup'][data-empty] [data-combobox='empty'] {
   display: flex;
 }
 
-.input-group:has([data-slot='combobox-clear']) [data-slot='input-group-button'] {
+[data-input-group='root']:has([data-combobox='clear']) [data-combobox='input-trigger'] {
   display: none;
 }
 
-.combobox-chips {
+[data-combobox='chips'] {
   /* The input group is one row high and paints the box; the chips row grows when it wraps. */
   height: auto;
   flex-wrap: wrap;
@@ -50,12 +50,12 @@
   gap: var(--group-field-gap);
 }
 
-.combobox-chips:has([data-slot='combobox-chip']) {
+[data-combobox='chips']:has([data-combobox='chip']) {
   padding-inline: var(--control-gap-sm);
 }
 
 /* A selected-value tag. Inside the input group, the group's --group-item-* step sizes it. */
-.combobox-chip {
+[data-combobox='chip'] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -73,26 +73,26 @@
   white-space: nowrap;
 }
 
-.combobox-chip:has(:disabled) {
+[data-combobox='chip']:has(:disabled) {
   cursor: not-allowed;
   color: var(--variant-fg-muted);
 }
 
-.combobox-chip:has([data-slot='combobox-chip-remove']) {
+[data-combobox='chip']:has([data-combobox='chip-remove']) {
   padding-inline-end: 0;
 }
 
-.combobox-chip-remove {
+[data-combobox='chip-remove'] {
   margin-inline-start: calc(var(--control-gap-sm) * -1);
   opacity: var(--opacity-dim);
 }
 
-.combobox-chip-remove:hover {
+[data-combobox='chip-remove']:hover {
   opacity: 1;
 }
 
 /* A bare native input: the chips row paints the field, so this draws no fill or border of its own. */
-.combobox-chips-input {
+[data-combobox='chips-input'] {
   flex: 1 1 0%;
   min-width: var(--textarea-min-width);
   border: 0;
@@ -106,15 +106,15 @@
 }
 
 /* A clear or trigger button inside a combobox input row keeps its own hover; no pressed fill. */
-.combobox-pressed-reset[data-pressed] {
+[data-combobox-pressed-reset][data-pressed] {
   background-color: transparent;
 }
 
-.combobox-icon {
+[data-combobox='icon'] {
   pointer-events: none;
 }
 
-.combobox-icon-muted {
+[data-combobox='icon-muted'] {
   pointer-events: none;
   color: var(--variant-fg-muted);
 }
