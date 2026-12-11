@@ -31,8 +31,9 @@ function Tabs({
     <TabsOrientationContext value={orientation}>
       <TabsPrimitive.Root
         data-slot="tabs"
+        data-tabs="root"
         data-orientation={orientation}
-        className={cn('tabs', className)}
+        className={className}
         {...props}
       />
     </TabsOrientationContext>
@@ -73,18 +74,19 @@ function TabsList({
     <TabsPrimitive.List
       {...listProps}
       data-slot="tabs-list"
+      data-tabs="list"
       data-variant={variant}
       data-track={track}
       data-line-side={lineSide}
       data-full-width={fullWidth}
-      data-scrollable={scrollable}
+      data-tabs-scrollable={scrollable}
       data-group-size={size}
       data-group="root"
-      className={cn('tabs-list', listProps.className, className)}
+      className={cn(listProps.className, className)}
       {...props}
     >
       <TabsListSizeContext value={TRIGGER_SIZE[size]}>
-        <TabsPrimitive.Indicator data-slot="tabs-indicator" className="tabs-indicator" />
+        <TabsPrimitive.Indicator data-slot="tabs-indicator" data-tabs="indicator" />
         {children}
       </TabsListSizeContext>
     </TabsPrimitive.List>
@@ -99,12 +101,12 @@ function TabsList({
       orientation={orientation}
       revealAttribute="aria-selected"
       data-slot="tabs-list-frame"
+      data-tabs="list-frame"
       data-variant={variant}
       data-track={track}
       data-line-side={lineSide}
       data-group-size={size}
       data-group="root"
-      className="tabs-list-frame"
     >
       <ScrollableArrow edge="start" />
       <ScrollableViewport ref={ref} render={renderList} />
@@ -125,10 +127,11 @@ function TabsTrigger({ className, style, value, render, ...props }: TabsPrimitiv
   return (
     <Action<'button'>
       data-slot="tabs-trigger"
+      data-tabs="trigger"
       variant="ghost"
       size={size}
       shape="default"
-      render={<TabsPrimitive.Tab value={tabValue} className={cn('tabs-trigger', className)} style={style} render={render} />}
+      render={<TabsPrimitive.Tab value={tabValue} className={className} style={style} render={render} />}
       {...props}
     />
   );
@@ -138,7 +141,8 @@ function TabsContent({ className, ...props }: TabsPrimitive.Panel.Props): React.
   return (
     <TabsPrimitive.Panel
       data-slot="tabs-content"
-      className={cn('tabs-content', className)}
+      data-tabs="content"
+      className={className}
       {...props}
     />
   );

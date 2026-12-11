@@ -5,7 +5,6 @@ import { Fieldset as FieldsetPrimitive } from '@base-ui/react/fieldset';
 import type { ReactNode } from 'react';
 
 import type { OmitFromUnion } from '../../lib/paint';
-import { cn } from '../../lib/utils';
 import { Box, type BoxProps } from '../box/Box';
 import { Separator } from '../separator/Separator';
 import type { StackProps } from '../stack/Stack';
@@ -139,7 +138,8 @@ function FieldLabel({
       render={<FieldPrimitive.Label />}
       data-slot="field-label"
       data-field="label"
-      className={cn('label', className)}
+      data-label="root"
+      className={className}
       {...props}
     />
   );

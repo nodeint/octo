@@ -1,5 +1,4 @@
 import { splitTextHighlight } from '../../lib/text-highlight';
-import { cn } from '../../lib/utils';
 
 function TextHighlight({
   text,
@@ -15,14 +14,15 @@ function TextHighlight({
   return (
     <span
       data-slot="text-highlight"
-      className={cn('text-highlight', className)}
+      data-text-highlight="root"
+      className={className}
       {...props}
     >
       {segments.map((segment, index) => (
         <span
           key={`${segment.highlighted}-${index}`}
           data-slot={segment.highlighted ? 'text-highlight-mark' : undefined}
-          className={segment.highlighted ? 'text-highlight-mark' : undefined}
+          data-text-highlight={segment.highlighted ? 'mark' : undefined}
         >
           {segment.text}
         </span>

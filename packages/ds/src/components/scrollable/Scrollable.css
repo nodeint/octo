@@ -1,12 +1,12 @@
 /*
- * Contract: .scrollable[data-orientation], one [data-scroll='fade'] viewport inside it, two .scrollable-button.
+ * Contract: [data-scrollable='root'][data-orientation], one [data-scroll='fade'] viewport inside it, two [data-scrollable='button'].
  * Placement, fade, and the hidden state of the arrows come from recipes/scroll.css; this file sizes the frame and
  * the viewport inside it, and paints the arrow. A consumer sets its tokens on the frame:
  *   --scroll-button-size   length of a faded end and of an arrow along the axis
  *   --scroll-button-icon   glyph size
  *   --scroll-button-inset  gap between a glyph and the edge it sits on
  */
-.scrollable {
+[data-scrollable='root'] {
   --scroll-button-size: var(--control-height-sm);
 
   width: fit-content;
@@ -27,7 +27,7 @@
   }
 }
 
-.scrollable-button {
+[data-scrollable='button'] {
   color: var(--base-fg);
   cursor: pointer;
 }

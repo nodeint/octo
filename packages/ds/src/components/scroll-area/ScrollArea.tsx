@@ -1,7 +1,6 @@
 import { ScrollArea as ScrollAreaPrimitive } from '@base-ui/react/scroll-area';
 import * as React from 'react';
 
-import { cn } from '../../lib/utils';
 
 /** `none` keeps the scroll offset when content above the viewport changes size. */
 type ScrollAreaAnchor = 'auto' | 'none';
@@ -46,18 +45,19 @@ function ScrollArea({
   return (
     <ScrollAreaPrimitive.Root
       data-slot="scroll-area"
+      data-scroll-area="root"
       data-orientation={orientation}
       data-auto-hide={autoHide ? undefined : 'false'}
-      className={cn('scroll-area', className)}
+      className={className}
       {...props}
     >
       <ScrollAreaPrimitive.Viewport
         ref={viewportRef}
         data-slot="scroll-area-viewport"
+        data-scroll-area="viewport"
         data-anchor={anchor}
         data-max-height={maxHeight}
         data-orientation={orientation}
-        className="scroll-area-viewport"
       >
         {children}
       </ScrollAreaPrimitive.Viewport>
@@ -75,14 +75,15 @@ function ScrollBar({
   return (
     <ScrollAreaPrimitive.Scrollbar
       data-slot="scroll-area-scrollbar"
+      data-scroll-area="scrollbar"
       data-orientation={orientation}
       orientation={orientation}
-      className={cn('scroll-area-scrollbar', className)}
+      className={className}
       {...props}
     >
       <ScrollAreaPrimitive.Thumb
         data-slot="scroll-area-thumb"
-        className="scroll-area-thumb"
+        data-scroll-area="thumb"
       />
     </ScrollAreaPrimitive.Scrollbar>
   );

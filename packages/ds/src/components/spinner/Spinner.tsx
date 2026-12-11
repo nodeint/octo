@@ -1,4 +1,3 @@
-import { cn } from '../../lib/utils';
 import type { IconSize } from '../icon/Icon';
 
 /** The icon scale, so a spinner sits beside an `Icon` of the same step. */
@@ -80,10 +79,11 @@ function Spinner({ className, variant = 'ring', size = 'md', ...props }: Spinner
       aria-label="Loading"
       {...props}
       data-slot="spinner"
+      data-spinner="root"
       data-variant={variant}
       data-size={size}
       role="status"
-      className={cn('spinner', className)}
+      className={className}
     >
       <Shape variant={variant} />
     </svg>

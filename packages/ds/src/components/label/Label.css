@@ -1,4 +1,4 @@
-.label {
+[data-label='root'] {
   display: flex;
   align-items: center;
   user-select: none;

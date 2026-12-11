@@ -2,7 +2,6 @@ import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 import * as React from 'react';
 
-import { cn } from '../../lib/utils';
 import type { BoxGap, BoxPadding, BoxRadius } from '../box/Box';
 import { Media, type MediaProps } from '../media/Media';
 import { Separator } from '../separator/Separator';
@@ -44,7 +43,8 @@ function ItemGroup({ size = 'md', style, className, ...props }: ItemGroupProps):
         gap="0"
         bordered
         radius={ITEM_BOX[size].radius}
-        className={cn('item-group', className)}
+        data-item="group"
+        className={className}
         style={style}
         data-slot="item-group"
         {...props}
@@ -65,6 +65,7 @@ function ItemGroupLabel({ size = 'md', ...props }: ItemGroupLabelProps): React.J
     <Stack
       render={<Text variant="label-sm" />}
       data-slot="item-group-label"
+      data-item="group-label"
       data-size={size}
       px={ITEM_BOX[size].inset}
       pt={ITEM_BOX[size].inset}
@@ -74,7 +75,7 @@ function ItemGroupLabel({ size = 'md', ...props }: ItemGroupLabelProps): React.J
 }
 
 function ItemSeparator({ ...props }: React.ComponentProps<typeof Separator>): React.JSX.Element {
-  return <Separator data-slot="item-separator" orientation="horizontal" {...props} />;
+  return <Separator data-slot="item-separator" data-item="separator" orientation="horizontal" {...props} />;
 }
 
 type ItemProps = Omit<StackProps, 'variant' | 'orientation' | 'wrap'> & {
@@ -110,7 +111,8 @@ function Item({
       gap={box.gap}
       role={role}
       render={render}
-      className={cn('item', className)}
+      data-item="root"
+      className={className}
       style={style}
       data-slot="item"
       data-size={size}
@@ -129,6 +131,7 @@ function ItemMedia({ size, radius = 'adaptive', variant = 'secondary', ...props 
     <Media
       size={size ?? ITEM_MEDIA_SIZE[rowSize]}
       data-slot="item-media"
+      data-item="media"
       radius={radius}
       variant={variant}
       {...props}
@@ -143,6 +146,7 @@ function ItemContent({ style, ...props }: StackProps): React.JSX.Element {
       gap="xs"
       style={{ minWidth: 0, maxWidth: '100%', ...style }}
       data-slot="item-content"
+      data-item="content"
       {...props}
     />
   );
@@ -163,6 +167,7 @@ function ItemTitle({ children, style, ...props }: StackProps): React.JSX.Element
       gap="xs"
       render={<Text variant="label" lineHeight="none" />}
       data-slot="item-title"
+      data-item="title"
       {...props}
     >
       {React.Children.map(children, wrapTitleText)}
@@ -183,9 +188,10 @@ function ItemTrigger({ className, render, children, ...props }: ItemTriggerProps
     props: mergeProps<'button'>(
       {
         type: render === undefined ? 'button' : undefined,
-        className: cn('item-trigger', className),
+        'className': className,
+        'data-item': 'trigger',
         children: React.Children.map(children, wrapTitleText),
-      },
+      } as React.ComponentProps<'button'>,
       props
     ),
     render,
@@ -195,19 +201,19 @@ function ItemTrigger({ className, render, children, ...props }: ItemTriggerProps
 
 /** Metadata under the description, such as a time or a count. One step quieter than `ItemDescription`. */
 function ItemMeta({ ...props }: React.ComponentProps<'p'>): React.JSX.Element {
-  return <Text<'p'> render={<p />} variant="caption" overflow="clamp-1" data-slot="item-meta" {...props} />;
+  return <Text<'p'> render={<p />} variant="caption" overflow="clamp-1" data-slot="item-meta" data-item="meta" {...props} />;
 }
 
 function ItemDescription({ ...props }: React.ComponentProps<'p'>): React.JSX.Element {
-  return <Text<'p'> render={<p />} variant="description" overflow="clamp-3" data-slot="item-description" {...props} />;
+  return <Text<'p'> render={<p />} variant="description" overflow="clamp-3" data-slot="item-description" data-item="description" {...props} />;
 }
 
 function ItemActions({ ...props }: StackProps): React.JSX.Element {
-  return <Stack orientation="horizontal" gap="sm" z="raised" data-slot="item-actions" {...props} />;
+  return <Stack orientation="horizontal" gap="sm" z="raised" data-slot="item-actions" data-item="actions" {...props} />;
 }
 
 function ItemHeader({ ...props }: StackProps): React.JSX.Element {
-  return <Stack data-slot="item-header" {...props} />;
+  return <Stack data-slot="item-header" data-item="header" {...props} />;
 }
 
 function ItemFooter({ style, ...props }: StackProps): React.JSX.Element {
@@ -219,6 +225,7 @@ function ItemFooter({ style, ...props }: StackProps): React.JSX.Element {
       z="raised"
       style={{ justifyContent: 'space-between', ...style }}
       data-slot="item-footer"
+      data-item="footer"
       {...props}
     />
   );

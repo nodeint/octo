@@ -1,4 +1,4 @@
-.text[data-variant='display'] {
+[data-text='root'][data-variant='display'] {
   font-family: var(--role-display-family);
   font-size: var(--role-display-size);
   line-height: var(--role-display-leading);
@@ -6,7 +6,7 @@
   font-weight: var(--role-display-weight);
 }
 
-.text[data-variant='title-lg'] {
+[data-text='root'][data-variant='title-lg'] {
   font-family: var(--role-title-lg-family);
   font-size: var(--role-title-lg-size);
   line-height: var(--role-title-lg-leading);
@@ -14,7 +14,7 @@
   font-weight: var(--role-title-lg-weight);
 }
 
-.text[data-variant='title-md'] {
+[data-text='root'][data-variant='title-md'] {
   font-family: var(--role-title-md-family);
   font-size: var(--role-title-md-size);
   line-height: var(--role-title-md-leading);
@@ -22,7 +22,7 @@
   font-weight: var(--role-title-md-weight);
 }
 
-.text[data-variant='title-sm'] {
+[data-text='root'][data-variant='title-sm'] {
   font-family: var(--role-title-sm-family);
   font-size: var(--role-title-sm-size);
   line-height: var(--role-title-sm-leading);
@@ -30,7 +30,7 @@
   font-weight: var(--role-title-sm-weight);
 }
 
-.text[data-variant='subtitle'] {
+[data-text='root'][data-variant='subtitle'] {
   font-family: var(--role-subtitle-family);
   font-size: var(--role-subtitle-size);
   line-height: var(--role-subtitle-leading);
@@ -38,49 +38,49 @@
   font-weight: var(--role-subtitle-weight);
 }
 
-.text[data-variant='body-lg'] {
+[data-text='root'][data-variant='body-lg'] {
   font-size: var(--role-body-lg-size);
   line-height: var(--role-body-lg-leading);
   letter-spacing: var(--role-body-lg-tracking);
   font-weight: var(--role-body-lg-weight);
 }
 
-.text[data-variant='body'] {
+[data-text='root'][data-variant='body'] {
   font-size: var(--role-body-size);
   line-height: var(--role-body-leading);
   letter-spacing: var(--role-body-tracking);
   font-weight: var(--role-body-weight);
 }
 
-.text[data-variant='body-sm'] {
+[data-text='root'][data-variant='body-sm'] {
   font-size: var(--role-body-sm-size);
   line-height: var(--role-body-sm-leading);
   letter-spacing: var(--role-body-sm-tracking);
   font-weight: var(--role-body-sm-weight);
 }
 
-.text[data-variant='label'] {
+[data-text='root'][data-variant='label'] {
   font-size: var(--role-label-size);
   line-height: var(--role-label-leading);
   letter-spacing: var(--role-label-tracking);
   font-weight: var(--role-label-weight);
 }
 
-.text[data-variant='action'] {
+[data-text='root'][data-variant='action'] {
   font-size: var(--role-action-size);
   line-height: var(--role-action-leading);
   letter-spacing: var(--role-action-tracking);
   font-weight: var(--role-action-weight);
 }
 
-.text[data-variant='action-sm'] {
+[data-text='root'][data-variant='action-sm'] {
   font-size: var(--role-action-sm-size);
   line-height: var(--role-action-sm-leading);
   letter-spacing: var(--role-action-sm-tracking);
   font-weight: var(--role-action-sm-weight);
 }
 
-.text[data-variant='label-sm'] {
+[data-text='root'][data-variant='label-sm'] {
   font-size: var(--role-label-sm-size);
   line-height: var(--role-label-sm-leading);
   letter-spacing: var(--role-label-sm-tracking);
@@ -88,7 +88,7 @@
   color: var(--variant-fg-muted);
 }
 
-.text[data-variant='description'] {
+[data-text='root'][data-variant='description'] {
   font-size: var(--role-description-size);
   line-height: var(--role-description-leading);
   letter-spacing: var(--role-description-tracking);
@@ -96,7 +96,7 @@
   color: var(--variant-fg-subtle);
 }
 
-.text[data-variant='caption'] {
+[data-text='root'][data-variant='caption'] {
   font-size: var(--role-caption-size);
   line-height: var(--role-caption-leading);
   letter-spacing: var(--role-caption-tracking);
@@ -104,7 +104,7 @@
   color: var(--variant-fg-subtle);
 }
 
-.text[data-variant='code'] {
+[data-text='root'][data-variant='code'] {
   font-family: var(--role-code-family);
   font-size: var(--role-code-size);
   line-height: var(--role-code-leading);
@@ -113,7 +113,7 @@
 }
 
 /* Text typed into an input: body size, and the larger body-lg size on a touch screen so a phone does not zoom in. */
-.text[data-variant='field'] {
+[data-text='root'][data-variant='field'] {
   font-size: var(--role-field-size);
   line-height: var(--role-field-leading);
   letter-spacing: var(--role-field-tracking);
@@ -121,68 +121,68 @@
 }
 
 @media (pointer: coarse) {
-  .text[data-variant='field'] {
+  [data-text='root'][data-variant='field'] {
     font-size: var(--role-field-size-coarse);
   }
 }
 
 /* The line height comes after the roles so it wins over a role's own leading. */
-.text[data-line-height='none'] {
+[data-text='root'][data-line-height='none'] {
   line-height: var(--leading-none);
 }
 
-.text[data-line-height='tight'] {
+[data-text='root'][data-line-height='tight'] {
   line-height: var(--leading-tight);
 }
 
-.text[data-line-height='snug'] {
+[data-text='root'][data-line-height='snug'] {
   line-height: var(--leading-snug);
 }
 
-.text[data-line-height='normal'] {
+[data-text='root'][data-line-height='normal'] {
   line-height: var(--leading-normal);
 }
 
-.text[data-line-height='relaxed'] {
+[data-text='root'][data-line-height='relaxed'] {
   line-height: var(--leading-relaxed);
 }
 
 /* Tone and level come after the roles so they win over a role's own color. A tone's slots exist only under its data-paint. */
-.text[data-tone] {
+[data-text='root'][data-tone] {
   color: var(--tone-fg);
 }
 
-.text[data-emphasis='strong'] {
+[data-text='root'][data-emphasis='strong'] {
   color: var(--variant-fg, var(--tone-fg));
 }
 
-.text[data-emphasis='subtle'] {
+[data-text='root'][data-emphasis='subtle'] {
   color: var(--variant-fg-subtle, var(--tone-fg-subtle));
 }
 
-.text[data-emphasis='muted'] {
+[data-text='root'][data-emphasis='muted'] {
   color: var(--variant-fg-muted, var(--tone-fg-muted));
 }
 
-.text[data-align='start'] {
+[data-text='root'][data-align='start'] {
   text-align: start;
 }
 
-.text[data-align='center'] {
+[data-text='root'][data-align='center'] {
   text-align: center;
 }
 
-.text[data-align='end'] {
+[data-text='root'][data-align='end'] {
   text-align: end;
 }
 
-.text[data-overflow='truncate'] {
+[data-text='root'][data-overflow='truncate'] {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.text[data-overflow^='clamp-'] {
+[data-text='root'][data-overflow^='clamp-'] {
   /* A clamp counts wrapped lines, so it resets the nowrap an Action or a Button passes down. */
   white-space: normal;
   display: -webkit-box;
@@ -190,35 +190,35 @@
   overflow: hidden;
 }
 
-.text[data-overflow='clamp-1'] {
+[data-text='root'][data-overflow='clamp-1'] {
   -webkit-line-clamp: 1;
 }
 
-.text[data-overflow='clamp-2'] {
+[data-text='root'][data-overflow='clamp-2'] {
   -webkit-line-clamp: 2;
 }
 
-.text[data-overflow='clamp-3'] {
+[data-text='root'][data-overflow='clamp-3'] {
   -webkit-line-clamp: 3;
 }
 
-.text[data-overflow='break'] {
+[data-text='root'][data-overflow='break'] {
   overflow-wrap: anywhere;
 }
 
-.text[data-overflow='pre'] {
+[data-text='root'][data-overflow='pre'] {
   overflow-wrap: anywhere;
   white-space: pre-wrap;
 }
 
-.text[data-overflow='no-wrap'] {
+[data-text='root'][data-overflow='no-wrap'] {
   white-space: nowrap;
 }
 
-.text[data-italic] {
+[data-text='root'][data-italic] {
   font-style: italic;
 }
 
-.text[data-numeric] {
+[data-text='root'][data-numeric] {
   font-variant-numeric: tabular-nums;
 }

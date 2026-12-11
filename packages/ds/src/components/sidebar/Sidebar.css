@@ -11,7 +11,7 @@
  * --sidebar-duration  how long the whole fold takes: the width, the fades and the icon that settles.
  * --sidebar-motion    the duration with the easing, for a `transition`.
  */
-.sidebar {
+[data-sidebar='root'] {
   --sidebar-duration: var(--motion-duration-slow);
   --sidebar-motion: var(--sidebar-duration) var(--default-transition-timing-function);
 
@@ -44,16 +44,16 @@
   }
 
   /* The rail narrows over what it holds, so the header, the scroll area and the footer cut what sticks out. */
-  & > :not(.sidebar-rail) {
+  & > :not([data-sidebar='rail']) {
     overflow-x: clip;
   }
 
   /* What holds a hidden part must shrink with the rail instead of wrapping it onto a new line or holding its width. */
-  & .sidebar-header {
+  & [data-sidebar='header'] {
     flex-wrap: nowrap;
   }
 
-  & .sidebar-header > .header-media {
+  & [data-sidebar='header'] > [data-header='media'] {
     transition: margin-inline-start var(--sidebar-motion);
   }
 
@@ -77,12 +77,12 @@
   }
 
   /* A group header has a fixed height, so that height is its open size and the fold can animate from it. */
-  & .sidebar-group-header {
+  & [data-sidebar='group-header'] {
     --sidebar-fold-size: var(--action-height);
   }
 
   /* A row keeps its layout and only its icon moves: the label is cut by the row, which the narrowing width shrinks. */
-  & .sidebar-menu-item-button {
+  & [data-sidebar='menu-item-button'] {
     overflow: clip;
     transition:
       color var(--default-transition-duration) var(--default-transition-timing-function),
@@ -114,7 +114,7 @@
      * square and moves to the middle of the rail; its start inset then centers the icon in that square. A row that
      * leads with an addon, such as an avatar, keeps the inset the Action gives that addon: it already centers it.
      */
-    & .sidebar-menu-item-button {
+    & [data-sidebar='menu-item-button'] {
       width: var(--action-height);
       margin-inline-start: calc((var(--sidebar-control) - var(--action-height)) / 2);
 
@@ -124,14 +124,14 @@
     }
 
     /* The header media is the header's icon: it moves to the middle of the rail like a row does. */
-    & .sidebar-header > .header-media {
+    & [data-sidebar='header'] > [data-header='media'] {
       margin-inline-start: calc((var(--sidebar-control) - var(--media-width, var(--media-size))) / 2);
     }
   }
 }
 
 /* A strip over the edge that faces the main area. Its line shows on hover, focus and drag. */
-.sidebar-rail {
+[data-sidebar='rail'] {
   position: absolute;
   inset-block: 0;
   z-index: var(--z-raised);

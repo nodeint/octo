@@ -3,15 +3,14 @@
 import { Popover as PopoverPrimitive } from '@base-ui/react/popover';
 import * as React from 'react';
 
-import { cn } from '../../lib/utils';
 import { Box, type BoxSize } from '../box/Box';
 
 function Popover({ ...props }: PopoverPrimitive.Root.Props): React.JSX.Element {
-  return <PopoverPrimitive.Root data-slot="popover" {...props} />;
+  return <PopoverPrimitive.Root data-slot="popover" data-popover="root" {...props} />;
 }
 
 function PopoverTrigger({ ...props }: PopoverPrimitive.Trigger.Props): React.JSX.Element {
-  return <PopoverPrimitive.Trigger data-slot="popover-trigger" {...props} />;
+  return <PopoverPrimitive.Trigger data-slot="popover-trigger" data-popover="trigger" {...props} />;
 }
 
 type PopoverPopupProps = PopoverPrimitive.Popup.Props &
@@ -44,6 +43,7 @@ function PopoverPopup({
       >
         <PopoverPrimitive.Popup
           data-slot="popover-popup"
+          data-popover="popup"
           data-floating="popup"
           className={className}
           {...props}
@@ -67,6 +67,7 @@ function PopoverContent({ className, width, inset, anchorWidth, ...props }: Popo
   return (
     <Box
       data-slot="popover-content"
+      data-popover="content"
       data-inset={inset}
       data-width={anchorWidth ? 'anchor' : undefined}
       tone="base"
@@ -78,7 +79,7 @@ function PopoverContent({ className, width, inset, anchorWidth, ...props }: Popo
       radius="md"
       shadow="floating"
       bordered={true}
-      className={cn('popover-content', className)}
+      className={className}
       {...props}
     />
   );
@@ -88,7 +89,8 @@ function PopoverHeader({ className, ...props }: React.ComponentProps<'div'>): Re
   return (
     <div
       data-slot="popover-header"
-      className={cn('popover-header', className)}
+      data-popover="header"
+      className={className}
       {...props}
     />
   );
@@ -98,7 +100,8 @@ function PopoverTitle({ className, ...props }: PopoverPrimitive.Title.Props): Re
   return (
     <PopoverPrimitive.Title
       data-slot="popover-title"
-      className={cn('popover-title', className)}
+      data-popover="title"
+      className={className}
       {...props}
     />
   );
@@ -111,7 +114,8 @@ function PopoverDescription({
   return (
     <PopoverPrimitive.Description
       data-slot="popover-description"
-      className={cn('popover-description', className)}
+      data-popover="description"
+      className={className}
       {...props}
     />
   );
@@ -129,6 +133,7 @@ function PopoverAnchor({
   return (
     <PopoverPrimitive.Trigger
       data-slot="popover-anchor"
+      data-popover="anchor"
       nativeButton={false}
       className={className}
       {...props}

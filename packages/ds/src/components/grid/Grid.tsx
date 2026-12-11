@@ -1,4 +1,3 @@
-import { cn } from '../../lib/utils';
 import { Box, type BoxProps } from '../box/Box';
 
 const GRID_COLUMN_COUNTS = { two: 2, three: 3, four: 4, five: 5, six: 6 } as const;
@@ -27,7 +26,8 @@ function GridRoot({ className, columns = 1, gap = 'md', ...props }: GridProps): 
       data-columns-sm={responsive.sm}
       data-columns-md={responsive.md}
       data-columns-lg={responsive.lg}
-      className={cn('layout-grid', className)}
+      data-layout="grid"
+      className={className}
       {...props}
     />
   );

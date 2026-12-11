@@ -4,7 +4,6 @@ import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 import { createContext, use, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import { cn } from '../../lib/utils';
 import { Icon } from '../icon/Icon';
 
 type ScrollableOrientation = 'horizontal' | 'vertical'
@@ -173,9 +172,10 @@ function Scrollable({
     <ScrollableContext value={context}>
       <div
         data-slot="scrollable"
+        data-scrollable="root"
         data-orientation={orientation}
         data-scroll="frame"
-        className={cn('scrollable', className)}
+        className={className}
         {...props}
       >
         {children}
@@ -243,7 +243,8 @@ function ScrollableArrow({ edge, className, children, render, ...props }: Scroll
         'data-slot': 'scrollable-button',
         'data-edge': placed,
         'data-hidden': !overflow[edge] || undefined,
-        'className': cn('scrollable-button', className),
+        'className': className,
+        'data-scrollable': 'button',
         'data-scroll': 'button',
         'onClick': () => scrollBy(placed),
         'children': children ?? <Icon name={EDGE_ICON[placed]} size="sm" />,

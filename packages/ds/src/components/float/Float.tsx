@@ -1,6 +1,5 @@
 import type * as React from 'react';
 
-import { cn } from '../../lib/utils';
 import { Box, type BoxProps } from '../box/Box';
 
 type FloatPlacement =
@@ -66,7 +65,8 @@ function Float({
 }: FloatProps): React.JSX.Element {
   return (
     <Box
-      className={cn('float', className)}
+      data-float="root"
+      className={className}
       style={{
         '--float-offset-x': resolveOffset(offsetX ?? offset),
         '--float-offset-y': resolveOffset(offsetY ?? offset),

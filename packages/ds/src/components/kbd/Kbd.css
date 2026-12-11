@@ -1,5 +1,5 @@
 /* A key cap: a small inline label at the xs step of the control ladder. Inside a group, the group's --group-item-* win. */
-.kbd {
+[data-kbd='root'] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -21,7 +21,7 @@
   --icon-size: var(--group-item-icon, var(--icon-xs));
 }
 
-.kbd-group {
+[data-kbd='group'] {
   display: inline-flex;
   align-items: center;
   gap: var(--control-gap-xs);

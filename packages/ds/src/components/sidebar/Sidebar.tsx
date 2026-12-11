@@ -223,7 +223,7 @@ function Sidebar({
             <DrawerOverlay />
             <DrawerViewport>
               <DrawerContentPopup aria-label={label}>
-                <DrawerContent size="sm" className={cn('sidebar-overlay', className)} {...props}>
+                <DrawerContent size="sm" data-sidebar="overlay" className={className} {...props}>
                   {children}
                 </DrawerContent>
               </DrawerContentPopup>
@@ -247,7 +247,8 @@ function Sidebar({
         data-sidebar-mode={mode}
         data-sidebar-collapsed-size={collapsedSize}
         data-sidebar-resizing={isResizing ? '' : undefined}
-        className={cn('sidebar', className)}
+        data-sidebar="root"
+        className={className}
         style={{ '--sidebar-width': `${width}px`, ...style } as React.CSSProperties}
         {...props}
       >
@@ -259,7 +260,7 @@ function Sidebar({
 
 /** The pinned top of the sidebar, such as a logo, a workspace switcher or a search field. */
 function SidebarHeader({ className, ...props }: React.ComponentProps<typeof PanelHeader>): React.JSX.Element {
-  return <PanelHeader data-slot="sidebar-header" className={cn('sidebar-header', className)} {...props} />;
+  return <PanelHeader data-slot="sidebar-header" data-sidebar="header" className={className} {...props} />;
 }
 
 function SidebarHeaderMedia(props: React.ComponentProps<typeof PanelHeaderMedia>): React.JSX.Element {
@@ -283,7 +284,7 @@ function SidebarHeaderAction(props: React.ComponentProps<typeof PanelHeaderActio
 /** The part that scrolls: the header and footer stay put. Put groups, menus or any long list in it. */
 function SidebarContent({ children, ...props }: React.ComponentProps<typeof PanelScrollArea>): React.JSX.Element {
   return (
-    <PanelScrollArea data-slot="sidebar-content" {...props}>
+    <PanelScrollArea data-slot="sidebar-content" data-sidebar="content" {...props}>
       <Stack gap="md">{children}</Stack>
     </PanelScrollArea>
   );
@@ -296,12 +297,12 @@ function SidebarFooter({
   className,
   ...props
 }: React.ComponentProps<typeof PanelFooter>): React.JSX.Element {
-  return <PanelFooter data-slot="sidebar-footer" bordered={bordered} filled={filled} className={cn('sidebar-footer', className)} {...props} />;
+  return <PanelFooter data-slot="sidebar-footer" bordered={bordered} filled={filled} data-sidebar="footer" className={className} {...props} />;
 }
 
 /** The row above a group's rows. It folds away while the sidebar shows only icons. Put a `SidebarGroupLabel` in it. */
 function SidebarGroupHeader({ className, ...props }: ActionBoxProps): React.JSX.Element {
-  return <ListGroupHeader data-sidebar-collapse="fold" className={cn('sidebar-group-header', className)} {...props} />;
+  return <ListGroupHeader data-sidebar-collapse="fold" data-sidebar="group-header" className={className} {...props} />;
 }
 
 /** A trailing slot of a `SidebarGroupHeader` for a button or an icon: a `ListGroupHeaderActions`. */
@@ -341,7 +342,7 @@ function SidebarMenuSub(props: TreeBranchProps): React.JSX.Element {
 
 /** The row of an item: a `TreeButton`. */
 function SidebarButton({ className, ...props }: TreeButtonProps): React.JSX.Element {
-  return <TreeButton className={cn('sidebar-menu-item-button', className)} {...props} />;
+  return <TreeButton data-sidebar="menu-item-button" className={className} {...props} />;
 }
 
 /** The leading icon of a row: a `TreeItemIcon`. It stays visible while the sidebar shows only icons. */
@@ -418,7 +419,7 @@ function SidebarMenuGroup(props: Omit<TreeGroupProps, 'ref'>): React.JSX.Element
 
 /** A rule between groups. */
 function SidebarSeparator(props: React.ComponentProps<typeof Separator>): React.JSX.Element {
-  return <Separator data-slot="sidebar-separator" {...props} />;
+  return <Separator data-slot="sidebar-separator" data-sidebar="separator" {...props} />;
 }
 
 type SidebarTriggerProps = OmitFromUnion<React.ComponentProps<typeof Button>, 'children'>
@@ -464,8 +465,9 @@ function SidebarRail({ className, ...props }: React.ComponentProps<'div'>): Reac
       aria-valuemax={maxWidth}
       tabIndex={0}
       data-slot="sidebar-rail"
+      data-sidebar="rail"
       data-sidebar-side={side}
-      className={cn('sidebar-rail', className)}
+      className={className}
       onPointerDown={(event) => {
         event.currentTarget.setPointerCapture(event.pointerId);
         drag.current = { startX: event.clientX, startWidth: width };

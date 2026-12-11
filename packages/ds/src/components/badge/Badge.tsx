@@ -2,7 +2,6 @@ import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 
 import { paintName, resolveSurfacePaint, type SurfacePaint, type SurfaceVariant } from '../../lib/paint';
-import { cn } from '../../lib/utils';
 
 type BadgeVariant = SurfaceVariant;
 
@@ -31,8 +30,9 @@ function Badge({
     defaultTagName: 'span',
     props: mergeProps<'span'>(
       {
-        className: cn('badge', className),
-      },
+        'className': className,
+        'data-badge': 'root',
+      } as React.ComponentProps<'span'>,
       props
     ),
     render,

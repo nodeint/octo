@@ -3,18 +3,18 @@
  * Anything else in the column (a show-more control) sits below the box.
  * The paint, padding and corner radius come from the Box props of the content; this file keeps only the rest.
  */
-.bubble {
+[data-bubble='root'] {
   position: relative;
   width: fit-content;
   max-width: 80%;
   min-width: 0;
 }
 
-.bubble[data-align='end'] {
+[data-bubble='root'][data-align='end'] {
   align-self: flex-end;
 }
 
-.bubble-content {
+[data-bubble='content'] {
   align-items: flex-start;
   width: fit-content;
   max-width: 100%;
@@ -23,15 +23,15 @@
   overflow-wrap: anywhere;
 }
 
-.bubble-content:is(button, a) {
+[data-bubble='content']:is(button, a) {
   text-align: start;
   outline: none;
 }
 
-.bubble[data-align='end'] > .bubble-content {
+[data-bubble='root'][data-align='end'] > [data-bubble='content'] {
   align-self: flex-end;
 }
 
-.bubble-group {
+[data-bubble='group'] {
   min-width: 0;
 }

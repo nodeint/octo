@@ -1,6 +1,5 @@
 import { Separator as SeparatorPrimitive } from '@base-ui/react/separator';
 
-import { cn } from '../../lib/utils';
 
 /** `thin` is `--surface-border-width`, `thick` is twice that. */
 type SeparatorThickness = 'thin' | 'thick';
@@ -28,7 +27,7 @@ function Separator({
       data-thickness={thickness}
       data-line-style={lineStyle}
       orientation={orientation}
-      className={cn('separator', className)}
+      className={className}
       {...props}
     />
   );

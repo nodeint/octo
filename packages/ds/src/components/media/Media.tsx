@@ -1,5 +1,4 @@
 import { resolveSurfacePaint, type SurfacePaint, type SurfaceVariant } from '../../lib/paint';
-import { cn } from '../../lib/utils';
 import { Box } from '../box/Box';
 
 type MediaSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'fill';
@@ -44,6 +43,7 @@ function Media({
   return (
     <Box
       data-slot="media"
+      data-media="root"
       data-media-size={size}
       data-media-kind={kind}
       data-media-ratio={ratio}
@@ -52,7 +52,7 @@ function Media({
       tone={paint.tone}
       emphasis={paint.emphasis}
       bordered={bordered}
-      className={cn('media', className)}
+      className={className}
       {...props}
     />
   );

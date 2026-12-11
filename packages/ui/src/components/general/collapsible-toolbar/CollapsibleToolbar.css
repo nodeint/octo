@@ -5,15 +5,15 @@
  *   horizontal  width via --collapsible-panel-width
  * The panel carries the gap to the trigger as end padding, so the gap opens and closes with it.
  */
-.collapsible-toolbar-root {
+[data-collapsible-toolbar='root'] {
   display: contents;
 }
 
-.collapsible-toolbar {
+[data-collapsible-toolbar='toolbar'] {
   gap: 0;
 }
 
-.collapsible-toolbar .collapsible-toolbar-content {
+[data-collapsible-toolbar='toolbar'] [data-collapsible-toolbar='content'] {
   opacity: 1;
   transition:
     height var(--motion-duration-normal) var(--ease-standard),
@@ -21,42 +21,42 @@
     opacity var(--motion-duration-normal) var(--ease-standard);
 }
 
-.collapsible-toolbar .collapsible-toolbar-content:not([hidden]) {
+[data-collapsible-toolbar='toolbar'] [data-collapsible-toolbar='content']:not([hidden]) {
   display: flex;
   align-items: center;
   gap: var(--surface-space-sm);
 }
 
-.collapsible-toolbar .collapsible-toolbar-content[data-starting-style],
-.collapsible-toolbar .collapsible-toolbar-content[data-ending-style] {
+[data-collapsible-toolbar='toolbar'] [data-collapsible-toolbar='content'][data-starting-style],
+[data-collapsible-toolbar='toolbar'] [data-collapsible-toolbar='content'][data-ending-style] {
   opacity: 0;
 }
 
-.collapsible-toolbar[data-orientation='vertical'] .collapsible-toolbar-content {
+[data-collapsible-toolbar='toolbar'][data-orientation='vertical'] [data-collapsible-toolbar='content'] {
   flex-direction: column;
   width: auto;
   padding-block-end: var(--surface-space-sm);
 }
 
-.collapsible-toolbar[data-orientation='vertical'] .collapsible-toolbar-content[data-starting-style],
-.collapsible-toolbar[data-orientation='vertical'] .collapsible-toolbar-content[data-ending-style] {
+[data-collapsible-toolbar='toolbar'][data-orientation='vertical'] [data-collapsible-toolbar='content'][data-starting-style],
+[data-collapsible-toolbar='toolbar'][data-orientation='vertical'] [data-collapsible-toolbar='content'][data-ending-style] {
   height: 0;
 }
 
-.collapsible-toolbar[data-orientation='horizontal'] .collapsible-toolbar-content {
+[data-collapsible-toolbar='toolbar'][data-orientation='horizontal'] [data-collapsible-toolbar='content'] {
   flex-direction: row;
   height: auto;
   width: var(--collapsible-panel-width);
   padding-inline-end: var(--surface-space-sm);
 }
 
-.collapsible-toolbar[data-orientation='horizontal'] .collapsible-toolbar-content[data-starting-style],
-.collapsible-toolbar[data-orientation='horizontal'] .collapsible-toolbar-content[data-ending-style] {
+[data-collapsible-toolbar='toolbar'][data-orientation='horizontal'] [data-collapsible-toolbar='content'][data-starting-style],
+[data-collapsible-toolbar='toolbar'][data-orientation='horizontal'] [data-collapsible-toolbar='content'][data-ending-style] {
   width: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .collapsible-toolbar .collapsible-toolbar-content {
+  [data-collapsible-toolbar='toolbar'] [data-collapsible-toolbar='content'] {
     transition: none;
   }
 }

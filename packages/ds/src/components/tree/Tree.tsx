@@ -4,7 +4,6 @@ import { Collapsible as CollapsiblePrimitive } from '@base-ui/react/collapsible'
 import * as React from 'react';
 
 import { inlineCenterOffset, resolveTreeKey, type TreeKey, type TreeNavItem } from '../../lib/tree';
-import { cn } from '../../lib/utils';
 import { CollapsibleIcon, type CollapsibleIconProps } from '../collapsible/Collapsible';
 import { Icon, type IconProps } from '../icon/Icon';
 import {
@@ -309,7 +308,8 @@ function TreeGroup({ className, children, ...props }: TreeGroupProps): React.JSX
       data-slot="tree-group"
       data-tree="group"
       data-disclosure="panel"
-      className={cn('collapsible-content', className)}
+      data-collapsible="content"
+      className={className}
       {...props}
     >
       <span aria-hidden data-slot="tree-guide" data-tree="guide" />

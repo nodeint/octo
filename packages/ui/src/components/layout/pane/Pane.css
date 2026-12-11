@@ -1,28 +1,28 @@
-.pane {
+[data-pane='root'] {
   display: flex;
   flex-direction: column;
 }
 
 /* header and footer keep their size; the body is a ScrollArea that takes the free space */
-.pane-header,
-.pane-footer {
+[data-pane='header'],
+[data-pane='footer'] {
   flex-shrink: 0;
 }
 
 /* header and footer pad with the inset on every side and bleed to the pane's top and bottom edge, so their content keeps its place and the extra padding becomes the gap to the body */
-.pane-header {
+[data-pane='header'] {
   margin-block-start: calc(var(--inset) * -1);
 }
 
-.pane-footer {
+[data-pane='footer'] {
   margin-block-end: calc(var(--inset) * -1);
 }
 
 /* a body next to a separator pads that side, so its content does not touch the rule */
-.pane-separator + [data-slot='pane-body'] .pane-body-content {
+[data-pane='separator'] + [data-pane='body'] [data-pane='body-content'] {
   padding-block-start: var(--inset);
 }
 
-[data-slot='pane-body']:has(+ .pane-separator) .pane-body-content {
+[data-pane='body']:has(+ [data-pane='separator']) [data-pane='body-content'] {
   padding-block-end: var(--inset);
 }

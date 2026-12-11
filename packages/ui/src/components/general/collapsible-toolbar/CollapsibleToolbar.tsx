@@ -5,7 +5,6 @@ import { Toolbar, ToolbarToggle } from '@workspace/ds/toolbar';
 import { createContext, useContext, useRef } from 'react';
 
 import { useCollapsibleToolbar } from '../../../hooks/use-collapsible-toolbar';
-import { cn } from '../../../lib/utils';
 
 type CollapsibleToolbarOrientation = 'horizontal' | 'vertical'
 
@@ -51,11 +50,12 @@ function CollapsibleToolbar({
 
   return (
     <CollapsibleToolbarContext value={{ orientation, isOpen, isPinned, toggle, contentRef }}>
-      <Collapsible open={isOpen} className="collapsible-toolbar-root">
+      <Collapsible open={isOpen} data-collapsible-toolbar="root">
         <Toolbar
           data-slot="collapsible-toolbar"
+          data-collapsible-toolbar="toolbar"
           orientation={orientation}
-          className={cn('collapsible-toolbar', className)}
+          className={className}
           {...railProps}
           {...props}
         />
@@ -76,7 +76,8 @@ function CollapsibleToolbarContent({
       ref={contentRef}
       keepMounted
       data-slot="collapsible-toolbar-content"
-      className={cn('collapsible-toolbar-content', className)}
+      data-collapsible-toolbar="content"
+      className={className}
       {...props}
     />
   );
@@ -96,6 +97,7 @@ function CollapsibleToolbarTrigger({
   return (
     <ToolbarToggle
       data-slot="collapsible-toolbar-trigger"
+      data-collapsible-toolbar="trigger"
       pressed={isPinned}
       onClick={toggle}
       {...props}

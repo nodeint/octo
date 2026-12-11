@@ -186,7 +186,8 @@ function ToolbarSeparator({
       data-toolbar="separator"
       data-bleed={bleed ? '' : undefined}
       orientation="vertical"
-      className={cn('separator', className)}
+      data-separator="root"
+      className={className}
       {...props}
     />
   );

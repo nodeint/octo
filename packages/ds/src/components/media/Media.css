@@ -58,17 +58,17 @@
  * outer radius (--box-radius) minus the padding (--inset), never below --surface-radius-xs so a tile in a tight
  * Box stays rounded. Without a Box that declares them it falls back to the step. The border width of the outer Box is not subtracted. Placed after the size block so it wins.
  */
-.media[data-media-radius='adaptive'] {
+[data-media='root'][data-media-radius='adaptive'] {
   --media-radius: max(var(--surface-radius-xs), calc(var(--box-radius, var(--surface-radius-md)) - var(--inset, 0px)));
 }
 
 /* data-media-radius='none' squares the frame. */
-.media[data-media-radius='none'] {
+[data-media='root'][data-media-radius='none'] {
   --media-radius: 0px;
 }
 
 /* data-media-opacity='dim' fades the frame. */
-.media[data-media-opacity='dim'] {
+[data-media='root'][data-media-opacity='dim'] {
   opacity: var(--opacity-dim);
 }
 
@@ -76,7 +76,7 @@
  * A media tile is a Box: the Box paints it (data-paint) and draws its border (bordered). Only a component that
  * sets --media-background or --media-fg on its own root overrides the paint, by the rule after this one.
  */
-.media {
+[data-media='root'] {
   display: flex;
   flex-shrink: 0;
   align-items: center;
@@ -117,8 +117,8 @@
   }
 }
 
-/* Beats the Box paint (.box[data-paint]); a media that sets neither token keeps the paint. */
-.media {
+/* Beats the Box paint ([data-box='root'][data-paint]); a media that sets neither token keeps the paint. */
+[data-media='root'] {
   &[data-media-kind='image'] {
     border-color: transparent;
     background-color: transparent;

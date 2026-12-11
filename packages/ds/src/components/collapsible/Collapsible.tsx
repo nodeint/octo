@@ -1,6 +1,5 @@
 import { Collapsible as CollapsiblePrimitive } from '@base-ui/react/collapsible';
 
-import { cn } from '../../lib/utils';
 import { Box, type BoxProps } from '../box/Box';
 import { Icon, type IconProps } from '../icon/Icon';
 import { Stack } from '../stack/Stack';
@@ -24,7 +23,8 @@ function Collapsible({
   return (
     <CollapsiblePrimitive.Root
       data-slot="collapsible"
-      className={cn('collapsible', className)}
+      data-collapsible="root"
+      className={className}
       render={render ?? <Stack gap="0" />}
       {...props}
     />
@@ -39,7 +39,8 @@ function CollapsibleTrigger({
   return (
     <CollapsiblePrimitive.Trigger
       data-slot="collapsible-trigger"
-      className={cn('collapsible-trigger', className)}
+      data-collapsible="trigger"
+      className={className}
       {...props}
     />
   );
@@ -59,8 +60,9 @@ function CollapsiblePanel({
   return (
     <CollapsiblePrimitive.Panel
       data-slot="collapsible-content"
+      data-collapsible="content"
       data-disclosure="panel"
-      className={cn('collapsible-content', className)}
+      className={className}
       {...props}
     >
       <Box pt="xs">
@@ -88,7 +90,8 @@ function CollapsibleGuide({
   return (
     <Box
       data-slot="collapsible-guide"
-      className={cn('collapsible-guide', className)}
+      data-collapsible="guide"
+      className={className}
       bordered={bordered}
       borderWidth={borderWidth}
       ps={ps}
@@ -110,8 +113,9 @@ function CollapsibleIcon({ name = 'chevron-down', className, ...props }: Collaps
       name={name}
       aria-hidden
       data-slot="collapsible-icon"
+      data-collapsible="icon"
       data-disclosure="icon"
-      className={cn('collapsible-icon', className)}
+      className={className}
       {...props}
     />
   );

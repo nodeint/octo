@@ -38,6 +38,3 @@ Component CSS selects a part of a component by a `data-<component>` attribute, n
   prop, which a consumer uses for its own layout. A component does not select its own `className`.
 
 `pnpm lint:css` enforces this with `octo/data-hook-selector` in component, recipe and `base.css` files.
-The files in `scripts/lint/stylelint/data-hook-baseline.mjs` have not migrated yet, among them every file in
-`styles/recipes/`, which still opt in by class.
-Remove a file from the baseline in the change that migrates it; do not add one.

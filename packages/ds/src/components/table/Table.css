@@ -1,23 +1,23 @@
-.table-container {
+[data-table='container'] {
   position: relative;
   width: 100%;
   overflow-x: auto;
 }
 
-.table {
+[data-table='root'] {
   width: 100%;
   caption-side: bottom;
 }
 
-.table-header tr {
+[data-table='header'] tr {
   border-bottom: var(--surface-border-width) solid var(--base-border-subtle);
 }
 
-.table-body tr:last-child {
+[data-table='body'] tr:last-child {
   border-width: 0;
 }
 
-.table-footer {
+[data-table='footer'] {
   border-top: var(--surface-border-width) solid var(--base-border-subtle);
   background-color: var(--base-bg-secondary);
   font-size: var(--role-label-size);
@@ -26,27 +26,27 @@
   font-weight: var(--role-label-weight);
 }
 
-.table-footer > tr:last-child {
+[data-table='footer'] > tr:last-child {
   border-bottom-width: 0;
 }
 
-.table-row {
+[data-table='row'] {
   border-bottom: var(--surface-border-width) solid var(--base-border-subtle);
   transition-property: color, background-color;
   transition-duration: var(--motion-duration-fast);
   transition-timing-function: var(--default-transition-timing-function);
 }
 
-.table-row:hover {
+[data-table='row']:hover {
   background-color: var(--base-bg-hover);
 }
 
-.table-row:has([aria-expanded='true']),
-.table-row[data-state='selected'] {
+[data-table='row']:has([aria-expanded='true']),
+[data-table='row'][data-state='selected'] {
   background-color: var(--base-bg-secondary);
 }
 
-.table-head {
+[data-table='head'] {
   height: var(--control-height-md);
   padding-inline: var(--surface-space-sm);
   text-align: start;
@@ -59,18 +59,18 @@
   color: var(--variant-fg);
 }
 
-.table-cell {
+[data-table='cell'] {
   padding: var(--surface-space-sm);
   vertical-align: middle;
   white-space: nowrap;
 }
 
-.table-head:has([role='checkbox']),
-.table-cell:has([role='checkbox']) {
+[data-table='head']:has([role='checkbox']),
+[data-table='cell']:has([role='checkbox']) {
   padding-inline-end: 0;
 }
 
-.table-caption {
+[data-table='caption'] {
   margin-block-start: var(--surface-space-md);
   font-size: var(--role-description-size);
   line-height: var(--role-description-leading);

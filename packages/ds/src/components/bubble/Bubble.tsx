@@ -2,7 +2,6 @@ import { createContext, use } from 'react';
 
 import type { OmitFromUnion, SurfaceEmphasis, SurfacePaint, SurfaceTone } from '../../lib/paint';
 import { resolveSurfacePaint } from '../../lib/paint';
-import { cn } from '../../lib/utils';
 import type { StackProps } from '../stack/Stack';
 import { Stack } from '../stack/Stack';
 
@@ -35,9 +34,10 @@ function Bubble({
     <BubblePaintContext value={paint}>
       <Stack
         data-slot="bubble"
+        data-bubble="root"
         data-align={align}
         gap="xs"
-        className={cn('bubble', className)}
+        className={className}
         {...props}
       />
     </BubblePaintContext>
@@ -50,11 +50,12 @@ function BubbleContent({ className, ...props }: BubbleContentProps): React.JSX.E
   return (
     <Stack
       data-slot="bubble-content"
+      data-bubble="content"
       gap="xs"
       px="lg"
       py="md"
       radius="md"
-      className={cn('bubble-content', className)}
+      className={className}
       tone={paint.tone}
       emphasis={paint.emphasis}
       bordered={paint.bordered}
@@ -65,7 +66,7 @@ function BubbleContent({ className, ...props }: BubbleContentProps): React.JSX.E
 
 /** Consecutive bubbles from one sender. Set `align` on each bubble, not on the group. */
 function BubbleGroup({ className, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
-  return <Stack data-slot="bubble-group" gap="xs" className={cn('bubble-group', className)} {...props} />;
+  return <Stack data-slot="bubble-group" gap="xs" data-bubble="group" className={className} {...props} />;
 }
 
 export { Bubble, BubbleContent, BubbleGroup };

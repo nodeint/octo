@@ -1,5 +1,5 @@
 /* --icon-size is set by a recipe that sizes the glyphs inside it, such as an action; it wins over the step. */
-.spinner {
+[data-spinner='root'] {
   --spinner-stroke-width: 2px;
 
   width: var(--icon-size, var(--icon-md));

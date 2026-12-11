@@ -1,7 +1,6 @@
 import { Box, type BoxBleed, type BoxProps, Flex, type FlexProps, resolveSurfacePaint, ScrollArea, type ScrollAreaProps, Separator } from '@workspace/ds';
 import type * as React from 'react';
 
-import { cn } from '../../../lib/utils';
 
 /** `variant`, or `tone` with `emphasis`, is the Box paint; without any the pane paints `base` and `outline`. */
 type PaneProps = FlexProps
@@ -21,10 +20,11 @@ function Pane({
       p={p}
       radius={radius}
       data-slot="pane"
+      data-pane="root"
       tone={paint.tone}
       emphasis={paint.emphasis}
       bordered={paint.bordered || undefined}
-      className={cn('pane', className)}
+      className={className}
       {...props}
     />
   );
@@ -37,25 +37,25 @@ type OmitFromEach<Props, Key extends PropertyKey> = Props extends unknown ? Omit
 type PaneEdgeProps = OmitFromEach<BoxProps, 'bleed' | 'width'> & { bleed?: BoxBleed; width?: undefined };
 
 function PaneHeader({ className, ...props }: PaneEdgeProps): React.JSX.Element {
-  return <Box bleed="x" px="inset" py="inset" data-slot="pane-header" className={cn('pane-header', className)} {...props} />;
+  return <Box bleed="x" px="inset" py="inset" data-slot="pane-header" data-pane="header" className={className} {...props} />;
 }
 
 /** The body takes the free space and scrolls with the design system scrollbar, which sits on the pane edge. */
 function PaneBody({ className, children, ...props }: ScrollAreaProps): React.JSX.Element {
   return (
-    <ScrollArea data-slot="pane-body" data-box-bleed="x" className={className} {...props}>
-      <Box px="inset" className="pane-body-content">{children}</Box>
+    <ScrollArea data-slot="pane-body" data-pane="body" data-box-bleed="x" className={className} {...props}>
+      <Box px="inset" data-pane="body-content">{children}</Box>
     </ScrollArea>
   );
 }
 
 /** A rule between regions that bleeds to the pane edges. A body next to it pads that side with the inset. */
 function PaneSeparator({ className, ...props }: React.ComponentProps<typeof Separator>): React.JSX.Element {
-  return <Separator data-slot="pane-separator" data-box-bleed="x" className={cn('pane-separator', className)} {...props} />;
+  return <Separator data-slot="pane-separator" data-box-bleed="x" data-pane="separator" className={className} {...props} />;
 }
 
 function PaneFooter({ className, ...props }: PaneEdgeProps): React.JSX.Element {
-  return <Box bleed="x" px="inset" py="inset" data-slot="pane-footer" className={cn('pane-footer', className)} {...props} />;
+  return <Box bleed="x" px="inset" py="inset" data-slot="pane-footer" data-pane="footer" className={className} {...props} />;
 }
 
 export { Pane, PaneBody, PaneFooter, PaneHeader, PaneSeparator };

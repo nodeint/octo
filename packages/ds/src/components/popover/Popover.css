@@ -1,4 +1,4 @@
-.popover-content {
+[data-popover='content'] {
   display: flex;
   flex-direction: column;
   min-width: var(--surface-w-sm);
@@ -17,7 +17,7 @@
   }
 }
 
-.popover-header {
+[data-popover='header'] {
   display: flex;
   flex-direction: column;
   font-size: var(--role-body-size);
@@ -26,14 +26,14 @@
 }
 
 
-.popover-title {
+[data-popover='title'] {
   font-size: var(--role-label-size);
   line-height: var(--role-label-leading);
   letter-spacing: var(--role-label-tracking);
   font-weight: var(--role-label-weight);
 }
 
-.popover-description {
+[data-popover='description'] {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;

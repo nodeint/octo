@@ -3,7 +3,6 @@ import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 import { createContext, use } from 'react';
 
-import { cn } from '../../lib/utils';
 import { Box } from '../box/Box';
 
 type AvatarSize = 'md' | 'sm' | 'lg'
@@ -30,8 +29,9 @@ function Avatar({
     <AvatarPrimitive.Root
       {...props}
       data-slot="avatar"
+      data-avatar="root"
       data-size={groupSize ?? size ?? 'md'}
-      className={cn('avatar', className)}
+      className={className}
     />
   );
 }
@@ -40,7 +40,8 @@ function AvatarImage({ className, ...props }: AvatarPrimitive.Image.Props): Reac
   return (
     <AvatarPrimitive.Image
       data-slot="avatar-image"
-      className={cn('avatar-image', className)}
+      data-avatar="image"
+      className={className}
       {...props}
     />
   );
@@ -54,7 +55,8 @@ function AvatarFallback({
     <AvatarPrimitive.Fallback
       render={<Box variant="secondary" />}
       data-slot="avatar-fallback"
-      className={cn('avatar-fallback', className)}
+      data-avatar="fallback"
+      className={className}
       {...props}
     />
   );
@@ -70,7 +72,8 @@ function AvatarBadge({
       variant="primary"
       render={render ?? <span />}
       data-slot="avatar-badge"
-      className={cn('avatar-badge', className)}
+      data-avatar="badge"
+      className={className}
       {...props}
     />
   );
@@ -84,7 +87,7 @@ function AvatarGroup({
 }: AvatarGroupProps): React.JSX.Element {
   const element = useRender({
     defaultTagName: 'div',
-    props: mergeProps<'div'>({ className: cn('avatar-group', className) }, props),
+    props: mergeProps<'div'>({ 'data-avatar': 'group', className } as React.ComponentProps<'div'>, props),
     render,
     state: { slot: 'avatar-group', size },
   });
@@ -101,7 +104,8 @@ function AvatarGroupCount({
       variant="secondary"
       render={render ?? <div />}
       data-slot="avatar-group-count"
-      className={cn('avatar-group-count', className)}
+      data-avatar="group-count"
+      className={className}
       {...props}
     />
   );

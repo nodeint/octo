@@ -3,7 +3,6 @@
 import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip';
 import * as React from 'react';
 
-import { cn } from '../../lib/utils';
 import { Box } from '../box/Box';
 
 function TooltipProvider({
@@ -13,6 +12,7 @@ function TooltipProvider({
   return (
     <TooltipPrimitive.Provider
       data-slot="tooltip-provider"
+      data-tooltip="provider"
       delay={delay}
       {...props}
     />
@@ -20,11 +20,11 @@ function TooltipProvider({
 }
 
 function Tooltip({ ...props }: TooltipPrimitive.Root.Props): React.JSX.Element {
-  return <TooltipPrimitive.Root data-slot="tooltip" {...props} />;
+  return <TooltipPrimitive.Root data-slot="tooltip" data-tooltip="root" {...props} />;
 }
 
 function TooltipTrigger({ ...props }: TooltipPrimitive.Trigger.Props): React.JSX.Element {
-  return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />;
+  return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" data-tooltip="trigger" {...props} />;
 }
 
 type TooltipPopupProps = TooltipPrimitive.Popup.Props &
@@ -44,10 +44,10 @@ const ROTATED_TIP_OVERHANG = 0.2071;
  * turned arrow extends beyond its box. Without it the arrow can land on a rounded corner and jut out of the body.
  */
 function measureArrowPadding(popup: HTMLElement | null): number | undefined {
-  const content = popup?.querySelector<HTMLElement>('[data-slot="tooltip-content"]');
+  const content = popup?.querySelector<HTMLElement>('[data-tooltip="content"]');
   if (!content) return undefined;
   const radius = Number.parseFloat(getComputedStyle(content).borderTopLeftRadius);
-  const arrow = content.querySelector<HTMLElement>('.tooltip-arrow');
+  const arrow = content.querySelector<HTMLElement>('[data-tooltip="arrow"]');
   const overhang = arrow ? arrow.offsetWidth * ROTATED_TIP_OVERHANG : 0;
   return Math.ceil((Number.isFinite(radius) ? radius : 0) + overhang);
 }
@@ -84,6 +84,7 @@ function TooltipPopup({
         <TooltipPrimitive.Popup
           ref={measure}
           data-slot="tooltip-popup"
+          data-tooltip="popup"
           data-floating="popup"
           className={className}
           {...props}
@@ -98,12 +99,13 @@ function TooltipContent({ className, children, ...props }: React.ComponentProps<
   return (
     <Box
       data-slot="tooltip-content"
+      data-tooltip="content"
       radius="sm"
-      className={cn('tooltip-content', className)}
+      className={className}
       {...props}
     >
       {children}
-      <TooltipPrimitive.Arrow className="tooltip-arrow" />
+      <TooltipPrimitive.Arrow data-tooltip="arrow" />
     </Box>
   );
 }

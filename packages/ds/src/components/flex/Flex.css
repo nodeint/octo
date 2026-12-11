@@ -1,84 +1,84 @@
-.layout-flex {
+[data-layout='flex'] {
   display: flex;
 }
 
-.layout-flex[data-flex-inline] {
+[data-layout='flex'][data-flex-inline] {
   display: inline-flex;
 }
 
-.layout-flex[data-flex-direction='row'] {
+[data-layout='flex'][data-flex-direction='row'] {
   flex-direction: row;
 }
 
-.layout-flex[data-flex-direction='column'] {
+[data-layout='flex'][data-flex-direction='column'] {
   flex-direction: column;
 }
 
-.layout-flex[data-flex-direction='row-reverse'] {
+[data-layout='flex'][data-flex-direction='row-reverse'] {
   flex-direction: row-reverse;
 }
 
-.layout-flex[data-flex-direction='column-reverse'] {
+[data-layout='flex'][data-flex-direction='column-reverse'] {
   flex-direction: column-reverse;
 }
 
-.layout-flex[data-flex-align='flex-start'] {
+[data-layout='flex'][data-flex-align='flex-start'] {
   align-items: flex-start;
 }
 
-.layout-flex[data-flex-align='center'] {
+[data-layout='flex'][data-flex-align='center'] {
   align-items: center;
 }
 
-.layout-flex[data-flex-align='flex-end'] {
+[data-layout='flex'][data-flex-align='flex-end'] {
   align-items: flex-end;
 }
 
-.layout-flex[data-flex-align='stretch'] {
+[data-layout='flex'][data-flex-align='stretch'] {
   align-items: stretch;
 }
 
-.layout-flex[data-flex-align='baseline'] {
+[data-layout='flex'][data-flex-align='baseline'] {
   align-items: baseline;
 }
 
-.layout-flex[data-flex-justify='flex-start'] {
+[data-layout='flex'][data-flex-justify='flex-start'] {
   justify-content: flex-start;
 }
 
-.layout-flex[data-flex-justify='center'] {
+[data-layout='flex'][data-flex-justify='center'] {
   justify-content: center;
 }
 
-.layout-flex[data-flex-justify='flex-end'] {
+[data-layout='flex'][data-flex-justify='flex-end'] {
   justify-content: flex-end;
 }
 
-.layout-flex[data-flex-justify='space-between'] {
+[data-layout='flex'][data-flex-justify='space-between'] {
   justify-content: space-between;
 }
 
-.layout-flex[data-flex-justify='space-around'] {
+[data-layout='flex'][data-flex-justify='space-around'] {
   justify-content: space-around;
 }
 
-.layout-flex[data-flex-justify='space-evenly'] {
+[data-layout='flex'][data-flex-justify='space-evenly'] {
   justify-content: space-evenly;
 }
 
-.layout-flex[data-flex-wrap='nowrap'] {
+[data-layout='flex'][data-flex-wrap='nowrap'] {
   flex-wrap: nowrap;
 }
 
-.layout-flex[data-flex-wrap='wrap'] {
+[data-layout='flex'][data-flex-wrap='wrap'] {
   flex-wrap: wrap;
 }
 
-.layout-flex[data-flex-wrap='wrap-reverse'] {
+[data-layout='flex'][data-flex-wrap='wrap-reverse'] {
   flex-wrap: wrap-reverse;
 }
 
-.layout-spacer {
+[data-layout='spacer'] {
   flex: 1 1 0%;
   align-self: stretch;
 }

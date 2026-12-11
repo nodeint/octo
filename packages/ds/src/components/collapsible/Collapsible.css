@@ -1,14 +1,14 @@
 /*
- * Contract: .collapsible (a Stack), .collapsible-trigger, .collapsible-icon, .collapsible-content.
+ * Contract: [data-collapsible='root'] (a Stack), [data-collapsible='trigger'], [data-collapsible='icon'], [data-collapsible='content'].
  * The root is a Stack, so layout is the stack recipe's; the icon and panel add the `disclosure` recipe classes,
  * which own the turn and the height animation. This file only hands the recipe its input tokens.
  * The trigger renders a TextButton by default; pass `render` to compose it with Button for a control.
  * --collapsible-icon-open-rotate (180deg) sets the turn of the icon while its trigger has data-panel-open.
  */
-.collapsible-icon {
+[data-collapsible='icon'] {
   --disclosure-icon-open-rotate: var(--collapsible-icon-open-rotate, 180deg);
 }
 
-.collapsible-content {
+[data-collapsible='content'] {
   --disclosure-panel-height: var(--collapsible-panel-height);
 }

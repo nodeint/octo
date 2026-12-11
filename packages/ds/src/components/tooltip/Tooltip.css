@@ -1,4 +1,4 @@
-.tooltip-content {
+[data-tooltip='content'] {
   display: flex;
   align-items: center;
   width: fit-content;
@@ -13,18 +13,18 @@
   color: var(--base-bg);
 }
 
-.tooltip-content:has([data-slot='kbd']) {
+[data-tooltip='content']:has([data-kbd='root']) {
   padding-inline-end: var(--action-inset-xs);
 }
 
-.tooltip-content [data-slot='kbd'] {
+[data-tooltip='content'] [data-kbd='root'] {
   position: relative;
   isolation: isolate;
   z-index: var(--z-floating);
   border-radius: var(--surface-radius-xs);
 }
 
-.tooltip-arrow {
+[data-tooltip='arrow'] {
   z-index: var(--z-floating);
   width: var(--tooltip-arrow-size);
   height: var(--tooltip-arrow-size);
@@ -40,20 +40,20 @@
  * exceed the popup's side offset, or the tip would run into the trigger. 0.2071 is (√2 − 1) / 2: how far the turned
  * square's tip lies beyond the edge of the unturned one.
  */
-.tooltip-arrow[data-side='top'] {
+[data-tooltip='arrow'][data-side='top'] {
   bottom: calc(var(--tooltip-arrow-size) * 0.2071 - var(--tooltip-arrow-reach));
 }
 
-.tooltip-arrow[data-side='bottom'] {
+[data-tooltip='arrow'][data-side='bottom'] {
   top: calc(var(--tooltip-arrow-size) * 0.2071 - var(--tooltip-arrow-reach));
 }
 
-.tooltip-arrow[data-side='inline-end'],
-.tooltip-arrow[data-side='right'] {
+[data-tooltip='arrow'][data-side='inline-end'],
+[data-tooltip='arrow'][data-side='right'] {
   left: calc(var(--tooltip-arrow-size) * 0.2071 - var(--tooltip-arrow-reach));
 }
 
-.tooltip-arrow[data-side='inline-start'],
-.tooltip-arrow[data-side='left'] {
+[data-tooltip='arrow'][data-side='inline-start'],
+[data-tooltip='arrow'][data-side='left'] {
   right: calc(var(--tooltip-arrow-size) * 0.2071 - var(--tooltip-arrow-reach));
 }

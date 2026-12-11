@@ -6,13 +6,13 @@
  *   header-content  the text column (a vertical Stack); takes the free space
  *   header-actions  the trailing actions; they never shrink
  */
-.header {
+[data-header='root'] {
   min-width: 0;
 
   /*
    * A fill media takes its own line: its full basis plus the content's minimum width cannot share a line, at any gap.
    */
-  &:has(> .header-media[data-media-size='fill']) > .header-media {
+  &:has(> [data-header='media'][data-media-size='fill']) > [data-header='media'] {
     flex-basis: 100%;
   }
 
@@ -28,7 +28,7 @@
   }
 }
 
-.header-media {
+[data-header='media'] {
   flex-shrink: 0;
   align-self: flex-start;
 
@@ -41,7 +41,7 @@
   }
 }
 
-.header-icon {
+[data-header='icon'] {
   display: flex;
   flex-shrink: 0;
   align-items: center;

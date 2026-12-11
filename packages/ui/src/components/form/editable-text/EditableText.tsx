@@ -5,7 +5,6 @@ import { Button } from '@workspace/ds/button';
 import { Icon } from '@workspace/ds/icon';
 import * as React from 'react';
 
-import { cn } from '../../../lib/utils';
 
 type EditableTextVariant = 'title-md' | 'title-sm' | 'body';
 
@@ -112,19 +111,21 @@ function EditableText({
     <div
       {...props}
       data-slot="editable-text"
+      data-editable-text="root"
       data-stack="root"
       data-stack-size="sm"
       data-orientation="horizontal"
       data-variant={variant}
       data-edit-trigger={editTrigger}
-      className={cn('editable-text', className)}
+      className={className}
     >
       {isEditing ? (
         <Input
           ref={inputRef}
           value={draft}
           aria-label={label}
-          className={cn('editable-text-input', inputClassName)}
+          data-editable-text="input"
+          className={inputClassName}
           onFocus={(event) => {
             event.currentTarget.select();
           }}
@@ -139,7 +140,7 @@ function EditableText({
         <Text
           variant={variant}
           overflow="truncate"
-          className="editable-text-value"
+          data-editable-text="value"
           role={isDoubleClick ? 'button' : undefined}
           aria-label={isDoubleClick ? label : undefined}
           tabIndex={isDoubleClick ? 0 : undefined}
@@ -158,7 +159,7 @@ function EditableText({
           tabIndex={-1}
           aria-label={label}
           title={label}
-          className="editable-text-edit"
+          data-editable-text="edit"
           onClick={startEdit}
           data-testid={testId ? `${testId}-edit` : undefined}
         >

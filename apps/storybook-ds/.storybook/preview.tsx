@@ -159,7 +159,7 @@ const matchScreenshot: NonNullable<Preview['afterEach']> = async (context) => {
   // A web font still loading changes text width, so the image size differs between runs.
   await doc.fonts.ready;
   const freeze = doc.createElement('style');
-  freeze.textContent = '*, *::before, *::after { transition: none !important; }\n.skeleton, .spinner, .spinner :is(line, circle) { animation: none !important; }';
+  freeze.textContent = '*, *::before, *::after { transition: none !important; }\n[data-skeleton="root"], [data-spinner="root"], [data-spinner="root"] :is(line, circle) { animation: none !important; }';
   doc.head.append(freeze);
   try {
     await captureScreenshot(context);

@@ -137,7 +137,7 @@
 [data-panel='scroll-area'] {
   width: auto;
 
-  & > .scroll-area-viewport > * {
+  & > [data-scroll-area='viewport'] > * {
     padding-inline: var(--inset);
     padding-block: var(--panel-gap);
   }

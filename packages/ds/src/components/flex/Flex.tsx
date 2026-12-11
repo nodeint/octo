@@ -1,6 +1,5 @@
 import * as React from 'react';
 
-import { cn } from '../../lib/utils';
 import { Box, type BoxProps } from '../box/Box';
 
 type FlexDirection = 'row' | 'column' | 'row-reverse' | 'column-reverse'
@@ -54,7 +53,8 @@ function FlexRoot({
       data-flex-justify={justify}
       data-flex-wrap={wrap}
       data-flex-inline={inline ? '' : undefined}
-      className={cn('layout-flex', className)}
+      data-layout="flex"
+      className={className}
       style={{ flexBasis: basis, flexGrow: grow, flexShrink: shrink, ...style }}
       {...props}
     />
@@ -72,7 +72,8 @@ function Spacer({ className, ...props }: React.ComponentProps<'div'>): React.JSX
     <div
       data-slot="spacer"
       aria-hidden="true"
-      className={cn('layout-spacer', className)}
+      data-layout="spacer"
+      className={className}
       {...props}
     />
   );

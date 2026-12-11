@@ -2,7 +2,7 @@
  * The element's center sits on the anchor point, so it is translated by half its own size.
  * --float-tx and --float-ty are those shifts; right-to-left text flips the inline one.
  */
-.float {
+[data-float='root'] {
   --float-tx: 0%;
   --float-ty: 0%;
 

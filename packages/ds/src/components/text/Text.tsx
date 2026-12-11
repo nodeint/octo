@@ -2,7 +2,6 @@ import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 
 import { paintName, type SurfaceTone } from '../../lib/paint';
-import { cn } from '../../lib/utils';
 
 type TextRole =
   | 'display'
@@ -74,7 +73,8 @@ function TextRoot({
     defaultTagName: 'span',
     props: mergeProps<'span'>(
       {
-        className: cn('text', className),
+        'className': className,
+        'data-text': 'root',
         'data-emphasis': emphasis,
         'data-line-height': lineHeight,
         ...(tone === undefined ? {} : { 'data-paint': paintName({ tone, emphasis: 'ghost' }) }),
