@@ -1,15 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import {
-  Accordion,
-  AccordionGuide,
-  AccordionHeader,
-  AccordionIcon,
-  AccordionItem,
-  AccordionPanel,
-  type AccordionProps,
-  AccordionSeparator,
-  AccordionTrigger,
-} from '@workspace/ds/accordion';
+import { Accordion } from '@workspace/ds/accordion';
 import { Text } from '@workspace/ds/text';
 import { Fragment } from 'react';
 import { expect, userEvent, within } from 'storybook/test';
@@ -22,7 +12,7 @@ const ITEMS = [
 
 const meta = {
   title: 'Components/Accordion',
-  component: Accordion,
+  component: Accordion.Root,
   tags: ['autodocs'],
   argTypes: {
     multiple: { control: 'boolean', description: 'Lets several items stay open at once.' },
@@ -44,7 +34,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof Accordion>;
+} satisfies Meta<typeof Accordion.Root>;
 
 export default meta;
 
@@ -55,20 +45,20 @@ function Items({ guide = false }: { guide?: boolean }): React.JSX.Element {
     <>
       {ITEMS.map((item, index) => (
         <Fragment key={item.value}>
-          {index > 0 && !guide && <AccordionSeparator />}
-          <AccordionItem value={item.value}>
-            <AccordionHeader>
-              <AccordionTrigger>
+          {index > 0 && !guide && <Accordion.Separator />}
+          <Accordion.Item value={item.value}>
+            <Accordion.Header>
+              <Accordion.Trigger>
                 {item.title}
-                <AccordionIcon />
-              </AccordionTrigger>
-            </AccordionHeader>
-            <AccordionPanel>
+                <Accordion.Icon />
+              </Accordion.Trigger>
+            </Accordion.Header>
+            <Accordion.Panel>
               {guide
-                ? <AccordionGuide><Text variant="description">{item.body}</Text></AccordionGuide>
+                ? <Accordion.Guide><Text variant="description">{item.body}</Text></Accordion.Guide>
                 : <Text variant="description">{item.body}</Text>}
-            </AccordionPanel>
-          </AccordionItem>
+            </Accordion.Panel>
+          </Accordion.Item>
         </Fragment>
       ))}
     </>
@@ -80,28 +70,28 @@ export const Demo: Story = {
   parameters: {
     docs: { description: { story: 'Open an item with its trigger; use the controls to allow several open items or disable it.' } },
   },
-  render: (args: AccordionProps) => <Accordion {...args}><Items /></Accordion>,
+  render: (args: Accordion.Root.Props) => <Accordion.Root {...args}><Items /></Accordion.Root>,
 };
 
 export const Multiple: Story = {
   parameters: {
     docs: { description: { story: 'With `multiple`, opening an item leaves the others open.' } },
   },
-  render: () => <Accordion multiple defaultValue={['build', 'env']}><Items /></Accordion>,
+  render: () => <Accordion.Root multiple defaultValue={['build', 'env']}><Items /></Accordion.Root>,
 };
 
 export const Disabled: Story = {
   parameters: {
     docs: { description: { story: 'A disabled accordion keeps its open state and ignores the triggers.' } },
   },
-  render: () => <Accordion disabled defaultValue={['build']}><Items /></Accordion>,
+  render: () => <Accordion.Root disabled defaultValue={['build']}><Items /></Accordion.Root>,
 };
 
 export const WithGuide: Story = {
   parameters: {
-    docs: { description: { story: 'An `AccordionGuide` in each panel draws a guide line instead of separators between items.' } },
+    docs: { description: { story: 'An `Accordion.Guide` in each panel draws a guide line instead of separators between items.' } },
   },
-  render: () => <Accordion defaultValue={['build']}><Items guide /></Accordion>,
+  render: () => <Accordion.Root defaultValue={['build']}><Items guide /></Accordion.Root>,
 };
 
 export const SingleOpen: Story = {
@@ -109,7 +99,7 @@ export const SingleOpen: Story = {
   parameters: {
     docs: { description: { story: 'Opening a second item closes the first when `multiple` is off.' } },
   },
-  render: () => <Accordion><Items /></Accordion>,
+  render: () => <Accordion.Root><Items /></Accordion.Root>,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const build = canvas.getByRole('button', { name: 'Build settings' });

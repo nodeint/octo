@@ -106,8 +106,9 @@
   `menu` and `floating` recipes; their own `dropdown-menu-*` and `context-menu-*` classes and CSS files are removed.
 - Move `ButtonGroup` and `ButtonGroupSeparator` to `@workspace/ds/button-group`. All remain exported from
   `@workspace/ui`. The styles load from `@workspace/ds/styles.css`.
-- Add `Accordion` (`AccordionItem`, `AccordionSeparator`, `AccordionGuide`, `AccordionHeader`, `AccordionTrigger`,
-  `AccordionPanel`, `AccordionIcon`) at `@workspace/ds/accordion`.
+- Add `Accordion` at `@workspace/ds/accordion`, exported as a namespace like Base UI: `Accordion.Root`,
+  `Accordion.Item`, `Accordion.Header`, `Accordion.Trigger`, `Accordion.Panel`, `Accordion.Separator`,
+  `Accordion.Guide` and `Accordion.Icon`, with props types such as `Accordion.Root.Props`.
   `Collapsible` and `Accordion` share the new `disclosure` recipe for the icon turn and the panel height animation;
   `--collapsible-icon-open-rotate` and `--accordion-icon-open-rotate` still set the turn.
 - `Button` accepts `justify` to align its contents, for example `justify="space-between"`.
