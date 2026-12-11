@@ -1,8 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Breadcrumb } from '@workspace/ds/breadcrumb';
 import { Button } from '@workspace/ds/button';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuPopup, DropdownMenuTrigger } from '@workspace/ds/dropdown-menu';
+import { DropdownMenu } from '@workspace/ds/dropdown-menu';
 import { Icon } from '@workspace/ds/icon';
+
+import { DropdownMenuSurface } from '../support/menu';
 
 const meta = {
   title: 'Components/Breadcrumb',
@@ -105,19 +107,17 @@ export const WithDropdown: Story = {
         </Breadcrumb.Item>
         <Breadcrumb.Separator><Icon name="chevron-right" /></Breadcrumb.Separator>
         <Breadcrumb.Item>
-          <DropdownMenu>
-            <DropdownMenuTrigger render={<Button size="sm" shape="icon" variant="muted" />}>
+          <DropdownMenu.Root>
+            <DropdownMenu.Trigger render={<Button size="sm" shape="icon" variant="muted" />}>
               <Breadcrumb.Ellipsis><Icon name="more-horizontal" /></Breadcrumb.Ellipsis>
               <span className="sr-only">Toggle menu</span>
-            </DropdownMenuTrigger>
-            <DropdownMenuPopup align="start">
-              <DropdownMenuContent>
-                <DropdownMenuItem>Documentation</DropdownMenuItem>
-                <DropdownMenuItem>Themes</DropdownMenuItem>
-                <DropdownMenuItem>GitHub</DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenuPopup>
-          </DropdownMenu>
+            </DropdownMenu.Trigger>
+            <DropdownMenuSurface align="start">
+                <DropdownMenu.Item>Documentation</DropdownMenu.Item>
+                <DropdownMenu.Item>Themes</DropdownMenu.Item>
+                <DropdownMenu.Item>GitHub</DropdownMenu.Item>
+              </DropdownMenuSurface>
+          </DropdownMenu.Root>
         </Breadcrumb.Item>
         <Breadcrumb.Separator><Icon name="chevron-right" /></Breadcrumb.Separator>
         <Breadcrumb.Item>
@@ -138,16 +138,14 @@ export const Buttons: Story = {
         </Breadcrumb.Item>
         <Breadcrumb.Separator><Icon name="chevron-right" /></Breadcrumb.Separator>
         <Breadcrumb.Item>
-          <DropdownMenu>
-            <DropdownMenuTrigger render={<Breadcrumb.Button />}>Components</DropdownMenuTrigger>
-            <DropdownMenuPopup align="start">
-              <DropdownMenuContent>
-                <DropdownMenuItem>Documentation</DropdownMenuItem>
-                <DropdownMenuItem>Themes</DropdownMenuItem>
-                <DropdownMenuItem>GitHub</DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenuPopup>
-          </DropdownMenu>
+          <DropdownMenu.Root>
+            <DropdownMenu.Trigger render={<Breadcrumb.Button />}>Components</DropdownMenu.Trigger>
+            <DropdownMenuSurface align="start">
+                <DropdownMenu.Item>Documentation</DropdownMenu.Item>
+                <DropdownMenu.Item>Themes</DropdownMenu.Item>
+                <DropdownMenu.Item>GitHub</DropdownMenu.Item>
+              </DropdownMenuSurface>
+          </DropdownMenu.Root>
         </Breadcrumb.Item>
         <Breadcrumb.Separator><Icon name="chevron-right" /></Breadcrumb.Separator>
         <Breadcrumb.Item>

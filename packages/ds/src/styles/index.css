@@ -35,9 +35,7 @@
 
 /* Components */
 @import "./components.css" layer(components);
-@import "../components/select/Select.css" layer(components);
 @import "../components/sidebar/Sidebar.css" layer(components);
-@import "../components/combobox/Combobox.css" layer(components);
 @import "../components/tree/Tree.css" layer(components);
 
 /* Appearance */

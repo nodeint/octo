@@ -1,121 +1,124 @@
+@layer components {
 
-[data-combobox='popup'] {
-  max-height: var(--available-height);
-  max-width: var(--available-width);
-}
+  [data-combobox='popup'] {
+    max-height: var(--available-height);
+    max-width: var(--available-width);
+  }
 
-[data-combobox='content'] {
-  position: relative;
-}
+  [data-combobox='content'] {
+    position: relative;
+  }
 
-[data-combobox='list'] {
-  max-height: calc(min(var(--surface-h-lg), var(--available-height)) - var(--inset) * 2);
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: none;
+  [data-combobox='list'] {
+    max-height: calc(min(var(--surface-h-lg), var(--available-height)) - var(--inset) * 2);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
 
-  &::-webkit-scrollbar {
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  [data-combobox='empty'] {
+    display: none;
+    justify-content: center;
+    width: 100%;
+    padding-block: var(--control-gap-md);
+    text-align: center;
+    font-size: var(--role-description-size);
+    line-height: var(--role-description-leading);
+    letter-spacing: var(--role-description-tracking);
+    color: var(--variant-fg-subtle);
+  }
+
+  [data-combobox='popup'][data-empty] [data-combobox='empty'] {
+    display: flex;
+  }
+
+  [data-input-group='root']:has([data-combobox='clear']) [data-combobox='input-trigger'] {
     display: none;
   }
-}
 
-[data-combobox='empty'] {
-  display: none;
-  justify-content: center;
-  width: 100%;
-  padding-block: var(--control-gap-md);
-  text-align: center;
-  font-size: var(--role-description-size);
-  line-height: var(--role-description-leading);
-  letter-spacing: var(--role-description-tracking);
-  color: var(--variant-fg-subtle);
-}
+  /* Also matched on the input group root: that sheet loads after this one, so ties on specificity would go to it. */
+  [data-combobox='chips'][data-input-group='root'] {
+    /* The input group is one row high and paints the box; the chips row grows when it wraps. */
+    height: auto;
+    flex-wrap: wrap;
+    align-items: center;
+    min-height: var(--group-field-height);
+    padding: var(--control-gap-sm) var(--group-field-px);
+    gap: var(--group-field-gap);
+  }
 
-[data-combobox='popup'][data-empty] [data-combobox='empty'] {
-  display: flex;
-}
+  [data-combobox='chips'][data-input-group='root']:has([data-combobox='chip']) {
+    padding-inline: var(--control-gap-sm);
+  }
 
-[data-input-group='root']:has([data-combobox='clear']) [data-combobox='input-trigger'] {
-  display: none;
-}
+  /* A selected-value tag. Inside the input group, the group's --group-item-* step sizes it. */
+  [data-combobox='chip'] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--group-item-gap, var(--control-gap-xs));
+    width: fit-content;
+    height: var(--group-item-height, var(--control-height-xs));
+    padding-inline: var(--group-item-px, var(--action-inset-xs));
+    border-radius: var(--group-item-radius, var(--action-radius-xs));
+    background-color: var(--base-bg-secondary);
+    color: var(--variant-fg);
+    font-size: var(--role-body-sm-size);
+    line-height: var(--role-body-sm-leading);
+    letter-spacing: var(--role-body-sm-tracking);
+    font-weight: var(--role-body-sm-weight);
+    white-space: nowrap;
+  }
 
-/* Also matched on the input group root: that sheet loads after this one, so ties on specificity would go to it. */
-[data-combobox='chips'][data-input-group='root'] {
-  /* The input group is one row high and paints the box; the chips row grows when it wraps. */
-  height: auto;
-  flex-wrap: wrap;
-  align-items: center;
-  min-height: var(--group-field-height);
-  padding: var(--control-gap-sm) var(--group-field-px);
-  gap: var(--group-field-gap);
-}
+  [data-combobox='chip']:has(:disabled) {
+    cursor: not-allowed;
+    color: var(--variant-fg-muted);
+  }
 
-[data-combobox='chips'][data-input-group='root']:has([data-combobox='chip']) {
-  padding-inline: var(--control-gap-sm);
-}
+  [data-combobox='chip']:has([data-combobox='chip-remove']) {
+    padding-inline-end: 0;
+  }
 
-/* A selected-value tag. Inside the input group, the group's --group-item-* step sizes it. */
-[data-combobox='chip'] {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--group-item-gap, var(--control-gap-xs));
-  width: fit-content;
-  height: var(--group-item-height, var(--control-height-xs));
-  padding-inline: var(--group-item-px, var(--action-inset-xs));
-  border-radius: var(--group-item-radius, var(--action-radius-xs));
-  background-color: var(--base-bg-secondary);
-  color: var(--variant-fg);
-  font-size: var(--role-body-sm-size);
-  line-height: var(--role-body-sm-leading);
-  letter-spacing: var(--role-body-sm-tracking);
-  font-weight: var(--role-body-sm-weight);
-  white-space: nowrap;
-}
+  [data-combobox='chip-remove'] {
+    margin-inline-start: calc(var(--control-gap-sm) * -1);
+    opacity: var(--opacity-dim);
+  }
 
-[data-combobox='chip']:has(:disabled) {
-  cursor: not-allowed;
-  color: var(--variant-fg-muted);
-}
+  [data-combobox='chip-remove']:hover {
+    opacity: 1;
+  }
 
-[data-combobox='chip']:has([data-combobox='chip-remove']) {
-  padding-inline-end: 0;
-}
+  /* A bare native input: the chips row paints the field, so this draws no fill or border of its own. */
+  [data-combobox='chips-input'] {
+    flex: 1 1 0%;
+    min-width: var(--textarea-min-width);
+    border: 0;
+    background-color: transparent;
+    color: inherit;
+    font-size: var(--role-field-size);
+    line-height: var(--role-field-leading);
+    letter-spacing: var(--role-field-tracking);
+    font-weight: var(--role-field-weight);
+    outline: none;
+  }
 
-[data-combobox='chip-remove'] {
-  margin-inline-start: calc(var(--control-gap-sm) * -1);
-  opacity: var(--opacity-dim);
-}
+  /* A clear or trigger button inside a combobox input row keeps its own hover; no pressed fill. */
+  [data-action='root'][data-combobox-pressed-reset][data-pressed] {
+    background-color: transparent;
+  }
 
-[data-combobox='chip-remove']:hover {
-  opacity: 1;
-}
+  [data-combobox='clear'] [data-icon='root'],
+  [data-combobox='chip-remove'] [data-icon='root'] {
+    pointer-events: none;
+  }
 
-/* A bare native input: the chips row paints the field, so this draws no fill or border of its own. */
-[data-combobox='chips-input'] {
-  flex: 1 1 0%;
-  min-width: var(--textarea-min-width);
-  border: 0;
-  background-color: transparent;
-  color: inherit;
-  font-size: var(--role-field-size);
-  line-height: var(--role-field-leading);
-  letter-spacing: var(--role-field-tracking);
-  font-weight: var(--role-field-weight);
-  outline: none;
-}
-
-/* A clear or trigger button inside a combobox input row keeps its own hover; no pressed fill. */
-[data-action='root'][data-combobox-pressed-reset][data-pressed] {
-  background-color: transparent;
-}
-
-[data-combobox='icon'] {
-  pointer-events: none;
-}
-
-[data-combobox='icon-muted'] {
-  pointer-events: none;
-  color: var(--variant-fg-muted);
+  [data-combobox='icon'] {
+    pointer-events: none;
+    color: var(--variant-fg-muted);
+  }
 }

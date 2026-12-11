@@ -5,216 +5,253 @@ import { Select as SelectPrimitive } from '@base-ui/react/select';
 import * as React from 'react';
 
 import type { FieldWidth } from '../../lib/field-width';
-import { Icon } from '../icon';
-import { List } from '../list';
-import { Separator } from '../separator';
+import { Icon as IconBase } from '../icon';
+import { List as ListParts } from '../list';
+import { Separator as SeparatorBase } from '../separator';
 
-type SelectTriggerSize = 'xs' | 'sm' | 'md' | 'lg'
+type TriggerSize = 'xs' | 'sm' | 'md' | 'lg'
 
 /** The size the trigger and the popup share, so the popup lines up with the trigger (see `Select.css`). */
-const SelectSizeContext = React.createContext<SelectTriggerSize>('md');
+const SizeContext = React.createContext<TriggerSize>('md');
 
-function Select<Value, Multiple extends boolean | undefined = false>({
+function Root<Value, Multiple extends boolean | undefined = false>({
   size = 'md',
   dir,
   ...props
-}: SelectPrimitive.Root.Props<Value, Multiple> & {
-  /** The field size of the trigger and the popup. One step of the control scale. */
-  size?: SelectTriggerSize
-  /**
-   * The reading direction. Base UI aligns the chosen item with the trigger from this value, not from a `dir` attribute,
-   * so set it here as well as on the trigger and popup.
-   */
-  dir?: 'ltr' | 'rtl'
-}): React.JSX.Element {
+}: Root.Props<Value, Multiple>): React.JSX.Element {
   const root = (
-    <SelectSizeContext.Provider value={size}>
+    <SizeContext.Provider value={size}>
       <SelectPrimitive.Root {...props} />
-    </SelectSizeContext.Provider>
+    </SizeContext.Provider>
   );
   return dir ? <DirectionProvider direction={dir}>{root}</DirectionProvider> : root;
 }
 
-function SelectGroup(props: SelectPrimitive.Group.Props): React.JSX.Element {
-  return <SelectPrimitive.Group data-select="group" render={<List.Group />} {...props} />;
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Select.Root.Props`
+namespace Root {
+  export type Props<Value, Multiple extends boolean | undefined = false> =
+    SelectPrimitive.Root.Props<Value, Multiple> & {
+      /** The field size of the trigger and the popup. One step of the control scale. */
+      size?: TriggerSize
+      /**
+       * The reading direction. Base UI aligns the chosen item with the trigger from this value,
+       * not from a `dir` attribute, so set it here as well as on the trigger and popup.
+       */
+      dir?: 'ltr' | 'rtl'
+    };
 }
 
-function SelectValue({ className, ...props }: SelectPrimitive.Value.Props): React.JSX.Element {
+function Value(props: Value.Props): React.JSX.Element {
+  return <SelectPrimitive.Value data-select="value" {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Select.Value.Props`
+namespace Value {
+  export type Props = SelectPrimitive.Value.Props;
+}
+
+function Trigger({ size, width = 'hug', ...props }: Trigger.Props): React.JSX.Element {
+  const rootSize = React.useContext(SizeContext);
   return (
-    <SelectPrimitive.Value
-      data-select="value"
-      className={className}
+    <SelectPrimitive.Trigger
+      data-select="trigger"
+      data-field-size={size ?? rootSize}
+      data-field-width={width}
+      data-field-control="root"
       {...props}
     />
   );
 }
 
-function SelectTrigger({
-  className,
-  size,
-  width = 'hug',
-  children,
-  ...props
-}: SelectPrimitive.Trigger.Props & {
-  /** Overrides the size of the `Select`. The popup keeps the size of the `Select`. */
-  size?: SelectTriggerSize
-  /** hug = label width (default). full = fill the parent wrapper. A step of the box size scale fixes the width. */
-  width?: FieldWidth
-}): React.JSX.Element {
-  const selectSize = React.useContext(SelectSizeContext);
-  return (
-    <SelectPrimitive.Trigger
-      data-select="trigger"
-      data-field-size={size ?? selectSize}
-      data-field-width={width}
-      data-field-control="root"
-      className={className}
-      {...props}
-    >
-      {children}
-      <SelectPrimitive.Icon
-        render={<Icon name="chevron-down" />}
-      />
-    </SelectPrimitive.Trigger>
-  );
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Select.Trigger.Props`
+namespace Trigger {
+  export type Props = SelectPrimitive.Trigger.Props & {
+    /** Overrides the size of the `Select.Root`. The popup keeps the size of the root. */
+    size?: TriggerSize
+    /** hug = label width (default). full = fill the parent wrapper. A step of the box size scale fixes the width. */
+    width?: FieldWidth
+  };
 }
 
-type SelectPopupProps = SelectPrimitive.Popup.Props &
-  Pick<
-    SelectPrimitive.Positioner.Props,
-    'align' | 'alignOffset' | 'side' | 'sideOffset' | 'alignItemWithTrigger'
-  >
+/** The glyph of the trigger, a chevron unless `render` replaces it. */
+function Icon({ render, ...props }: Icon.Props): React.JSX.Element {
+  return <SelectPrimitive.Icon data-select="icon" render={render ?? <IconBase name="chevron-down" />} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Select.Icon.Props`
+namespace Icon {
+  export type Props = SelectPrimitive.Icon.Props;
+}
+
+function Portal(props: Portal.Props): React.JSX.Element {
+  return <SelectPrimitive.Portal data-select="portal" {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Select.Portal.Props`
+namespace Portal {
+  export type Props = SelectPrimitive.Portal.Props;
+}
 
 /**
- * The select surface in a portal, placed against the trigger. Compose a `SelectContent` inside it.
- * It opens below the trigger. `alignItemWithTrigger` moves the popup so the chosen item's text sits over
+ * Places the popup below the trigger. `alignItemWithTrigger` moves the popup so the chosen item's text sits over
  * the trigger's value; the popup then overhangs the trigger by the difference of their insets.
  */
-function SelectPopup({
-  className,
+function Positioner({
   side = 'bottom',
   sideOffset = 4,
   align = 'start',
   alignOffset = 0,
   alignItemWithTrigger = false,
   ...props
-}: SelectPopupProps): React.JSX.Element {
-  const size = React.useContext(SelectSizeContext);
+}: Positioner.Props): React.JSX.Element {
   return (
-    <SelectPrimitive.Portal>
-      <SelectPrimitive.Positioner
-        side={side}
-        sideOffset={sideOffset}
-        align={align}
-        alignOffset={alignOffset}
-        alignItemWithTrigger={alignItemWithTrigger}
-        data-floating="positioner"
-      >
-        <SelectPrimitive.Popup
-          data-select="popup"
-          data-field-size={size}
-          data-align-trigger={alignItemWithTrigger}
-          data-floating="popup"
-          className={className}
-          {...props}
-        />
-      </SelectPrimitive.Positioner>
-    </SelectPrimitive.Portal>
+    <SelectPrimitive.Positioner
+      side={side}
+      sideOffset={sideOffset}
+      align={align}
+      alignOffset={alignOffset}
+      alignItemWithTrigger={alignItemWithTrigger}
+      data-align-trigger={alignItemWithTrigger}
+      data-select="positioner"
+      data-floating="positioner"
+      {...props}
+    />
   );
 }
 
-type SelectContentProps = List.PopupContent.Props
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Select.Positioner.Props`
+namespace Positioner {
+  export type Props = SelectPrimitive.Positioner.Props;
+}
 
-/** The column of items with scroll buttons, a `List.PopupContent`. Put it inside a `SelectPopup`. */
-function SelectContent({ className, children, width = 'anchor', style, ...props }: SelectContentProps): React.JSX.Element {
+function Popup(props: Popup.Props): React.JSX.Element {
+  const size = React.useContext(SizeContext);
+  return <SelectPrimitive.Popup data-select="popup" data-field-size={size} data-floating="popup" {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Select.Popup.Props`
+namespace Popup {
+  export type Props = SelectPrimitive.Popup.Props;
+}
+
+/** The column of scroll arrows and `Select.List`, a `List.PopupContent`. Put it inside a `Select.Popup`. */
+function Content({ width = 'anchor', style, ...props }: Content.Props): React.JSX.Element {
   return (
-    <List.PopupContent
+    <ListParts.PopupContent
       data-select="content"
       width={width}
       overflowY="hidden"
-      className={className}
       // The popup caps the height and the list scrolls, so the content fills the popup instead of capping itself.
       style={{ maxHeight: 'none', ...style }}
       {...props}
-    >
-      <SelectScrollUpButton />
-      <SelectPrimitive.List render={<List.Root gap="xs" data-select="list" />}>{children}</SelectPrimitive.List>
-      <SelectScrollDownButton />
-    </List.PopupContent>
+    />
   );
 }
 
-/** The title of a group, in a `List.GroupHeader`. */
-function SelectLabel({ children, ...props }: SelectPrimitive.GroupLabel.Props): React.JSX.Element {
-  return (
-    <SelectPrimitive.GroupLabel data-select="label" render={<List.GroupHeader />} {...props}>
-      <List.GroupLabel>{children}</List.GroupLabel>
-    </SelectPrimitive.GroupLabel>
-  );
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Select.Content.Props`
+namespace Content {
+  export type Props = ListParts.PopupContent.Props;
 }
 
-function SelectItem({ children, ...props }: SelectPrimitive.Item.Props): React.JSX.Element {
-  return (
-    <SelectPrimitive.Item data-select="item" render={<List.Item />} {...props}>
-      <List.ItemContent>
-        <SelectPrimitive.ItemText render={<List.ItemTitle />}>{children}</SelectPrimitive.ItemText>
-      </List.ItemContent>
-      <List.ItemAddon align="end" data-select="item-indicator">
-        <SelectPrimitive.ItemIndicator render={<Icon name="check" />} />
-      </List.ItemAddon>
-    </SelectPrimitive.Item>
-  );
+function List({ render, ...props }: List.Props): React.JSX.Element {
+  return <SelectPrimitive.List data-select="list" render={render ?? <ListParts.Root gap="xs" />} {...props} />;
 }
 
-function SelectSeparator(props: SelectPrimitive.Separator.Props): React.JSX.Element {
-  return <SelectPrimitive.Separator data-select="separator" render={<Separator />} {...props} />;
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Select.List.Props`
+namespace List {
+  export type Props = SelectPrimitive.List.Props;
 }
 
-function SelectScrollUpButton({
-  className,
-  ...props
-}: React.ComponentProps<typeof SelectPrimitive.ScrollUpArrow>): React.JSX.Element {
-  return (
-    <SelectPrimitive.ScrollUpArrow
-      data-edge="top"
-      data-scroll="button"
-      data-select="scroll-button"
-      className={className}
-      {...props}
-    >
-      <Icon name="chevron-up" />
-    </SelectPrimitive.ScrollUpArrow>
-  );
+function Group({ render, ...props }: Group.Props): React.JSX.Element {
+  return <SelectPrimitive.Group data-select="group" render={render ?? <ListParts.Group />} {...props} />;
 }
 
-function SelectScrollDownButton({
-  className,
-  ...props
-}: React.ComponentProps<typeof SelectPrimitive.ScrollDownArrow>): React.JSX.Element {
-  return (
-    <SelectPrimitive.ScrollDownArrow
-      data-edge="bottom"
-      data-scroll="button"
-      data-select="scroll-button"
-      className={className}
-      {...props}
-    >
-      <Icon name="chevron-down" />
-    </SelectPrimitive.ScrollDownArrow>
-  );
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Select.Group.Props`
+namespace Group {
+  export type Props = SelectPrimitive.Group.Props;
+}
+
+/** The title of a group. Compose a `List.GroupLabel` inside it. */
+function GroupLabel({ render, ...props }: GroupLabel.Props): React.JSX.Element {
+  return <SelectPrimitive.GroupLabel data-select="group-label" render={render ?? <ListParts.GroupHeader />} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Select.GroupLabel.Props`
+namespace GroupLabel {
+  export type Props = SelectPrimitive.GroupLabel.Props;
+}
+
+function Item({ render, ...props }: Item.Props): React.JSX.Element {
+  return <SelectPrimitive.Item data-select="item" render={render ?? <ListParts.Item />} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Select.Item.Props`
+namespace Item {
+  export type Props = SelectPrimitive.Item.Props;
+}
+
+function ItemText({ render, ...props }: ItemText.Props): React.JSX.Element {
+  return <SelectPrimitive.ItemText data-select="item-text" render={render ?? <ListParts.ItemTitle />} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Select.ItemText.Props`
+namespace ItemText {
+  export type Props = SelectPrimitive.ItemText.Props;
+}
+
+function ItemIndicator({ render, ...props }: ItemIndicator.Props): React.JSX.Element {
+  return <SelectPrimitive.ItemIndicator data-select="item-indicator" render={render ?? <IconBase name="check" />} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Select.ItemIndicator.Props`
+namespace ItemIndicator {
+  export type Props = SelectPrimitive.ItemIndicator.Props;
+}
+
+function Separator({ render, ...props }: Separator.Props): React.JSX.Element {
+  return <SelectPrimitive.Separator data-select="separator" render={render ?? <SeparatorBase />} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Select.Separator.Props`
+namespace Separator {
+  export type Props = SelectPrimitive.Separator.Props;
+}
+
+function ScrollUpArrow(props: ScrollUpArrow.Props): React.JSX.Element {
+  return <SelectPrimitive.ScrollUpArrow data-edge="top" data-scroll="button" data-select="scroll-up-arrow" {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Select.ScrollUpArrow.Props`
+namespace ScrollUpArrow {
+  export type Props = SelectPrimitive.ScrollUpArrow.Props;
+}
+
+function ScrollDownArrow(props: ScrollDownArrow.Props): React.JSX.Element {
+  return <SelectPrimitive.ScrollDownArrow data-edge="bottom" data-scroll="button" data-select="scroll-down-arrow" {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Select.ScrollDownArrow.Props`
+namespace ScrollDownArrow {
+  export type Props = SelectPrimitive.ScrollDownArrow.Props;
 }
 
 export {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectLabel,
-  SelectPopup,
-  SelectScrollDownButton,
-  SelectScrollUpButton,
-  SelectSeparator,
-  SelectTrigger,
-  SelectValue,
+  Content,
+  Group,
+  GroupLabel,
+  Icon,
+  Item,
+  ItemIndicator,
+  ItemText,
+  List,
+  Popup,
+  Portal,
+  Positioner,
+  Root,
+  ScrollDownArrow,
+  ScrollUpArrow,
+  Separator,
+  Trigger,
+  Value,
 };
-export type { SelectTriggerSize };
+export type { TriggerSize };

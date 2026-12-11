@@ -1,28 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { MenuItemVariant } from '@workspace/ds';
 import { Box } from '@workspace/ds/box';
-import {
-  ContextMenu,
-  ContextMenuCheckboxItem,
-  ContextMenuContent,
-  ContextMenuGroup,
-  ContextMenuItem,
-  ContextMenuItemContent,
-  ContextMenuItemIcon,
-  ContextMenuItemTitle,
-  ContextMenuLabel,
-  ContextMenuPopup,
-  ContextMenuRadioGroup,
-  ContextMenuRadioItem,
-  ContextMenuSeparator,
-  ContextMenuShortcut,
-  ContextMenuSub,
-  ContextMenuSubPopup,
-  ContextMenuSubTrigger,
-  ContextMenuTrigger,
-} from '@workspace/ds/context-menu';
+import { ContextMenu } from '@workspace/ds/context-menu';
+import { Icon } from '@workspace/ds/icon';
+import { Kbd } from '@workspace/ds/kbd';
+import { List } from '@workspace/ds/list';
 import * as React from 'react';
 import { expect, fireEvent, waitFor, within } from 'storybook/test';
+
+import { MenuItemIcon } from '../support/menu';
 
 const ITEM_VARIANTS = ['ghost', 'destructive'] as const satisfies readonly MenuItemVariant[];
 const TRIGGER_NAME = 'Right click here';
@@ -30,7 +16,7 @@ const POINTER_OFFSET = 16;
 
 const meta = {
   title: 'Components/ContextMenu',
-  component: ContextMenuTrigger,
+  component: ContextMenu.Trigger,
   tags: ['autodocs'],
   argTypes: {
     className: { table: { disable: true } },
@@ -48,7 +34,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof ContextMenuTrigger>;
+} satisfies Meta<typeof ContextMenu.Trigger>;
 
 export default meta;
 
@@ -62,11 +48,76 @@ const openOnRightClick: Story['play'] = async ({ canvasElement }) => {
   await waitFor(() => expect(within(canvasElement.ownerDocument.body).getByRole('menu')).toBeVisible());
 };
 
-function Area({ children, ...props }: React.ComponentProps<typeof ContextMenuTrigger>): React.JSX.Element {
+function Area({ children, ...props }: React.ComponentProps<typeof ContextMenu.Trigger>): React.JSX.Element {
   return (
-    <ContextMenuTrigger render={<Box bordered p="xl" radius="md" />} {...props}>
+    <ContextMenu.Trigger render={<Box bordered p="xl" radius="md" />} {...props}>
       {children ?? TRIGGER_NAME}
-    </ContextMenuTrigger>
+    </ContextMenu.Trigger>
+  );
+}
+
+function Surface({ children, width, dir }: {
+  children: React.ReactNode
+  width?: ContextMenu.Content.Props['width']
+  dir?: 'ltr' | 'rtl'
+}): React.JSX.Element {
+  return (
+    <ContextMenu.Portal>
+      <ContextMenu.Positioner>
+        <ContextMenu.Popup dir={dir}>
+          <ContextMenu.Content width={width}>{children}</ContextMenu.Content>
+        </ContextMenu.Popup>
+      </ContextMenu.Positioner>
+    </ContextMenu.Portal>
+  );
+}
+
+function GroupTitle({ children }: { children: React.ReactNode }): React.JSX.Element {
+  return (
+    <ContextMenu.GroupLabel>
+      <List.GroupLabel>{children}</List.GroupLabel>
+    </ContextMenu.GroupLabel>
+  );
+}
+
+function Shortcut({ children }: { children: React.ReactNode }): React.JSX.Element {
+  return (
+    <ContextMenu.Shortcut>
+      <Kbd.Root>{children}</Kbd.Root>
+    </ContextMenu.Shortcut>
+  );
+}
+
+type CheckboxRowProps = ContextMenu.CheckboxItem.Props & { indicatorAlign?: 'start' | 'end' };
+
+function CheckboxRow({ children, indicatorAlign = 'end', ...props }: CheckboxRowProps): React.JSX.Element {
+  return (
+    <ContextMenu.CheckboxItem {...props}>
+      <List.ItemContent>{children}</List.ItemContent>
+      <List.ItemAddon align={indicatorAlign}>
+        <ContextMenu.CheckboxItemIndicator><Icon name="check" /></ContextMenu.CheckboxItemIndicator>
+      </List.ItemAddon>
+    </ContextMenu.CheckboxItem>
+  );
+}
+
+function RadioRow({ children, ...props }: ContextMenu.RadioItem.Props): React.JSX.Element {
+  return (
+    <ContextMenu.RadioItem {...props}>
+      <List.ItemContent>{children}</List.ItemContent>
+      <List.ItemAddon align="end">
+        <ContextMenu.RadioItemIndicator><Icon name="check" /></ContextMenu.RadioItemIndicator>
+      </List.ItemAddon>
+    </ContextMenu.RadioItem>
+  );
+}
+
+function SubmenuRow({ children, ...props }: ContextMenu.SubmenuTrigger.Props): React.JSX.Element {
+  return (
+    <ContextMenu.SubmenuTrigger {...props}>
+      {children}
+      <List.ItemAddon align="end"><Icon name="chevron-right" /></List.ItemAddon>
+    </ContextMenu.SubmenuTrigger>
   );
 }
 
@@ -81,61 +132,57 @@ export const Demo: Story = {
   },
   play: openOnRightClick,
   render: () => (
-    <ContextMenu>
+    <ContextMenu.Root>
       <Area />
-      <ContextMenuPopup>
-        <ContextMenuContent width="md">
-          <ContextMenuGroup>
-            <ContextMenuItem>
-              <ContextMenuItemIcon name="arrow-left" />
-              <ContextMenuItemContent><ContextMenuItemTitle>Back</ContextMenuItemTitle></ContextMenuItemContent>
-              <ContextMenuShortcut>⌘[</ContextMenuShortcut>
-            </ContextMenuItem>
-            <ContextMenuItem disabled>
-              <ContextMenuItemIcon name="arrow-right" />
-              <ContextMenuItemContent><ContextMenuItemTitle>Forward</ContextMenuItemTitle></ContextMenuItemContent>
-              <ContextMenuShortcut>⌘]</ContextMenuShortcut>
-            </ContextMenuItem>
-            <ContextMenuItem>
-              <ContextMenuItemIcon name="refresh-cw" />
-              <ContextMenuItemContent><ContextMenuItemTitle>Reload</ContextMenuItemTitle></ContextMenuItemContent>
-              <ContextMenuShortcut>⌘R</ContextMenuShortcut>
-            </ContextMenuItem>
-          </ContextMenuGroup>
-          <ContextMenuSeparator />
-          <ContextMenuSub>
-            <ContextMenuSubTrigger>
-              <ContextMenuItemIcon name="copy" />
-              <ContextMenuItemContent>
-                <ContextMenuItemTitle>Share</ContextMenuItemTitle>
-              </ContextMenuItemContent>
-            </ContextMenuSubTrigger>
-            <ContextMenuSubPopup>
-              <ContextMenuContent>
-                <ContextMenuItem>
-                  <ContextMenuItemTitle>Copy link</ContextMenuItemTitle>
-                </ContextMenuItem>
-                <ContextMenuItem>
-                  <ContextMenuItemTitle>Email</ContextMenuItemTitle>
-                </ContextMenuItem>
-              </ContextMenuContent>
-            </ContextMenuSubPopup>
-          </ContextMenuSub>
-          <ContextMenuSeparator />
-          <ContextMenuGroup>
-            <ContextMenuCheckboxItem checkIndicatorAlign='start' defaultChecked>
-              <ContextMenuItemTitle>Show Bookmarks Bar</ContextMenuItemTitle>
-            </ContextMenuCheckboxItem>
-            <ContextMenuCheckboxItem checkIndicatorAlign='start'><ContextMenuItemTitle>Show Full URLs</ContextMenuItemTitle></ContextMenuCheckboxItem>
-          </ContextMenuGroup>
-          <ContextMenuSeparator />
-          <ContextMenuItem variant="destructive">
-            <ContextMenuItemIcon name="trash" />
-            <ContextMenuItemContent><ContextMenuItemTitle>Clear history</ContextMenuItemTitle></ContextMenuItemContent>
-          </ContextMenuItem>
-        </ContextMenuContent>
-      </ContextMenuPopup>
-    </ContextMenu>
+      <Surface width="md">
+          <ContextMenu.Group>
+            <ContextMenu.Item>
+              <MenuItemIcon name="arrow-left" />
+              <List.ItemContent><List.ItemTitle>Back</List.ItemTitle></List.ItemContent>
+              <Shortcut>⌘[</Shortcut>
+            </ContextMenu.Item>
+            <ContextMenu.Item disabled>
+              <MenuItemIcon name="arrow-right" />
+              <List.ItemContent><List.ItemTitle>Forward</List.ItemTitle></List.ItemContent>
+              <Shortcut>⌘]</Shortcut>
+            </ContextMenu.Item>
+            <ContextMenu.Item>
+              <MenuItemIcon name="refresh-cw" />
+              <List.ItemContent><List.ItemTitle>Reload</List.ItemTitle></List.ItemContent>
+              <Shortcut>⌘R</Shortcut>
+            </ContextMenu.Item>
+          </ContextMenu.Group>
+          <ContextMenu.Separator />
+          <ContextMenu.SubmenuRoot>
+            <SubmenuRow>
+              <MenuItemIcon name="copy" />
+              <List.ItemContent>
+                <List.ItemTitle>Share</List.ItemTitle>
+              </List.ItemContent>
+            </SubmenuRow>
+            <Surface>
+                <ContextMenu.Item>
+                  <List.ItemTitle>Copy link</List.ItemTitle>
+                </ContextMenu.Item>
+                <ContextMenu.Item>
+                  <List.ItemTitle>Email</List.ItemTitle>
+                </ContextMenu.Item>
+              </Surface>
+          </ContextMenu.SubmenuRoot>
+          <ContextMenu.Separator />
+          <ContextMenu.Group>
+            <CheckboxRow indicatorAlign='start' defaultChecked>
+              <List.ItemTitle>Show Bookmarks Bar</List.ItemTitle>
+            </CheckboxRow>
+            <CheckboxRow indicatorAlign='start'><List.ItemTitle>Show Full URLs</List.ItemTitle></CheckboxRow>
+          </ContextMenu.Group>
+          <ContextMenu.Separator />
+          <ContextMenu.Item variant="destructive">
+            <MenuItemIcon name="trash" />
+            <List.ItemContent><List.ItemTitle>Clear history</List.ItemTitle></List.ItemContent>
+          </ContextMenu.Item>
+        </Surface>
+    </ContextMenu.Root>
   ),
 };
 
@@ -145,14 +192,14 @@ export const ItemVariants: Story = {
   },
   play: openOnRightClick,
   render: () => (
-    <ContextMenu>
+    <ContextMenu.Root>
       <Area />
-      <ContextMenuPopup><ContextMenuContent>
+      <Surface>
         {ITEM_VARIANTS.map((variant) => (
-          <ContextMenuItem key={variant} variant={variant}>{variant}</ContextMenuItem>
+          <ContextMenu.Item key={variant} variant={variant}>{variant}</ContextMenu.Item>
         ))}
-      </ContextMenuContent></ContextMenuPopup>
-    </ContextMenu>
+      </Surface>
+    </ContextMenu.Root>
   ),
 };
 
@@ -160,39 +207,37 @@ export const Widths: Story = {
   parameters: { docs: { description: { story: '`width` on the content takes a step of the box size scale; without it the menu is as wide as its items.' } } },
   play: openOnRightClick,
   render: () => (
-    <ContextMenu>
+    <ContextMenu.Root>
       <Area />
-      <ContextMenuPopup>
-        <ContextMenuContent width="sm">
-          <ContextMenuItem>
-            <ContextMenuItemTitle>
+      <Surface width="sm">
+          <ContextMenu.Item>
+            <List.ItemTitle>
               Back
-            </ContextMenuItemTitle>
-          </ContextMenuItem>
-          <ContextMenuItem>
-            <ContextMenuItemTitle>
+            </List.ItemTitle>
+          </ContextMenu.Item>
+          <ContextMenu.Item>
+            <List.ItemTitle>
               Reload
-            </ContextMenuItemTitle>
-          </ContextMenuItem>
-        </ContextMenuContent>
-      </ContextMenuPopup>
-    </ContextMenu>
+            </List.ItemTitle>
+          </ContextMenu.Item>
+        </Surface>
+    </ContextMenu.Root>
   ),
 };
 
 export const Shortcuts: Story = {
-  parameters: { docs: { description: { story: '`ContextMenuShortcut` sits at the end of its row.' } } },
+  parameters: { docs: { description: { story: '`ContextMenu.Shortcut` sits at the end of its row.' } } },
   play: openOnRightClick,
   render: () => (
-    <ContextMenu>
+    <ContextMenu.Root>
       <Area />
-      <ContextMenuPopup><ContextMenuContent>
-        <ContextMenuItem>Back<ContextMenuShortcut>⌘[</ContextMenuShortcut></ContextMenuItem>
-        <ContextMenuItem disabled>Forward<ContextMenuShortcut>⌘]</ContextMenuShortcut></ContextMenuItem>
-        <ContextMenuSeparator />
-        <ContextMenuItem>Save<ContextMenuShortcut>⌘S</ContextMenuShortcut></ContextMenuItem>
-      </ContextMenuContent></ContextMenuPopup>
-    </ContextMenu>
+      <Surface>
+        <ContextMenu.Item>Back<Shortcut>⌘[</Shortcut></ContextMenu.Item>
+        <ContextMenu.Item disabled>Forward<Shortcut>⌘]</Shortcut></ContextMenu.Item>
+        <ContextMenu.Separator />
+        <ContextMenu.Item>Save<Shortcut>⌘S</Shortcut></ContextMenu.Item>
+      </Surface>
+    </ContextMenu.Root>
   ),
 };
 
@@ -200,52 +245,50 @@ export const Groups: Story = {
   parameters: { docs: { description: { story: 'Labelled groups divided by separators.' } } },
   play: openOnRightClick,
   render: () => (
-    <ContextMenu>
+    <ContextMenu.Root>
       <Area />
-      <ContextMenuPopup>
-        <ContextMenuContent>
-          <ContextMenuGroup>
-            <ContextMenuLabel>File</ContextMenuLabel>
-            <ContextMenuItem>
-              <ContextMenuItemContent>
-                <ContextMenuItemTitle>
+      <Surface>
+          <ContextMenu.Group>
+            <GroupTitle>File</GroupTitle>
+            <ContextMenu.Item>
+              <List.ItemContent>
+                <List.ItemTitle>
                   New File
-                </ContextMenuItemTitle>
-              </ContextMenuItemContent>
-              <ContextMenuShortcut>⌘N</ContextMenuShortcut>
-            </ContextMenuItem>
-            <ContextMenuItem>
-              <ContextMenuItemContent>
-                <ContextMenuItemTitle>
+                </List.ItemTitle>
+              </List.ItemContent>
+              <Shortcut>⌘N</Shortcut>
+            </ContextMenu.Item>
+            <ContextMenu.Item>
+              <List.ItemContent>
+                <List.ItemTitle>
                   Open File
-                </ContextMenuItemTitle>
-              </ContextMenuItemContent>
-              <ContextMenuShortcut>⌘O</ContextMenuShortcut>
-            </ContextMenuItem>
-          </ContextMenuGroup>
-          <ContextMenuSeparator />
-          <ContextMenuGroup>
-            <ContextMenuLabel>Edit</ContextMenuLabel>
-            <ContextMenuItem>
-              <ContextMenuItemContent>
-                <ContextMenuItemTitle>
+                </List.ItemTitle>
+              </List.ItemContent>
+              <Shortcut>⌘O</Shortcut>
+            </ContextMenu.Item>
+          </ContextMenu.Group>
+          <ContextMenu.Separator />
+          <ContextMenu.Group>
+            <GroupTitle>Edit</GroupTitle>
+            <ContextMenu.Item>
+              <List.ItemContent>
+                <List.ItemTitle>
                   Undo
-                </ContextMenuItemTitle>
-              </ContextMenuItemContent>
-              <ContextMenuShortcut>⌘Z</ContextMenuShortcut></ContextMenuItem>
-          </ContextMenuGroup>
-          <ContextMenuSeparator />
-          <ContextMenuItem variant="destructive">
-            <ContextMenuItemContent>
-              <ContextMenuItemTitle>
+                </List.ItemTitle>
+              </List.ItemContent>
+              <Shortcut>⌘Z</Shortcut></ContextMenu.Item>
+          </ContextMenu.Group>
+          <ContextMenu.Separator />
+          <ContextMenu.Item variant="destructive">
+            <List.ItemContent>
+              <List.ItemTitle>
                 Delete
-              </ContextMenuItemTitle>
-            </ContextMenuItemContent>
-            <ContextMenuShortcut>⌫</ContextMenuShortcut>
-          </ContextMenuItem>
-        </ContextMenuContent>
-      </ContextMenuPopup>
-    </ContextMenu>
+              </List.ItemTitle>
+            </List.ItemContent>
+            <Shortcut>⌫</Shortcut>
+          </ContextMenu.Item>
+        </Surface>
+    </ContextMenu.Root>
   ),
 };
 
@@ -253,15 +296,15 @@ export const Icons: Story = {
   parameters: { docs: { description: { story: 'An icon before the label; a destructive item takes the destructive color.' } } },
   play: openOnRightClick,
   render: () => (
-    <ContextMenu>
+    <ContextMenu.Root>
       <Area />
-      <ContextMenuPopup><ContextMenuContent>
-        <ContextMenuItem><ContextMenuItemIcon name="copy" />Copy</ContextMenuItem>
-        <ContextMenuItem><ContextMenuItemIcon name="scissors" />Cut</ContextMenuItem>
-        <ContextMenuSeparator />
-        <ContextMenuItem variant="destructive"><ContextMenuItemIcon name="trash" />Delete</ContextMenuItem>
-      </ContextMenuContent></ContextMenuPopup>
-    </ContextMenu>
+      <Surface>
+        <ContextMenu.Item><MenuItemIcon name="copy" />Copy</ContextMenu.Item>
+        <ContextMenu.Item><MenuItemIcon name="scissors" />Cut</ContextMenu.Item>
+        <ContextMenu.Separator />
+        <ContextMenu.Item variant="destructive"><MenuItemIcon name="trash" />Delete</ContextMenu.Item>
+      </Surface>
+    </ContextMenu.Root>
   ),
 };
 
@@ -269,15 +312,15 @@ export const Checkboxes: Story = {
   parameters: { docs: { description: { story: 'Checkbox items: checked and unchecked.' } } },
   play: openOnRightClick,
   render: () => (
-    <ContextMenu>
+    <ContextMenu.Root>
       <Area />
-      <ContextMenuPopup><ContextMenuContent>
-        <ContextMenuCheckboxItem defaultChecked>
-          <ContextMenuItemTitle>Show Bookmarks Bar</ContextMenuItemTitle>
-        </ContextMenuCheckboxItem>
-        <ContextMenuCheckboxItem><ContextMenuItemTitle>Show Full URLs</ContextMenuItemTitle></ContextMenuCheckboxItem>
-      </ContextMenuContent></ContextMenuPopup>
-    </ContextMenu>
+      <Surface>
+        <CheckboxRow defaultChecked>
+          <List.ItemTitle>Show Bookmarks Bar</List.ItemTitle>
+        </CheckboxRow>
+        <CheckboxRow><List.ItemTitle>Show Full URLs</List.ItemTitle></CheckboxRow>
+      </Surface>
+    </ContextMenu.Root>
   ),
 };
 
@@ -285,20 +328,20 @@ export const RadioGroup: Story = {
   parameters: { docs: { description: { story: 'Radio items choose one value inside each group.' } } },
   play: openOnRightClick,
   render: () => (
-    <ContextMenu>
+    <ContextMenu.Root>
       <Area />
-      <ContextMenuPopup><ContextMenuContent>
-        <ContextMenuGroup>
-          <ContextMenuLabel>Theme</ContextMenuLabel>
-          <ContextMenuRadioGroup defaultValue="light">
-            <ContextMenuRadioItem value="light">
-              <ContextMenuItemTitle>Light</ContextMenuItemTitle>
-            </ContextMenuRadioItem>
-            <ContextMenuRadioItem value="dark"><ContextMenuItemTitle>Dark</ContextMenuItemTitle></ContextMenuRadioItem>
-          </ContextMenuRadioGroup>
-        </ContextMenuGroup>
-      </ContextMenuContent></ContextMenuPopup>
-    </ContextMenu>
+      <Surface>
+        <ContextMenu.Group>
+          <GroupTitle>Theme</GroupTitle>
+          <ContextMenu.RadioGroup defaultValue="light">
+            <RadioRow value="light">
+              <List.ItemTitle>Light</List.ItemTitle>
+            </RadioRow>
+            <RadioRow value="dark"><List.ItemTitle>Dark</List.ItemTitle></RadioRow>
+          </ContextMenu.RadioGroup>
+        </ContextMenu.Group>
+      </Surface>
+    </ContextMenu.Root>
   ),
 };
 
@@ -306,20 +349,20 @@ export const Submenu: Story = {
   parameters: { docs: { description: { story: 'A sub trigger opens a nested menu to its side.' } } },
   play: openOnRightClick,
   render: () => (
-    <ContextMenu>
+    <ContextMenu.Root>
       <Area />
-      <ContextMenuPopup><ContextMenuContent>
-        <ContextMenuItem>Copy<ContextMenuShortcut>⌘C</ContextMenuShortcut></ContextMenuItem>
-        <ContextMenuSub>
-          <ContextMenuSubTrigger>More Tools</ContextMenuSubTrigger>
-          <ContextMenuSubPopup><ContextMenuContent>
-            <ContextMenuItem>Save Page...</ContextMenuItem>
-            <ContextMenuSeparator />
-            <ContextMenuItem variant="destructive">Delete</ContextMenuItem>
-          </ContextMenuContent></ContextMenuSubPopup>
-        </ContextMenuSub>
-      </ContextMenuContent></ContextMenuPopup>
-    </ContextMenu>
+      <Surface>
+        <ContextMenu.Item>Copy<Shortcut>⌘C</Shortcut></ContextMenu.Item>
+        <ContextMenu.SubmenuRoot>
+          <SubmenuRow>More Tools</SubmenuRow>
+          <Surface>
+            <ContextMenu.Item>Save Page...</ContextMenu.Item>
+            <ContextMenu.Separator />
+            <ContextMenu.Item variant="destructive">Delete</ContextMenu.Item>
+          </Surface>
+        </ContextMenu.SubmenuRoot>
+      </Surface>
+    </ContextMenu.Root>
   ),
 };
 
@@ -329,15 +372,15 @@ export const Rtl: Story = {
     await openOnRightClick(context);
   },
   render: () => (
-    <ContextMenu>
+    <ContextMenu.Root>
       <Area dir="rtl">{TRIGGER_NAME}</Area>
-      <ContextMenuPopup dir="rtl"><ContextMenuContent>
-        <ContextMenuCheckboxItem defaultChecked>
-          <ContextMenuItemTitle>إظهار الإشارات المرجعية</ContextMenuItemTitle>
-        </ContextMenuCheckboxItem>
-        <ContextMenuSeparator />
-        <ContextMenuItem variant="destructive">حذف</ContextMenuItem>
-      </ContextMenuContent></ContextMenuPopup>
-    </ContextMenu>
+      <Surface dir="rtl">
+        <CheckboxRow defaultChecked>
+          <List.ItemTitle>إظهار الإشارات المرجعية</List.ItemTitle>
+        </CheckboxRow>
+        <ContextMenu.Separator />
+        <ContextMenu.Item variant="destructive">حذف</ContextMenu.Item>
+      </Surface>
+    </ContextMenu.Root>
   ),
 };

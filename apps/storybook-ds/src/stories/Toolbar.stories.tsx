@@ -1,12 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList, ComboboxPopup } from '@workspace/ds/combobox';
+import { Combobox } from '@workspace/ds/combobox';
 import { Icon } from '@workspace/ds/icon';
-import { Select, SelectContent, SelectItem, SelectPopup, SelectTrigger, SelectValue } from '@workspace/ds/select';
+import { Select } from '@workspace/ds/select';
 import { Stack } from '@workspace/ds/stack';
 import { Toolbar } from '@workspace/ds/toolbar';
 import { expect, userEvent } from 'storybook/test';
 
+import { ComboboxField, ComboboxOption, ComboboxSurface } from '../support/combobox';
 import { Captioned } from '../support/matrix';
+import { SelectOption, SelectSurface } from '../support/select';
 
 const RECORD_TYPES = [
   { label: 'A', value: 'a' },
@@ -95,18 +97,17 @@ export const WithSelect: Story = {
   parameters: { docs: { description: { story: 'A `Select` trigger joins the strip like a button and shares its edges.' } } },
   render: (args) => (
     <Toolbar.Root {...args}>
-      <Select items={RECORD_TYPES} defaultValue="a">
-        <SelectTrigger aria-label="Record type">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectPopup>
-          <SelectContent>
+      <Select.Root items={RECORD_TYPES} defaultValue="a">
+        <Select.Trigger aria-label="Record type">
+          <Select.Value />
+          <Select.Icon />
+        </Select.Trigger>
+        <SelectSurface>
             {RECORD_TYPES.map((type) => (
-              <SelectItem key={type.value} value={type.value}>{type.label}</SelectItem>
+              <SelectOption key={type.value} value={type.value}>{type.label}</SelectOption>
             ))}
-          </SelectContent>
-        </SelectPopup>
-      </Select>
+          </SelectSurface>
+      </Select.Root>
       <Toolbar.Separator />
       <Toolbar.Button shape="icon" aria-label="Filter">
         <Icon name="list-filter" />
@@ -122,17 +123,15 @@ export const WithCombobox: Story = {
   parameters: { docs: { description: { story: 'A `Combobox` input runs edge to edge in the strip, beside the buttons that act on it.' } } },
   render: (args) => (
     <Toolbar.Root {...args}>
-      <Combobox items={DOMAINS}>
-        <ComboboxInput placeholder="Search domains" aria-label="Domain" />
-        <ComboboxPopup>
-          <ComboboxContent>
-            <ComboboxEmpty>No domains found.</ComboboxEmpty>
-            <ComboboxList>
-              {(domain: string) => <ComboboxItem key={domain} value={domain}>{domain}</ComboboxItem>}
-            </ComboboxList>
-          </ComboboxContent>
-        </ComboboxPopup>
-      </Combobox>
+      <Combobox.Root items={DOMAINS}>
+        <ComboboxField placeholder="Search domains" aria-label="Domain" />
+        <ComboboxSurface>
+            <Combobox.Empty>No domains found.</Combobox.Empty>
+            <Combobox.List>
+              {(domain: string) => <ComboboxOption key={domain} value={domain}>{domain}</ComboboxOption>}
+            </Combobox.List>
+          </ComboboxSurface>
+      </Combobox.Root>
       <Toolbar.Button shape="icon" aria-label="Filter">
         <Icon name="list-filter" />
       </Toolbar.Button>
@@ -147,30 +146,27 @@ export const WithSelectAndCombobox: Story = {
   parameters: { docs: { description: { story: 'A `Select` and a `Combobox` in one strip, split by a separator.' } } },
   render: (args) => (
     <Toolbar.Root {...args}>
-      <Select items={RECORD_TYPES} defaultValue="a">
-        <SelectTrigger aria-label="Record type">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectPopup>
-          <SelectContent>
+      <Select.Root items={RECORD_TYPES} defaultValue="a">
+        <Select.Trigger aria-label="Record type">
+          <Select.Value />
+          <Select.Icon />
+        </Select.Trigger>
+        <SelectSurface>
             {RECORD_TYPES.map((type) => (
-              <SelectItem key={type.value} value={type.value}>{type.label}</SelectItem>
+              <SelectOption key={type.value} value={type.value}>{type.label}</SelectOption>
             ))}
-          </SelectContent>
-        </SelectPopup>
-      </Select>
+          </SelectSurface>
+      </Select.Root>
       <Toolbar.Separator />
-      <Combobox items={DOMAINS}>
-        <ComboboxInput placeholder="Search domains" aria-label="Domain" />
-        <ComboboxPopup>
-          <ComboboxContent>
-            <ComboboxEmpty>No domains found.</ComboboxEmpty>
-            <ComboboxList>
-              {(domain: string) => <ComboboxItem key={domain} value={domain}>{domain}</ComboboxItem>}
-            </ComboboxList>
-          </ComboboxContent>
-        </ComboboxPopup>
-      </Combobox>
+      <Combobox.Root items={DOMAINS}>
+        <ComboboxField placeholder="Search domains" aria-label="Domain" />
+        <ComboboxSurface>
+            <Combobox.Empty>No domains found.</Combobox.Empty>
+            <Combobox.List>
+              {(domain: string) => <ComboboxOption key={domain} value={domain}>{domain}</ComboboxOption>}
+            </Combobox.List>
+          </ComboboxSurface>
+      </Combobox.Root>
       <Toolbar.Button shape="icon" aria-label="Settings">
         <Icon name="settings" />
       </Toolbar.Button>

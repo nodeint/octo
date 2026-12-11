@@ -35,7 +35,7 @@ const meta = {
         component:
           'A pressable row: an optional leading icon, a title with an optional description, and an optional trailing icon. '
           + 'Use it for a short list of commands or links outside a menu; inside a menu, put `List.ItemContent` in a '
-          + '`DropdownMenuItem`. Use `Item` for a row that is a surface with media and actions.',
+          + '`DropdownMenu.Item`. Use `Item` for a row that is a surface with media and actions.',
       },
     },
   },

@@ -4,243 +4,246 @@ import { ContextMenu as ContextMenuPrimitive } from '@base-ui/react/context-menu
 import * as React from 'react';
 
 import type { MenuItemVariant } from '../../lib/menu-item';
-import { Action } from '../action';
-import { Icon } from '../icon';
-import { Kbd } from '../kbd';
+import type { Action } from '../action';
 import { List } from '../list';
-import { Separator } from '../separator';
+import { Separator as SeparatorBase } from '../separator';
 
-function ContextMenu({ ...props }: ContextMenuPrimitive.Root.Props): React.JSX.Element {
-  return <ContextMenuPrimitive.Root {...props} />;
-}
-
-function ContextMenuPortal({ ...props }: ContextMenuPrimitive.Portal.Props): React.JSX.Element {
-  return (
-    <ContextMenuPrimitive.Portal {...props} />
-  );
-}
-
-function ContextMenuTrigger({
-  style,
-  ...props
-}: ContextMenuPrimitive.Trigger.Props): React.JSX.Element {
-  return (
-    <ContextMenuPrimitive.Trigger
-      style={{ userSelect: 'none', ...style }}
-      {...props}
-    />
-  );
-}
-
-/** The surface of the items, a `List.PopupContent`. Put it inside a `ContextMenuPopup`, around the items. */
-const ContextMenuContent = List.PopupContent;
-
-type ContextMenuPopupProps = ContextMenuPrimitive.Popup.Props &
-  Pick<
-    ContextMenuPrimitive.Positioner.Props,
-    'align' | 'alignOffset' | 'side' | 'sideOffset' | 'anchor' | 'positionMethod'
-  >
-
-/** The menu surface in a portal, placed at the pointer. Compose a `ContextMenuContent` inside it. */
-function ContextMenuPopup({
-  className,
-  align = 'start',
-  alignOffset = 4,
-  side = 'right',
-  sideOffset = 0,
-  anchor,
-  positionMethod,
-  ...props
-}: ContextMenuPopupProps): React.JSX.Element {
-  return (
-    <ContextMenuPrimitive.Portal>
-      <ContextMenuPrimitive.Positioner
-        data-floating="positioner"
-        align={align}
-        alignOffset={alignOffset}
-        side={side}
-        sideOffset={sideOffset}
-        anchor={anchor}
-        positionMethod={positionMethod}
-      >
-        <ContextMenuPrimitive.Popup
-          data-floating="popup"
-          className={className}
-          {...props}
-        />
-      </ContextMenuPrimitive.Positioner>
-    </ContextMenuPrimitive.Portal>
-  );
-}
-
-function ContextMenuGroup(props: ContextMenuPrimitive.Group.Props): React.JSX.Element {
-  return <ContextMenuPrimitive.Group render={<List.Group />} {...props} />;
-}
-
-/** The title of a group, in a `List.GroupHeader`. */
-function ContextMenuLabel({ children, ...props }: ContextMenuPrimitive.GroupLabel.Props): React.JSX.Element {
-  return (
-    <ContextMenuPrimitive.GroupLabel render={<List.GroupHeader />} {...props}>
-      <List.GroupLabel>{children}</List.GroupLabel>
-    </ContextMenuPrimitive.GroupLabel>
-  );
-}
-
-type ContextMenuItemOwnProps = {
+type ItemOwnProps = {
   /** `destructive` marks an action that removes something. Default `ghost`. */
   variant?: MenuItemVariant
   size?: Action.Size
 }
 
-type ContextMenuCheckableItemOwnProps = ContextMenuItemOwnProps & {
-  /** The end of the row the check indicator sits at. Default `end`. */
-  checkIndicatorAlign?: Action.AddonAlign
+function Root(props: Root.Props): React.JSX.Element {
+  return <ContextMenuPrimitive.Root {...props} />;
 }
 
-/** A row that runs an action: a `List.ItemButton`. Compose its parts with the `ContextMenuItem*` aliases. */
-function ContextMenuItem({
-  variant = 'ghost',
-  size,
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `ContextMenu.Root.Props`
+namespace Root {
+  export type Props = ContextMenuPrimitive.Root.Props;
+}
+
+function Trigger({ style, ...props }: Trigger.Props): React.JSX.Element {
+  return <ContextMenuPrimitive.Trigger data-context-menu="trigger" style={{ userSelect: 'none', ...style }} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `ContextMenu.Trigger.Props`
+namespace Trigger {
+  export type Props = ContextMenuPrimitive.Trigger.Props;
+}
+
+function Portal(props: Portal.Props): React.JSX.Element {
+  return <ContextMenuPrimitive.Portal data-context-menu="portal" {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `ContextMenu.Portal.Props`
+namespace Portal {
+  export type Props = ContextMenuPrimitive.Portal.Props;
+}
+
+/** Places the popup at the pointer. A submenu takes the same defaults. */
+function Positioner({
+  align = 'start',
+  alignOffset = 4,
+  side = 'right',
+  sideOffset = 0,
   ...props
-}: ContextMenuPrimitive.Item.Props & ContextMenuItemOwnProps): React.JSX.Element {
+}: Positioner.Props): React.JSX.Element {
   return (
-    <ContextMenuPrimitive.Item
-      nativeButton
-      render={<List.ItemButton variant={variant} size={size} />}
+    <ContextMenuPrimitive.Positioner
+      data-context-menu="positioner"
+      data-floating="positioner"
+      align={align}
+      alignOffset={alignOffset}
+      side={side}
+      sideOffset={sideOffset}
       {...props}
     />
   );
 }
 
-function ContextMenuSub(props: ContextMenuPrimitive.SubmenuRoot.Props): React.JSX.Element {
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `ContextMenu.Positioner.Props`
+namespace Positioner {
+  export type Props = ContextMenuPrimitive.Positioner.Props;
+}
+
+function Popup(props: Popup.Props): React.JSX.Element {
+  return <ContextMenuPrimitive.Popup data-context-menu="popup" data-floating="popup" {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `ContextMenu.Popup.Props`
+namespace Popup {
+  export type Props = ContextMenuPrimitive.Popup.Props;
+}
+
+/** The surface of the items, a `List.PopupContent`. Put it inside a `ContextMenu.Popup`, around the items. */
+function Content(props: Content.Props): React.JSX.Element {
+  return <List.PopupContent data-context-menu="content" {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `ContextMenu.Content.Props`
+namespace Content {
+  export type Props = List.PopupContent.Props;
+}
+
+function Group({ render, ...props }: Group.Props): React.JSX.Element {
+  return <ContextMenuPrimitive.Group data-context-menu="group" render={render ?? <List.Group />} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `ContextMenu.Group.Props`
+namespace Group {
+  export type Props = ContextMenuPrimitive.Group.Props;
+}
+
+/** The title of a group. Compose a `List.GroupLabel` inside it. */
+function GroupLabel({ render, ...props }: GroupLabel.Props): React.JSX.Element {
+  return <ContextMenuPrimitive.GroupLabel data-context-menu="group-label" render={render ?? <List.GroupHeader />} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `ContextMenu.GroupLabel.Props`
+namespace GroupLabel {
+  export type Props = ContextMenuPrimitive.GroupLabel.Props;
+}
+
+/** A row that runs an action: a `List.ItemButton`. Compose `List` parts inside it. */
+function Item({ variant = 'ghost', size, render, ...props }: Item.Props): React.JSX.Element {
+  return (
+    <ContextMenuPrimitive.Item
+      data-context-menu="item"
+      nativeButton
+      render={render ?? <List.ItemButton variant={variant} size={size} />}
+      {...props}
+    />
+  );
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `ContextMenu.Item.Props`
+namespace Item {
+  export type Props = ContextMenuPrimitive.Item.Props & ItemOwnProps;
+}
+
+/** The row that opens a submenu. Compose its chevron inside it. */
+function SubmenuTrigger({ variant = 'ghost', size, render, ...props }: SubmenuTrigger.Props): React.JSX.Element {
+  return (
+    <ContextMenuPrimitive.SubmenuTrigger
+      data-context-menu="submenu-trigger"
+      nativeButton
+      render={render ?? <List.ItemButton variant={variant} size={size} />}
+      {...props}
+    />
+  );
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `ContextMenu.SubmenuTrigger.Props`
+namespace SubmenuTrigger {
+  export type Props = ContextMenuPrimitive.SubmenuTrigger.Props & ItemOwnProps;
+}
+
+function CheckboxItem({ variant = 'ghost', size, render, ...props }: CheckboxItem.Props): React.JSX.Element {
+  return (
+    <ContextMenuPrimitive.CheckboxItem
+      data-context-menu="checkbox-item"
+      nativeButton
+      render={render ?? <List.ItemButton variant={variant} size={size} />}
+      {...props}
+    />
+  );
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `ContextMenu.CheckboxItem.Props`
+namespace CheckboxItem {
+  export type Props = ContextMenuPrimitive.CheckboxItem.Props & ItemOwnProps;
+}
+
+function RadioItem({ variant = 'ghost', size, render, ...props }: RadioItem.Props): React.JSX.Element {
+  return (
+    <ContextMenuPrimitive.RadioItem
+      data-context-menu="radio-item"
+      nativeButton
+      render={render ?? <List.ItemButton variant={variant} size={size} />}
+      {...props}
+    />
+  );
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `ContextMenu.RadioItem.Props`
+namespace RadioItem {
+  export type Props = ContextMenuPrimitive.RadioItem.Props & ItemOwnProps;
+}
+
+function CheckboxItemIndicator(props: CheckboxItemIndicator.Props): React.JSX.Element {
+  return <ContextMenuPrimitive.CheckboxItemIndicator data-context-menu="checkbox-item-indicator" {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: `CheckboxItemIndicator.Props`
+namespace CheckboxItemIndicator {
+  export type Props = ContextMenuPrimitive.CheckboxItemIndicator.Props;
+}
+
+function RadioGroup({ render, ...props }: RadioGroup.Props): React.JSX.Element {
+  return <ContextMenuPrimitive.RadioGroup data-context-menu="radio-group" render={render ?? <List.Group />} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `ContextMenu.RadioGroup.Props`
+namespace RadioGroup {
+  export type Props = ContextMenuPrimitive.RadioGroup.Props;
+}
+
+function RadioItemIndicator(props: RadioItemIndicator.Props): React.JSX.Element {
+  return <ContextMenuPrimitive.RadioItemIndicator data-context-menu="radio-item-indicator" {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `ContextMenu.RadioItemIndicator.Props`
+namespace RadioItemIndicator {
+  export type Props = ContextMenuPrimitive.RadioItemIndicator.Props;
+}
+
+function SubmenuRoot(props: SubmenuRoot.Props): React.JSX.Element {
   return <ContextMenuPrimitive.SubmenuRoot {...props} />;
 }
 
-function ContextMenuSubTrigger({
-  children,
-  variant = 'ghost',
-  size,
-  ...props
-}: ContextMenuPrimitive.SubmenuTrigger.Props & ContextMenuItemOwnProps): React.JSX.Element {
-  return (
-    <ContextMenuPrimitive.SubmenuTrigger
-      nativeButton
-      render={<List.ItemButton variant={variant} size={size} />}
-      {...props}
-    >
-      {children}
-      <List.ItemAddon align="end"><Icon name="chevron-right" /></List.ItemAddon>
-    </ContextMenuPrimitive.SubmenuTrigger>
-  );
-}
-
-function ContextMenuSubPopup({
-  className,
-  ...props
-}: React.ComponentProps<typeof ContextMenuPopup>): React.JSX.Element {
-  return (
-    <ContextMenuPopup
-      className={className}
-      side="right"
-      {...props}
-    />
-  );
-}
-
-function ContextMenuCheckboxItem({
-  children,
-  variant = 'ghost',
-  size,
-  checkIndicatorAlign = 'end',
-  ...props
-}: ContextMenuPrimitive.CheckboxItem.Props & ContextMenuCheckableItemOwnProps): React.JSX.Element {
-  return (
-    <ContextMenuPrimitive.CheckboxItem
-      nativeButton
-      render={<List.ItemButton variant={variant} size={size} />}
-      {...props}
-    >
-      <List.ItemContent>{children}</List.ItemContent>
-      <List.ItemAddon align={checkIndicatorAlign}>
-        <ContextMenuPrimitive.CheckboxItemIndicator><Icon name="check" /></ContextMenuPrimitive.CheckboxItemIndicator>
-      </List.ItemAddon>
-    </ContextMenuPrimitive.CheckboxItem>
-  );
-}
-
-function ContextMenuRadioGroup(props: ContextMenuPrimitive.RadioGroup.Props): React.JSX.Element {
-  return <ContextMenuPrimitive.RadioGroup render={<List.Group />} {...props} />;
-}
-
-function ContextMenuRadioItem({
-  children,
-  variant = 'ghost',
-  size,
-  checkIndicatorAlign = 'end',
-  ...props
-}: ContextMenuPrimitive.RadioItem.Props & ContextMenuCheckableItemOwnProps): React.JSX.Element {
-  return (
-    <ContextMenuPrimitive.RadioItem
-      nativeButton
-      render={<List.ItemButton variant={variant} size={size} />}
-      {...props}
-    >
-      <List.ItemContent>{children}</List.ItemContent>
-      <List.ItemAddon align={checkIndicatorAlign}>
-        <ContextMenuPrimitive.RadioItemIndicator><Icon name="check" /></ContextMenuPrimitive.RadioItemIndicator>
-      </List.ItemAddon>
-    </ContextMenuPrimitive.RadioItem>
-  );
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `ContextMenu.SubmenuRoot.Props`
+namespace SubmenuRoot {
+  export type Props = ContextMenuPrimitive.SubmenuRoot.Props;
 }
 
 /** A line between rows. It bleeds to the menu edges. */
-function ContextMenuSeparator(props: ContextMenuPrimitive.Separator.Props): React.JSX.Element {
-  return <ContextMenuPrimitive.Separator render={<Separator />} {...props} />;
+function Separator({ render, ...props }: Separator.Props): React.JSX.Element {
+  return <ContextMenuPrimitive.Separator data-context-menu="separator" render={render ?? <SeparatorBase />} {...props} />;
 }
 
-/** A key hint at the end of a row. */
-function ContextMenuShortcut({ children, ...props }: Action.Addon.Props): React.JSX.Element {
-  return (
-    <List.ItemAddon align="end" {...props}>
-      <Kbd.Root>{children}</Kbd.Root>
-    </List.ItemAddon>
-  );
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `ContextMenu.Separator.Props`
+namespace Separator {
+  export type Props = ContextMenuPrimitive.Separator.Props;
 }
 
-/** Aliases of the `List` parts (addon, icon, content, title, description) to compose a rich item. */
-const ContextMenuItemAddon = List.ItemAddon;
-const ContextMenuItemContent = List.ItemContent;
-const ContextMenuItemTitle = List.ItemTitle;
-const ContextMenuItemDescription = List.ItemDescription;
-/** Temporary wrapper: `List.Icon` is flat, so the item addon is added here (removed in P8). */
-function ContextMenuItemIcon(props: Icon.Props): React.JSX.Element {
-  return (
-    <List.ItemAddon align="start">
-      <Icon {...props} />
-    </List.ItemAddon>
-  );
+/** The end of a row that holds a key hint. Compose a `Kbd` inside it. */
+function Shortcut(props: Shortcut.Props): React.JSX.Element {
+  return <List.ItemAddon align="end" data-context-menu="shortcut" {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `ContextMenu.Shortcut.Props`
+namespace Shortcut {
+  export type Props = List.ItemAddon.Props;
 }
 
 export {
-  ContextMenu,
-  ContextMenuCheckboxItem,
-  ContextMenuContent,
-  ContextMenuGroup,
-  ContextMenuItem,
-  ContextMenuItemAddon,
-  ContextMenuItemContent,
-  ContextMenuItemDescription,
-  ContextMenuItemIcon,
-  ContextMenuItemTitle,
-  ContextMenuLabel,
-  ContextMenuPopup,
-  ContextMenuPortal,
-  ContextMenuRadioGroup,
-  ContextMenuRadioItem,
-  ContextMenuSeparator,
-  ContextMenuShortcut,
-  ContextMenuSub,
-  ContextMenuSubPopup,
-  ContextMenuSubTrigger,
-  ContextMenuTrigger,
+  CheckboxItem,
+  CheckboxItemIndicator,
+  Content,
+  Group,
+  GroupLabel,
+  Item,
+  Popup,
+  Portal,
+  Positioner,
+  RadioGroup,
+  RadioItem,
+  RadioItemIndicator,
+  Root,
+  Separator,
+  Shortcut,
+  SubmenuRoot,
+  SubmenuTrigger,
+  Trigger,
 };

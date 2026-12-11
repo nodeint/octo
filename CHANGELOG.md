@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- Export `Select`, `Combobox`, `DropdownMenu` and `ContextMenu` as namespaces (breaking): parts take the old suffix and
+  Base UI names (`SelectLabel` is `Select.GroupLabel`, `DropdownMenuSubTrigger` is `SubmenuTrigger`);
+  `useComboboxAnchor` is `Combobox.useAnchor`. Popups no longer add the portal or positioner: assemble `Portal`,
+  `Positioner` (takes the positioning props) and `Popup`; `SubPopup` is removed. Items, group labels, triggers, chips and
+  `Select.Content` no longer add content, indicators, glyphs or scroll arrows: assemble them with `List` parts and your
+  `Icon`s (`checkIndicatorAlign` becomes the `List.ItemAddon` `align`). `ComboboxInput` and `ComboboxSearch` are
+  `Combobox.InputGroup`, `Input`, `InputTrigger` and `Clear`. `Combobox.ItemText` no longer highlights: compose
+  `TextHighlight` with `Combobox.useQuery`. The menu `ItemAddon`, `ItemContent`, `ItemTitle`, `ItemDescription` and
+  `ItemIcon` aliases are removed: use `List` parts. `ContextMenu.Shortcut` takes your `Kbd`. Their styles load with the
+  component. A `render` on `Combobox.Trigger` or `DropdownMenu.Trigger` replaces the painted action.
 - Export `Dialog`, `AlertDialog`, `Drawer`, `Popover` and `Tooltip` as namespaces (breaking): parts take the old suffix
   and Base UI names (`DialogContent` is `Dialog.Popup`, `DialogOverlay` and `DrawerOverlay` are `Backdrop`,
   `AlertDialogContent` is `AlertDialog.Popup`, `AlertDialogOverlay` is `AlertDialog.Backdrop`, `DrawerContentPopup` is
@@ -136,8 +146,8 @@
   and `/button-group`. All remain exported from `@workspace/ui`. Except `Toolbar`'s, their styles load from
   `@workspace/ds/styles.css`. The tooltip arrow now juts out by `--tooltip-arrow-reach` (replaces
   `--tooltip-arrow-inset`) on every side and layout, and keeps clear of the content's rounded corners.
-- Add `width` (`FieldWidth`: `hug` or a box size step) to `Input`, `Textarea`, `InputGroup`, `ComboboxInput` and
-  `ComboboxChips`, and widen `SelectTrigger` `width` to the same set. A horizontal `Field` gives the label the rest of
+- Add `width` (`FieldWidth`: `hug` or a box size step) to `Input`, `Textarea`, `InputGroup`, `Combobox.InputGroup` and
+  `Combobox.Chips`, and widen `Select.Trigger` `width` to the same set. A horizontal `Field` gives the label the rest of
   the row beside a sized control.
 - Stop `--box-elevation` inheriting, so a `Box`, `Stack` or `Grid` inside a shadowed `Box` no longer paints its
   ancestor's shadow.
@@ -189,10 +199,6 @@
   design system; all are still exported from `@workspace/ui`. Its stylesheet loads with the component, so `ui` no longer
   imports it. The story moves to `storybook-ds` as `Components/Table`; the `Actions` story's dropdown menu becomes
   buttons because `ds` has no menu.
-- Add `ComboboxItemText`, which marks the part of an item's label that matches the search input with
-  `TextHighlight.Root` and `TextHighlight.Mark`. `Combobox` is now a thin wrapper of the Base UI root that tracks the
-  input value, controlled or not, to feed it. Highlighting is opt in: an item that does not use `ComboboxItemText`
-  renders as before.
 - Move `HighlightedText` into the design system and rename it `TextHighlight`; it is exported from `@workspace/ui` under
   the new name only. Its stylesheet loads with the component, so `ui` no longer imports it. The class names become
   `text-highlight` and `text-highlight-mark`, and the `data-slot` values follow. The story moves to `storybook-ds` as
@@ -200,20 +206,14 @@
 - Move the focus and invalid ring of a group into the `group` recipe and remove the `state-ring-group` class. The recipe
   sets `--group-focus-*` and `--group-invalid-*` tokens that `InputGroup` reads on its own border, shadow and outline,
   so the ring no longer depends on layer order. A `ghost` `InputGroup` draws no focus ring.
-- Add `ComboboxSearch`, the search box for a `ComboboxContent` popup, and a `variant` prop on `ComboboxInput`.
-  `ComboboxChips` is now an `InputGroup`, so it shares its ring and size tokens.
-- Move `Combobox` (with `ComboboxInput`, `ComboboxChips`, `ComboboxContent`, `ComboboxItem` and the rest) into the
-  design system; all are still exported from `@workspace/ui`. Its stylesheet is imported by `@workspace/ds/styles.css`,
-  so `ui` no longer imports it. The story moves to `storybook-ds` as `Components/Combobox`.
+- Move `Combobox` and `Select` (with their parts) into the design system; both are exported from `@workspace/ds`,
+  and their stories move to `storybook-ds`. `Combobox.Chips` is an `InputGroup`, so it shares its ring and size tokens.
 - Move `Textarea` into the design system; it is still exported from `@workspace/ui`. Its stylesheet is imported by
   `@workspace/ds/styles.css`, so `ui` no longer imports it. The `textarea` class is kept. The story moves to
   `storybook-ds`.
 - Move `InputGroup` and the group paint helpers into the design system; it is still exported from `@workspace/ui`.
   `InputGroup.Button` is built on `Action`, so its `variant` takes `Action` presets (`plain` replaces `ghost`, `subtle`
   replaces `muted`) and it ignores `Button`-only props.
-- Move `Select` (with `SelectTrigger`, `SelectContent`, `SelectItem` and the rest) into the design system; all are still
-  exported from `@workspace/ui`. Its stylesheet is imported by `@workspace/ds/styles.css`, so `ui` no longer imports it.
-  The chevrons and check mark are inline SVGs, so `ds` does not depend on `Icon`. The story moves to `storybook-ds`.
 - `field-control` now owns the shape of every field-like control: single-line height, inline padding, gap and radius,
   the file input skin and the layout of a button-based field (the select trigger). `Input.css` and the `select-trigger`
   class are removed; `SelectTrigger` sets `data-field-width` (`hug` or `full`) instead of `data-width`. Textarea and

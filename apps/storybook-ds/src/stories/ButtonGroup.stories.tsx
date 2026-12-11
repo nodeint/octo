@@ -1,18 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '@workspace/ds/button';
 import { ButtonGroup } from '@workspace/ds/button-group';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuPopup,
-  DropdownMenuTrigger,
-} from '@workspace/ds/dropdown-menu';
+import { DropdownMenu } from '@workspace/ds/dropdown-menu';
 import { Icon } from '@workspace/ds/icon';
 import { Stack } from '@workspace/ds/stack';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 import { Captioned, Matrix } from '../support/matrix';
+import { DropdownMenuSurface } from '../support/menu';
 import { browserPointer } from '../support/pointer';
 
 const ORIENTATIONS = ['horizontal', 'vertical'] as const satisfies readonly ButtonGroup.Orientation[];
@@ -302,17 +297,15 @@ export const SplitAction: Story = {
     <ButtonGroup.Root aria-label="Publish options" variant="primary">
       <Button>Publish now</Button>
       <ButtonGroup.Separator bleed />
-      <DropdownMenu>
-        <DropdownMenuTrigger aria-label="More publish options" shape="icon">
+      <DropdownMenu.Root>
+        <DropdownMenu.Trigger aria-label="More publish options" shape="icon">
           <Icon name="chevron-down" />
-        </DropdownMenuTrigger>
-        <DropdownMenuPopup align="end">
-          <DropdownMenuContent>
-            <DropdownMenuItem>Schedule publication</DropdownMenuItem>
-            <DropdownMenuItem>Save as draft</DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenuPopup>
-      </DropdownMenu>
+        </DropdownMenu.Trigger>
+        <DropdownMenuSurface align="end">
+            <DropdownMenu.Item>Schedule publication</DropdownMenu.Item>
+            <DropdownMenu.Item>Save as draft</DropdownMenu.Item>
+          </DropdownMenuSurface>
+      </DropdownMenu.Root>
     </ButtonGroup.Root>
   ),
   play: async ({ canvas, canvasElement }) => {

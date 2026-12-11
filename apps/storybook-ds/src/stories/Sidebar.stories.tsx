@@ -2,15 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Media } from '@workspace/ds';
 import { Badge } from '@workspace/ds/badge';
 import { Collapsible } from '@workspace/ds/collapsible';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuItemIcon,
-  DropdownMenuPopup,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '@workspace/ds/dropdown-menu';
+import { DropdownMenu } from '@workspace/ds/dropdown-menu';
 import { Flex } from '@workspace/ds/flex';
 import { Icon } from '@workspace/ds/icon';
 import {
@@ -38,6 +30,7 @@ import { Text } from '@workspace/ds/text';
 import { expect, userEvent, within } from 'storybook/test';
 
 import { openDialog } from '../support/dialog';
+import { DropdownMenuSurface, MenuItemIcon } from '../support/menu';
 import { browserPointer } from '../support/pointer';
 import { AdminSidebar } from '../support/sidebar-demo';
 
@@ -179,17 +172,17 @@ export const RowActions: Story = {
                   <SidebarButton>
                     <SidebarButtonTrigger>Planning the launch</SidebarButtonTrigger>
                     <SidebarButtonAddon>
-                      <DropdownMenu>
-                        <DropdownMenuTrigger variant="ghost" size="sm" shape="icon" aria-label="More">
+                      <DropdownMenu.Root>
+                        <DropdownMenu.Trigger variant="ghost" size="sm" shape="icon" aria-label="More">
                           <Icon name="more-horizontal" />
-                        </DropdownMenuTrigger>
-                        <DropdownMenuPopup><DropdownMenuContent>
-                          <DropdownMenuItem><DropdownMenuItemIcon name="pencil" />Rename</DropdownMenuItem>
-                          <DropdownMenuItem><DropdownMenuItemIcon name="file-archive" />Archive</DropdownMenuItem>
-                          <DropdownMenuSeparator />
-                          <DropdownMenuItem variant="destructive"><DropdownMenuItemIcon name="trash" />Delete</DropdownMenuItem>
-                        </DropdownMenuContent></DropdownMenuPopup>
-                      </DropdownMenu>
+                        </DropdownMenu.Trigger>
+                        <DropdownMenuSurface>
+                          <DropdownMenu.Item><MenuItemIcon name="pencil" />Rename</DropdownMenu.Item>
+                          <DropdownMenu.Item><MenuItemIcon name="file-archive" />Archive</DropdownMenu.Item>
+                          <DropdownMenu.Separator />
+                          <DropdownMenu.Item variant="destructive"><MenuItemIcon name="trash" />Delete</DropdownMenu.Item>
+                        </DropdownMenuSurface>
+                      </DropdownMenu.Root>
                     </SidebarButtonAddon>
                   </SidebarButton>
                 </SidebarMenuItem>
@@ -255,22 +248,20 @@ export const Buttons: Story = {
             </SidebarButton>
           </SidebarContent>
           <SidebarFooter bordered>
-            <DropdownMenu>
-              <DropdownMenuTrigger render={(
+            <DropdownMenu.Root>
+              <DropdownMenu.Trigger render={(
                 <SidebarButton>
                   <SidebarMenuIcon name="settings2" />
                   <SidebarButtonTrigger>Settings</SidebarButtonTrigger>
                 </SidebarButton>
               )} />
-              <DropdownMenuPopup side='top'>
-                <DropdownMenuContent width="anchor">
-                  <DropdownMenuItem><DropdownMenuItemIcon name="user" />Profile</DropdownMenuItem>
-                  <DropdownMenuItem><DropdownMenuItemIcon name="settings" />Preferences</DropdownMenuItem>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem variant="destructive"><DropdownMenuItemIcon name="log-out" />Log out</DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenuPopup>
-            </DropdownMenu>
+              <DropdownMenuSurface side='top' width="anchor">
+                  <DropdownMenu.Item><MenuItemIcon name="user" />Profile</DropdownMenu.Item>
+                  <DropdownMenu.Item><MenuItemIcon name="settings" />Preferences</DropdownMenu.Item>
+                  <DropdownMenu.Separator />
+                  <DropdownMenu.Item variant="destructive"><MenuItemIcon name="log-out" />Log out</DropdownMenu.Item>
+                </DropdownMenuSurface>
+            </DropdownMenu.Root>
           </SidebarFooter>
           <SidebarRail />
         </Sidebar>

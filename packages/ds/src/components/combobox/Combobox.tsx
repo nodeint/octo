@@ -3,393 +3,403 @@
 import { Combobox as ComboboxPrimitive } from '@base-ui/react/combobox';
 import * as React from 'react';
 
-import { type ApprovedActionPaint, withDefaultVariant } from '../../lib/action';
+import type { ActionPaint, ApprovedActionPaint } from '../../lib/action';
 import type { FieldWidth } from '../../lib/field-width';
-import { cn } from '../../lib/utils';
 import { Action } from '../action';
 import { Button } from '../button';
-import { Icon } from '../icon';
-import { Input } from '../input';
-import { InputGroup } from '../input-group';
-import { List } from '../list';
-import { Separator } from '../separator';
-import { TextHighlight } from '../text-highlight';
+import { Icon as IconBase } from '../icon';
+import { Input as InputBase } from '../input';
+import { InputGroup as InputGroupParts } from '../input-group';
+import { List as ListParts } from '../list';
+import { Separator as SeparatorBase } from '../separator';
 
-/** The text in the search input, shared with `ComboboxItemText` so it can mark the matching part. */
-const ComboboxQueryContext = React.createContext('');
+/** The text in the search input, read with `useQuery`. */
+const QueryContext = React.createContext('');
 
-/**
- * The root of a combobox. It tracks the input value, controlled or not, so `ComboboxItemText` can highlight it.
- */
-function Combobox<Value, Multiple extends boolean | undefined = false, Item = Value>({
+/** Ref for the chips row, passed to `Chips` and to `Positioner`'s `anchor` so the popup opens under the row. */
+function useAnchor(): React.RefObject<HTMLDivElement | null> {
+  return React.useRef<HTMLDivElement | null>(null);
+}
+
+/** The text in the search input of the nearest `Root`. */
+function useQuery(): string {
+  return React.use(QueryContext);
+}
+
+/** The root of a combobox. It tracks the input value, controlled or not, so `Combobox.useQuery` can read it. */
+function Root<Value, Multiple extends boolean | undefined = false, Item = Value>({
   inputValue,
   defaultInputValue,
   onInputValueChange,
   ...props
-}: ComboboxPrimitive.Root.Props<Value, Multiple, Item>): React.JSX.Element {
+}: Root.Props<Value, Multiple, Item>): React.JSX.Element {
   const [typed, setTyped] = React.useState(String(defaultInputValue ?? ''));
   const query = inputValue === undefined ? typed : String(inputValue);
 
   return (
-    <ComboboxQueryContext value={query}>
+    <QueryContext value={query}>
       <ComboboxPrimitive.Root
         inputValue={inputValue}
         defaultInputValue={defaultInputValue}
         onInputValueChange={(value, details) => {
-          setTyped(value);
           onInputValueChange?.(value, details);
+          if (!details.isCanceled) {
+            setTyped(value);
+          }
         }}
         {...props}
       />
-    </ComboboxQueryContext>
+    </QueryContext>
   );
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Combobox.Root.Props`
+namespace Root {
+  export type Props<Value, Multiple extends boolean | undefined = false, Item = Value> = ComboboxPrimitive.Root.Props<
+    Value,
+    Multiple,
+    Item
+  >;
+}
+
+function Value(props: Value.Props): React.JSX.Element {
+  return <ComboboxPrimitive.Value {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Combobox.Value.Props`
+namespace Value {
+  export type Props = ComboboxPrimitive.Value.Props;
 }
 
 /**
- * Ref for the chips row, passed to `ComboboxChips` and to `ComboboxContent`'s `anchor`
- * so the popup opens under the row.
+ * A bordered field that opens the popup. `render` replaces the field, and then `size`, `shape` and the paint props do
+ * not apply. For the button inside an input group use `Combobox.InputTrigger`.
  */
-function useComboboxAnchor(): React.RefObject<HTMLDivElement | null> {
-  return React.useRef<HTMLDivElement | null>(null);
-}
-
-function ComboboxValue({ ...props }: ComboboxPrimitive.Value.Props): React.JSX.Element {
-  return <ComboboxPrimitive.Value data-combobox="value" {...props} />;
-}
-
-function ComboboxTrigger({
-  className,
-  style,
+function Trigger({
   size = 'md',
   shape = 'default',
-  children,
+  variant = 'outline',
+  tone,
+  emphasis,
   render,
   ...props
-}: ComboboxPrimitive.Trigger.Props
-  & ApprovedActionPaint
-  & { size?: Button.Size, shape?: Button.Shape }): React.JSX.Element {
+}: Trigger.Props): React.JSX.Element {
+  const paint: ActionPaint = tone === undefined ? { variant } : { tone, emphasis };
+
   return (
-    <Action.Root<'button'>
+    <ComboboxPrimitive.Trigger
       data-combobox="trigger"
-      size={size}
-      shape={shape}
-      render={<ComboboxPrimitive.Trigger className={cn('button', className)} style={style} render={render} />}
-      {...withDefaultVariant(props, 'outline')}
-    >
-      {children}
-      <Icon name="chevron-down" size="sm" data-combobox="icon-muted" />
-    </Action.Root>
-  );
-}
-
-function ComboboxClear({ className, ...props }: ComboboxPrimitive.Clear.Props) {
-  return (
-    <ComboboxPrimitive.Clear
-      data-combobox="clear"
-      render={<InputGroup.Button variant="muted" size="xs" shape="icon" />}
-      className={cn(className)}
+      render={render ?? <Action.Root<'button'> render={<button />} size={size} shape={shape} {...paint} />}
       {...props}
-    >
-      <Icon name="x" data-combobox="icon" />
-    </ComboboxPrimitive.Clear>
+      // The painted button needs its own default; Base UI keeps the one it adds to a custom `render`.
+      {...(render === undefined && { type: props.type ?? 'button' })}
+    />
   );
 }
 
-function ComboboxInput({
-  className,
-  children,
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Combobox.Trigger.Props`
+namespace Trigger {
+  export type Props = ComboboxPrimitive.Trigger.Props
+    & ApprovedActionPaint
+    & { size?: Button.Size, shape?: Button.Shape };
+}
+
+/** A muted glyph that lets presses through, a small chevron unless `render` replaces it. */
+function Icon({ render, ...props }: Icon.Props): React.JSX.Element {
+  return <ComboboxPrimitive.Icon data-combobox="icon" render={render ?? <IconBase name="chevron-down" size="sm" />} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Combobox.Icon.Props`
+namespace Icon {
+  export type Props = ComboboxPrimitive.Icon.Props;
+}
+
+/** The box of the input and its addons. The popup lines up with it. */
+function InputGroup({
   disabled = false,
-  showTrigger = true,
-  showClear = false,
   variant = 'field',
   width,
+  render,
+  onMouseDown,
   ...props
-}: ComboboxPrimitive.Input.Props & {
-  showTrigger?: boolean
-  showClear?: boolean
-  /**
-   * The paint of the input group. `field` (default) paints like an `Input`;
-   * `ghost` has no border, fill or focus ring.
-   */
-  variant?: InputGroup.Variant
-  /** `hug` fits the content; a step of the box size scale fixes the width. Omitted, the input fills its parent. */
-  width?: FieldWidth
-}): React.JSX.Element {
+}: InputGroup.Props): React.JSX.Element {
   return (
     <ComboboxPrimitive.InputGroup
-      render={<InputGroup.Root variant={variant} width={width} />}
-      className={className}
+      data-combobox="input-group"
+      render={render ?? <InputGroupParts.Root variant={variant} width={width} />}
       // Base UI only reads `disabled` from the root, so a field disabled here would still open on a press in the group.
       onMouseDown={(event) => {
         if (disabled) {
           event.preventBaseUIHandler();
         }
+        onMouseDown?.(event);
       }}
-    >
-      <ComboboxPrimitive.Input
-        render={<Input disabled={disabled} />}
-        {...props}
-      />
-      <InputGroup.Addon align="inline-end">
-        {showTrigger ? (
-          <InputGroup.Button
-            size="xs" 
-            shape="icon"
-            variant="ghost"
-            // ComboboxTrigger is a bordered field; inside the input the trigger is the group's icon button.
-            render={<ComboboxPrimitive.Trigger />}
-            data-combobox="input-trigger"
-            data-combobox-pressed-reset=""
-            disabled={disabled}
-          >
-            <Icon name="chevron-down" size="sm" data-combobox="icon-muted" />
-          </InputGroup.Button>
-        ) : null}
-        {showClear ? <ComboboxClear disabled={disabled} /> : null}
-      </InputGroup.Addon>
-      {children}
-    </ComboboxPrimitive.InputGroup>
-  );
-}
-
-/**
- * The search box at the top of a `ComboboxContent` popup, with a leading search icon. It is a ghost `ComboboxInput`
- * with no trigger, so the popup is the list and this is its filter.
- */
-function ComboboxSearch({
-  className,
-  children,
-  ...props
-}: Omit<React.ComponentProps<typeof ComboboxInput>, 'variant' | 'showTrigger'>): React.JSX.Element {
-  return (
-    <ComboboxInput
-      data-combobox="search"
-      variant="ghost"
-      showTrigger={false}
-      className={className}
       {...props}
-    >
-      <InputGroup.Addon align="inline-start">
-        <Icon name="search" data-combobox="icon-muted" />
-      </InputGroup.Addon>
-      {children}
-    </ComboboxInput>
+    />
   );
 }
 
-function ComboboxChips({
-  className,
-  width,
-  ...props
-}: React.ComponentPropsWithRef<typeof ComboboxPrimitive.Chips> &
-  ComboboxPrimitive.Chips.Props & {
-    /** `hug` fits the content; a step of the box size scale fixes the width. Omitted, the chips fill their parent. */
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Combobox.InputGroup.Props`
+namespace InputGroup {
+  export type Props = ComboboxPrimitive.InputGroup.Props & {
+    /** Keeps a press on the group from opening the popup. Also disable the `Input` and the buttons in it. */
+    disabled?: boolean
+    /**
+     * The paint of the input group. `field` (default) paints like an `Input`;
+     * `ghost` has no border, fill or focus ring.
+     */
+    variant?: InputGroupParts.Variant
+    /** `hug` fits the content; a step of the box size scale fixes the width. Omitted, the input fills its parent. */
     width?: FieldWidth
-  }): React.JSX.Element {
+  };
+}
+
+function Input({ render, ...props }: Input.Props): React.JSX.Element {
+  return <ComboboxPrimitive.Input data-combobox="input" render={render ?? <InputBase />} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Combobox.Input.Props`
+namespace Input {
+  export type Props = ComboboxPrimitive.Input.Props;
+}
+
+/** The icon button inside an `InputGroup` that opens the popup. A `Combobox.Clear` beside it hides it. */
+function InputTrigger({ render, ...props }: InputTrigger.Props): React.JSX.Element {
+  return (
+    <ComboboxPrimitive.Trigger
+      data-combobox="input-trigger"
+      data-combobox-pressed-reset=""
+      render={render ?? <InputGroupParts.Button size="xs" shape="icon" variant="ghost" />}
+      {...props}
+    />
+  );
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Combobox.InputTrigger.Props`
+namespace InputTrigger {
+  export type Props = ComboboxPrimitive.Trigger.Props;
+}
+
+function Clear({ render, ...props }: Clear.Props): React.JSX.Element {
+  return <ComboboxPrimitive.Clear data-combobox="clear" render={render ?? <InputGroupParts.Button variant="muted" size="xs" shape="icon" />} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Combobox.Clear.Props`
+namespace Clear {
+  export type Props = ComboboxPrimitive.Clear.Props;
+}
+
+function Chips({ width, render, ...props }: Chips.Props): React.JSX.Element {
   return (
     <ComboboxPrimitive.Chips
       data-combobox="chips"
-      render={<InputGroup.Root variant="field" width={width} />}
-      className={className}
+      render={render ?? <InputGroupParts.Root variant="field" width={width} />}
       {...props}
     />
   );
 }
 
-function ComboboxChip({
-  className,
-  children,
-  showRemove = true,
-  ...props
-}: ComboboxPrimitive.Chip.Props & {
-  showRemove?: boolean
-}): React.JSX.Element {
-  return (
-    <ComboboxPrimitive.Chip
-      data-combobox="chip"
-      className={className}
-      {...props}
-    >
-      {children}
-      {showRemove ? (
-        <ComboboxPrimitive.ChipRemove
-          render={<Button variant="muted" size="xs" shape="icon" />}
-          data-combobox="chip-remove"
-        >
-          <Icon name="x" data-combobox="icon" />
-        </ComboboxPrimitive.ChipRemove>
-      ) : null}
-    </ComboboxPrimitive.Chip>
-  );
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Combobox.Chips.Props`
+namespace Chips {
+  export type Props = ComboboxPrimitive.Chips.Props & React.RefAttributes<HTMLDivElement> & {
+    /** `hug` fits the content; a step of the box size scale fixes the width. Omitted, the chips fill their parent. */
+    width?: FieldWidth
+  };
 }
 
-function ComboboxChipsInput({
-  className,
-  ...props
-}: ComboboxPrimitive.Input.Props): React.JSX.Element {
-  return (
-    <ComboboxPrimitive.Input
-      data-combobox="chips-input"
-      className={className}
-      {...props}
-    />
-  );
+function Chip(props: Chip.Props): React.JSX.Element {
+  return <ComboboxPrimitive.Chip data-combobox="chip" {...props} />;
 }
 
-type ComboboxPopupProps = ComboboxPrimitive.Popup.Props &
-  Pick<
-    ComboboxPrimitive.Positioner.Props,
-    'side' | 'align' | 'sideOffset' | 'alignOffset' | 'anchor'
-  >
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Combobox.Chip.Props`
+namespace Chip {
+  export type Props = ComboboxPrimitive.Chip.Props;
+}
 
-/** The combobox surface in a portal, placed against the input. Compose a `ComboboxContent` inside it. */
-function ComboboxPopup({
-  className,
+function ChipRemove({ render, ...props }: ChipRemove.Props): React.JSX.Element {
+  return <ComboboxPrimitive.ChipRemove data-combobox="chip-remove" render={render ?? <Button variant="muted" size="xs" shape="icon" />} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Combobox.ChipRemove.Props`
+namespace ChipRemove {
+  export type Props = ComboboxPrimitive.ChipRemove.Props;
+}
+
+/** A bare input in the `Chips` row, which paints the field for it. */
+function ChipsInput(props: ChipsInput.Props): React.JSX.Element {
+  return <ComboboxPrimitive.Input data-combobox="chips-input" {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Combobox.ChipsInput.Props`
+namespace ChipsInput {
+  export type Props = ComboboxPrimitive.Input.Props;
+}
+
+function Portal(props: Portal.Props): React.JSX.Element {
+  return <ComboboxPrimitive.Portal data-combobox="portal" {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Combobox.Portal.Props`
+namespace Portal {
+  export type Props = ComboboxPrimitive.Portal.Props;
+}
+
+function Positioner({
   side = 'bottom',
   sideOffset = 4,
   align = 'start',
   alignOffset = 0,
   anchor,
   ...props
-}: ComboboxPopupProps): React.JSX.Element {
+}: Positioner.Props): React.JSX.Element {
   return (
-    <ComboboxPrimitive.Portal>
-      <ComboboxPrimitive.Positioner
-        side={side}
-        sideOffset={sideOffset}
-        align={align}
-        alignOffset={alignOffset}
-        anchor={anchor}
-        data-floating="positioner"
-      >
-        <ComboboxPrimitive.Popup
-          data-combobox="popup"
-          data-field-size="md"
-          data-chips={!!anchor}
-          data-floating="popup"
-          className={className}
-          {...props}
-        />
-      </ComboboxPrimitive.Positioner>
-    </ComboboxPrimitive.Portal>
-  );
-}
-
-type ComboboxContentProps = List.PopupContent.Props
-
-/** The search, list and empty state, a `List.PopupContent`. Put it inside a `ComboboxPopup`. */
-function ComboboxContent({ className, width = 'anchor', ...props }: ComboboxContentProps): React.JSX.Element {
-  return (
-    <List.PopupContent
-      data-combobox="content"
-      width={width}
-      overflowY="hidden"
-      className={className}
+    <ComboboxPrimitive.Positioner
+      side={side}
+      sideOffset={sideOffset}
+      align={align}
+      alignOffset={alignOffset}
+      anchor={anchor}
+      data-chips={!!anchor}
+      data-combobox="positioner"
+      data-floating="positioner"
       {...props}
     />
   );
 }
 
-function ComboboxList(props: ComboboxPrimitive.List.Props): React.JSX.Element {
-  return (
-    <ComboboxPrimitive.List
-      data-combobox="list"
-      render={<List.Root gap="xs"  />}
-      {...props}
-    />
-  );
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Combobox.Positioner.Props`
+namespace Positioner {
+  export type Props = ComboboxPrimitive.Positioner.Props;
 }
 
-function ComboboxItem({ children, ...props }: ComboboxPrimitive.Item.Props): React.JSX.Element {
-  return (
-    <ComboboxPrimitive.Item data-combobox="item" render={<List.Item />} {...props}>
-      <List.ItemContent>{children}</List.ItemContent>
-      <List.ItemAddon align="end" data-combobox="item-indicator">
-        <ComboboxPrimitive.ItemIndicator render={<Icon name="check" />} />
-      </List.ItemAddon>
-    </ComboboxPrimitive.Item>
-  );
+function Popup(props: Popup.Props): React.JSX.Element {
+  return <ComboboxPrimitive.Popup data-combobox="popup" data-field-size="md" data-floating="popup" {...props} />;
 }
 
-/**
- * The label of a `ComboboxItem`, with the part that matches the search input marked.
- * A child that is not a string renders as is.
- */
-function ComboboxItemText({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<'span'>): React.JSX.Element {
-  const query = React.use(ComboboxQueryContext);
-
-  return (
-    <span data-combobox="item-text" className={className} {...props}>
-      {typeof children === 'string'
-        ? (
-          <TextHighlight.Root>
-            {TextHighlight.split(children, query).map((segment, index) => (
-              segment.highlighted
-                ? <TextHighlight.Mark key={index}>{segment.text}</TextHighlight.Mark>
-                : <React.Fragment key={index}>{segment.text}</React.Fragment>
-            ))}
-          </TextHighlight.Root>
-        )
-        : children}
-    </span>
-  );
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Combobox.Popup.Props`
+namespace Popup {
+  export type Props = ComboboxPrimitive.Popup.Props;
 }
 
-function ComboboxGroup(props: ComboboxPrimitive.Group.Props): React.JSX.Element {
-  return <ComboboxPrimitive.Group data-combobox="group" render={<List.Group />} {...props} />;
+/** The search, list and empty state, a `List.PopupContent`. Put it inside a `Combobox.Popup`. */
+function Content({ width = 'anchor', ...props }: Content.Props): React.JSX.Element {
+  return <ListParts.PopupContent data-combobox="content" width={width} overflowY="hidden" {...props} />;
 }
 
-/** The title of a group, in a `List.GroupHeader`. */
-function ComboboxLabel({ children, ...props }: ComboboxPrimitive.GroupLabel.Props): React.JSX.Element {
-  return (
-    <ComboboxPrimitive.GroupLabel data-combobox="label" render={<List.GroupHeader />} {...props}>
-      <List.GroupLabel>{children}</List.GroupLabel>
-    </ComboboxPrimitive.GroupLabel>
-  );
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Combobox.Content.Props`
+namespace Content {
+  export type Props = ListParts.PopupContent.Props;
 }
 
-function ComboboxCollection({ ...props }: ComboboxPrimitive.Collection.Props): React.JSX.Element {
-  return (
-    <ComboboxPrimitive.Collection data-combobox="collection" {...props} />
-  );
+function List({ render, ...props }: List.Props): React.JSX.Element {
+  return <ComboboxPrimitive.List data-combobox="list" render={render ?? <ListParts.Root gap="xs" />} {...props} />;
 }
 
-function ComboboxEmpty({ className, ...props }: ComboboxPrimitive.Empty.Props): React.JSX.Element {
-  return (
-    <ComboboxPrimitive.Empty
-      data-combobox="empty"
-      className={className}
-      {...props}
-    />
-  );
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Combobox.List.Props`
+namespace List {
+  export type Props = ComboboxPrimitive.List.Props;
 }
 
-function ComboboxSeparator(props: ComboboxPrimitive.Separator.Props): React.JSX.Element {
-  return <ComboboxPrimitive.Separator data-combobox="separator" render={<Separator />} {...props} />;
+function Item({ render, ...props }: Item.Props): React.JSX.Element {
+  return <ComboboxPrimitive.Item data-combobox="item" render={render ?? <ListParts.Item />} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Combobox.Item.Props`
+namespace Item {
+  export type Props = ComboboxPrimitive.Item.Props;
+}
+
+/** The label of an item. To mark the matching text, compose `TextHighlight` inside it with `Combobox.useQuery`. */
+function ItemText(props: ItemText.Props): React.JSX.Element {
+  return <span data-combobox="item-text" {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Combobox.ItemText.Props`
+namespace ItemText {
+  export type Props = React.ComponentProps<'span'>;
+}
+
+function ItemIndicator({ render, ...props }: ItemIndicator.Props): React.JSX.Element {
+  return <ComboboxPrimitive.ItemIndicator data-combobox="item-indicator" render={render ?? <IconBase name="check" />} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Combobox.ItemIndicator.Props`
+namespace ItemIndicator {
+  export type Props = ComboboxPrimitive.ItemIndicator.Props;
+}
+
+function Group({ render, ...props }: Group.Props): React.JSX.Element {
+  return <ComboboxPrimitive.Group data-combobox="group" render={render ?? <ListParts.Group />} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Combobox.Group.Props`
+namespace Group {
+  export type Props = ComboboxPrimitive.Group.Props;
+}
+
+/** The title of a group. Compose a `List.GroupLabel` inside it. */
+function GroupLabel({ render, ...props }: GroupLabel.Props): React.JSX.Element {
+  return <ComboboxPrimitive.GroupLabel data-combobox="group-label" render={render ?? <ListParts.GroupHeader />} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Combobox.GroupLabel.Props`
+namespace GroupLabel {
+  export type Props = ComboboxPrimitive.GroupLabel.Props;
+}
+
+function Collection(props: Collection.Props): React.JSX.Element {
+  return <ComboboxPrimitive.Collection {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Combobox.Collection.Props`
+namespace Collection {
+  export type Props = ComboboxPrimitive.Collection.Props;
+}
+
+function Empty(props: Empty.Props): React.JSX.Element {
+  return <ComboboxPrimitive.Empty data-combobox="empty" {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Combobox.Empty.Props`
+namespace Empty {
+  export type Props = ComboboxPrimitive.Empty.Props;
+}
+
+function Separator({ render, ...props }: Separator.Props): React.JSX.Element {
+  return <ComboboxPrimitive.Separator data-combobox="separator" render={render ?? <SeparatorBase />} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Combobox.Separator.Props`
+namespace Separator {
+  export type Props = ComboboxPrimitive.Separator.Props;
 }
 
 export {
-  Combobox,
-  ComboboxChip,
-  ComboboxChips,
-  ComboboxChipsInput,
-  ComboboxCollection,
-  ComboboxContent,
-  ComboboxEmpty,
-  ComboboxGroup,
-  ComboboxInput,
-  ComboboxItem,
-  ComboboxItemText,
-  ComboboxLabel,
-  ComboboxList,
-  ComboboxPopup,
-  ComboboxSearch,
-  ComboboxSeparator,
-  ComboboxTrigger,
-  ComboboxValue,
-  useComboboxAnchor,
+  Chip,
+  ChipRemove,
+  Chips,
+  ChipsInput,
+  Clear,
+  Collection,
+  Content,
+  Empty,
+  Group,
+  GroupLabel,
+  Icon,
+  Input,
+  InputGroup,
+  InputTrigger,
+  Item,
+  ItemIndicator,
+  ItemText,
+  List,
+  Popup,
+  Portal,
+  Positioner,
+  Root,
+  Separator,
+  Trigger,
+  useAnchor,
+  useQuery,
+  Value,
 };

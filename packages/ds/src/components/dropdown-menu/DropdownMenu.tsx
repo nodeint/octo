@@ -3,174 +3,87 @@
 import { Menu as MenuPrimitive } from '@base-ui/react/menu';
 import * as React from 'react';
 
-import { type ApprovedActionPaint, withDefaultVariant } from '../../lib/action';
+import type { ActionPaint, ApprovedActionPaint } from '../../lib/action';
 import type { MenuItemVariant } from '../../lib/menu-item';
-import { cn } from '../../lib/utils';
 import { Action } from '../action';
 import { Button } from '../button';
-import { Icon } from '../icon';
 import { List } from '../list';
-import { Separator } from '../separator';
+import { Separator as SeparatorBase } from '../separator';
 
-function DropdownMenu({ ...props }: MenuPrimitive.Root.Props): React.JSX.Element {
-  return <MenuPrimitive.Root {...props} />;
-}
-
-function DropdownMenuPortal({ ...props }: MenuPrimitive.Portal.Props): React.JSX.Element {
-  return <MenuPrimitive.Portal {...props} />;
-}
-
-type DropdownMenuTriggerProps = MenuPrimitive.Trigger.Props & ApprovedActionPaint & {
-  size?: Button.Size
-  shape?: Button.Shape
-}
-
-/**
- * A native-button trigger (`nativeButton`, Base UI's default) takes the `Button` skin.
- * Pass `nativeButton={false}` when `render` supplies a non-button element.
- * Attributes from a parent `render` merge after these, so `Toolbar.Button` and `Button` keep their own.
- */
-function DropdownMenuTrigger({
-  className,
-  style,
-  size = 'md',
-  shape = 'default',
-  nativeButton = true,
-  render,
-  ...props
-}: DropdownMenuTriggerProps): React.JSX.Element {
-  if (!nativeButton) {
-    return (
-      <MenuPrimitive.Trigger
-        nativeButton={false}
-        className={className}
-        style={style}
-        render={render}
-        {...props}
-      />
-    );
-  }
-  return (
-    <Action.Root<'button'>
-      size={size}
-      shape={shape}
-      render={<MenuPrimitive.Trigger nativeButton className={cn('button', className)} style={style} render={render} />}
-      {...withDefaultVariant(props, 'secondary')}
-    />
-  );
-}
-
-/** The surface of the items, a `List.PopupContent`. Put it inside a `DropdownMenuPopup`, around the items. */
-const DropdownMenuContent = List.PopupContent;
-
-type DropdownMenuPopupProps = MenuPrimitive.Popup.Props &
-  Pick<
-    MenuPrimitive.Positioner.Props,
-    'align' | 'alignOffset' | 'side' | 'sideOffset' | 'collisionAvoidance'
-  >
-
-/** The menu surface in a portal, placed against the trigger. Compose a `DropdownMenuContent` inside it. */
-function DropdownMenuPopup({
-  align = 'start',
-  alignOffset = 0,
-  side = 'bottom',
-  sideOffset = 4,
-  collisionAvoidance,
-  className,
-  ...props
-}: DropdownMenuPopupProps): React.JSX.Element {
-  return (
-    <MenuPrimitive.Portal>
-      <MenuPrimitive.Positioner
-        data-floating="positioner"
-        align={align}
-        alignOffset={alignOffset}
-        side={side}
-        sideOffset={sideOffset}
-        collisionAvoidance={collisionAvoidance}
-      >
-        <MenuPrimitive.Popup
-          data-floating="popup"
-          className={className}
-          {...props}
-        />
-      </MenuPrimitive.Positioner>
-    </MenuPrimitive.Portal>
-  );
-}
-
-function DropdownMenuGroup(props: MenuPrimitive.Group.Props): React.JSX.Element {
-  return <MenuPrimitive.Group render={<List.Group />} {...props} />;
-}
-
-/** The title of a group, in a `List.GroupHeader`. */
-function DropdownMenuLabel({ children, ...props }: MenuPrimitive.GroupLabel.Props): React.JSX.Element {
-  return (
-    <MenuPrimitive.GroupLabel render={<List.GroupHeader />} {...props}>
-      <List.GroupLabel>{children}</List.GroupLabel>
-    </MenuPrimitive.GroupLabel>
-  );
-}
-
-type DropdownMenuItemOwnProps = {
+type ItemOwnProps = {
   /** `destructive` marks an action that removes something. Default `ghost`. */
   variant?: MenuItemVariant
   size?: Action.Size
 }
 
-type DropdownMenuCheckableItemOwnProps = DropdownMenuItemOwnProps & {
-  /** The end of the row the check indicator sits at. Default `end`. */
-  checkIndicatorAlign?: Action.AddonAlign
+function Root(props: Root.Props): React.JSX.Element {
+  return <MenuPrimitive.Root {...props} />;
 }
 
-/** A row that runs an action: a `List.ItemButton`. Compose its parts with the `DropdownMenuItem*` aliases. */
-function DropdownMenuItem({
-  variant = 'ghost',
-  size,
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `DropdownMenu.Root.Props`
+namespace Root {
+  export type Props = MenuPrimitive.Root.Props;
+}
+
+/**
+ * A trigger with the action paint. `render` replaces the element, and then `size`, `shape` and the paint props do not
+ * apply. Pass `nativeButton={false}` when `render` supplies a non-button element.
+ * Attributes from a parent `render` reach the default action, so `Toolbar.Button` and `Button` keep their own.
+ */
+function Trigger({
+  size = 'md',
+  shape = 'default',
+  variant = 'secondary',
+  tone,
+  emphasis,
+  render,
   ...props
-}: MenuPrimitive.Item.Props & DropdownMenuItemOwnProps): React.JSX.Element {
+}: Trigger.Props): React.JSX.Element {
+  const paint: ActionPaint = tone === undefined ? { variant } : { tone, emphasis };
+
   return (
-    <MenuPrimitive.Item
-      nativeButton
-      render={<List.ItemButton variant={variant} size={size} />}
+    <MenuPrimitive.Trigger
+      data-dropdown-menu="trigger"
+      render={render ?? <Action.Root<'button'> render={<button />} size={size} shape={shape} {...paint} />}
       {...props}
+      // The painted button needs its own default; Base UI keeps the one it adds to a custom `render`.
+      {...(render === undefined && { type: props.type ?? 'button' })}
     />
   );
 }
 
-function DropdownMenuSub(props: MenuPrimitive.SubmenuRoot.Props): React.JSX.Element {
-  return <MenuPrimitive.SubmenuRoot {...props} />;
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `DropdownMenu.Trigger.Props`
+namespace Trigger {
+  export type Props = MenuPrimitive.Trigger.Props & ApprovedActionPaint & {
+    size?: Button.Size
+    shape?: Button.Shape
+  };
 }
 
-function DropdownMenuSubTrigger({
-  children,
-  variant = 'ghost',
-  size,
-  ...props
-}: MenuPrimitive.SubmenuTrigger.Props & DropdownMenuItemOwnProps): React.JSX.Element {
-  return (
-    <MenuPrimitive.SubmenuTrigger
-      nativeButton
-      render={<List.ItemButton variant={variant} size={size} />}
-      {...props}
-    >
-      {children}
-      <List.ItemAddon align="end"><Icon name="chevron-right" /></List.ItemAddon>
-    </MenuPrimitive.SubmenuTrigger>
-  );
+function Portal(props: Portal.Props): React.JSX.Element {
+  return <MenuPrimitive.Portal data-dropdown-menu="portal" {...props} />;
 }
 
-function DropdownMenuSubPopup({
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `DropdownMenu.Portal.Props`
+namespace Portal {
+  export type Props = MenuPrimitive.Portal.Props;
+}
+
+/**
+ * Places the popup below the trigger. For a submenu pass `side="right"`, `sideOffset={0}` and `alignOffset={-3}`
+ * to open it beside its trigger.
+ */
+function Positioner({
   align = 'start',
-  alignOffset = -3,
-  side = 'right',
-  sideOffset = 0,
-  className,
+  alignOffset = 0,
+  side = 'bottom',
+  sideOffset = 4,
   ...props
-}: React.ComponentProps<typeof DropdownMenuPopup>): React.JSX.Element {
+}: Positioner.Props): React.JSX.Element {
   return (
-    <DropdownMenuPopup
-      className={className}
+    <MenuPrimitive.Positioner
+      data-dropdown-menu="positioner"
+      data-floating="positioner"
       align={align}
       alignOffset={alignOffset}
       side={side}
@@ -180,96 +93,188 @@ function DropdownMenuSubPopup({
   );
 }
 
-function DropdownMenuCheckboxItem({
-  children,
-  variant = 'ghost',
-  size,
-  checkIndicatorAlign = 'end',
-  ...props
-}: MenuPrimitive.CheckboxItem.Props & DropdownMenuCheckableItemOwnProps): React.JSX.Element {
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `DropdownMenu.Positioner.Props`
+namespace Positioner {
+  export type Props = MenuPrimitive.Positioner.Props;
+}
+
+function Popup(props: Popup.Props): React.JSX.Element {
+  return <MenuPrimitive.Popup data-dropdown-menu="popup" data-floating="popup" {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `DropdownMenu.Popup.Props`
+namespace Popup {
+  export type Props = MenuPrimitive.Popup.Props;
+}
+
+/** The surface of the items, a `List.PopupContent`. Put it inside a `DropdownMenu.Popup`, around the items. */
+function Content(props: Content.Props): React.JSX.Element {
+  return <List.PopupContent data-dropdown-menu="content" {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `DropdownMenu.Content.Props`
+namespace Content {
+  export type Props = List.PopupContent.Props;
+}
+
+function Group({ render, ...props }: Group.Props): React.JSX.Element {
+  return <MenuPrimitive.Group data-dropdown-menu="group" render={render ?? <List.Group />} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `DropdownMenu.Group.Props`
+namespace Group {
+  export type Props = MenuPrimitive.Group.Props;
+}
+
+/** The title of a group. Compose a `List.GroupLabel` inside it. */
+function GroupLabel({ render, ...props }: GroupLabel.Props): React.JSX.Element {
+  return <MenuPrimitive.GroupLabel data-dropdown-menu="group-label" render={render ?? <List.GroupHeader />} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `DropdownMenu.GroupLabel.Props`
+namespace GroupLabel {
+  export type Props = MenuPrimitive.GroupLabel.Props;
+}
+
+/** A row that runs an action: a `List.ItemButton`. Compose `List` parts inside it. */
+function Item({ variant = 'ghost', size, render, ...props }: Item.Props): React.JSX.Element {
+  return (
+    <MenuPrimitive.Item
+      data-dropdown-menu="item"
+      nativeButton
+      render={render ?? <List.ItemButton variant={variant} size={size} />}
+      {...props}
+    />
+  );
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `DropdownMenu.Item.Props`
+namespace Item {
+  export type Props = MenuPrimitive.Item.Props & ItemOwnProps;
+}
+
+/** The row that opens a submenu. Compose its chevron inside it. */
+function SubmenuTrigger({ variant = 'ghost', size, render, ...props }: SubmenuTrigger.Props): React.JSX.Element {
+  return (
+    <MenuPrimitive.SubmenuTrigger
+      data-dropdown-menu="submenu-trigger"
+      nativeButton
+      render={render ?? <List.ItemButton variant={variant} size={size} />}
+      {...props}
+    />
+  );
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `DropdownMenu.SubmenuTrigger.Props`
+namespace SubmenuTrigger {
+  export type Props = MenuPrimitive.SubmenuTrigger.Props & ItemOwnProps;
+}
+
+function CheckboxItem({ variant = 'ghost', size, render, ...props }: CheckboxItem.Props): React.JSX.Element {
   return (
     <MenuPrimitive.CheckboxItem
+      data-dropdown-menu="checkbox-item"
       nativeButton
-      render={<List.ItemButton variant={variant} size={size} />}
+      render={render ?? <List.ItemButton variant={variant} size={size} />}
       {...props}
-    >
-      <List.ItemContent>{children}</List.ItemContent>
-      <List.ItemAddon align={checkIndicatorAlign}>
-        <MenuPrimitive.CheckboxItemIndicator><Icon name="check" /></MenuPrimitive.CheckboxItemIndicator>
-      </List.ItemAddon>
-    </MenuPrimitive.CheckboxItem>
+    />
   );
 }
 
-function DropdownMenuRadioGroup(props: MenuPrimitive.RadioGroup.Props): React.JSX.Element {
-  return <MenuPrimitive.RadioGroup render={<List.Group />} {...props} />;
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `DropdownMenu.CheckboxItem.Props`
+namespace CheckboxItem {
+  export type Props = MenuPrimitive.CheckboxItem.Props & ItemOwnProps;
 }
 
-function DropdownMenuRadioItem({
-  children,
-  variant = 'ghost',
-  size,
-  checkIndicatorAlign = 'end',
-  ...props
-}: MenuPrimitive.RadioItem.Props & DropdownMenuCheckableItemOwnProps): React.JSX.Element {
+function RadioItem({ variant = 'ghost', size, render, ...props }: RadioItem.Props): React.JSX.Element {
   return (
     <MenuPrimitive.RadioItem
+      data-dropdown-menu="radio-item"
       nativeButton
-      render={<List.ItemButton variant={variant} size={size} />}
+      render={render ?? <List.ItemButton variant={variant} size={size} />}
       {...props}
-    >
-      <List.ItemContent>{children}</List.ItemContent>
-      <List.ItemAddon align={checkIndicatorAlign}>
-        <MenuPrimitive.RadioItemIndicator><Icon name="check" /></MenuPrimitive.RadioItemIndicator>
-      </List.ItemAddon>
-    </MenuPrimitive.RadioItem>
+    />
   );
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `DropdownMenu.RadioItem.Props`
+namespace RadioItem {
+  export type Props = MenuPrimitive.RadioItem.Props & ItemOwnProps;
+}
+
+function CheckboxItemIndicator(props: CheckboxItemIndicator.Props): React.JSX.Element {
+  return <MenuPrimitive.CheckboxItemIndicator data-dropdown-menu="checkbox-item-indicator" {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: `CheckboxItemIndicator.Props`
+namespace CheckboxItemIndicator {
+  export type Props = MenuPrimitive.CheckboxItemIndicator.Props;
+}
+
+function RadioGroup({ render, ...props }: RadioGroup.Props): React.JSX.Element {
+  return <MenuPrimitive.RadioGroup data-dropdown-menu="radio-group" render={render ?? <List.Group />} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `DropdownMenu.RadioGroup.Props`
+namespace RadioGroup {
+  export type Props = MenuPrimitive.RadioGroup.Props;
+}
+
+function RadioItemIndicator(props: RadioItemIndicator.Props): React.JSX.Element {
+  return <MenuPrimitive.RadioItemIndicator data-dropdown-menu="radio-item-indicator" {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `DropdownMenu.RadioItemIndicator.Props`
+namespace RadioItemIndicator {
+  export type Props = MenuPrimitive.RadioItemIndicator.Props;
+}
+
+function SubmenuRoot(props: SubmenuRoot.Props): React.JSX.Element {
+  return <MenuPrimitive.SubmenuRoot {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `DropdownMenu.SubmenuRoot.Props`
+namespace SubmenuRoot {
+  export type Props = MenuPrimitive.SubmenuRoot.Props;
 }
 
 /** A line between rows. It bleeds to the menu edges. */
-function DropdownMenuSeparator(props: MenuPrimitive.Separator.Props): React.JSX.Element {
-  return <MenuPrimitive.Separator render={<Separator />} {...props} />;
+function Separator({ render, ...props }: Separator.Props): React.JSX.Element {
+  return <MenuPrimitive.Separator data-dropdown-menu="separator" render={render ?? <SeparatorBase />} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `DropdownMenu.Separator.Props`
+namespace Separator {
+  export type Props = MenuPrimitive.Separator.Props;
 }
 
 /** A key hint at the end of a row. */
-function DropdownMenuShortcut({ style, ...props }: Action.Addon.Props): React.JSX.Element {
-  return <List.ItemAddon align="end" style={{ marginInlineStart: 'auto', ...style }} {...props} />;
+function Shortcut({ style, ...props }: Shortcut.Props): React.JSX.Element {
+  return <List.ItemAddon align="end" data-dropdown-menu="shortcut" style={{ marginInlineStart: 'auto', ...style }} {...props} />;
 }
 
-/** Aliases of the `List` parts (addon, icon, content, title, description) to compose a rich item. */
-const DropdownMenuItemAddon = List.ItemAddon;
-const DropdownMenuItemContent = List.ItemContent;
-const DropdownMenuItemTitle = List.ItemTitle;
-const DropdownMenuItemDescription = List.ItemDescription;
-/** Temporary wrapper: `List.Icon` is flat, so the item addon is added here (removed in P8). */
-function DropdownMenuItemIcon(props: Icon.Props): React.JSX.Element {
-  return (
-    <List.ItemAddon align="start">
-      <Icon {...props} />
-    </List.ItemAddon>
-  );
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `DropdownMenu.Shortcut.Props`
+namespace Shortcut {
+  export type Props = List.ItemAddon.Props;
 }
 
 export {
-  DropdownMenu,
-  DropdownMenuCheckboxItem,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuItemAddon,
-  DropdownMenuItemContent,
-  DropdownMenuItemDescription,
-  DropdownMenuItemIcon,
-  DropdownMenuItemTitle,
-  DropdownMenuLabel,
-  DropdownMenuPopup,
-  DropdownMenuPortal,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuSeparator,
-  DropdownMenuShortcut,
-  DropdownMenuSub,
-  DropdownMenuSubPopup,
-  DropdownMenuSubTrigger,
-  DropdownMenuTrigger,
+  CheckboxItem,
+  CheckboxItemIndicator,
+  Content,
+  Group,
+  GroupLabel,
+  Item,
+  Popup,
+  Portal,
+  Positioner,
+  RadioGroup,
+  RadioItem,
+  RadioItemIndicator,
+  Root,
+  Separator,
+  Shortcut,
+  SubmenuRoot,
+  SubmenuTrigger,
+  Trigger,
 };

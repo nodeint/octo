@@ -1,32 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { FieldWidth } from '@workspace/ds';
-import {
-  Combobox,
-  ComboboxChip,
-  ComboboxChips,
-  ComboboxChipsInput,
-  ComboboxCollection,
-  ComboboxContent,   ComboboxEmpty,
-  ComboboxGroup,
-  ComboboxInput,
-  ComboboxItem,
-  ComboboxItemText,
-  ComboboxLabel,
-  ComboboxList,
-ComboboxPopup,
-  ComboboxSearch,
-  ComboboxSeparator,
-  ComboboxTrigger,
-  ComboboxValue,
-  useComboboxAnchor,
-} from '@workspace/ds/combobox';
+import { Combobox } from '@workspace/ds/combobox';
 import { Field } from '@workspace/ds/field';
 import { Icon } from '@workspace/ds/icon';
 import { InputGroup } from '@workspace/ds/input-group';
 import { Text } from '@workspace/ds/text';
+import { TextHighlight } from '@workspace/ds/text-highlight';
 import * as React from 'react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 
+import { ComboboxField, ComboboxGroupTitle, ComboboxOption, ComboboxSurface } from '../support/combobox';
 import { Captioned } from '../support/matrix';
 
 const WIDTHS = ['hug', 'xs', 'sm', 'md', 'full'] as const satisfies readonly FieldWidth[];
@@ -108,7 +91,7 @@ const CATEGORY_LABELS_AR: Record<(typeof CATEGORIES)[number], string> = {
 
 const meta = {
   title: 'Components/Combobox',
-  component: Combobox,
+  component: Combobox.Root,
   tags: ['autodocs'],
   argTypes: {
     items: { control: false, description: 'The options to filter and pick from; plain values, objects or groups.' },
@@ -124,97 +107,121 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof Combobox>;
+} satisfies Meta<typeof Combobox.Root>;
 
 export default meta;
 
 type Story = StoryObj<typeof meta>;
 
+function RemovableChip({ children, ...props }: Combobox.Chip.Props): React.JSX.Element {
+  return (
+    <Combobox.Chip {...props}>
+      {children}
+      <Combobox.ChipRemove><Icon name="x" /></Combobox.ChipRemove>
+    </Combobox.Chip>
+  );
+}
+
+/** Marks the part of `text` that matches the search input. */
+function MatchedText({ text }: { text: string }): React.JSX.Element {
+  const query = Combobox.useQuery();
+
+  return (
+    <TextHighlight.Root>
+      {TextHighlight.split(text, query).map((segment, index) => (
+        segment.highlighted
+          ? <TextHighlight.Mark key={index}>{segment.text}</TextHighlight.Mark>
+          : <React.Fragment key={index}>{segment.text}</React.Fragment>
+      ))}
+    </TextHighlight.Root>
+  );
+}
+
 function FrameworkItems(): React.JSX.Element {
   return (
-    <ComboboxPopup><ComboboxContent>
-      <ComboboxEmpty>No items found.</ComboboxEmpty>
-      <ComboboxList>
+    <ComboboxSurface>
+      <Combobox.Empty>No items found.</Combobox.Empty>
+      <Combobox.List>
         {(item: string) => (
-          <ComboboxItem key={item} value={item}>
+          <ComboboxOption key={item} value={item}>
             {item}
-          </ComboboxItem>
+          </ComboboxOption>
         )}
-      </ComboboxList>
-    </ComboboxContent></ComboboxPopup>
+      </Combobox.List>
+    </ComboboxSurface>
   );
 }
 
 export const Demo: Story = {
   parameters: { docs: { description: { story: 'A searchable input with a chevron that opens the filtered list.' } } },
   render: () => (
-    <Combobox items={FRAMEWORKS}>
-      <ComboboxInput placeholder="Select a framework" aria-label="Framework" />
+    <Combobox.Root items={FRAMEWORKS}>
+      <ComboboxField placeholder="Select a framework" aria-label="Framework" />
       <FrameworkItems />
-    </Combobox>
+    </Combobox.Root>
   ),
 };
 
 export const Invalid: Story = {
   parameters: { docs: { description: { story: '`aria-invalid` paints the input with the invalid border.' } } },
   render: () => (
-    <Combobox items={FRAMEWORKS}>
-      <ComboboxInput placeholder="Select a framework" aria-label="Framework" aria-invalid="true" />
+    <Combobox.Root items={FRAMEWORKS}>
+      <ComboboxField placeholder="Select a framework" aria-label="Framework" aria-invalid="true" />
       <FrameworkItems />
-    </Combobox>
+    </Combobox.Root>
   ),
 };
 
 export const Disabled: Story = {
-  parameters: { docs: { description: { story: '`disabled` on the input blocks typing and opening the popup.' } } },
+  parameters: { docs: { description: { story: '`disabled` on the input group, input and button blocks typing and opening the popup.' } } },
   render: () => (
-    <Combobox items={FRAMEWORKS}>
-      <ComboboxInput placeholder="Select a framework" aria-label="Framework" disabled />
+    <Combobox.Root items={FRAMEWORKS}>
+      <ComboboxField placeholder="Select a framework" aria-label="Framework" disabled />
       <FrameworkItems />
-    </Combobox>
+    </Combobox.Root>
   ),
 };
 
 function MultipleExample(): React.JSX.Element {
-  const anchor = useComboboxAnchor();
+  const anchor = Combobox.useAnchor();
   return (
-    <Combobox multiple autoHighlight items={FRAMEWORKS} defaultValue={[FRAMEWORKS[0]]}>
-      <ComboboxChips ref={anchor}>
-        <ComboboxValue>
+    <Combobox.Root multiple autoHighlight items={FRAMEWORKS} defaultValue={[FRAMEWORKS[0]]}>
+      <Combobox.Chips ref={anchor}>
+        <Combobox.Value>
           {(values: string[]) => (
             <React.Fragment>
               {values.map((value) => (
-                <ComboboxChip key={value}>{value}</ComboboxChip>
+                <RemovableChip key={value}>{value}</RemovableChip>
               ))}
-              <ComboboxChipsInput aria-label="Frameworks" />
+              <Combobox.ChipsInput aria-label="Frameworks" />
             </React.Fragment>
           )}
-        </ComboboxValue>
-      </ComboboxChips>
-      <ComboboxPopup anchor={anchor}><ComboboxContent>
-        <ComboboxEmpty>No items found.</ComboboxEmpty>
-        <ComboboxList>
+        </Combobox.Value>
+      </Combobox.Chips>
+      <ComboboxSurface anchor={anchor}>
+        <Combobox.Empty>No items found.</Combobox.Empty>
+        <Combobox.List>
           {(item: string) => (
-            <ComboboxItem key={item} value={item}>
+            <ComboboxOption key={item} value={item}>
               {item}
-            </ComboboxItem>
+            </ComboboxOption>
           )}
-        </ComboboxList>
-      </ComboboxContent></ComboboxPopup>
-    </Combobox>
+        </Combobox.List>
+      </ComboboxSurface>
+    </Combobox.Root>
   );
 }
 
 export const Widths: Story = {
-  parameters: { docs: { description: { story: '`width` on `ComboboxInput` and `ComboboxChips` sets the field; the popup keeps the field width.' } } },
+  parameters: { docs: { description: { story: '`width` on `Combobox.InputGroup` and `Combobox.Chips` sets the field; the popup keeps the field width.' } } },
   render: () => (
     <div style={{ display: 'grid', gap: '1rem' }}>
       {WIDTHS.map((width) => (
         <Captioned key={width} caption={width}>
-          <Combobox items={FRAMEWORKS}>
-            <ComboboxInput width={width} placeholder="Select a framework" aria-label={width} />
+          <Combobox.Root items={FRAMEWORKS}>
+            <ComboboxField width={width} placeholder="Select a framework" aria-label={width} />
             <FrameworkItems />
-          </Combobox>
+          </Combobox.Root>
         </Captioned>
       ))}
     </div>
@@ -227,80 +234,80 @@ export const Multiple: Story = {
 };
 
 export const ClearButton: Story = {
-  parameters: { docs: { description: { story: '`showClear` on `ComboboxInput` swaps the chevron for a clear button once a value is set.' } } },
+  parameters: { docs: { description: { story: '`Combobox.Clear` beside the input trigger replaces the chevron once a value is set.' } } },
   render: () => (
-    <Combobox items={FRAMEWORKS} defaultValue={FRAMEWORKS[0]}>
-      <ComboboxInput placeholder="Select a framework" aria-label="Framework" showClear />
+    <Combobox.Root items={FRAMEWORKS} defaultValue={FRAMEWORKS[0]}>
+      <ComboboxField placeholder="Select a framework" aria-label="Framework" showClear />
       <FrameworkItems />
-    </Combobox>
+    </Combobox.Root>
   ),
 };
 
 export const Groups: Story = {
   parameters: { docs: { description: { story: 'Items grouped under labels, with a separator between groups.' } } },
   render: () => (
-    <Combobox items={TIMEZONES}>
-      <ComboboxInput placeholder="Select a timezone" aria-label="Timezone" />
-      <ComboboxPopup><ComboboxContent>
-        <ComboboxEmpty>No timezones found.</ComboboxEmpty>
-        <ComboboxList>
+    <Combobox.Root items={TIMEZONES}>
+      <ComboboxField placeholder="Select a timezone" aria-label="Timezone" />
+      <ComboboxSurface>
+        <Combobox.Empty>No timezones found.</Combobox.Empty>
+        <Combobox.List>
           {(group: (typeof TIMEZONES)[number], index: number) => (
-            <ComboboxGroup key={group.value} items={group.items}>
-              <ComboboxLabel>{group.value}</ComboboxLabel>
-              <ComboboxCollection>
+            <Combobox.Group key={group.value} items={group.items}>
+              <ComboboxGroupTitle>{group.value}</ComboboxGroupTitle>
+              <Combobox.Collection>
                 {(item: string) => (
-                  <ComboboxItem key={item} value={item}>
+                  <ComboboxOption key={item} value={item}>
                     {item}
-                  </ComboboxItem>
+                  </ComboboxOption>
                 )}
-              </ComboboxCollection>
-              {index < TIMEZONES.length - 1 && <ComboboxSeparator />}
-            </ComboboxGroup>
+              </Combobox.Collection>
+              {index < TIMEZONES.length - 1 && <Combobox.Separator />}
+            </Combobox.Group>
           )}
-        </ComboboxList>
-      </ComboboxContent></ComboboxPopup>
-    </Combobox>
+        </Combobox.List>
+      </ComboboxSurface>
+    </Combobox.Root>
   ),
 };
 
 export const CustomItems: Story = {
   parameters: { docs: { description: { story: 'Object items rendered with a title and a description in each row.' } } },
   render: () => (
-    <Combobox items={COUNTRIES} itemToStringValue={(country: Country) => country.label}>
-      <ComboboxInput placeholder="Search countries..." aria-label="Country" />
-      <ComboboxPopup><ComboboxContent>
-        <ComboboxEmpty>No countries found.</ComboboxEmpty>
-        <ComboboxList>
+    <Combobox.Root items={COUNTRIES} itemToStringValue={(country: Country) => country.label}>
+      <ComboboxField placeholder="Search countries..." aria-label="Country" />
+      <ComboboxSurface>
+        <Combobox.Empty>No countries found.</Combobox.Empty>
+        <Combobox.List>
           {(country: Country) => (
-            <ComboboxItem key={country.code} value={country}>
+            <ComboboxOption key={country.code} value={country}>
               <div>
                 <Text style={{ whiteSpace: 'nowrap' }}>{country.label}</Text>
                 <Text variant="caption">
                   {country.continent} ({country.code})
                 </Text>
               </div>
-            </ComboboxItem>
+            </ComboboxOption>
           )}
-        </ComboboxList>
-      </ComboboxContent></ComboboxPopup>
-    </Combobox>
+        </Combobox.List>
+      </ComboboxSurface>
+    </Combobox.Root>
   ),
 };
 
 export const AutoHighlight: Story = {
   parameters: { docs: { description: { story: '`autoHighlight` highlights the first match so Enter picks it.' } } },
   render: () => (
-    <Combobox items={FRAMEWORKS} autoHighlight>
-      <ComboboxInput placeholder="Select a framework" aria-label="Framework" />
+    <Combobox.Root items={FRAMEWORKS} autoHighlight>
+      <ComboboxField placeholder="Select a framework" aria-label="Framework" />
       <FrameworkItems />
-    </Combobox>
+    </Combobox.Root>
   ),
 };
 
 export const HighlightedMatches: Story = {
   parameters: {
     screenshot: 'popup',
-    docs: { description: { story: '`ComboboxItemText` marks the part of each item that matches the typed text.' } },
+    docs: { description: { story: '`TextHighlight` inside `Combobox.ItemText` marks the part of each item that matches `Combobox.useQuery`.' } },
   },
   play: async ({ canvasElement }) => {
     await userEvent.type(within(canvasElement).getByRole('combobox'), 'js');
@@ -308,25 +315,25 @@ export const HighlightedMatches: Story = {
     await waitFor(() => expect(popup.querySelectorAll('[data-text-highlight="mark"]')).toHaveLength(JS_MATCHES));
   },
   render: () => (
-    <Combobox items={FRAMEWORKS} defaultOpen>
-      <ComboboxInput placeholder="Select a framework" aria-label="Framework" />
-      <ComboboxPopup><ComboboxContent>
-        <ComboboxList>
+    <Combobox.Root items={FRAMEWORKS} defaultOpen>
+      <ComboboxField placeholder="Select a framework" aria-label="Framework" />
+      <ComboboxSurface>
+        <Combobox.List>
           {(item: string) => (
-            <ComboboxItem key={item} value={item}>
-              <ComboboxItemText>{item}</ComboboxItemText>
-            </ComboboxItem>
+            <ComboboxOption key={item} value={item}>
+              <Combobox.ItemText><MatchedText text={item} /></Combobox.ItemText>
+            </ComboboxOption>
           )}
-        </ComboboxList>
-      </ComboboxContent></ComboboxPopup>
-    </Combobox>
+        </Combobox.List>
+      </ComboboxSurface>
+    </Combobox.Root>
   ),
 };
 
 export const Popup: Story = {
   parameters: {
     screenshot: 'popup',
-    docs: { description: { story: '`ComboboxTrigger` opens a popup that holds its own search input.' } },
+    docs: { description: { story: '`Combobox.Trigger` opens a popup that holds its own search input.' } },
   },
   play: async ({ canvasElement }) => {
     await userEvent.click(within(canvasElement).getByRole('combobox'));
@@ -334,22 +341,28 @@ export const Popup: Story = {
     await waitFor(() => expect(popup).toBeVisible());
   },
   render: () => (
-    <Combobox items={COUNTRIES} defaultValue={COUNTRIES[0]}>
-      <ComboboxTrigger>
-        <ComboboxValue />
-      </ComboboxTrigger>
-      <ComboboxPopup><ComboboxContent>
-        <ComboboxSearch placeholder="Search" aria-label="Search countries" />
-        <ComboboxEmpty>No items found.</ComboboxEmpty>
-        <ComboboxList>
+    <Combobox.Root items={COUNTRIES} defaultValue={COUNTRIES[0]}>
+      <Combobox.Trigger>
+        <Combobox.Value />
+        <Combobox.Icon />
+      </Combobox.Trigger>
+      <ComboboxSurface>
+        <Combobox.InputGroup variant="ghost">
+          <InputGroup.Addon>
+            <Combobox.Icon render={<Icon name="search" />} />
+          </InputGroup.Addon>
+          <Combobox.Input placeholder="Search" aria-label="Search countries" />
+        </Combobox.InputGroup>
+        <Combobox.Empty>No items found.</Combobox.Empty>
+        <Combobox.List>
           {(country: Country) => (
-            <ComboboxItem key={country.code} value={country}>
+            <ComboboxOption key={country.code} value={country}>
               {country.label}
-            </ComboboxItem>
+            </ComboboxOption>
           )}
-        </ComboboxList>
-      </ComboboxContent></ComboboxPopup>
-    </Combobox>
+        </Combobox.List>
+      </ComboboxSurface>
+    </Combobox.Root>
   ),
 };
 
@@ -357,7 +370,7 @@ export const WithInputGroup: Story = {
   parameters: {
     // The popup renders in a portal, so the story opens it in `play` and captures the trigger with its popup.
     screenshot: 'popup',
-    docs: { description: { story: 'Children of `ComboboxInput` render as input group addons, such as a leading icon; the popup lines up with the whole group.' } },
+    docs: { description: { story: 'An `InputGroup.Addon` in `Combobox.InputGroup` adds to the field, such as a leading icon; the popup lines up with the whole group.' } },
   },
   play: async ({ canvasElement }) => {
     await userEvent.click(within(canvasElement).getByRole('combobox', { name: 'Timezone' }));
@@ -365,68 +378,68 @@ export const WithInputGroup: Story = {
     await waitFor(() => expect(popup).toBeVisible());
   },
   render: () => (
-    <Combobox items={TIMEZONES}>
-      <ComboboxInput placeholder="Select a timezone" aria-label="Timezone">
+    <Combobox.Root items={TIMEZONES}>
+      <ComboboxField placeholder="Select a timezone" aria-label="Timezone">
         <InputGroup.Addon>
           <Icon name="globe" />
         </InputGroup.Addon>
-      </ComboboxInput>
-      <ComboboxPopup><ComboboxContent>
-        <ComboboxEmpty>No timezones found.</ComboboxEmpty>
-        <ComboboxList>
+      </ComboboxField>
+      <ComboboxSurface>
+        <Combobox.Empty>No timezones found.</Combobox.Empty>
+        <Combobox.List>
           {(group: (typeof TIMEZONES)[number]) => (
-            <ComboboxGroup key={group.value} items={group.items}>
-              <ComboboxLabel>{group.value}</ComboboxLabel>
-              <ComboboxCollection>
+            <Combobox.Group key={group.value} items={group.items}>
+              <ComboboxGroupTitle>{group.value}</ComboboxGroupTitle>
+              <Combobox.Collection>
                 {(item: string) => (
-                  <ComboboxItem key={item} value={item}>
+                  <ComboboxOption key={item} value={item}>
                     {item}
-                  </ComboboxItem>
+                  </ComboboxOption>
                 )}
-              </ComboboxCollection>
-            </ComboboxGroup>
+              </Combobox.Collection>
+            </Combobox.Group>
           )}
-        </ComboboxList>
-      </ComboboxContent></ComboboxPopup>
-    </Combobox>
+        </Combobox.List>
+      </ComboboxSurface>
+    </Combobox.Root>
   ),
 };
 
 function RtlExample(): React.JSX.Element {
-  const anchor = useComboboxAnchor();
+  const anchor = Combobox.useAnchor();
   return (
     <Field.Root dir="rtl">
       <Field.Label>الفئات</Field.Label>
-      <Combobox
+      <Combobox.Root
         multiple
         autoHighlight
         items={CATEGORIES}
         defaultValue={[CATEGORIES[0]]}
         itemToStringValue={(item: (typeof CATEGORIES)[number]) => CATEGORY_LABELS_AR[item]}
       >
-        <ComboboxChips ref={anchor}>
-          <ComboboxValue>
+        <Combobox.Chips ref={anchor}>
+          <Combobox.Value>
             {(values: (typeof CATEGORIES)[number][]) => (
               <React.Fragment>
                 {values.map((value) => (
-                  <ComboboxChip key={value}>{CATEGORY_LABELS_AR[value]}</ComboboxChip>
+                  <RemovableChip key={value}>{CATEGORY_LABELS_AR[value]}</RemovableChip>
                 ))}
-                <ComboboxChipsInput placeholder="أضف فئات" aria-label="الفئات" />
+                <Combobox.ChipsInput placeholder="أضف فئات" aria-label="الفئات" />
               </React.Fragment>
             )}
-          </ComboboxValue>
-        </ComboboxChips>
-        <ComboboxPopup anchor={anchor} dir="rtl"><ComboboxContent>
-          <ComboboxEmpty>لم يتم العثور على فئات.</ComboboxEmpty>
-          <ComboboxList>
+          </Combobox.Value>
+        </Combobox.Chips>
+        <ComboboxSurface anchor={anchor} dir="rtl">
+          <Combobox.Empty>لم يتم العثور على فئات.</Combobox.Empty>
+          <Combobox.List>
             {(item: (typeof CATEGORIES)[number]) => (
-              <ComboboxItem key={item} value={item}>
+              <ComboboxOption key={item} value={item}>
                 {CATEGORY_LABELS_AR[item]}
-              </ComboboxItem>
+              </ComboboxOption>
             )}
-          </ComboboxList>
-        </ComboboxContent></ComboboxPopup>
-      </Combobox>
+          </Combobox.List>
+        </ComboboxSurface>
+      </Combobox.Root>
     </Field.Root>
   );
 }
@@ -434,4 +447,56 @@ function RtlExample(): React.JSX.Element {
 export const Rtl: Story = {
   parameters: { docs: { description: { story: 'In a right-to-left field the chips, input and popup mirror.' } } },
   render: () => <RtlExample />,
+};
+
+function QueryReadout(): React.JSX.Element {
+  return <Text data-testid="query" variant="description">{`Query: ${Combobox.useQuery()}`}</Text>;
+}
+
+export const CanceledInput: Story = {
+  tags: ['!autodocs'],
+  parameters: {
+    docs: { description: { story: 'A canceled input change leaves the input and `Combobox.useQuery` as they were. Runs only under Vitest.' } },
+  },
+  play: async ({ canvas }) => {
+    const input = canvas.getByRole('combobox');
+    await userEvent.type(input, 'j1');
+    await expect(input).toHaveValue('j');
+    await expect(canvas.getByTestId('query').textContent).toBe('Query: j');
+  },
+  render: () => (
+    <Combobox.Root
+      items={FRAMEWORKS}
+      open={false}
+      onInputValueChange={(value, details) => {
+        if (value.includes('1')) {
+          details.cancel();
+        }
+      }}
+    >
+      <ComboboxField placeholder="Letters only" aria-label="Framework" />
+      <QueryReadout />
+    </Combobox.Root>
+  ),
+};
+
+export const TriggerButtonTypes: Story = {
+  tags: ['!autodocs'],
+  parameters: { docs: { description: { story: 'The trigger is `type="button"` unless the caller passes a `type`, also with a custom `render`. Runs only under Vitest.' } } },
+  play: async ({ canvasElement }) => {
+    const types = Array.from(canvasElement.querySelectorAll('button'), (button) => button.type);
+    await expect(types).toEqual(['button', 'submit', 'reset', 'button']);
+  },
+  render: () => (
+    <div style={{ display: 'flex', gap: '1rem' }}>
+      {([undefined, 'submit', 'reset'] as const).map((type) => (
+        <Combobox.Root key={String(type)} items={FRAMEWORKS}>
+          <Combobox.Trigger type={type}>{type ?? 'default'}</Combobox.Trigger>
+        </Combobox.Root>
+      ))}
+      <Combobox.Root items={FRAMEWORKS}>
+        <Combobox.Trigger render={<button />}>custom</Combobox.Trigger>
+      </Combobox.Root>
+    </div>
+  ),
 };
