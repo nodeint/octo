@@ -41,7 +41,7 @@ function toBoxState(input: BoxStateInput): Record<string, string | number | unde
     'box-overflow': input.overflow,
     'box-overflow-x': input.overflowX,
     'box-overflow-y': input.overflowY,
-    'flex': input.flex,
+    'box-flex': input.flex,
     'box-gap': input.gap,
     'box-p': input.p,
     'box-px': input.px,
