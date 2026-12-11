@@ -3,7 +3,7 @@ import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 import { createContext, use } from 'react';
 
-import { Box } from '../box/Box';
+import { Box } from '../box';
 
 type AvatarSize = 'md' | 'sm' | 'lg'
 

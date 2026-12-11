@@ -2,11 +2,11 @@ import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 import * as React from 'react';
 
-import type { BoxGap, BoxPadding, BoxRadius } from '../box/Box';
-import { Media, type MediaProps } from '../media/Media';
+import type { Box } from '../box';
+import { Media } from '../media';
 import { Separator } from '../separator/Separator';
-import { Stack, type StackProps } from '../stack/Stack';
-import { Text } from '../text/Text';
+import { Stack } from '../stack';
+import { Text } from '../text';
 
 type ItemSize = 'sm' | 'md'
 
@@ -17,7 +17,7 @@ const ITEM_MEDIA_SIZE = { sm: 'md', md: 'md' } as const satisfies Record<ItemSiz
 const ITEM_BOX = {
   sm: { radius: 'sm', inset: 'sm', gap: 'sm' },
   md: { radius: 'md', inset: 'md', gap: 'sm' },
-} as const satisfies Record<ItemSize, { radius: BoxRadius, inset: BoxPadding, gap: BoxGap }>;
+} as const satisfies Record<ItemSize, { radius: Box.Radius, inset: Box.Padding, gap: Box.Gap }>;
 
 /**
  * The size of the enclosing `ItemGroup`, or null outside one.
@@ -29,7 +29,7 @@ const ItemGroupContext = React.createContext<ItemSize | null>(null);
 /** The size of the enclosing `Item`, so its media takes the matching step. */
 const ItemSizeContext = React.createContext<ItemSize | null>(null);
 
-type ItemGroupProps = StackProps & { size?: ItemSize };
+type ItemGroupProps = Stack.Props & { size?: ItemSize };
 
 /**
  * One bordered surface that holds its rows with no gap. The rows drop their own border and corners;
@@ -52,7 +52,7 @@ function ItemGroup({ size = 'md', style, className, ...props }: ItemGroupProps):
   );
 }
 
-type ItemGroupLabelProps = StackProps & { size?: ItemSize };
+type ItemGroupLabelProps = Stack.Props & { size?: ItemSize };
 
 /**
  * A quiet label for one `ItemGroup`, such as a day in a history list.
@@ -76,7 +76,7 @@ function ItemSeparator({ ...props }: React.ComponentProps<typeof Separator>): Re
   return <Separator data-item="separator" orientation="horizontal" {...props} />;
 }
 
-type ItemProps = Omit<StackProps, 'variant' | 'orientation' | 'wrap'> & {
+type ItemProps = Omit<Stack.Props, 'variant' | 'orientation' | 'wrap'> & {
   /** The row size. Unset, the row takes its enclosing `ItemGroup`'s size, or `md`. */
   size?: ItemSize;
 };
@@ -120,7 +120,7 @@ function Item({
 }
 
 /** The row's mark. It takes the media step of the row's size unless given a `size`. */
-function ItemMedia({ size, radius = 'adaptive', variant = 'secondary', ...props }: MediaProps): React.JSX.Element {
+function ItemMedia({ size, radius = 'adaptive', variant = 'secondary', ...props }: Media.Props): React.JSX.Element {
   const itemSize = React.useContext(ItemSizeContext);
   const groupSize = React.useContext(ItemGroupContext);
   const rowSize = itemSize ?? groupSize ?? 'md';
@@ -135,7 +135,7 @@ function ItemMedia({ size, radius = 'adaptive', variant = 'secondary', ...props 
   );
 }
 
-function ItemContent({ style, ...props }: StackProps): React.JSX.Element {
+function ItemContent({ style, ...props }: Stack.Props): React.JSX.Element {
   return (
     <Stack
       flex="1"
@@ -155,7 +155,7 @@ function wrapTitleText(child: React.ReactNode): React.ReactNode {
   return child;
 }
 
-function ItemTitle({ children, style, ...props }: StackProps): React.JSX.Element {
+function ItemTitle({ children, style, ...props }: Stack.Props): React.JSX.Element {
   return (
     <Stack
       orientation="horizontal"
@@ -202,15 +202,15 @@ function ItemDescription({ ...props }: React.ComponentProps<'p'>): React.JSX.Ele
   return <Text<'p'> render={<p />} variant="description" overflow="clamp-3" data-item="description" {...props} />;
 }
 
-function ItemActions({ ...props }: StackProps): React.JSX.Element {
+function ItemActions({ ...props }: Stack.Props): React.JSX.Element {
   return <Stack orientation="horizontal" gap="sm" z="raised" data-item="actions" {...props} />;
 }
 
-function ItemHeader({ ...props }: StackProps): React.JSX.Element {
+function ItemHeader({ ...props }: Stack.Props): React.JSX.Element {
   return <Stack data-item="header" {...props} />;
 }
 
-function ItemFooter({ style, ...props }: StackProps): React.JSX.Element {
+function ItemFooter({ style, ...props }: Stack.Props): React.JSX.Element {
   return (
     <Stack
       orientation="horizontal"

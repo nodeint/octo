@@ -1,8 +1,8 @@
 import { Collapsible as CollapsiblePrimitive } from '@base-ui/react/collapsible';
 
-import { Box, type BoxProps } from '../box/Box';
+import { Box } from '../box';
 import { Icon, type IconProps } from '../icon/Icon';
-import { Stack } from '../stack/Stack';
+import { Stack } from '../stack';
 
 /**
  * A region that opens and closes: a `Collapsible` root, a `CollapsibleTrigger` that toggles it, and a
@@ -72,7 +72,7 @@ function CollapsiblePanel({
   );
 }
 
-type CollapsibleGuideProps = BoxProps
+type CollapsibleGuideProps = Box.Props
 
 /**
  * A guide line along the inline start edge of the content, which it indents from the line. Put it inside a

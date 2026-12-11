@@ -69,7 +69,8 @@ function resolveBoxPaint(
   return { paint: paintName(resolved), edge: bordered ?? (resolved.bordered ? true : undefined) };
 }
 
-function BoxRoot({
+function Box<Element extends React.ElementType = 'div'>(props: Box.Props<Element>): React.JSX.Element;
+function Box({
   variant,
   tone,
   emphasis,
@@ -107,7 +108,7 @@ function BoxRoot({
   className,
   render,
   ...props
-}: BoxProps): React.JSX.Element {
+}: Box.Props): React.JSX.Element {
   const { paint, edge } = resolveBoxPaint({ variant, tone, emphasis }, bordered);
   return useRender({
     defaultTagName: 'div',
@@ -150,31 +151,26 @@ function BoxRoot({
   });
 }
 
-/**
- * `Box` types its props from the tag it renders. The implementation cannot narrow that,
- * so the signature is declared here.
- */
-type BoxComponent = <Element extends React.ElementType = 'div'>(props: BoxProps<Element>) => React.JSX.Element;
-
-const Box = BoxRoot as BoxComponent;
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Box.Props` and the prop value types
+namespace Box {
+  /** `Element` is the tag the box renders (`div` by default); it types the native props of that tag. */
+  export type Props<Element extends React.ElementType = 'div'> = BoxProps<Element>;
+  export type Bleed = BoxBleed;
+  export type Bordered = BoxBordered;
+  export type BorderSide = BoxBorderSide;
+  export type BorderType = BoxBorderType;
+  export type BorderWidth = BoxBorderWidth;
+  export type Gap = BoxGap;
+  export type Overflow = BoxOverflow;
+  export type Padding = BoxPadding;
+  export type PaddingSide = BoxPaddingSide;
+  export type Paint = BoxPaint;
+  export type Position = BoxPosition;
+  export type Radius = BoxRadius;
+  export type Shadow = BoxShadow;
+  export type Size = BoxSize;
+  export type Width = BoxWidth;
+  export type Z = BoxZ;
+}
 
 export { Box };
-export type {
-  BoxBleed,
-  BoxBordered,
-  BoxBorderSide,
-  BoxBorderType,
-  BoxBorderWidth,
-  BoxGap,
-  BoxOverflow,
-  BoxPadding,
-  BoxPaddingSide,
-  BoxPaint,
-  BoxPosition,
-  BoxProps,
-  BoxRadius,
-  BoxShadow,
-  BoxSize,
-  BoxWidth,
-  BoxZ,
-};

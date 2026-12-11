@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Box, type BoxProps } from '@workspace/ds/box';
+import { Box } from '@workspace/ds/box';
 import { Stack } from '@workspace/ds/stack';
 import { Text } from '@workspace/ds/text';
 
@@ -34,7 +34,7 @@ const VARIANTS = [
  * A labelled Box. It pads with `p="md"` only when the caller sets no padding prop or `bleed`: an axis or side
  * overrides `p` and resets `--inset`, so a default would change the caller's padding.
  */
-function Sample({ label, children, ...props }: BoxProps & { label?: string }): React.JSX.Element {
+function Sample({ label, children, ...props }: Box.Props & { label?: string }): React.JSX.Element {
   const hasPadding = PADDING_PROPS.some((name) => props[name] !== undefined);
   return (
     <Box {...(hasPadding ? {} : { p: 'md' })} {...props}>

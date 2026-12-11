@@ -1,84 +1,86 @@
-[data-layout='flex'] {
-  display: flex;
-}
+@layer components {
+  [data-layout='flex'] {
+    display: flex;
+  }
 
-[data-layout='flex'][data-flex-inline] {
-  display: inline-flex;
-}
+  [data-layout='flex'][data-flex-inline] {
+    display: inline-flex;
+  }
 
-[data-layout='flex'][data-flex-direction='row'] {
-  flex-direction: row;
-}
+  [data-layout='flex'][data-flex-direction='row'] {
+    flex-direction: row;
+  }
 
-[data-layout='flex'][data-flex-direction='column'] {
-  flex-direction: column;
-}
+  [data-layout='flex'][data-flex-direction='column'] {
+    flex-direction: column;
+  }
 
-[data-layout='flex'][data-flex-direction='row-reverse'] {
-  flex-direction: row-reverse;
-}
+  [data-layout='flex'][data-flex-direction='row-reverse'] {
+    flex-direction: row-reverse;
+  }
 
-[data-layout='flex'][data-flex-direction='column-reverse'] {
-  flex-direction: column-reverse;
-}
+  [data-layout='flex'][data-flex-direction='column-reverse'] {
+    flex-direction: column-reverse;
+  }
 
-[data-layout='flex'][data-flex-align='flex-start'] {
-  align-items: flex-start;
-}
+  [data-layout='flex'][data-flex-align='flex-start'] {
+    align-items: flex-start;
+  }
 
-[data-layout='flex'][data-flex-align='center'] {
-  align-items: center;
-}
+  [data-layout='flex'][data-flex-align='center'] {
+    align-items: center;
+  }
 
-[data-layout='flex'][data-flex-align='flex-end'] {
-  align-items: flex-end;
-}
+  [data-layout='flex'][data-flex-align='flex-end'] {
+    align-items: flex-end;
+  }
 
-[data-layout='flex'][data-flex-align='stretch'] {
-  align-items: stretch;
-}
+  [data-layout='flex'][data-flex-align='stretch'] {
+    align-items: stretch;
+  }
 
-[data-layout='flex'][data-flex-align='baseline'] {
-  align-items: baseline;
-}
+  [data-layout='flex'][data-flex-align='baseline'] {
+    align-items: baseline;
+  }
 
-[data-layout='flex'][data-flex-justify='flex-start'] {
-  justify-content: flex-start;
-}
+  [data-layout='flex'][data-flex-justify='flex-start'] {
+    justify-content: flex-start;
+  }
 
-[data-layout='flex'][data-flex-justify='center'] {
-  justify-content: center;
-}
+  [data-layout='flex'][data-flex-justify='center'] {
+    justify-content: center;
+  }
 
-[data-layout='flex'][data-flex-justify='flex-end'] {
-  justify-content: flex-end;
-}
+  [data-layout='flex'][data-flex-justify='flex-end'] {
+    justify-content: flex-end;
+  }
 
-[data-layout='flex'][data-flex-justify='space-between'] {
-  justify-content: space-between;
-}
+  [data-layout='flex'][data-flex-justify='space-between'] {
+    justify-content: space-between;
+  }
 
-[data-layout='flex'][data-flex-justify='space-around'] {
-  justify-content: space-around;
-}
+  [data-layout='flex'][data-flex-justify='space-around'] {
+    justify-content: space-around;
+  }
 
-[data-layout='flex'][data-flex-justify='space-evenly'] {
-  justify-content: space-evenly;
-}
+  [data-layout='flex'][data-flex-justify='space-evenly'] {
+    justify-content: space-evenly;
+  }
 
-[data-layout='flex'][data-flex-wrap='nowrap'] {
-  flex-wrap: nowrap;
-}
+  [data-layout='flex'][data-flex-wrap='nowrap'] {
+    flex-wrap: nowrap;
+  }
 
-[data-layout='flex'][data-flex-wrap='wrap'] {
-  flex-wrap: wrap;
-}
+  [data-layout='flex'][data-flex-wrap='wrap'] {
+    flex-wrap: wrap;
+  }
 
-[data-layout='flex'][data-flex-wrap='wrap-reverse'] {
-  flex-wrap: wrap-reverse;
-}
+  [data-layout='flex'][data-flex-wrap='wrap-reverse'] {
+    flex-wrap: wrap-reverse;
+  }
 
-[data-layout='spacer'] {
-  flex: 1 1 0%;
-  align-self: stretch;
+  [data-layout='spacer'] {
+    flex: 1 1 0%;
+    align-self: stretch;
+  }
 }

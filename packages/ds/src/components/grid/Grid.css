@@ -1,105 +1,107 @@
-[data-layout='grid'] {
-  display: grid;
-}
+@layer components {
+  [data-grid='root'] {
+    display: grid;
+  }
 
-[data-layout='grid'][data-columns='1'] {
-  grid-template-columns: repeat(1, minmax(0, 1fr));
-}
-
-[data-layout='grid'][data-columns='2'] {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-[data-layout='grid'][data-columns='3'] {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-[data-layout='grid'][data-columns='4'] {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-[data-layout='grid'][data-columns='5'] {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-}
-
-[data-layout='grid'][data-columns='6'] {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-}
-
-@media (min-width: 40rem) {
-  [data-layout='grid'][data-columns-sm='1'] {
+  [data-grid='root'][data-columns='1'] {
     grid-template-columns: repeat(1, minmax(0, 1fr));
   }
 
-  [data-layout='grid'][data-columns-sm='2'] {
+  [data-grid='root'][data-columns='2'] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  [data-layout='grid'][data-columns-sm='3'] {
+  [data-grid='root'][data-columns='3'] {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  [data-layout='grid'][data-columns-sm='4'] {
+  [data-grid='root'][data-columns='4'] {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  [data-layout='grid'][data-columns-sm='5'] {
+  [data-grid='root'][data-columns='5'] {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 
-  [data-layout='grid'][data-columns-sm='6'] {
+  [data-grid='root'][data-columns='6'] {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
-}
 
-@media (min-width: 48rem) {
-  [data-layout='grid'][data-columns-md='1'] {
-    grid-template-columns: repeat(1, minmax(0, 1fr));
+  @media (min-width: 40rem) {
+    [data-grid='root'][data-columns-sm='1'] {
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+    }
+
+    [data-grid='root'][data-columns-sm='2'] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    [data-grid='root'][data-columns-sm='3'] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    [data-grid='root'][data-columns-sm='4'] {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    [data-grid='root'][data-columns-sm='5'] {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    [data-grid='root'][data-columns-sm='6'] {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
   }
 
-  [data-layout='grid'][data-columns-md='2'] {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  @media (min-width: 48rem) {
+    [data-grid='root'][data-columns-md='1'] {
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+    }
+
+    [data-grid='root'][data-columns-md='2'] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    [data-grid='root'][data-columns-md='3'] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    [data-grid='root'][data-columns-md='4'] {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    [data-grid='root'][data-columns-md='5'] {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    [data-grid='root'][data-columns-md='6'] {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
   }
 
-  [data-layout='grid'][data-columns-md='3'] {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+  @media (min-width: 64rem) {
+    [data-grid='root'][data-columns-lg='1'] {
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+    }
 
-  [data-layout='grid'][data-columns-md='4'] {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
+    [data-grid='root'][data-columns-lg='2'] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 
-  [data-layout='grid'][data-columns-md='5'] {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
+    [data-grid='root'][data-columns-lg='3'] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
 
-  [data-layout='grid'][data-columns-md='6'] {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-}
+    [data-grid='root'][data-columns-lg='4'] {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
 
-@media (min-width: 64rem) {
-  [data-layout='grid'][data-columns-lg='1'] {
-    grid-template-columns: repeat(1, minmax(0, 1fr));
-  }
+    [data-grid='root'][data-columns-lg='5'] {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
 
-  [data-layout='grid'][data-columns-lg='2'] {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  [data-layout='grid'][data-columns-lg='3'] {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  [data-layout='grid'][data-columns-lg='4'] {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  [data-layout='grid'][data-columns-lg='5'] {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-
-  [data-layout='grid'][data-columns-lg='6'] {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    [data-grid='root'][data-columns-lg='6'] {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
   }
 }

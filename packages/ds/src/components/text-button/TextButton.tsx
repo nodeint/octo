@@ -2,10 +2,10 @@ import { Button as ButtonPrimitive } from '@base-ui/react/button';
 
 import { type ActionEmphasis, type ActionTone } from '../../lib/action';
 import type { SurfaceTone } from '../../lib/paint';
-import type { BoxSize } from '../../types';
 import { Action } from '../action/Action';
+import type { Box } from '../box';
 import type { ButtonSize } from '../button/Button';
-import type { FlexJustify } from '../flex/Flex';
+import type { Flex } from '../flex';
 
 type TextButtonUnderline = 'none' | 'hover' | 'always';
 type TextButtonEmphasis = 'ghost' | 'ghost-subtle';
@@ -38,9 +38,9 @@ type TextButtonProps = ButtonPrimitive.Props & TextButtonPaint & {
    */
   size?: ButtonSize;
   /** Aligns the contents along the main axis. Default `flex-start`. */
-  justify?: FlexJustify;
+  justify?: Flex.Justify;
   /** The width, a step of the `--surface-w-*` scale or `full`. Without it the button is as wide as its content. */
-  width?: BoxSize;
+  width?: Box.Size;
 };
 
 /**

@@ -15,7 +15,7 @@ import {
   ListItemTrigger,
   type ListItemTriggerProps,
 } from '../list/List';
-import { Stack, type StackProps } from '../stack/Stack';
+import { Stack } from '../stack';
 
 const TRIGGER_SELECTOR = '[data-tree-trigger]';
 
@@ -78,7 +78,7 @@ function toTreeKey(key: string, direction: string): TreeKey | undefined {
   return KEY_TO_TREE_KEY[key];
 }
 
-type TreeProps = StackProps<'ul'> & {
+type TreeProps = Stack.Props<'ul'> & {
   /** Names the tree for assistive technology. A tree needs this or `aria-labelledby`. */
   'aria-label'?: string
   'aria-labelledby'?: string

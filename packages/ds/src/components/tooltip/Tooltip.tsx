@@ -3,7 +3,7 @@
 import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip';
 import * as React from 'react';
 
-import { Box } from '../box/Box';
+import { Box } from '../box';
 
 function TooltipProvider({
   delay = 0,

@@ -92,9 +92,9 @@ export const Tones: Story = {
 export const Names: Story = {
   parameters: { docs: { description: { story: 'A selection of catalog icons at the default size.' } } },
   render: (args) => (
-    <Flex gap="lg" wrap="wrap">
+    <Flex.Root gap="lg" wrap="wrap">
       {NAMES.map((name) => <Icon key={name} {...args} name={name} />)}
-    </Flex>
+    </Flex.Root>
   ),
 };
 
@@ -114,10 +114,10 @@ export const Packs: Story = {
 export const CustomSvg: Story = {
   parameters: { docs: { description: { story: 'A custom SVG passed through `render` takes the same size and tone as a catalog icon.' } } },
   render: () => (
-    <Flex gap="lg" wrap="wrap">
+    <Flex.Root gap="lg" wrap="wrap">
       <Icon render={<CustomMark />} size="lg" />
       <Icon render={<CustomMark />} size="lg" tone="primary" />
       <Icon render={<CustomMark />} size="lg" tone="destructive" emphasis="subtle" />
-    </Flex>
+    </Flex.Root>
   ),
 };

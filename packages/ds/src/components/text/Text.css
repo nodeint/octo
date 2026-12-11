@@ -1,224 +1,226 @@
-[data-text='root'][data-variant='display'] {
-  font-family: var(--role-display-family);
-  font-size: var(--role-display-size);
-  line-height: var(--role-display-leading);
-  letter-spacing: var(--role-display-tracking);
-  font-weight: var(--role-display-weight);
-}
-
-[data-text='root'][data-variant='title-lg'] {
-  font-family: var(--role-title-lg-family);
-  font-size: var(--role-title-lg-size);
-  line-height: var(--role-title-lg-leading);
-  letter-spacing: var(--role-title-lg-tracking);
-  font-weight: var(--role-title-lg-weight);
-}
-
-[data-text='root'][data-variant='title-md'] {
-  font-family: var(--role-title-md-family);
-  font-size: var(--role-title-md-size);
-  line-height: var(--role-title-md-leading);
-  letter-spacing: var(--role-title-md-tracking);
-  font-weight: var(--role-title-md-weight);
-}
-
-[data-text='root'][data-variant='title-sm'] {
-  font-family: var(--role-title-sm-family);
-  font-size: var(--role-title-sm-size);
-  line-height: var(--role-title-sm-leading);
-  letter-spacing: var(--role-title-sm-tracking);
-  font-weight: var(--role-title-sm-weight);
-}
-
-[data-text='root'][data-variant='subtitle'] {
-  font-family: var(--role-subtitle-family);
-  font-size: var(--role-subtitle-size);
-  line-height: var(--role-subtitle-leading);
-  letter-spacing: var(--role-subtitle-tracking);
-  font-weight: var(--role-subtitle-weight);
-}
-
-[data-text='root'][data-variant='body-lg'] {
-  font-size: var(--role-body-lg-size);
-  line-height: var(--role-body-lg-leading);
-  letter-spacing: var(--role-body-lg-tracking);
-  font-weight: var(--role-body-lg-weight);
-}
-
-[data-text='root'][data-variant='body'] {
-  font-size: var(--role-body-size);
-  line-height: var(--role-body-leading);
-  letter-spacing: var(--role-body-tracking);
-  font-weight: var(--role-body-weight);
-}
-
-[data-text='root'][data-variant='body-sm'] {
-  font-size: var(--role-body-sm-size);
-  line-height: var(--role-body-sm-leading);
-  letter-spacing: var(--role-body-sm-tracking);
-  font-weight: var(--role-body-sm-weight);
-}
-
-[data-text='root'][data-variant='label'] {
-  font-size: var(--role-label-size);
-  line-height: var(--role-label-leading);
-  letter-spacing: var(--role-label-tracking);
-  font-weight: var(--role-label-weight);
-}
-
-[data-text='root'][data-variant='action'] {
-  font-size: var(--role-action-size);
-  line-height: var(--role-action-leading);
-  letter-spacing: var(--role-action-tracking);
-  font-weight: var(--role-action-weight);
-}
-
-[data-text='root'][data-variant='action-sm'] {
-  font-size: var(--role-action-sm-size);
-  line-height: var(--role-action-sm-leading);
-  letter-spacing: var(--role-action-sm-tracking);
-  font-weight: var(--role-action-sm-weight);
-}
-
-[data-text='root'][data-variant='label-sm'] {
-  font-size: var(--role-label-sm-size);
-  line-height: var(--role-label-sm-leading);
-  letter-spacing: var(--role-label-sm-tracking);
-  font-weight: var(--role-label-sm-weight);
-  color: var(--variant-fg-muted);
-}
-
-[data-text='root'][data-variant='description'] {
-  font-size: var(--role-description-size);
-  line-height: var(--role-description-leading);
-  letter-spacing: var(--role-description-tracking);
-  font-weight: var(--role-description-weight);
-  color: var(--variant-fg-subtle);
-}
-
-[data-text='root'][data-variant='caption'] {
-  font-size: var(--role-caption-size);
-  line-height: var(--role-caption-leading);
-  letter-spacing: var(--role-caption-tracking);
-  font-weight: var(--role-caption-weight);
-  color: var(--variant-fg-subtle);
-}
-
-[data-text='root'][data-variant='code'] {
-  font-family: var(--role-code-family);
-  font-size: var(--role-code-size);
-  line-height: var(--role-code-leading);
-  letter-spacing: var(--role-code-tracking);
-  font-weight: var(--role-code-weight);
-}
-
-/* Text typed into an input: body size, and the larger body-lg size on a touch screen so a phone does not zoom in. */
-[data-text='root'][data-variant='field'] {
-  font-size: var(--role-field-size);
-  line-height: var(--role-field-leading);
-  letter-spacing: var(--role-field-tracking);
-  font-weight: var(--role-field-weight);
-}
-
-@media (pointer: coarse) {
-  [data-text='root'][data-variant='field'] {
-    font-size: var(--role-field-size-coarse);
+@layer components {
+  [data-text='root'][data-variant='display'] {
+    font-family: var(--role-display-family);
+    font-size: var(--role-display-size);
+    line-height: var(--role-display-leading);
+    letter-spacing: var(--role-display-tracking);
+    font-weight: var(--role-display-weight);
   }
-}
 
-/* The line height comes after the roles so it wins over a role's own leading. */
-[data-text='root'][data-line-height='none'] {
-  line-height: var(--leading-none);
-}
+  [data-text='root'][data-variant='title-lg'] {
+    font-family: var(--role-title-lg-family);
+    font-size: var(--role-title-lg-size);
+    line-height: var(--role-title-lg-leading);
+    letter-spacing: var(--role-title-lg-tracking);
+    font-weight: var(--role-title-lg-weight);
+  }
 
-[data-text='root'][data-line-height='tight'] {
-  line-height: var(--leading-tight);
-}
+  [data-text='root'][data-variant='title-md'] {
+    font-family: var(--role-title-md-family);
+    font-size: var(--role-title-md-size);
+    line-height: var(--role-title-md-leading);
+    letter-spacing: var(--role-title-md-tracking);
+    font-weight: var(--role-title-md-weight);
+  }
 
-[data-text='root'][data-line-height='snug'] {
-  line-height: var(--leading-snug);
-}
+  [data-text='root'][data-variant='title-sm'] {
+    font-family: var(--role-title-sm-family);
+    font-size: var(--role-title-sm-size);
+    line-height: var(--role-title-sm-leading);
+    letter-spacing: var(--role-title-sm-tracking);
+    font-weight: var(--role-title-sm-weight);
+  }
 
-[data-text='root'][data-line-height='normal'] {
-  line-height: var(--leading-normal);
-}
+  [data-text='root'][data-variant='subtitle'] {
+    font-family: var(--role-subtitle-family);
+    font-size: var(--role-subtitle-size);
+    line-height: var(--role-subtitle-leading);
+    letter-spacing: var(--role-subtitle-tracking);
+    font-weight: var(--role-subtitle-weight);
+  }
 
-[data-text='root'][data-line-height='relaxed'] {
-  line-height: var(--leading-relaxed);
-}
+  [data-text='root'][data-variant='body-lg'] {
+    font-size: var(--role-body-lg-size);
+    line-height: var(--role-body-lg-leading);
+    letter-spacing: var(--role-body-lg-tracking);
+    font-weight: var(--role-body-lg-weight);
+  }
 
-/* Tone and level come after the roles so they win over a role's own color. A tone's slots exist only under its data-paint. */
-[data-text='root'][data-tone] {
-  color: var(--tone-fg);
-}
+  [data-text='root'][data-variant='body'] {
+    font-size: var(--role-body-size);
+    line-height: var(--role-body-leading);
+    letter-spacing: var(--role-body-tracking);
+    font-weight: var(--role-body-weight);
+  }
 
-[data-text='root'][data-emphasis='strong'] {
-  color: var(--variant-fg, var(--tone-fg));
-}
+  [data-text='root'][data-variant='body-sm'] {
+    font-size: var(--role-body-sm-size);
+    line-height: var(--role-body-sm-leading);
+    letter-spacing: var(--role-body-sm-tracking);
+    font-weight: var(--role-body-sm-weight);
+  }
 
-[data-text='root'][data-emphasis='subtle'] {
-  color: var(--variant-fg-subtle, var(--tone-fg-subtle));
-}
+  [data-text='root'][data-variant='label'] {
+    font-size: var(--role-label-size);
+    line-height: var(--role-label-leading);
+    letter-spacing: var(--role-label-tracking);
+    font-weight: var(--role-label-weight);
+  }
 
-[data-text='root'][data-emphasis='muted'] {
-  color: var(--variant-fg-muted, var(--tone-fg-muted));
-}
+  [data-text='root'][data-variant='action'] {
+    font-size: var(--role-action-size);
+    line-height: var(--role-action-leading);
+    letter-spacing: var(--role-action-tracking);
+    font-weight: var(--role-action-weight);
+  }
 
-[data-text='root'][data-align='start'] {
-  text-align: start;
-}
+  [data-text='root'][data-variant='action-sm'] {
+    font-size: var(--role-action-sm-size);
+    line-height: var(--role-action-sm-leading);
+    letter-spacing: var(--role-action-sm-tracking);
+    font-weight: var(--role-action-sm-weight);
+  }
 
-[data-text='root'][data-align='center'] {
-  text-align: center;
-}
+  [data-text='root'][data-variant='label-sm'] {
+    font-size: var(--role-label-sm-size);
+    line-height: var(--role-label-sm-leading);
+    letter-spacing: var(--role-label-sm-tracking);
+    font-weight: var(--role-label-sm-weight);
+    color: var(--variant-fg-muted);
+  }
 
-[data-text='root'][data-align='end'] {
-  text-align: end;
-}
+  [data-text='root'][data-variant='description'] {
+    font-size: var(--role-description-size);
+    line-height: var(--role-description-leading);
+    letter-spacing: var(--role-description-tracking);
+    font-weight: var(--role-description-weight);
+    color: var(--variant-fg-subtle);
+  }
 
-[data-text='root'][data-overflow='truncate'] {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
+  [data-text='root'][data-variant='caption'] {
+    font-size: var(--role-caption-size);
+    line-height: var(--role-caption-leading);
+    letter-spacing: var(--role-caption-tracking);
+    font-weight: var(--role-caption-weight);
+    color: var(--variant-fg-subtle);
+  }
 
-[data-text='root'][data-overflow^='clamp-'] {
-  /* A clamp counts wrapped lines, so it resets the nowrap an Action or a Button passes down. */
-  white-space: normal;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
+  [data-text='root'][data-variant='code'] {
+    font-family: var(--role-code-family);
+    font-size: var(--role-code-size);
+    line-height: var(--role-code-leading);
+    letter-spacing: var(--role-code-tracking);
+    font-weight: var(--role-code-weight);
+  }
 
-[data-text='root'][data-overflow='clamp-1'] {
-  -webkit-line-clamp: 1;
-}
+  /* Text typed into an input: body size, and the larger body-lg size on a touch screen so a phone does not zoom in. */
+  [data-text='root'][data-variant='field'] {
+    font-size: var(--role-field-size);
+    line-height: var(--role-field-leading);
+    letter-spacing: var(--role-field-tracking);
+    font-weight: var(--role-field-weight);
+  }
 
-[data-text='root'][data-overflow='clamp-2'] {
-  -webkit-line-clamp: 2;
-}
+  @media (pointer: coarse) {
+    [data-text='root'][data-variant='field'] {
+      font-size: var(--role-field-size-coarse);
+    }
+  }
 
-[data-text='root'][data-overflow='clamp-3'] {
-  -webkit-line-clamp: 3;
-}
+  /* The line height comes after the roles so it wins over a role's own leading. */
+  [data-text='root'][data-line-height='none'] {
+    line-height: var(--leading-none);
+  }
 
-[data-text='root'][data-overflow='break'] {
-  overflow-wrap: anywhere;
-}
+  [data-text='root'][data-line-height='tight'] {
+    line-height: var(--leading-tight);
+  }
 
-[data-text='root'][data-overflow='pre'] {
-  overflow-wrap: anywhere;
-  white-space: pre-wrap;
-}
+  [data-text='root'][data-line-height='snug'] {
+    line-height: var(--leading-snug);
+  }
 
-[data-text='root'][data-overflow='no-wrap'] {
-  white-space: nowrap;
-}
+  [data-text='root'][data-line-height='normal'] {
+    line-height: var(--leading-normal);
+  }
 
-[data-text='root'][data-italic] {
-  font-style: italic;
-}
+  [data-text='root'][data-line-height='relaxed'] {
+    line-height: var(--leading-relaxed);
+  }
 
-[data-text='root'][data-numeric] {
-  font-variant-numeric: tabular-nums;
+  /* Tone and level come after the roles so they win over a role's own color. A tone's slots exist only under its data-paint. */
+  [data-text='root'][data-tone] {
+    color: var(--tone-fg);
+  }
+
+  [data-text='root'][data-emphasis='strong'] {
+    color: var(--variant-fg, var(--tone-fg));
+  }
+
+  [data-text='root'][data-emphasis='subtle'] {
+    color: var(--variant-fg-subtle, var(--tone-fg-subtle));
+  }
+
+  [data-text='root'][data-emphasis='muted'] {
+    color: var(--variant-fg-muted, var(--tone-fg-muted));
+  }
+
+  [data-text='root'][data-align='start'] {
+    text-align: start;
+  }
+
+  [data-text='root'][data-align='center'] {
+    text-align: center;
+  }
+
+  [data-text='root'][data-align='end'] {
+    text-align: end;
+  }
+
+  [data-text='root'][data-overflow='truncate'] {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  [data-text='root'][data-overflow^='clamp-'] {
+    /* A clamp counts wrapped lines, so it resets the nowrap an Action or a Button passes down. */
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  [data-text='root'][data-overflow='clamp-1'] {
+    -webkit-line-clamp: 1;
+  }
+
+  [data-text='root'][data-overflow='clamp-2'] {
+    -webkit-line-clamp: 2;
+  }
+
+  [data-text='root'][data-overflow='clamp-3'] {
+    -webkit-line-clamp: 3;
+  }
+
+  [data-text='root'][data-overflow='break'] {
+    overflow-wrap: anywhere;
+  }
+
+  [data-text='root'][data-overflow='pre'] {
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+
+  [data-text='root'][data-overflow='no-wrap'] {
+    white-space: nowrap;
+  }
+
+  [data-text='root'][data-italic] {
+    font-style: italic;
+  }
+
+  [data-text='root'][data-numeric] {
+    font-variant-numeric: tabular-nums;
+  }
 }

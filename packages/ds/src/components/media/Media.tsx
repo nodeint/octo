@@ -1,5 +1,5 @@
 import { resolveSurfacePaint, type SurfacePaint, type SurfaceVariant } from '../../lib/paint';
-import { Box } from '../box/Box';
+import { Box } from '../box';
 
 type MediaSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'fill';
 type MediaVariant = SurfaceVariant
@@ -38,7 +38,7 @@ function Media({
   tone,
   emphasis,
   ...props
-}: MediaProps): React.JSX.Element {
+}: Media.Props): React.JSX.Element {
   const paint = resolveSurfacePaint({ variant, tone, emphasis }, 'secondary');
   return (
     <Box
@@ -57,5 +57,15 @@ function Media({
   );
 }
 
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Media.Props` and the prop value types
+namespace Media {
+  export type Props = MediaProps;
+  export type Size = MediaSize;
+  export type Variant = MediaVariant;
+  export type Ratio = MediaRatio;
+  export type Kind = MediaKind;
+  export type Radius = MediaRadius;
+  export type Opacity = MediaOpacity;
+}
+
 export { Media };
-export type { MediaKind, MediaOpacity, MediaProps, MediaRadius, MediaRatio, MediaSize, MediaVariant };

@@ -1,7 +1,7 @@
 import * as React from 'react';
 
 import { cn } from '../../lib/utils';
-import { Flex, type FlexProps } from '../flex/Flex';
+import { Flex } from '../flex';
 import { ScrollArea, type ScrollAreaProps } from '../scroll-area/ScrollArea';
 
 /**
@@ -9,9 +9,9 @@ import { ScrollArea, type ScrollAreaProps } from '../scroll-area/ScrollArea';
  * and the `AppShellMain` area side by side in the body, in any order, on either side. It places nothing itself, so
  * a sidebar works the same here as in any other layout.
  */
-function AppShell({ className, ...props }: FlexProps): React.JSX.Element {
+function AppShell({ className, ...props }: Flex.Root.Props): React.JSX.Element {
   return (
-    <Flex
+    <Flex.Root
       direction="column"
       height="full"
       width="full"
@@ -25,9 +25,9 @@ function AppShell({ className, ...props }: FlexProps): React.JSX.Element {
 }
 
 /** The top bar. It keeps its height and draws a rule under itself. */
-function AppShellHeader({ className, ...props }: FlexProps): React.JSX.Element {
+function AppShellHeader({ className, ...props }: Flex.Root.Props): React.JSX.Element {
   return (
-    <Flex
+    <Flex.Root
       render={<header />}
       align="center"
       gap="md"
@@ -41,9 +41,9 @@ function AppShellHeader({ className, ...props }: FlexProps): React.JSX.Element {
 }
 
 /** The row under the header that holds the sidebars and the main area. It takes the free height. */
-function AppShellBody({ className, ...props }: FlexProps): React.JSX.Element {
+function AppShellBody({ className, ...props }: Flex.Root.Props): React.JSX.Element {
   return (
-    <Flex
+    <Flex.Root
       flex="1"
       overflow="hidden"
       className={cn('app-shell-body', className)}

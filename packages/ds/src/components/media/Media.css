@@ -1,126 +1,129 @@
 /*
- * Media frame shared by the media parts of media, empty, item, attachment and alert dialog. Each part adds
- * `media` beside its own class and sets the input tokens on its own root; no selector here names a
+ * Media frame shared by the media parts of media, empty, item, attachment and alert dialog. Each part carries
+ * `data-media='root'` beside its own hook and sets the input tokens on its own root; no selector here names a
  * component.
  *
  * Kind: data-media-kind says what the frame holds. Without a kind the frame keeps the step as its size.
  * - `image` clips and covers the frame with its img, has no background or border, and keeps the step as its size.
  * - `default` hugs its content (text, avatar, spinner) and keeps its paint.
  *
- * Sizes: data-media-size picks a step and declares --media-size, --media-radius and --media-icon-size from the
- * control and radius scales, as data-action-size does for an action. Tokens inherit, so a parent (item, attachment)
- * that carries data-media-size hands its step to the media inside it, and a media never names its parent.
+ * Sizes: data-media-size on a `data-media='root'` picks a step and declares --media-size, --media-radius and
+ * --media-icon-size from the control and radius scales, as data-action-size does for an action. Only a Media root
+ * takes a step; the tokens inherit to its descendants, and a media never names its parent.
  * A component overrides only what differs on its own root: --media-width, --media-height, --media-radius,
  * --media-icon-size, --media-background, --media-fg. Without a step the frame is as big as its content.
  * Spacing to neighbors and any grid placement stay with the component.
  */
-[data-media-size] {
-  &[data-media-size='xs'] {
-    --media-size: var(--control-height-xs);
-    --media-radius: var(--surface-radius-sm);
-    --media-icon-size: var(--icon-xs);
+
+@layer components {
+  [data-media='root'] {
+    &[data-media-size='xs'] {
+      --media-size: var(--control-height-xs);
+      --media-radius: var(--surface-radius-sm);
+      --media-icon-size: var(--icon-xs);
+    }
+
+    &[data-media-size='sm'] {
+      --media-size: var(--control-height-sm);
+      --media-radius: var(--surface-radius-md);
+      --media-icon-size: var(--icon-sm);
+    }
+
+    &[data-media-size='md'] {
+      --media-size: var(--control-height-md);
+      --media-radius: var(--surface-radius-md);
+      --media-icon-size: var(--icon-md);
+    }
+
+    &[data-media-size='lg'] {
+      --media-size: var(--control-height-lg);
+      --media-radius: var(--surface-radius-md);
+      --media-icon-size: var(--icon-lg);
+    }
+
+    &[data-media-size='fill'] {
+      --media-width: 100%;
+      --media-height: auto;
+      --media-radius: var(--surface-radius-md);
+      --media-icon-size: var(--icon-lg);
+    }
+
+    &[data-media-size='xl'] {
+      --media-size: var(--control-height-xl);
+      --media-radius: var(--surface-radius-md);
+      --media-icon-size: var(--icon-lg);
+    }
   }
 
-  &[data-media-size='sm'] {
-    --media-size: var(--control-height-sm);
-    --media-radius: var(--surface-radius-md);
-    --media-icon-size: var(--icon-sm);
+  /*
+   * Adaptive radius: data-media-radius='adaptive' rounds the tile concentrically with the Box that pads it, as the
+   * outer radius (--box-radius) minus the padding (--inset), never below --surface-radius-xs so a tile in a tight
+   * Box stays rounded. Without a Box that declares them it falls back to the step. The border width of the outer Box is not subtracted. Placed after the size block so it wins.
+   */
+  [data-media='root'][data-media-radius='adaptive'] {
+    --media-radius: max(var(--surface-radius-xs), calc(var(--box-radius, var(--surface-radius-md)) - var(--inset, 0px)));
   }
 
-  &[data-media-size='md'] {
-    --media-size: var(--control-height-md);
-    --media-radius: var(--surface-radius-md);
-    --media-icon-size: var(--icon-md);
+  /* data-media-radius='none' squares the frame. */
+  [data-media='root'][data-media-radius='none'] {
+    --media-radius: 0px;
   }
 
-  &[data-media-size='lg'] {
-    --media-size: var(--control-height-lg);
-    --media-radius: var(--surface-radius-md);
-    --media-icon-size: var(--icon-lg);
+  /* data-media-opacity='dim' fades the frame. */
+  [data-media='root'][data-media-opacity='dim'] {
+    opacity: var(--opacity-dim);
   }
 
-  &[data-media-size='fill'] {
-    --media-width: 100%;
-    --media-height: auto;
-    --media-radius: var(--surface-radius-md);
-    --media-icon-size: var(--icon-lg);
-  }
-
-  &[data-media-size='xl'] {
-    --media-size: var(--control-height-xl);
-    --media-radius: var(--surface-radius-md);
-    --media-icon-size: var(--icon-lg);
-  }
-}
-
-/*
- * Adaptive radius: data-media-radius='adaptive' rounds the tile concentrically with the Box that pads it, as the
- * outer radius (--box-radius) minus the padding (--inset), never below --surface-radius-xs so a tile in a tight
- * Box stays rounded. Without a Box that declares them it falls back to the step. The border width of the outer Box is not subtracted. Placed after the size block so it wins.
- */
-[data-media='root'][data-media-radius='adaptive'] {
-  --media-radius: max(var(--surface-radius-xs), calc(var(--box-radius, var(--surface-radius-md)) - var(--inset, 0px)));
-}
-
-/* data-media-radius='none' squares the frame. */
-[data-media='root'][data-media-radius='none'] {
-  --media-radius: 0px;
-}
-
-/* data-media-opacity='dim' fades the frame. */
-[data-media='root'][data-media-opacity='dim'] {
-  opacity: var(--opacity-dim);
-}
-
-/*
- * A media tile is a Box: the Box paints it (data-paint) and draws its border (bordered). Only a component that
- * sets --media-background or --media-fg on its own root overrides the paint, by the rule after this one.
- */
-[data-media='root'] {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: var(--media-width, var(--media-size, auto));
-  height: var(--media-height, var(--media-size, auto));
-  aspect-ratio: var(--media-ratio, 1);
-  border-radius: var(--media-radius, var(--surface-radius-md));
-
-  &[data-media-ratio='4:3'] { --media-ratio: 4 / 3; }
-  &[data-media-ratio='3:4'] { --media-ratio: 3 / 4; }
-  &[data-media-ratio='16:9'] { --media-ratio: 16 / 9; }
-  &[data-media-ratio='9:16'] { --media-ratio: 9 / 16; }
-
-  /* A ratio other than 1:1 keeps the step as the width and lets the height follow. */
-  &:is([data-media-ratio='4:3'], [data-media-ratio='3:4'], [data-media-ratio='16:9'], [data-media-ratio='9:16']) {
-    --media-height: auto;
-  }
-
-  /* Glyph size inside the frame. --icon-size is what Spinner and Icon read. A size-* class on the svg opts out. */
-  & svg {
-    --icon-size: var(--media-icon-size, var(--icon-md));
-    width: var(--icon-size);
-    height: var(--icon-size);
-    pointer-events: none;
+  /*
+   * A media tile is a Box: the Box paints it (data-paint) and draws its border (bordered). Only a component that
+   * sets --media-background or --media-fg on its own root overrides the paint, by the rule after this one.
+   */
+  [data-media='root'] {
+    display: flex;
     flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--media-width, var(--media-size, auto));
+    height: var(--media-height, var(--media-size, auto));
+    aspect-ratio: var(--media-ratio, 1);
+    border-radius: var(--media-radius, var(--surface-radius-md));
+
+    &[data-media-ratio='4:3'] { --media-ratio: 4 / 3; }
+    &[data-media-ratio='3:4'] { --media-ratio: 3 / 4; }
+    &[data-media-ratio='16:9'] { --media-ratio: 16 / 9; }
+    &[data-media-ratio='9:16'] { --media-ratio: 9 / 16; }
+
+    /* A ratio other than 1:1 keeps the step as the width and lets the height follow. */
+    &:is([data-media-ratio='4:3'], [data-media-ratio='3:4'], [data-media-ratio='16:9'], [data-media-ratio='9:16']) {
+      --media-height: auto;
+    }
+
+    /* Glyph size inside the frame. --icon-size is what Spinner and Icon read. A size-* class on the svg opts out. */
+    & svg {
+      --icon-size: var(--media-icon-size, var(--icon-md));
+      width: var(--icon-size);
+      height: var(--icon-size);
+      pointer-events: none;
+      flex-shrink: 0;
+    }
+
+    /* An image is its own picture: no tile behind it and no painted border. */
+    &[data-media-kind='image'] {
+      overflow: hidden;
+    }
+
+    &[data-media-kind='image'] > img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
   }
 
-  /* An image is its own picture: no tile behind it and no painted border. */
-  &[data-media-kind='image'] {
-    overflow: hidden;
-  }
-
-  &[data-media-kind='image'] > img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-}
-
-/* Beats the Box paint ([data-box='root'][data-paint]); a media that sets neither token keeps the paint. */
-[data-media='root'] {
-  &[data-media-kind='image'] {
-    border-color: transparent;
-    background-color: transparent;
+  /* Beats the Box paint ([data-box='root'][data-paint]); a media that sets neither token keeps the paint. */
+  [data-media='root'] {
+    &[data-media-kind='image'] {
+      border-color: transparent;
+      background-color: transparent;
+    }
   }
 }

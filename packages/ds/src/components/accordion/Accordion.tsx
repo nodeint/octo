@@ -1,9 +1,9 @@
 import { Accordion as AccordionPrimitive } from '@base-ui/react/accordion';
 
-import { Box, type BoxProps } from '../box/Box';
+import { Box } from '../box';
 import { Icon as IconBase, type IconProps } from '../icon/Icon';
 import { Separator as SeparatorBase, type SeparatorProps } from '../separator/Separator';
-import { Stack } from '../stack/Stack';
+import { Stack } from '../stack';
 import { TextButton } from '../text-button/TextButton';
 
 /**
@@ -133,7 +133,7 @@ function Guide({
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Accordion.Guide.Props`
 namespace Guide {
-  export type Props = BoxProps;
+  export type Props = Box.Props;
 }
 
 /** The glyph of an `Accordion.Trigger`: a `chevron-down` that turns while the panel is open. */

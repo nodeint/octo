@@ -2,9 +2,9 @@ import * as React from 'react';
 
 import { withDefaultVariant } from '../../lib/action';
 import { cn } from '../../lib/utils';
-import { Box, type BoxProps } from '../box/Box';
+import { Box } from '../box';
 import { Button } from '../button/Button';
-import { Float } from '../float/Float';
+import { Float } from '../float';
 import {
   Item,
   ItemActions,
@@ -14,10 +14,10 @@ import {
   ItemTitle,
   ItemTrigger,
 } from '../item/Item';
-import { Media, type MediaProps, type MediaRatio } from '../media/Media';
+import { Media } from '../media';
 import { Spinner } from '../spinner/Spinner';
-import { Stack, type StackProps } from '../stack/Stack';
-import { Text } from '../text/Text';
+import { Stack } from '../stack';
+import { Text } from '../text';
 import { TextButton } from '../text-button/TextButton';
 
 type AttachmentState = 'idle' | 'uploading' | 'processing' | 'error' | 'done';
@@ -59,7 +59,7 @@ function Attachment({ state = 'done', ...props }: AttachmentProps): React.JSX.El
 }
 
 /** The file's mark. An image dims while it uploads or processes. */
-function AttachmentMedia({ kind, ...props }: MediaProps): React.JSX.Element {
+function AttachmentMedia({ kind, ...props }: Media.Props): React.JSX.Element {
   const { state } = React.useContext(AttachmentContext);
   const isBusy = state === 'uploading' || state === 'processing';
   return (
@@ -72,11 +72,11 @@ function AttachmentMedia({ kind, ...props }: MediaProps): React.JSX.Element {
   );
 }
 
-function AttachmentContent({ ...props }: StackProps): React.JSX.Element {
+function AttachmentContent({ ...props }: Stack.Props): React.JSX.Element {
   return <ItemContent {...props} />;
 }
 
-function AttachmentTitle({ className, ...props }: StackProps): React.JSX.Element {
+function AttachmentTitle({ className, ...props }: Stack.Props): React.JSX.Element {
   const { state } = React.useContext(AttachmentContext);
   const isBusy = state === 'uploading' || state === 'processing';
   return <ItemTitle className={cn(isBusy && 'shimmer', className)} {...props} />;
@@ -96,7 +96,7 @@ function AttachmentDescription({ ...props }: React.ComponentProps<'p'>): React.J
 }
 
 /** Controls beside the file. */
-function AttachmentActions({ ...props }: StackProps): React.JSX.Element {
+function AttachmentActions({ ...props }: Stack.Props): React.JSX.Element {
   return <ItemActions {...props} />;
 }
 
@@ -112,11 +112,11 @@ function AttachmentTrigger({ ...props }: React.ComponentProps<typeof ItemTrigger
   return <ItemTrigger {...props} />;
 }
 
-type AttachmentPreviewProps = Omit<BoxProps, 'bleed'> & {
+type AttachmentPreviewProps = Omit<Box.Props, 'bleed'> & {
   /** Reaches the top and both sides of the attachment, over its padding, and rounds the top corners. */
   bleed?: boolean;
   /** Width to height of the picture. Defaults to `1:1`. */
-  ratio?: MediaRatio;
+  ratio?: Media.Ratio;
 };
 
 /**
@@ -181,7 +181,7 @@ function AttachmentPreviewAction(props: React.ComponentProps<typeof Button>): Re
 }
 
 /** A wrapping row of attachments. */
-function AttachmentGroup({ ...props }: StackProps): React.JSX.Element {
+function AttachmentGroup({ ...props }: Stack.Props): React.JSX.Element {
   return <Stack orientation="horizontal" gap="sm" wrap align="start" width="full" {...props} />;
 }
 

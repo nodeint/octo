@@ -1,17 +1,14 @@
 import { useRender } from '@base-ui/react/use-render';
 import * as React from 'react';
 
-import type { BoxProps } from '../box/Box';
-import type { MediaProps } from '../media/Media';
-import { Media } from '../media/Media';
-import type { StackProps } from '../stack/Stack';
-import { Stack } from '../stack/Stack';
-import type { TextOverflow, TextRole } from '../text/Text';
-import { Text } from '../text/Text';
+import type { Box } from '../box';
+import { Media } from '../media';
+import { Stack } from '../stack';
+import { Text } from '../text';
 
 type HeaderSize = 'lg' | 'md' | 'sm';
 
-type HeaderProps = BoxProps & {
+type HeaderProps = Box.Props & {
   /** The type set of the title and description. `md` is the default and renders no size attribute. */
   size?: HeaderSize;
 };
@@ -19,21 +16,21 @@ type HeaderProps = BoxProps & {
 /** `start` sits beside the content. `top` takes its own line above it and keeps its size. */
 type HeaderMediaPlacement = 'start' | 'top';
 
-type HeaderMediaProps = MediaProps & {
+type HeaderMediaProps = Media.Props & {
   placement?: HeaderMediaPlacement;
 };
 type HeaderIconProps = React.ComponentProps<'div'>;
-type HeaderContentProps = StackProps;
-type HeaderActionProps = StackProps;
+type HeaderContentProps = Stack.Props;
+type HeaderActionProps = Stack.Props;
 type HeaderTitleProps = useRender.ComponentProps<'div'>;
 type HeaderDescriptionProps = useRender.ComponentProps<'div'>;
 
 /** The size the nearest Header hands down. Outside a Header it is unset and the title and description fall back. */
 const HeaderSizeContext = React.createContext<HeaderSize | undefined>(undefined);
 
-const TITLE_ROLE: Record<HeaderSize, TextRole> = { lg: 'title-md', md: 'title-sm', sm: 'label' };
-const DESCRIPTION_ROLE: Record<HeaderSize, TextRole> = { lg: 'body-lg', md: 'description', sm: 'description' };
-const DESCRIPTION_OVERFLOW: Record<HeaderSize, TextOverflow> = { lg: 'clamp-2', md: 'clamp-2', sm: 'clamp-3' };
+const TITLE_ROLE: Record<HeaderSize, Text.Role> = { lg: 'title-md', md: 'title-sm', sm: 'label' };
+const DESCRIPTION_ROLE: Record<HeaderSize, Text.Role> = { lg: 'body-lg', md: 'description', sm: 'description' };
+const DESCRIPTION_OVERFLOW: Record<HeaderSize, Text.Overflow> = { lg: 'clamp-2', md: 'clamp-2', sm: 'clamp-3' };
 
 function Header({ className, size = 'md', gap = 'sm', ...props }: HeaderProps): React.JSX.Element {
   return (

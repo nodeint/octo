@@ -69,15 +69,15 @@ type Story = StoryObj<typeof meta>;
 
 /** A fixed-height frame: the sidebar fills the height of its parent. */
 function Frame({ children }: { children: React.ReactNode }): React.JSX.Element {
-  return <Flex style={{ height: '26rem' }} bordered radius="md" overflow="hidden">{children}</Flex>;
+  return <Flex.Root style={{ height: '26rem' }} bordered radius="md" overflow="hidden">{children}</Flex.Root>;
 }
 
 function Page({ children = 'Main area' }: { children?: React.ReactNode }): React.JSX.Element {
   return (
-    <Flex direction="column" gap="sm" p="lg" flex="1">
+    <Flex.Root direction="column" gap="sm" p="lg" flex="1">
       <SidebarTrigger />
       <Text>{children}</Text>
-    </Flex>
+    </Flex.Root>
   );
 }
 

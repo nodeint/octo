@@ -5,7 +5,7 @@ import * as React from 'react';
 
 import type { OmitFromUnion } from '../../lib/paint';
 import { cn } from '../../lib/utils';
-import type { BoxProps } from '../box/Box';
+import type { Box } from '../box';
 import type { ButtonProps } from '../button/Button';
 import { Button } from '../button/Button';
 import { Icon } from '../icon/Icon';
@@ -139,7 +139,7 @@ function DialogDescription(props: DialogPrimitive.Description.Props): React.JSX.
 }
 
 /** The content between header and footer. With `scroll="inside"` it is the part that scrolls. */
-function DialogBody(props: Omit<BoxProps, 'maxHeight'>): React.JSX.Element {
+function DialogBody(props: Omit<Box.Props, 'maxHeight'>): React.JSX.Element {
   const isScrollInside = React.useContext(DialogScrollInsideContext);
   return isScrollInside
     ? <PanelScrollArea {...props} />

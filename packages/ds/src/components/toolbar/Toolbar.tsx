@@ -6,7 +6,7 @@ import { cn } from '../../lib/utils';
 import { Action } from '../action/Action';
 import { type ButtonShape, type ButtonSize } from '../button/Button';
 import { type ButtonGroupSize } from '../button-group/ButtonGroup';
-import { Stack } from '../stack/Stack';
+import { Stack } from '../stack';
 import { type ToggleSize } from '../toggle/Toggle';
 
 /** A horizontal strip; vertical is not supported. */

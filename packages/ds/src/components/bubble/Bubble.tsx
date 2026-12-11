@@ -2,8 +2,7 @@ import { createContext, use } from 'react';
 
 import type { OmitFromUnion, SurfaceEmphasis, SurfacePaint, SurfaceTone } from '../../lib/paint';
 import { resolveSurfacePaint } from '../../lib/paint';
-import type { StackProps } from '../stack/Stack';
-import { Stack } from '../stack/Stack';
+import { Stack } from '../stack';
 
 type BubbleAlign = 'start' | 'end'
 
@@ -14,7 +13,7 @@ type BubbleProps = React.ComponentProps<'div'> & SurfacePaint & {
 }
 
 /** The paint is set on `Bubble` and painted by its `BubbleContent`. */
-type BubbleContentProps = OmitFromUnion<StackProps, 'variant' | 'tone' | 'emphasis' | 'gap'>
+type BubbleContentProps = OmitFromUnion<Stack.Props, 'variant' | 'tone' | 'emphasis' | 'gap'>
 
 type BubblePaint = { tone: SurfaceTone, emphasis: SurfaceEmphasis, bordered: boolean }
 

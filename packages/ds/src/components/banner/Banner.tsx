@@ -2,7 +2,7 @@ import * as React from 'react';
 
 import type { SurfaceEmphasis, SurfaceTone, SwatchTone } from '../../lib/paint';
 import { cn } from '../../lib/utils';
-import type { BoxPadding } from '../box/Box';
+import type { Box } from '../box';
 import type {
   HeaderActionProps,
   HeaderContentProps,
@@ -49,7 +49,7 @@ const BannerToneContext = React.createContext<SurfaceTone>('base');
 type BannerSize = 'sm' | 'md'
 
 /** The padding step of each banner size; the radius takes the size itself. */
-const BANNER_PADDING = { sm: 'sm', md: 'md' } as const satisfies Record<BannerSize, BoxPadding>;
+const BANNER_PADDING = { sm: 'sm', md: 'md' } as const satisfies Record<BannerSize, Box.Padding>;
 
 type BannerProps = React.ComponentProps<'div'> & {
   variant?: BannerVariant

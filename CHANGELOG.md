@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Export `Box`, `Stack`, `Text`, `Float`, `Media` and `Grid` as flat components with types in a merged namespace, and
+  `Flex` as a namespace (breaking). `BoxProps`, `StackProps`, `TextProps`, `FloatProps`, `MediaProps` and `GridProps`
+  become `Box.Props`, `Stack.Props`, `Text.Props`, `Float.Props`, `Media.Props` and `Grid.Props`; the other
+  `Box*`, `Stack*`, `Text*`, `Float*`, `Media*`, `Grid*` and `Flex*` types drop the prefix (`Box.Size`, `Text.Role`,
+  `Flex.Justify`). `Flex` is `Flex.Root` and `Spacer` is `Flex.Spacer`; `FlexProps` is `Flex.Root.Props`.
+  `GRID_COLUMN_COUNTS` is `Grid.COLUMN_COUNTS`. `Grid` renders `data-grid="root"` (was `data-layout="grid"`). Their
+  stylesheets load with the component and are in `@layer components`.
 - Select parts by `data-<component>` attributes instead of classes and `data-slot`. The recipe classes `action`, `box`,
   `stack`, `group`, `icon`, `field-control`, `choice-control`, `disclosure-*`, `floating-*`, `scroll-*`, `panel-*` and
   `modal-*` become `data-action="root"`, `data-panel="header"`, `data-modal="content"` and so on; the modal's

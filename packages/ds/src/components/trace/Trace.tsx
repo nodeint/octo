@@ -10,8 +10,8 @@ import {
   type CollapsibleProps,
   CollapsibleTrigger,
 } from '../collapsible/Collapsible';
-import { Stack, type StackProps } from '../stack/Stack';
-import { Text, type TextProps } from '../text/Text';
+import { Stack } from '../stack';
+import { Text } from '../text';
 import { TextButton } from '../text-button/TextButton';
 
 type TraceStatus = 'running' | 'error' | 'pending';
@@ -27,11 +27,11 @@ const TraceLineContext = React.createContext<TraceLineState>({});
  * Compose a line from `TraceLine`, `TraceIcon`, `TraceTitle` and `TraceDescription`; wrap a line in a link, a
  * button, a `DialogTrigger` or a `TraceCollapsible` to make it act.
  */
-function Trace({ ...props }: StackProps): React.JSX.Element {
+function Trace({ ...props }: Stack.Props): React.JSX.Element {
   return <Stack gap="sm" align="start" width="full" {...props} />;
 }
 
-type TraceLineProps = StackProps & {
+type TraceLineProps = Stack.Props & {
   /** `error` takes the destructive tone, `pending` the muted text level, and `running` shimmers the title. */
   status?: TraceStatus;
   /**
@@ -58,7 +58,7 @@ function TraceLine({ status, emphasis, ...props }: TraceLineProps): React.JSX.El
   );
 }
 
-type TraceIconProps = StackProps;
+type TraceIconProps = Stack.Props;
 
 /** The line's mark: an `Icon` or a `Spinner`. It is hidden from assistive technology. */
 function TraceIcon({ ...props }: TraceIconProps): React.JSX.Element {
@@ -80,7 +80,7 @@ function TraceIcon({ ...props }: TraceIconProps): React.JSX.Element {
   );
 }
 
-function TraceTitle({ className, ...props }: TextProps): React.JSX.Element {
+function TraceTitle({ className, ...props }: Text.Props): React.JSX.Element {
   const { status, emphasis } = React.useContext(TraceLineContext);
   return (
     <Text
@@ -92,7 +92,7 @@ function TraceTitle({ className, ...props }: TextProps): React.JSX.Element {
   );
 }
 
-function TraceDescription({ ...props }: TextProps): React.JSX.Element {
+function TraceDescription({ ...props }: Text.Props): React.JSX.Element {
   return <Text variant="caption" emphasis="muted" numeric {...props} />;
 }
 

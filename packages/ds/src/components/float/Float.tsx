@@ -1,6 +1,6 @@
 import type * as React from 'react';
 
-import { Box, type BoxProps } from '../box/Box';
+import { Box } from '../box';
 
 type FloatPlacement =
   | 'top-start'
@@ -31,7 +31,7 @@ function resolveOffset(offset: FloatOffset | undefined): string | undefined {
   return offset === undefined ? undefined : OFFSET_TOKENS[offset] ?? offset;
 }
 
-type FloatProps = BoxProps & {
+type FloatProps = Box.Props & {
   /** Which edge, corner or center of the container the element's own center sits on. Default `top-end`. */
   placement?: FloatPlacement;
   /**
@@ -62,7 +62,7 @@ function Float({
   className,
   style,
   ...props
-}: FloatProps): React.JSX.Element {
+}: Float.Props): React.JSX.Element {
   return (
     <Box
       data-float="root"
@@ -79,5 +79,11 @@ function Float({
   );
 }
 
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Float.Props`
+namespace Float {
+  export type Props = FloatProps;
+  export type Offset = FloatOffset;
+  export type Placement = FloatPlacement;
+}
+
 export { Float };
-export type { FloatOffset, FloatPlacement, FloatProps };

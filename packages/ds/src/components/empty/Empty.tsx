@@ -5,14 +5,14 @@ import {
   type HeaderProps,
   type HeaderTitleProps,
 } from '../header/Header';
-import { Media } from '../media/Media';
-import { Stack, type StackProps } from '../stack/Stack';
-import { Text } from '../text/Text';
+import { Media } from '../media';
+import { Stack } from '../stack';
+import { Text } from '../text';
 /**
  * A dashed frame around centered content. It is a `Stack`, so it takes every `Stack` and `Box` prop:
  * `bordered={false}` and `radius="0"` drop the frame for use inside a container that already has a border.
  */
-type EmptyProps = StackProps;
+type EmptyProps = Stack.Props;
 
 function Empty({
   className,

@@ -31,8 +31,8 @@ import {
   PanelScrollArea,
 } from '../panel/Panel';
 import { Separator } from '../separator/Separator';
-import { Stack } from '../stack/Stack';
-import type { TextProps } from '../text/Text';
+import { Stack } from '../stack';
+import type { Text } from '../text';
 import { Tooltip, TooltipContent, TooltipPopup, TooltipTrigger } from '../tooltip/Tooltip';
 import {
   Tree,
@@ -310,7 +310,7 @@ function SidebarGroupHeaderActions(props: ActionAddonProps): React.JSX.Element {
 }
 
 /** The title of a `SidebarGroup`. Give it an `id` and point the group's `aria-labelledby` at it. */
-function SidebarGroupLabel(props: TextProps): React.JSX.Element {
+function SidebarGroupLabel(props: Text.Props): React.JSX.Element {
   return <ListGroupLabel {...props} />;
 }
 

@@ -1,10 +1,8 @@
 import * as React from 'react';
 
 import type { OmitFromUnion, SurfaceAxes, SurfacePaint } from '../../lib/paint';
-import type { BoxPadding, BoxProps } from '../box/Box';
-import { Box } from '../box/Box';
-import type { FlexProps } from '../flex/Flex';
-import { Flex } from '../flex/Flex';
+import { Box } from '../box';
+import { Flex } from '../flex';
 import type {
   HeaderActionProps,
   HeaderContentProps,
@@ -23,8 +21,7 @@ import {
 } from '../header/Header';
 import type { ScrollAreaProps } from '../scroll-area/ScrollArea';
 import { ScrollArea } from '../scroll-area/ScrollArea';
-import type { StackProps } from '../stack/Stack';
-import { Stack } from '../stack/Stack';
+import { Stack } from '../stack';
 
 /** One scale for every panel: space and corner radius (`recipes/panel.css`). */
 type PanelSize = 'xs' | 'sm' | 'md' | 'lg';
@@ -36,11 +33,11 @@ const DEFAULT_PAINT = { tone: 'base', emphasis: 'surface' } as const satisfies S
 const FILLED_PAINT: SurfacePaint = { tone: 'base', emphasis: 'surface-secondary' };
 
 /** The padding step of each panel size; the radius takes the size itself. */
-const PANEL_PADDING = { xs: 'xs', sm: 'sm', md: 'md', lg: 'lg' } as const satisfies Record<PanelSize, BoxPadding>;
+const PANEL_PADDING = { xs: 'xs', sm: 'sm', md: 'md', lg: 'lg' } as const satisfies Record<PanelSize, Box.Padding>;
 
 const PanelSizeContext = React.createContext<PanelSize>('md');
 
-type PanelProps = StackProps & {
+type PanelProps = Stack.Props & {
   /** Inset, gap and radius step. Defaults to `md`. */
   size?: PanelSize;
   /** Transitions color, background, border and shadow. */
@@ -152,7 +149,7 @@ function PanelHeaderDescription(props: PanelHeaderDescriptionProps): React.JSX.E
 }
 
 /** A `Box` for the content between header and footer. It pads its block axis with the panel gap. */
-function PanelBody({ className, ...props }: BoxProps): React.JSX.Element {
+function PanelBody({ className, ...props }: Box.Props): React.JSX.Element {
   return <Box data-panel="body" className={className} {...props} />;
 }
 
@@ -209,7 +206,7 @@ function PanelFigureAction({ className, ...props }: React.ComponentProps<'div'>)
   );
 }
 
-type PanelFooterProps = OmitFromUnion<FlexProps, 'bordered' | 'bleed' | 'width' | 'variant' | 'tone' | 'emphasis'> & {
+type PanelFooterProps = OmitFromUnion<Flex.Root.Props, 'bordered' | 'bleed' | 'width' | 'variant' | 'tone' | 'emphasis'> & {
   /** Draws the top rule. Defaults to `true`. */
   bordered?: boolean;
   /** Paints the muted fill. Defaults to `true`. */
@@ -225,7 +222,7 @@ function PanelFooter({ bordered = true, filled = true, className, ...props }: Pa
   const size = React.useContext(PanelSizeContext);
   const isBand = bordered || filled;
   return (
-    <Flex
+    <Flex.Root
       direction="row"
       align="center"
       data-panel-footer-bordered={bordered ? '' : undefined}

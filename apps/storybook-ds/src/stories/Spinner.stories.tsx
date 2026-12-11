@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '@workspace/ds/button';
 import { Input } from '@workspace/ds/input';
 import { InputGroup, InputGroupAddon } from '@workspace/ds/input-group';
-import type { MediaSize } from '@workspace/ds/media';
 import { Media } from '@workspace/ds/media';
 import type { SpinnerSize, SpinnerVariant } from '@workspace/ds/spinner';
 import { Spinner } from '@workspace/ds/spinner';
@@ -12,7 +11,7 @@ import { Captioned } from '../support/matrix';
 
 const SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const satisfies readonly SpinnerSize[];
 
-const MEDIA_SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const satisfies readonly MediaSize[];
+const MEDIA_SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const satisfies readonly Media.Size[];
 
 const VARIANTS = ['ring', 'spokes', 'dots', 'pulse'] as const satisfies readonly SpinnerVariant[];
 

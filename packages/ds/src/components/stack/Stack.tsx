@@ -1,9 +1,9 @@
-import { Box, type BoxProps } from '../box/Box';
+import { Box } from '../box';
 
 type StackAlign = 'start' | 'center' | 'end';
 type StackOrientation = 'vertical' | 'horizontal';
 
-type StackProps<Element extends React.ElementType = 'div'> = BoxProps<Element> & {
+type StackProps<Element extends React.ElementType = 'div'> = Box.Props<Element> & {
   /** The axis the children run along. Defaults to `vertical`. */
   orientation?: StackOrientation;
   /**
@@ -14,8 +14,13 @@ type StackProps<Element extends React.ElementType = 'div'> = BoxProps<Element> &
   wrap?: boolean;
 };
 
-function StackRoot(
-  { gap = 'xs', orientation = 'vertical', align, wrap, ...props }: StackProps,
+/**
+ * Like `Box`, `Stack` types its props from the tag it renders:
+ * `<Stack<'fieldset'> render={<fieldset />} disabled>`.
+ */
+function Stack<Element extends React.ElementType = 'div'>(props: Stack.Props<Element>): React.JSX.Element;
+function Stack(
+  { gap = 'xs', orientation = 'vertical', align, wrap, ...props }: Stack.Props,
 ): React.JSX.Element {
   return (
     <Box
@@ -29,13 +34,11 @@ function StackRoot(
   );
 }
 
-/**
- * Like `Box`, `Stack` types its props from the tag it renders:
- * `<Stack<'fieldset'> render={<fieldset />} disabled>`.
- */
-type StackComponent = <Element extends React.ElementType = 'div'>(props: StackProps<Element>) => React.JSX.Element;
-
-const Stack = StackRoot as StackComponent;
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Stack.Props`
+namespace Stack {
+  export type Props<Element extends React.ElementType = 'div'> = StackProps<Element>;
+  export type Align = StackAlign;
+  export type Orientation = StackOrientation;
+}
 
 export { Stack };
-export type { StackAlign, StackOrientation, StackProps };

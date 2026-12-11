@@ -56,7 +56,8 @@ type TextProps<Element extends React.ElementType = 'span'> = useRender.Component
   numeric?: boolean;
 };
 
-function TextRoot({
+function Text<Element extends React.ElementType = 'span'>(props: Text.Props<Element>): React.JSX.Element;
+function Text({
   className,
   variant,
   align,
@@ -68,7 +69,7 @@ function TextRoot({
   numeric = false,
   render,
   ...props
-}: TextProps): React.JSX.Element {
+}: Text.Props): React.JSX.Element {
   return useRender({
     defaultTagName: 'span',
     props: mergeProps<'span'>(
@@ -86,13 +87,14 @@ function TextRoot({
   });
 }
 
-/**
- * `Text` types its props from the tag it renders. The implementation cannot narrow that,
- * so the signature is declared here.
- */
-type TextComponent = <Element extends React.ElementType = 'span'>(props: TextProps<Element>) => React.JSX.Element;
-
-const Text = TextRoot as TextComponent;
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Text.Props` and the prop value types
+namespace Text {
+  export type Props<Element extends React.ElementType = 'span'> = TextProps<Element>;
+  export type Role = TextRole;
+  export type Align = TextAlign;
+  export type Emphasis = TextEmphasis;
+  export type LineHeight = TextLineHeight;
+  export type Overflow = TextOverflow;
+}
 
 export { Text };
-export type { TextAlign, TextEmphasis,TextLineHeight, TextOverflow, TextProps, TextRole };

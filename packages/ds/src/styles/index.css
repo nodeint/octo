@@ -8,7 +8,7 @@
  *   components per-part tokens (components.css) and every component, so a component rule beats a recipe rule whatever the specificity
  *   appearance data-appearance-* maps; they rebind tokens, so they beat every token a lower layer declares
  *   utilities  override classes (utilities.css), after every component
- * The design system components (Box, Flex, Grid, Stack, Text) are imported here; a consumer imports its own into the components layer.
+ * A component imports its own stylesheet from its `index.ts`; a consumer imports its own into the components layer.
  * Nothing in this package is unlayered, so a consumer's own CSS always wins.
  */
 @layer base, theme, layout, recipes, components, appearance, utilities;
@@ -36,7 +36,6 @@
 /* Components */
 @import "./components.css" layer(components);
 @import "../components/action/Action.css" layer(components);
-@import "../components/media/Media.css" layer(components);
 @import "../components/header/Header.css" layer(components);
 @import "../components/scroll-area/ScrollArea.css" layer(components);
 @import "../components/scrollable/Scrollable.css" layer(components);
@@ -64,10 +63,6 @@
 @import "../components/switch/Switch.css" layer(components);
 @import "../components/slider/Slider.css" layer(components);
 @import "../components/field/Field.css" layer(components);
-@import "../components/flex/Flex.css" layer(components);
-@import "../components/float/Float.css" layer(components);
-@import "../components/grid/Grid.css" layer(components);
-@import "../components/text/Text.css" layer(components);
 @import "../components/text-highlight/TextHighlight.css" layer(components);
 @import "../components/textarea/Textarea.css" layer(components);
 @import "../components/icon/Icon.css" layer(components);

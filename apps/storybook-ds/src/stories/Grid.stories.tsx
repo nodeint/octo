@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Box } from '@workspace/ds/box';
-import { Grid, GRID_COLUMN_COUNTS } from '@workspace/ds/grid';
+import { Grid } from '@workspace/ds/grid';
 import { Stack } from '@workspace/ds/stack';
 import { Text } from '@workspace/ds/text';
 
@@ -19,7 +19,7 @@ function Cell({ children }: { children?: React.ReactNode }): React.JSX.Element {
   );
 }
 
-const { two, three, four, five, six } = GRID_COLUMN_COUNTS;
+const { two, three, four, five, six } = Grid.COLUMN_COUNTS;
 const COLUMN_OPTIONS = [1, two, three, four, five, six] as const;
 const SIX = six;
 const THREE = three;

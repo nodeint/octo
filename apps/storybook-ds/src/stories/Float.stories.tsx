@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Badge } from '@workspace/ds/badge';
 import { Box } from '@workspace/ds/box';
-import { Float, type FloatPlacement } from '@workspace/ds/float';
+import { Float } from '@workspace/ds/float';
 
 import { Matrix } from '../support/matrix';
 
@@ -15,7 +15,7 @@ const PLACEMENTS = [
   'bottom-start',
   'bottom-center',
   'bottom-end',
-] as const satisfies readonly FloatPlacement[];
+] as const satisfies readonly Float.Placement[];
 
 const meta = {
   title: 'Components/Float',

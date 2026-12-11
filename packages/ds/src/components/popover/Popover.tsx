@@ -3,7 +3,7 @@
 import { Popover as PopoverPrimitive } from '@base-ui/react/popover';
 import * as React from 'react';
 
-import { Box, type BoxSize } from '../box/Box';
+import { Box } from '../box';
 
 function Popover({ ...props }: PopoverPrimitive.Root.Props): React.JSX.Element {
   return <PopoverPrimitive.Root data-popover="root" {...props} />;
@@ -54,7 +54,7 @@ function PopoverPopup({
 
 type PopoverContentProps = React.ComponentProps<'div'> & {
   /** A step of the box size scale. Omitted, the popover is as wide as its content. */
-  width?: BoxSize
+  width?: Box.Size
   /** `none` drops the padding and caps the height to the viewport, for content that paints its own edges. */
   inset?: 'none'
   /** Match the width of the anchor, for a panel that opens over its own field. Use it without `width`. */

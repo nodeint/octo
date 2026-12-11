@@ -3,7 +3,7 @@ import { Button as ButtonPrimitive } from '@base-ui/react/button';
 import type { ApprovedActionPaint } from '../../lib/action';
 import type { FlexItem } from '../../lib/flex';
 import { Action } from '../action/Action';
-import type { FlexJustify } from '../flex/Flex';
+import type { Flex } from '../flex';
 
 type ButtonSize = 'xs' | 'sm' | 'md' | 'lg';
 type ButtonShape = 'default' | 'icon';
@@ -22,7 +22,7 @@ type ButtonProps = ButtonPrimitive.Props & ApprovedActionPaint & {
   /** The flex item sizing of the action inside a flex container. */
   flex?: FlexItem;
   /** Aligns the contents along the main axis. Defaults to center. */
-  justify?: FlexJustify;
+  justify?: Flex.Justify;
   /**
    * Draws the border in the paint's border color. Without it the action follows its preset
    * (`variant="outline"` draws it); `false` removes the border a preset draws.

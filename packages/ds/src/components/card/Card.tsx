@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-import type { MediaProps } from '../media/Media';
+import type { Media } from '../media';
 import {
   Panel,
   PanelBody,
@@ -47,7 +47,7 @@ function CardHeader({ className, ...props }: React.ComponentProps<'div'>): React
   );
 }
 
-function CardHeaderMedia({ className, ...props }: MediaProps): React.JSX.Element {
+function CardHeaderMedia({ className, ...props }: Media.Props): React.JSX.Element {
   return (
     <PanelHeaderMedia
       className={className}

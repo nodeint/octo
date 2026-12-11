@@ -4,8 +4,9 @@ import { useRender } from '@base-ui/react/use-render';
 import { type ActionPaint, resolveActionPaint, withDefaultVariant } from '../../lib/action';
 import { toBoxState } from '../../lib/box-state';
 import { paintName } from '../../lib/paint';
-import type { BoxBordered, BoxPaddingProps, BoxRadius, BoxSize, BoxStyleProps } from '../../types';
-import type { FlexJustify } from '../flex/Flex';
+import type { BoxPaddingProps, BoxStyleProps } from '../../types';
+import type { Box } from '../box';
+import type { Flex } from '../flex';
 
 /**
  * A size is a preset of height, inline inset, gap, radius and text step (`--action-*` in components/action/Action.css).
@@ -29,7 +30,7 @@ type ActionHeight = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | 'auto';
 type ActionShape = 'default' | 'icon' | 'text';
 
 /** `adaptive` rounds the action concentrically with the Box around it; else a step of `--action-radius-*`. */
-type ActionRadius = BoxRadius | 'adaptive';
+type ActionRadius = Box.Radius | 'adaptive';
 
 /** When the label of a `text` shape is underlined. */
 type ActionUnderline = 'none' | 'hover' | 'always';
@@ -46,11 +47,11 @@ type ActionBoxBaseProps<Element extends React.ElementType = 'div'> = useRender.C
     /** When the label of a `text` shape is underlined. Default `none`. */
     underline?: ActionUnderline;
     /** Aligns the contents along the main axis. Defaults to center. */
-    justify?: FlexJustify;
+    justify?: Flex.Justify;
     /** The corner radius on every corner. */
     radius?: ActionRadius;
     /** The width, a step of the `--surface-w-*` scale or `full`. */
-    width?: BoxSize;
+    width?: Box.Size;
     /** The height, a step of the `--control-height-*` scale or `full`. */
     height?: ActionHeight;
     /** The space between children, a step of the `--control-gap-*` scale. */
@@ -69,8 +70,8 @@ type ActionProps<Element extends React.ElementType = 'div'> = ActionBoxProps<Ele
 /** The paint name and the border edge an action draws. Without `variant`, `tone` and `emphasis` it is `default`. */
 function resolveActionBoxPaint(
   input: { variant?: ActionPaint['variant'], tone?: ActionPaint['tone'], emphasis?: ActionPaint['emphasis'] },
-  bordered: BoxBordered | undefined
-): { paint: string, edge: BoxBordered | undefined } {
+  bordered: Box.Bordered | undefined
+): { paint: string, edge: Box.Bordered | undefined } {
   const resolved = resolveActionPaint(input, 'default');
   return { paint: paintName(resolved), edge: bordered ?? (resolved.bordered ? true : undefined) };
 }
@@ -79,10 +80,10 @@ type ActionOwn = {
   interactive: boolean
   className: string | undefined
   paint: string
-  edge: BoxBordered | undefined
+  edge: Box.Bordered | undefined
   size: ActionSize | undefined
   shape: ActionShape | undefined
-  justify: FlexJustify | undefined
+  justify: Flex.Justify | undefined
   underline: ActionUnderline | undefined
   radius: ActionRadius | undefined
 };

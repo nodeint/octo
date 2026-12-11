@@ -1,7 +1,7 @@
 import type { OmitFromUnion } from '../../lib/paint';
-import { Box, type BoxProps } from '../box/Box';
+import { Box } from '../box';
 import type { ButtonSize } from '../button/Button';
-import { Stack, type StackProps } from '../stack/Stack';
+import { Stack } from '../stack';
 
 /** The control height scale shared with `Button`, `Select` and `Toggle`. */
 type SkeletonSize = ButtonSize;
@@ -12,7 +12,7 @@ type SkeletonSize = ButtonSize;
  */
 type SkeletonShape = 'rect' | 'text' | 'circle';
 
-type SkeletonProps = OmitFromUnion<BoxProps, 'children'> & {
+type SkeletonProps = OmitFromUnion<Box.Props, 'children'> & {
   /** The silhouette. Default `rect`. */
   shape?: SkeletonShape;
   /**
@@ -45,7 +45,7 @@ function Skeleton({ className, shape = 'rect', size, ...props }: SkeletonProps):
   );
 }
 
-type SkeletonTextProps = OmitFromUnion<StackProps, 'children' | 'orientation' | 'align' | 'wrap'> & {
+type SkeletonTextProps = OmitFromUnion<Stack.Props, 'children' | 'orientation' | 'align' | 'wrap'> & {
   /** How many lines. The last one is shorter. Default 3. */
   lines?: number;
 };

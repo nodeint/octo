@@ -3,7 +3,7 @@
 import { ToggleGroup as ToggleGroupPrimitive } from '@base-ui/react/toggle-group';
 
 import { type GroupVariant, resolveGroupPaint } from '../../lib/group-paint';
-import { Stack } from '../stack/Stack';
+import { Stack } from '../stack';
 import type { ToggleSize } from '../toggle/Toggle';
 
 type ToggleGroupVariant = GroupVariant

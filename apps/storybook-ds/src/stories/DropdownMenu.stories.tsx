@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type { ActionVariant, BoxSize, ButtonSize, MenuItemVariant } from '@workspace/ds';
+import type { ActionVariant, Box, ButtonSize, MenuItemVariant } from '@workspace/ds';
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -32,7 +32,7 @@ import { browserPointer } from '../support/pointer';
 const VARIANTS = ['default', 'outline', 'secondary', 'ghost', 'muted', 'destructive'] as const satisfies readonly ActionVariant[];
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const satisfies readonly ButtonSize[];
 const ITEM_VARIANTS = ['ghost', 'destructive'] as const satisfies readonly MenuItemVariant[];
-const WIDTHS = ['xs', 'sm', 'md', 'lg', 'xl'] as const satisfies readonly BoxSize[];
+const WIDTHS = ['xs', 'sm', 'md', 'lg', 'xl'] as const satisfies readonly Box.Size[];
 
 const meta = {
   title: 'Components/DropdownMenu',

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Stack } from '@workspace/ds/stack';
-import { Text, type TextRole } from '@workspace/ds/text';
+import { Text } from '@workspace/ds/text';
 import { expect } from 'storybook/test';
 
 import { Captioned } from '../support/matrix';
@@ -8,9 +8,9 @@ import { Captioned } from '../support/matrix';
 const ROLES = [
   'display', 'title-lg', 'title-md', 'title-sm', 'subtitle', 'body-lg', 'body', 'body-sm',
   'label', 'label-sm', 'action', 'action-sm', 'description', 'caption', 'code', 'field',
-] as const satisfies readonly TextRole[];
+] as const satisfies readonly Text.Role[];
 
-const ROLE_GROUPS: readonly { name: string; roles: readonly TextRole[] }[] = [
+const ROLE_GROUPS: readonly { name: string; roles: readonly Text.Role[] }[] = [
   { name: 'Heading', roles: ['display', 'title-lg', 'title-md', 'title-sm', 'subtitle'] },
   { name: 'Body', roles: ['body-lg', 'body', 'body-sm'] },
   { name: 'Label and action', roles: ['label', 'label-sm', 'action', 'action-sm'] },

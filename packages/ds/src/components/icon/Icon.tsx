@@ -5,7 +5,7 @@ import { useRender } from '@base-ui/react/use-render';
 import type { ComponentType, ReactNode } from 'react';
 
 import { paintName, type SurfaceTone } from '../../lib/paint';
-import type { TextEmphasis } from '../text/Text';
+import type { Text } from '../text';
 import { ICON_NAMES, type IconName } from './iconNames';
 import { useIconPack } from './IconProvider';
 
@@ -27,7 +27,7 @@ type IconBaseProps = Omit<React.ComponentProps<'svg'>, 'children'> & {
    */
   tone?: SurfaceTone;
   /** The color level within the tone, or within the inherited paint when `tone` is unset. */
-  emphasis?: TextEmphasis;
+  emphasis?: Text.Emphasis;
 };
 
 export type IconProps = IconBaseProps & {

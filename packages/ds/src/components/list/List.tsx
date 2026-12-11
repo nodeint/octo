@@ -1,17 +1,17 @@
 import type { MenuItemVariant } from '../../lib/menu-item';
 import { Action, ActionAddon, type ActionAddonProps, ActionBox, type ActionBoxProps, type ActionProps, type ActionSize } from '../action/Action';
 import { Icon, type IconProps } from '../icon/Icon';
-import { Stack, type StackProps } from '../stack/Stack';
-import { Text, type TextProps } from '../text/Text';
+import { Stack } from '../stack';
+import { Text } from '../text';
 
-type ListProps = StackProps;
+type ListProps = Stack.Props;
 
 /** A column of `ListItem` or `ListItemButton` rows. It sets no `role`, so a button in it stays a plain button. */
 function List(props: ListProps): React.JSX.Element {
   return <Stack data-list="root" {...props} />;
 }
 
-type ListPopupContentProps = StackProps;
+type ListPopupContentProps = Stack.Props;
 
 /**
  * The surface of a popup of rows: an elevated base column. It grows with its rows and scrolls only when the popup
@@ -38,7 +38,7 @@ function ListPopupContent({ width = 'sm', ...props }: ListPopupContentProps): Re
   );
 }
 
-type ListGroupProps = StackProps;
+type ListGroupProps = Stack.Props;
 
 /** A set of rows. Put a `ListGroupHeader` first and name the group with `aria-labelledby` pointing at its `id`. */
 function ListGroup(props: ListGroupProps): React.JSX.Element {
@@ -56,7 +56,7 @@ function ListGroupHeaderActions(props: ActionAddonProps): React.JSX.Element {
 }
 
 /** The title of a `ListGroup`. Give it an `id` and point the group's `aria-labelledby` at it. */
-function ListGroupLabel(props: TextProps): React.JSX.Element {
+function ListGroupLabel(props: Text.Props): React.JSX.Element {
   return <Text variant="label-sm" emphasis="subtle" data-list="group-label" {...props} />;
 }
 
@@ -162,7 +162,7 @@ function ListIcon(props: ListIconProps): React.JSX.Element {
 }
 
 /** The text column of a row. It takes the space between the icons and holds a title and a description. */
-function ListItemContent(props: StackProps): React.JSX.Element {
+function ListItemContent(props: Stack.Props): React.JSX.Element {
   return (
     <Stack
       render={<span />}

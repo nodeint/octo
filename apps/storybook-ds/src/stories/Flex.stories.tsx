@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Box } from '@workspace/ds/box';
-import { Flex, Spacer } from '@workspace/ds/flex';
+import { Flex } from '@workspace/ds/flex';
 import { Stack } from '@workspace/ds/stack';
 import { Text } from '@workspace/ds/text';
 import type * as React from 'react';
@@ -37,7 +37,7 @@ function Block({ style, ...props }: React.ComponentProps<'div'>): React.JSX.Elem
 
 const meta = {
   title: 'Components/Flex',
-  component: Flex,
+  component: Flex.Root,
   tags: ['autodocs'],
   argTypes: {
     ...hiddenBoxArgTypes,
@@ -69,7 +69,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof Flex>;
+} satisfies Meta<typeof Flex.Root>;
 
 export default meta;
 
@@ -86,100 +86,100 @@ export const Demo: Story = {
   },
   render: (args) => (
     <div style={{ display: 'flex', width: '100%' }}>
-      <Flex {...args}>
+      <Flex.Root {...args}>
         <Block style={{ flex: 1 }} />
         <Block style={{ flex: 1 }} />
         <Block style={{ flex: 1 }} />
-      </Flex>
+      </Flex.Root>
     </div>
   ),
 };
 export const Directions: Story = {
   parameters: { docs: { description: { story: 'Every `direction`: the main axis and the order of the children.' } } },
   render: () => (
-    <Flex gap="2xl" wrap="wrap">
+    <Flex.Root gap="2xl" wrap="wrap">
       {DIRECTIONS.map((direction) => (
         <Captioned key={direction} caption={`direction="${direction}"`}>
-          <Flex gap="sm" direction={direction}>
+          <Flex.Root gap="sm" direction={direction}>
             <Block>1</Block>
             <Block>2</Block>
             <Block>3</Block>
-          </Flex>
+          </Flex.Root>
         </Captioned>
       ))}
-    </Flex>
+    </Flex.Root>
   ),
 };
 
 export const Alignments: Story = {
   parameters: { docs: { description: { story: 'Every `align` value: alignment along the cross axis.' } } },
   render: () => (
-    <Flex direction="column" gap="lg">
+    <Flex.Root direction="column" gap="lg">
       {ALIGNS.map((align) => (
         <Stack key={align} gap="sm">
           <Text variant="caption">{`align="${align}"`}</Text>
-          <Flex gap="lg" align={align} style={{ height: '3.5rem' }}>
+          <Flex.Root gap="lg" align={align} style={{ height: '3.5rem' }}>
             <Block style={{ height: 'auto', minHeight: '1rem' }} />
             <Block style={{ height: 'auto', minHeight: '2rem' }} />
             <Block style={{ height: 'auto', minHeight: '2.5rem' }} />
-          </Flex>
+          </Flex.Root>
         </Stack>
       ))}
-    </Flex>
+    </Flex.Root>
   ),
 };
 
 export const Justifications: Story = {
   parameters: { docs: { description: { story: 'Every `justify` value: alignment along the main axis.' } } },
   render: () => (
-    <Flex direction="column" gap="lg">
+    <Flex.Root direction="column" gap="lg">
       {JUSTIFIES.map((justify) => (
         <Stack key={justify} gap="sm">
           <Text variant="caption">{`justify="${justify}"`}</Text>
-          <Flex gap="lg" justify={justify}>
+          <Flex.Root gap="lg" justify={justify}>
             <Block style={{ width: '5rem' }} />
             <Block style={{ width: '5rem' }} />
             <Block style={{ width: '5rem' }} />
-          </Flex>
+          </Flex.Root>
         </Stack>
       ))}
-    </Flex>
+    </Flex.Root>
   ),
 };
 
 export const Wraps: Story = {
   parameters: { docs: { description: { story: 'Every `wrap` value, when the children overflow the parent.' } } },
   render: () => (
-    <Flex direction="column" gap="lg">
+    <Flex.Root direction="column" gap="lg">
       {WRAPS.map((wrap) => (
         <Stack key={wrap} gap="sm">
           <Text variant="caption">{`wrap="${wrap}"`}</Text>
-          <Flex gap="lg" wrap={wrap} style={{ maxWidth: '31rem' }}>
+          <Flex.Root gap="lg" wrap={wrap} style={{ maxWidth: '31rem' }}>
             <Block style={{ width: '12.5rem' }}>1</Block>
             <Block style={{ width: '12.5rem' }}>2</Block>
             <Block style={{ width: '12.5rem' }}>3</Block>
-          </Flex>
+          </Flex.Root>
         </Stack>
       ))}
-    </Flex>
+    </Flex.Root>
   ),
 };
 
 export const Gaps: Story = {
   parameters: { docs: { description: { story: 'Every gap step, smallest first.' } } },
   render: () => (
-    <Flex direction="column" gap="lg">
+    <Flex.Root direction="column" gap="lg">
       {GAPS.map((gap) => (
         <Stack key={gap} gap="sm">
           <Text variant="caption">{`gap="${gap}"`}</Text>
-          <Flex gap={gap}>
+          <Flex.Root gap={gap}>
             <Block />
             <Block />
             <Block />
-          </Flex>
+          </Flex.Root>
         </Stack>
       ))}
-    </Flex>
+    </Flex.Root>
   ),
 };
 
@@ -197,8 +197,8 @@ export const ItemSizing: Story = {
       ] as const).map(([caption, sizing]) => (
         <Captioned key={caption} caption={caption}>
           <div style={{ display: 'flex', gap: '0.5rem', width: '100%' }}>
-            <Flex {...sizing}><Block style={{ flex: 1 }}>item</Block></Flex>
-            <Flex grow={1}><Block style={{ flex: 1 }}>grow=1</Block></Flex>
+            <Flex.Root {...sizing}><Block style={{ flex: 1 }}>item</Block></Flex.Root>
+            <Flex.Root grow={1}><Block style={{ flex: 1 }}>grow=1</Block></Flex.Root>
           </div>
         </Captioned>
       ))}
@@ -211,19 +211,19 @@ export const Inline: Story = {
     docs: { description: { story: 'The default flex fills its line; `inline` shrinks to its content and sits in the text flow.' } },
   },
   render: () => (
-    <Flex direction="column" gap="lg">
+    <Flex.Root direction="column" gap="lg">
       <Captioned caption="inline unset: block-level">
-        <Flex gap="sm" style={{ width: '100%' }}>
+        <Flex.Root gap="sm" style={{ width: '100%' }}>
           <Block>1</Block>
           <Block>2</Block>
-        </Flex>
+        </Flex.Root>
       </Captioned>
       <Captioned caption="inline: inline-flex">
         <Text>
-          Text before <Flex inline gap="sm"><Block>1</Block><Block>2</Block></Flex> text after
+          Text before <Flex.Root inline gap="sm"><Block>1</Block><Block>2</Block></Flex.Root> text after
         </Text>
       </Captioned>
-    </Flex>
+    </Flex.Root>
   ),
 };
 
@@ -232,11 +232,11 @@ export const Order: Story = {
     docs: { description: { story: 'Set `order` on a child to change where it sits in the flex.' } },
   },
   render: () => (
-    <Flex gap="lg">
+    <Flex.Root gap="lg">
       <Block style={{ order: 1 }}>1</Block>
       <Block style={{ order: 3 }}>2</Block>
       <Block style={{ order: 2 }}>3</Block>
-    </Flex>
+    </Flex.Root>
   ),
 };
 
@@ -245,11 +245,11 @@ export const AutoMargin: Story = {
     docs: { description: { story: 'An auto margin on a flex item pushes it away from its siblings.' } },
   },
   render: () => (
-    <Flex gap="lg" justify="space-between">
+    <Flex.Root gap="lg" justify="space-between">
       <Block style={{ width: '6rem' }} />
       <Block style={{ width: '6rem', marginInlineEnd: 'auto' }} />
       <Block style={{ width: '6rem' }} />
-    </Flex>
+    </Flex.Root>
   ),
 };
 
@@ -257,15 +257,15 @@ export const WithSpacer: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`Spacer` grows to fill the space that is left, pushing the items to opposite ends.',
+        story: '`Flex.Spacer` grows to fill the space that is left, pushing the items to opposite ends.',
       },
     },
   },
   render: () => (
-    <Flex>
+    <Flex.Root>
       <Block style={{ padding: '0 1rem' }}>Box 1</Block>
-      <Spacer />
+      <Flex.Spacer />
       <Block style={{ padding: '0 1rem' }}>Box 2</Block>
-    </Flex>
+    </Flex.Root>
   ),
 };

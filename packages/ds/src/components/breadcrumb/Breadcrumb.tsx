@@ -1,7 +1,7 @@
 import { cn } from '../../lib/utils';
 import { Icon } from '../icon/Icon';
 import { LinkButton, type LinkButtonProps } from '../link-button/LinkButton';
-import { Stack, type StackProps } from '../stack/Stack';
+import { Stack } from '../stack';
 import { TextButton, type TextButtonProps, type TextButtonVariant } from '../text-button/TextButton';
 
 function Breadcrumb({ className, ...props }: React.ComponentProps<'nav'>): React.JSX.Element {
@@ -14,7 +14,7 @@ function Breadcrumb({ className, ...props }: React.ComponentProps<'nav'>): React
   );
 }
 
-function BreadcrumbList(props: StackProps): React.JSX.Element {
+function BreadcrumbList(props: Stack.Props): React.JSX.Element {
   return (
     <Stack
       render={<ol />}
@@ -25,7 +25,7 @@ function BreadcrumbList(props: StackProps): React.JSX.Element {
   );
 }
 
-function BreadcrumbItem(props: StackProps): React.JSX.Element {
+function BreadcrumbItem(props: Stack.Props): React.JSX.Element {
   return (
     <Stack
       render={<li />}

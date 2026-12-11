@@ -5,18 +5,17 @@ import { Fieldset as FieldsetPrimitive } from '@base-ui/react/fieldset';
 import type { ReactNode } from 'react';
 
 import type { OmitFromUnion } from '../../lib/paint';
-import { Box, type BoxProps } from '../box/Box';
+import { Box } from '../box';
 import { Separator } from '../separator/Separator';
-import type { StackProps } from '../stack/Stack';
-import { Stack } from '../stack/Stack';
-import { Text, type TextProps } from '../text/Text';
+import { Stack } from '../stack';
+import { Text } from '../text';
 
 type FieldOrientation = 'vertical' | 'horizontal' | 'responsive'
 type FieldSetTitleVariant = 'legend' | 'label'
 
 /** `Field` and `FieldGroup` fill their container, so they take no `bleed` and no `width`. */
 type FieldStackProps<Element extends React.ElementType = 'div'> = OmitFromUnion<
-  StackProps<Element>,
+  Stack.Props<Element>,
   'bleed' | 'width'
 >
 
@@ -41,7 +40,7 @@ function FieldSet(props: FieldSetProps): React.JSX.Element {
 function FieldSetTitle({
   variant = 'legend',
   ...props
-}: Omit<TextProps, 'variant' | 'render'> & { variant?: FieldSetTitleVariant }): React.JSX.Element {
+}: Omit<Text.Props, 'variant' | 'render'> & { variant?: FieldSetTitleVariant }): React.JSX.Element {
   return (
     <Text
       variant={variant === 'legend' ? 'body-lg' : 'body'}
@@ -99,7 +98,7 @@ function Field({
   );
 }
 
-function FieldContent({ className, ...props }: StackProps): React.JSX.Element {
+function FieldContent({ className, ...props }: Stack.Props): React.JSX.Element {
   return (
     <Stack
       gap="sm"
@@ -111,7 +110,7 @@ function FieldContent({ className, ...props }: StackProps): React.JSX.Element {
 }
 
 /** Groups a `FieldLabel` and a `FieldDescription` so they sit close together, apart from the control and the error. */
-function FieldHeader({ className, ...props }: StackProps): React.JSX.Element {
+function FieldHeader({ className, ...props }: Stack.Props): React.JSX.Element {
   return (
     <Stack
       gap="0"
@@ -125,7 +124,7 @@ function FieldHeader({ className, ...props }: StackProps): React.JSX.Element {
 function FieldLabel({
   className,
   ...props
-}: Omit<TextProps<'label'>, 'variant' | 'render'>): React.JSX.Element {
+}: Omit<Text.Props<'label'>, 'variant' | 'render'>): React.JSX.Element {
   return (
     <Text<'label'>
       variant="body"
@@ -145,7 +144,7 @@ function FieldLabel({
 function FieldChoiceCard({
   className,
   ...props
-}: OmitFromUnion<BoxProps<'label'>, 'render' | 'bleed' | 'width'>): React.JSX.Element {
+}: OmitFromUnion<Box.Props<'label'>, 'render' | 'bleed' | 'width'>): React.JSX.Element {
   return (
     <Box<'label'>
       render={<label />}
@@ -160,7 +159,7 @@ function FieldChoiceCard({
   );
 }
 
-function FieldTitle({ className, ...props }: StackProps): React.JSX.Element {
+function FieldTitle({ className, ...props }: Stack.Props): React.JSX.Element {
   return (
     <Stack
       orientation="horizontal"
@@ -172,7 +171,7 @@ function FieldTitle({ className, ...props }: StackProps): React.JSX.Element {
   );
 }
 
-function FieldDescription({ className, ...props }: Omit<TextProps, 'variant' | 'render'>): React.JSX.Element {
+function FieldDescription({ className, ...props }: Omit<Text.Props, 'variant' | 'render'>): React.JSX.Element {
   return (
     <Text
       variant="description"
@@ -185,7 +184,7 @@ function FieldDescription({ className, ...props }: Omit<TextProps, 'variant' | '
 }
 
 /** The description of a `FieldSet`, under its title. A `FieldDescription` belongs inside a `Field`. */
-function FieldSetDescription({ className, ...props }: Omit<TextProps, 'variant' | 'render'>): React.JSX.Element {
+function FieldSetDescription({ className, ...props }: Omit<Text.Props, 'variant' | 'render'>): React.JSX.Element {
   return (
     <Text
       variant="description"
@@ -269,7 +268,7 @@ function FieldError({
   children,
   errors,
   ...props
-}: Omit<TextProps, 'variant' | 'tone' | 'render'> & {
+}: Omit<Text.Props, 'variant' | 'tone' | 'render'> & {
   errors?: FieldMessage[]
 }): React.JSX.Element | null {
   const content = fieldErrorContent(children, errors);
