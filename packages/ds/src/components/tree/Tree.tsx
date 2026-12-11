@@ -144,7 +144,8 @@ function Tree({ onKeyDown, className, ...props }: TreeProps): React.JSX.Element 
       role="tree"
       gap="0"
       data-slot="tree"
-      className={cn('tree', className)}
+      data-tree="root"
+      className={className}
       ref={rootRef}
       onKeyDown={handleKeyDown}
       onFocus={handleFocus}
@@ -171,7 +172,8 @@ function TreeItem({ selected = false, className, ...props }: TreeItemProps): Rea
         aria-level={level}
         aria-selected={selected}
         data-slot="tree-item"
-        className={cn('tree-item', className)}
+        data-tree="item"
+        className={className}
         {...props}
       />
     </TreeItemContext>
@@ -192,7 +194,8 @@ function TreeBranch({ selected = false, className, ...props }: TreeBranchProps):
     <TreeItemContext value={context}>
       <CollapsiblePrimitive.Root
         data-slot="tree-branch"
-        className={cn('tree-branch', className)}
+        data-tree="branch"
+        className={className}
         render={(rootProps, state) => (
           <li
             {...rootProps}
@@ -216,7 +219,7 @@ type TreeButtonProps = Omit<ListItemProps, 'active' | 'variant' | 'render'>;
  */
 function TreeButton({ className, ...props }: TreeButtonProps): React.JSX.Element {
   const { selected } = React.useContext(TreeItemContext);
-  return <ListItem active={selected} aria-current={undefined} className={cn('tree-row', className)} {...props} />;
+  return <ListItem active={selected} aria-current={undefined} data-tree="row" className={className} {...props} />;
 }
 
 type TreeTriggerProps = Omit<ListItemTriggerProps, 'children'> & {
@@ -232,7 +235,7 @@ type TreeTriggerProps = Omit<ListItemTriggerProps, 'children'> & {
  */
 function TreeTrigger({ children, ...props }: TreeTriggerProps): React.JSX.Element {
   return (
-    <ListItemContent className="tree-trigger">
+    <ListItemContent data-tree="trigger">
       <ListItemTitle>
         <ListItemTrigger tabIndex={-1} {...props} data-tree-trigger="">
           {children}
@@ -271,7 +274,7 @@ function TreeItemIcon({ className, ...props }: IconProps): React.JSX.Element {
     };
   }, []);
 
-  return <Icon ref={ref} aria-hidden data-slot="tree-item-icon" className={cn('tree-item-icon', className)} {...props} />;
+  return <Icon ref={ref} aria-hidden data-slot="tree-item-icon" data-tree="item-icon" className={className} {...props} />;
 }
 
 type TreeButtonAddonProps = React.ComponentProps<typeof ListItemAddon>;
@@ -289,7 +292,7 @@ function TreeButtonAddon(props: TreeButtonAddonProps): React.JSX.Element {
  * while the branch is open. It sits under the row's trigger, so a press on it reaches the trigger.
  */
 function TreeChevron({ className, ...props }: CollapsibleIconProps): React.ReactNode {
-  return <CollapsibleIcon name="chevron-right" className={cn('tree-chevron', className)} data-slot="tree-chevron" {...props} />;
+  return <CollapsibleIcon name="chevron-right" className={className} data-slot="tree-chevron" data-tree="chevron" {...props} />;
 }
 
 type TreeGroupProps = Omit<CollapsiblePrimitive.Panel.Props, 'render'>;
@@ -304,11 +307,12 @@ function TreeGroup({ className, children, ...props }: TreeGroupProps): React.JSX
   return (
     <CollapsiblePrimitive.Panel
       data-slot="tree-group"
+      data-tree="group"
       data-disclosure="panel"
-      className={cn('collapsible-content tree-group', className)}
+      className={cn('collapsible-content', className)}
       {...props}
     >
-      <span aria-hidden className="tree-guide" data-slot="tree-guide" />
+      <span aria-hidden data-slot="tree-guide" data-tree="guide" />
       <TreeLevelContext value={level + 1}>
         <Stack<'ul'> render={<ul />} role="group" gap="0">
           {children}

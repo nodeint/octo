@@ -375,7 +375,7 @@ function SidebarButtonTrigger({ tooltip, children, ...props }: SidebarButtonTrig
       <TooltipTrigger render={trigger} />
       {tooltipLabel !== undefined && (
         // The trigger's own box is the label, which the rail hides: the tooltip points at the row, whose icon stays.
-        <TooltipPopup side={side === 'left' ? 'right' : 'left'} anchor={() => labelRef.current?.closest('.tree-row') ?? null}>
+        <TooltipPopup side={side === 'left' ? 'right' : 'left'} anchor={() => labelRef.current?.closest("[data-tree='row']") ?? null}>
           <TooltipContent>{tooltipLabel}</TooltipContent>
         </TooltipPopup>
       )}

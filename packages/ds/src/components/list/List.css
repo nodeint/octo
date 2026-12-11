@@ -4,12 +4,12 @@
  */
 
 /* A row may be a button, which centers its text; the row's text starts at the inline start. */
-.list-item {
+[data-list='item'] {
   text-align: start;
 }
 
 /* A row that folds a list (aria-expanded without a popup) opens in place, so it does not hold the pressed paint. */
-.list-item[aria-expanded='true']:not([aria-haspopup], :hover, :active) {
+[data-list='item'][aria-expanded='true']:not([aria-haspopup], :hover, :active) {
   background-color: var(--variant-bg, transparent);
   border-color: var(--action-border-color, transparent);
   color: var(--variant-fg);
@@ -19,7 +19,7 @@
  * An addon sits above the trigger's cover so a button in it stays pressable. The addon itself lets the pointer through,
  * so one with only an icon or a badge does not block the row; only what a person can press in it takes the pointer.
  */
-[data-slot='list-item-addon'] {
+[data-list='item-addon'] {
   position: relative;
   z-index: var(--z-raised);
   gap: var(--control-gap-xs);
@@ -34,7 +34,7 @@
  * The trigger stretches over the whole row, so a click anywhere on the row acts and trailing buttons stay above it.
  * Keyed by the class, not `data-slot`: a render prop that merges props over the trigger can replace `data-slot`.
  */
-.list-item-trigger[data-action='root'] {
+[data-list='item-trigger'][data-action='root'] {
   outline: none;
   box-shadow: none;
 
@@ -48,25 +48,25 @@
 }
 
 /* The ring shows on the row, not on the text of the trigger. */
-.list-item:has(.list-item-trigger:focus-visible) {
+[data-list='item']:has([data-list='item-trigger']:focus-visible) {
   border-color: var(--variant-border-focus);
   box-shadow: var(--variant-shadow-focus);
   outline: var(--focus-width) solid transparent;
 }
 
 /* A row of a Base UI menu is highlighted by keyboard or pointer, which `:hover` does not cover. */
-.list-item[data-highlighted] {
+[data-list='item'][data-highlighted] {
   background-color: var(--variant-bg-hover);
   color: var(--variant-fg-hover);
 }
 
 /* A Base UI menu moves focus onto the row under the pointer; the hover highlight is enough, so keep the ring for keyboard only. */
-.list-item[data-highlighted]:hover:focus-visible {
+[data-list='item'][data-highlighted]:hover:focus-visible {
   border-color: transparent;
   box-shadow: none;
 }
 
-.list-item[data-disabled]:not([data-disabled='false']) {
+[data-list='item'][data-disabled]:not([data-disabled='false']) {
   pointer-events: none;
   background-color: var(--variant-bg-disabled);
   color: var(--variant-fg-disabled);
