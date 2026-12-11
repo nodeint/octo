@@ -8,18 +8,8 @@ import { cn } from '../../lib/utils';
 import type { Box } from '../box';
 import { Button } from '../button';
 import { Icon } from '../icon';
-import {
-  Panel,
-  PanelBody,
-  PanelFooter,
-  PanelHeader,
-  PanelHeaderAction,
-  PanelHeaderContent,
-  PanelHeaderDescription,
-  PanelHeaderMedia,
-  PanelHeaderTitle,
-  PanelScrollArea,
-} from '../panel/Panel';
+import { Panel } from '../panel';
+import { ScrollArea } from '../scroll-area';
 
 /** The width step of the dialog, from the `--surface-w-*` scale (`modal.css`). `full` covers the whole screen. */
 type DialogSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
@@ -89,7 +79,7 @@ function DialogContent({
       initialFocus={scroll === 'outside' ? popupRef : undefined}
       data-size={size}
       data-modal-scroll={scroll === 'none' ? undefined : scroll}
-      render={<Panel tone="base" emphasis="surface-elevate" />}
+      render={<Panel.Root tone="base" emphasis="surface-elevate" />}
       data-modal="content"
       data-modal-placement="centered"
       className={className}
@@ -108,48 +98,58 @@ function DialogContent({
   );
 }
 
-function DialogHeader(props: React.ComponentProps<typeof PanelHeader>): React.JSX.Element {
-  return <PanelHeader {...props} />;
+function DialogHeader(props: Panel.Header.Props): React.JSX.Element {
+  return <Panel.Header {...props} />;
 }
 
-function DialogHeaderMedia(props: React.ComponentProps<typeof PanelHeaderMedia>): React.JSX.Element {
-  return <PanelHeaderMedia {...props} />;
+function DialogHeaderMedia(props: Panel.HeaderMedia.Props): React.JSX.Element {
+  return <Panel.HeaderMedia {...props} />;
 }
 
-function DialogHeaderContent(props: React.ComponentProps<typeof PanelHeaderContent>): React.JSX.Element {
-  return <PanelHeaderContent {...props} />;
+function DialogHeaderContent(props: Panel.HeaderContent.Props): React.JSX.Element {
+  return <Panel.HeaderContent {...props} />;
 }
 
-function DialogHeaderAction(props: React.ComponentProps<typeof PanelHeaderAction>): React.JSX.Element {
-  return <PanelHeaderAction {...props} />;
+function DialogHeaderAction(props: Panel.HeaderAction.Props): React.JSX.Element {
+  return <Panel.HeaderAction {...props} />;
 }
 
 function DialogTitle(props: DialogPrimitive.Title.Props): React.JSX.Element {
-  return <DialogPrimitive.Title render={<PanelHeaderTitle />} {...props} />;
+  return <DialogPrimitive.Title render={<Panel.HeaderTitle />} {...props} />;
 }
 
 function DialogDescription(props: DialogPrimitive.Description.Props): React.JSX.Element {
   return (
     <DialogPrimitive.Description
-      render={<PanelHeaderDescription />}
+      render={<Panel.HeaderDescription />}
       {...props}
     />
   );
 }
 
 /** The content between header and footer. With `scroll="inside"` it is the part that scrolls. */
-function DialogBody(props: Omit<Box.Props, 'maxHeight'>): React.JSX.Element {
+function DialogBody({ children, ...props }: Omit<Box.Props, 'maxHeight'>): React.JSX.Element {
   const isScrollInside = React.useContext(DialogScrollInsideContext);
-  return isScrollInside
-    ? <PanelScrollArea {...props} />
-    : <PanelBody {...props} />;
+  if (!isScrollInside) return <Panel.Body {...props}>{children}</Panel.Body>;
+  // Temporary: assembles the scroll area parts until P7 moves them to the consumer.
+  return (
+    <Panel.ScrollArea {...props}>
+      <ScrollArea.Viewport>
+        {children}
+      </ScrollArea.Viewport>
+      <ScrollArea.Scrollbar>
+        <ScrollArea.Thumb />
+      </ScrollArea.Scrollbar>
+      <ScrollArea.Corner />
+    </Panel.ScrollArea>
+  );
 }
 
-type DialogFooterProps = React.ComponentProps<typeof PanelFooter>;
+type DialogFooterProps = Panel.Footer.Props;
 
 function DialogFooter({ className, ...props }: DialogFooterProps): React.JSX.Element {
   return (
-    <PanelFooter
+    <Panel.Footer
       className={cn('modal-footer', className)}
       justify="flex-end"
       {...props}

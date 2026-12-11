@@ -1,105 +1,118 @@
-import { cn } from '../../lib/utils';
-import {
-  type HeaderDescriptionProps,
-  type HeaderMediaProps,
-  type HeaderProps,
-  type HeaderTitleProps,
-} from '../header/Header';
-import { Media } from '../media';
+import { Media as MediaBase } from '../media';
 import { Stack } from '../stack';
 import { Text } from '../text';
+
 /**
  * A dashed frame around centered content. It is a `Stack`, so it takes every `Stack` and `Box` prop:
  * `bordered={false}` and `radius="0"` drop the frame for use inside a container that already has a border.
  */
-type EmptyProps = Stack.Props;
-
-function Empty({
+function Root({
   className,
   bordered = true,
   borderType = 'dashed',
   radius = 'lg',
   gap = 'md',
   ...props
-}: EmptyProps): React.JSX.Element {
+}: Root.Props): React.JSX.Element {
   return (
     <Stack
+      data-empty="root"
       data-stack-size="lg"
       p="xl"
-      align='center'
+      align="center"
       width="lg"
       bordered={bordered}
       borderType={borderType}
       radius={radius}
       gap={gap}
-      className={cn('empty', className)}
+      className={className}
       {...props}
     />
   );
 }
 
-type EmptyHeaderProps = HeaderProps;
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Empty.Root.Props`
+namespace Root {
+  export type Props = Stack.Props;
+}
 
-/** The media, title and description stacked in a centered column. It is a `Header`, so it takes its props. */
-function EmptyHeader({ ...props }: EmptyHeaderProps): React.JSX.Element {
+/** The media, title and description stacked in a centered column. */
+function Header({ className, ...props }: Header.Props): React.JSX.Element {
   return (
     <Stack
+      data-empty="header"
       gap="0"
-      align='center'
+      align="center"
+      className={className}
       {...props}
     />
   );
 }
 
-type EmptyMediaProps = HeaderMediaProps;
-
-/** The leading media, centered above the title. It is a `HeaderMedia`, so it takes its props. */
-function EmptyMedia({ className, ...props }: EmptyMediaProps): React.JSX.Element {
-  return (
-    <Media
-      className={cn('empty-media', className)}
-      {...props}
-    />
-  );
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Empty.Header.Props`
+namespace Header {
+  export type Props = Stack.Props;
 }
 
-function EmptyTitle({ ...props }: HeaderTitleProps): React.JSX.Element {
-  return (
-    <Text
-      variant='title-sm'
-      align='center'
-      {...props}
-    />
-  );
+/** The leading media, centered above the title. */
+function Media({ className, ...props }: Media.Props): React.JSX.Element {
+  return <MediaBase data-empty="media" className={className} {...props} />;
 }
 
-function EmptyDescription({ ...props }: HeaderDescriptionProps): React.JSX.Element {
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Empty.Media.Props`
+namespace Media {
+  export type Props = MediaBase.Props;
+}
+
+function Title({ className, ...props }: Title.Props): React.JSX.Element {
   return (
     <Text
-      variant='description'
-      align='center'
+      data-empty="title"
+      variant="title-sm"
+      align="center"
+      className={className}
       {...props}
     />
   );
 }
 
-function EmptyContent({ className, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Empty.Title.Props`
+namespace Title {
+  export type Props = Text.Props;
+}
+
+function Description({ className, ...props }: Description.Props): React.JSX.Element {
+  return (
+    <Text
+      data-empty="description"
+      variant="description"
+      align="center"
+      className={className}
+      {...props}
+    />
+  );
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Empty.Description.Props`
+namespace Description {
+  export type Props = Text.Props;
+}
+
+function Content({ className, ...props }: Content.Props): React.JSX.Element {
   return (
     <div
+      data-empty="content"
       data-stack="root"
       data-stack-size="sm"
-      className={cn('empty-content', className)}
+      className={className}
       {...props}
     />
   );
 }
 
-export {
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-};
-export type { EmptyHeaderProps, EmptyMediaProps, EmptyProps };
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Empty.Content.Props`
+namespace Content {
+  export type Props = React.ComponentProps<'div'>;
+}
+
+export { Content, Description, Header, Media, Root, Title };

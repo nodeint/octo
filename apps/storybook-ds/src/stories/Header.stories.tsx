@@ -1,14 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '@workspace/ds/button';
-import { Card, CardContent, CardHeader, CardHeaderContent } from '@workspace/ds/card';
-import { Header, HeaderAction, HeaderContent, HeaderDescription, HeaderMedia, HeaderTitle } from '@workspace/ds/header';
+import { Card } from '@workspace/ds/card';
+import { Header } from '@workspace/ds/header';
 import { Stack } from '@workspace/ds/stack';
 
 import { Framed } from '../support/matrix';
 
 const meta = {
   title: 'Components/Header',
-  component: Header,
+  component: Header.Root,
   tags: ['autodocs'],
   argTypes: {
     size: {
@@ -27,7 +27,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof Header>;
+} satisfies Meta<typeof Header.Root>;
 
 export default meta;
 
@@ -44,14 +44,14 @@ const ACTIONS = ['with actions', 'without actions'] as const;
 export const Demo: Story = {
   parameters: { docs: { description: { story: 'A header with media, a title, a description and an action, with a control for its size.' } } },
   render: (args) => (
-    <Header {...args}>
-      <HeaderMedia size="lg">A</HeaderMedia>
-      <HeaderContent>
-        <HeaderTitle>Title</HeaderTitle>
-        <HeaderDescription>Description</HeaderDescription>
-      </HeaderContent>
-      <HeaderAction><Button>Edit</Button></HeaderAction>
-    </Header>
+    <Header.Root {...args}>
+      <Header.Media size="lg">A</Header.Media>
+      <Header.Content>
+        <Header.Title>Title</Header.Title>
+        <Header.Description>Description</Header.Description>
+      </Header.Content>
+      <Header.Action><Button>Edit</Button></Header.Action>
+    </Header.Root>
   ),
 };
 
@@ -61,12 +61,12 @@ export const Sizes: Story = {
     <Stack gap="xl">
       {SIZES.map((size) => (
         <Framed key={size} caption={`size="${size}"`}>
-          <Header size={size} style={{ width: '100%' }}>
-            <HeaderContent>
-              <HeaderTitle>Scheduled reports</HeaderTitle>
-              <HeaderDescription>Weekly snapshots. No more manual exports.</HeaderDescription>
-            </HeaderContent>
-          </Header>
+          <Header.Root size={size} style={{ width: '100%' }}>
+            <Header.Content>
+              <Header.Title>Scheduled reports</Header.Title>
+              <Header.Description>Weekly snapshots. No more manual exports.</Header.Description>
+            </Header.Content>
+          </Header.Root>
         </Framed>
       ))}
     </Stack>
@@ -78,54 +78,54 @@ export const Slots: Story = {
   render: () => (
     <Stack gap="xl">
       <Framed caption="title and description, content only">
-        <Header style={{ width: '100%' }}>
-          <HeaderContent>
-            <HeaderTitle>Title</HeaderTitle>
-            <HeaderDescription>Description</HeaderDescription>
-          </HeaderContent>
-        </Header>
+        <Header.Root style={{ width: '100%' }}>
+          <Header.Content>
+            <Header.Title>Title</Header.Title>
+            <Header.Description>Description</Header.Description>
+          </Header.Content>
+        </Header.Root>
       </Framed>
       <Framed caption="title only, no description">
-        <Header style={{ width: '100%' }}>
-          <HeaderContent>
-            <HeaderTitle>Title</HeaderTitle>
-          </HeaderContent>
-        </Header>
+        <Header.Root style={{ width: '100%' }}>
+          <Header.Content>
+            <Header.Title>Title</Header.Title>
+          </Header.Content>
+        </Header.Root>
       </Framed>
       <Framed caption="description only, no title">
-        <Header style={{ width: '100%' }}>
-          <HeaderContent>
-            <HeaderDescription>Description</HeaderDescription>
-          </HeaderContent>
-        </Header>
+        <Header.Root style={{ width: '100%' }}>
+          <Header.Content>
+            <Header.Description>Description</Header.Description>
+          </Header.Content>
+        </Header.Root>
       </Framed>
       <Framed caption="content and action">
-        <Header style={{ width: '100%' }}>
-          <HeaderContent>
-            <HeaderTitle>Title</HeaderTitle>
-            <HeaderDescription>Description</HeaderDescription>
-          </HeaderContent>
-          <HeaderAction><Button>Edit</Button></HeaderAction>
-        </Header>
+        <Header.Root style={{ width: '100%' }}>
+          <Header.Content>
+            <Header.Title>Title</Header.Title>
+            <Header.Description>Description</Header.Description>
+          </Header.Content>
+          <Header.Action><Button>Edit</Button></Header.Action>
+        </Header.Root>
       </Framed>
       <Framed caption="action only, content slot empty">
-        <Header style={{ width: '100%' }}>
-          <HeaderAction><Button>Edit</Button></HeaderAction>
-        </Header>
+        <Header.Root style={{ width: '100%' }}>
+          <Header.Action><Button>Edit</Button></Header.Action>
+        </Header.Root>
       </Framed>
       <Framed caption="media only, content slot empty">
-        <Header style={{ width: '100%' }}>
-          <HeaderMedia size="lg">A</HeaderMedia>
-        </Header>
+        <Header.Root style={{ width: '100%' }}>
+          <Header.Media size="lg">A</Header.Media>
+        </Header.Root>
       </Framed>
       <Framed caption="media and content">
-        <Header style={{ width: '100%' }}>
-          <HeaderMedia size="lg">A</HeaderMedia>
-          <HeaderContent>
-            <HeaderTitle>Title</HeaderTitle>
-            <HeaderDescription>Description</HeaderDescription>
-          </HeaderContent>
-        </Header>
+        <Header.Root style={{ width: '100%' }}>
+          <Header.Media size="lg">A</Header.Media>
+          <Header.Content>
+            <Header.Title>Title</Header.Title>
+            <Header.Description>Description</Header.Description>
+          </Header.Content>
+        </Header.Root>
       </Framed>
     </Stack>
   ),
@@ -133,20 +133,20 @@ export const Slots: Story = {
 
 export const MediaPlacements: Story = {
   parameters: {
-    docs: { description: { story: '`HeaderMedia` sits beside the content with the default `placement`, or on its own line above it with `placement="top"`.' } },
+    docs: { description: { story: '`Header.Media` sits beside the content with the default `placement`, or on its own line above it with `placement="top"`.' } },
   },
   render: () => (
     <Stack gap="xl">
       {(['start', 'top'] as const).map((placement) => (
         <Framed key={placement} caption={`placement="${placement}"`}>
-          <Header style={{ width: '100%' }}>
-            <HeaderMedia size="lg" placement={placement}>A</HeaderMedia>
-            <HeaderContent>
-              <HeaderTitle>Title</HeaderTitle>
-              <HeaderDescription>Description</HeaderDescription>
-            </HeaderContent>
-            <HeaderAction><Button>Edit</Button></HeaderAction>
-          </Header>
+          <Header.Root style={{ width: '100%' }}>
+            <Header.Media size="lg" placement={placement}>A</Header.Media>
+            <Header.Content>
+              <Header.Title>Title</Header.Title>
+              <Header.Description>Description</Header.Description>
+            </Header.Content>
+            <Header.Action><Button>Edit</Button></Header.Action>
+          </Header.Root>
         </Framed>
       ))}
     </Stack>
@@ -161,14 +161,14 @@ export const FillMedia: Story = {
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 14rem)', gap: '1.5rem' }}>
       {GAPS.flatMap((gap) => ACTIONS.map((actions) => (
         <Framed key={`${gap}-${actions}`} caption={`${gap}, ${actions}`}>
-          <Header gap={gap === 'no gap' ? '0' : undefined} style={{ width: '100%' }}>
-            <HeaderMedia size="fill">A</HeaderMedia>
-            <HeaderContent>
-              <HeaderTitle>Title</HeaderTitle>
-              <HeaderDescription>Description</HeaderDescription>
-            </HeaderContent>
-            {actions === 'with actions' ? <HeaderAction><Button>Edit</Button></HeaderAction> : null}
-          </Header>
+          <Header.Root gap={gap === 'no gap' ? '0' : undefined} style={{ width: '100%' }}>
+            <Header.Media size="fill">A</Header.Media>
+            <Header.Content>
+              <Header.Title>Title</Header.Title>
+              <Header.Description>Description</Header.Description>
+            </Header.Content>
+            {actions === 'with actions' ? <Header.Action><Button>Edit</Button></Header.Action> : null}
+          </Header.Root>
         </Framed>
       )))}
     </div>
@@ -177,14 +177,14 @@ export const FillMedia: Story = {
 export const GapOverride: Story = {
   parameters: { docs: { description: { story: 'Set `gap` on the header to replace the gap between its parts.' } } },
   render: (args) => (
-    <Header {...args} gap="2xl">
-      <HeaderMedia size="lg">A</HeaderMedia>
-      <HeaderContent>
-        <HeaderTitle>Title</HeaderTitle>
-        <HeaderDescription>Description</HeaderDescription>
-      </HeaderContent>
-      <HeaderAction><Button>Edit</Button></HeaderAction>
-    </Header>
+    <Header.Root {...args} gap="2xl">
+      <Header.Media size="lg">A</Header.Media>
+      <Header.Content>
+        <Header.Title>Title</Header.Title>
+        <Header.Description>Description</Header.Description>
+      </Header.Content>
+      <Header.Action><Button>Edit</Button></Header.Action>
+    </Header.Root>
   ),
 };
 
@@ -192,8 +192,8 @@ export const TextOutsideHeader: Story = {
   parameters: { docs: { description: { story: 'The title and description keep their type set outside a header.' } } },
   render: () => (
     <div>
-      <HeaderTitle>Title outside a header</HeaderTitle>
-      <HeaderDescription>{LONG_TEXT}</HeaderDescription>
+      <Header.Title>Title outside a header</Header.Title>
+      <Header.Description>{LONG_TEXT}</Header.Description>
     </div>
   ),
 };
@@ -201,39 +201,39 @@ export const TextOutsideHeader: Story = {
 export const NestedSizes: Story = {
   parameters: { docs: { description: { story: 'A header inside another header sets its own type set and line clamp.' } } },
   render: () => (
-    <Header size="sm">
-      <HeaderContent>
-        <HeaderTitle>Outer small header</HeaderTitle>
-        <HeaderDescription>{LONG_TEXT} {LONG_TEXT}</HeaderDescription>
-        <Header size="md">
-          <HeaderContent>
-            <HeaderTitle>Inner medium header</HeaderTitle>
-            <HeaderDescription>{LONG_TEXT}</HeaderDescription>
-          </HeaderContent>
-        </Header>
-      </HeaderContent>
-    </Header>
+    <Header.Root size="sm">
+      <Header.Content>
+        <Header.Title>Outer small header</Header.Title>
+        <Header.Description>{LONG_TEXT} {LONG_TEXT}</Header.Description>
+        <Header.Root size="md">
+          <Header.Content>
+            <Header.Title>Inner medium header</Header.Title>
+            <Header.Description>{LONG_TEXT}</Header.Description>
+          </Header.Content>
+        </Header.Root>
+      </Header.Content>
+    </Header.Root>
   ),
 };
 
 export const NestedInSmallCard: Story = {
   parameters: { docs: { description: { story: 'A standalone header keeps the medium type inside a small card header.' } } },
   render: () => (
-    <Card size="sm">
-      <CardHeader>
-        <CardHeaderContent>
-          <Header>
-            <HeaderContent>
-              <HeaderTitle>Standalone header</HeaderTitle>
-              <HeaderDescription>{LONG_TEXT}</HeaderDescription>
-            </HeaderContent>
-          </Header>
-        </CardHeaderContent>
-      </CardHeader>
-      <CardContent>
+    <Card.Root size="sm">
+      <Card.Header>
+        <Card.HeaderContent>
+          <Header.Root>
+            <Header.Content>
+              <Header.Title>Standalone header</Header.Title>
+              <Header.Description>{LONG_TEXT}</Header.Description>
+            </Header.Content>
+          </Header.Root>
+        </Card.HeaderContent>
+      </Card.Header>
+      <Card.Content>
         <p>The header keeps the medium type inside a small card header.</p>
-      </CardContent>
-    </Card>
+      </Card.Content>
+    </Card.Root>
   ),
 };
 
@@ -243,13 +243,13 @@ export const NarrowWrapping: Story = {
     docs: { description: { story: 'In a narrow width the header wraps its actions and keeps the description visible.' } },
   },
   render: (args) => (
-    <Header {...args}>
-      <HeaderMedia size="xl">A</HeaderMedia>
-      <HeaderContent>
-        <HeaderTitle>Title</HeaderTitle>
-        <HeaderDescription>Description stays visible</HeaderDescription>
-      </HeaderContent>
-      <HeaderAction><Button>Edit</Button><Button>More</Button></HeaderAction>
-    </Header>
+    <Header.Root {...args}>
+      <Header.Media size="xl">A</Header.Media>
+      <Header.Content>
+        <Header.Title>Title</Header.Title>
+        <Header.Description>Description stays visible</Header.Description>
+      </Header.Content>
+      <Header.Action><Button>Edit</Button><Button>More</Button></Header.Action>
+    </Header.Root>
   ),
 };

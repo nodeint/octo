@@ -4,48 +4,50 @@
  *   header-media    the leading media (a Media); it never shrinks. data-header-media-placement='top' puts it on its own line
  *   header-icon     a bare leading glyph, centered on the title's first line; it never shrinks
  *   header-content  the text column (a vertical Stack); takes the free space
- *   header-actions  the trailing actions; they never shrink
+ *   header-action   the trailing actions; they never shrink
  */
-[data-header='root'] {
-  min-width: 0;
+@layer components {
+  [data-header='root'] {
+    min-width: 0;
 
-  /*
-   * A fill media takes its own line: its full basis plus the content's minimum width cannot share a line, at any gap.
-   */
-  &:has(> [data-header='media'][data-media-size='fill']) > [data-header='media'] {
-    flex-basis: 100%;
+    /*
+     * A fill media takes its own line: its full basis plus the content's minimum width cannot share a line, at any gap.
+     */
+    &:has(> [data-header='media'][data-media-size='fill']) > [data-header='media'] {
+      flex-basis: 100%;
+    }
+
+    /* The icon is as tall as the title's line box, so it centers on the title's first line. */
+    --header-icon-height: calc(var(--role-title-sm-size) * var(--role-title-sm-leading));
+
+    &[data-header-size='lg'] {
+      --header-icon-height: calc(var(--role-title-md-size) * var(--role-title-md-leading));
+    }
+
+    &[data-header-size='sm'] {
+      --header-icon-height: calc(var(--role-label-size) * var(--role-label-leading));
+    }
   }
 
-  /* The icon is as tall as the title's line box, so it centers on the title's first line. */
-  --header-icon-height: calc(var(--role-title-sm-size) * var(--role-title-sm-leading));
+  [data-header='media'] {
+    flex-shrink: 0;
+    align-self: flex-start;
 
-  &[data-header-size='lg'] {
-    --header-icon-height: calc(var(--role-title-md-size) * var(--role-title-md-leading));
+    /*
+     * Top placement: the margin fills the rest of the line, so the media keeps its size and the content wraps below it.
+     * A fill media already takes the whole line (width 100%), so the margin is zero.
+     */
+    &[data-header-media-placement='top'] {
+      margin-inline-end: calc(100% - var(--media-width, var(--media-size, 0px)));
+    }
   }
 
-  &[data-header-size='sm'] {
-    --header-icon-height: calc(var(--role-label-size) * var(--role-label-leading));
+  [data-header='icon'] {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    align-self: flex-start;
+    justify-content: center;
+    height: var(--header-icon-height);
   }
-}
-
-[data-header='media'] {
-  flex-shrink: 0;
-  align-self: flex-start;
-
-  /*
-   * Top placement: the margin fills the rest of the line, so the media keeps its size and the content wraps below it.
-   * A fill media already takes the whole line (width 100%), so the margin is zero.
-   */
-  &[data-header-media-placement='top'] {
-    margin-inline-end: calc(100% - var(--media-width, var(--media-size, 0px)));
-  }
-}
-
-[data-header='icon'] {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  align-self: flex-start;
-  justify-content: center;
-  height: var(--header-icon-height);
 }

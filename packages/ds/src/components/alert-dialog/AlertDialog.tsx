@@ -6,15 +6,7 @@ import * as React from 'react';
 import type { OmitFromUnion } from '../../lib/paint';
 import { cn } from '../../lib/utils';
 import { Button } from '../button';
-import {
-  Panel,
-  PanelFooter,
-  PanelHeader,
-  PanelHeaderContent,
-  PanelHeaderDescription,
-  PanelHeaderMedia,
-  PanelHeaderTitle,
-} from '../panel/Panel';
+import { Panel } from '../panel';
 
 /** The width step of the dialog, from the `--surface-w-*` scale (`modal.css`). */
 type AlertDialogSize = 'md' | 'sm';
@@ -57,7 +49,7 @@ function AlertDialogContent({ className, size = 'md', ...props }: AlertDialogCon
       <AlertDialogOverlay />
       <AlertDialogPrimitive.Popup
         data-size={size}
-        render={<Panel tone="base" emphasis="surface-elevate" />}
+        render={<Panel.Root tone="base" emphasis="surface-elevate" />}
         data-modal="content"
         data-modal-placement="centered"
         className={className}
@@ -67,22 +59,22 @@ function AlertDialogContent({ className, size = 'md', ...props }: AlertDialogCon
   );
 }
 
-function AlertDialogHeader(props: React.ComponentProps<typeof PanelHeader>): React.JSX.Element {
-  return <PanelHeader {...props} />;
+function AlertDialogHeader(props: Panel.Header.Props): React.JSX.Element {
+  return <Panel.Header {...props} />;
 }
 
-function AlertDialogHeaderMedia(props: React.ComponentProps<typeof PanelHeaderMedia>): React.JSX.Element {
-  return <PanelHeaderMedia {...props} />;
+function AlertDialogHeaderMedia(props: Panel.HeaderMedia.Props): React.JSX.Element {
+  return <Panel.HeaderMedia {...props} />;
 }
 
-function AlertDialogHeaderContent(props: React.ComponentProps<typeof PanelHeaderContent>): React.JSX.Element {
-  return <PanelHeaderContent {...props} />;
+function AlertDialogHeaderContent(props: Panel.HeaderContent.Props): React.JSX.Element {
+  return <Panel.HeaderContent {...props} />;
 }
 
 function AlertDialogTitle(props: AlertDialogPrimitive.Title.Props): React.JSX.Element {
   return (
     <AlertDialogPrimitive.Title
-      render={<PanelHeaderTitle />}
+      render={<Panel.HeaderTitle />}
       {...props}
     />
   );
@@ -91,15 +83,15 @@ function AlertDialogTitle(props: AlertDialogPrimitive.Title.Props): React.JSX.El
 function AlertDialogDescription(props: AlertDialogPrimitive.Description.Props): React.JSX.Element {
   return (
     <AlertDialogPrimitive.Description
-      render={<PanelHeaderDescription />}
+      render={<Panel.HeaderDescription />}
       {...props}
     />
   );
 }
 
-function AlertDialogFooter({ className, ...props }: React.ComponentProps<typeof PanelFooter>): React.JSX.Element {
+function AlertDialogFooter({ className, ...props }: Panel.Footer.Props): React.JSX.Element {
   return (
-    <PanelFooter
+    <Panel.Footer
       className={cn('modal-footer', className)}
       justify="flex-end"
       {...props}

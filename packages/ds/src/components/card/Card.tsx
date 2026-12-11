@@ -1,33 +1,13 @@
-import * as React from 'react';
+import type { OmitFromUnion } from '../../lib/paint';
+import { Panel } from '../panel';
 
-import type { Media } from '../media';
-import {
-  Panel,
-  PanelBody,
-  PanelFigure,
-  PanelFigureAction,
-  PanelFooter,
-  PanelHeader,
-  PanelHeaderAction,
-  PanelHeaderContent,
-  PanelHeaderDescription,
-  PanelHeaderMedia,
-  PanelHeaderTitle,
-} from '../panel/Panel';
+type Size = 'md' | 'sm';
 
-type CardSize = 'md' | 'sm'
-
-type CardProps = React.ComponentProps<'div'> & {
-  size?: CardSize
-}
-
-function Card({
-  className,
-  size = 'md',
-  ...props
-}: CardProps): React.JSX.Element {
+/** A `Panel.Root` with a transition, figure bleed and reveal scope on. Its parts are `Panel` parts. */
+function Root({ className, size = 'md', ...props }: Root.Props): React.JSX.Element {
   return (
-    <Panel
+    <Panel.Root
+      data-card="root"
       size={size}
       transition
       figureBleed
@@ -38,107 +18,114 @@ function Card({
   );
 }
 
-function CardHeader({ className, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
-  return (
-    <PanelHeader
-      className={className}
-      {...props}
-    />
-  );
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Card.Root.Props`
+namespace Root {
+  export type Props = OmitFromUnion<Panel.Root.Props, 'size' | 'transition' | 'figureBleed' | 'revealScope'> & {
+    size?: Size;
+  };
 }
 
-function CardHeaderMedia({ className, ...props }: Media.Props): React.JSX.Element {
-  return (
-    <PanelHeaderMedia
-      className={className}
-      {...props}
-    />
-  );
+function Header({ className, ...props }: Header.Props): React.JSX.Element {
+  return <Panel.Header data-card="header" className={className} {...props} />;
 }
 
-function CardHeaderContent({ className, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
-  return (
-    <PanelHeaderContent
-      className={className}
-      {...props}
-    />
-  );
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Card.Header.Props`
+namespace Header {
+  export type Props = Panel.Header.Props;
 }
 
-function CardHeaderAction({ className, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
-  return (
-    <PanelHeaderAction
-      className={className}
-      {...props}
-    />
-  );
+function HeaderMedia({ className, ...props }: HeaderMedia.Props): React.JSX.Element {
+  return <Panel.HeaderMedia data-card="header-media" className={className} {...props} />;
 }
 
-function CardTitle({ className, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
-  return (
-    <PanelHeaderTitle
-      className={className}
-      {...props}
-    />
-  );
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Card.HeaderMedia.Props`
+namespace HeaderMedia {
+  export type Props = Panel.HeaderMedia.Props;
 }
 
-function CardDescription({ className, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
-  return (
-    <PanelHeaderDescription
-      className={className}
-      {...props}
-    />
-  );
+function HeaderContent({ className, ...props }: HeaderContent.Props): React.JSX.Element {
+  return <Panel.HeaderContent data-card="header-content" className={className} {...props} />;
 }
 
-function CardMedia({ className, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
-  return (
-    <PanelFigure
-      className={className}
-      {...props}
-    />
-  );
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Card.HeaderContent.Props`
+namespace HeaderContent {
+  export type Props = Panel.HeaderContent.Props;
 }
 
-function CardMediaAction({ className, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
-  return (
-    <PanelFigureAction
-      className={className}
-      {...props}
-    />
-  );
+function HeaderAction({ className, ...props }: HeaderAction.Props): React.JSX.Element {
+  return <Panel.HeaderAction data-card="header-action" className={className} {...props} />;
 }
 
-function CardContent({ className, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
-  return (
-    <PanelBody
-      className={className}
-      {...props}
-    />
-  );
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Card.HeaderAction.Props`
+namespace HeaderAction {
+  export type Props = Panel.HeaderAction.Props;
 }
 
-function CardFooter({ className, ...props }: React.ComponentProps<typeof PanelFooter>): React.JSX.Element {
-  return (
-    <PanelFooter
-      className={className}
-      {...props}
-    />
-  );
+function Title({ className, ...props }: Title.Props): React.JSX.Element {
+  return <Panel.HeaderTitle data-card="title" className={className} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Card.Title.Props`
+namespace Title {
+  export type Props = Panel.HeaderTitle.Props;
+}
+
+function Description({ className, ...props }: Description.Props): React.JSX.Element {
+  return <Panel.HeaderDescription data-card="description" className={className} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Card.Description.Props`
+namespace Description {
+  export type Props = Panel.HeaderDescription.Props;
+}
+
+function Media({ className, ...props }: Media.Props): React.JSX.Element {
+  return <Panel.Figure data-card="media" className={className} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Card.Media.Props`
+namespace Media {
+  export type Props = Panel.Figure.Props;
+}
+
+function MediaAction({ className, ...props }: MediaAction.Props): React.JSX.Element {
+  return <Panel.FigureAction data-card="media-action" className={className} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Card.MediaAction.Props`
+namespace MediaAction {
+  export type Props = Panel.FigureAction.Props;
+}
+
+function Content({ className, ...props }: Content.Props): React.JSX.Element {
+  return <Panel.Body data-card="content" className={className} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Card.Content.Props`
+namespace Content {
+  export type Props = Panel.Body.Props;
+}
+
+function Footer({ className, ...props }: Footer.Props): React.JSX.Element {
+  return <Panel.Footer data-card="footer" className={className} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Card.Footer.Props`
+namespace Footer {
+  export type Props = Panel.Footer.Props;
 }
 
 export {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardHeaderAction,
-  CardHeaderContent,
-  CardHeaderMedia,
-  CardMedia,
-  CardMediaAction,
-  CardTitle,
+  Content,
+  Description,
+  Footer,
+  Header,
+  HeaderAction,
+  HeaderContent,
+  HeaderMedia,
+  Media,
+  MediaAction,
+  Root,
+  Title,
 };
-export type { CardProps, CardSize };
+export type { Size };

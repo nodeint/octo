@@ -1,30 +1,13 @@
 import * as React from 'react';
 
 import type { SurfaceEmphasis, SurfaceTone, SwatchTone } from '../../lib/paint';
-import { cn } from '../../lib/utils';
 import type { Box } from '../box';
-import type {
-  HeaderActionProps,
-  HeaderContentProps,
-  HeaderDescriptionProps,
-  HeaderIconProps,
-  HeaderMediaProps,
-  HeaderTitleProps,
-} from '../header/Header';
-import {
-  Header,
-  HeaderAction,
-  HeaderContent,
-  HeaderDescription,
-  HeaderIcon,
-  HeaderMedia,
-  HeaderTitle,
-} from '../header/Header';
+import { Header } from '../header';
 
-type BannerVariant = 'base' | 'primary' | 'info' | 'success' | 'warning' | 'destructive'
+type Variant = 'base' | 'primary' | 'info' | 'success' | 'warning' | 'destructive'
 
 /** Urgent states interrupt a screen reader; the rest wait their turn. */
-const BANNER_ROLE: Record<BannerVariant, 'alert' | 'status'> = {
+const BANNER_ROLE: Record<Variant, 'alert' | 'status'> = {
   base: 'alert',
   primary: 'status',
   info: 'status',
@@ -41,39 +24,18 @@ const BANNER_TONE = {
   success: 'success',
   warning: 'warning',
   destructive: 'destructive',
-} as const satisfies Record<BannerVariant, SurfaceTone>;
+} as const satisfies Record<Variant, SurfaceTone>;
 
 /** The tone the enclosing banner paints with, so its media can paint a solid chip in the same hue. */
-const BannerToneContext = React.createContext<SurfaceTone>('base');
+const ToneContext = React.createContext<SurfaceTone>('base');
 
-type BannerSize = 'sm' | 'md'
+type Size = 'sm' | 'md'
 
 /** The padding step of each banner size; the radius takes the size itself. */
-const BANNER_PADDING = { sm: 'sm', md: 'md' } as const satisfies Record<BannerSize, Box.Padding>;
+const BANNER_PADDING = { sm: 'sm', md: 'md' } as const satisfies Record<Size, Box.Padding>;
 
-type BannerProps = React.ComponentProps<'div'> & {
-  variant?: BannerVariant
-  /** A swatch hue for a custom callout; replaces the paint the variant implies. */
-  tone?: SwatchTone
-  /** The type set of the title and description. */
-  size?: BannerSize
-  /** How the banner paints in its tone; a subtle fill by default. */
-  emphasis?: SurfaceEmphasis
-  /** Draws the border around the banner; on by default. */
-  bordered?: boolean
-}
-type BannerMediaProps = Omit<HeaderMediaProps, 'variant' | 'tone' | 'emphasis'> & {
-  /** How the media paints in the banner's tone; a solid chip by default. */
-  emphasis?: SurfaceEmphasis
-};
-type BannerIconProps = HeaderIconProps;
-type BannerContentProps = HeaderContentProps;
-type BannerTitleProps = HeaderTitleProps;
-type BannerDescriptionProps = HeaderDescriptionProps;
-type BannerActionProps = HeaderActionProps;
-
-/** A Header that a Box paints and frames; the banner sets no color, type or layout of its own. */
-function Banner({
+/** A `Header.Root` that a Box paints and frames; the banner sets no color, type or layout of its own. */
+function Root({
   className,
   variant = 'base',
   tone,
@@ -81,11 +43,11 @@ function Banner({
   emphasis = 'solid-subtle',
   bordered = true,
   ...props
-}: BannerProps): React.JSX.Element {
+}: Root.Props): React.JSX.Element {
   const resolvedTone = tone ?? BANNER_TONE[variant];
   return (
-    <BannerToneContext value={resolvedTone}>
-      <Header
+    <ToneContext value={resolvedTone}>
+      <Header.Root
         tone={resolvedTone}
         emphasis={emphasis}
         role={BANNER_ROLE[variant]}
@@ -94,56 +56,96 @@ function Banner({
         p={BANNER_PADDING[size]}
         radius={size}
         bordered={bordered}
+        data-banner="root"
         data-variant={variant}
         className={className}
         {...props}
       />
-    </BannerToneContext>
+    </ToneContext>
   );
 }
 
-function BannerMedia({ className, emphasis = 'solid', radius = 'adaptive', ...props }: BannerMediaProps): React.JSX.Element {
-  const tone = React.use(BannerToneContext);
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Banner.Root.Props`
+namespace Root {
+  export type Props = React.ComponentProps<'div'> & {
+    variant?: Variant;
+    /** A swatch hue for a custom callout; replaces the paint the variant implies. */
+    tone?: SwatchTone;
+    /** The type set of the title and description. */
+    size?: Size;
+    /** How the banner paints in its tone; a subtle fill by default. */
+    emphasis?: SurfaceEmphasis;
+    /** Draws the border around the banner; on by default. */
+    bordered?: boolean;
+  };
+}
+
+function Media({ className, emphasis = 'solid', radius = 'adaptive', ...props }: Media.Props): React.JSX.Element {
+  const tone = React.use(ToneContext);
   return (
-    <HeaderMedia
+    <Header.Media
+      data-banner="media"
       tone={tone}
       emphasis={emphasis}
       radius={radius}
-      className={cn('banner-media', className)}
+      className={className}
       {...props}
     />
   );
 }
 
-function BannerIcon({ className, ...props }: BannerIconProps): React.JSX.Element {
-  return <HeaderIcon className={cn('banner-icon', className)} {...props} />;
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Banner.Media.Props`
+namespace Media {
+  export type Props = Omit<Header.Media.Props, 'variant' | 'tone' | 'emphasis'> & {
+    /** How the media paints in the banner's tone; a solid chip by default. */
+    emphasis?: SurfaceEmphasis;
+  };
 }
 
-function BannerContent({ className, ...props }: BannerContentProps): React.JSX.Element {
-  return <HeaderContent className={cn('banner-content', className)} {...props} />;
+function Icon({ className, ...props }: Icon.Props): React.JSX.Element {
+  return <Header.Icon data-banner="icon" className={className} {...props} />;
 }
 
-function BannerTitle({ className, ...props }: BannerTitleProps): React.JSX.Element {
-  return <HeaderTitle className={cn('banner-title', className)} {...props} />;
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Banner.Icon.Props`
+namespace Icon {
+  export type Props = Header.Icon.Props;
 }
 
-function BannerDescription({ className, ...props }: BannerDescriptionProps): React.JSX.Element {
-  return <HeaderDescription className={cn('banner-description', className)} {...props} />;
+function Content({ className, ...props }: Content.Props): React.JSX.Element {
+  return <Header.Content data-banner="content" className={className} {...props} />;
 }
 
-function BannerAction({ className, ...props }: BannerActionProps): React.JSX.Element {
-  return <HeaderAction className={cn('banner-action', className)} {...props} />;
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Banner.Content.Props`
+namespace Content {
+  export type Props = Header.Content.Props;
 }
 
-export { Banner, BannerAction, BannerContent, BannerDescription, BannerIcon, BannerMedia, BannerTitle };
-export type {
-  BannerActionProps,
-  BannerContentProps,
-  BannerDescriptionProps,
-  BannerIconProps,
-  BannerMediaProps,
-  BannerProps,
-  BannerSize,
-  BannerTitleProps,
-  BannerVariant,
-};
+function Title({ className, ...props }: Title.Props): React.JSX.Element {
+  return <Header.Title data-banner="title" className={className} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Banner.Title.Props`
+namespace Title {
+  export type Props = Header.Title.Props;
+}
+
+function Description({ className, ...props }: Description.Props): React.JSX.Element {
+  return <Header.Description data-banner="description" className={className} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Banner.Description.Props`
+namespace Description {
+  export type Props = Header.Description.Props;
+}
+
+function Action({ className, ...props }: Action.Props): React.JSX.Element {
+  return <Header.Action data-banner="action" className={className} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Banner.Action.Props`
+namespace Action {
+  export type Props = Header.Action.Props;
+}
+
+export { Action, Content, Description, Icon, Media, Root, Title };
+export type { Size, Variant };

@@ -19,17 +19,8 @@ import {
 } from '../drawer/Drawer';
 import { Icon } from '../icon';
 import { List } from '../list';
-import {
-  Panel,
-  PanelFooter,
-  PanelHeader,
-  PanelHeaderAction,
-  PanelHeaderContent,
-  PanelHeaderMedia,
-  PanelHeaderTitle,
-  type PanelProps,
-  PanelScrollArea,
-} from '../panel/Panel';
+import { Panel } from '../panel';
+import { ScrollArea } from '../scroll-area';
 import { Separator } from '../separator';
 import { Stack } from '../stack';
 import type { Text } from '../text';
@@ -176,7 +167,7 @@ function SidebarProvider({
   return <SidebarContext.Provider value={value}>{children}</SidebarContext.Provider>;
 }
 
-type SidebarProps = Omit<PanelProps, 'size'> & {
+type SidebarProps = Omit<Panel.Root.Props, 'size'> & {
   /**
    * The control size the icon rail is one control wide for. A menu row of this size or smaller stays centered in the
    * rail while the sidebar is collapsed to `icon`; a row sets its own `size`. Default `md`.
@@ -235,7 +226,7 @@ function Sidebar({
 
   return (
     <SidebarSideContext.Provider value={side}>
-      <Panel
+      <Panel.Root
         size="sm"
         radius="0"
         height="full"
@@ -252,40 +243,64 @@ function Sidebar({
         {...props}
       >
         {children}
-      </Panel>
+      </Panel.Root>
     </SidebarSideContext.Provider>
   );
 }
 
 /** The pinned top of the sidebar, such as a logo, a workspace switcher or a search field. */
-function SidebarHeader({ className, ...props }: React.ComponentProps<typeof PanelHeader>): React.JSX.Element {
-  return <PanelHeader data-sidebar="header" className={className} {...props} />;
+function SidebarHeader({ className, ...props }: Panel.Header.Props): React.JSX.Element {
+  return <Panel.Header data-sidebar="header" className={className} {...props} />;
 }
 
-function SidebarHeaderMedia(props: React.ComponentProps<typeof PanelHeaderMedia>): React.JSX.Element {
-  return <PanelHeaderMedia {...props} />;
+function SidebarHeaderMedia(props: Panel.HeaderMedia.Props): React.JSX.Element {
+  return <Panel.HeaderMedia {...props} />;
 }
 
 /** The text column of a header. It is hidden while the sidebar shows only icons. */
-function SidebarHeaderContent(props: React.ComponentProps<typeof PanelHeaderContent>): React.JSX.Element {
-  return <PanelHeaderContent data-sidebar-collapse="fade" {...props} />;
+function SidebarHeaderContent(props: Panel.HeaderContent.Props): React.JSX.Element {
+  return <Panel.HeaderContent data-sidebar-collapse="fade" {...props} />;
 }
 
-function SidebarHeaderTitle(props: React.ComponentProps<typeof PanelHeaderTitle>): React.JSX.Element {
-  return <PanelHeaderTitle {...props} />;
+function SidebarHeaderTitle(props: Panel.HeaderTitle.Props): React.JSX.Element {
+  return <Panel.HeaderTitle {...props} />;
 }
 
 /** The trailing controls of a header. They are hidden while the sidebar shows only icons. */
-function SidebarHeaderAction(props: React.ComponentProps<typeof PanelHeaderAction>): React.JSX.Element {
-  return <PanelHeaderAction data-sidebar-collapse="fade" {...props} />;
+function SidebarHeaderAction(props: Panel.HeaderAction.Props): React.JSX.Element {
+  return <Panel.HeaderAction data-sidebar-collapse="fade" {...props} />;
 }
 
+type SidebarContentProps = Panel.ScrollArea.Props & Pick<ScrollArea.Viewport.Props, 'anchor' | 'maxHeight'> & {
+  /** The element that scrolls. */
+  viewportRef?: React.Ref<HTMLDivElement>;
+  /** `hidden` keeps the scrolling and draws no scrollbar. */
+  scrollbar?: 'auto' | 'hidden';
+};
+
 /** The part that scrolls: the header and footer stay put. Put groups, menus or any long list in it. */
-function SidebarContent({ children, ...props }: React.ComponentProps<typeof PanelScrollArea>): React.JSX.Element {
+function SidebarContent({
+  children,
+  viewportRef,
+  anchor,
+  maxHeight,
+  orientation = 'vertical',
+  scrollbar = 'auto',
+  ...props
+}: SidebarContentProps): React.JSX.Element {
+  // Temporary: assembles the scroll area parts until P9 moves them to the consumer.
   return (
-    <PanelScrollArea data-sidebar="content" {...props}>
-      <Stack gap="md">{children}</Stack>
-    </PanelScrollArea>
+    <Panel.ScrollArea data-sidebar="content" orientation={orientation} {...props}>
+      <ScrollArea.Viewport ref={viewportRef} anchor={anchor} maxHeight={maxHeight} orientation={orientation}>
+        <Stack gap="md">{children}</Stack>
+      </ScrollArea.Viewport>
+      {scrollbar === 'hidden' ? null : (
+        <ScrollArea.Scrollbar orientation={orientation}>
+          <ScrollArea.Thumb />
+        </ScrollArea.Scrollbar>
+      )}
+      <ScrollArea.Corner />
+    </Panel.ScrollArea>
   );
 }
 
@@ -295,8 +310,8 @@ function SidebarFooter({
   filled = false,
   className,
   ...props
-}: React.ComponentProps<typeof PanelFooter>): React.JSX.Element {
-  return <PanelFooter bordered={bordered} filled={filled} data-sidebar="footer" className={className} {...props} />;
+}: Panel.Footer.Props): React.JSX.Element {
+  return <Panel.Footer bordered={bordered} filled={filled} data-sidebar="footer" className={className} {...props} />;
 }
 
 /** The row above a group's rows. It folds away while the sidebar shows only icons. Put a `SidebarGroupLabel` in it. */

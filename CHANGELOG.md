@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Export `Header`, `Item`, `Panel`, `Card`, `Banner`, `Empty`, `Attachment` and `Trace` as namespaces (breaking): parts
+  take the old suffix (`PanelBody` is `Panel.Body`). `Header.Action` renders `data-header="action"` (was `"actions"`).
+  `Item.Title` and `Item.Trigger` no longer wrap text: use `Text overflow="truncate"`. `Panel.ScrollArea` is one
+  `ScrollArea.Root`: put its viewport, scrollbar and corner in it. `Attachment.Preview` takes no `ratio` or image: put
+  them in `Attachment.PreviewMedia`, and add `Attachment.PreviewSpinner` for busy previews. Add `Collapsible.Icon` in
+  `Trace.CollapsibleTrigger` and `Collapsible.Guide` in `Trace.CollapsibleContent`. `Empty.Header` takes no `size`.
 - Export `ButtonGroup`, `InputGroup`, `Toolbar`, `Collapsible`, `Field`, `List`, `Tabs` and `Breadcrumb` as namespaces,
   and `ToggleGroup` as a flat component with `ToggleGroup.Props` (breaking). Parts are `X.Root` plus the old suffix
   (`ListItemButton` is `List.ItemButton`); prefixed types drop the prefix (`ButtonGroup.Size`). `Tabs` follows Base
@@ -64,49 +70,43 @@
   thin wrapper of the `Tree` part of the same name (nested to any depth), `SidebarSeparator`, `SidebarTrigger` and
   `SidebarRail` (resizes by drag or keyboard). `overlay` shows it in a `Drawer`; the app decides when. Add `useSidebar`
   and the `--sidebar-width-icon` token.
-- Add `AppShell` to `@workspace/ds/app-shell`: `AppShell`, `AppShellHeader`, `AppShellBody` and `AppShellMain`,
-  a basic admin frame to try a sidebar in.
+- Add `AppShell` (with `AppShellHeader`, `AppShellBody`, `AppShellMain`) to `@workspace/ds/app-shell`, an admin frame.
 - Add `position` (`static`, `relative`, `absolute`, `fixed`, `sticky`), `overflow`, `overflowX` and `overflowY`
   (`visible`, `hidden`, `clip`, `auto`, `scroll`) to `Box`. `BoxPosition` and `BoxOverflow` are exported.
 - Add `Float` to `@workspace/ds/float`: anchors an element's center to an edge, corner or center of a positioned
   container with `placement`, `offsetX`, `offsetY` and `offset`, and `inside` to put its edge, not its center, on the
   anchor. It follows the writing direction. `AttachmentPreviewAction` is now a `Float`; its look is unchanged.
 - Add `opacity` to `Media` (`dim` fades the frame) and a `none` step to its `radius` (square corners).
-- `Attachment` has no `orientation` (breaking). Put an `AttachmentPreview` first for a picture over the row; `bleed`
-  reaches the top and sides. `AttachmentPreviewAction` is a control over its corner. `AttachmentOrientation` is removed.
-- Add `size` to `Item` with a new `sm` step (smaller padding, corners and media). Unset, a row takes its `ItemGroup`'s
-  size, or `md`. `Attachment` is `sm`.
 - Move `Attachment` (with its parts) to `@workspace/ds/attachment`. All remain exported from `@workspace/ui`. It is an
-  `Item` painted by its `state` and carries no stylesheet or custom class, so `Attachment` and its parts take `Item` and
-  `Stack` props. The `size` prop and `AttachmentSize` type are removed (breaking): size the mark through
-  `AttachmentMedia`. Add `AttachmentMedia`. `AttachmentAction` now defaults to the base tone with ghost emphasis (was
-  the `subtle` variant). An attachment is `sm` wide by default (pass `width` to change it); `AttachmentGroup` is a
-  wrapping `Stack`.
+  `Item` painted by its `state` and carries no stylesheet or custom class, so its parts take `Item` and `Stack` props.
+  Add `size` to `Item` with a new `sm` step (smaller padding, corners and media); unset, a row takes its `ItemGroup`'s
+  size, or `md`. `Attachment` is `sm` and `sm` wide by default (pass `width`); `AttachmentGroup` is a wrapping `Stack`.
+  Breaking: `size`, `AttachmentSize`, `orientation` and `AttachmentOrientation` are removed. Size the mark through the
+  new `AttachmentMedia`; put an `AttachmentPreview` first for a picture over the row (`bleed` reaches the top and
+  sides) and an `AttachmentPreviewAction` for a control over its corner. `AttachmentAction` now defaults to the base
+  tone with ghost emphasis (was the `subtle` variant).
 - Move `Slider` to `@workspace/ds/slider`. It remains exported from `@workspace/ui`. Add ticks under the track
   (`Slider.Marks`, `Slider.Mark`), each with an optional label. They are decorative and do not snap the thumb.
 - `Box` padding props `px`, `py`, `pt`, `pb`, `ps` and `pe` now take the `xs` step, as `p` already did.
 - Move `Trace` (with its parts) to `@workspace/ds/trace`. All remain exported from `@workspace/ui`. It is made only of
-  DS components (`Stack`, `Text`, `Collapsible`) and has no stylesheet. `TraceLine` and its `status` and `emphasis` now
-  read through `Text` tones: a `pending` line takes the muted text level instead of a dimmed opacity, the open chevron
-  is the `CollapsibleIcon` `chevron-down` (it turns half a turn instead of a quarter), and a wrapped link or button no
-  longer gets a focus ring of its own. Parts take `Stack` or `Text` props.
+  DS components (`Stack`, `Text`, `Collapsible`) with no stylesheet. `TraceLine` `status` and `emphasis` now read
+  through `Text` tones: a `pending` line takes the muted text level instead of a dimmed opacity, the open chevron is
+  the `CollapsibleIcon` `chevron-down` (half a turn, not a quarter), and a wrapped link or button no longer gets a
+  focus ring of its own. Parts take `Stack` or `Text` props.
 - Add `z` to `Box`, a step of the stacking scale (`base`, `raised`, `chrome`, `floating`, `top`). `BoxZ` is exported
   from `@workspace/ui`.
 - Move `Item` (with its parts) to `@workspace/ds/item`. All remain exported from `@workspace/ui`. The styles load from
   `@workspace/ds/styles.css`. The `default` variant is removed (breaking) and `outline` is now the default: a row with
-  no `variant` draws a border. The `bare` prop is removed (breaking); pass `px="0"`, `py="0"` and `bordered={false}` to
-  drop the padding and the border. `Item` and its parts render a `Stack` and carry no custom class, so a row has no
-  focus ring of its own; `ItemTrigger` still covers the row and a row with one takes its paint's hover fill on hover.
+  no `variant` draws a border. The `bare` prop is removed (breaking); pass `px="0"`, `py="0"` and `bordered={false}`
+  to drop padding and border. `Item` and its parts render a `Stack` with no custom class, so a row has no focus ring
+  of its own; `ItemTrigger` still covers the row and a row with one takes its paint's hover fill on hover.
 - Move `Badge` to `@workspace/ds/badge`. It remains exported from `@workspace/ui`. Its stylesheet loads with the
   component. Add `bordered` to turn the border on or off; unset follows the paint.
-- Move `Empty` (with `EmptyMedia` and its other parts) to `@workspace/ds/empty`. All remain exported from
-  `@workspace/ui`. `Empty` now renders a `Box` and takes its props; the `variant` prop and `EmptyVariant` type are
-  removed (breaking): use `bordered={false}` and `radius="0"` in place of `variant="plain"`, and `variant` now paints
-  the box. The styles load from `@workspace/ds/styles.css`.
-- Move `Kbd` (`Kbd.Root` and `Kbd.Group`) to `@workspace/ds/kbd`. It remains exported from `@workspace/ui`. Its
-  stylesheet loads with the component.
-- Move `Breadcrumb` (with its parts) to `@workspace/ds/breadcrumb`. All remain exported from `@workspace/ui`. It has no
-  stylesheet of its own.
+- Move `Empty` (with its parts) to `@workspace/ds/empty`; all remain exported from `@workspace/ui`. `Empty` renders a
+  `Box` and takes its props; the `variant` prop and `EmptyVariant` are removed (breaking): use `bordered={false}` and
+  `radius="0"` for `variant="plain"`, and `variant` now paints the box. Styles load from `@workspace/ds/styles.css`.
+- Move `Kbd` (`Kbd.Root`, `Kbd.Group`) and `Breadcrumb` (with its parts) to `@workspace/ds/kbd` and `/breadcrumb`.
+  Both remain exported from `@workspace/ui`; `Kbd` loads its stylesheet with the component, `Breadcrumb` has none.
 - Add the `--icon-xl` token (1.5rem) and an `xl` step to `Icon`.
 - Move `Spinner` to `@workspace/ds/spinner`. It remains exported from `@workspace/ui`. Its stylesheet loads with the
   component. `Spinner` now draws its own SVG instead of the `loader-2` icon, so it no longer depends on the icon pack.

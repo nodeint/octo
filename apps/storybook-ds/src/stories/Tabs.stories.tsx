@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Card, CardContent, CardDescription, CardHeader, CardHeaderContent, CardTitle } from '@workspace/ds/card';
+import { Card } from '@workspace/ds/card';
 import { Icon } from '@workspace/ds/icon';
 import { Scrollable as ScrollableFrame } from '@workspace/ds/scrollable';
 import { Stack } from '@workspace/ds/stack';
@@ -7,7 +7,7 @@ import { Tabs } from '@workspace/ds/tabs';
 
 /*
  * Deviations from https://ui.shadcn.com/docs/components/base/tabs:
- * - Cards use the library `CardContent` without a muted-text class because stories do not use Tailwind classes.
+ * - Cards use the library `Card.Content` without a muted-text class because stories do not use Tailwind classes.
  * - The Icons story uses the `app-window` and `code-2` catalog icons.
  * - The RTL story uses a `dir="rtl"` wrapper instead of the shadcn translation helper.
  */
@@ -67,15 +67,15 @@ export const Demo: Story = {
       </Tabs.List>
       {SECTIONS.map((section) => (
         <Tabs.Panel key={section.value} value={section.value}>
-          <Card>
-            <CardHeader>
-              <CardHeaderContent>
-                <CardTitle>{section.title}</CardTitle>
-                <CardDescription>{section.description}</CardDescription>
-              </CardHeaderContent>
-            </CardHeader>
-            <CardContent>{section.content}</CardContent>
-          </Card>
+          <Card.Root>
+            <Card.Header>
+              <Card.HeaderContent>
+                <Card.Title>{section.title}</Card.Title>
+                <Card.Description>{section.description}</Card.Description>
+              </Card.HeaderContent>
+            </Card.Header>
+            <Card.Content>{section.content}</Card.Content>
+          </Card.Root>
         </Tabs.Panel>
       ))}
     </Tabs.Root>
@@ -310,37 +310,37 @@ export const Rtl: Story = {
           <Tabs.Tab value="reports">التقارير</Tabs.Tab>
         </Tabs.List>
         <Tabs.Panel value="overview">
-          <Card>
-            <CardHeader>
-              <CardHeaderContent>
-                <CardTitle>نظرة عامة</CardTitle>
-                <CardDescription>عرض المقاييس الرئيسية ونشاط المشروع الأخير.</CardDescription>
-              </CardHeaderContent>
-            </CardHeader>
-            <CardContent>لديك 12 مشروعًا نشطًا و3 مهام معلقة.</CardContent>
-          </Card>
+          <Card.Root>
+            <Card.Header>
+              <Card.HeaderContent>
+                <Card.Title>نظرة عامة</Card.Title>
+                <Card.Description>عرض المقاييس الرئيسية ونشاط المشروع الأخير.</Card.Description>
+              </Card.HeaderContent>
+            </Card.Header>
+            <Card.Content>لديك 12 مشروعًا نشطًا و3 مهام معلقة.</Card.Content>
+          </Card.Root>
         </Tabs.Panel>
         <Tabs.Panel value="analytics">
-          <Card>
-            <CardHeader>
-              <CardHeaderContent>
-                <CardTitle>التحليلات</CardTitle>
-                <CardDescription>تتبع الأداء ومقاييس تفاعل المستخدمين.</CardDescription>
-              </CardHeaderContent>
-            </CardHeader>
-            <CardContent>ارتفعت مشاهدات الصفحة بنسبة 25٪ مقارنة بالشهر الماضي.</CardContent>
-          </Card>
+          <Card.Root>
+            <Card.Header>
+              <Card.HeaderContent>
+                <Card.Title>التحليلات</Card.Title>
+                <Card.Description>تتبع الأداء ومقاييس تفاعل المستخدمين.</Card.Description>
+              </Card.HeaderContent>
+            </Card.Header>
+            <Card.Content>ارتفعت مشاهدات الصفحة بنسبة 25٪ مقارنة بالشهر الماضي.</Card.Content>
+          </Card.Root>
         </Tabs.Panel>
         <Tabs.Panel value="reports">
-          <Card>
-            <CardHeader>
-              <CardHeaderContent>
-                <CardTitle>التقارير</CardTitle>
-                <CardDescription>أنشئ تقاريرك التفصيلية وقم بتنزيلها.</CardDescription>
-              </CardHeaderContent>
-            </CardHeader>
-            <CardContent>لديك 5 تقارير جاهزة للتصدير.</CardContent>
-          </Card>
+          <Card.Root>
+            <Card.Header>
+              <Card.HeaderContent>
+                <Card.Title>التقارير</Card.Title>
+                <Card.Description>أنشئ تقاريرك التفصيلية وقم بتنزيلها.</Card.Description>
+              </Card.HeaderContent>
+            </Card.Header>
+            <Card.Content>لديك 5 تقارير جاهزة للتصدير.</Card.Content>
+          </Card.Root>
         </Tabs.Panel>
       </Tabs.Root>
     </div>

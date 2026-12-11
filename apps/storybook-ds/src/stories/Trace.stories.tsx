@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '@workspace/ds/button';
+import { Collapsible as CollapsibleParts } from '@workspace/ds/collapsible';
 import { Dialog, DialogBody, DialogCloseButton, DialogContent, DialogDescription, DialogHeader, DialogHeaderContent, DialogTitle, DialogTrigger } from '@workspace/ds/dialog';
 import {
   Drawer,
@@ -20,16 +21,7 @@ import { Float } from '@workspace/ds/float';
 import { Icon } from '@workspace/ds/icon';
 import { Spinner } from '@workspace/ds/spinner';
 import { Stack } from '@workspace/ds/stack';
-import {
-  Trace,
-  TraceCollapsible,
-  TraceCollapsibleContent,
-  TraceCollapsibleTrigger,
-  TraceDescription,
-  TraceIcon,
-  TraceLine,
-  TraceTitle,
-} from '@workspace/ds/trace';
+import { Trace } from '@workspace/ds/trace';
 import * as React from 'react';
 
 /*
@@ -42,10 +34,10 @@ import * as React from 'react';
 
 const meta = {
   title: 'Components/Trace',
-  component: Trace,
+  component: Trace.Root,
   tags: ['autodocs'],
   parameters: { storyWidth: 'lg' },
-} satisfies Meta<typeof Trace>;
+} satisfies Meta<typeof Trace.Root>;
 
 export default meta;
 
@@ -53,121 +45,124 @@ type Story = StoryObj<typeof meta>;
 
 export const Demo: Story = {
   render: () => (
-    <Trace>
-      <TraceLine>
-        <TraceIcon>
+    <Trace.Root>
+      <Trace.Line>
+        <Trace.Icon>
           <Icon name="search" />
-        </TraceIcon>
-        <TraceTitle>Searched for minimumReleaseAge</TraceTitle>
-      </TraceLine>
-      <TraceLine>
-        <TraceIcon>
+        </Trace.Icon>
+        <Trace.Title>Searched for minimumReleaseAge</Trace.Title>
+      </Trace.Line>
+      <Trace.Line>
+        <Trace.Icon>
           <Icon name="file-text" />
-        </TraceIcon>
-        <TraceTitle>Read pnpm-workspace.yaml</TraceTitle>
-      </TraceLine>
-      <TraceLine>
-        <TraceIcon>
+        </Trace.Icon>
+        <Trace.Title>Read pnpm-workspace.yaml</Trace.Title>
+      </Trace.Line>
+      <Trace.Line>
+        <Trace.Icon>
           <Icon name="terminal" />
-        </TraceIcon>
-        <TraceTitle>Ran pnpm install</TraceTitle>
-      </TraceLine>
-    </Trace>
+        </Trace.Icon>
+        <Trace.Title>Ran pnpm install</Trace.Title>
+      </Trace.Line>
+    </Trace.Root>
   ),
 };
 
 export const Line: Story = {
   name: 'Trace Line',
   render: () => (
-    <Trace>
-      <TraceLine>
-        <TraceIcon>
+    <Trace.Root>
+      <Trace.Line>
+        <Trace.Icon>
           <Icon name="workflow" />
-        </TraceIcon>
-        <TraceTitle>Created branch fix/frozen-lockfile</TraceTitle>
-      </TraceLine>
-    </Trace>
+        </Trace.Icon>
+        <Trace.Title>Created branch fix/frozen-lockfile</Trace.Title>
+      </Trace.Line>
+    </Trace.Root>
   ),
 };
 
 export const Status: Story = {
   render: () => (
-    <Trace>
-      <TraceLine>
-        <TraceIcon>
+    <Trace.Root>
+      <Trace.Line>
+        <Trace.Icon>
           <Icon name="circle-check" />
-        </TraceIcon>
-        <TraceTitle>Ran pnpm install</TraceTitle>
-      </TraceLine>
-      <TraceLine status="error">
-        <TraceIcon>
+        </Trace.Icon>
+        <Trace.Title>Ran pnpm install</Trace.Title>
+      </Trace.Line>
+      <Trace.Line status="error">
+        <Trace.Icon>
           <Icon name="triangle-alert" />
-        </TraceIcon>
-        <TraceTitle>Failed to run pnpm lint</TraceTitle>
-      </TraceLine>
-      <TraceLine status="running">
-        <TraceIcon>
+        </Trace.Icon>
+        <Trace.Title>Failed to run pnpm lint</Trace.Title>
+      </Trace.Line>
+      <Trace.Line status="running">
+        <Trace.Icon>
           <Spinner />
-        </TraceIcon>
-        <TraceTitle>Running pnpm build</TraceTitle>
-      </TraceLine>
-      <TraceLine status="pending">
-        <TraceIcon>
+        </Trace.Icon>
+        <Trace.Title>Running pnpm build</Trace.Title>
+      </Trace.Line>
+      <Trace.Line status="pending">
+        <Trace.Icon>
           <Icon name="square" />
-        </TraceIcon>
-        <TraceTitle>Run pnpm test</TraceTitle>
-      </TraceLine>
-    </Trace>
+        </Trace.Icon>
+        <Trace.Title>Run pnpm test</Trace.Title>
+      </Trace.Line>
+    </Trace.Root>
   ),
 };
 
 export const Description: Story = {
   render: () => (
-    <Trace>
-      <TraceLine>
-        <TraceIcon>
+    <Trace.Root>
+      <Trace.Line>
+        <Trace.Icon>
           <Icon name="pencil" />
-        </TraceIcon>
-        <TraceTitle>
+        </Trace.Icon>
+        <Trace.Title>
           Edited components/settings/notification-preferences-form.tsx
-        </TraceTitle>
-        <TraceDescription>+48 −12</TraceDescription>
-      </TraceLine>
-      <TraceLine>
-        <TraceIcon>
+        </Trace.Title>
+        <Trace.Description>+48 −12</Trace.Description>
+      </Trace.Line>
+      <Trace.Line>
+        <Trace.Icon>
           <Icon name="terminal" />
-        </TraceIcon>
-        <TraceTitle>Ran pnpm test</TraceTitle>
-        <TraceDescription>14s</TraceDescription>
-      </TraceLine>
-      <TraceLine>
-        <TraceIcon>
+        </Trace.Icon>
+        <Trace.Title>Ran pnpm test</Trace.Title>
+        <Trace.Description>14s</Trace.Description>
+      </Trace.Line>
+      <Trace.Line>
+        <Trace.Icon>
           <Icon name="search" />
-        </TraceIcon>
-        <TraceTitle>Searched for useChat</TraceTitle>
-        <TraceDescription>8 results</TraceDescription>
-      </TraceLine>
-    </Trace>
+        </Trace.Icon>
+        <Trace.Title>Searched for useChat</Trace.Title>
+        <Trace.Description>8 results</Trace.Description>
+      </Trace.Line>
+    </Trace.Root>
   ),
 };
 
 export const Collapsible: Story = {
   render: () => (
-    <TraceCollapsible>
-      <TraceCollapsibleTrigger>
-        <TraceLine>
-          <TraceIcon>
+    <Trace.Collapsible>
+      <Trace.CollapsibleTrigger>
+        <Trace.Line>
+          <Trace.Icon>
             <Icon name="terminal" />
-          </TraceIcon>
-          <TraceTitle>Ran node --version</TraceTitle>
-        </TraceLine>
-      </TraceCollapsibleTrigger>
-      <TraceCollapsibleContent>
-        <pre style={{ margin: 0, fontSize: '0.75rem', whiteSpace: 'pre-wrap' }}>
-          {'$ node --version\nv24.18.0'}
-        </pre>
-      </TraceCollapsibleContent>
-    </TraceCollapsible>
+          </Trace.Icon>
+          <Trace.Title>Ran node --version</Trace.Title>
+        </Trace.Line>
+        <CollapsibleParts.Icon />
+      </Trace.CollapsibleTrigger>
+      <Trace.CollapsibleContent>
+        <CollapsibleParts.Guide py="xs">
+          <pre style={{ margin: 0, fontSize: '0.75rem', whiteSpace: 'pre-wrap' }}>
+            {'$ node --version\nv24.18.0'}
+          </pre>
+        </CollapsibleParts.Guide>
+      </Trace.CollapsibleContent>
+    </Trace.Collapsible>
   ),
 };
 
@@ -178,40 +173,46 @@ export const OpenStateStory: Story = {
 
     return (
       <Stack gap="lg" align="start">
-        <TraceCollapsible defaultOpen>
-          <TraceCollapsibleTrigger>
-            <TraceLine>
-              <TraceIcon>
+        <Trace.Collapsible defaultOpen>
+          <Trace.CollapsibleTrigger>
+            <Trace.Line>
+              <Trace.Icon>
                 <Icon name="terminal" />
-              </TraceIcon>
-              <TraceTitle>Ran node --version</TraceTitle>
-            </TraceLine>
-          </TraceCollapsibleTrigger>
-          <TraceCollapsibleContent>
-            <pre
-              style={{ margin: 0, fontSize: '0.75rem', whiteSpace: 'pre-wrap' }}
-            >
-              {'$ node --version\nv24.18.0'}
-            </pre>
-          </TraceCollapsibleContent>
-        </TraceCollapsible>
-        <TraceCollapsible open={open} onOpenChange={setOpen}>
-          <TraceCollapsibleTrigger>
-            <TraceLine>
-              <TraceIcon>
+              </Trace.Icon>
+              <Trace.Title>Ran node --version</Trace.Title>
+            </Trace.Line>
+            <CollapsibleParts.Icon />
+          </Trace.CollapsibleTrigger>
+          <Trace.CollapsibleContent>
+            <CollapsibleParts.Guide py="xs">
+              <pre
+                style={{ margin: 0, fontSize: '0.75rem', whiteSpace: 'pre-wrap' }}
+              >
+                {'$ node --version\nv24.18.0'}
+              </pre>
+            </CollapsibleParts.Guide>
+          </Trace.CollapsibleContent>
+        </Trace.Collapsible>
+        <Trace.Collapsible open={open} onOpenChange={setOpen}>
+          <Trace.CollapsibleTrigger>
+            <Trace.Line>
+              <Trace.Icon>
                 <Icon name="terminal" />
-              </TraceIcon>
-              <TraceTitle>Ran pnpm --version</TraceTitle>
-            </TraceLine>
-          </TraceCollapsibleTrigger>
-          <TraceCollapsibleContent>
-            <pre
-              style={{ margin: 0, fontSize: '0.75rem', whiteSpace: 'pre-wrap' }}
-            >
-              {'$ pnpm --version\n10.33.4'}
-            </pre>
-          </TraceCollapsibleContent>
-        </TraceCollapsible>
+              </Trace.Icon>
+              <Trace.Title>Ran pnpm --version</Trace.Title>
+            </Trace.Line>
+            <CollapsibleParts.Icon />
+          </Trace.CollapsibleTrigger>
+          <Trace.CollapsibleContent>
+            <CollapsibleParts.Guide py="xs">
+              <pre
+                style={{ margin: 0, fontSize: '0.75rem', whiteSpace: 'pre-wrap' }}
+              >
+                {'$ pnpm --version\n10.33.4'}
+              </pre>
+            </CollapsibleParts.Guide>
+          </Trace.CollapsibleContent>
+        </Trace.Collapsible>
         <Button
           variant="outline"
           size="sm"
@@ -228,37 +229,37 @@ export const OpenStateStory: Story = {
 
 export const Link: Story = {
   render: () => (
-    <Trace>
+    <Trace.Root>
       <a href="#link">
-        <TraceLine>
-          <TraceIcon>
+        <Trace.Line>
+          <Trace.Icon>
             <Icon name="file-text" />
-          </TraceIcon>
-          <TraceTitle>Read apps/v4/lib/docs.ts</TraceTitle>
-          <TraceIcon>
+          </Trace.Icon>
+          <Trace.Title>Read apps/v4/lib/docs.ts</Trace.Title>
+          <Trace.Icon>
             <Icon name="chevron-right" />
-          </TraceIcon>
-        </TraceLine>
+          </Trace.Icon>
+        </Trace.Line>
       </a>
       <a
         href="https://docs.astro.build/en/install-and-setup/"
         target="_blank"
         rel="noreferrer"
       >
-        <TraceLine>
-          <TraceIcon>
+        <Trace.Line>
+          <Trace.Icon>
             <Icon name="globe" />
-          </TraceIcon>
-          <TraceTitle>
+          </Trace.Icon>
+          <Trace.Title>
             Install Astro | docs.astro.build
             <span className="sr-only"> (opens in a new tab)</span>
-          </TraceTitle>
-          <TraceIcon>
+          </Trace.Title>
+          <Trace.Icon>
             <Icon name="external-link" />
-          </TraceIcon>
-        </TraceLine>
+          </Trace.Icon>
+        </Trace.Line>
       </a>
-    </Trace>
+    </Trace.Root>
   ),
 };
 
@@ -281,18 +282,18 @@ export const DialogStory: Story = {
     ] as const;
 
     return (
-      <Trace>
+      <Trace.Root>
         <Dialog>
           <DialogTrigger>
-            <TraceLine>
-              <TraceIcon>
+            <Trace.Line>
+              <Trace.Icon>
                 <Icon name="globe" />
-              </TraceIcon>
-              <TraceTitle>Searched the web for cache keys</TraceTitle>
-              <TraceIcon>
+              </Trace.Icon>
+              <Trace.Title>Searched the web for cache keys</Trace.Title>
+              <Trace.Icon>
                 <Icon name="chevron-right" />
-              </TraceIcon>
-            </TraceLine>
+              </Trace.Icon>
+            </Trace.Line>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
@@ -304,7 +305,7 @@ export const DialogStory: Story = {
               </DialogHeaderContent>
             </DialogHeader>
             <DialogBody>
-              <Trace>
+              <Trace.Root>
                 {results.map((result) => (
                   <a
                     key={result.url}
@@ -312,26 +313,26 @@ export const DialogStory: Story = {
                     target="_blank"
                     rel="noreferrer"
                   >
-                    <TraceLine>
-                      <TraceIcon>
+                    <Trace.Line>
+                      <Trace.Icon>
                         <Icon name="globe" />
-                      </TraceIcon>
-                      <TraceTitle>
+                      </Trace.Icon>
+                      <Trace.Title>
                         {result.title}
                         <span className="sr-only"> (opens in a new tab)</span>
-                      </TraceTitle>
-                      <TraceIcon>
+                      </Trace.Title>
+                      <Trace.Icon>
                         <Icon name="external-link" />
-                      </TraceIcon>
-                    </TraceLine>
+                      </Trace.Icon>
+                    </Trace.Line>
                   </a>
                 ))}
-              </Trace>
+              </Trace.Root>
             </DialogBody>
             <Float placement="top-end" inside offset="sm"><DialogCloseButton /></Float>
           </DialogContent>
         </Dialog>
-      </Trace>
+      </Trace.Root>
     );
   },
 };
@@ -339,18 +340,18 @@ export const DialogStory: Story = {
 export const DrawerStory: Story = {
   name: 'Drawer',
   render: () => (
-    <Trace>
+    <Trace.Root>
       <Drawer>
         <DrawerTrigger>
-          <TraceLine>
-            <TraceIcon>
+          <Trace.Line>
+            <Trace.Icon>
               <Icon name="folder" />
-            </TraceIcon>
-            <TraceTitle>Explored 4 files</TraceTitle>
-            <TraceIcon>
+            </Trace.Icon>
+            <Trace.Title>Explored 4 files</Trace.Title>
+            <Trace.Icon>
               <Icon name="chevron-right" />
-            </TraceIcon>
-          </TraceLine>
+            </Trace.Icon>
+          </Trace.Line>
         </DrawerTrigger>
         <DrawerPortal><DrawerOverlay /><DrawerViewport><DrawerContentPopup><DrawerContent>
           <DrawerHeader>
@@ -371,31 +372,31 @@ export const DrawerStory: Story = {
           </DrawerBody>
         </DrawerContent><Float placement="top-end" inside offset="sm" data-modal="close-button"><DrawerCloseButton /></Float></DrawerContentPopup></DrawerViewport></DrawerPortal>
       </Drawer>
-    </Trace>
+    </Trace.Root>
   ),
 };
 
 export const Group: Story = {
   render: () => (
-    <Trace>
-      <TraceLine>
-        <TraceIcon>
+    <Trace.Root>
+      <Trace.Line>
+        <Trace.Icon>
           <Icon name="search" />
-        </TraceIcon>
-        <TraceTitle>Searched for minimumReleaseAge</TraceTitle>
-      </TraceLine>
-      <TraceLine>
-        <TraceIcon>
+        </Trace.Icon>
+        <Trace.Title>Searched for minimumReleaseAge</Trace.Title>
+      </Trace.Line>
+      <Trace.Line>
+        <Trace.Icon>
           <Icon name="file-text" />
-        </TraceIcon>
-        <TraceTitle>Read pnpm-workspace.yaml</TraceTitle>
-      </TraceLine>
-      <TraceLine>
-        <TraceIcon>
+        </Trace.Icon>
+        <Trace.Title>Read pnpm-workspace.yaml</Trace.Title>
+      </Trace.Line>
+      <Trace.Line>
+        <Trace.Icon>
           <Icon name="terminal" />
-        </TraceIcon>
-        <TraceTitle>Ran pnpm install</TraceTitle>
-      </TraceLine>
-    </Trace>
+        </Trace.Icon>
+        <Trace.Title>Ran pnpm install</Trace.Title>
+      </Trace.Line>
+    </Trace.Root>
   ),
 };

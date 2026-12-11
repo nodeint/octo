@@ -32,7 +32,7 @@ function Content(): React.JSX.Element {
   return (
     <Grid columns={{ base: 1, md: 2 }} p="lg">
       {['Revenue', 'Users', 'Orders', 'Errors'].map((title) => (
-        <Card key={title}><Text variant="label">{title}</Text></Card>
+        <Card.Root key={title}><Text variant="label">{title}</Text></Card.Root>
       ))}
     </Grid>
   );

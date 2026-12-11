@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '@workspace/ds/button';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardHeaderAction, CardHeaderContent, CardHeaderMedia, CardMedia, CardMediaAction, CardTitle } from '@workspace/ds/card';
+import { Card } from '@workspace/ds/card';
 import { LinkButton } from '@workspace/ds/link-button';
 import { Stack } from '@workspace/ds/stack';
 import { Text } from '@workspace/ds/text';
@@ -11,7 +11,7 @@ import { Captioned } from '../support/matrix';
 
 const meta = {
   title: 'Components/Card',
-  component: Card,
+  component: Card.Root,
   tags: ['autodocs'],
   argTypes: {
     size: { control: 'inline-radio', options: ['md', 'sm'], description: 'The density of the card. Default `md`.' },
@@ -26,7 +26,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof Card>;
+} satisfies Meta<typeof Card.Root>;
 
 export default meta;
 
@@ -53,27 +53,27 @@ const COVER = 'linear-gradient(135deg, var(--primary-strong-bg) 0%, var(--base-b
 export const Demo: Story = {
   parameters: { docs: { description: { story: 'A sign-in card with a header action, content and a footer, with a control for its size.' } } },
   render: (args) => (
-    <Card {...args}>
-      <CardHeader>
-        <CardHeaderContent>
-          <CardTitle>Login to your account</CardTitle>
-          <CardDescription>Enter your email below to login to your account</CardDescription>
-        </CardHeaderContent>
-        <CardHeaderAction>
+    <Card.Root {...args}>
+      <Card.Header>
+        <Card.HeaderContent>
+          <Card.Title>Login to your account</Card.Title>
+          <Card.Description>Enter your email below to login to your account</Card.Description>
+        </Card.HeaderContent>
+        <Card.HeaderAction>
           <LinkButton href="#">Sign Up</LinkButton>
-        </CardHeaderAction>
-      </CardHeader>
-      <CardContent>
+        </Card.HeaderAction>
+      </Card.Header>
+      <Card.Content>
         <Stack gap="md">
           <Text>Email: m@example.com</Text>
           <Text>Password: ••••••••</Text>
         </Stack>
-      </CardContent>
-      <CardFooter>
+      </Card.Content>
+      <Card.Footer>
         <Button flex="1">Login</Button>
         <Button flex="1" variant="outline">Login with Google</Button>
-      </CardFooter>
-    </Card>
+      </Card.Footer>
+    </Card.Root>
   ),
 };
 
@@ -85,33 +85,33 @@ export const Sizes: Story = {
   render: () => (
     <Stack orientation="horizontal" gap="xl" align="start">
       <Captioned caption='size="md"'>
-        <Card size="md" style={{ width: '15rem' }}>
-          <CardHeader>
-            <CardHeaderContent>
-              <CardTitle>Card Title</CardTitle>
-              <CardDescription>Card Description</CardDescription>
-            </CardHeaderContent>
-            <CardHeaderAction>
+        <Card.Root size="md" style={{ width: '15rem' }}>
+          <Card.Header>
+            <Card.HeaderContent>
+              <Card.Title>Card Title</Card.Title>
+              <Card.Description>Card Description</Card.Description>
+            </Card.HeaderContent>
+            <Card.HeaderAction>
               <Button variant="outline" size="sm">Button</Button>
-            </CardHeaderAction>
-          </CardHeader>
-          <CardContent>
+            </Card.HeaderAction>
+          </Card.Header>
+          <Card.Content>
             <p>Card Content</p>
-          </CardContent>
-          <CardFooter>
+          </Card.Content>
+          <Card.Footer>
             <p>Card Footer</p>
-          </CardFooter>
-        </Card>
+          </Card.Footer>
+        </Card.Root>
       </Captioned>
       <Captioned caption='size="sm"'>
-        <Card size="sm" style={{ width: '15rem' }}>
-          <CardHeader>
-            <CardHeaderContent>
-              <CardTitle>Scheduled reports</CardTitle>
-              <CardDescription>Weekly snapshots. No more manual exports.</CardDescription>
-            </CardHeaderContent>
-          </CardHeader>
-          <CardContent>
+        <Card.Root size="sm" style={{ width: '15rem' }}>
+          <Card.Header>
+            <Card.HeaderContent>
+              <Card.Title>Scheduled reports</Card.Title>
+              <Card.Description>Weekly snapshots. No more manual exports.</Card.Description>
+            </Card.HeaderContent>
+          </Card.Header>
+          <Card.Content>
             <Stack gap="md">
               {[
                 'Choose a schedule (daily, or weekly).',
@@ -124,12 +124,12 @@ export const Sizes: Story = {
                 </Stack>
               ))}
             </Stack>
-          </CardContent>
-          <CardFooter direction="column" align="stretch">
+          </Card.Content>
+          <Card.Footer direction="column" align="stretch">
             <Button size="sm">Set up scheduled reports</Button>
             <Button variant="outline" size="sm">See what&apos;s new</Button>
-          </CardFooter>
-        </Card>
+          </Card.Footer>
+        </Card.Root>
       </Captioned>
     </Stack>
   ),
@@ -138,61 +138,61 @@ export const Sizes: Story = {
 export const WithFooterActions: Story = {
   parameters: { docs: { description: { story: 'A footer that holds two actions side by side.' } } },
   render: (args) => (
-    <Card {...args}>
-      <CardHeader>
-        <CardHeaderContent>
-          <CardTitle>Delete project</CardTitle>
-          <CardDescription>This action cannot be undone.</CardDescription>
-        </CardHeaderContent>
-      </CardHeader>
-      <CardContent>
+    <Card.Root {...args}>
+      <Card.Header>
+        <Card.HeaderContent>
+          <Card.Title>Delete project</Card.Title>
+          <Card.Description>This action cannot be undone.</Card.Description>
+        </Card.HeaderContent>
+      </Card.Header>
+      <Card.Content>
         <p>All deployments and settings for this project will be permanently removed.</p>
-      </CardContent>
-      <CardFooter>
+      </Card.Content>
+      <Card.Footer>
         <Stack orientation="horizontal" gap="md">
           <Button variant="outline">Cancel</Button>
           <Button variant="destructive">Delete</Button>
         </Stack>
-      </CardFooter>
-    </Card>
+      </Card.Footer>
+    </Card.Root>
   ),
 };
 
 export const WithMedia: Story = {
   parameters: { docs: { description: { story: 'Media on top of the card bleeds to the top and sides.' } } },
   render: (args) => (
-    <Card {...args}>
-      <CardMedia>
+    <Card.Root {...args}>
+      <Card.Media>
         <div style={{ aspectRatio: '16 / 9', background: COVER }} />
-      </CardMedia>
-      <CardHeader>
-        <CardHeaderContent>
-          <CardTitle>Beautiful landscape</CardTitle>
-          <CardDescription>A stunning view that captures the essence of natural beauty.</CardDescription>
-        </CardHeaderContent>
-      </CardHeader>
-      <CardFooter>
+      </Card.Media>
+      <Card.Header>
+        <Card.HeaderContent>
+          <Card.Title>Beautiful landscape</Card.Title>
+          <Card.Description>A stunning view that captures the essence of natural beauty.</Card.Description>
+        </Card.HeaderContent>
+      </Card.Header>
+      <Card.Footer>
         <Button>View details</Button>
-      </CardFooter>
-    </Card>
+      </Card.Footer>
+    </Card.Root>
   ),
 };
 
 export const HeaderMedia: Story = {
-  parameters: { docs: { description: { story: '`CardHeaderMedia` puts a mark beside the title, shown above a header that leaves the slot empty.' } } },
+  parameters: { docs: { description: { story: '`Card.HeaderMedia` puts a mark beside the title, shown above a header that leaves the slot empty.' } } },
   render: (args) => (
     <Stack gap="xl">
       {([true, false] as const).map((withMedia) => (
         <Captioned key={String(withMedia)} caption={withMedia ? 'header media filled' : 'header media empty'}>
-          <Card {...args}>
-            <CardHeader>
-              {withMedia ? <CardHeaderMedia size="lg">A</CardHeaderMedia> : null}
-              <CardHeaderContent>
-                <CardTitle>Acme Inc.</CardTitle>
-                <CardDescription>12 members</CardDescription>
-              </CardHeaderContent>
-            </CardHeader>
-          </Card>
+          <Card.Root {...args}>
+            <Card.Header>
+              {withMedia ? <Card.HeaderMedia size="lg">A</Card.HeaderMedia> : null}
+              <Card.HeaderContent>
+                <Card.Title>Acme Inc.</Card.Title>
+                <Card.Description>12 members</Card.Description>
+              </Card.HeaderContent>
+            </Card.Header>
+          </Card.Root>
         </Captioned>
       ))}
     </Stack>
@@ -202,101 +202,101 @@ export const HeaderMedia: Story = {
 export const MediaAtEnd: Story = {
   parameters: { docs: { description: { story: 'A last-child media region bleeds to the bottom edge.' } } },
   render: (args) => (
-    <Card {...args}>
-      <CardHeader>
-        <CardHeaderContent>
-          <CardTitle>Media at the end</CardTitle>
-          <CardDescription>A last-child media region bleeds to the bottom edge.</CardDescription>
-        </CardHeaderContent>
-      </CardHeader>
-      <CardMedia>
+    <Card.Root {...args}>
+      <Card.Header>
+        <Card.HeaderContent>
+          <Card.Title>Media at the end</Card.Title>
+          <Card.Description>A last-child media region bleeds to the bottom edge.</Card.Description>
+        </Card.HeaderContent>
+      </Card.Header>
+      <Card.Media>
         <div style={{ aspectRatio: '16 / 9', background: COVER }} />
-      </CardMedia>
-    </Card>
+      </Card.Media>
+    </Card.Root>
   ),
 };
 
 export const MediaWithAction: Story = {
-  parameters: { docs: { description: { story: '`CardMediaAction` places an action on the corner of the media.' } } },
+  parameters: { docs: { description: { story: '`Card.MediaAction` places an action on the corner of the media.' } } },
   render: (args) => (
-    <Card {...args}>
-      <CardMedia>
+    <Card.Root {...args}>
+      <Card.Media>
         <div style={{ aspectRatio: '16 / 9', background: COVER }} />
-        <CardMediaAction>
+        <Card.MediaAction>
           <Button size="sm" variant="secondary">Featured</Button>
-        </CardMediaAction>
-      </CardMedia>
-      <CardHeader>
-        <CardHeaderContent>
-          <CardTitle>Design systems meetup</CardTitle>
-          <CardDescription>A practical talk on scaling UI foundations.</CardDescription>
-        </CardHeaderContent>
-      </CardHeader>
-    </Card>
+        </Card.MediaAction>
+      </Card.Media>
+      <Card.Header>
+        <Card.HeaderContent>
+          <Card.Title>Design systems meetup</Card.Title>
+          <Card.Description>A practical talk on scaling UI foundations.</Card.Description>
+        </Card.HeaderContent>
+      </Card.Header>
+    </Card.Root>
   ),
 };
 
 export const MediaFavoriteOnHover: Story = {
   parameters: { docs: { description: { story: 'A media action that shows on hover and stays visible once pressed.' } } },
   render: (args) => (
-    <Card {...args}>
-      <CardMedia>
+    <Card.Root {...args}>
+      <Card.Media>
         <div style={{ aspectRatio: '16 / 9', background: COVER }} />
-        <CardMediaAction data-reveal="hover-keep-pressed">
+        <Card.MediaAction data-reveal="hover-keep-pressed">
           <FavoriteAction />
-        </CardMediaAction>
-      </CardMedia>
-      <CardHeader>
-        <CardHeaderContent>
-          <CardTitle>Hover to reveal</CardTitle>
-          <CardDescription>The favorite action shows on hover and stays visible once pressed.</CardDescription>
-        </CardHeaderContent>
-      </CardHeader>
-    </Card>
+        </Card.MediaAction>
+      </Card.Media>
+      <Card.Header>
+        <Card.HeaderContent>
+          <Card.Title>Hover to reveal</Card.Title>
+          <Card.Description>The favorite action shows on hover and stays visible once pressed.</Card.Description>
+        </Card.HeaderContent>
+      </Card.Header>
+    </Card.Root>
   ),
 };
 
 export const HeaderOnly: Story = {
   parameters: { docs: { description: { story: 'A card that holds only a header: every other slot is empty.' } } },
   render: (args) => (
-    <Card {...args}>
-      <CardHeader>
-        <CardHeaderContent>
-          <CardTitle>Header only</CardTitle>
-          <CardDescription>No content and no footer.</CardDescription>
-        </CardHeaderContent>
-      </CardHeader>
-    </Card>
+    <Card.Root {...args}>
+      <Card.Header>
+        <Card.HeaderContent>
+          <Card.Title>Header only</Card.Title>
+          <Card.Description>No content and no footer.</Card.Description>
+        </Card.HeaderContent>
+      </Card.Header>
+    </Card.Root>
   ),
 };
 
 export const ContentOnly: Story = {
   parameters: { docs: { description: { story: 'A card that holds only content: no header and no footer.' } } },
   render: (args) => (
-    <Card {...args}>
-      <CardContent>
+    <Card.Root {...args}>
+      <Card.Content>
         <p>Content only.</p>
-      </CardContent>
-    </Card>
+      </Card.Content>
+    </Card.Root>
   ),
 };
 
 export const LongContent: Story = {
   parameters: { docs: { description: { story: 'Long header text wraps inside the card instead of widening it.' } } },
   render: (args) => (
-    <Card {...args}>
-      <CardHeader>
-        <CardHeaderContent>
-          <CardTitle>A title that is long enough to wrap onto a second line inside the card</CardTitle>
-          <CardDescription>
+    <Card.Root {...args}>
+      <Card.Header>
+        <Card.HeaderContent>
+          <Card.Title>A title that is long enough to wrap onto a second line inside the card</Card.Title>
+          <Card.Description>
             A description that keeps going so it runs past several lines and shows how the card header wraps its text
             rather than overflowing its width.
-          </CardDescription>
-        </CardHeaderContent>
-      </CardHeader>
-      <CardContent>
+          </Card.Description>
+        </Card.HeaderContent>
+      </Card.Header>
+      <Card.Content>
         <p>Content that is also long enough to wrap, so the whole card grows taller and stays inside its width.</p>
-      </CardContent>
-    </Card>
+      </Card.Content>
+    </Card.Root>
   ),
 };

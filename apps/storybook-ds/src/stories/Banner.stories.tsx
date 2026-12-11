@@ -1,14 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type { BannerProps, BannerVariant } from '@workspace/ds/banner';
-import {
-  Banner,
-  BannerAction,
-  BannerContent,
-  BannerDescription,
-  BannerIcon,
-  BannerMedia,
-  BannerTitle,
-} from '@workspace/ds/banner';
+import { Banner } from '@workspace/ds/banner';
 import { Button } from '@workspace/ds/button';
 import { Icon } from '@workspace/ds/icon';
 import { Stack } from '@workspace/ds/stack';
@@ -22,10 +13,10 @@ const VARIANTS = [
   'success',
   'warning',
   'destructive',
-] as const satisfies readonly BannerVariant[];
+] as const satisfies readonly Banner.Variant[];
 
 const SIZES = ['sm', 'md'] as const;
-type Emphasis = NonNullable<BannerProps['emphasis']>;
+type Emphasis = NonNullable<Banner.Root.Props['emphasis']>;
 
 const EMPHASES = [
   { emphasis: 'solid', bordered: false, mediaEmphasis: 'surface', mediaBordered: false },
@@ -45,11 +36,11 @@ const BORDERLESS_VARIANTS = [
   { variant: 'success', icon: 'circle-check', description: 'Your changes have been saved.' },
   { variant: 'warning', icon: 'triangle-alert', description: 'Your storage is almost full.' },
   { variant: 'destructive', icon: 'octagon-x', description: 'Something went wrong. Please try again.' },
-] as const satisfies readonly { variant: BannerVariant; icon: string; description: string }[];
+] as const satisfies readonly { variant: Banner.Variant; icon: string; description: string }[];
 
 const meta = {
   title: 'Components/Banner',
-  component: Banner,
+  component: Banner.Root,
   tags: ['autodocs'],
   argTypes: {
     variant: { control: 'select', options: VARIANTS },
@@ -68,7 +59,7 @@ const meta = {
       </div>
     ),
   ],
-} satisfies Meta<typeof Banner>;
+} satisfies Meta<typeof Banner.Root>;
 
 export default meta;
 
@@ -81,101 +72,101 @@ type Story = StoryObj<typeof meta>;
 export const Demo: Story = {
   render: (args) => (
     <Stack gap="xl">
-      <Banner {...args}>
-        <BannerIcon><Icon name="circle-check" /></BannerIcon>
-        <BannerContent>
-          <BannerTitle>Payment successful</BannerTitle>
-          <BannerDescription>
+      <Banner.Root {...args}>
+        <Banner.Icon><Icon name="circle-check" /></Banner.Icon>
+        <Banner.Content>
+          <Banner.Title>Payment successful</Banner.Title>
+          <Banner.Description>
             Your payment of $29.99 has been processed. A receipt has been sent to your email address.
-          </BannerDescription>
-        </BannerContent>
-      </Banner>
-      <Banner {...args}>
-        <BannerIcon><Icon name="info" /></BannerIcon>
-        <BannerContent>
-          <BannerTitle>New feature available</BannerTitle>
-          <BannerDescription>
+          </Banner.Description>
+        </Banner.Content>
+      </Banner.Root>
+      <Banner.Root {...args}>
+        <Banner.Icon><Icon name="info" /></Banner.Icon>
+        <Banner.Content>
+          <Banner.Title>New feature available</Banner.Title>
+          <Banner.Description>
             We&apos;ve added dark mode support. You can enable it in your account settings.
-          </BannerDescription>
-        </BannerContent>
-      </Banner>
+          </Banner.Description>
+        </Banner.Content>
+      </Banner.Root>
     </Stack>
   ),
 };
 
 export const Basic: Story = {
   render: (args) => (
-    <Banner {...args}>
-      <BannerIcon><Icon name="circle-check" /></BannerIcon>
-      <BannerContent>
-        <BannerTitle>Account updated successfully</BannerTitle>
-        <BannerDescription>
+    <Banner.Root {...args}>
+      <Banner.Icon><Icon name="circle-check" /></Banner.Icon>
+      <Banner.Content>
+        <Banner.Title>Account updated successfully</Banner.Title>
+        <Banner.Description>
           Your profile information has been saved. Changes will be reflected immediately.
-        </BannerDescription>
-      </BannerContent>
-    </Banner>
+        </Banner.Description>
+      </Banner.Content>
+    </Banner.Root>
   ),
 };
 
 export const Destructive: Story = {
   render: (args) => (
-    <Banner {...args} variant="destructive">
-      <BannerIcon><Icon name="octagon-x" /></BannerIcon>
-      <BannerContent>
-        <BannerTitle>Payment failed</BannerTitle>
-        <BannerDescription>
+    <Banner.Root {...args} variant="destructive">
+      <Banner.Icon><Icon name="octagon-x" /></Banner.Icon>
+      <Banner.Content>
+        <Banner.Title>Payment failed</Banner.Title>
+        <Banner.Description>
           Your payment could not be processed. Please check your payment method and try again.
-        </BannerDescription>
-      </BannerContent>
-    </Banner>
+        </Banner.Description>
+      </Banner.Content>
+    </Banner.Root>
   ),
 };
 
 export const Variants: Story = {
   render: (args) => (
     <Stack gap="xl">
-      <Banner {...args} variant="base">
-        <BannerIcon><Icon name="info" /></BannerIcon>
-        <BannerContent>
-          <BannerTitle>Base</BannerTitle>
-          <BannerDescription>A neutral callout for general information.</BannerDescription>
-        </BannerContent>
-      </Banner>
-      <Banner {...args} variant="primary">
-        <BannerIcon><Icon name="info" /></BannerIcon>
-        <BannerContent>
-          <BannerTitle>Primary</BannerTitle>
-          <BannerDescription>A highlighted callout for the main message.</BannerDescription>
-        </BannerContent>
-      </Banner>
-      <Banner {...args} variant="info">
-        <BannerIcon><Icon name="info" /></BannerIcon>
-        <BannerContent>
-          <BannerTitle>Info</BannerTitle>
-          <BannerDescription>A new version is available.</BannerDescription>
-        </BannerContent>
-      </Banner>
-      <Banner {...args} variant="success">
-        <BannerIcon><Icon name="circle-check" /></BannerIcon>
-        <BannerContent>
-          <BannerTitle>Success</BannerTitle>
-          <BannerDescription>Your changes have been saved.</BannerDescription>
-        </BannerContent>
-      </Banner>
-      <Banner {...args} variant="warning">
-        <BannerIcon><Icon name="triangle-alert" /></BannerIcon>
-        <BannerContent>
-          <BannerTitle>Warning</BannerTitle>
-          <BannerDescription>Your storage is almost full.</BannerDescription>
-        </BannerContent>
-      </Banner>
-      <Banner {...args} variant="destructive">
-        <BannerIcon><Icon name="octagon-x" /></BannerIcon>
-        <BannerContent>
-          <BannerTitle>Destructive</BannerTitle>
-          <BannerDescription>Something went wrong. Please try again.</BannerDescription>
-        </BannerContent>
-      </Banner>
+      <Banner.Root {...args} variant="base">
+        <Banner.Icon><Icon name="info" /></Banner.Icon>
+        <Banner.Content>
+          <Banner.Title>Base</Banner.Title>
+          <Banner.Description>A neutral callout for general information.</Banner.Description>
+        </Banner.Content>
+      </Banner.Root>
+      <Banner.Root {...args} variant="primary">
+        <Banner.Icon><Icon name="info" /></Banner.Icon>
+        <Banner.Content>
+          <Banner.Title>Primary</Banner.Title>
+          <Banner.Description>A highlighted callout for the main message.</Banner.Description>
+        </Banner.Content>
+      </Banner.Root>
+      <Banner.Root {...args} variant="info">
+        <Banner.Icon><Icon name="info" /></Banner.Icon>
+        <Banner.Content>
+          <Banner.Title>Info</Banner.Title>
+          <Banner.Description>A new version is available.</Banner.Description>
+        </Banner.Content>
+      </Banner.Root>
+      <Banner.Root {...args} variant="success">
+        <Banner.Icon><Icon name="circle-check" /></Banner.Icon>
+        <Banner.Content>
+          <Banner.Title>Success</Banner.Title>
+          <Banner.Description>Your changes have been saved.</Banner.Description>
+        </Banner.Content>
+      </Banner.Root>
+      <Banner.Root {...args} variant="warning">
+        <Banner.Icon><Icon name="triangle-alert" /></Banner.Icon>
+        <Banner.Content>
+          <Banner.Title>Warning</Banner.Title>
+          <Banner.Description>Your storage is almost full.</Banner.Description>
+        </Banner.Content>
+      </Banner.Root>
+      <Banner.Root {...args} variant="destructive">
+        <Banner.Icon><Icon name="octagon-x" /></Banner.Icon>
+        <Banner.Content>
+          <Banner.Title>Destructive</Banner.Title>
+          <Banner.Description>Something went wrong. Please try again.</Banner.Description>
+        </Banner.Content>
+      </Banner.Root>
     </Stack>
   ),
 };
@@ -186,18 +177,18 @@ export const Sizes: Story = {
     <Stack gap="xl">
       {SIZES.map((size) => (
         <Captioned key={size} caption={size}>
-          <Banner {...args} size={size}>
-            <BannerMedia>
+          <Banner.Root {...args} size={size}>
+            <Banner.Media>
               <Icon name="info" />
-            </BannerMedia>
-            <BannerContent>
-              <BannerTitle>New feature available</BannerTitle>
-              <BannerDescription>You can enable dark mode in your account settings.</BannerDescription>
-            </BannerContent>
-            <BannerAction>
+            </Banner.Media>
+            <Banner.Content>
+              <Banner.Title>New feature available</Banner.Title>
+              <Banner.Description>You can enable dark mode in your account settings.</Banner.Description>
+            </Banner.Content>
+            <Banner.Action>
               <Button size="xs">Enable</Button>
-            </BannerAction>
-          </Banner>
+            </Banner.Action>
+          </Banner.Root>
         </Captioned>
       ))}
     </Stack>
@@ -217,15 +208,15 @@ export const Emphases: Story = {
           key={emphasis}
           caption={emphasis}
         >
-          <Banner {...args} variant="primary" emphasis={emphasis} bordered={bordered}>
-            <BannerMedia emphasis={mediaEmphasis} bordered={mediaBordered}>
+          <Banner.Root {...args} variant="primary" emphasis={emphasis} bordered={bordered}>
+            <Banner.Media emphasis={mediaEmphasis} bordered={mediaBordered}>
               <Icon name="info" />
-            </BannerMedia>
-            <BannerContent>
-              <BannerTitle>New feature available</BannerTitle>
-              <BannerDescription>You can enable dark mode in your account settings.</BannerDescription>
-            </BannerContent>
-          </Banner>
+            </Banner.Media>
+            <Banner.Content>
+              <Banner.Title>New feature available</Banner.Title>
+              <Banner.Description>You can enable dark mode in your account settings.</Banner.Description>
+            </Banner.Content>
+          </Banner.Root>
         </Captioned>
       ))}
     </Stack>
@@ -239,13 +230,13 @@ export const Borderless: Story = {
   render: (args) => (
     <Stack gap="xl">
       {BORDERLESS_VARIANTS.map(({ variant, icon, description }) => (
-        <Banner key={variant} {...args} variant={variant} bordered={false}>
-          <BannerIcon><Icon name={icon} /></BannerIcon>
-          <BannerContent>
-            <BannerTitle>{variant}</BannerTitle>
-            <BannerDescription>{description}</BannerDescription>
-          </BannerContent>
-        </Banner>
+        <Banner.Root key={variant} {...args} variant={variant} bordered={false}>
+          <Banner.Icon><Icon name={icon} /></Banner.Icon>
+          <Banner.Content>
+            <Banner.Title>{variant}</Banner.Title>
+            <Banner.Description>{description}</Banner.Description>
+          </Banner.Content>
+        </Banner.Root>
       ))}
     </Stack>
   ),
@@ -253,48 +244,48 @@ export const Borderless: Story = {
 
 export const Action: Story = {
   render: (args) => (
-    <Banner {...args}>
-      <BannerContent>
-        <BannerTitle>Dark mode is now available</BannerTitle>
-        <BannerDescription>Enable it under your profile settings to get started.</BannerDescription>
-      </BannerContent>
-      <BannerAction>
+    <Banner.Root {...args}>
+      <Banner.Content>
+        <Banner.Title>Dark mode is now available</Banner.Title>
+        <Banner.Description>Enable it under your profile settings to get started.</Banner.Description>
+      </Banner.Content>
+      <Banner.Action>
         <Button size="xs">Enable</Button>
-      </BannerAction>
-    </Banner>
+      </Banner.Action>
+    </Banner.Root>
   ),
 };
 
 export const WithMedia: Story = {
   name: 'With Media',
   render: (args) => (
-    <Banner {...args} variant="info">
-      <BannerMedia>
+    <Banner.Root {...args} variant="info">
+      <Banner.Media>
         <Icon name="info" />
-      </BannerMedia>
-      <BannerContent>
-        <BannerTitle>New feature available</BannerTitle>
-        <BannerDescription>
+      </Banner.Media>
+      <Banner.Content>
+        <Banner.Title>New feature available</Banner.Title>
+        <Banner.Description>
           We&apos;ve added dark mode support. You can enable it in your account settings.
-        </BannerDescription>
-      </BannerContent>
-    </Banner>
+        </Banner.Description>
+      </Banner.Content>
+    </Banner.Root>
   ),
 };
 
 export const CustomColors: Story = {
   name: 'Custom Colors',
   render: (args) => (
-    <Banner {...args} tone="purple">
-      <BannerIcon><Icon name="triangle-alert" /></BannerIcon>
-      <BannerContent>
-        <BannerTitle>Your subscription will expire in 3 days.</BannerTitle>
-        <BannerDescription>
+    <Banner.Root {...args} tone="purple">
+      <Banner.Icon><Icon name="triangle-alert" /></Banner.Icon>
+      <Banner.Content>
+        <Banner.Title>Your subscription will expire in 3 days.</Banner.Title>
+        <Banner.Description>
           Renew now to avoid service interruption or upgrade to a paid plan to continue using the
           service.
-        </BannerDescription>
-      </BannerContent>
-    </Banner>
+        </Banner.Description>
+      </Banner.Content>
+    </Banner.Root>
   ),
 };
 
@@ -302,24 +293,24 @@ export const Rtl: Story = {
   name: 'RTL',
   render: (args) => (
     <Stack dir="rtl" gap="xl">
-      <Banner {...args}>
-        <BannerIcon><Icon name="circle-check" /></BannerIcon>
-        <BannerContent>
-          <BannerTitle>تم الدفع بنجاح</BannerTitle>
-          <BannerDescription>
+      <Banner.Root {...args}>
+        <Banner.Icon><Icon name="circle-check" /></Banner.Icon>
+        <Banner.Content>
+          <Banner.Title>تم الدفع بنجاح</Banner.Title>
+          <Banner.Description>
             تمت معالجة دفعتك البالغة 29.99 دولارًا. تم إرسال إيصال إلى عنوان بريدك الإلكتروني.
-          </BannerDescription>
-        </BannerContent>
-      </Banner>
-      <Banner {...args}>
-        <BannerIcon><Icon name="info" /></BannerIcon>
-        <BannerContent>
-          <BannerTitle>ميزة جديدة متاحة</BannerTitle>
-          <BannerDescription>
+          </Banner.Description>
+        </Banner.Content>
+      </Banner.Root>
+      <Banner.Root {...args}>
+        <Banner.Icon><Icon name="info" /></Banner.Icon>
+        <Banner.Content>
+          <Banner.Title>ميزة جديدة متاحة</Banner.Title>
+          <Banner.Description>
             لقد أضفنا دعم الوضع الداكن. يمكنك تفعيله في إعدادات حسابك.
-          </BannerDescription>
-        </BannerContent>
-      </Banner>
+          </Banner.Description>
+        </Banner.Content>
+      </Banner.Root>
     </Stack>
   ),
 };

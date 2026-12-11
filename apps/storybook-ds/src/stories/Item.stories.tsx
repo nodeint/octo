@@ -1,25 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Avatar } from '@workspace/ds/avatar';
 import { Badge } from '@workspace/ds/badge';
-import { Banner, BannerAction, BannerContent, BannerDescription, BannerTitle } from '@workspace/ds/banner';
+import { Banner } from '@workspace/ds/banner';
 import { Button } from '@workspace/ds/button';
 import { Field } from '@workspace/ds/field';
 import { Icon } from '@workspace/ds/icon';
 import { Input } from '@workspace/ds/input';
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemFooter,
-  ItemGroup,
-  ItemGroupLabel,
-  ItemMedia,
-  ItemMeta,
-  ItemSeparator,
-  ItemTitle,
-  ItemTrigger,
-} from '@workspace/ds/item';
+import { Item } from '@workspace/ds/item';
 import { Stack } from '@workspace/ds/stack';
 import { Text } from '@workspace/ds/text';
 import * as React from 'react';
@@ -51,7 +38,7 @@ const MUSIC = [
 
 const meta = {
   title: 'Components/Item',
-  component: Item,
+  component: Item.Root,
   tags: ['autodocs'],
   argTypes: {
     render: { table: { disable: true } },
@@ -62,12 +49,12 @@ const meta = {
     docs: {
       description: {
         component:
-          'A row for one entity: media, a title and description, and actions. Group rows with `ItemGroup`, and render a '
+          'A row for one entity: media, a title and description, and actions. Group rows with `Item.Group`, and render a '
           + 'row as a link with `render`. Use `Table` for tabular data and `Card` for a standalone surface.',
       },
     },
   },
-} satisfies Meta<typeof Item>;
+} satisfies Meta<typeof Item.Root>;
 
 export default meta;
 
@@ -77,13 +64,13 @@ export const Demo: Story = {
   args: {
     children: (
       <>
-        <ItemContent>
-          <ItemTitle>Basic Item</ItemTitle>
-          <ItemDescription>A simple item with title and description.</ItemDescription>
-        </ItemContent>
-        <ItemActions>
+        <Item.Content>
+          <Item.Title>Basic Item</Item.Title>
+          <Item.Description>A simple item with title and description.</Item.Description>
+        </Item.Content>
+        <Item.Actions>
           <Button variant="outline" size="sm">Action</Button>
-        </ItemActions>
+        </Item.Actions>
       </>
     ),
   },
@@ -93,16 +80,16 @@ export const Demo: Story = {
 export const WithIcon: Story = {
   parameters: { docs: { description: { story: 'A plain icon as media, with an action on the right.' } } },
   render: () => (
-    <Item>
+    <Item.Root>
       <Icon name="shield-check" />
-      <ItemContent>
-        <ItemTitle>Security Alert</ItemTitle>
-        <ItemDescription>New login detected from unknown device.</ItemDescription>
-      </ItemContent>
-      <ItemActions>
+      <Item.Content>
+        <Item.Title>Security Alert</Item.Title>
+        <Item.Description>New login detected from unknown device.</Item.Description>
+      </Item.Content>
+      <Item.Actions>
         <Button variant="outline" size="sm">Review</Button>
-      </ItemActions>
-    </Item>
+      </Item.Actions>
+    </Item.Root>
   ),
 };
 
@@ -110,22 +97,22 @@ export const WithAvatar: Story = {
   parameters: { docs: { description: { story: 'An avatar and an avatar group as media.' } } },
   render: () => (
     <Stack gap="xl">
-      <Item>
+      <Item.Root>
         <Avatar.Root size="lg">
           <Avatar.Image src={evilrabbitAvatar} alt="Evil Rabbit" />
           <Avatar.Fallback>ER</Avatar.Fallback>
         </Avatar.Root>
-        <ItemContent>
-          <ItemTitle>Evil Rabbit</ItemTitle>
-          <ItemDescription>Last seen 5 months ago</ItemDescription>
-        </ItemContent>
-        <ItemActions>
+        <Item.Content>
+          <Item.Title>Evil Rabbit</Item.Title>
+          <Item.Description>Last seen 5 months ago</Item.Description>
+        </Item.Content>
+        <Item.Actions>
           <Button variant="outline" size="sm" shape="icon" aria-label="Invite">
             <Icon name="plus" />
           </Button>
-        </ItemActions>
-      </Item>
-      <Item>
+        </Item.Actions>
+      </Item.Root>
+      <Item.Root>
         <Avatar.Group>
           {PEOPLE.map((person) => (
             <Avatar.Root key={person.username}>
@@ -134,14 +121,14 @@ export const WithAvatar: Story = {
             </Avatar.Root>
           ))}
         </Avatar.Group>
-        <ItemContent>
-          <ItemTitle>No Team Members</ItemTitle>
-          <ItemDescription>Invite your team to collaborate on this project.</ItemDescription>
-        </ItemContent>
-        <ItemActions>
+        <Item.Content>
+          <Item.Title>No Team Members</Item.Title>
+          <Item.Description>Invite your team to collaborate on this project.</Item.Description>
+        </Item.Content>
+        <Item.Actions>
           <Button variant="outline" size="sm">Invite</Button>
-        </ItemActions>
-      </Item>
+        </Item.Actions>
+      </Item.Root>
     </Stack>
   ),
 };
@@ -151,126 +138,127 @@ export const WithCheckbox: Story = {
     docs: { description: { story: 'A checkbox as media. Render the row as a `label` so a click anywhere on it toggles the checkbox.' } },
   },
   render: () => (
-    <ItemGroup>
+    <Item.Group>
       {PEOPLE.map((person, index) => (
         <React.Fragment key={person.username}>
-          {index > 0 && <ItemSeparator />}
-          <Item render={<label />} role="listitem" align='start'>
+          {index > 0 && <Item.Separator />}
+          <Item.Root render={<label />} role="listitem" align='start'>
             <CheckboxControl name={person.username} defaultChecked={index === 0} aria-label={person.username} />
-            <ItemContent>
-              <ItemTitle>{person.username}</ItemTitle>
-              <ItemDescription>{person.email}</ItemDescription>
-            </ItemContent>
-          </Item>
+            <Item.Content>
+              <Item.Title>{person.username}</Item.Title>
+              <Item.Description>{person.email}</Item.Description>
+            </Item.Content>
+          </Item.Root>
         </React.Fragment>
       ))}
-    </ItemGroup>
+    </Item.Group>
   ),
 };
 
 export const WithImage: Story = {
   parameters: { docs: { description: { story: 'An image as media, with a second content column for the duration.' } } },
   render: () => (
-    <ItemGroup>
+    <Item.Group>
       {MUSIC.map((song, index) => (
         <React.Fragment key={song.title}>
-          {index > 0 && <ItemSeparator />}
-          <Item render={<a href="#item-song" />} role="listitem">
-            <ItemMedia kind="image">
+          {index > 0 && <Item.Separator />}
+          <Item.Root render={<a href="#item-song" />} role="listitem">
+            <Item.Media kind="image">
               <img src={song.cover} alt={song.title} width={32} height={32} />
-            </ItemMedia>
-            <ItemContent>
-              <ItemTitle>
-                {song.title} -
+            </Item.Media>
+            <Item.Content>
+              <Item.Title>
+                <Text overflow="truncate">{song.title}</Text>
+                <Text overflow="truncate">-</Text>
                 <Text emphasis="muted">{song.album}</Text>
-              </ItemTitle>
-              <ItemDescription>{song.artist}</ItemDescription>
-            </ItemContent>
-            <ItemContent style={{ flex: 'none', textAlign: 'center' }}>
-              <ItemDescription>{song.duration}</ItemDescription>
-            </ItemContent>
-          </Item>
+              </Item.Title>
+              <Item.Description>{song.artist}</Item.Description>
+            </Item.Content>
+            <Item.Content style={{ flex: 'none', textAlign: 'center' }}>
+              <Item.Description>{song.duration}</Item.Description>
+            </Item.Content>
+          </Item.Root>
         </React.Fragment>
       ))}
-    </ItemGroup>
+    </Item.Group>
   ),
 };
 
 export const WithMeta: Story = {
   parameters: {
-    docs: { description: { story: '`ItemMeta` sits under the title or description, one step quieter, for a time or a count.' } },
+    docs: { description: { story: '`Item.Meta` sits under the title or description, one step quieter, for a time or a count.' } },
   },
   render: () => (
-    <ItemGroup>
+    <Item.Group>
       {PEOPLE.map((person, index) => (
         <React.Fragment key={person.username}>
-          {index > 0 && <ItemSeparator />}
-          <Item>
+          {index > 0 && <Item.Separator />}
+          <Item.Root>
             <Avatar.Root>
               <Avatar.Image src={person.avatar} alt="" />
               <Avatar.Fallback>{person.username.charAt(0)}</Avatar.Fallback>
             </Avatar.Root>
-            <ItemContent>
-              <ItemTitle>{person.username}</ItemTitle>
-              <ItemMeta>Last seen 2 days ago</ItemMeta>
-            </ItemContent>
-          </Item>
+            <Item.Content>
+              <Item.Title>{person.username}</Item.Title>
+              <Item.Meta>Last seen 2 days ago</Item.Meta>
+            </Item.Content>
+          </Item.Root>
         </React.Fragment>
       ))}
-    </ItemGroup>
+    </Item.Group>
   ),
 };
 
 export const Group: Story = {
-  parameters: { docs: { description: { story: 'An `ItemGroup` is one bordered surface: its rows have no border or gap, and an `ItemSeparator` divides them. A label heads it.' } } },
+  parameters: { docs: { description: { story: 'An `Item.Group` is one bordered surface: its rows have no border or gap, and an `Item.Separator` divides them. A label heads it.' } } },
   render: () => (
-    <ItemGroup>
-      <ItemGroupLabel>People</ItemGroupLabel>
+    <Item.Group>
+      <Item.GroupLabel>People</Item.GroupLabel>
       {PEOPLE.map((person, index) => (
         <React.Fragment key={person.username}>
-          <Item>
+          <Item.Root>
             <Avatar.Root>
               <Avatar.Image src={person.avatar} alt={person.username} />
               <Avatar.Fallback>{person.username.charAt(0)}</Avatar.Fallback>
             </Avatar.Root>
-            <ItemContent>
-              <ItemTitle>{person.username}</ItemTitle>
-              <ItemDescription>{person.email}</ItemDescription>
-            </ItemContent>
-            <ItemActions>
+            <Item.Content>
+              <Item.Title>{person.username}</Item.Title>
+              <Item.Description>{person.email}</Item.Description>
+            </Item.Content>
+            <Item.Actions>
               <Button variant="muted" size="sm" shape="icon" aria-label={`Invite ${person.username}`}>
                 <Icon name="plus" />
               </Button>
-            </ItemActions>
-          </Item>
-          {index < PEOPLE.length - 1 && <ItemSeparator />}
+            </Item.Actions>
+          </Item.Root>
+          {index < PEOPLE.length - 1 && <Item.Separator />}
         </React.Fragment>
       ))}
-    </ItemGroup>
+    </Item.Group>
   ),
 };
 
 export const Footer: Story = {
   parameters: {
-    docs: { description: { story: '`ItemFooter` is a full-width row under the content, such as a status and the time it changed.' } },
+    docs: { description: { story: '`Item.Footer` is a full-width row under the content, such as a status and the time it changed.' } },
   },
   render: () => (
     <Stack gap="xl">
       {PEOPLE.map((person) => (
-        <Item key={person.username}>
+        <Item.Root key={person.username}>
           <Avatar.Root>
             <Avatar.Image src={person.avatar} alt="" />
             <Avatar.Fallback>{person.username.charAt(0)}</Avatar.Fallback>
           </Avatar.Root>
-          <ItemContent>
-            <ItemTitle>{person.username}</ItemTitle>
-            <ItemDescription>{person.email}</ItemDescription>
-          </ItemContent>
-          <ItemFooter>
-            <ItemMeta>Invited 2 days ago</ItemMeta>
+          <Item.Content>
+            <Item.Title>{person.username}</Item.Title>
+            <Item.Description>{person.email}</Item.Description>
+          </Item.Content>
+          <Item.Footer>
+            <Item.Meta>Invited 2 days ago</Item.Meta>
             <Button variant="outline" size="sm">Resend</Button>
-          </ItemFooter>
-        </Item>
+          </Item.Footer>
+        </Item.Root>
       ))}
     </Stack>
   ),
@@ -280,24 +268,24 @@ export const AsLink: Story = {
   parameters: { docs: { description: { story: '`render` turns the row into a link, internal or external.' } } },
   render: () => (
     <Stack gap="xl">
-      <Item render={<a href="#item-docs" />}>
-        <ItemContent>
-          <ItemTitle>Visit our documentation</ItemTitle>
-          <ItemDescription>Learn how to get started with our components.</ItemDescription>
-        </ItemContent>
-        <ItemActions>
+      <Item.Root render={<a href="#item-docs" />}>
+        <Item.Content>
+          <Item.Title>Visit our documentation</Item.Title>
+          <Item.Description>Learn how to get started with our components.</Item.Description>
+        </Item.Content>
+        <Item.Actions>
           <Icon name="chevron-right" />
-        </ItemActions>
-      </Item>
-      <Item render={<a href="#item-external" target="_blank" rel="noopener noreferrer" />}>
-        <ItemContent>
-          <ItemTitle>External resource</ItemTitle>
-          <ItemDescription>Opens in a new tab with security attributes.</ItemDescription>
-        </ItemContent>
-        <ItemActions>
+        </Item.Actions>
+      </Item.Root>
+      <Item.Root render={<a href="#item-external" target="_blank" rel="noopener noreferrer" />}>
+        <Item.Content>
+          <Item.Title>External resource</Item.Title>
+          <Item.Description>Opens in a new tab with security attributes.</Item.Description>
+        </Item.Content>
+        <Item.Actions>
           <Icon name="external-link" />
-        </ItemActions>
-      </Item>
+        </Item.Actions>
+      </Item.Root>
     </Stack>
   ),
 };
@@ -306,24 +294,24 @@ function TriggerRows(): React.JSX.Element {
   const [lastAction, setLastAction] = React.useState('None yet');
   return (
     <Stack gap="xl">
-      <ItemGroup>
+      <Item.Group>
         {PEOPLE.map((person, index) => (
           <React.Fragment key={person.username}>
-            {index > 0 && <ItemSeparator />}
-            <Item>
+            {index > 0 && <Item.Separator />}
+            <Item.Root>
               <Avatar.Root>
                 <Avatar.Image src={person.avatar} alt="" />
                 <Avatar.Fallback>{person.username.charAt(0)}</Avatar.Fallback>
               </Avatar.Root>
-              <ItemContent>
-                <ItemTitle>
-                  <ItemTrigger onClick={() => setLastAction(`Opened ${person.username}`)}>
+              <Item.Content>
+                <Item.Title>
+                  <Item.Trigger onClick={() => setLastAction(`Opened ${person.username}`)}>
                     {person.username}
-                  </ItemTrigger>
-                </ItemTitle>
-                <ItemDescription>{person.email}</ItemDescription>
-              </ItemContent>
-              <ItemActions>
+                  </Item.Trigger>
+                </Item.Title>
+                <Item.Description>{person.email}</Item.Description>
+              </Item.Content>
+              <Item.Actions>
                 <Button
                   variant="muted"
                   size="sm"
@@ -333,12 +321,12 @@ function TriggerRows(): React.JSX.Element {
                 >
                   <Icon name="copy" />
                 </Button>
-              </ItemActions>
-            </Item>
+              </Item.Actions>
+            </Item.Root>
           </React.Fragment>
         ))}
-      </ItemGroup>
-      <ItemDescription>Last action: {lastAction}</ItemDescription>
+      </Item.Group>
+      <Item.Description>Last action: {lastAction}</Item.Description>
     </Stack>
   );
 }
@@ -348,7 +336,7 @@ export const WithTrigger: Story = {
     docs: {
       description: {
         story:
-          '`ItemTrigger` is the row\'s primary action. It covers the row, so a click anywhere opens it; '
+          '`Item.Trigger` is the row\'s primary action. It covers the row, so a click anywhere opens it; '
           + 'the controls in the actions sit above the cover and act on their own. '
           + 'The play check runs only under Vitest: it finds each control under its own center.',
       },
@@ -376,70 +364,70 @@ export const WithBadge: Story = {
   },
   render: () => (
     <Stack gap="xl">
-      <Item>
-        <ItemMedia>
+      <Item.Root>
+        <Item.Media>
           <Icon name="shield-check" />
-        </ItemMedia>
-        <ItemContent>
-          <ItemTitle>
-            Regular title
+        </Item.Media>
+        <Item.Content>
+          <Item.Title>
+            <Text overflow="truncate">Regular title</Text>
             <Badge variant="info">Beta</Badge>
-          </ItemTitle>
-          <ItemMeta>A short title beside its badge.</ItemMeta>
-        </ItemContent>
-      </Item>
-      <Item>
-        <ItemContent>
-          <ItemTitle>
-            A very long item title that does not fit in the row and has to be truncated to keep the badges visible
+          </Item.Title>
+          <Item.Meta>A short title beside its badge.</Item.Meta>
+        </Item.Content>
+      </Item.Root>
+      <Item.Root>
+        <Item.Content>
+          <Item.Title>
+            <Text overflow="truncate">A very long item title that does not fit in the row and has to be truncated to keep the badges visible</Text>
             <Badge variant="primary">Beta</Badge>
-          </ItemTitle>
-          <ItemDescription>A long title shrinks; the badge stays whole.</ItemDescription>
-        </ItemContent>
-      </Item>
+          </Item.Title>
+          <Item.Description>A long title shrinks; the badge stays whole.</Item.Description>
+        </Item.Content>
+      </Item.Root>
     </Stack>
   ),
 };
 
 export const WithBanner: Story = {
   parameters: {
-    docs: { description: { story: 'A `Banner` inside `ItemContent`, under the title and description, fills the width of the column.' } },
+    docs: { description: { story: 'A `Banner` inside `Item.Content`, under the title and description, fills the width of the column.' } },
   },
   render: () => (
-    <Item align='start'>
+    <Item.Root align='start'>
       <Icon name="shield-check" />
-      <ItemContent gap="md">
+      <Item.Content gap="md">
         <Stack>
-          <ItemTitle>Two-factor authentication</ItemTitle>
-          <ItemDescription>Protect your account with a second step when you sign in.</ItemDescription>
+          <Item.Title>Two-factor authentication</Item.Title>
+          <Item.Description>Protect your account with a second step when you sign in.</Item.Description>
         </Stack>
-        <Banner variant="warning" size="sm" bordered={false}>
-          <BannerContent>
-            <BannerTitle>Recovery codes missing</BannerTitle>
-            <BannerDescription>Download your recovery codes before you turn this on.</BannerDescription>
-          </BannerContent>
-          <BannerAction>
+        <Banner.Root variant="warning" size="sm" bordered={false}>
+          <Banner.Content>
+            <Banner.Title>Recovery codes missing</Banner.Title>
+            <Banner.Description>Download your recovery codes before you turn this on.</Banner.Description>
+          </Banner.Content>
+          <Banner.Action>
             <Button size="sm">Enable</Button>
-          </BannerAction>
-        </Banner>
-      </ItemContent>
-    </Item>
+          </Banner.Action>
+        </Banner.Root>
+      </Item.Content>
+    </Item.Root>
   ),
 };
 
 export const WithForm: Story = {
   parameters: {
-    docs: { description: { story: 'A form inside `ItemContent`: fields under the title, with the submit button in the actions.' } },
+    docs: { description: { story: 'A form inside `Item.Content`: fields under the title, with the submit button in the actions.' } },
   },
   render: () => (
-    <Item align='start'>
-      <ItemMedia variant="secondary">
+    <Item.Root align='start'>
+      <Item.Media variant="secondary">
         <Icon name="user" />
-      </ItemMedia>
-      <ItemContent gap="md">
+      </Item.Media>
+      <Item.Content gap="md">
         <Stack>
-          <ItemTitle>Billing contact</ItemTitle>
-          <ItemDescription>We send receipts and renewal notices to this person.</ItemDescription>
+          <Item.Title>Billing contact</Item.Title>
+          <Item.Description>We send receipts and renewal notices to this person.</Item.Description>
         </Stack>
         <form id="item-billing-form" onSubmit={(event) => event.preventDefault()}>
           <Field.Group>
@@ -458,7 +446,7 @@ export const WithForm: Story = {
             </Stack>
           </Field.Group>
         </form>
-      </ItemContent>
-    </Item>
+      </Item.Content>
+    </Item.Root>
   ),
 };

@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '@workspace/ds/button';
-import { Panel, PanelBody, PanelFigure, PanelFigureAction, PanelFooter, PanelHeader, PanelHeaderAction, PanelHeaderContent, PanelHeaderDescription, PanelHeaderMedia, PanelHeaderTitle, PanelScrollArea } from '@workspace/ds/panel';
+import { Panel } from '@workspace/ds/panel';
+import { ScrollArea } from '@workspace/ds/scroll-area';
 import { Stack } from '@workspace/ds/stack';
 import { Text } from '@workspace/ds/text';
 import * as React from 'react';
@@ -13,7 +14,7 @@ const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
 
 const meta = {
   title: 'Components/Panel',
-  component: Panel,
+  component: Panel.Root,
   tags: ['autodocs'],
   argTypes: {
     size: {
@@ -24,7 +25,7 @@ const meta = {
     transition: { control: 'boolean', description: 'Transitions color, background, border and shadow.' },
     figureBleed: {
       control: false,
-      description: 'Direct `PanelFigure` children bleed to the sides; a placement or the first and last child also take an end. The Demo has no figure, so see the `Figures` and `FigureBleed` stories.',
+      description: 'Direct `Panel.Figure` children bleed to the sides; a placement or the first and last child also take an end. The Demo has no figure, so see the `Figures` and `FigureBleed` stories.',
     },
     revealScope: {
       control: false,
@@ -41,7 +42,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof Panel>;
+} satisfies Meta<typeof Panel.Root>;
 
 export default meta;
 
@@ -73,75 +74,75 @@ function FavoriteAction(): React.JSX.Element {
 const PEOPLE = 'Ada Lovelace, Grace Hopper and 3 others.';
 
 function MemberHeader(
-  { media, ...props }: React.ComponentProps<typeof PanelHeader> & { media?: React.ReactNode },
+  { media, ...props }: React.ComponentProps<typeof Panel.Header> & { media?: React.ReactNode },
 ): React.JSX.Element {
   return (
-    <PanelHeader {...props}>
+    <Panel.Header {...props}>
       {media}
-      <PanelHeaderContent>
-        <PanelHeaderTitle>Team members</PanelHeaderTitle>
-        <PanelHeaderDescription>People with access to this workspace.</PanelHeaderDescription>
-      </PanelHeaderContent>
-      <PanelHeaderAction>
+      <Panel.HeaderContent>
+        <Panel.HeaderTitle>Team members</Panel.HeaderTitle>
+        <Panel.HeaderDescription>People with access to this workspace.</Panel.HeaderDescription>
+      </Panel.HeaderContent>
+      <Panel.HeaderAction>
         <Button size="sm">Invite</Button>
-      </PanelHeaderAction>
-    </PanelHeader>
+      </Panel.HeaderAction>
+    </Panel.Header>
   );
 }
 
 function MeetupHeader(): React.JSX.Element {
   return (
-    <PanelHeader>
-      <PanelHeaderContent>
-        <PanelHeaderTitle>Design systems meetup</PanelHeaderTitle>
-        <PanelHeaderDescription>A practical talk on scaling UI foundations.</PanelHeaderDescription>
-      </PanelHeaderContent>
-    </PanelHeader>
+    <Panel.Header>
+      <Panel.HeaderContent>
+        <Panel.HeaderTitle>Design systems meetup</Panel.HeaderTitle>
+        <Panel.HeaderDescription>A practical talk on scaling UI foundations.</Panel.HeaderDescription>
+      </Panel.HeaderContent>
+    </Panel.Header>
   );
 }
 
-function TransitionPanel({ transition, ...args }: React.ComponentProps<typeof Panel>): React.JSX.Element {
+function TransitionPanel({ transition, ...args }: React.ComponentProps<typeof Panel.Root>): React.JSX.Element {
   const [raised, setRaised] = React.useState(false);
   return (
-    <Panel
+    <Panel.Root
       {...args}
       transition={transition}
       data-testid={`transition-${String(transition)}`}
       style={{ boxShadow: raised ? '0 0.5rem 1rem rgb(0 0 0 / 0.2)' : 'none', backgroundColor: raised ? 'var(--base-bg-secondary)' : undefined }}
     >
-      <PanelBody>
+      <Panel.Body>
         <Button size="sm" variant="outline" aria-pressed={raised} onClick={() => setRaised((value) => !value)}>
           {raised ? 'Lower' : 'Raise'}
         </Button>
-      </PanelBody>
-    </Panel>
+      </Panel.Body>
+    </Panel.Root>
   );
 }
 
 export const Demo: Story = {
   parameters: { docs: { description: { story: 'A header, body and footer, with controls for the size and the transition.' } } },
   render: (args) => (
-    <Panel {...args}>
-      <PanelHeader>
-        <PanelHeaderContent>
-          <PanelHeaderTitle>Deploy settings</PanelHeaderTitle>
-          <PanelHeaderDescription>Choose when this project ships.</PanelHeaderDescription>
-        </PanelHeaderContent>
-        <PanelHeaderAction>
+    <Panel.Root {...args}>
+      <Panel.Header>
+        <Panel.HeaderContent>
+          <Panel.HeaderTitle>Deploy settings</Panel.HeaderTitle>
+          <Panel.HeaderDescription>Choose when this project ships.</Panel.HeaderDescription>
+        </Panel.HeaderContent>
+        <Panel.HeaderAction>
           <Button size="sm" variant="outline">History</Button>
-        </PanelHeaderAction>
-      </PanelHeader>
-      <PanelBody>
+        </Panel.HeaderAction>
+      </Panel.Header>
+      <Panel.Body>
         <Stack gap="md">
           <Text>Branch: main</Text>
           <Text>Trigger: every push</Text>
         </Stack>
-      </PanelBody>
-      <PanelFooter>
+      </Panel.Body>
+      <Panel.Footer>
         <Button variant="outline">Cancel</Button>
         <Button>Save</Button>
-      </PanelFooter>
-    </Panel>
+      </Panel.Footer>
+    </Panel.Root>
   ),
 };
 
@@ -152,16 +153,16 @@ export const Sizes: Story = {
   render: (args) => (
     <Stack gap="lg">
       {SIZES.map((size) => (
-        <Panel {...args} key={size} size={size}>
-          <PanelHeader bordered>
-            <PanelHeaderContent>
-              <PanelHeaderTitle>Size {size}</PanelHeaderTitle>
-              <PanelHeaderDescription>Inset, gap and radius follow the size.</PanelHeaderDescription>
-            </PanelHeaderContent>
-          </PanelHeader>
-          <PanelBody>Body</PanelBody>
-          <PanelFooter>Footer</PanelFooter>
-        </Panel>
+        <Panel.Root {...args} key={size} size={size}>
+          <Panel.Header bordered>
+            <Panel.HeaderContent>
+              <Panel.HeaderTitle>Size {size}</Panel.HeaderTitle>
+              <Panel.HeaderDescription>Inset, gap and radius follow the size.</Panel.HeaderDescription>
+            </Panel.HeaderContent>
+          </Panel.Header>
+          <Panel.Body>Body</Panel.Body>
+          <Panel.Footer>Footer</Panel.Footer>
+        </Panel.Root>
       ))}
     </Stack>
   ),
@@ -183,10 +184,10 @@ export const HeaderBands: Story = {
         ['filled', { filled: true }],
       ] as const).map(([caption, headerProps]) => (
         <Captioned key={caption} caption={caption}>
-          <Panel {...args} >
+          <Panel.Root {...args} >
             <MemberHeader {...headerProps} />
-            <PanelBody>{PEOPLE}</PanelBody>
-          </Panel>
+            <Panel.Body>{PEOPLE}</Panel.Body>
+          </Panel.Root>
         </Captioned>
       ))}
     </Stack>
@@ -205,24 +206,24 @@ export const HeaderMediaPlacements: Story = {
   render: (args) => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 14rem)', gap: '1.5rem', alignItems: 'start' }}>
       {([
-        ['beside title', <PanelHeaderMedia key="a" size="lg">A</PanelHeaderMedia>],
-        ['above title', <PanelHeaderMedia key="b" size="lg" placement="top">A</PanelHeaderMedia>],
-        ['fill', <PanelHeaderMedia key="c" size="fill">A</PanelHeaderMedia>],
+        ['beside title', <Panel.HeaderMedia key="a" size="lg">A</Panel.HeaderMedia>],
+        ['above title', <Panel.HeaderMedia key="b" size="lg" placement="top">A</Panel.HeaderMedia>],
+        ['fill', <Panel.HeaderMedia key="c" size="fill">A</Panel.HeaderMedia>],
       ] as const).map(([caption, media]) => (
         <Captioned key={caption} caption={caption}>
-          <Panel {...args} >
-            <PanelHeader>
+          <Panel.Root {...args} >
+            <Panel.Header>
               {media}
-              <PanelHeaderContent>
-                <PanelHeaderTitle>Acme Inc.</PanelHeaderTitle>
-                <PanelHeaderDescription>12 members</PanelHeaderDescription>
-              </PanelHeaderContent>
-              <PanelHeaderAction>
+              <Panel.HeaderContent>
+                <Panel.HeaderTitle>Acme Inc.</Panel.HeaderTitle>
+                <Panel.HeaderDescription>12 members</Panel.HeaderDescription>
+              </Panel.HeaderContent>
+              <Panel.HeaderAction>
                 <Button size="sm" variant="outline">Manage</Button>
-              </PanelHeaderAction>
-            </PanelHeader>
-            <PanelBody>Workspace for the design and engineering teams.</PanelBody>
-          </Panel>
+              </Panel.HeaderAction>
+            </Panel.Header>
+            <Panel.Body>Workspace for the design and engineering teams.</Panel.Body>
+          </Panel.Root>
         </Captioned>
       ))}
     </div>
@@ -244,21 +245,21 @@ export const Footers: Story = {
         ['bordered={false} filled={false}', { bordered: false, filled: false }],
       ] as const).map(([caption, footerProps]) => (
         <Captioned key={caption} caption={caption}>
-          <Panel {...args} >
-            <PanelHeader>
-              <PanelHeaderContent>
-                <PanelHeaderTitle>Delete project</PanelHeaderTitle>
-                <PanelHeaderDescription>This action cannot be undone.</PanelHeaderDescription>
-              </PanelHeaderContent>
-            </PanelHeader>
-            <PanelBody>All deployments and settings will be permanently removed.</PanelBody>
-            <PanelFooter {...footerProps}>
+          <Panel.Root {...args} >
+            <Panel.Header>
+              <Panel.HeaderContent>
+                <Panel.HeaderTitle>Delete project</Panel.HeaderTitle>
+                <Panel.HeaderDescription>This action cannot be undone.</Panel.HeaderDescription>
+              </Panel.HeaderContent>
+            </Panel.Header>
+            <Panel.Body>All deployments and settings will be permanently removed.</Panel.Body>
+            <Panel.Footer {...footerProps}>
               <Stack orientation="horizontal" gap="md">
                 <Button variant="outline">Cancel</Button>
                 <Button variant="destructive">Delete</Button>
               </Stack>
-            </PanelFooter>
-          </Panel>
+            </Panel.Footer>
+          </Panel.Root>
         </Captioned>
       ))}
     </Stack>
@@ -270,12 +271,12 @@ export const Figures: Story = {
     docs: { description: { story: 'Without `figureBleed` a figure stays inside the inset.' } },
   },
   render: (args) => (
-    <Panel {...args}>
-      <PanelFigure>
+    <Panel.Root {...args}>
+      <Panel.Figure>
         <Cover />
-      </PanelFigure>
+      </Panel.Figure>
       <MeetupHeader />
-    </Panel>
+    </Panel.Root>
   ),
 };
 
@@ -285,15 +286,15 @@ export const FigureBleed: Story = {
     docs: { description: { story: 'With `figureBleed` a direct figure reaches the sides; the first and last child also take the corners.' } },
   },
   render: (args) => (
-    <Panel {...args}>
-      <PanelFigure>
+    <Panel.Root {...args}>
+      <Panel.Figure>
         <Cover />
-      </PanelFigure>
+      </Panel.Figure>
       <MeetupHeader />
-      <PanelFigure>
+      <Panel.Figure>
         <Cover ratio="21 / 9" />
-      </PanelFigure>
-    </Panel>
+      </Panel.Figure>
+    </Panel.Root>
   ),
 };
 
@@ -310,31 +311,31 @@ export const FigurePlacements: Story = {
   render: (args) => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 14rem)', gap: '1.5rem', alignItems: 'start' }}>
       <Captioned caption='placement="leading"'>
-        <Panel {...args} >
+        <Panel.Root {...args} >
           <MeetupHeader />
-          <PanelFigure placement="leading">
+          <Panel.Figure placement="leading">
             <Cover />
-          </PanelFigure>
-        </Panel>
+          </Panel.Figure>
+        </Panel.Root>
       </Captioned>
       <Captioned caption='placement="trailing"'>
-        <Panel {...args} >
-          <PanelFigure placement="trailing">
+        <Panel.Root {...args} >
+          <Panel.Figure placement="trailing">
             <Cover />
-          </PanelFigure>
+          </Panel.Figure>
           <MeetupHeader />
-        </Panel>
+        </Panel.Root>
       </Captioned>
       <Captioned caption="trailing above footer">
-        <Panel {...args} >
-          <PanelFigure placement="trailing">
+        <Panel.Root {...args} >
+          <Panel.Figure placement="trailing">
             <Cover />
-          </PanelFigure>
+          </Panel.Figure>
           <MeetupHeader />
-          <PanelFooter>
+          <Panel.Footer>
             <Button>Register</Button>
-          </PanelFooter>
-        </Panel>
+          </Panel.Footer>
+        </Panel.Root>
       </Captioned>
     </div>
   ),
@@ -373,38 +374,38 @@ export const FigureActions: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`PanelFigureAction` sits on the figure corner; the same revealable action is shown with `revealScope` off, where it stays hidden until pressed, and on, where it shows on hover and stays once pressed. The plain action is the always-visible example.',
+        story: '`Panel.FigureAction` sits on the figure corner; the same revealable action is shown with `revealScope` off, where it stays hidden until pressed, and on, where it shows on hover and stays once pressed. The plain action is the always-visible example.',
       },
     },
   },
   render: (args) => (
     <Stack gap="xl">
       <Captioned caption="always visible (plain action)">
-        <Panel {...args}>
-          <PanelFigure>
+        <Panel.Root {...args}>
+          <Panel.Figure>
             <Cover />
-            <PanelFigureAction>
+            <Panel.FigureAction>
               <Button size="sm" variant="secondary">Featured</Button>
-            </PanelFigureAction>
-          </PanelFigure>
-          <PanelBody>The action stays visible.</PanelBody>
-        </Panel>
+            </Panel.FigureAction>
+          </Panel.Figure>
+          <Panel.Body>The action stays visible.</Panel.Body>
+        </Panel.Root>
       </Captioned>
       {[false, true].map((revealScope) => (
         <Captioned key={String(revealScope)} caption={`revealable action, revealScope=${revealScope}`}>
-          <Panel {...args} revealScope={revealScope}>
-            <PanelFigure>
+          <Panel.Root {...args} revealScope={revealScope}>
+            <Panel.Figure>
               <Cover />
-              <PanelFigureAction data-reveal="hover-keep-pressed">
+              <Panel.FigureAction data-reveal="hover-keep-pressed">
                 <FavoriteAction />
-              </PanelFigureAction>
-            </PanelFigure>
-            <PanelBody>
+              </Panel.FigureAction>
+            </Panel.Figure>
+            <Panel.Body>
               {revealScope
                 ? 'Hover the panel to show the favorite action, then press it to keep it.'
                 : 'Without the scope the favorite action stays hidden on hover.'}
-            </PanelBody>
-          </Panel>
+            </Panel.Body>
+          </Panel.Root>
         </Captioned>
       ))}
     </Stack>
@@ -415,20 +416,20 @@ export const FigureBodyFooter: Story = {
   args: { figureBleed: true },
   parameters: { docs: { description: { story: 'The common card layout: a figure on top, then the body, then the footer band.' } } },
   render: (args) => (
-    <Panel {...args}>
-      <PanelFigure>
+    <Panel.Root {...args}>
+      <Panel.Figure>
         <Cover />
-      </PanelFigure>
-      <PanelBody>
+      </Panel.Figure>
+      <Panel.Body>
         <Stack gap="md">
           <Text>Design systems meetup</Text>
           <Text>A practical talk on scaling UI foundations.</Text>
         </Stack>
-      </PanelBody>
-      <PanelFooter>
+      </Panel.Body>
+      <Panel.Footer>
         <Button>Register</Button>
-      </PanelFooter>
-    </Panel>
+      </Panel.Footer>
+    </Panel.Root>
   ),
 };
 
@@ -438,34 +439,34 @@ export const HeaderFigureBodyFooter: Story = {
     docs: { description: { story: 'A figure between the header and the body reaches the sides only; the header and footer keep the ends.' } },
   },
   render: (args) => (
-    <Panel {...args}>
+    <Panel.Root {...args}>
       <MeetupHeader />
-      <PanelFigure>
+      <Panel.Figure>
         <Cover />
-      </PanelFigure>
-      <PanelBody>Thursday, 6 PM. Doors open at 5:30 and seats are limited.</PanelBody>
-      <PanelFooter filled={false}>
+      </Panel.Figure>
+      <Panel.Body>Thursday, 6 PM. Doors open at 5:30 and seats are limited.</Panel.Body>
+      <Panel.Footer filled={false}>
         <Button>Register</Button>
-      </PanelFooter>
-    </Panel>
+      </Panel.Footer>
+    </Panel.Root>
   ),
 };
 
 export const RenderSwap: Story = {
   parameters: { docs: { description: { story: '`render` swaps the element, here to a `section`, and keeps the panel styling and slot.' } } },
   render: (args) => (
-    <Panel {...args} render={<section aria-label="Settings" />}>
-      <PanelBody>Rendered as a section element.</PanelBody>
-    </Panel>
+    <Panel.Root {...args} render={<section aria-label="Settings" />}>
+      <Panel.Body>Rendered as a section element.</Panel.Body>
+    </Panel.Root>
   ),
 };
 
 export const CustomClassName: Story = {
   parameters: { docs: { description: { story: 'A caller `className` is merged with the component attributes, not in place of them.' } } },
   render: (args) => (
-    <Panel {...args} className="custom-class" style={{ outline: '2px dashed var(--primary-strong-bg)' }}>
-      <PanelBody>Merged with a custom class and an outline style.</PanelBody>
-    </Panel>
+    <Panel.Root {...args} className="custom-class" style={{ outline: '2px dashed var(--primary-strong-bg)' }}>
+      <Panel.Body>Merged with a custom class and an outline style.</Panel.Body>
+    </Panel.Root>
   ),
 };
 
@@ -474,24 +475,30 @@ export const ScrollingBody: Story = {
     docs: { description: { story: 'The scroll area bleeds to the sides of a panel with a bounded height, so the scrollbar sits on the edge.' } },
   },
   render: (args) => (
-    <Panel {...args} style={{ height: '18rem' }}>
-      <PanelHeader bordered>
-        <PanelHeaderContent>
-          <PanelHeaderTitle>Activity</PanelHeaderTitle>
-          <PanelHeaderDescription>Recent events in this project.</PanelHeaderDescription>
-        </PanelHeaderContent>
-      </PanelHeader>
-      <PanelScrollArea>
-        <Stack gap="md">
-          {Array.from({ length: 20 }, (_, index) => (
-            <Text key={index}>Deploy #{index + 1} finished</Text>
-          ))}
-        </Stack>
-      </PanelScrollArea>
-      <PanelFooter>
+    <Panel.Root {...args} style={{ height: '18rem' }}>
+      <Panel.Header bordered>
+        <Panel.HeaderContent>
+          <Panel.HeaderTitle>Activity</Panel.HeaderTitle>
+          <Panel.HeaderDescription>Recent events in this project.</Panel.HeaderDescription>
+        </Panel.HeaderContent>
+      </Panel.Header>
+      <Panel.ScrollArea>
+        <ScrollArea.Viewport>
+          <Stack gap="md">
+            {Array.from({ length: 20 }, (_, index) => (
+              <Text key={index}>Deploy #{index + 1} finished</Text>
+            ))}
+          </Stack>
+        </ScrollArea.Viewport>
+        <ScrollArea.Scrollbar>
+          <ScrollArea.Thumb />
+        </ScrollArea.Scrollbar>
+        <ScrollArea.Corner />
+      </Panel.ScrollArea>
+      <Panel.Footer>
         <Button size="sm" variant="outline">Load more</Button>
-      </PanelFooter>
-    </Panel>
+      </Panel.Footer>
+    </Panel.Root>
   ),
   play: async ({ canvasElement }) => {
     const root = canvasElement.querySelector("[data-panel='scroll-area']");
@@ -509,9 +516,9 @@ export const ScrollingBody: Story = {
 export const CustomSpacing: Story = {
   parameters: { docs: { description: { story: 'A caller re-pads one panel with the Box `p` prop; the inset that bleed regions read follows it.' } } },
   render: (args) => (
-    <Panel {...args} p="sm">
-      <PanelBody>Padding replaced for this panel only.</PanelBody>
-      <PanelBody>The inset used by bleed regions follows the new padding.</PanelBody>
-    </Panel>
+    <Panel.Root {...args} p="sm">
+      <Panel.Body>Padding replaced for this panel only.</Panel.Body>
+      <Panel.Body>The inset used by bleed regions follows the new padding.</Panel.Body>
+    </Panel.Root>
   ),
 };

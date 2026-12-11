@@ -6,16 +6,8 @@ import * as React from 'react';
 import { cn } from '../../lib/utils';
 import { Button } from '../button';
 import { Icon } from '../icon';
-import type { PanelProps } from '../panel/Panel';
-import {
-  Panel,
-  PanelFooter,
-  PanelHeader,
-  PanelHeaderContent,
-  PanelHeaderDescription,
-  PanelHeaderTitle,
-  PanelScrollArea,
-} from '../panel/Panel';
+import { Panel } from '../panel';
+import { ScrollArea } from '../scroll-area';
 
 type DrawerSide = 'top' | 'right' | 'bottom' | 'left'
 
@@ -123,14 +115,14 @@ function DrawerCloseButton({ ...props }: DrawerPrimitive.Close.Props): React.JSX
 function DrawerContent({
   className,
   ...props
-}: Omit<DrawerPrimitive.Content.Props, 'render'> & Omit<PanelProps, keyof DrawerPrimitive.Content.Props>): React.JSX.Element {
+}: Omit<DrawerPrimitive.Content.Props, 'render'> & Omit<Panel.Root.Props, keyof DrawerPrimitive.Content.Props>): React.JSX.Element {
   const side = React.useContext(DrawerSideContext);
 
   return (
     <DrawerPrimitive.Content
       data-drawer="content"
       data-side={side}
-      render={<Panel tone="base" emphasis="surface-elevate" shadow="overlay" />}
+      render={<Panel.Root tone="base" emphasis="surface-elevate" shadow="overlay" />}
       data-modal="content"
       data-modal-placement="side"
       className={className}
@@ -140,25 +132,54 @@ function DrawerContent({
 }
 
 /**
- * The header band of the drawer, a `PanelHeader`.
+ * The header band of the drawer, a `Panel.Header`.
  * Put `DrawerHeaderContent` in it to hold the title and description.
  */
-function DrawerHeader(props: React.ComponentProps<typeof PanelHeader>): React.JSX.Element {
-  return <PanelHeader data-drawer="header" {...props} />;
+function DrawerHeader(props: Panel.Header.Props): React.JSX.Element {
+  return <Panel.Header data-drawer="header" {...props} />;
 }
 
-function DrawerHeaderContent(props: React.ComponentProps<typeof PanelHeaderContent>): React.JSX.Element {
-  return <PanelHeaderContent data-drawer="header-content" {...props} />;
+function DrawerHeaderContent(props: Panel.HeaderContent.Props): React.JSX.Element {
+  return <Panel.HeaderContent data-drawer="header-content" {...props} />;
 }
+
+type DrawerBodyProps = Panel.ScrollArea.Props & Pick<ScrollArea.Viewport.Props, 'anchor' | 'maxHeight'> & {
+  /** The element that scrolls. */
+  viewportRef?: React.Ref<HTMLDivElement>;
+  /** `hidden` keeps the scrolling and draws no scrollbar. */
+  scrollbar?: 'auto' | 'hidden';
+};
 
 /** The content between header and footer. It takes the free height and scrolls when the content is taller. */
-function DrawerBody({ className, ...props }: React.ComponentProps<typeof PanelScrollArea>): React.JSX.Element {
-  return <PanelScrollArea data-drawer="body" className={className} {...props} />;
+function DrawerBody({
+  className,
+  children,
+  viewportRef,
+  anchor,
+  maxHeight,
+  orientation = 'vertical',
+  scrollbar = 'auto',
+  ...props
+}: DrawerBodyProps): React.JSX.Element {
+  // Temporary: assembles the scroll area parts until P7 moves them to the consumer.
+  return (
+    <Panel.ScrollArea data-drawer="body" orientation={orientation} className={className} {...props}>
+      <ScrollArea.Viewport ref={viewportRef} anchor={anchor} maxHeight={maxHeight} orientation={orientation}>
+        {children}
+      </ScrollArea.Viewport>
+      {scrollbar === 'hidden' ? null : (
+        <ScrollArea.Scrollbar orientation={orientation}>
+          <ScrollArea.Thumb />
+        </ScrollArea.Scrollbar>
+      )}
+      <ScrollArea.Corner />
+    </Panel.ScrollArea>
+  );
 }
 
-function DrawerFooter({ className, ...props }: React.ComponentProps<typeof PanelFooter>): React.JSX.Element {
+function DrawerFooter({ className, ...props }: Panel.Footer.Props): React.JSX.Element {
   return (
-    <PanelFooter
+    <Panel.Footer
       data-drawer="footer"
       className={cn('modal-footer', className)}
       justify='flex-end'
@@ -171,7 +192,7 @@ function DrawerTitle({ className, ...props }: DrawerPrimitive.Title.Props): Reac
   return (
     <DrawerPrimitive.Title
       data-drawer="title"
-      render={<PanelHeaderTitle />}
+      render={<Panel.HeaderTitle />}
       className={className}
       {...props}
     />
@@ -185,7 +206,7 @@ function DrawerDescription({
   return (
     <DrawerPrimitive.Description
       data-drawer="description"
-      render={<PanelHeaderDescription />}
+      render={<Panel.HeaderDescription />}
       className={className}
       {...props}
     />

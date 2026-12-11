@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Card, CardContent, CardHeader, CardHeaderContent } from '@workspace/ds/card';
+import { Card } from '@workspace/ds/card';
 import { Skeleton } from '@workspace/ds/skeleton';
 import { Stack } from '@workspace/ds/stack';
 
@@ -132,16 +132,16 @@ export const Text: Story = {
 export const CardPlaceholder: Story = {
   parameters: { docs: { description: { story: 'Placeholders inside a card for its title lines and a 16:9 media block.' } } },
   render: () => (
-    <Card>
-      <CardHeader>
-        <CardHeaderContent>
+    <Card.Root>
+      <Card.Header>
+        <Card.HeaderContent>
           <Skeleton shape="text" style={{ width: '66%' }} />
-        </CardHeaderContent>
-      </CardHeader>
-      <CardContent>
+        </Card.HeaderContent>
+      </Card.Header>
+      <Card.Content>
         <Skeleton style={{ aspectRatio: '16 / 9', width: '100%' }} />
-      </CardContent>
-    </Card>
+      </Card.Content>
+    </Card.Root>
   ),
 };
 

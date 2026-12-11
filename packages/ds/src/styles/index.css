@@ -35,12 +35,10 @@
 
 /* Components */
 @import "./components.css" layer(components);
-@import "../components/header/Header.css" layer(components);
 @import "../components/select/Select.css" layer(components);
 @import "../components/popover/Popover.css" layer(components);
 @import "../components/tooltip/Tooltip.css" layer(components);
 @import "../components/drawer/Drawer.css" layer(components);
-@import "../components/item/Item.css" layer(components);
 @import "../components/sidebar/Sidebar.css" layer(components);
 @import "../components/combobox/Combobox.css" layer(components);
 @import "../components/tree/Tree.css" layer(components);

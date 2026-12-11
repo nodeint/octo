@@ -1,18 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import {
-  Attachment,
-  AttachmentAction,
-  AttachmentActions,
-  AttachmentContent,
-  AttachmentDescription,
-  AttachmentGroup,
-  AttachmentMedia,
-  AttachmentPreview,
-  AttachmentPreviewAction,
-  type AttachmentState,
-  AttachmentTitle,
-  AttachmentTrigger,
-} from '@workspace/ds/attachment';
+import { Attachment } from '@workspace/ds/attachment';
 import { Button } from '@workspace/ds/button';
 import {
   Dialog,
@@ -35,10 +22,10 @@ import { expect } from 'storybook/test';
  * - Images are inline SVG data URIs instead of remote photos, so the build has no network dependency.
  * - Icons come from the `@workspace/ds` catalog: `code-2` for a code file, `history` for a clock,
  *   `triangle-alert` for a warning file, `file-spreadsheet` for a table.
- * - There is no `size`: an attachment is one `Item` row. Size the mark with `AttachmentMedia`.
+ * - There is no `size`: an attachment is one `Item` row. Size the mark with `Attachment.Media`.
  */
 
-const STATES = ['idle', 'uploading', 'processing', 'error', 'done'] as const satisfies readonly AttachmentState[];
+const STATES = ['idle', 'uploading', 'processing', 'error', 'done'] as const satisfies readonly Attachment.State[];
 
 function swatch(from: string, to: string): string {
   const svg =
@@ -58,13 +45,13 @@ const IMAGES = [
 
 const meta = {
   title: 'Components/Attachment',
-  component: Attachment,
+  component: Attachment.Root,
   tags: ['autodocs'],
   argTypes: {
     state: { control: 'select', options: STATES },
   },
   parameters: { storyWidth: 'lg' },
-} satisfies Meta<typeof Attachment>;
+} satisfies Meta<typeof Attachment.Root>;
 
 export default meta;
 
@@ -73,49 +60,51 @@ type Story = StoryObj<typeof meta>;
 export const Demo: Story = {
   render: () => (
     <Stack gap="lg">
-      <AttachmentGroup>
+      <Attachment.Group>
         {IMAGES.map((image) => (
-          <Attachment key={image.name} width="xs">
-            <AttachmentPreview bleed ratio="4:3">
-              <img src={image.src} alt={image.alt} />
-            </AttachmentPreview>
-            <AttachmentContent>
-              <AttachmentTitle>{image.name}</AttachmentTitle>
-              <AttachmentDescription>{image.meta}</AttachmentDescription>
-            </AttachmentContent>
-          </Attachment>
+          <Attachment.Root key={image.name} width="xs">
+            <Attachment.Preview bleed>
+              <Attachment.PreviewMedia ratio="4:3">
+                <img src={image.src} alt={image.alt} />
+              </Attachment.PreviewMedia>
+            </Attachment.Preview>
+            <Attachment.Content>
+              <Attachment.Title>{image.name}</Attachment.Title>
+              <Attachment.Description>{image.meta}</Attachment.Description>
+            </Attachment.Content>
+          </Attachment.Root>
         ))}
-      </AttachmentGroup>
-      <AttachmentGroup>
-        <Attachment state="uploading">
-          <AttachmentMedia>
+      </Attachment.Group>
+      <Attachment.Group>
+        <Attachment.Root state="uploading">
+          <Attachment.Media>
             <Spinner />
-          </AttachmentMedia>
-          <AttachmentContent>
-            <AttachmentTitle>sales-dashboard.pdf</AttachmentTitle>
-            <AttachmentDescription>Uploading · 64%</AttachmentDescription>
-          </AttachmentContent>
-          <AttachmentActions>
-            <AttachmentAction aria-label="Cancel upload">
+          </Attachment.Media>
+          <Attachment.Content>
+            <Attachment.Title>sales-dashboard.pdf</Attachment.Title>
+            <Attachment.Description>Uploading · 64%</Attachment.Description>
+          </Attachment.Content>
+          <Attachment.Actions>
+            <Attachment.Action aria-label="Cancel upload">
               <Icon name="x" />
-            </AttachmentAction>
-          </AttachmentActions>
-        </Attachment>
-        <Attachment>
-          <AttachmentMedia>
+            </Attachment.Action>
+          </Attachment.Actions>
+        </Attachment.Root>
+        <Attachment.Root>
+          <Attachment.Media>
             <Icon name="code-2" />
-          </AttachmentMedia>
-          <AttachmentContent>
-            <AttachmentTitle>message-renderer.tsx</AttachmentTitle>
-            <AttachmentDescription>TypeScript · 12 KB</AttachmentDescription>
-          </AttachmentContent>
-          <AttachmentActions>
-            <AttachmentAction aria-label="Remove message-renderer.tsx">
+          </Attachment.Media>
+          <Attachment.Content>
+            <Attachment.Title>message-renderer.tsx</Attachment.Title>
+            <Attachment.Description>TypeScript · 12 KB</Attachment.Description>
+          </Attachment.Content>
+          <Attachment.Actions>
+            <Attachment.Action aria-label="Remove message-renderer.tsx">
               <Icon name="x" />
-            </AttachmentAction>
-          </AttachmentActions>
-        </Attachment>
-      </AttachmentGroup>
+            </Attachment.Action>
+          </Attachment.Actions>
+        </Attachment.Root>
+      </Attachment.Group>
     </Stack>
   ),
 };
@@ -130,105 +119,108 @@ export const Image: Story = {
     await expect(control.contains(hit)).toBe(true);
   },
   render: () => (
-    <AttachmentGroup>
+    <Attachment.Group>
       {IMAGES.map((image, index) => (
-        <Attachment key={image.name} width="xs" state={index === UPLOADING_INDEX ? 'uploading' : undefined}>
-          <AttachmentPreview bleed={index === 0} ratio="4:3">
-            <img src={image.src} alt={image.alt} />
-            <AttachmentPreviewAction aria-label={`Remove ${image.name}`}>
+        <Attachment.Root key={image.name} width="xs" state={index === UPLOADING_INDEX ? 'uploading' : undefined}>
+          <Attachment.Preview bleed={index === 0}>
+            <Attachment.PreviewMedia ratio="4:3">
+              <img src={image.src} alt={image.alt} />
+            </Attachment.PreviewMedia>
+            <Attachment.PreviewSpinner />
+            <Attachment.PreviewAction aria-label={`Remove ${image.name}`}>
               <Icon name="x" />
-            </AttachmentPreviewAction>
-          </AttachmentPreview>
-          <AttachmentContent>
-            <AttachmentTitle>
-              <AttachmentTrigger render={<a href={image.src} target="_blank" rel="noreferrer" />}>
+            </Attachment.PreviewAction>
+          </Attachment.Preview>
+          <Attachment.Content>
+            <Attachment.Title>
+              <Attachment.Trigger render={<a href={image.src} target="_blank" rel="noreferrer" />}>
                 {image.name}
-              </AttachmentTrigger>
-            </AttachmentTitle>
-            <AttachmentDescription>{image.meta}</AttachmentDescription>
-          </AttachmentContent>
-        </Attachment>
+              </Attachment.Trigger>
+            </Attachment.Title>
+            <Attachment.Description>{image.meta}</Attachment.Description>
+          </Attachment.Content>
+        </Attachment.Root>
       ))}
-    </AttachmentGroup>
+    </Attachment.Group>
   ),
 };
 
 export const States: Story = {
   render: () => (
     <Stack gap="md">
-      <Attachment state="idle">
-        <AttachmentMedia>
+      <Attachment.Root state="idle">
+        <Attachment.Media>
           <Icon name="history" />
-        </AttachmentMedia>
-        <AttachmentContent>
-          <AttachmentTitle>selected-file.pdf</AttachmentTitle>
-          <AttachmentDescription>Ready to upload</AttachmentDescription>
-        </AttachmentContent>
-        <AttachmentActions>
-          <AttachmentAction aria-label="Remove selected-file.pdf">
+        </Attachment.Media>
+        <Attachment.Content>
+          <Attachment.Title>selected-file.pdf</Attachment.Title>
+          <Attachment.Description>Ready to upload</Attachment.Description>
+        </Attachment.Content>
+        <Attachment.Actions>
+          <Attachment.Action aria-label="Remove selected-file.pdf">
             <Icon name="x" />
-          </AttachmentAction>
-        </AttachmentActions>
-      </Attachment>
-      <Attachment state="uploading">
-        <AttachmentMedia>
+          </Attachment.Action>
+        </Attachment.Actions>
+      </Attachment.Root>
+      <Attachment.Root state="uploading">
+        <Attachment.Media>
           <Spinner />
-        </AttachmentMedia>
-        <AttachmentContent>
-          <AttachmentTitle>design-system.zip</AttachmentTitle>
-          <AttachmentDescription>Uploading · 64%</AttachmentDescription>
-        </AttachmentContent>
-        <AttachmentActions>
-          <AttachmentAction aria-label="Cancel upload">
+        </Attachment.Media>
+        <Attachment.Content>
+          <Attachment.Title>design-system.zip</Attachment.Title>
+          <Attachment.Description>Uploading · 64%</Attachment.Description>
+        </Attachment.Content>
+        <Attachment.Actions>
+          <Attachment.Action aria-label="Cancel upload">
             <Icon name="x" />
-          </AttachmentAction>
-        </AttachmentActions>
-      </Attachment>
-      <Attachment state="processing">
-        <AttachmentMedia>
+          </Attachment.Action>
+        </Attachment.Actions>
+      </Attachment.Root>
+      <Attachment.Root state="processing">
+        <Attachment.Media>
           <Icon name="file-text" />
-        </AttachmentMedia>
-        <AttachmentContent>
-          <AttachmentTitle>market-research.pdf</AttachmentTitle>
-          <AttachmentDescription>Processing document</AttachmentDescription>
-        </AttachmentContent>
-        <AttachmentActions>
-          <AttachmentAction aria-label="Remove market-research.pdf">
+        </Attachment.Media>
+        <Attachment.Content>
+          <Attachment.Title>market-research.pdf</Attachment.Title>
+          <Attachment.Description>Processing document</Attachment.Description>
+        </Attachment.Content>
+        <Attachment.Actions>
+          <Attachment.Action aria-label="Remove market-research.pdf">
             <Icon name="x" />
-          </AttachmentAction>
-        </AttachmentActions>
-      </Attachment>
-      <Attachment state="error">
-        <AttachmentMedia>
+          </Attachment.Action>
+        </Attachment.Actions>
+      </Attachment.Root>
+      <Attachment.Root state="error">
+        <Attachment.Media>
           <Icon name="triangle-alert" />
-        </AttachmentMedia>
-        <AttachmentContent>
-          <AttachmentTitle>financial-model.xlsx</AttachmentTitle>
-          <AttachmentDescription>Upload failed. Try again.</AttachmentDescription>
-        </AttachmentContent>
-        <AttachmentActions>
-          <AttachmentAction aria-label="Retry upload">
+        </Attachment.Media>
+        <Attachment.Content>
+          <Attachment.Title>financial-model.xlsx</Attachment.Title>
+          <Attachment.Description>Upload failed. Try again.</Attachment.Description>
+        </Attachment.Content>
+        <Attachment.Actions>
+          <Attachment.Action aria-label="Retry upload">
             <Icon name="refresh-cw" />
-          </AttachmentAction>
-          <AttachmentAction aria-label="Remove financial-model.xlsx">
+          </Attachment.Action>
+          <Attachment.Action aria-label="Remove financial-model.xlsx">
             <Icon name="x" />
-          </AttachmentAction>
-        </AttachmentActions>
-      </Attachment>
-      <Attachment state="done">
-        <AttachmentMedia>
+          </Attachment.Action>
+        </Attachment.Actions>
+      </Attachment.Root>
+      <Attachment.Root state="done">
+        <Attachment.Media>
           <Icon name="check" />
-        </AttachmentMedia>
-        <AttachmentContent>
-          <AttachmentTitle>uploaded-report.pdf</AttachmentTitle>
-          <AttachmentDescription>Uploaded · 1.8 MB</AttachmentDescription>
-        </AttachmentContent>
-        <AttachmentActions>
-          <AttachmentAction aria-label="Remove uploaded-report.pdf">
+        </Attachment.Media>
+        <Attachment.Content>
+          <Attachment.Title>uploaded-report.pdf</Attachment.Title>
+          <Attachment.Description>Uploaded · 1.8 MB</Attachment.Description>
+        </Attachment.Content>
+        <Attachment.Actions>
+          <Attachment.Action aria-label="Remove uploaded-report.pdf">
             <Icon name="x" />
-          </AttachmentAction>
-        </AttachmentActions>
-      </Attachment>
+          </Attachment.Action>
+        </Attachment.Actions>
+      </Attachment.Root>
     </Stack>
   ),
 };
@@ -242,55 +234,55 @@ const GROUP_ITEMS = [
 
 export const Group: Story = {
   render: () => (
-    <AttachmentGroup>
+    <Attachment.Group>
       {GROUP_ITEMS.map((item) => (
-        <Attachment key={item.name}>
+        <Attachment.Root key={item.name}>
           {'src' in item ? (
-            <AttachmentMedia kind="image">
+            <Attachment.Media kind="image">
               <img src={item.src} alt={item.name} />
-            </AttachmentMedia>
+            </Attachment.Media>
           ) : (
-            <AttachmentMedia>
+            <Attachment.Media>
               <Icon name={item.icon} />
-            </AttachmentMedia>
+            </Attachment.Media>
           )}
-          <AttachmentContent>
-            <AttachmentTitle>{item.name}</AttachmentTitle>
-            <AttachmentDescription>{item.meta}</AttachmentDescription>
-          </AttachmentContent>
-          <AttachmentActions>
-            <AttachmentAction aria-label={`Remove ${item.name}`}>
+          <Attachment.Content>
+            <Attachment.Title>{item.name}</Attachment.Title>
+            <Attachment.Description>{item.meta}</Attachment.Description>
+          </Attachment.Content>
+          <Attachment.Actions>
+            <Attachment.Action aria-label={`Remove ${item.name}`}>
               <Icon name="x" />
-            </AttachmentAction>
-          </AttachmentActions>
-        </Attachment>
+            </Attachment.Action>
+          </Attachment.Actions>
+        </Attachment.Root>
       ))}
-    </AttachmentGroup>
+    </Attachment.Group>
   ),
 };
 
 export const Trigger: Story = {
   render: () => (
     <Dialog>
-      <Attachment>
-        <AttachmentMedia>
+      <Attachment.Root>
+        <Attachment.Media>
           <Icon name="search" />
-        </AttachmentMedia>
-        <AttachmentContent>
-          <AttachmentTitle>
-            <DialogTrigger render={<AttachmentTrigger />}>research-summary.pdf</DialogTrigger>
-          </AttachmentTitle>
-          <AttachmentDescription>Open preview dialog</AttachmentDescription>
-        </AttachmentContent>
-        <AttachmentActions>
-          <AttachmentAction aria-label="Copy link">
+        </Attachment.Media>
+        <Attachment.Content>
+          <Attachment.Title>
+            <DialogTrigger render={<Attachment.Trigger />}>research-summary.pdf</DialogTrigger>
+          </Attachment.Title>
+          <Attachment.Description>Open preview dialog</Attachment.Description>
+        </Attachment.Content>
+        <Attachment.Actions>
+          <Attachment.Action aria-label="Copy link">
             <Icon name="copy" />
-          </AttachmentAction>
-          <AttachmentAction aria-label="Remove research-summary.pdf">
+          </Attachment.Action>
+          <Attachment.Action aria-label="Remove research-summary.pdf">
             <Icon name="x" />
-          </AttachmentAction>
-        </AttachmentActions>
-      </Attachment>
+          </Attachment.Action>
+        </Attachment.Actions>
+      </Attachment.Root>
       <DialogContent size="sm">
         <DialogHeader>
           <DialogHeaderContent>
@@ -310,19 +302,19 @@ export const Trigger: Story = {
 export const Playground: Story = {
   args: { state: 'done' },
   render: (args) => (
-    <Attachment {...args}>
-      <AttachmentMedia>
+    <Attachment.Root {...args}>
+      <Attachment.Media>
         <Icon name="file-text" />
-      </AttachmentMedia>
-      <AttachmentContent>
-        <AttachmentTitle>quarterly-report.pdf</AttachmentTitle>
-        <AttachmentDescription>PDF · 2.4 MB</AttachmentDescription>
-      </AttachmentContent>
-      <AttachmentActions>
+      </Attachment.Media>
+      <Attachment.Content>
+        <Attachment.Title>quarterly-report.pdf</Attachment.Title>
+        <Attachment.Description>PDF · 2.4 MB</Attachment.Description>
+      </Attachment.Content>
+      <Attachment.Actions>
         <Button tone="base" emphasis="ghost" size="xs">
           Open
         </Button>
-      </AttachmentActions>
-    </Attachment>
+      </Attachment.Actions>
+    </Attachment.Root>
   ),
 };
