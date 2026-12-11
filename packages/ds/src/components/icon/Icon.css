@@ -1,42 +1,42 @@
 /* --icon-size is set by a recipe that sizes the glyphs inside it, such as an action; it wins over the step. */
-.icon[data-size='xs'] {
+[data-icon='root'][data-size='xs'] {
   width: var(--icon-size, var(--icon-xs));
   height: var(--icon-size, var(--icon-xs));
 }
 
-.icon[data-size='sm'] {
+[data-icon='root'][data-size='sm'] {
   width: var(--icon-size, var(--icon-sm));
   height: var(--icon-size, var(--icon-sm));
 }
 
-.icon[data-size='md'] {
+[data-icon='root'][data-size='md'] {
   width: var(--icon-size, var(--icon-md));
   height: var(--icon-size, var(--icon-md));
 }
 
-.icon[data-size='lg'] {
+[data-icon='root'][data-size='lg'] {
   width: var(--icon-size, var(--icon-lg));
   height: var(--icon-size, var(--icon-lg));
 }
 
-.icon[data-size='xl'] {
+[data-icon='root'][data-size='xl'] {
   width: var(--icon-size, var(--icon-xl));
   height: var(--icon-size, var(--icon-xl));
 }
 
 /* Tone and level mirror Text. A tone's slots exist only under its data-paint. */
-.icon[data-paint] {
+[data-icon='root'][data-paint] {
   color: var(--tone-fg);
 }
 
-.icon[data-emphasis='strong'] {
+[data-icon='root'][data-emphasis='strong'] {
   color: var(--variant-fg, var(--tone-fg));
 }
 
-.icon[data-emphasis='subtle'] {
+[data-icon='root'][data-emphasis='subtle'] {
   color: var(--variant-fg-subtle, var(--tone-fg-subtle));
 }
 
-.icon[data-emphasis='muted'] {
+[data-icon='root'][data-emphasis='muted'] {
   color: var(--variant-fg-muted, var(--tone-fg-muted));
 }

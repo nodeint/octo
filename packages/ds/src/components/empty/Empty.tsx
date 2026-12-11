@@ -92,8 +92,9 @@ function EmptyContent({ className, ...props }: React.ComponentProps<'div'>): Rea
   return (
     <div
       data-slot="empty-content"
+      data-stack="root"
       data-stack-size="sm"
-      className={cn('stack empty-content', className)}
+      className={cn('empty-content', className)}
       {...props}
     />
   );

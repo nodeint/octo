@@ -31,7 +31,8 @@ function Toolbar({
       data-slot="toolbar"
       data-paint={paintName({ tone, emphasis })}
       data-group-size={size}
-      className={cn('group toolbar', className)}
+      data-group="root"
+      className={cn('toolbar', className)}
       render={<Stack orientation="horizontal" gap="0" />}
       {...props}
     />
@@ -156,7 +157,8 @@ function ToolbarInput({
   return (
     <ToolbarPrimitive.Input
       data-slot="toolbar-input"
-      className={cn('field-control', className)}
+      data-field-control="root"
+      className={className}
       {...props}
     />
   );

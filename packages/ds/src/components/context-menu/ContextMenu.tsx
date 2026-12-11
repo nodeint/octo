@@ -4,7 +4,6 @@ import { ContextMenu as ContextMenuPrimitive } from '@base-ui/react/context-menu
 import * as React from 'react';
 
 import type { MenuItemVariant } from '../../lib/menu-item';
-import { cn } from '../../lib/utils';
 import type { ActionAddonAlign, ActionAddonProps, ActionSize } from '../action/Action';
 import { Icon } from '../icon/Icon';
 import { Kbd } from '../kbd/Kbd';
@@ -68,7 +67,7 @@ function ContextMenuPopup({
   return (
     <ContextMenuPrimitive.Portal>
       <ContextMenuPrimitive.Positioner
-        className="floating-positioner"
+        data-floating="positioner"
         align={align}
         alignOffset={alignOffset}
         side={side}
@@ -78,7 +77,8 @@ function ContextMenuPopup({
       >
         <ContextMenuPrimitive.Popup
           data-slot="context-menu-popup"
-          className={cn('floating-popup', className)}
+          data-floating="popup"
+          className={className}
           {...props}
         />
       </ContextMenuPrimitive.Positioner>

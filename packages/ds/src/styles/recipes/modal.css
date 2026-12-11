@@ -1,24 +1,28 @@
 /*
  * Modal skin: scrim, panel surface, footer band and close button, shared by dialog,
- * alert dialog and drawer. A component adds the classes it needs. Keyframes live in utilities.css.
+ * alert dialog and drawer. A component sets the attributes it needs. Keyframes live in utilities.css.
  *
- * Placement is a second class next to `modal-content`, which paints only: `modal-centered` for a panel in the middle
- * of the screen, `modal-side` (with `modal-side-viewport` around it and `modal-side-overlay` on the scrim) for a panel
- * on a screen edge. `modal-side` reads data-side (top, right, bottom, left).
+ * Placement sits in :where() so a selector keeps the specificity of the class it replaced.
  *
- * Scroll: `data-scroll='inside'` fixes the height so a scroll area inside scrolls; `data-scroll='outside'` puts the panel
- * in a `modal-viewport` that scrolls instead.
+ * Parts: data-modal='overlay' (the scrim), 'viewport', 'content' (paints only), 'popup' and 'close-button'.
+ * Placement is data-modal-placement next to the part: 'centered' for a panel in the middle of the screen, 'side' for a
+ * panel on a screen edge (a 'popup', with a 'viewport' around it and an 'overlay' on the scrim). The side popup reads
+ * data-side (top, right, bottom, left).
+ *
+ * Scroll: data-modal-scroll='inside' fixes the height so a scroll area inside scrolls; data-modal-scroll='outside'
+ * puts the panel in a centered 'viewport' that scrolls instead.
  *
  * Width: a centered modal reads data-size (sm, md, lg, xl) from the --surface-w-* scale, from 40rem up; `full` covers the screen at every width. A component
  * passes data-size and never sets a width itself; a size it does not offer is simply never passed.
  *
  * Input tokens a component may set on its own root:
  *   --modal-shadow
- * Shell layout, inset, radius and the footer band come from Panel and recipes/panel.css: a modal adds `panel` and `panel-footer`.
+ * Shell layout, inset, radius and the footer band come from Panel and recipes/panel.css: a modal is a data-panel='root'
+ * and its footer a data-panel='footer'.
  */
 
 /* Scrim paint. */
-.modal-overlay {
+[data-modal='overlay'] {
   position: fixed;
   inset: 0;
   z-index: var(--z-floating);
@@ -28,7 +32,7 @@
 }
 
 /* Fade-only scrim motion for centered modals. A drawer fades by transition, so it does not add this class. */
-.modal-centered-overlay {
+[data-modal='overlay']:where([data-modal-placement='centered']) {
   isolation: isolate;
   animation-duration: var(--motion-duration-fast);
 
@@ -45,13 +49,13 @@
 }
 
 /* Panel surface: the Panel's Box paint colors it. Placement comes from modal-centered or modal-side. */
-.modal-content {
+[data-modal='content'] {
   box-shadow: var(--modal-shadow, var(--elevation-overlay));
   outline: none;
 }
 
 /* Centered panels zoom and fade in place. */
-.modal-centered {
+[data-modal='content']:where([data-modal-placement='centered']) {
   position: fixed;
   z-index: var(--z-floating);
   top: 50%;
@@ -71,8 +75,8 @@
     animation-fill-mode: forwards;
   }
 
-  /* Inside a .modal-viewport the panel is in the flow: the viewport scrolls and centers it. */
-  &[data-scroll='outside'] {
+  /* Inside a centered viewport the panel is in the flow: the viewport scrolls and centers it. */
+  &[data-modal-scroll='outside'] {
     position: relative;
     top: auto;
     left: auto;
@@ -112,12 +116,12 @@
     max-width: none;
     border-radius: 0;
 
-    &[data-scroll='inside'] {
+    &[data-modal-scroll='inside'] {
       height: calc(100dvh - var(--modal-safe-y));
       max-height: none;
     }
 
-    &[data-scroll='outside'] {
+    &[data-modal-scroll='outside'] {
       min-height: calc(100dvh - var(--modal-safe-y));
       margin-block: 0;
     }
@@ -125,7 +129,7 @@
 }
 
 /* Scrolls a tall centered modal on the page edge, above the scrim. The panel inside sets its own width and block margin. */
-.modal-viewport {
+[data-modal='viewport']:where([data-modal-placement='centered']) {
   position: fixed;
   inset: 0;
   z-index: var(--z-floating);
@@ -146,8 +150,8 @@
 
 /* One list covers two subjects, so it stays a flat top-level rule (convention rule 6). */
 @media (prefers-reduced-motion: reduce) {
-  .modal-centered-overlay,
-  .modal-centered {
+  [data-modal='overlay']:where([data-modal-placement='centered']),
+  [data-modal='content']:where([data-modal-placement='centered']) {
     animation-duration: 1ms;
   }
 }
@@ -156,7 +160,7 @@
  * Side panels slide in from an edge. Base UI's Drawer positions the popup inside a viewport and reports a swipe through
  * --drawer-swipe-*; the scrim fades by transition, and a swipe in progress must not animate.
  */
-.modal-side-overlay {
+[data-modal='overlay']:where([data-modal-placement='side']) {
   opacity: calc(1 - var(--drawer-swipe-progress, 0));
   transition-property: opacity;
   transition-duration: var(--motion-duration-normal);
@@ -173,7 +177,7 @@
 }
 
 /* Sits above the scrim (later in the portal) and lets presses outside the panel through to it. */
-.modal-side-viewport {
+[data-modal='viewport']:where([data-modal-placement='side']) {
   position: fixed;
   inset: 0;
   z-index: var(--z-floating);
@@ -193,7 +197,7 @@
   }
 }
 
-.modal-side {
+[data-modal='popup']:where([data-modal-placement='side']) {
   --modal-side-offscreen-x: 0%;
   --modal-side-offscreen-y: 0%;
   /* Stacking: each drawer opened over this one scales it down and slides it inward by one step, so it peeks out. */
@@ -280,18 +284,18 @@
   }
 
   /* The parts of a drawer behind fade out, and return while a nested drawer is swiped. The surface itself stays. */
-  & > .modal-side-content > *,
-  & > .modal-close-button {
+  & > [data-modal='content']:where([data-modal-placement='side']) > *,
+  & > [data-modal='close-button'] {
     transition: opacity var(--motion-duration-normal) var(--default-transition-timing-function);
   }
 
-  &[data-nested-drawer-open] > .modal-side-content > *,
-  &[data-nested-drawer-open] > .modal-close-button {
+  &[data-nested-drawer-open] > [data-modal='content']:where([data-modal-placement='side']) > *,
+  &[data-nested-drawer-open] > [data-modal='close-button'] {
     opacity: 0;
   }
 
-  &[data-nested-drawer-open][data-nested-drawer-swiping] > .modal-side-content > *,
-  &[data-nested-drawer-open][data-nested-drawer-swiping] > .modal-close-button {
+  &[data-nested-drawer-open][data-nested-drawer-swiping] > [data-modal='content']:where([data-modal-placement='side']) > *,
+  &[data-nested-drawer-open][data-nested-drawer-swiping] > [data-modal='close-button'] {
     opacity: 1;
   }
 
@@ -308,7 +312,7 @@
  * so the panel meets the screen without a seam. The panel is a bordered, rounded Box, and box.css comes later in this
  * layer with selectors of the same specificity, so [data-side] is added here to outrank them.
  */
-.modal-content.modal-side-content[data-side] {
+[data-modal='content'][data-modal-placement='side'][data-side] {
   border-width: 0;
   border-radius: 0;
 
@@ -338,7 +342,7 @@
 }
 
 /* An inside-scroll modal has a fixed height: the header and footer stay put, and the scroll area between them takes the rest. */
-.modal-content[data-scroll='inside'] {
+[data-modal='content'][data-modal-scroll='inside'] {
   height: 85vh;
   max-height: 85vh;
   min-height: 0;

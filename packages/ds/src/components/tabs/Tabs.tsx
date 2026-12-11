@@ -79,7 +79,8 @@ function TabsList({
       data-full-width={fullWidth}
       data-scrollable={scrollable}
       data-group-size={size}
-      className={cn('group tabs-list', listProps.className, className)}
+      data-group="root"
+      className={cn('tabs-list', listProps.className, className)}
       {...props}
     >
       <TabsListSizeContext value={TRIGGER_SIZE[size]}>
@@ -102,7 +103,8 @@ function TabsList({
       data-track={track}
       data-line-side={lineSide}
       data-group-size={size}
-      className="group tabs-list-frame"
+      data-group="root"
+      className="tabs-list-frame"
     >
       <ScrollableArrow edge="start" />
       <ScrollableViewport ref={ref} render={renderList} />

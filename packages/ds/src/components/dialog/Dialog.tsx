@@ -55,7 +55,9 @@ function DialogOverlay({ className, ...props }: DialogPrimitive.Backdrop.Props):
   return (
     <DialogPrimitive.Backdrop
       data-slot="dialog-overlay"
-      className={cn('modal-overlay modal-centered-overlay', className)}
+      data-modal="overlay"
+      data-modal-placement="centered"
+      className={className}
       {...props}
     />
   );
@@ -89,9 +91,11 @@ function DialogContent({
       initialFocus={scroll === 'outside' ? popupRef : undefined}
       data-slot="dialog-content"
       data-size={size}
-      data-scroll={scroll === 'none' ? undefined : scroll}
+      data-modal-scroll={scroll === 'none' ? undefined : scroll}
       render={<Panel tone="base" emphasis="surface-elevate" />}
-      className={cn('modal-content modal-centered', className)}
+      data-modal="content"
+      data-modal-placement="centered"
+      className={className}
       {...props}
     >
       <DialogScrollInsideContext.Provider value={scroll === 'inside'}>{children}</DialogScrollInsideContext.Provider>
@@ -101,7 +105,7 @@ function DialogContent({
     <DialogPortal>
       <DialogOverlay />
       {scroll === 'outside'
-        ? <DialogPrimitive.Viewport data-slot="dialog-viewport" data-size={size} className="modal-viewport">{popup}</DialogPrimitive.Viewport>
+        ? <DialogPrimitive.Viewport data-slot="dialog-viewport" data-size={size} data-modal="viewport" data-modal-placement="centered">{popup}</DialogPrimitive.Viewport>
         : popup}
     </DialogPortal>
   );

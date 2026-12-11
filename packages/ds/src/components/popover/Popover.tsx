@@ -40,11 +40,12 @@ function PopoverPopup({
         sideOffset={sideOffset}
         collisionAvoidance={collisionAvoidance}
         anchor={anchor}
-        className="floating-positioner"
+        data-floating="positioner"
       >
         <PopoverPrimitive.Popup
           data-slot="popover-popup"
-          className={cn('floating-popup', className)}
+          data-floating="popup"
+          className={className}
           {...props}
         />
       </PopoverPrimitive.Positioner>

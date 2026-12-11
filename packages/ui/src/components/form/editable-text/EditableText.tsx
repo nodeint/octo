@@ -112,11 +112,12 @@ function EditableText({
     <div
       {...props}
       data-slot="editable-text"
+      data-stack="root"
       data-stack-size="sm"
       data-orientation="horizontal"
       data-variant={variant}
       data-edit-trigger={editTrigger}
-      className={cn('stack editable-text', className)}
+      className={cn('editable-text', className)}
     >
       {isEditing ? (
         <Input

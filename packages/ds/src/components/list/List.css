@@ -34,7 +34,7 @@
  * The trigger stretches over the whole row, so a click anywhere on the row acts and trailing buttons stay above it.
  * Keyed by the class, not `data-slot`: a render prop that merges props over the trigger can replace `data-slot`.
  */
-.list-item-trigger.action {
+.list-item-trigger[data-action='root'] {
   outline: none;
   box-shadow: none;
 

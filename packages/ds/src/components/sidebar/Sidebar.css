@@ -118,7 +118,7 @@
       width: var(--action-height);
       margin-inline-start: calc((var(--sidebar-control) - var(--action-height)) / 2);
 
-      &:not(:has(> .action-addon:first-child)) {
+      &:not(:has(> [data-action='addon']:first-child)) {
         padding-inline-start: calc((var(--action-height) - var(--action-icon)) / 2 - var(--action-border-width));
       }
     }

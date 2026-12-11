@@ -37,7 +37,7 @@ function getEdge(root: HTMLElement, edge: string): HTMLElement {
 }
 
 function getViewport(root: HTMLElement): HTMLElement {
-  const node = root.querySelector<HTMLElement>('.scroll-fade');
+  const node = root.querySelector<HTMLElement>("[data-scroll='fade']");
   if (!node) {
     throw new Error('Scrollable did not render its viewport');
   }

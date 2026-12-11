@@ -72,7 +72,7 @@
   }
 }
 
-.field-control {
+[data-field-control='root'] {
   outline: none;
   width: var(--field-width, 100%);
   min-width: 0;
@@ -222,7 +222,7 @@
  *   radius          corner of a single-line field (--field-radius-*)
  * A multi-line field takes --field-radius-block instead. The steps and their raw values live in
  * dimension.css.
- * The set is not nested in .field-control: a portaled popup that carries data-field-size (the select popup) reads the
+ * The set is not nested in [data-field-control='root']: a portaled popup that carries data-field-size (the select popup) reads the
  * same --field-* as its trigger.
  */
 [data-field-size] {

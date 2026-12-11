@@ -39,7 +39,9 @@ function AlertDialogOverlay({ className, ...props }: AlertDialogPrimitive.Backdr
   return (
     <AlertDialogPrimitive.Backdrop
       data-slot="alert-dialog-overlay"
-      className={cn('modal-overlay modal-centered-overlay', className)}
+      data-modal="overlay"
+      data-modal-placement="centered"
+      className={className}
       {...props}
     />
   );
@@ -59,7 +61,9 @@ function AlertDialogContent({ className, size = 'md', ...props }: AlertDialogCon
         data-slot="alert-dialog-content"
         data-size={size}
         render={<Panel tone="base" emphasis="surface-elevate" />}
-        className={cn('modal-content modal-centered', className)}
+        data-modal="content"
+        data-modal-placement="centered"
+        className={className}
         {...props}
       />
     </AlertDialogPortal>

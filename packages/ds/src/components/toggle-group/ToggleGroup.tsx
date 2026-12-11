@@ -42,7 +42,8 @@ function ToggleGroup<Value extends string = string>({
       data-group-size={size}
       data-orientation={orientation}
       data-wrap={wrap ? '' : undefined}
-      className={cn('group toggle-group', className)}
+      data-group="root"
+      className={cn('toggle-group', className)}
       render={render ?? <Stack gap="xs" orientation={orientation} wrap={wrap} />}
       {...props}
     />

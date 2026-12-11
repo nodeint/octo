@@ -95,7 +95,7 @@ function DropdownMenuPopup({
   return (
     <MenuPrimitive.Portal>
       <MenuPrimitive.Positioner
-        className="floating-positioner"
+        data-floating="positioner"
         align={align}
         alignOffset={alignOffset}
         side={side}
@@ -104,7 +104,8 @@ function DropdownMenuPopup({
       >
         <MenuPrimitive.Popup
           data-slot="dropdown-menu-popup"
-          className={cn('floating-popup', className)}
+          data-floating="popup"
+          className={className}
           {...props}
         />
       </MenuPrimitive.Positioner>

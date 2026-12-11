@@ -3,12 +3,12 @@
  * sit over them. Select scrolls its popup, Tabs scrolls its list; neither names the other.
  *
  * DOM contract:
- * - frame        .scroll-frame: the positioned box that holds the container and its buttons. It sets
+ * - frame        [data-scroll='frame']: the positioned box that holds the container and its buttons. It sets
  *                --scroll-button-size, the length of a faded end and of a button along the scroll axis.
- * - container    .scroll-fade[data-scroll-axis=x|y] with data-overflow-start / data-overflow-end while triggers or
+ * - container    [data-scroll='fade'][data-scroll-axis=x|y] with data-overflow-start / data-overflow-end while triggers or
  *                rows are still hidden at that end. It hides the scrollbar and fades each hidden end with a mask,
  *                so it needs no knowledge of the background behind it.
- * - button       .scroll-button[data-edge=start|end|top|bottom]. start/end sit on the inline axis and are mirrored
+ * - button       [data-scroll='button'][data-edge=start|end|top|bottom]. start/end sit on the inline axis and are mirrored
  *                in right-to-left; top/bottom sit on the block axis. data-hidden turns a button off but keeps its
  *                place, for a button that is always rendered.
  *
@@ -18,12 +18,12 @@
  *   --scroll-button-inset  gap between a button's glyph and the edge it sits on, default 0
  * A component adds its own paint (fill, color, cursor, corner) to the button; the recipe only places it.
  */
-.scroll-frame {
+[data-scroll='frame'] {
   position: relative;
   display: flex;
 }
 
-.scroll-fade {
+[data-scroll='fade'] {
   --scroll-fade-start: 0px;
   --scroll-fade-end: 0px;
   --scroll-fade-direction: to right;
@@ -67,7 +67,7 @@
   }
 }
 
-.scroll-button {
+[data-scroll='button'] {
   position: absolute;
   z-index: var(--z-raised);
   display: flex;

@@ -9,7 +9,8 @@ function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props): React.
   return (
     <CheckboxPrimitive.Root
       data-slot="checkbox"
-      className={cn('checkbox choice-control', className)}
+      data-choice-control="root"
+      className={cn('checkbox', className)}
       {...props}
     >
       <CheckboxPrimitive.Indicator

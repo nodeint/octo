@@ -7,13 +7,13 @@
  * Motion reads `data-open` / `data-closed` (Base UI) and slides by `--floating-slide-distance`.
  * The `overlay-*` keyframes live in utilities.css.
  */
-.floating-positioner {
+[data-floating='positioner'] {
   isolation: isolate;
   z-index: var(--z-floating);
   outline: none;
 }
 
-.floating-popup {
+[data-floating='popup'] {
   /* Base UI focuses the popup itself when it opens; the rows and fields in it show the focus, not the surface. */
   outline: none;
   transform-origin: var(--transform-origin);

@@ -1,4 +1,3 @@
-import { cn } from '../../lib/utils';
 import { Box, type BoxProps } from '../box/Box';
 
 type StackAlign = 'start' | 'center' | 'end';
@@ -16,16 +15,15 @@ type StackProps<Element extends React.ElementType = 'div'> = BoxProps<Element> &
 };
 
 function StackRoot(
-  { className, gap = 'xs', orientation = 'vertical', align, wrap, ...props }: StackProps,
+  { gap = 'xs', orientation = 'vertical', align, wrap, ...props }: StackProps,
 ): React.JSX.Element {
   return (
     <Box
-      data-slot="stack"
+      data-stack="root"
       data-orientation={orientation}
       data-stack-align={align}
       data-stack-wrap={wrap ? '' : undefined}
       gap={gap}
-      className={cn('stack', className)}
       {...props}
     />
   );

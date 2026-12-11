@@ -23,7 +23,7 @@
 }
 
 /* a text field beside field-content shares the row with it instead of keeping its own width */
-.field[data-orientation='horizontal']:has(:is([data-slot='field-content'], [data-slot='field-header'])) > .field-control {
+.field[data-orientation='horizontal']:has(:is([data-slot='field-content'], [data-slot='field-header'])) > [data-field-control='root'] {
   flex: 1 1 0%;
   min-width: 0;
 }
@@ -62,7 +62,7 @@
     flex: 1 1 auto;
   }
 
-  .field[data-field-orientation='responsive']:has(:is([data-slot='field-content'], [data-slot='field-header'])) > .field-control {
+  .field[data-field-orientation='responsive']:has(:is([data-slot='field-content'], [data-slot='field-header'])) > [data-field-control='root'] {
     flex: 1 1 0%;
     min-width: 0;
   }

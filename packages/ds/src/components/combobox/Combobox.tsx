@@ -261,13 +261,14 @@ function ComboboxPopup({
         align={align}
         alignOffset={alignOffset}
         anchor={anchor}
-        className="floating-positioner"
+        data-floating="positioner"
       >
         <ComboboxPrimitive.Popup
           data-slot="combobox-popup"
           data-field-size="md"
           data-chips={!!anchor}
-          className={cn('floating-popup combobox-popup', className)}
+          data-floating="popup"
+          className={cn('combobox-popup', className)}
           {...props}
         />
       </ComboboxPrimitive.Positioner>

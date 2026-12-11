@@ -300,12 +300,13 @@ export const RenderSwap: Story = {
 
 export const CustomClassName: Story = {
   parameters: {
-    docs: { description: { story: 'A caller `className` is merged after the recipe class, not in place of it.' } },
+    docs: { description: { story: 'A caller `className` is merged with the component attributes, not in place of them.' } },
   },
   render: () => <Button className="custom-class">Custom class</Button>,
   play: async ({ canvas }) => {
     const button = canvas.getByRole('button', { name: 'Custom class' });
-    await expect(button).toHaveClass('action', 'custom-class');
+    await expect(button).toHaveAttribute('data-action', 'root');
+    await expect(button).toHaveClass('custom-class');
   },
 };
 

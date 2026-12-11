@@ -304,7 +304,8 @@ function TreeGroup({ className, children, ...props }: TreeGroupProps): React.JSX
   return (
     <CollapsiblePrimitive.Panel
       data-slot="tree-group"
-      className={cn('disclosure-panel collapsible-content tree-group', className)}
+      data-disclosure="panel"
+      className={cn('collapsible-content tree-group', className)}
       {...props}
     >
       <span aria-hidden className="tree-guide" data-slot="tree-guide" />

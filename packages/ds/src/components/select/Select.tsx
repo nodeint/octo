@@ -79,7 +79,8 @@ function SelectTrigger({
       data-slot="select-trigger"
       data-field-size={size ?? selectSize}
       data-field-width={width}
-      className={cn('field-control', className)}
+      data-field-control="root"
+      className={className}
       {...props}
     >
       {children}
@@ -119,13 +120,14 @@ function SelectPopup({
         align={align}
         alignOffset={alignOffset}
         alignItemWithTrigger={alignItemWithTrigger}
-        className="floating-positioner"
+        data-floating="positioner"
       >
         <SelectPrimitive.Popup
           data-slot="select-popup"
           data-field-size={size}
           data-align-trigger={alignItemWithTrigger}
-          className={cn('floating-popup select-popup', className)}
+          data-floating="popup"
+          className={cn('select-popup', className)}
           {...props}
         />
       </SelectPrimitive.Positioner>
@@ -188,7 +190,8 @@ function SelectScrollUpButton({
     <SelectPrimitive.ScrollUpArrow
       data-slot="select-scroll-up-button"
       data-edge="top"
-      className={cn('scroll-button select-scroll-button', className)}
+      data-scroll="button"
+      className={cn('select-scroll-button', className)}
       {...props}
     >
       <Icon name="chevron-up" />
@@ -204,7 +207,8 @@ function SelectScrollDownButton({
     <SelectPrimitive.ScrollDownArrow
       data-slot="select-scroll-down-button"
       data-edge="bottom"
-      className={cn('scroll-button select-scroll-button', className)}
+      data-scroll="button"
+      className={cn('select-scroll-button', className)}
       {...props}
     >
       <Icon name="chevron-down" />

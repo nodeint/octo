@@ -43,7 +43,8 @@ function ButtonGroup({
       data-paint={paint.paint}
       data-bordered={paint.bordered ? '' : undefined}
       data-group-size={size}
-      className={cn('group button-group', className)}
+      data-group="root"
+      className={cn('button-group', className)}
       {...props}
     />
   );

@@ -369,7 +369,7 @@ export const DrawerStory: Story = {
               <li>apps/v4/package.json</li>
             </ul>
           </DrawerBody>
-        </DrawerContent><Float placement="top-end" inside offset="sm" className="modal-close-button"><DrawerCloseButton /></Float></DrawerContentPopup></DrawerViewport></DrawerPortal>
+        </DrawerContent><Float placement="top-end" inside offset="sm" data-modal="close-button"><DrawerCloseButton /></Float></DrawerContentPopup></DrawerViewport></DrawerPortal>
       </Drawer>
     </Trace>
   ),

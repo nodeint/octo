@@ -1,7 +1,6 @@
 import * as React from 'react';
 
 import type { OmitFromUnion, SurfaceAxes, SurfacePaint } from '../../lib/paint';
-import { cn } from '../../lib/utils';
 import type { BoxPadding, BoxProps } from '../box/Box';
 import { Box } from '../box/Box';
 import type { FlexProps } from '../flex/Flex';
@@ -82,7 +81,8 @@ function Panel({
         gap="0"
         p={PANEL_PADDING[size]}
         radius={size}
-        className={cn('panel', className)}
+        data-panel="root"
+        className={className}
         bordered={true}
         {...paint}
         {...props}
@@ -121,7 +121,8 @@ function PanelHeader({ bordered, filled, className, ...props }: PanelHeaderProps
       p={isBand ? PANEL_PADDING[size] : undefined}
       bordered={bordered ? 'bottom' : undefined}
       {...(filled ? FILLED_PAINT : {})}
-      className={cn('panel-header', className)}
+      data-panel="header"
+      className={className}
       {...props}
     />
   );
@@ -154,7 +155,7 @@ function PanelHeaderDescription(props: PanelHeaderDescriptionProps): React.JSX.E
 
 /** A `Box` for the content between header and footer. It pads its block axis with the panel gap. */
 function PanelBody({ className, ...props }: BoxProps): React.JSX.Element {
-  return <Box data-slot="panel-body" className={cn('panel-body', className)} {...props} />;
+  return <Box data-slot="panel-body" data-panel="body" className={className} {...props} />;
 }
 
 type PanelScrollAreaProps = ScrollAreaProps;
@@ -168,7 +169,8 @@ function PanelScrollArea({ className, ...props }: PanelScrollAreaProps): React.J
     <ScrollArea
       data-slot="panel-scroll-area"
       data-box-bleed="x"
-      className={cn('panel-scroll-area', className)}
+      data-panel="scroll-area"
+      className={className}
       {...props}
     />
   );
@@ -194,7 +196,8 @@ function PanelFigure({ placement, className, ...props }: PanelFigureProps): Reac
     <div
       data-slot="panel-figure"
       data-panel-figure-placement={placement}
-      className={cn('panel-figure', className)}
+      data-panel="figure"
+      className={className}
       {...props}
     />
   );
@@ -204,7 +207,8 @@ function PanelFigureAction({ className, ...props }: React.ComponentProps<'div'>)
   return (
     <div
       data-slot="panel-figure-action"
-      className={cn('panel-figure-action', className)}
+      data-panel="figure-action"
+      className={className}
       {...props}
     />
   );
@@ -237,7 +241,8 @@ function PanelFooter({ bordered = true, filled = true, className, ...props }: Pa
       radiusBottom={isBand ? size : undefined}
       bordered={bordered ? 'top' : undefined}
       {...(filled ? FILLED_PAINT : {})}
-      className={cn('panel-footer', className)}
+      data-panel="footer"
+      className={className}
       gap="sm"
       {...props}
     />

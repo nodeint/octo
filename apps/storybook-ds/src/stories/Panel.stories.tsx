@@ -461,7 +461,7 @@ export const RenderSwap: Story = {
 };
 
 export const CustomClassName: Story = {
-  parameters: { docs: { description: { story: 'A caller `className` is merged after the `panel` class, not in place of it.' } } },
+  parameters: { docs: { description: { story: 'A caller `className` is merged with the component attributes, not in place of them.' } } },
   render: (args) => (
     <Panel {...args} className="custom-class" style={{ outline: '2px dashed var(--primary-strong-bg)' }}>
       <PanelBody>Merged with a custom class and an outline style.</PanelBody>

@@ -1,5 +1,5 @@
 /*
- * Contract: .scrollable[data-orientation], one .scroll-fade viewport inside it, two .scrollable-button.
+ * Contract: .scrollable[data-orientation], one [data-scroll='fade'] viewport inside it, two .scrollable-button.
  * Placement, fade, and the hidden state of the arrows come from recipes/scroll.css; this file sizes the frame and
  * the viewport inside it, and paints the arrow. A consumer sets its tokens on the frame:
  *   --scroll-button-size   length of a faded end and of an arrow along the axis
@@ -13,7 +13,7 @@
   max-width: 100%;
 
   /* The viewport takes the room the frame leaves it, and may shrink below its content, which is what overflows. */
-  & > .scroll-fade {
+  & > [data-scroll='fade'] {
     flex: 1 1 auto;
     min-width: 0;
     min-height: 0;

@@ -80,7 +80,8 @@ function AccordionPanel({ className, children, ...props }: AccordionPanelProps):
   return (
     <AccordionPrimitive.Panel
       data-slot="accordion-content"
-      className={cn('disclosure-panel accordion-content', className)}
+      data-disclosure="panel"
+      className={cn('accordion-content', className)}
       {...props}
     >
       <Box pt="xs">
@@ -127,7 +128,8 @@ function AccordionIcon({ name = 'chevron-down', className, ...props }: Accordion
       name={name}
       aria-hidden
       data-slot="accordion-icon"
-      className={cn('disclosure-icon accordion-icon', className)}
+      data-disclosure="icon"
+      className={cn('accordion-icon', className)}
       {...props}
     />
   );

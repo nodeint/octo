@@ -59,7 +59,9 @@ function DrawerOverlay({ className, ...props }: DrawerPrimitive.Backdrop.Props):
   return (
     <DrawerPrimitive.Backdrop
       data-slot="drawer-overlay"
-      className={cn('modal-overlay modal-side-overlay', className)}
+      data-modal="overlay"
+      data-modal-placement="side"
+      className={className}
       {...props}
     />
   );
@@ -73,7 +75,9 @@ function DrawerViewport({ className, ...props }: DrawerPrimitive.Viewport.Props)
     <DrawerPrimitive.Viewport
       data-slot="drawer-viewport"
       data-side={side}
-      className={cn('modal-side-viewport', className)}
+      data-modal="viewport"
+      data-modal-placement="side"
+      className={className}
       {...props}
     />
   );
@@ -87,7 +91,9 @@ function DrawerContentPopup({ className, ...props }: DrawerPrimitive.Popup.Props
     <DrawerPrimitive.Popup
       data-slot="drawer-content-popup"
       data-side={side}
-      className={cn('modal-side drawer-popup', className)}
+      data-modal="popup"
+      data-modal-placement="side"
+      className={cn('drawer-popup', className)}
       {...props}
     />
   );
@@ -122,7 +128,9 @@ function DrawerContent({
       data-slot="drawer-content"
       data-side={side}
       render={<Panel tone="base" emphasis="surface-elevate" shadow="overlay" />}
-      className={cn('modal-content modal-side-content drawer-content', className)}
+      data-modal="content"
+      data-modal-placement="side"
+      className={cn('drawer-content', className)}
       {...props}
     />
   );

@@ -108,11 +108,11 @@
     --group-field-bg-active: var(--field-bg);
 
     /* Hover and focus fill, as a bare Input has them. The focus border and halo come from the group recipe's ring tokens. Focus comes last and wins. */
-    &:hover:not([data-disabled], :has(> .field-control:disabled)) {
+    &:hover:not([data-disabled], :has(> [data-field-control='root']:disabled)) {
       background-color: var(--field-bg-hover);
     }
 
-    &:has(> .field-control:focus):not([data-disabled], :has(> .field-control:disabled)) {
+    &:has(> [data-field-control='root']:focus):not([data-disabled], :has(> [data-field-control='root']:disabled)) {
       background-color: var(--field-bg-focus);
     }
   }
@@ -132,7 +132,7 @@
   }
 
   &[data-disabled],
-  &:has(> .field-control:disabled) {
+  &:has(> [data-field-control='root']:disabled) {
     border-color: var(--input-group-border-disabled);
     background-color: var(--input-group-bg-disabled);
     color: var(--variant-fg-muted);

@@ -14,7 +14,8 @@ function Textarea({ className, width, ...props }: TextareaProps): React.JSX.Elem
       data-slot="textarea"
       data-field-size="md"
       data-field-width={width}
-      className={cn('field-control', 'textarea', className)}
+      data-field-control="root"
+      className={cn('textarea', className)}
       {...props}
     />
   );

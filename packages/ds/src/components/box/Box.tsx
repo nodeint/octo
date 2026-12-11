@@ -3,7 +3,6 @@ import { useRender } from '@base-ui/react/use-render';
 
 import { toBoxState } from '../../lib/box-state';
 import { paintName, resolveSurfacePaint, type SurfacePaint } from '../../lib/paint';
-import { cn } from '../../lib/utils';
 import type {
   BoxBleed,
   BoxBordered,
@@ -112,7 +111,7 @@ function BoxRoot({
   const { paint, edge } = resolveBoxPaint({ variant, tone, emphasis }, bordered);
   return useRender({
     defaultTagName: 'div',
-    props: mergeProps<'div'>({ className: cn('box', className) } as React.ComponentProps<'div'>, props),
+    props: mergeProps<'div'>({ 'data-box': 'root', className } as React.ComponentProps<'div'>, props),
     state: toBoxState({
       paint,
       edge,

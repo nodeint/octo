@@ -20,3 +20,24 @@ the role's steps.
   Judge them by Lc.
 - Radix ships no contrast color, so `--<role>-contrast` is declared per hue in `appearance/primary.css` and
   `variants/tone.css`.
+
+## Styling hooks
+
+Component CSS selects a part of a component by a `data-<component>` attribute, never by a class or `data-slot`.
+
+- A component sets `data-<component>="<part>"` on each element it renders, with `root` for the outermost one:
+  `data-list="root"`, `data-list="item"`. `<component>` is the component's kebab-case name.
+- A selector names the part with its value: `[data-list='item']`, never the bare `[data-list]`.
+- A component that renders another component's part carries both attributes, for example
+  `data-list="item" data-dropdown-menu="item"`. Each stylesheet selects its own attribute, so merged props
+  (`render`, spread props) cannot replace the hook another stylesheet needs. `data-slot` held one value, so they could.
+- A migrated selector keeps the specificity of the class it replaces: a modifier attribute that was a second class
+  goes in `:where()`, as in `[data-modal='content']:where([data-modal-placement='centered'])`.
+- State and variants stay in their own attributes (`data-disabled`, `data-highlighted`, `data-orientation`).
+- Three things stay classes: the override classes in `utilities.css`, the `.dark` theme switch, and the `className`
+  prop, which a consumer uses for its own layout. A component does not select its own `className`.
+
+`pnpm lint:css` enforces this with `octo/data-hook-selector` in component, recipe and `base.css` files.
+The files in `scripts/lint/stylelint/data-hook-baseline.mjs` have not migrated yet, among them every file in
+`styles/recipes/`, which still opt in by class.
+Remove a file from the baseline in the change that migrates it; do not add one.

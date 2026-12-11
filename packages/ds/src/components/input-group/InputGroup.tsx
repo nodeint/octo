@@ -52,7 +52,8 @@ function InputGroup({
       data-paint={paint.paint}
       data-bordered={paint.bordered ? '' : undefined}
       role="group"
-      className={cn('group input-group', className)}
+      data-group="root"
+      className={cn('input-group', className)}
       {...props}
     />
   );

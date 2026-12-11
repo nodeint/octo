@@ -5,7 +5,6 @@ import { useRender } from '@base-ui/react/use-render';
 import type { ComponentType, ReactNode } from 'react';
 
 import { paintName, type SurfaceTone } from '../../lib/paint';
-import { cn } from '../../lib/utils';
 import type { TextEmphasis } from '../text/Text';
 import { ICON_NAMES, type IconName } from './iconNames';
 import { useIconPack } from './IconProvider';
@@ -73,7 +72,8 @@ function iconPaintProps(
     'data-size': size,
     'data-emphasis': emphasis,
     ...(tone === undefined ? {} : { 'data-paint': paintName({ tone, emphasis: 'ghost' }) }),
-    className: cn('icon', className),
+    'data-icon': 'root',
+    className,
   };
 }
 

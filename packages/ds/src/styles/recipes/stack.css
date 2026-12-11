@@ -1,6 +1,6 @@
 /*
- * Stack: a flex container that spaces its children. A component adds the class and picks a size, an orientation
- * and an alignment.
+ * Stack: a flex container that spaces its children. A component adds `data-stack="root"` and picks a size, an
+ * orientation and an alignment.
  *   data-stack-size       xs · sm · md · lg (md without the attribute) → --stack-gap, --stack-inset, --stack-radius
  *   data-orientation      vertical (default) · horizontal
  *   data-stack-align      start · center · end → the cross axis (stretch when vertical, center when horizontal, without the attribute)
@@ -9,7 +9,7 @@
  * on its own root, and sets --inset to --stack-inset so a bleeding child reaches its edge.
  * A component never declares display, flex-direction or gap on a stack.
  */
-.stack {
+[data-stack='root'] {
   --stack-gap: var(--surface-space-md);
   --stack-inset: var(--surface-space-md);
   --stack-radius: var(--surface-radius-md);

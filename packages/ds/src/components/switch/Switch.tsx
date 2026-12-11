@@ -18,7 +18,8 @@ function Switch({
       {...props}
       data-slot="switch"
       data-size={size}
-      className={cn('switch choice-control', className)}
+      data-choice-control="root"
+      className={cn('switch', className)}
     >
       <SwitchPrimitive.Thumb
         data-slot="switch-thumb"

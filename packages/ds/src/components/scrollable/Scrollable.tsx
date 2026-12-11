@@ -174,7 +174,8 @@ function Scrollable({
       <div
         data-slot="scrollable"
         data-orientation={orientation}
-        className={cn('scroll-frame scrollable', className)}
+        data-scroll="frame"
+        className={cn('scrollable', className)}
         {...props}
       >
         {children}
@@ -195,7 +196,8 @@ function ScrollableViewport({ ref, className, render, ...props }: ScrollableView
     ref: ref ? [ref, setViewport] : setViewport,
     props: mergeProps<'div'>(
       {
-        'className': cn('scroll-fade', className),
+        'className': className,
+        'data-scroll': 'fade',
         'data-slot': 'scrollable-viewport',
         'data-scroll-axis': AXIS[orientation],
         'data-overflow-start': overflow.start || undefined,
@@ -241,7 +243,8 @@ function ScrollableArrow({ edge, className, children, render, ...props }: Scroll
         'data-slot': 'scrollable-button',
         'data-edge': placed,
         'data-hidden': !overflow[edge] || undefined,
-        'className': cn('scroll-button scrollable-button', className),
+        'className': cn('scrollable-button', className),
+        'data-scroll': 'button',
         'onClick': () => scrollBy(placed),
         'children': children ?? <Icon name={EDGE_ICON[placed]} size="sm" />,
       } as React.ComponentProps<'button'>,

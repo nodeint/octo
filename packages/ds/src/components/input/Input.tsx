@@ -4,7 +4,6 @@ import { Input as InputPrimitive } from '@base-ui/react/input';
 import * as React from 'react';
 
 import type { FieldWidth } from '../../lib/field-width';
-import { cn } from '../../lib/utils';
 
 type InputProps = Omit<React.ComponentProps<'input'>, 'width'> & {
   /** `hug` fits the content; a step of the box size scale fixes the width. Omitted, the input fills its parent. */
@@ -28,7 +27,8 @@ function Input({ className, type, width, onChange, ...props }: InputProps): Reac
       data-field-size="md"
       data-field-width={width}
       data-has-value={type === 'file' && hasFiles ? '' : undefined}
-      className={cn('field-control', className)}
+      data-field-control="root"
+      className={className}
       onChange={handleChange}
       {...props}
     />

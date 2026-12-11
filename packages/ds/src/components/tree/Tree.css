@@ -55,7 +55,7 @@
  * An Action is position: relative, so the cover of the row's trigger would stop at the trigger's own box. Static lets
  * the cover take the row (itself relative) as its box, so the icon and the chevron press through to the trigger.
  */
-.tree-row .list-item-trigger.action {
+.tree-row .list-item-trigger[data-action='root'] {
   position: static;
 }
 

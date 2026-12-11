@@ -21,7 +21,7 @@
  *                      to --group-action-* on its root, so it never copies the set.
  * The steps and their raw values live in dimension.css, as in the size sets in Action.css and field-control.css.
  */
-.group {
+[data-group='root'] {
   --group-gap: var(--control-gap-sm);
   --group-px: calc((var(--group-height) - var(--group-item-height))/2);
 
@@ -173,7 +173,7 @@
  * A token is unset when the state does not apply. A `ghost` group draws no focus ring: it has no border or fill, so the surface around it frames the field.
  * Not --group-field-shadow-*: a group sets those to none for the fields inside it.
  */
-.group {
+[data-group='root'] {
   /* The same condition as the field's own ring (field-control.css), so a field inside a group and a bare field ring alike. */
   &:has(> :focus-visible):not([data-group-variant='ghost']) {
     --group-focus-border: var(--state-focus-border);

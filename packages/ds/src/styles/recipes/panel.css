@@ -6,7 +6,7 @@
  *
  * Parts: panel-header (data-panel-header-bordered, data-panel-header-filled), panel-footer (data-panel-footer-bordered,
  * data-panel-footer-filled), panel-body, panel-scroll-area, panel-figure and panel-figure-action (inside panel-figure).
- * Every .panel sets the body type.
+ * Every [data-panel='root'] sets the body type.
  *
  * Opt-in hooks a component may set on its own root:
  *   data-panel-transition      transitions color, background-color, border-color and box-shadow
@@ -17,7 +17,7 @@
  * the block padding of the body and of a part that touches a figure; it is the space step of the same size.
  *   xs  --surface-space-sm    sm  --surface-space-md    md  --surface-space-md    lg  --surface-space-md
  */
-.panel {
+[data-panel='root'] {
   --panel-gap: var(--surface-space-md);
 
   overflow: hidden;
@@ -37,10 +37,10 @@
   }
 }
 
-.panel-figure {
+[data-panel='figure'] {
   position: relative;
 
-  & > .panel-figure-action {
+  & > [data-panel='figure-action'] {
     position: absolute;
     top: var(--inset);
     inset-inline-end: var(--inset);
@@ -56,26 +56,26 @@
  * Without a placement the figure stays where it is in the source; the first child takes the top, the last the bottom.
  */
 [data-panel-figure-bleed] {
-  & > .panel-figure {
+  & > [data-panel='figure'] {
     margin-inline: calc(var(--inset) * -1);
   }
 
-  & > .panel-figure[data-panel-figure-placement='leading'],
-  & > .panel-figure:not([data-panel-figure-placement]):first-child {
+  & > [data-panel='figure'][data-panel-figure-placement='leading'],
+  & > [data-panel='figure']:not([data-panel-figure-placement]):first-child {
     margin-block-start: calc(var(--inset) * -1);
     border-top-left-radius: var(--box-radius);
     border-top-right-radius: var(--box-radius);
   }
 
-  & > .panel-figure:not([data-panel-figure-placement]):last-child,
-  &:not(:has(> .panel-footer)) > .panel-figure[data-panel-figure-placement='trailing'] {
+  & > [data-panel='figure']:not([data-panel-figure-placement]):last-child,
+  &:not(:has(> [data-panel='footer'])) > [data-panel='figure'][data-panel-figure-placement='trailing'] {
     margin-block-end: calc(var(--inset) * -1);
     border-bottom-left-radius: var(--box-radius);
     border-bottom-right-radius: var(--box-radius);
   }
 }
 
-.panel-figure {
+[data-panel='figure'] {
   &[data-panel-figure-placement='leading'] {
     order: -1;
   }
@@ -91,9 +91,9 @@
  * (or an unplaced one after it) sits below it. A header band touching a leading figure stops bleeding to the top,
  * or it would overlap the figure. A plain header directly above a footer pads its end the same way.
  */
-.panel {
-  &:has(> .panel-figure[data-panel-figure-placement='leading']) > .panel-header,
-  & > .panel-figure:not([data-panel-figure-placement]) + .panel-header {
+[data-panel='root'] {
+  &:has(> [data-panel='figure'][data-panel-figure-placement='leading']) > [data-panel='header'],
+  & > [data-panel='figure']:not([data-panel-figure-placement]) + [data-panel='header'] {
     &:not([data-panel-header-bordered], [data-panel-header-filled]) {
       padding-block-start: var(--panel-gap);
     }
@@ -103,24 +103,24 @@
     }
   }
 
-  &:has(> .panel-figure[data-panel-figure-placement='trailing']) > .panel-header:not([data-panel-header-bordered], [data-panel-header-filled]),
-  & > .panel-header:not([data-panel-header-bordered], [data-panel-header-filled]):has(+ .panel-figure:not([data-panel-figure-placement])) {
+  &:has(> [data-panel='figure'][data-panel-figure-placement='trailing']) > [data-panel='header']:not([data-panel-header-bordered], [data-panel-header-filled]),
+  & > [data-panel='header']:not([data-panel-header-bordered], [data-panel-header-filled]):has(+ [data-panel='figure']:not([data-panel-figure-placement])) {
     padding-block-end: var(--panel-gap);
   }
 
   /* A plain header directly above a footer: the footer band bleeds to its rule, so the header pads its own end. */
-  & > .panel-header:not([data-panel-header-bordered], [data-panel-header-filled]):has(+ .panel-footer) {
+  & > [data-panel='header']:not([data-panel-header-bordered], [data-panel-header-filled]):has(+ [data-panel='footer']) {
     padding-block-end: var(--panel-gap);
   }
 
-  &:has(> .panel-figure[data-panel-figure-placement='trailing']) > .panel-footer:not([data-panel-footer-bordered], [data-panel-footer-filled]),
-  & > .panel-figure:not([data-panel-figure-placement]) + .panel-footer:not([data-panel-footer-bordered], [data-panel-footer-filled]) {
+  &:has(> [data-panel='figure'][data-panel-figure-placement='trailing']) > [data-panel='footer']:not([data-panel-footer-bordered], [data-panel-footer-filled]),
+  & > [data-panel='figure']:not([data-panel-figure-placement]) + [data-panel='footer']:not([data-panel-footer-bordered], [data-panel-footer-filled]) {
     padding-block-start: var(--panel-gap);
   }
 }
 
 /* The footer is the floor of the panel: it sits below a trailing figure, whatever its place in the source. */
-.panel-footer {
+[data-panel='footer'] {
   order: 2;
 }
 
@@ -130,11 +130,11 @@
  * The content is padded with the inset again on x and the gap on y.
  */
 /* The body and the scroll content pad the block axis by default, where a gap used to space the parts. */
-.panel-body {
+[data-panel='body'] {
   padding-block: var(--panel-gap);
 }
 
-.panel-scroll-area {
+[data-panel='scroll-area'] {
   width: auto;
 
   & > .scroll-area-viewport > * {
@@ -144,7 +144,7 @@
 }
 
 /* Hover reveal that keeps a pressed child (a set favorite) visible. */
-.panel-figure-action[data-reveal='hover-keep-pressed'] {
+[data-panel='figure-action'][data-reveal='hover-keep-pressed'] {
   & > :not([aria-pressed='true']) {
     pointer-events: none;
     opacity: 0;

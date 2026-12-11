@@ -79,7 +79,7 @@ function Profile({ side, showCloseButton = true, dir }: {
                 <DrawerClose render={<Button variant="outline" />}>Cancel</DrawerClose>
                 <Button>Save changes</Button>
               </DrawerFooter>
-              {showCloseButton ? <Float placement="top-end" inside offset="sm" className="modal-close-button"><DrawerCloseButton /></Float> : null}
+              {showCloseButton ? <Float placement="top-end" inside offset="sm" data-modal="close-button"><DrawerCloseButton /></Float> : null}
             </DrawerContent>
           </DrawerContentPopup>
         </DrawerViewport>
@@ -159,13 +159,13 @@ function NestedProfile({ side }: { side: DrawerSide }): React.JSX.Element {
                           <Button>Update password</Button>
                         </DrawerFooter>
                       </DrawerContent>
-                      <Float placement="top-end" inside offset="sm" className="modal-close-button"><DrawerCloseButton /></Float>
+                      <Float placement="top-end" inside offset="sm" data-modal="close-button"><DrawerCloseButton /></Float>
                     </DrawerContentPopup>
                   </DrawerViewport>
                 </DrawerPortal>
               </Drawer>
             </DrawerContent>
-            <Float placement="top-end" inside offset="sm" className="modal-close-button"><DrawerCloseButton /></Float>
+            <Float placement="top-end" inside offset="sm" data-modal="close-button"><DrawerCloseButton /></Float>
           </DrawerContentPopup>
         </DrawerViewport>
       </DrawerPortal>
@@ -248,7 +248,7 @@ function LongProfile(): React.JSX.Element {
                 <Button>Save changes</Button>
               </DrawerFooter>
             </DrawerContent>
-            <Float placement="top-end" inside offset="sm" className="modal-close-button"><DrawerCloseButton /></Float>
+            <Float placement="top-end" inside offset="sm" data-modal="close-button"><DrawerCloseButton /></Float>
           </DrawerContentPopup>
         </DrawerViewport>
       </DrawerPortal>

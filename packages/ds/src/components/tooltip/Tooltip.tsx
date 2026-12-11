@@ -79,12 +79,13 @@ function TooltipPopup({
         sideOffset={sideOffset}
         arrowPadding={arrowPadding ?? measuredPadding}
         anchor={anchor}
-        className="floating-positioner"
+        data-floating="positioner"
       >
         <TooltipPrimitive.Popup
           ref={measure}
           data-slot="tooltip-popup"
-          className={cn('floating-popup', className)}
+          data-floating="popup"
+          className={className}
           {...props}
         />
       </TooltipPrimitive.Positioner>

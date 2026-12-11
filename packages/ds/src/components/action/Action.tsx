@@ -4,7 +4,6 @@ import { useRender } from '@base-ui/react/use-render';
 import { type ActionPaint, resolveActionPaint, withDefaultVariant } from '../../lib/action';
 import { toBoxState } from '../../lib/box-state';
 import { paintName } from '../../lib/paint';
-import { cn } from '../../lib/utils';
 import type { BoxBordered, BoxPaddingProps, BoxRadius, BoxSize, BoxStyleProps } from '../../types';
 import type { FlexJustify } from '../flex/Flex';
 
@@ -103,7 +102,10 @@ function mergeActionProps(own: ActionOwn, props: React.ComponentProps<'div'>): R
   return {
     ...mergeProps<'div'>(
       {
-        'className': cn('box', 'action', own.interactive && 'action-interactive', own.className),
+        'className': own.className,
+        'data-action': 'root',
+        'data-action-interactive': own.interactive ? '' : undefined,
+        'data-box': 'root',
         'data-slot': own.interactive ? 'action' : 'action-box',
         'data-box-scale': 'action',
       } as React.ComponentProps<'div'>,
@@ -184,7 +186,7 @@ function ActionBoxRoot(props: ActionBoxProps): React.JSX.Element {
 }
 
 /**
- * An `ActionBox` that a person can press. It takes the `action-interactive` recipe, so it has the pointer, the
+ * An `ActionBox` that a person can press. It takes the `data-action-interactive` attribute, so it has the pointer, the
  * touch target and the hover, pressed, focus and disabled paint of a button.
  *
  * Accessibility contract: a `div` is neither focusable nor announced as pressable. The caller gives it
@@ -221,7 +223,8 @@ function ActionAddon({ align, className, render, ...props }: ActionAddonProps): 
     defaultTagName: 'div',
     props: mergeProps<'div'>(
       {
-        'className': cn('action-addon', className),
+        className,
+        'data-action': 'addon',
         'data-slot': 'action-addon',
         'data-align': align,
       } as React.ComponentProps<'div'>,

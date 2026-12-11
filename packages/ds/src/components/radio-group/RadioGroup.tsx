@@ -22,7 +22,8 @@ function RadioGroupItem({
   return (
     <RadioPrimitive.Root
       data-slot="radio-group-item"
-      className={cn('radio-group-item choice-control', className)}
+      data-choice-control="root"
+      className={cn('radio-group-item', className)}
       {...props}
     >
       <RadioPrimitive.Indicator

@@ -1,6 +1,6 @@
 /*
  * The disclosure skin shared by collapsible and accordion: a trigger that opens a panel of content.
- * Classes: .disclosure-icon (the glyph in a trigger) and .disclosure-panel (the panel that animates its height).
+ * Parts: [data-disclosure='icon'] (the glyph in a trigger) and [data-disclosure='panel'] (the panel that animates its height).
  * The trigger is a plain control; it adds `data-panel-open` while its panel is open, and the icon turns with it.
  * A component sets the input tokens on its own panel or icon:
  *   --disclosure-panel-height     the measured height the primitive publishes (the panel is not animated without it)
@@ -8,7 +8,7 @@
  * The panel animates height down to 0 on the data-starting-style and data-ending-style states, so block padding or a
  * border on the panel would keep it open: put block spacing on an element inside it.
  */
-.disclosure-icon {
+[data-disclosure='icon'] {
   transition-property: transform, rotate;
   transition-duration: var(--motion-duration-fast);
   transition-timing-function: var(--ease-standard);
@@ -24,7 +24,7 @@
   }
 }
 
-.disclosure-panel {
+[data-disclosure='panel'] {
   overflow: hidden;
   height: var(--disclosure-panel-height);
   opacity: 1;

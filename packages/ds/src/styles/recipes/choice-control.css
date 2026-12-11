@@ -15,7 +15,7 @@
  * A component sets the input tokens on its own root and never writes a color property, so the states win:
  * --choice-control-surface (rest fill) and --choice-control-border (rest border).
  */
-.choice-control {
+[data-choice-control='root'] {
   position: relative;
   flex-shrink: 0;
   border-width: var(--field-border-width);

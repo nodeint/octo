@@ -44,7 +44,7 @@
  * Items: no border, no corner and no ring of their own. An input-group would otherwise draw the ring tokens that its
  * parent strip sets while a sibling holds focus, so the shadow and outline are set here, not inherited.
  */
-:is(.toolbar, .toolbar-group) > :is(.action, .field-control, .input-group) {
+:is(.toolbar, .toolbar-group) > :is([data-action='root'], [data-field-control='root'], .input-group) {
   border-width: 0;
   border-radius: 0;
   box-shadow: none;
@@ -52,14 +52,14 @@
 }
 
 /* The two ends of the strip take its corner, whether or not a group holds them. */
-.toolbar > :is(.action, .field-control, .input-group):first-child,
-.toolbar > .toolbar-group:first-child > :is(.action, .field-control, .input-group):first-child {
+.toolbar > :is([data-action='root'], [data-field-control='root'], .input-group):first-child,
+.toolbar > .toolbar-group:first-child > :is([data-action='root'], [data-field-control='root'], .input-group):first-child {
   border-start-start-radius: var(--group-radius);
   border-end-start-radius: var(--group-radius);
 }
 
-.toolbar > :is(.action, .field-control, .input-group):last-child,
-.toolbar > .toolbar-group:last-child > :is(.action, .field-control, .input-group):last-child {
+.toolbar > :is([data-action='root'], [data-field-control='root'], .input-group):last-child,
+.toolbar > .toolbar-group:last-child > :is([data-action='root'], [data-field-control='root'], .input-group):last-child {
   border-start-end-radius: var(--group-radius);
   border-end-end-radius: var(--group-radius);
 }
@@ -73,7 +73,7 @@
  * Focus and invalid: the control ring. With no border to recolor, the edge is an inset line of the border width, and
  * the halo is the shared ring shadow outside. The item is raised so the ring covers the strip's border.
  */
-:is(.toolbar, .toolbar-group) > :is(.action, .field-control):focus-visible,
+:is(.toolbar, .toolbar-group) > :is([data-action='root'], [data-field-control='root']):focus-visible,
 :is(.toolbar, .toolbar-group) > .input-group:has(:focus-visible) {
   position: relative;
   z-index: var(--z-raised);
@@ -82,7 +82,7 @@
 }
 
 /* After focus on purpose: invalid paint wins while focused, so there is one ring. */
-:is(.toolbar, .toolbar-group) > :is(.action, .field-control)[aria-invalid='true'],
+:is(.toolbar, .toolbar-group) > :is([data-action='root'], [data-field-control='root'])[aria-invalid='true'],
 :is(.toolbar, .toolbar-group) > .input-group:has([aria-invalid='true']) {
   position: relative;
   z-index: var(--z-raised);
