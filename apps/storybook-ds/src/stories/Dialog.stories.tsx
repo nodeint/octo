@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '@workspace/ds/button';
 import { Dialog, DialogBody, DialogClose, DialogCloseButton, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogHeaderContent, DialogHeaderMedia, DialogTitle, DialogTrigger } from '@workspace/ds/dialog';
-import { Field, FieldGroup, FieldLabel } from '@workspace/ds/field';
+import { Field } from '@workspace/ds/field';
 import { Float } from '@workspace/ds/float';
 import { Input } from '@workspace/ds/input';
 import { Stack } from '@workspace/ds/stack';
@@ -71,16 +71,16 @@ function Profile({ size, showCloseButton = true, scroll }: {
           </DialogHeaderContent>
         </DialogHeader>
         <DialogBody>
-          <FieldGroup>
-            <Field>
-              <FieldLabel htmlFor="profile-name">Name</FieldLabel>
+          <Field.Group>
+            <Field.Root>
+              <Field.Label htmlFor="profile-name">Name</Field.Label>
               <Input id="profile-name" defaultValue="Pedro Duarte" />
-            </Field>
-            <Field>
-              <FieldLabel htmlFor="profile-username">Username</FieldLabel>
+            </Field.Root>
+            <Field.Root>
+              <Field.Label htmlFor="profile-username">Username</Field.Label>
               <Input id="profile-username" defaultValue="@peduarte" />
-            </Field>
-          </FieldGroup>
+            </Field.Root>
+          </Field.Group>
         </DialogBody>
         <DialogFooter>
           <DialogClose>Cancel</DialogClose>

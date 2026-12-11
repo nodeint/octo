@@ -1,16 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { MenuItemVariant } from '@workspace/ds';
 import { Button } from '@workspace/ds/button';
-import {
-  List,
-  ListItem,
-  ListItemAddon,
-  ListItemButton,
-  ListItemContent,
-  ListItemDescription,
-  ListItemTitle,
-  ListItemTrigger,
-} from '@workspace/ds/list';
+import { List } from '@workspace/ds/list';
 import { expect, fn, userEvent, waitFor } from 'storybook/test';
 
 import { ArrowIcon, StarIcon } from '../support/icons';
@@ -21,7 +12,7 @@ const VARIANTS = ['ghost', 'destructive'] as const satisfies readonly MenuItemVa
 
 const meta = {
   title: 'Components/List',
-  component: ListItemButton,
+  component: List.ItemButton,
   tags: ['autodocs'],
   args: { variant: 'ghost' },
   argTypes: {
@@ -43,12 +34,12 @@ const meta = {
       description: {
         component:
           'A pressable row: an optional leading icon, a title with an optional description, and an optional trailing icon. '
-          + 'Use it for a short list of commands or links outside a menu; inside a menu, put `ListItemContent` in a '
+          + 'Use it for a short list of commands or links outside a menu; inside a menu, put `List.ItemContent` in a '
           + '`DropdownMenuItem`. Use `Item` for a row that is a surface with media and actions.',
       },
     },
   },
-} satisfies Meta<typeof ListItemButton>;
+} satisfies Meta<typeof List.ItemButton>;
 
 export default meta;
 
@@ -59,14 +50,14 @@ export const Demo: Story = {
     docs: { description: { story: 'A row with an icon on each side. Use the controls to change its paint or disable it.' } },
   },
   render: (args) => (
-    <ListItemButton {...args}>
+    <List.ItemButton {...args}>
       <StarIcon />
-      <ListItemContent>
-        <ListItemTitle>Starred</ListItemTitle>
-        <ListItemDescription>Pages you pinned to the top</ListItemDescription>
-      </ListItemContent>
+      <List.ItemContent>
+        <List.ItemTitle>Starred</List.ItemTitle>
+        <List.ItemDescription>Pages you pinned to the top</List.ItemDescription>
+      </List.ItemContent>
       <ArrowIcon />
-    </ListItemButton>
+    </List.ItemButton>
   ),
 };
 
@@ -75,10 +66,10 @@ export const Variants: Story = {
   render: () => (
     <Matrix rows={VARIANTS} columns={['row']}>
       {(variant) => (
-        <ListItemButton variant={variant}>
+        <List.ItemButton variant={variant}>
           <StarIcon />
-          <ListItemContent><ListItemTitle>{variant}</ListItemTitle></ListItemContent>
-        </ListItemButton>
+          <List.ItemContent><List.ItemTitle>{variant}</List.ItemTitle></List.ItemContent>
+        </List.ItemButton>
       )}
     </Matrix>
   ),
@@ -89,41 +80,41 @@ export const Slots: Story = {
     docs: { description: { story: 'Each slot filled and empty: the text alone, with a description, and an icon on either side.' } },
   },
   render: () => (
-    <List>
+    <List.Root>
       <Captioned caption="title">
-        <ListItemButton><ListItemContent><ListItemTitle>Rename</ListItemTitle></ListItemContent></ListItemButton>
+        <List.ItemButton><List.ItemContent><List.ItemTitle>Rename</List.ItemTitle></List.ItemContent></List.ItemButton>
       </Captioned>
       <Captioned caption="title and description">
-        <ListItemButton>
-          <ListItemContent>
-            <ListItemTitle>Rename</ListItemTitle>
-            <ListItemDescription>Change the name everyone sees</ListItemDescription>
-          </ListItemContent>
-        </ListItemButton>
+        <List.ItemButton>
+          <List.ItemContent>
+            <List.ItemTitle>Rename</List.ItemTitle>
+            <List.ItemDescription>Change the name everyone sees</List.ItemDescription>
+          </List.ItemContent>
+        </List.ItemButton>
       </Captioned>
       <Captioned caption="leading icon">
-        <ListItemButton>
+        <List.ItemButton>
           <StarIcon />
-          <ListItemContent><ListItemTitle>Rename</ListItemTitle></ListItemContent>
-        </ListItemButton>
+          <List.ItemContent><List.ItemTitle>Rename</List.ItemTitle></List.ItemContent>
+        </List.ItemButton>
       </Captioned>
       <Captioned caption="trailing icon">
-        <ListItemButton>
-          <ListItemContent><ListItemTitle>Rename</ListItemTitle></ListItemContent>
+        <List.ItemButton>
+          <List.ItemContent><List.ItemTitle>Rename</List.ItemTitle></List.ItemContent>
           <ArrowIcon />
-        </ListItemButton>
+        </List.ItemButton>
       </Captioned>
       <Captioned caption="both icons with a description">
-        <ListItemButton>
+        <List.ItemButton>
           <StarIcon />
-          <ListItemContent>
-            <ListItemTitle>Rename</ListItemTitle>
-            <ListItemDescription>Change the name everyone sees</ListItemDescription>
-          </ListItemContent>
+          <List.ItemContent>
+            <List.ItemTitle>Rename</List.ItemTitle>
+            <List.ItemDescription>Change the name everyone sees</List.ItemDescription>
+          </List.ItemContent>
           <ArrowIcon />
-        </ListItemButton>
+        </List.ItemButton>
       </Captioned>
-    </List>
+    </List.Root>
   ),
 };
 
@@ -132,20 +123,20 @@ export const Disabled: Story = {
     docs: { description: { story: 'A disabled row, by native `disabled` and by `aria-disabled`, which only paints the state.' } },
   },
   render: () => (
-    <List>
+    <List.Root>
       <Captioned caption="disabled">
-        <ListItemButton disabled>
+        <List.ItemButton disabled>
           <StarIcon />
-          <ListItemContent><ListItemTitle>Starred</ListItemTitle></ListItemContent>
-        </ListItemButton>
+          <List.ItemContent><List.ItemTitle>Starred</List.ItemTitle></List.ItemContent>
+        </List.ItemButton>
       </Captioned>
       <Captioned caption="aria-disabled">
-        <ListItemButton aria-disabled="true">
+        <List.ItemButton aria-disabled="true">
           <StarIcon />
-          <ListItemContent><ListItemTitle>Starred</ListItemTitle></ListItemContent>
-        </ListItemButton>
+          <List.ItemContent><List.ItemTitle>Starred</List.ItemTitle></List.ItemContent>
+        </List.ItemButton>
       </Captioned>
-    </List>
+    </List.Root>
   ),
 };
 
@@ -155,21 +146,21 @@ export const Focus: Story = {
     await userEvent.tab();
   },
   render: () => (
-    <ListItemButton>
+    <List.ItemButton>
       <StarIcon />
-      <ListItemContent><ListItemTitle>Starred</ListItemTitle></ListItemContent>
-    </ListItemButton>
+      <List.ItemContent><List.ItemTitle>Starred</List.ItemTitle></List.ItemContent>
+    </List.ItemButton>
   ),
 };
 
 export const AsLink: Story = {
   parameters: { docs: { description: { story: 'With `render`, the row is a link and keeps the same look.' } } },
   render: () => (
-    <ListItemButton render={<a href="#docs" />}>
+    <List.ItemButton render={<a href="#docs" />}>
       <StarIcon />
-      <ListItemContent><ListItemTitle>Documentation</ListItemTitle></ListItemContent>
+      <List.ItemContent><List.ItemTitle>Documentation</List.ItemTitle></List.ItemContent>
       <ArrowIcon />
-    </ListItemButton>
+    </List.ItemButton>
   ),
 };
 
@@ -178,16 +169,16 @@ export const LongContent: Story = {
     docs: { description: { story: 'A long title truncates and a long description clamps to one line; icons keep their size.' } },
   },
   render: () => (
-    <ListItemButton>
+    <List.ItemButton>
       <StarIcon />
-      <ListItemContent>
-        <ListItemTitle>A title that is much longer than the row can show on a single line</ListItemTitle>
-        <ListItemDescription>
+      <List.ItemContent>
+        <List.ItemTitle>A title that is much longer than the row can show on a single line</List.ItemTitle>
+        <List.ItemDescription>
           A description that runs on and on, well past the end of the row, so that it has to be clamped
-        </ListItemDescription>
-      </ListItemContent>
+        </List.ItemDescription>
+      </List.ItemContent>
       <ArrowIcon />
-    </ListItemButton>
+    </List.ItemButton>
   ),
 };
 
@@ -201,12 +192,14 @@ export const ClickRunsHandler: Story = {
     await expect(canvas.getByRole('button', { name: 'Locked' })).toBeDisabled();
   },
   render: (args) => (
-    <List>
-      <ListItemButton {...args}><ListItemContent><ListItemTitle>Open</ListItemTitle></ListItemContent></ListItemButton>
-      <ListItemButton disabled onClick={args.onClick}>
-        <ListItemContent><ListItemTitle>Locked</ListItemTitle></ListItemContent>
-      </ListItemButton>
-    </List>
+    <List.Root>
+      <List.ItemButton {...args}>
+        <List.ItemContent><List.ItemTitle>Open</List.ItemTitle></List.ItemContent>
+      </List.ItemButton>
+      <List.ItemButton disabled onClick={args.onClick}>
+        <List.ItemContent><List.ItemTitle>Locked</List.ItemTitle></List.ItemContent>
+      </List.ItemButton>
+    </List.Root>
   ),
 };
 
@@ -222,10 +215,10 @@ export const HoverPaintsRow: Story = {
     await waitFor(() => expect(getComputedStyle(row).backgroundColor).not.toBe(rest));
   },
   render: () => (
-    <ListItemButton>
+    <List.ItemButton>
       <StarIcon />
-      <ListItemContent><ListItemTitle>Starred</ListItemTitle></ListItemContent>
-    </ListItemButton>
+      <List.ItemContent><List.ItemTitle>Starred</List.ItemTitle></List.ItemContent>
+    </List.ItemButton>
   ),
 };
 
@@ -233,34 +226,34 @@ export const WithTrigger: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'A `ListItem` with a `ListItemTrigger` in its title: the trigger covers the row, and the trailing '
+        story: 'A `List.Item` with a `List.ItemTrigger` in its title: the trigger covers the row, and the trailing '
           + 'button acts on its own.',
       },
     },
   },
   render: () => (
-    <ListItem>
-      <ListItemAddon><StarIcon /></ListItemAddon>
-      <ListItemContent>
-        <ListItemTitle><ListItemTrigger>Starred</ListItemTrigger></ListItemTitle>
-        <ListItemDescription>Pages you pinned to the top</ListItemDescription>
-      </ListItemContent>
-      <ListItemAddon>
+    <List.Item>
+      <List.ItemAddon><StarIcon /></List.ItemAddon>
+      <List.ItemContent>
+        <List.ItemTitle><List.ItemTrigger>Starred</List.ItemTrigger></List.ItemTitle>
+        <List.ItemDescription>Pages you pinned to the top</List.ItemDescription>
+      </List.ItemContent>
+      <List.ItemAddon>
         <Button shape="icon" variant="ghost" aria-label="More"><ArrowIcon /></Button>
-      </ListItemAddon>
-    </ListItem>
+      </List.ItemAddon>
+    </List.Item>
   ),
 };
 
 export const Addons: Story = {
   parameters: {
-    docs: { description: { story: 'A `ListItemAddon` leads the row at `start` and trails it at `end`.' } },
+    docs: { description: { story: 'A `List.ItemAddon` leads the row at `start` and trails it at `end`.' } },
   },
   render: () => (
-    <ListItemButton>
-      <ListItemAddon><StarIcon /></ListItemAddon>
-      <ListItemContent><ListItemTitle>Starred</ListItemTitle></ListItemContent>
-      <ListItemAddon><ArrowIcon /></ListItemAddon>
-    </ListItemButton>
+    <List.ItemButton>
+      <List.ItemAddon><StarIcon /></List.ItemAddon>
+      <List.ItemContent><List.ItemTitle>Starred</List.ItemTitle></List.ItemContent>
+      <List.ItemAddon><ArrowIcon /></List.ItemAddon>
+    </List.ItemButton>
   ),
 };

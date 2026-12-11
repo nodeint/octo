@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { FieldWidth } from '@workspace/ds';
-import { Field, FieldDescription, FieldError, FieldGroup, FieldHeader, FieldLabel } from '@workspace/ds/field';
+import { Field } from '@workspace/ds/field';
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectPopup, SelectSeparator, SelectTrigger, SelectValue } from '@workspace/ds/select';
 import * as React from 'react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
@@ -165,7 +165,7 @@ export const Sizes: Story = {
 export const Widths: Story = {
   parameters: { docs: { description: { story: '`hug` fits the label, a step fixes the width, `full` fills the parent.' } } },
   render: () => (
-    <FieldGroup>
+    <Field.Group>
       {WIDTHS.map((width) => (
         <Captioned key={width} caption={width}>
           <Select items={FRUITS} defaultValue="banana">
@@ -182,7 +182,7 @@ export const Widths: Story = {
           </Select>
         </Captioned>
       ))}
-    </FieldGroup>
+    </Field.Group>
   ),
 };
 
@@ -207,8 +207,8 @@ export const Disabled: Story = {
 export const Invalid: Story = {
   parameters: { docs: { description: { story: 'An invalid trigger paints the destructive border and shows the error.' } } },
   render: (args) => (
-    <Field data-invalid>
-      <FieldLabel htmlFor="select-invalid">Fruit</FieldLabel>
+    <Field.Root data-invalid>
+      <Field.Label htmlFor="select-invalid">Fruit</Field.Label>
       <Select items={FRUITS}>
         <SelectTrigger {...args} id="select-invalid" aria-invalid>
           <SelectValue placeholder="Select a fruit" />
@@ -221,8 +221,8 @@ export const Invalid: Story = {
           </SelectGroup>
         </SelectContent></SelectPopup>
       </Select>
-      <FieldError>Please select a fruit.</FieldError>
-    </Field>
+      <Field.Error>Please select a fruit.</Field.Error>
+    </Field.Root>
   ),
 };
 
@@ -288,19 +288,19 @@ export const AlignItem: Story = {
     const [alignItemWithTrigger, setAlignItemWithTrigger] = React.useState(false);
 
     return (
-      <FieldGroup>
-        <Field orientation="horizontal">
-          <FieldHeader>
-            <FieldLabel htmlFor="select-align-item">Align Item</FieldLabel>
-            <FieldDescription>Toggle to align the item with the trigger.</FieldDescription>
-          </FieldHeader>
+      <Field.Group>
+        <Field.Root orientation="horizontal">
+          <Field.Header>
+            <Field.Label htmlFor="select-align-item">Align Item</Field.Label>
+            <Field.Description>Toggle to align the item with the trigger.</Field.Description>
+          </Field.Header>
           <SwitchControl
             id="select-align-item"
             checked={alignItemWithTrigger}
             onCheckedChange={setAlignItemWithTrigger}
           />
-        </Field>
-        <Field>
+        </Field.Root>
+        <Field.Root>
           <Select items={FRUITS} defaultValue="banana">
             <SelectTrigger {...args}>
               <SelectValue />
@@ -313,8 +313,8 @@ export const AlignItem: Story = {
               </SelectGroup>
             </SelectContent></SelectPopup>
           </Select>
-        </Field>
-      </FieldGroup>
+        </Field.Root>
+      </Field.Group>
     );
   },
 };

@@ -1,17 +1,20 @@
 import type { MenuItemVariant } from '../../lib/menu-item';
 import { Action } from '../action';
-import { Icon } from '../icon';
+import { Icon as IconBase } from '../icon';
 import { Stack } from '../stack';
 import { Text } from '../text';
 
-type ListProps = Stack.Props;
+type ItemVariant = MenuItemVariant;
 
-/** A column of `ListItem` or `ListItemButton` rows. It sets no `role`, so a button in it stays a plain button. */
-function List(props: ListProps): React.JSX.Element {
+/** A column of `List.Item` or `List.ItemButton` rows. It sets no `role`, so a button in it stays a plain button. */
+function Root(props: Root.Props): React.JSX.Element {
   return <Stack data-list="root" {...props} />;
 }
 
-type ListPopupContentProps = Stack.Props;
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `List.Root.Props`
+namespace Root {
+  export type Props = Stack.Props;
+}
 
 /**
  * The surface of a popup of rows: an elevated base column. It grows with its rows and scrolls only when the popup
@@ -19,7 +22,7 @@ type ListPopupContentProps = Stack.Props;
  * Put it inside the popup of a menu, select or combobox, around the `List` parts.
  * `width="anchor"` makes it as wide as the trigger.
  */
-function ListPopupContent({ width = 'sm', ...props }: ListPopupContentProps): React.JSX.Element {
+function PopupContent({ width = 'sm', ...props }: PopupContent.Props): React.JSX.Element {
   return (
     <Stack
       data-list="popup-content"
@@ -38,46 +41,63 @@ function ListPopupContent({ width = 'sm', ...props }: ListPopupContentProps): Re
   );
 }
 
-type ListGroupProps = Stack.Props;
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `List.PopupContent.Props`
+namespace PopupContent {
+  export type Props = Stack.Props;
+}
 
-/** A set of rows. Put a `ListGroupHeader` first and name the group with `aria-labelledby` pointing at its `id`. */
-function ListGroup(props: ListGroupProps): React.JSX.Element {
+/** A set of rows. Put a `List.GroupHeader` first and name the group with `aria-labelledby` pointing at its `id`. */
+function Group(props: Group.Props): React.JSX.Element {
   return <Stack role="group" gap="xs" data-list="group" {...props} />;
 }
 
-/** The row above a group's rows. Put a `ListGroupLabel` in it, and an optional trailing button beside it. */
-function ListGroupHeader(props: Action.Box.Props): React.JSX.Element {
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `List.Group.Props`
+namespace Group {
+  export type Props = Stack.Props;
+}
+
+/** The row above a group's rows. Put a `List.GroupLabel` in it, and an optional trailing button beside it. */
+function GroupHeader(props: GroupHeader.Props): React.JSX.Element {
   return <Action.Box justify="space-between" size="md" height="auto" pt="sm" data-list="group-header" {...props} />;
 }
 
-/** A trailing slot of a `ListGroupHeader` for a button or an icon: an `Action.Addon`, so the header pads its side. */
-function ListGroupHeaderActions(props: Action.Addon.Props): React.JSX.Element {
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `List.GroupHeader.Props`
+namespace GroupHeader {
+  export type Props = Action.Box.Props;
+}
+
+/** A trailing slot of a `List.GroupHeader` for a button or an icon: an `Action.Addon`, so the header pads its side. */
+function GroupHeaderActions(props: GroupHeaderActions.Props): React.JSX.Element {
   return <Action.Addon data-list="group-header-actions" {...props} />;
 }
 
-/** The title of a `ListGroup`. Give it an `id` and point the group's `aria-labelledby` at it. */
-function ListGroupLabel(props: Text.Props): React.JSX.Element {
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `List.GroupHeaderActions.Props`
+namespace GroupHeaderActions {
+  export type Props = Action.Addon.Props;
+}
+
+/** The title of a `List.Group`. Give it an `id` and point the group's `aria-labelledby` at it. */
+function GroupLabel(props: GroupLabel.Props): React.JSX.Element {
   return <Text variant="label-sm" emphasis="subtle" data-list="group-label" {...props} />;
 }
 
-type ListItemVariant = MenuItemVariant;
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `List.GroupLabel.Props`
+namespace GroupLabel {
+  export type Props = Text.Props;
+}
 
-type ListItemOwnProps = {
+type ItemOwnProps = {
   /** `ghost` is a plain row; `destructive` marks one that removes something. Default `ghost`. */
-  variant?: ListItemVariant;
+  variant?: ItemVariant;
   /** Marks the row for the page the user is on: it sets `aria-current="page"` and the selected paint. */
   active?: boolean;
   /** The preset of height, inset, gap and radius of the row. Default `md`. */
   size?: Action.Size;
 };
 
-type ListItemProps = Omit<Action.Root.Props<'div'>, 'variant' | 'tone' | 'emphasis' | 'size' | 'shape'> & ListItemOwnProps;
-
-type ListItemButtonProps = Omit<Action.Root.Props<'button'>, 'variant' | 'tone' | 'emphasis' | 'size' | 'shape'> & ListItemOwnProps;
-
 /** The paint of a row: the selected pair for the current page, else the pair of its variant. */
-function listItemPaint(
-  variant: ListItemVariant,
+function itemPaint(
+  variant: ItemVariant,
   isActive: boolean,
 ): { tone: 'base' | 'destructive', emphasis: 'ghost' | 'solid-subtle' } {
   if (isActive) {
@@ -87,15 +107,15 @@ function listItemPaint(
 }
 
 /**
- * A row of a list: an optional leading icon, a `ListItemContent`, and an optional trailing icon.
- * It is an `Action` rendered as a `div`, so it takes no click handler of its own. Put a `ListItemTrigger` in its
+ * A row of a list: an optional leading `List.ItemAddon`, a `List.ItemContent`, and an optional trailing addon.
+ * It is an `Action` rendered as a `div`, so it takes no click handler of its own. Put a `List.ItemTrigger` in its
  * title to make the whole row act, and place trailing buttons beside the content; they act on their own.
- * For a row that is itself one button or link, use `ListItemButton`.
+ * For a row that is itself one button or link, use `List.ItemButton`.
  */
-function ListItem({ variant = 'ghost', active = false, size = 'md', className, ...props }: ListItemProps): React.JSX.Element {
+function Item({ variant = 'ghost', active = false, size = 'md', className, ...props }: Item.Props): React.JSX.Element {
   return (
     <Action.Root
-      {...listItemPaint(variant, active)}
+      {...itemPaint(variant, active)}
       size={size}
       width="full"
       justify="flex-start"
@@ -107,8 +127,13 @@ function ListItem({ variant = 'ghost', active = false, size = 'md', className, .
   );
 }
 
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `List.Item.Props`
+namespace Item {
+  export type Props = Omit<Action.Root.Props<'div'>, 'variant' | 'tone' | 'emphasis' | 'size' | 'shape'> & ItemOwnProps;
+}
+
 /**
- * A row you can press: a `ListItem` that is one `<button type="button">`. Pass `render` for a link or a router link.
+ * A row you can press: a `List.Item` that is one `<button type="button">`. Pass `render` for a link or a router link.
  * Use it for a short list of commands, such as the rows of a menu.
  *
  * Accessibility contract:
@@ -117,10 +142,10 @@ function ListItem({ variant = 'ghost', active = false, size = 'md', className, .
  * - disable it with native `disabled`. `aria-disabled` only paints the disabled state and blocks the pointer;
  *   it does not stop Enter or Space from running `onClick`.
  */
-function ListItemButton({ variant = 'ghost', active = false, size = 'md', render, className, ...props }: ListItemButtonProps): React.JSX.Element {
+function ItemButton({ variant = 'ghost', active = false, size = 'md', render, className, ...props }: ItemButton.Props): React.JSX.Element {
   return (
     <Action.Root<'button'>
-      {...listItemPaint(variant, active)}
+      {...itemPaint(variant, active)}
       size={size}
       width="full"
       justify="flex-start"
@@ -133,39 +158,48 @@ function ListItemButton({ variant = 'ghost', active = false, size = 'md', render
   );
 }
 
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `List.ItemButton.Props`
+namespace ItemButton {
+  export type Props = Omit<Action.Root.Props<'button'>, 'variant' | 'tone' | 'emphasis' | 'size' | 'shape'> & ItemOwnProps;
+}
+
 /**
  * A leading or trailing element of a row, such as an icon, a badge or a button: an `Action.Addon`, one control step
- * smaller than the row. Its side follows its order: before `ListItemContent` it leads, after it it trails, and
+ * smaller than the row. Its side follows its order: before `List.ItemContent` it leads, after it it trails, and
  * the row pads that side. It never shrinks.
- * It sits at the stacking step of a `ListItemTrigger`'s cover, so an addon after the trigger stays pressable
+ * It sits at the stacking step of a `List.ItemTrigger`'s cover, so an addon after the trigger stays pressable
  * and one before it does not block the row.
  */
-function ListItemAddon(props: Action.Addon.Props): React.JSX.Element {
+function ItemAddon({ render, ...props }: ItemAddon.Props): React.JSX.Element {
   return (
     <Action.Addon
-      render={<span />}
+      render={render ?? <span />}
       data-list="item-addon"
       {...props}
     />
   );
 }
 
-type ListIconProps = Icon.Props;
-
-/** The leading icon of a row: an `Icon` in a `ListItemAddon` at the start. It takes the props of `Icon`. */
-function ListIcon(props: ListIconProps): React.JSX.Element {
-  return (
-    <ListItemAddon align="start">
-      <Icon {...props} />
-    </ListItemAddon>
-  );
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `List.ItemAddon.Props`
+namespace ItemAddon {
+  export type Props = Action.Addon.Props;
 }
 
-/** The text column of a row. It takes the space between the icons and holds a title and a description. */
-function ListItemContent(props: Stack.Props): React.JSX.Element {
+/** The leading glyph of a row. Put it in a `List.ItemAddon` at the start. It takes the props of `Icon`. */
+function Icon(props: Icon.Props): React.ReactNode {
+  return <IconBase data-list="icon" {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `List.Icon.Props`
+namespace Icon {
+  export type Props = IconBase.Props;
+}
+
+/** The text column of a row. It takes the space between the addons and holds a title and a description. */
+function ItemContent({ render, ...props }: ItemContent.Props): React.JSX.Element {
   return (
     <Stack
-      render={<span />}
+      render={render ?? <span />}
       flex="fill"
       gap="0"
       data-list="item-content"
@@ -174,14 +208,17 @@ function ListItemContent(props: Stack.Props): React.JSX.Element {
   );
 }
 
-type ListItemTriggerProps = Omit<Action.Root.Props<'button'>, 'variant' | 'tone' | 'emphasis' | 'size' | 'shape'>;
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `List.ItemContent.Props`
+namespace ItemContent {
+  export type Props = Stack.Props;
+}
 
 /**
- * The primary action of a `ListItem`: a button (or a rendered link) that stretches over the whole row.
- * Put it in `ListItemTitle`. The row takes no click handler, so trailing buttons act on their own
+ * The primary action of a `List.Item`: a button (or a rendered link) that stretches over the whole row.
+ * Put it in `List.ItemTitle`. The row takes no click handler, so trailing buttons act on their own
  * without stopping propagation, and the row is reachable from the keyboard.
  */
-function ListItemTrigger({ render, className, ...props }: ListItemTriggerProps): React.JSX.Element {
+function ItemTrigger({ render, className, ...props }: ItemTrigger.Props): React.JSX.Element {
   return (
     <Action.Root<'button'>
       variant="ghost"
@@ -194,38 +231,45 @@ function ListItemTrigger({ render, className, ...props }: ListItemTriggerProps):
   );
 }
 
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `List.ItemTrigger.Props`
+namespace ItemTrigger {
+  export type Props = Omit<Action.Root.Props<'button'>, 'variant' | 'tone' | 'emphasis' | 'size' | 'shape'>;
+}
+
 /** The row's label. It truncates on one line. */
-function ListItemTitle(props: React.ComponentProps<'span'>): React.JSX.Element {
+function ItemTitle(props: ItemTitle.Props): React.JSX.Element {
   return <Text variant="label" overflow="truncate" data-list="item-title" {...props} />;
 }
 
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `List.ItemTitle.Props`
+namespace ItemTitle {
+  export type Props = React.ComponentProps<'span'>;
+}
+
 /** A quieter line under the title. It clamps to one line. */
-function ListItemDescription(props: React.ComponentProps<'span'>): React.JSX.Element {
+function ItemDescription(props: ItemDescription.Props): React.JSX.Element {
   return <Text variant="description" overflow="clamp-1" data-list="item-description" {...props} />;
 }
 
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `List.ItemDescription.Props`
+namespace ItemDescription {
+  export type Props = React.ComponentProps<'span'>;
+}
+
+export type { ItemVariant };
 export {
-  List,
-  ListGroup,
-  ListGroupHeader,
-  ListGroupHeaderActions,
-  ListGroupLabel,
-  ListIcon,
-  ListItem,
-  ListItemAddon,
-  ListItemButton,
-  ListItemContent,
-  ListItemDescription,
-  ListItemTitle,
-  ListItemTrigger,
-  ListPopupContent,
-};
-export type {
-  ListGroupProps,
-  ListIconProps,
-  ListItemButtonProps,
-  ListItemProps,
-  ListItemTriggerProps,
-  ListPopupContentProps,
-  ListProps,
+  Group,
+  GroupHeader,
+  GroupHeaderActions,
+  GroupLabel,
+  Icon,
+  Item,
+  ItemAddon,
+  ItemButton,
+  ItemContent,
+  ItemDescription,
+  ItemTitle,
+  ItemTrigger,
+  PopupContent,
+  Root,
 };

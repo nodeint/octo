@@ -10,8 +10,8 @@ import { Action } from '../action';
 import { Button } from '../button';
 import { Icon } from '../icon';
 import { Input } from '../input';
-import { InputGroup, InputGroupAddon, InputGroupButton, type InputGroupVariant } from '../input-group/InputGroup';
-import { List, ListGroup, ListGroupHeader, ListGroupLabel, ListItem, ListItemAddon, ListItemContent, ListPopupContent, type ListPopupContentProps } from '../list/List';
+import { InputGroup } from '../input-group';
+import { List } from '../list';
 import { Separator } from '../separator';
 import { TextHighlight } from '../text-highlight';
 
@@ -86,7 +86,7 @@ function ComboboxClear({ className, ...props }: ComboboxPrimitive.Clear.Props) {
   return (
     <ComboboxPrimitive.Clear
       data-combobox="clear"
-      render={<InputGroupButton variant="muted" size="xs" shape="icon" />}
+      render={<InputGroup.Button variant="muted" size="xs" shape="icon" />}
       className={cn(className)}
       {...props}
     >
@@ -111,13 +111,13 @@ function ComboboxInput({
    * The paint of the input group. `field` (default) paints like an `Input`;
    * `ghost` has no border, fill or focus ring.
    */
-  variant?: InputGroupVariant
+  variant?: InputGroup.Variant
   /** `hug` fits the content; a step of the box size scale fixes the width. Omitted, the input fills its parent. */
   width?: FieldWidth
 }): React.JSX.Element {
   return (
     <ComboboxPrimitive.InputGroup
-      render={<InputGroup variant={variant} width={width} />}
+      render={<InputGroup.Root variant={variant} width={width} />}
       className={className}
       // Base UI only reads `disabled` from the root, so a field disabled here would still open on a press in the group.
       onMouseDown={(event) => {
@@ -130,9 +130,9 @@ function ComboboxInput({
         render={<Input disabled={disabled} />}
         {...props}
       />
-      <InputGroupAddon align="inline-end">
+      <InputGroup.Addon align="inline-end">
         {showTrigger ? (
-          <InputGroupButton
+          <InputGroup.Button
             size="xs" 
             shape="icon"
             variant="ghost"
@@ -143,10 +143,10 @@ function ComboboxInput({
             disabled={disabled}
           >
             <Icon name="chevron-down" size="sm" data-combobox="icon-muted" />
-          </InputGroupButton>
+          </InputGroup.Button>
         ) : null}
         {showClear ? <ComboboxClear disabled={disabled} /> : null}
-      </InputGroupAddon>
+      </InputGroup.Addon>
       {children}
     </ComboboxPrimitive.InputGroup>
   );
@@ -169,9 +169,9 @@ function ComboboxSearch({
       className={className}
       {...props}
     >
-      <InputGroupAddon align="inline-start">
+      <InputGroup.Addon align="inline-start">
         <Icon name="search" data-combobox="icon-muted" />
-      </InputGroupAddon>
+      </InputGroup.Addon>
       {children}
     </ComboboxInput>
   );
@@ -189,7 +189,7 @@ function ComboboxChips({
   return (
     <ComboboxPrimitive.Chips
       data-combobox="chips"
-      render={<InputGroup variant="field" width={width} />}
+      render={<InputGroup.Root variant="field" width={width} />}
       className={className}
       {...props}
     />
@@ -275,12 +275,12 @@ function ComboboxPopup({
   );
 }
 
-type ComboboxContentProps = ListPopupContentProps
+type ComboboxContentProps = List.PopupContent.Props
 
-/** The search, list and empty state, a `ListPopupContent`. Put it inside a `ComboboxPopup`. */
+/** The search, list and empty state, a `List.PopupContent`. Put it inside a `ComboboxPopup`. */
 function ComboboxContent({ className, width = 'anchor', ...props }: ComboboxContentProps): React.JSX.Element {
   return (
-    <ListPopupContent
+    <List.PopupContent
       data-combobox="content"
       width={width}
       overflowY="hidden"
@@ -294,7 +294,7 @@ function ComboboxList(props: ComboboxPrimitive.List.Props): React.JSX.Element {
   return (
     <ComboboxPrimitive.List
       data-combobox="list"
-      render={<List gap="xs"  />}
+      render={<List.Root gap="xs"  />}
       {...props}
     />
   );
@@ -302,11 +302,11 @@ function ComboboxList(props: ComboboxPrimitive.List.Props): React.JSX.Element {
 
 function ComboboxItem({ children, ...props }: ComboboxPrimitive.Item.Props): React.JSX.Element {
   return (
-    <ComboboxPrimitive.Item data-combobox="item" render={<ListItem />} {...props}>
-      <ListItemContent>{children}</ListItemContent>
-      <ListItemAddon align="end" data-combobox="item-indicator">
+    <ComboboxPrimitive.Item data-combobox="item" render={<List.Item />} {...props}>
+      <List.ItemContent>{children}</List.ItemContent>
+      <List.ItemAddon align="end" data-combobox="item-indicator">
         <ComboboxPrimitive.ItemIndicator render={<Icon name="check" />} />
-      </ListItemAddon>
+      </List.ItemAddon>
     </ComboboxPrimitive.Item>
   );
 }
@@ -340,14 +340,14 @@ function ComboboxItemText({
 }
 
 function ComboboxGroup(props: ComboboxPrimitive.Group.Props): React.JSX.Element {
-  return <ComboboxPrimitive.Group data-combobox="group" render={<ListGroup />} {...props} />;
+  return <ComboboxPrimitive.Group data-combobox="group" render={<List.Group />} {...props} />;
 }
 
-/** The title of a group, in a `ListGroupHeader`. */
+/** The title of a group, in a `List.GroupHeader`. */
 function ComboboxLabel({ children, ...props }: ComboboxPrimitive.GroupLabel.Props): React.JSX.Element {
   return (
-    <ComboboxPrimitive.GroupLabel data-combobox="label" render={<ListGroupHeader />} {...props}>
-      <ListGroupLabel>{children}</ListGroupLabel>
+    <ComboboxPrimitive.GroupLabel data-combobox="label" render={<List.GroupHeader />} {...props}>
+      <List.GroupLabel>{children}</List.GroupLabel>
     </ComboboxPrimitive.GroupLabel>
   );
 }

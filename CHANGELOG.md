@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- Export `ButtonGroup`, `InputGroup`, `Toolbar`, `Collapsible`, `Field`, `List`, `Tabs` and `Breadcrumb` as namespaces,
+  and `ToggleGroup` as a flat component with `ToggleGroup.Props` (breaking). Parts are `X.Root` plus the old suffix
+  (`ListItemButton` is `List.ItemButton`); prefixed types drop the prefix (`ButtonGroup.Size`). `Tabs` follows Base
+  UI: `TabsTrigger` is `Tabs.Tab`, `TabsContent` is `Tabs.Panel`, and `Tabs.List` no longer draws the active mark:
+  put a `Tabs.Indicator` first in it. `Tabs` drops `scrollable`: put a `Scrollable.Viewport` of the `Tabs.List` in a
+  `Tabs.ListFrame` with `Scrollable.Arrow`s. `Collapsible.Panel` has no padding (hook
+  `data-collapsible="panel"`): wrap content in `Box pt="xs"` to keep the old gap. `Field.Error` no longer takes
+  `errors` (use children or `Field.ErrorList`); `Field.Separator` holds your `Separator`, optional
+  `Field.SeparatorContent` and second `Separator`. `List.Icon` is the bare icon. `Breadcrumb.Separator` and
+  `Breadcrumb.Ellipsis` have no default icon: pass it. The ellipsis is `aria-hidden`: label the control that opens
+  the hidden levels.
 - Export `Input` and `Textarea` as flat components with `Input.Props` and `Textarea.Props` (breaking), and `Checkbox`,
   `Switch`, `RadioGroup`, `Slider`, `ScrollArea` and `Scrollable` as namespaces. `Checkbox` is `Checkbox.Root` and
   `Checkbox.Indicator`; the indicator holds the consumer's glyphs (first is checked, second is indeterminate). `Switch`
@@ -74,9 +85,6 @@
 - Move `Slider` to `@workspace/ds/slider`. It remains exported from `@workspace/ui`. Add ticks under the track
   (`Slider.Marks`, `Slider.Mark`), each with an optional label. They are decorative and do not snap the thumb.
 - `Box` padding props `px`, `py`, `pt`, `pb`, `ps` and `pe` now take the `xs` step, as `p` already did.
-- `Collapsible` now defaults to a `Stack` with no gap (was `sm`) (breaking). The panel animates its height to 0, so a
-  root gap stayed behind and made the open and close jump. Put the spacing inside `CollapsiblePanel`, for example `pt`
-  on its content.
 - Move `Trace` (with its parts) to `@workspace/ds/trace`. All remain exported from `@workspace/ui`. It is made only of
   DS components (`Stack`, `Text`, `Collapsible`) and has no stylesheet. `TraceLine` and its `status` and `emphasis` now
   read through `Text` tones: a `pending` line takes the muted text level instead of a dimmed opacity, the open chevron
@@ -110,8 +118,7 @@
   takes `Box` props including `variant`, `tone` and `emphasis` for its paint. Add `shape` (`rect`, `text`, `circle`).
   `size` now sets only the height, so a `size` skeleton no longer forces `width: 100%`. The skeleton is `aria-hidden`,
   and its pulse stops under `prefers-reduced-motion`. It no longer takes `children`.
-- Move `Toolbar` (with its parts) to `@workspace/ds/toolbar`. All remain exported from `@workspace/ui`. The styles load
-  from `@workspace/ds/styles.css`.
+- Move `Toolbar` to `@workspace/ds/toolbar`; it remains exported from `@workspace/ui`.
 - Move `Toggle` and `ToggleGroup` to `@workspace/ds/toggle` and `@workspace/ds/toggle-group`. Both remain exported from
   `@workspace/ui`. The styles load from `@workspace/ds/styles.css`.
 - Move `Drawer` (with its parts) to `@workspace/ds/drawer`. All remain exported from `@workspace/ui`. The styles load
@@ -140,22 +147,19 @@
 - `Button` accepts `justify` to align its contents, for example `justify="space-between"`.
 - `Box` takes `bordered="start"` and `bordered="end"`, the inline edges, which swap in right-to-left; `left` and `right`
   stay physical. `CollapsibleGuide` draws a guide line along the inline start edge and indents its content.
-- Move `Collapsible`, `CollapsibleTrigger`, `CollapsiblePanel`, `CollapsibleGuide` and `CollapsibleIcon` to
-  `@workspace/ds/collapsible`. All remain exported from `@workspace/ui`. The styles load from `@workspace/ds/styles.css`
-  and the stories live under `Components/Collapsible` in Storybook DS. The root renders a `Stack` with `sm` spacing.
-  Pass a custom `Stack` through `render` to set a different gap. The panel inherits its container's text role. The plain
-  trigger spans the row and can render a `Button` for styling. `CollapsibleIcon` turns the default chevron down by 180
-  degrees when open. Use `name` to pick the glyph and `--collapsible-icon-open-rotate` to set the angle.
+- Move `Collapsible` to `@workspace/ds/collapsible`; it remains exported from `@workspace/ui`. The root renders a
+  `Stack` with no gap, because the panel animates its height to 0 (put the spacing inside the panel). The panel
+  inherits its container's text role. The plain trigger spans the row and can render a `Button` for styling.
+  `Collapsible.Icon` turns the default chevron down by 180 degrees when open. Use `name` to pick the glyph and
+  `--collapsible-icon-open-rotate` to set the angle.
 - Round the items inside a group concentrically: `--group-item-radius` is now the group's corner minus its padding
   (never below zero) instead of a fixed step, so the curves of a group and the items it holds stay evenly spaced.
   It applies to `InputGroup`, `Toolbar` and `TabsList`.
-- Move `Tabs` (with `TabsList`, `TabsTrigger`, `TabsContent`, `TabsListSize` and `TabsListVariant`) into the design
-  system; all are still exported from `@workspace/ui`. Its stylesheet is imported by `@workspace/ds/styles.css`, so `ui`
-  no longer imports it. The story moves to `storybook-ds` as `Components/Tabs`. `TabsTrigger` now uses the `action`
-  recipe (`base-ghost` paint), `TabsList` takes `size` (`sm`, `md` or `lg`, default `md`) like the groups do, and the
-  selected tab is drawn by the Base UI `Tabs.Indicator` instead of a pseudo-element. The `--tab-indicator-offset`,
-  `--tab-trigger-shrink` and every `--tab-active-*` and `--tab-line-*` token are removed; the pill behind the active
-  tab uses `--base-bg-elevate`.
+- Move `Tabs` into the design system; it is still exported from `@workspace/ui`, and its stylesheet loads with the
+  component. The story moves to `storybook-ds` as `Components/Tabs`. `Tabs.Trigger` uses the `action` recipe
+  (`base-ghost` paint), `Tabs.List` takes `size` (`sm`, `md` or `lg`, default `md`) like the groups do, and the selected
+  tab is drawn by the Base UI `Tabs.Indicator`. The `--tab-indicator-offset`, `--tab-trigger-shrink` and every
+  `--tab-active-*` and `--tab-line-*` token are removed; the pill behind the active tab uses `--base-bg-elevate`.
 - Move `Bubble` (as `Bubble.Root`, `Bubble.Content` and `Bubble.Group`) into the design system; all are still exported
   from `@workspace/ui`. Its stylesheet loads with the component, so `ui` no longer imports it. The story moves to
   `storybook-ds` as `Components/Bubble`; the `Show More / Collapsible` story is dropped because `ds` has no
@@ -198,11 +202,9 @@
 - Move `Textarea` into the design system; it is still exported from `@workspace/ui`. Its stylesheet is imported by
   `@workspace/ds/styles.css`, so `ui` no longer imports it. The `textarea` class is kept. The story moves to
   `storybook-ds`.
-- Move `InputGroup` (with `InputGroupAddon`, `InputGroupButton` and `InputGroupText`) and the group paint helpers into
-  the
-  design system; all are still exported from `@workspace/ui`. Its stylesheet is imported by `@workspace/ds/styles.css`,
-  so `ui` no longer imports it. `InputGroupButton` is now built on `Action`, so its `variant` takes `Action` presets
-  (`plain` replaces `ghost`, `subtle` replaces `muted`) and it ignores `Button`-only props.
+- Move `InputGroup` and the group paint helpers into the design system; it is still exported from `@workspace/ui`.
+  `InputGroup.Button` is built on `Action`, so its `variant` takes `Action` presets (`plain` replaces `ghost`, `subtle`
+  replaces `muted`) and it ignores `Button`-only props.
 - Move `Select` (with `SelectTrigger`, `SelectContent`, `SelectItem` and the rest) into the design system; all are still
   exported from `@workspace/ui`. Its stylesheet is imported by `@workspace/ds/styles.css`, so `ui` no longer imports it.
   The chevrons and check mark are inline SVGs, so `ds` does not depend on `Icon`. The story moves to `storybook-ds`.
@@ -289,11 +291,9 @@
   scroll area, attachment, badge, bubble, item, and trace.
 - Add a reusable docked Panel with a border, rounded corners, and shadow based on Chakra FloatingPanel styles,
   and use it for workspace regions with dotted resize grips and separator lines shown only while dragging.
-- Add shared layout space and gap scales, enforce layout/component spacing boundaries, and resolve floating insets
-  from tokens.
-- Keep collapsed activity tabs keyboard-accessible and preserve workspace drafts when toggling sidebars.
-- Use Chakra Tabs selection and panel composition, styled collapsible triggers, and layout primitives in the shell.
+- Add shared layout space and gap scales, enforce spacing boundaries, and resolve floating insets from tokens.
+- Keep collapsed activity tabs accessible, preserve drafts when toggling sidebars, and use Chakra Tabs in the shell.
 - Use Chakra UI's default component styles for the app shell while retaining its layout.
-- Replace the greeting example with a generic library scaffold and document its package layout.
+- Replace the greeting example with a generic library scaffold and document its layout.
 - Replace the app shell with a VSCode-style layout: header, left block, main, and a right sidebar that can be
   docked, floating, or closed.

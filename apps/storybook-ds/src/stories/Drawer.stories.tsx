@@ -18,7 +18,7 @@ import {
   DrawerTrigger,
   DrawerViewport,
 } from '@workspace/ds/drawer';
-import { Field, FieldGroup, FieldLabel } from '@workspace/ds/field';
+import { Field } from '@workspace/ds/field';
 import { Float } from '@workspace/ds/float';
 import { Input } from '@workspace/ds/input';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
@@ -68,16 +68,16 @@ function Profile({ side, showCloseButton = true, dir }: {
                   Make changes to your profile here. Click save when you&apos;re done.
                 </DrawerDescription>
               </DrawerHeaderContent></DrawerHeader>
-              <DrawerBody><FieldGroup>
-                <Field>
-                  <FieldLabel htmlFor="drawer-name">Name</FieldLabel>
+              <DrawerBody><Field.Group>
+                <Field.Root>
+                  <Field.Label htmlFor="drawer-name">Name</Field.Label>
                   <Input id="drawer-name" defaultValue="Pedro Duarte" />
-                </Field>
-                <Field>
-                  <FieldLabel htmlFor="drawer-username">Username</FieldLabel>
+                </Field.Root>
+                <Field.Root>
+                  <Field.Label htmlFor="drawer-username">Username</Field.Label>
                   <Input id="drawer-username" defaultValue="@peduarte" />
-                </Field>
-              </FieldGroup></DrawerBody>
+                </Field.Root>
+              </Field.Group></DrawerBody>
               <DrawerFooter>
                 <DrawerClose render={<Button variant="outline" />}>Cancel</DrawerClose>
                 <Button>Save changes</Button>
@@ -154,10 +154,10 @@ function NestedProfile({ side }: { side: DrawerSide }): React.JSX.Element {
                           <DrawerDescription>Enter a new password for your account.</DrawerDescription>
                         </DrawerHeaderContent></DrawerHeader>
                         <DrawerBody>
-                          <Field>
-                            <FieldLabel htmlFor="drawer-nested-password">New password</FieldLabel>
+                          <Field.Root>
+                            <Field.Label htmlFor="drawer-nested-password">New password</Field.Label>
                             <Input id="drawer-nested-password" type="password" />
-                          </Field>
+                          </Field.Root>
                         </DrawerBody>
                         <DrawerFooter>
                           <DrawerClose render={<Button variant="outline" />}>Back</DrawerClose>
@@ -239,14 +239,14 @@ function LongProfile(): React.JSX.Element {
                 </DrawerHeaderContent>
               </DrawerHeader>
               <DrawerBody>
-                <FieldGroup>
+                <Field.Group>
                   {LONG_FIELDS.map((label) => (
-                    <Field key={label}>
-                      <FieldLabel htmlFor={`drawer-long-${label}`}>{label}</FieldLabel>
+                    <Field.Root key={label}>
+                      <Field.Label htmlFor={`drawer-long-${label}`}>{label}</Field.Label>
                       <Input id={`drawer-long-${label}`} />
-                    </Field>
+                    </Field.Root>
                   ))}
-                </FieldGroup>
+                </Field.Group>
               </DrawerBody>
               <DrawerFooter>
                 <DrawerClose render={<Button variant="outline" />}>Cancel</DrawerClose>

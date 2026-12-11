@@ -1,123 +1,155 @@
-import { cn } from '../../lib/utils';
-import { Icon } from '../icon';
 import { LinkButton } from '../link-button';
 import { Stack } from '../stack';
 import { TextButton } from '../text-button';
 
-function Breadcrumb({ className, ...props }: React.ComponentProps<'nav'>): React.JSX.Element {
+function Root({ className, ...props }: Root.Props): React.JSX.Element {
   return (
     <nav
       aria-label="breadcrumb"
-      className={cn(className)}
+      data-breadcrumb="root"
+      className={className}
       {...props}
     />
   );
 }
 
-function BreadcrumbList(props: Stack.Props): React.JSX.Element {
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Breadcrumb.Root.Props`
+namespace Root {
+  export type Props = React.ComponentProps<'nav'>;
+}
+
+function List({ render, ...props }: List.Props): React.JSX.Element {
   return (
     <Stack
-      render={<ol />}
+      render={render ?? <ol />}
       orientation="horizontal"
       gap="sm"
+      data-breadcrumb="list"
       {...props}
     />
   );
 }
 
-function BreadcrumbItem(props: Stack.Props): React.JSX.Element {
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Breadcrumb.List.Props`
+namespace List {
+  export type Props = Stack.Props;
+}
+
+function Item({ render, ...props }: Item.Props): React.JSX.Element {
   return (
     <Stack
-      render={<li />}
+      render={render ?? <li />}
       orientation="horizontal"
       gap="sm"
+      data-breadcrumb="item"
       {...props}
     />
   );
 }
 
-type BreadcrumbLinkProps = Omit<LinkButton.Props, 'tone' | 'emphasis'>;
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Breadcrumb.Item.Props`
+namespace Item {
+  export type Props = Stack.Props;
+}
 
 /** A link to an ancestor page. It renders an `<a>` that underlines on hover; pass `render` to swap in a router link. */
-function BreadcrumbLink(props: BreadcrumbLinkProps): React.JSX.Element {
+function Link(props: Link.Props): React.JSX.Element {
   return (
     <LinkButton
       tone="base"
       emphasis="ghost-subtle"
+      data-breadcrumb="link"
       {...props}
     />
   );
 }
 
-type BreadcrumbButtonProps = Omit<TextButton.Props, 'tone' | 'emphasis' | 'variant'> & {
-  /** The `TextButton` paint preset. Default `muted`. */
-  variant?: TextButton.Variant;
-};
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Breadcrumb.Link.Props`
+namespace Link {
+  export type Props = Omit<LinkButton.Props, 'tone' | 'emphasis'>;
+}
 
 /**
  * A level that runs an action instead of navigating, such as the trigger of a menu of its siblings.
  * It renders a `<button>`.
  */
-function BreadcrumbButton(props: BreadcrumbButtonProps): React.JSX.Element {
+function Button(props: Button.Props): React.JSX.Element {
   return (
     <TextButton
       variant="muted"
+      data-breadcrumb="button"
       {...props}
     />
   );
 }
 
-function BreadcrumbPage({ className, ...props }: React.ComponentProps<'span'>): React.JSX.Element {
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Breadcrumb.Button.Props`
+namespace Button {
+  export type Props = Omit<TextButton.Props, 'tone' | 'emphasis' | 'variant'> & {
+    /** The `TextButton` paint preset. Default `muted`. */
+    variant?: TextButton.Variant;
+  };
+}
+
+/** The current page: not a link, so it takes no action. */
+function Page({ className, ...props }: Page.Props): React.JSX.Element {
   return (
     <span
       role="link"
       aria-disabled="true"
       aria-current="page"
+      data-breadcrumb="page"
+      className={className}
       {...props}
     />
   );
 }
 
-function BreadcrumbSeparator({
-  children,
-  ...props
-}: React.ComponentProps<'li'>): React.JSX.Element {
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Breadcrumb.Page.Props`
+namespace Page {
+  export type Props = React.ComponentProps<'span'>;
+}
+
+/** The mark between two levels. Put an `Icon` such as `chevron-right` in it. */
+function Separator({ className, ...props }: Separator.Props): React.JSX.Element {
   return (
     <li
       data-paint="base-ghost-subtle"
       role="presentation"
       aria-hidden="true"
+      data-breadcrumb="separator"
+      className={className}
       {...props}
-    >
-      {children ?? <Icon name="chevron-right" />}
-    </li>
+    />
   );
 }
 
-function BreadcrumbEllipsis({
-  ...props
-}: React.ComponentProps<'span'>): React.JSX.Element {
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Breadcrumb.Separator.Props`
+namespace Separator {
+  export type Props = React.ComponentProps<'li'>;
+}
+
+/**
+ * A decorative placeholder for hidden levels, hidden from assistive technology. Put an `Icon` such as
+ * `more-horizontal` in it. Name the control that opens the hidden levels, such as a `Breadcrumb.Button` with an
+ * `aria-label`, since this slot is not announced.
+ */
+function Ellipsis({ className, ...props }: Ellipsis.Props): React.JSX.Element {
   return (
     <span
       role="presentation"
       aria-hidden="true"
       data-icon-size="md"
+      data-breadcrumb="ellipsis"
+      className={className}
       {...props}
-    >
-      <Icon name="more-horizontal" />
-      <span className="sr-only">More</span>
-    </span>
+    />
   );
 }
 
-export {
-  Breadcrumb,
-  BreadcrumbButton,
-  BreadcrumbEllipsis,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-};
-export type { BreadcrumbButtonProps, BreadcrumbLinkProps };
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Breadcrumb.Ellipsis.Props`
+namespace Ellipsis {
+  export type Props = React.ComponentProps<'span'>;
+}
+
+export { Button, Ellipsis, Item, Link, List, Page, Root, Separator };

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Badge } from '@workspace/ds/badge';
 import { Box } from '@workspace/ds/box';
-import { CollapsibleTrigger } from '@workspace/ds/collapsible';
+import { Collapsible } from '@workspace/ds/collapsible';
 import {
   Tree,
   TreeBranch,
@@ -63,7 +63,7 @@ function Folder({ name, icon = 'folder', defaultOpen = false, selected, children
     <TreeBranch defaultOpen={defaultOpen} selected={selected}>
       <TreeButton>
         <TreeItemIcon name={icon} />
-        <CollapsibleTrigger render={<TreeTrigger>{name}</TreeTrigger>} />
+        <Collapsible.Trigger render={<TreeTrigger>{name}</TreeTrigger>} />
         <TreeChevron />
       </TreeButton>
       <TreeGroup>{children}</TreeGroup>
@@ -124,13 +124,13 @@ export const WithoutIcons: Story = {
     <Tree aria-label="Sections">
       <TreeBranch defaultOpen>
         <TreeButton>
-          <CollapsibleTrigger render={<TreeTrigger>Compute</TreeTrigger>} />
+          <Collapsible.Trigger render={<TreeTrigger>Compute</TreeTrigger>} />
           <TreeChevron />
         </TreeButton>
         <TreeGroup>
           <TreeBranch defaultOpen>
             <TreeButton>
-              <CollapsibleTrigger render={<TreeTrigger>Workers and Pages</TreeTrigger>} />
+              <Collapsible.Trigger render={<TreeTrigger>Workers and Pages</TreeTrigger>} />
               <TreeChevron />
             </TreeButton>
             <TreeGroup>

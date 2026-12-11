@@ -2,72 +2,73 @@
  * The row and its parts are components (`Action`, `Stack`, `Text`); this file holds only what a component cannot
  * express: the trigger's cover over the row and the row's ring, keyed by `data-list` hooks.
  */
-
-/* A row may be a button, which centers its text; the row's text starts at the inline start. */
-[data-list='item'] {
-  text-align: start;
-}
-
-/* A row that folds a list (aria-expanded without a popup) opens in place, so it does not hold the pressed paint. */
-[data-list='item'][aria-expanded='true']:not([aria-haspopup], :hover, :active) {
-  background-color: var(--variant-bg, transparent);
-  border-color: var(--action-border-color, transparent);
-  color: var(--variant-fg);
-}
-
-/*
- * An addon sits above the trigger's cover so a button in it stays pressable. The addon itself lets the pointer through,
- * so one with only an icon or a badge does not block the row; only what a person can press in it takes the pointer.
- */
-[data-list='item-addon'] {
-  position: relative;
-  z-index: var(--z-raised);
-  gap: var(--control-gap-xs);
-  pointer-events: none;
-
-  & :is(a[href], button, input, select, textarea, summary, [role='button'], [role='checkbox'], [role='switch'], [tabindex]) {
-    pointer-events: auto;
+@layer components {
+  /* A row may be a button, which centers its text; the row's text starts at the inline start. */
+  [data-list='item'] {
+    text-align: start;
   }
-}
 
-/*
- * The trigger stretches over the whole row, so a click anywhere on the row acts and trailing buttons stay above it.
- * Keyed by `data-list` and `data-action`, which a render prop that merges props over the trigger does not replace.
- */
-[data-list='item-trigger'][data-action='root']:not([data-list='item']) {
-  outline: none;
-  box-shadow: none;
+  /* A row that folds a list (aria-expanded without a popup) opens in place, so it does not hold the pressed paint. */
+  [data-list='item'][aria-expanded='true']:not([aria-haspopup], :hover, :active) {
+    background-color: var(--variant-bg, transparent);
+    border-color: var(--action-border-color, transparent);
+    color: var(--variant-fg);
+  }
 
-  &::after {
-    inset: 0;
+  /*
+   * An addon sits above the trigger's cover so a button in it stays pressable. The addon itself lets the pointer through,
+   * so one with only an icon or a badge does not block the row; only what a person can press in it takes the pointer.
+   */
+  [data-list='item-addon'] {
+    position: relative;
     z-index: var(--z-raised);
-    height: auto;
-    min-height: 0;
-    transform: none;
+    gap: var(--control-gap-xs);
+    pointer-events: none;
+
+    & :is(a[href], button, input, select, textarea, summary, [role='button'], [role='checkbox'], [role='switch'], [tabindex]) {
+      pointer-events: auto;
+    }
   }
-}
 
-/* The ring shows on the row, not on the text of the trigger. */
-[data-list='item']:has([data-list='item-trigger']:focus-visible) {
-  border-color: var(--variant-border-focus);
-  box-shadow: var(--variant-shadow-focus);
-  outline: var(--focus-width) solid transparent;
-}
+  /*
+   * The trigger stretches over the whole row, so a click anywhere on the row acts and trailing buttons stay above it.
+   * Keyed by `data-list` and `data-action`, which a render prop that merges props over the trigger does not replace.
+   */
+  [data-list='item-trigger'][data-action='root']:not([data-list='item']) {
+    outline: none;
+    box-shadow: none;
 
-/* A row of a Base UI menu is highlighted by keyboard or pointer, which `:hover` does not cover. */
-[data-list='item'][data-highlighted] {
-  background-color: var(--variant-bg-hover);
-  color: var(--variant-fg-hover);
-}
+    &::after {
+      inset: 0;
+      z-index: var(--z-raised);
+      height: auto;
+      min-height: 0;
+      transform: none;
+    }
+  }
 
-/* A Base UI menu moves focus onto the row under the pointer; the hover highlight is enough, so keep the ring for keyboard only. */
-[data-list='item'][data-highlighted]:hover:focus-visible {
-  border-color: transparent;
-  box-shadow: none;
-}
+  /* The ring shows on the row, not on the text of the trigger. */
+  [data-list='item']:has([data-list='item-trigger']:focus-visible) {
+    border-color: var(--variant-border-focus);
+    box-shadow: var(--variant-shadow-focus);
+    outline: var(--focus-width) solid transparent;
+  }
 
-[data-list='item'][data-disabled]:not([data-disabled='false']) {
-  pointer-events: none;
-  background-color: var(--variant-bg-disabled);
-  color: var(--variant-fg-disabled);
+  /* A row of a Base UI menu is highlighted by keyboard or pointer, which `:hover` does not cover. */
+  [data-list='item'][data-highlighted] {
+    background-color: var(--variant-bg-hover);
+    color: var(--variant-fg-hover);
+  }
+
+  /* A Base UI menu moves focus onto the row under the pointer; the hover highlight is enough, so keep the ring for keyboard only. */
+  [data-list='item'][data-highlighted]:hover:focus-visible {
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  [data-list='item'][data-disabled]:not([data-disabled='false']) {
+    pointer-events: none;
+    background-color: var(--variant-bg-disabled);
+    color: var(--variant-fg-disabled);
+  }
 }

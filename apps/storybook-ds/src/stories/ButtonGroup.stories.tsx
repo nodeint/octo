@@ -1,12 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '@workspace/ds/button';
-import {
-  ButtonGroup,
-  type ButtonGroupOrientation,
-  ButtonGroupSeparator,
-  type ButtonGroupSize,
-  type ButtonGroupVariant,
-} from '@workspace/ds/button-group';
+import { ButtonGroup } from '@workspace/ds/button-group';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -21,15 +15,15 @@ import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { Captioned, Matrix } from '../support/matrix';
 import { browserPointer } from '../support/pointer';
 
-const ORIENTATIONS = ['horizontal', 'vertical'] as const satisfies readonly ButtonGroupOrientation[];
-const VARIANTS = ['outline', 'secondary', 'primary'] as const satisfies readonly ButtonGroupVariant[];
-const SIZES = ['xs', 'sm', 'md', 'lg'] as const satisfies readonly ButtonGroupSize[];
+const ORIENTATIONS = ['horizontal', 'vertical'] as const satisfies readonly ButtonGroup.Orientation[];
+const VARIANTS = ['outline', 'secondary', 'primary'] as const satisfies readonly ButtonGroup.Variant[];
+const SIZES = ['xs', 'sm', 'md', 'lg'] as const satisfies readonly ButtonGroup.Size[];
 const LINE_STYLES = ['solid', 'dashed', 'dotted'] as const;
 
 const meta = {
   title: 'Components/ButtonGroup',
-  component: ButtonGroup,
-  subcomponents: { ButtonGroupSeparator },
+  component: ButtonGroup.Root,
+  subcomponents: { 'ButtonGroup.Separator': ButtonGroup.Separator },
   tags: ['autodocs'],
   argTypes: {
     orientation: {
@@ -49,7 +43,7 @@ const meta = {
     },
     children: {
       control: false,
-      description: 'Actions to join, with optional ButtonGroupSeparator dividers or nested ButtonGroups.',
+      description: 'Actions to join, with optional ButtonGroup.Separator dividers or nested ButtonGroups.',
     },
     'aria-label': {
       control: 'text',
@@ -63,11 +57,11 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: 'ButtonGroup joins related actions so they share a surface and meet edge to edge. Place a ButtonGroupSeparator between actions when they need a divider. Use ToggleGroup for actions that represent a selection.',
+        component: 'ButtonGroup joins related actions so they share a surface and meet edge to edge. Place a ButtonGroup.Separator between actions when they need a divider. Use ToggleGroup for actions that represent a selection.',
       },
     },
   },
-} satisfies Meta<typeof ButtonGroup>;
+} satisfies Meta<typeof ButtonGroup.Root>;
 
 export default meta;
 
@@ -97,18 +91,18 @@ export const Orientations: Story = {
   render: () => (
     <Stack orientation="horizontal" align="start">
       <Captioned caption="horizontal">
-        <ButtonGroup aria-label="Horizontal queue actions">
+        <ButtonGroup.Root aria-label="Horizontal queue actions">
           <Button>Move up</Button>
-          <ButtonGroupSeparator />
+          <ButtonGroup.Separator />
           <Button>Move down</Button>
-        </ButtonGroup>
+        </ButtonGroup.Root>
       </Captioned>
       <Captioned caption="vertical">
-        <ButtonGroup aria-label="Vertical queue actions" orientation="vertical">
+        <ButtonGroup.Root aria-label="Vertical queue actions" orientation="vertical">
           <Button>Move up</Button>
-          <ButtonGroupSeparator orientation="horizontal" />
+          <ButtonGroup.Separator orientation="horizontal" />
           <Button>Move down</Button>
-        </ButtonGroup>
+        </ButtonGroup.Root>
       </Captioned>
     </Stack>
   ),
@@ -122,11 +116,11 @@ export const Variants: Story = {
     <Stack>
       {VARIANTS.map((variant) => (
         <Captioned key={variant} caption={variant}>
-          <ButtonGroup variant={variant} aria-label={`${variant} export actions`}>
+          <ButtonGroup.Root variant={variant} aria-label={`${variant} export actions`}>
             <Button variant="default">Export</Button>
-            <ButtonGroupSeparator />
+            <ButtonGroup.Separator />
             <Button>Download</Button>
-          </ButtonGroup>
+          </ButtonGroup.Root>
         </Captioned>
       ))}
     </Stack>
@@ -141,17 +135,17 @@ export const Sizes: Story = {
     <Stack>
       {SIZES.map((size) => (
         <Captioned key={size} caption={size}>
-          <ButtonGroup size={size} aria-label={`${size} indentation controls`}>
+          <ButtonGroup.Root size={size} aria-label={`${size} indentation controls`}>
             <Button size="sm">Outdent</Button>
             <Button size="lg">Indent</Button>
-          </ButtonGroup>
+          </ButtonGroup.Root>
         </Captioned>
       ))}
       <Captioned caption="size unset">
-        <ButtonGroup orientation="vertical" aria-label="Indentation controls with individual sizes">
+        <ButtonGroup.Root orientation="vertical" aria-label="Indentation controls with individual sizes">
           <Button size="sm">Outdent</Button>
           <Button size="lg">Indent</Button>
-        </ButtonGroup>
+        </ButtonGroup.Root>
       </Captioned>
     </Stack>
   ),
@@ -164,14 +158,14 @@ export const SeparatorBleed: Story = {
   render: () => (
     <Matrix rows={ORIENTATIONS} columns={['bleed off', 'bleed on']}>
       {(orientation, bleed) => (
-        <ButtonGroup orientation={orientation} aria-label={`${orientation} track actions, ${bleed}`}>
+        <ButtonGroup.Root orientation={orientation} aria-label={`${orientation} track actions, ${bleed}`}>
           <Button>Mute</Button>
-          <ButtonGroupSeparator
+          <ButtonGroup.Separator
             orientation={orientation === 'horizontal' ? 'vertical' : 'horizontal'}
             bleed={bleed === 'bleed on'}
           />
           <Button>Solo</Button>
-        </ButtonGroup>
+        </ButtonGroup.Root>
       )}
     </Matrix>
   ),
@@ -184,11 +178,11 @@ export const SeparatorStyles: Story = {
   render: () => (
     <Matrix rows={LINE_STYLES} columns={['thin', 'thick']}>
       {(lineStyle, thickness) => (
-        <ButtonGroup aria-label={`${thickness} ${lineStyle} divider`}>
+        <ButtonGroup.Root aria-label={`${thickness} ${lineStyle} divider`}>
           <Button>Cut</Button>
-          <ButtonGroupSeparator lineStyle={lineStyle} thickness={thickness} />
+          <ButtonGroup.Separator lineStyle={lineStyle} thickness={thickness} />
           <Button>Paste</Button>
-        </ButtonGroup>
+        </ButtonGroup.Root>
       )}
     </Matrix>
   ),
@@ -200,11 +194,11 @@ export const Disabled: Story = {
   },
   render: () => (
     <Captioned caption="Undo enabled · Redo disabled">
-      <ButtonGroup aria-label="Edit history" variant="primary">
+      <ButtonGroup.Root aria-label="Edit history" variant="primary">
         <Button>Undo</Button>
-        <ButtonGroupSeparator />
+        <ButtonGroup.Separator />
         <Button disabled>Redo</Button>
-      </ButtonGroup>
+      </ButtonGroup.Root>
     </Captioned>
   ),
 };
@@ -215,10 +209,10 @@ export const Pressed: Story = {
   },
   render: () => (
     <Captioned caption="Mute pressed · Solo unpressed">
-      <ButtonGroup aria-label="Track controls" variant="secondary">
+      <ButtonGroup.Root aria-label="Track controls" variant="secondary">
         <Button aria-pressed={true}>Mute</Button>
         <Button aria-pressed={false}>Solo</Button>
-      </ButtonGroup>
+      </ButtonGroup.Root>
     </Captioned>
   ),
 };
@@ -228,10 +222,10 @@ export const Hover: Story = {
     docs: { description: { story: 'Hover highlights one action using the group paint; the hover check runs only under Vitest.' } },
   },
   render: () => (
-    <ButtonGroup aria-label="Asset actions">
+    <ButtonGroup.Root aria-label="Asset actions">
       <Button>Preview</Button>
       <Button>Duplicate</Button>
-    </ButtonGroup>
+    </ButtonGroup.Root>
   ),
   play: async ({ canvas }) => {
     const pointer = await browserPointer();
@@ -252,10 +246,10 @@ export const FocusVisible: Story = {
     docs: { description: { story: 'Keyboard focus draws a ring around the focused action across the group border; the ring check runs only under Vitest.' } },
   },
   render: () => (
-    <ButtonGroup aria-label="Review navigation">
+    <ButtonGroup.Root aria-label="Review navigation">
       <Button>Previous comment</Button>
       <Button>Next comment</Button>
-    </ButtonGroup>
+    </ButtonGroup.Root>
   ),
   play: async ({ canvas }) => {
     const pointer = await browserPointer();
@@ -273,10 +267,10 @@ export const Invalid: Story = {
   },
   render: () => (
     <Captioned caption="Source missing · Destination ready">
-      <ButtonGroup aria-label="Import settings">
+      <ButtonGroup.Root aria-label="Import settings">
         <Button aria-invalid="true">Choose source</Button>
         <Button aria-invalid="false">Choose destination</Button>
-      </ButtonGroup>
+      </ButtonGroup.Root>
     </Captioned>
   ),
 };
@@ -286,16 +280,16 @@ export const NestedGroups: Story = {
     docs: { description: { story: 'A group that contains other groups leaves a gap between them so each set retains its own surface.' } },
   },
   render: () => (
-    <ButtonGroup aria-label="Document actions">
-      <ButtonGroup aria-label="Clipboard" variant="secondary">
+    <ButtonGroup.Root aria-label="Document actions">
+      <ButtonGroup.Root aria-label="Clipboard" variant="secondary">
         <Button>Copy</Button>
         <Button>Paste</Button>
-      </ButtonGroup>
-      <ButtonGroup aria-label="History">
+      </ButtonGroup.Root>
+      <ButtonGroup.Root aria-label="History">
         <Button>Undo</Button>
         <Button>Redo</Button>
-      </ButtonGroup>
-    </ButtonGroup>
+      </ButtonGroup.Root>
+    </ButtonGroup.Root>
   ),
 };
 
@@ -305,9 +299,9 @@ export const SplitAction: Story = {
     docs: { description: { story: 'Join a primary action to an icon-only menu trigger that offers related alternatives.' } },
   },
   render: () => (
-    <ButtonGroup aria-label="Publish options" variant="primary">
+    <ButtonGroup.Root aria-label="Publish options" variant="primary">
       <Button>Publish now</Button>
-      <ButtonGroupSeparator bleed />
+      <ButtonGroup.Separator bleed />
       <DropdownMenu>
         <DropdownMenuTrigger aria-label="More publish options" shape="icon">
           <Icon name="chevron-down" />
@@ -319,7 +313,7 @@ export const SplitAction: Story = {
           </DropdownMenuContent>
         </DropdownMenuPopup>
       </DropdownMenu>
-    </ButtonGroup>
+    </ButtonGroup.Root>
   ),
   play: async ({ canvas, canvasElement }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'More publish options' }));
@@ -336,11 +330,11 @@ export const LongLabels: Story = {
     docs: { description: { story: 'A narrow vertical group keeps a long action label readable alongside a shorter action.' } },
   },
   render: () => (
-    <ButtonGroup aria-label="Report exports" orientation="vertical" size="lg">
+    <ButtonGroup.Root aria-label="Report exports" orientation="vertical" size="lg">
       <Button>Download quarterly report</Button>
-      <ButtonGroupSeparator orientation="horizontal" />
+      <ButtonGroup.Separator orientation="horizontal" />
       <Button>Print</Button>
-    </ButtonGroup>
+    </ButtonGroup.Root>
   ),
 };
 
@@ -349,8 +343,8 @@ export const SingleAction: Story = {
     docs: { description: { story: 'When only one action is available, it takes both rounded ends of the group.' } },
   },
   render: () => (
-    <ButtonGroup aria-label="Print actions">
+    <ButtonGroup.Root aria-label="Print actions">
       <Button>Print</Button>
-    </ButtonGroup>
+    </ButtonGroup.Root>
   ),
 };

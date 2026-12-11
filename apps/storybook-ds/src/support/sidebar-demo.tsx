@@ -1,7 +1,7 @@
 import { Avatar } from '@workspace/ds';
 import { Badge } from '@workspace/ds/badge';
 import { Button } from '@workspace/ds/button';
-import { CollapsibleTrigger } from '@workspace/ds/collapsible';
+import { Collapsible } from '@workspace/ds/collapsible';
 import { Icon } from '@workspace/ds/icon';
 import type { SidebarProps } from '@workspace/ds/sidebar';
 import {
@@ -75,7 +75,7 @@ export function AdminSidebar(props: SidebarProps): React.JSX.Element {
             <SidebarMenuSub defaultOpen>
               <SidebarButton>
                 <SidebarMenuIcon name="users" />
-                <CollapsibleTrigger render={<SidebarButtonTrigger>Team</SidebarButtonTrigger>} />
+                <Collapsible.Trigger render={<SidebarButtonTrigger>Team</SidebarButtonTrigger>} />
                 <SidebarButtonAddon align="end">
                   <SidebarMenuChevron />
                 </SidebarButtonAddon>

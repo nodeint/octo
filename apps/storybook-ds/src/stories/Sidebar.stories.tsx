@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Media } from '@workspace/ds';
 import { Badge } from '@workspace/ds/badge';
-import { CollapsibleTrigger } from '@workspace/ds/collapsible';
+import { Collapsible } from '@workspace/ds/collapsible';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -287,7 +287,7 @@ function Folder({ name, children }: FolderProps): React.JSX.Element {
     <SidebarMenuSub defaultOpen>
       <SidebarButton>
         <SidebarMenuIcon name="folder" />
-        <CollapsibleTrigger render={<SidebarButtonTrigger>{name}</SidebarButtonTrigger>} />
+        <Collapsible.Trigger render={<SidebarButtonTrigger>{name}</SidebarButtonTrigger>} />
         <SidebarMenuChevron />
       </SidebarButton>
       <SidebarMenuGroup>{children}</SidebarMenuGroup>

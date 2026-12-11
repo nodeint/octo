@@ -1,8 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Card, CardContent, CardDescription, CardHeader, CardHeaderContent, CardTitle } from '@workspace/ds/card';
 import { Icon } from '@workspace/ds/icon';
+import { Scrollable as ScrollableFrame } from '@workspace/ds/scrollable';
 import { Stack } from '@workspace/ds/stack';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@workspace/ds/tabs';
+import { Tabs } from '@workspace/ds/tabs';
 
 /*
  * Deviations from https://ui.shadcn.com/docs/components/base/tabs:
@@ -13,10 +14,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@workspace/ds/tabs';
 
 const meta = {
   title: 'Components/Tabs',
-  component: Tabs,
+  component: Tabs.Root,
   tags: ['autodocs'],
   parameters: { storyWidth: 'lg' },
-} satisfies Meta<typeof Tabs>;
+} satisfies Meta<typeof Tabs.Root>;
 
 export default meta;
 
@@ -55,16 +56,17 @@ const SECTIONS = [
 
 export const Demo: Story = {
   render: (args) => (
-    <Tabs defaultValue="overview" {...args}>
-      <TabsList>
+    <Tabs.Root defaultValue="overview" {...args}>
+      <Tabs.List>
+        <Tabs.Indicator />
         {SECTIONS.map((section) => (
-          <TabsTrigger key={section.value} value={section.value}>
+          <Tabs.Tab key={section.value} value={section.value}>
             {section.title}
-          </TabsTrigger>
+          </Tabs.Tab>
         ))}
-      </TabsList>
+      </Tabs.List>
       {SECTIONS.map((section) => (
-        <TabsContent key={section.value} value={section.value}>
+        <Tabs.Panel key={section.value} value={section.value}>
           <Card>
             <CardHeader>
               <CardHeaderContent>
@@ -74,9 +76,9 @@ export const Demo: Story = {
             </CardHeader>
             <CardContent>{section.content}</CardContent>
           </Card>
-        </TabsContent>
+        </Tabs.Panel>
       ))}
-    </Tabs>
+    </Tabs.Root>
   ),
 };
 
@@ -84,13 +86,14 @@ export const Sizes: Story = {
   render: (args) => (
     <Stack gap="lg">
       {(['sm', 'md', 'lg'] as const).map((size) => (
-        <Tabs key={size} defaultValue="overview" {...args}>
-          <TabsList size={size}>
-            <TabsTrigger value="overview">Overview</TabsTrigger>
-            <TabsTrigger value="analytics">Analytics</TabsTrigger>
-            <TabsTrigger value="reports">Reports</TabsTrigger>
-          </TabsList>
-        </Tabs>
+        <Tabs.Root key={size} defaultValue="overview" {...args}>
+          <Tabs.List size={size}>
+            <Tabs.Indicator />
+            <Tabs.Tab value="overview">Overview</Tabs.Tab>
+            <Tabs.Tab value="analytics">Analytics</Tabs.Tab>
+            <Tabs.Tab value="reports">Reports</Tabs.Tab>
+          </Tabs.List>
+        </Tabs.Root>
       ))}
     </Stack>
   ),
@@ -100,13 +103,14 @@ export const Line: Story = {
   render: (args) => (
     <Stack gap="lg">
       {(['sm', 'md', 'lg'] as const).map((size) => (
-        <Tabs key={size} defaultValue="overview" {...args}>
-          <TabsList variant="line" size={size}>
-            <TabsTrigger value="overview">Overview</TabsTrigger>
-            <TabsTrigger value="analytics">Analytics</TabsTrigger>
-            <TabsTrigger value="reports">Reports</TabsTrigger>
-          </TabsList>
-        </Tabs>
+        <Tabs.Root key={size} defaultValue="overview" {...args}>
+          <Tabs.List variant="line" size={size}>
+            <Tabs.Indicator />
+            <Tabs.Tab value="overview">Overview</Tabs.Tab>
+            <Tabs.Tab value="analytics">Analytics</Tabs.Tab>
+            <Tabs.Tab value="reports">Reports</Tabs.Tab>
+          </Tabs.List>
+        </Tabs.Root>
       ))}
     </Stack>
   ),
@@ -116,13 +120,14 @@ export const Vertical: Story = {
   render: (args) => (
     <Stack orientation="horizontal" gap="2xl" align="start">
       {(['sm', 'md', 'lg'] as const).map((size) => (
-        <Tabs key={size} defaultValue="account" orientation="vertical" {...args}>
-          <TabsList size={size}>
-            <TabsTrigger value="account">Account</TabsTrigger>
-            <TabsTrigger value="password">Password</TabsTrigger>
-            <TabsTrigger value="notifications">Notifications</TabsTrigger>
-          </TabsList>
-        </Tabs>
+        <Tabs.Root key={size} defaultValue="account" orientation="vertical" {...args}>
+          <Tabs.List size={size}>
+            <Tabs.Indicator />
+            <Tabs.Tab value="account">Account</Tabs.Tab>
+            <Tabs.Tab value="password">Password</Tabs.Tab>
+            <Tabs.Tab value="notifications">Notifications</Tabs.Tab>
+          </Tabs.List>
+        </Tabs.Root>
       ))}
     </Stack>
   ),
@@ -137,13 +142,14 @@ export const LineVertical: Story = {
         { track: false, lineSide: 'end' },
         { track: false, lineSide: 'start' },
       ] as const).map(({ track, lineSide }) => (
-        <Tabs key={`${track}-${lineSide}`} defaultValue="account" orientation="vertical" {...args}>
-          <TabsList variant="line" track={track} lineSide={lineSide}>
-            <TabsTrigger value="account">Account</TabsTrigger>
-            <TabsTrigger value="password">Password</TabsTrigger>
-            <TabsTrigger value="notifications">Notifications</TabsTrigger>
-          </TabsList>
-        </Tabs>
+        <Tabs.Root key={`${track}-${lineSide}`} defaultValue="account" orientation="vertical" {...args}>
+          <Tabs.List variant="line" track={track} lineSide={lineSide}>
+            <Tabs.Indicator />
+            <Tabs.Tab value="account">Account</Tabs.Tab>
+            <Tabs.Tab value="password">Password</Tabs.Tab>
+            <Tabs.Tab value="notifications">Notifications</Tabs.Tab>
+          </Tabs.List>
+        </Tabs.Root>
       ))}
     </Stack>
   ),
@@ -151,13 +157,14 @@ export const LineVertical: Story = {
 
 export const LineWithoutTrack: Story = {
   render: (args) => (
-    <Tabs defaultValue="overview" {...args}>
-      <TabsList variant="line" track={false}>
-        <TabsTrigger value="overview">Overview</TabsTrigger>
-        <TabsTrigger value="analytics">Analytics</TabsTrigger>
-        <TabsTrigger value="reports">Reports</TabsTrigger>
-      </TabsList>
-    </Tabs>
+    <Tabs.Root defaultValue="overview" {...args}>
+      <Tabs.List variant="line" track={false}>
+        <Tabs.Indicator />
+        <Tabs.Tab value="overview">Overview</Tabs.Tab>
+        <Tabs.Tab value="analytics">Analytics</Tabs.Tab>
+        <Tabs.Tab value="reports">Reports</Tabs.Tab>
+      </Tabs.List>
+    </Tabs.Root>
   ),
 };
 
@@ -166,13 +173,14 @@ export const Filled: Story = {
   render: (args) => (
     <Stack gap="lg">
       {(['sm', 'md', 'lg'] as const).map((size) => (
-        <Tabs key={size} defaultValue="overview" {...args}>
-          <TabsList variant="filled" size={size}>
-            <TabsTrigger value="overview">Overview</TabsTrigger>
-            <TabsTrigger value="analytics">Analytics</TabsTrigger>
-            <TabsTrigger value="reports">Reports</TabsTrigger>
-          </TabsList>
-        </Tabs>
+        <Tabs.Root key={size} defaultValue="overview" {...args}>
+          <Tabs.List variant="filled" size={size}>
+            <Tabs.Indicator />
+            <Tabs.Tab value="overview">Overview</Tabs.Tab>
+            <Tabs.Tab value="analytics">Analytics</Tabs.Tab>
+            <Tabs.Tab value="reports">Reports</Tabs.Tab>
+          </Tabs.List>
+        </Tabs.Root>
       ))}
     </Stack>
   ),
@@ -183,13 +191,14 @@ export const FullWidth: Story = {
   render: (args) => (
     <Stack gap="lg">
       {(['default', 'line', 'filled'] as const).map((variant) => (
-        <Tabs key={variant} defaultValue="overview" {...args}>
-          <TabsList variant={variant} fullWidth>
-            <TabsTrigger value="overview">Overview</TabsTrigger>
-            <TabsTrigger value="analytics">Analytics</TabsTrigger>
-            <TabsTrigger value="reports">Reports</TabsTrigger>
-          </TabsList>
-        </Tabs>
+        <Tabs.Root key={variant} defaultValue="overview" {...args}>
+          <Tabs.List variant={variant} fullWidth>
+            <Tabs.Indicator />
+            <Tabs.Tab value="overview">Overview</Tabs.Tab>
+            <Tabs.Tab value="analytics">Analytics</Tabs.Tab>
+            <Tabs.Tab value="reports">Reports</Tabs.Tab>
+          </Tabs.List>
+        </Tabs.Root>
       ))}
     </Stack>
   ),
@@ -201,13 +210,22 @@ export const Scrollable: Story = {
     <Stack gap="lg">
       {(['default', 'line', 'filled'] as const).map((variant) => (
         <div key={variant} style={{ width: 280 }}>
-          <Tabs defaultValue="t1" {...args}>
-            <TabsList variant={variant} scrollable>
-              {Array.from({ length: 8 }, (_, i) => (
-                <TabsTrigger key={i} value={`t${i + 1}`}>{`Section ${i + 1}`}</TabsTrigger>
-              ))}
-            </TabsList>
-          </Tabs>
+          <Tabs.Root defaultValue="t1" {...args}>
+            <Tabs.ListFrame variant={variant}>
+              <ScrollableFrame.Arrow edge="start"><Icon name="chevron-left" size="sm" /></ScrollableFrame.Arrow>
+              <ScrollableFrame.Viewport
+                render={(
+                  <Tabs.List variant={variant}>
+                    <Tabs.Indicator />
+                    {Array.from({ length: 8 }, (_, i) => (
+                      <Tabs.Tab key={i} value={`t${i + 1}`}>{`Section ${i + 1}`}</Tabs.Tab>
+                    ))}
+                  </Tabs.List>
+                )}
+              />
+              <ScrollableFrame.Arrow edge="end"><Icon name="chevron-right" size="sm" /></ScrollableFrame.Arrow>
+            </Tabs.ListFrame>
+          </Tabs.Root>
         </div>
       ))}
     </Stack>
@@ -219,13 +237,22 @@ export const ScrollableVertical: Story = {
   render: (args) => (
     <Stack orientation="horizontal" gap="2xl" align="start">
       {(['default', 'line', 'filled'] as const).map((variant) => (
-        <Tabs key={variant} defaultValue="t1" orientation="vertical" style={{ height: 160 }} {...args}>
-          <TabsList variant={variant} scrollable>
-            {Array.from({ length: 8 }, (_, i) => (
-              <TabsTrigger key={i} value={`t${i + 1}`}>{`Section ${i + 1}`}</TabsTrigger>
-            ))}
-          </TabsList>
-        </Tabs>
+        <Tabs.Root key={variant} defaultValue="t1" orientation="vertical" style={{ height: 160 }} {...args}>
+          <Tabs.ListFrame variant={variant}>
+            <ScrollableFrame.Arrow edge="start"><Icon name="chevron-up" size="sm" /></ScrollableFrame.Arrow>
+            <ScrollableFrame.Viewport
+              render={(
+                <Tabs.List variant={variant}>
+                  <Tabs.Indicator />
+                  {Array.from({ length: 8 }, (_, i) => (
+                    <Tabs.Tab key={i} value={`t${i + 1}`}>{`Section ${i + 1}`}</Tabs.Tab>
+                  ))}
+                </Tabs.List>
+              )}
+            />
+            <ScrollableFrame.Arrow edge="end"><Icon name="chevron-down" size="sm" /></ScrollableFrame.Arrow>
+          </Tabs.ListFrame>
+        </Tabs.Root>
       ))}
     </Stack>
   ),
@@ -235,14 +262,15 @@ export const Disabled: Story = {
   render: (args) => (
     <Stack orientation="horizontal" gap="2xl" align="start">
       {(['default', 'line', 'filled'] as const).map((variant) => (
-        <Tabs key={variant} defaultValue="home" {...args}>
-          <TabsList variant={variant}>
-            <TabsTrigger value="home">Home</TabsTrigger>
-            <TabsTrigger value="settings" disabled>
+        <Tabs.Root key={variant} defaultValue="home" {...args}>
+          <Tabs.List variant={variant}>
+            <Tabs.Indicator />
+            <Tabs.Tab value="home">Home</Tabs.Tab>
+            <Tabs.Tab value="settings" disabled>
               Disabled
-            </TabsTrigger>
-          </TabsList>
-        </Tabs>
+            </Tabs.Tab>
+          </Tabs.List>
+        </Tabs.Root>
       ))}
     </Stack>
   ),
@@ -252,18 +280,19 @@ export const Icons: Story = {
   render: (args) => (
     <Stack orientation="horizontal" gap="2xl" align="start">
       {(['default', 'line', 'filled'] as const).map((variant) => (
-        <Tabs key={variant} defaultValue="preview" {...args}>
-          <TabsList variant={variant}>
-            <TabsTrigger value="preview">
+        <Tabs.Root key={variant} defaultValue="preview" {...args}>
+          <Tabs.List variant={variant}>
+            <Tabs.Indicator />
+            <Tabs.Tab value="preview">
               <Icon name="app-window" />
               Preview
-            </TabsTrigger>
-            <TabsTrigger value="code">
+            </Tabs.Tab>
+            <Tabs.Tab value="code">
               <Icon name="code-2" />
               Code
-            </TabsTrigger>
-          </TabsList>
-        </Tabs>
+            </Tabs.Tab>
+          </Tabs.List>
+        </Tabs.Root>
       ))}
     </Stack>
   ),
@@ -273,13 +302,14 @@ export const Rtl: Story = {
   name: 'RTL',
   render: (args) => (
     <div dir="rtl">
-      <Tabs defaultValue="overview" {...args}>
-        <TabsList>
-          <TabsTrigger value="overview">نظرة عامة</TabsTrigger>
-          <TabsTrigger value="analytics">التحليلات</TabsTrigger>
-          <TabsTrigger value="reports">التقارير</TabsTrigger>
-        </TabsList>
-        <TabsContent value="overview">
+      <Tabs.Root defaultValue="overview" {...args}>
+        <Tabs.List>
+          <Tabs.Indicator />
+          <Tabs.Tab value="overview">نظرة عامة</Tabs.Tab>
+          <Tabs.Tab value="analytics">التحليلات</Tabs.Tab>
+          <Tabs.Tab value="reports">التقارير</Tabs.Tab>
+        </Tabs.List>
+        <Tabs.Panel value="overview">
           <Card>
             <CardHeader>
               <CardHeaderContent>
@@ -289,8 +319,8 @@ export const Rtl: Story = {
             </CardHeader>
             <CardContent>لديك 12 مشروعًا نشطًا و3 مهام معلقة.</CardContent>
           </Card>
-        </TabsContent>
-        <TabsContent value="analytics">
+        </Tabs.Panel>
+        <Tabs.Panel value="analytics">
           <Card>
             <CardHeader>
               <CardHeaderContent>
@@ -300,8 +330,8 @@ export const Rtl: Story = {
             </CardHeader>
             <CardContent>ارتفعت مشاهدات الصفحة بنسبة 25٪ مقارنة بالشهر الماضي.</CardContent>
           </Card>
-        </TabsContent>
-        <TabsContent value="reports">
+        </Tabs.Panel>
+        <Tabs.Panel value="reports">
           <Card>
             <CardHeader>
               <CardHeaderContent>
@@ -311,8 +341,8 @@ export const Rtl: Story = {
             </CardHeader>
             <CardContent>لديك 5 تقارير جاهزة للتصدير.</CardContent>
           </Card>
-        </TabsContent>
-      </Tabs>
+        </Tabs.Panel>
+      </Tabs.Root>
     </div>
   ),
 };

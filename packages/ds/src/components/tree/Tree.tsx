@@ -4,17 +4,9 @@ import { Collapsible as CollapsiblePrimitive } from '@base-ui/react/collapsible'
 import * as React from 'react';
 
 import { inlineCenterOffset, resolveTreeKey, type TreeKey, type TreeNavItem } from '../../lib/tree';
-import { CollapsibleIcon, type CollapsibleIconProps } from '../collapsible/Collapsible';
+import { Collapsible } from '../collapsible';
 import { Icon } from '../icon';
-import {
-  ListItem,
-  ListItemAddon,
-  ListItemContent,
-  type ListItemProps,
-  ListItemTitle,
-  ListItemTrigger,
-  type ListItemTriggerProps,
-} from '../list/List';
+import { List } from '../list';
 import { Stack } from '../stack';
 
 const TRIGGER_SELECTOR = '[data-tree-trigger]';
@@ -207,18 +199,18 @@ function TreeBranch({ selected = false, className, ...props }: TreeBranchProps):
   );
 }
 
-type TreeButtonProps = Omit<ListItemProps, 'active' | 'variant' | 'render'>;
+type TreeButtonProps = Omit<List.Item.Props, 'active' | 'variant' | 'render'>;
 
 /**
- * The row of an item: a `ListItem` that takes the selected paint from its `TreeItem` or `TreeBranch`. Put a
+ * The row of an item: a `List.Item` that takes the selected paint from its `TreeItem` or `TreeBranch`. Put a
  * `TreeItemIcon`, a `TreeTrigger`, a `TreeChevron` and trailing `TreeButtonAddon`s in it.
  */
 function TreeButton({ className, ...props }: TreeButtonProps): React.JSX.Element {
   const { selected } = React.useContext(TreeItemContext);
-  return <ListItem active={selected} aria-current={undefined} data-tree="row" className={className} {...props} />;
+  return <List.Item active={selected} aria-current={undefined} data-tree="row" className={className} {...props} />;
 }
 
-type TreeTriggerProps = Omit<ListItemTriggerProps, 'children'> & {
+type TreeTriggerProps = Omit<List.ItemTrigger.Props, 'children'> & {
   /** The label of the row. */
   children: React.ReactNode
 };
@@ -226,18 +218,18 @@ type TreeTriggerProps = Omit<ListItemTriggerProps, 'children'> & {
 /**
  * The primary action of a row, stretched over the whole row, with its label. It is the stop of the keyboard.
  * To fold a branch with it, render it from a trigger:
- * `<CollapsibleTrigger render={<TreeTrigger>Name</TreeTrigger>} />`.
+ * `<Collapsible.Trigger render={<TreeTrigger>Name</TreeTrigger>} />`.
  * To open a page, pass `render` a link.
  */
 function TreeTrigger({ children, ...props }: TreeTriggerProps): React.JSX.Element {
   return (
-    <ListItemContent data-tree="trigger">
-      <ListItemTitle>
-        <ListItemTrigger tabIndex={-1} {...props} data-tree-trigger="">
+    <List.ItemContent data-tree="trigger">
+      <List.ItemTitle>
+        <List.ItemTrigger tabIndex={-1} {...props} data-tree-trigger="">
           {children}
-        </ListItemTrigger>
-      </ListItemTitle>
-    </ListItemContent>
+        </List.ItemTrigger>
+      </List.ItemTitle>
+    </List.ItemContent>
   );
 }
 
@@ -273,22 +265,22 @@ function TreeItemIcon({ className, ...props }: Icon.Props): React.JSX.Element {
   return <Icon ref={ref} aria-hidden data-tree="item-icon" className={className} {...props} />;
 }
 
-type TreeButtonAddonProps = React.ComponentProps<typeof ListItemAddon>;
+type TreeButtonAddonProps = React.ComponentProps<typeof List.ItemAddon>;
 
 /**
- * A trailing element of a row, such as a badge or a button: a `ListItemAddon`. Put it after the `TreeTrigger`, so it
+ * A trailing element of a row, such as a badge or a button: a `List.ItemAddon`. Put it after the `TreeTrigger`, so it
  * stays pressable above the trigger's cover.
  */
 function TreeButtonAddon(props: TreeButtonAddonProps): React.JSX.Element {
-  return <ListItemAddon {...props} />;
+  return <List.ItemAddon {...props} />;
 }
 
 /**
- * The chevron at the end of a branch row: a `CollapsibleIcon` (`chevron-right`) with no wrapper, which points down
+ * The chevron at the end of a branch row: a `Collapsible.Icon` (`chevron-right`) with no wrapper, which points down
  * while the branch is open. It sits under the row's trigger, so a press on it reaches the trigger.
  */
-function TreeChevron({ className, ...props }: CollapsibleIconProps): React.ReactNode {
-  return <CollapsibleIcon name="chevron-right" className={className} data-tree="chevron" {...props} />;
+function TreeChevron({ className, ...props }: Collapsible.Icon.Props): React.ReactNode {
+  return <Collapsible.Icon name="chevron-right" className={className} data-tree="chevron" {...props} />;
 }
 
 type TreeGroupProps = Omit<CollapsiblePrimitive.Panel.Props, 'render'>;
@@ -304,7 +296,7 @@ function TreeGroup({ className, children, ...props }: TreeGroupProps): React.JSX
     <CollapsiblePrimitive.Panel
       data-tree="group"
       data-disclosure="panel"
-      data-collapsible="content"
+      data-collapsible="panel"
       className={className}
       {...props}
     >

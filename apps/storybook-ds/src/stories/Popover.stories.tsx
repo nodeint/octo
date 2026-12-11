@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '@workspace/ds/button';
-import { Field, FieldGroup, FieldLabel } from '@workspace/ds/field';
+import { Field } from '@workspace/ds/field';
 import { Input } from '@workspace/ds/input';
 import {
   Popover,
@@ -43,24 +43,24 @@ export const Demo: Story = {
           <PopoverTitle>Dimensions</PopoverTitle>
           <PopoverDescription>Set the dimensions for the layer.</PopoverDescription>
         </PopoverHeader>
-        <FieldGroup>
-          <Field orientation="horizontal">
-            <FieldLabel htmlFor="popover-demo-width">Width</FieldLabel>
+        <Field.Group>
+          <Field.Root orientation="horizontal">
+            <Field.Label htmlFor="popover-demo-width">Width</Field.Label>
             <Input id="popover-demo-width" width="md" defaultValue="100%" />
-          </Field>
-          <Field orientation="horizontal">
-            <FieldLabel htmlFor="popover-demo-max-width">Max. width</FieldLabel>
+          </Field.Root>
+          <Field.Root orientation="horizontal">
+            <Field.Label htmlFor="popover-demo-max-width">Max. width</Field.Label>
             <Input id="popover-demo-max-width" width="md" defaultValue="300px" />
-          </Field>
-          <Field orientation="horizontal">
-            <FieldLabel htmlFor="popover-demo-height">Height</FieldLabel>
+          </Field.Root>
+          <Field.Root orientation="horizontal">
+            <Field.Label htmlFor="popover-demo-height">Height</Field.Label>
             <Input id="popover-demo-height" width="md" defaultValue="25px" />
-          </Field>
-          <Field orientation="horizontal">
-            <FieldLabel htmlFor="popover-demo-max-height">Max. height</FieldLabel>
+          </Field.Root>
+          <Field.Root orientation="horizontal">
+            <Field.Label htmlFor="popover-demo-max-height">Max. height</Field.Label>
             <Input id="popover-demo-max-height" width="md" defaultValue="none" />
-          </Field>
-        </FieldGroup>
+          </Field.Root>
+        </Field.Group>
       </PopoverContent></PopoverPopup>
     </Popover>
   ),
@@ -107,16 +107,16 @@ export const WithForm: Story = {
           <PopoverTitle>Dimensions</PopoverTitle>
           <PopoverDescription>Set the dimensions for the layer.</PopoverDescription>
         </PopoverHeader>
-        <FieldGroup>
-          <Field orientation="horizontal">
-            <FieldLabel htmlFor="popover-width">Width</FieldLabel>
+        <Field.Group>
+          <Field.Root orientation="horizontal">
+            <Field.Label htmlFor="popover-width">Width</Field.Label>
             <Input id="popover-width" width="md" defaultValue="100%" />
-          </Field>
-          <Field orientation="horizontal">
-            <FieldLabel htmlFor="popover-height">Height</FieldLabel>
+          </Field.Root>
+          <Field.Root orientation="horizontal">
+            <Field.Label htmlFor="popover-height">Height</Field.Label>
             <Input id="popover-height" width="md" defaultValue="25px" />
-          </Field>
-        </FieldGroup>
+          </Field.Root>
+        </Field.Group>
       </PopoverContent></PopoverPopup>
     </Popover>
   ),

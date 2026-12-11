@@ -8,7 +8,7 @@ import { clampWidth, type SidebarSide, widthAfterDrag, widthAfterKey } from '../
 import { cn } from '../../lib/utils';
 import { Action } from '../action';
 import { Button } from '../button';
-import type { CollapsibleIconProps } from '../collapsible/Collapsible';
+import { Collapsible } from '../collapsible';
 import {
   Drawer,
   DrawerContent,
@@ -18,7 +18,7 @@ import {
   DrawerViewport,
 } from '../drawer/Drawer';
 import { Icon } from '../icon';
-import { ListGroup, ListGroupHeader, ListGroupHeaderActions, ListGroupLabel, type ListGroupProps } from '../list/List';
+import { List } from '../list';
 import {
   Panel,
   PanelFooter,
@@ -301,24 +301,24 @@ function SidebarFooter({
 
 /** The row above a group's rows. It folds away while the sidebar shows only icons. Put a `SidebarGroupLabel` in it. */
 function SidebarGroupHeader({ className, ...props }: Action.Box.Props): React.JSX.Element {
-  return <ListGroupHeader data-sidebar-collapse="fold" data-sidebar="group-header" className={className} {...props} />;
+  return <List.GroupHeader data-sidebar-collapse="fold" data-sidebar="group-header" className={className} {...props} />;
 }
 
-/** A trailing slot of a `SidebarGroupHeader` for a button or an icon: a `ListGroupHeaderActions`. */
+/** A trailing slot of a `SidebarGroupHeader` for a button or an icon: a `List.GroupHeaderActions`. */
 function SidebarGroupHeaderActions(props: Action.Addon.Props): React.JSX.Element {
-  return <ListGroupHeaderActions {...props} />;
+  return <List.GroupHeaderActions {...props} />;
 }
 
 /** The title of a `SidebarGroup`. Give it an `id` and point the group's `aria-labelledby` at it. */
 function SidebarGroupLabel(props: Text.Props): React.JSX.Element {
-  return <ListGroupLabel {...props} />;
+  return <List.GroupLabel {...props} />;
 }
 
-type SidebarGroupProps = ListGroupProps;
+type SidebarGroupProps = List.Group.Props;
 
 /** A set of rows. Put a `SidebarGroupHeader` first and name the group with `aria-labelledby` pointing at its `id`. */
 function SidebarGroup(props: SidebarGroupProps): React.JSX.Element {
-  return <ListGroup {...props} />;
+  return <List.Group {...props} />;
 }
 
 /**
@@ -392,7 +392,7 @@ function SidebarButtonAddon({ className, ...props }: TreeButtonAddonProps): Reac
 }
 
 /** The chevron at the end of a branch row: a `TreeChevron`, hidden while the sidebar shows only icons. */
-function SidebarMenuChevron(props: CollapsibleIconProps): React.ReactNode {
+function SidebarMenuChevron(props: Collapsible.Icon.Props): React.ReactNode {
   return <TreeChevron data-sidebar-collapse="fade" {...props} />;
 }
 

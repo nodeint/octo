@@ -6,18 +6,7 @@ import * as React from 'react';
 
 import type { FieldWidth } from '../../lib/field-width';
 import { Icon } from '../icon';
-import {
-  List,
-  ListGroup,
-  ListGroupHeader,
-  ListGroupLabel,
-  ListItem,
-  ListItemAddon,
-  ListItemContent,
-  ListItemTitle,
-  ListPopupContent,
-  type ListPopupContentProps,
-} from '../list/List';
+import { List } from '../list';
 import { Separator } from '../separator';
 
 type SelectTriggerSize = 'xs' | 'sm' | 'md' | 'lg'
@@ -47,7 +36,7 @@ function Select<Value, Multiple extends boolean | undefined = false>({
 }
 
 function SelectGroup(props: SelectPrimitive.Group.Props): React.JSX.Element {
-  return <SelectPrimitive.Group data-select="group" render={<ListGroup />} {...props} />;
+  return <SelectPrimitive.Group data-select="group" render={<List.Group />} {...props} />;
 }
 
 function SelectValue({ className, ...props }: SelectPrimitive.Value.Props): React.JSX.Element {
@@ -134,12 +123,12 @@ function SelectPopup({
   );
 }
 
-type SelectContentProps = ListPopupContentProps
+type SelectContentProps = List.PopupContent.Props
 
-/** The column of items with scroll buttons, a `ListPopupContent`. Put it inside a `SelectPopup`. */
+/** The column of items with scroll buttons, a `List.PopupContent`. Put it inside a `SelectPopup`. */
 function SelectContent({ className, children, width = 'anchor', style, ...props }: SelectContentProps): React.JSX.Element {
   return (
-    <ListPopupContent
+    <List.PopupContent
       data-select="content"
       width={width}
       overflowY="hidden"
@@ -149,30 +138,30 @@ function SelectContent({ className, children, width = 'anchor', style, ...props 
       {...props}
     >
       <SelectScrollUpButton />
-      <SelectPrimitive.List render={<List gap="xs" data-select="list" />}>{children}</SelectPrimitive.List>
+      <SelectPrimitive.List render={<List.Root gap="xs" data-select="list" />}>{children}</SelectPrimitive.List>
       <SelectScrollDownButton />
-    </ListPopupContent>
+    </List.PopupContent>
   );
 }
 
-/** The title of a group, in a `ListGroupHeader`. */
+/** The title of a group, in a `List.GroupHeader`. */
 function SelectLabel({ children, ...props }: SelectPrimitive.GroupLabel.Props): React.JSX.Element {
   return (
-    <SelectPrimitive.GroupLabel data-select="label" render={<ListGroupHeader />} {...props}>
-      <ListGroupLabel>{children}</ListGroupLabel>
+    <SelectPrimitive.GroupLabel data-select="label" render={<List.GroupHeader />} {...props}>
+      <List.GroupLabel>{children}</List.GroupLabel>
     </SelectPrimitive.GroupLabel>
   );
 }
 
 function SelectItem({ children, ...props }: SelectPrimitive.Item.Props): React.JSX.Element {
   return (
-    <SelectPrimitive.Item data-select="item" render={<ListItem />} {...props}>
-      <ListItemContent>
-        <SelectPrimitive.ItemText render={<ListItemTitle />}>{children}</SelectPrimitive.ItemText>
-      </ListItemContent>
-      <ListItemAddon align="end" data-select="item-indicator">
+    <SelectPrimitive.Item data-select="item" render={<List.Item />} {...props}>
+      <List.ItemContent>
+        <SelectPrimitive.ItemText render={<List.ItemTitle />}>{children}</SelectPrimitive.ItemText>
+      </List.ItemContent>
+      <List.ItemAddon align="end" data-select="item-indicator">
         <SelectPrimitive.ItemIndicator render={<Icon name="check" />} />
-      </ListItemAddon>
+      </List.ItemAddon>
     </SelectPrimitive.Item>
   );
 }

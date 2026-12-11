@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { FieldWidth } from '@workspace/ds';
 import { Icon } from '@workspace/ds/icon';
 import { Input } from '@workspace/ds/input';
-import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupText } from '@workspace/ds/input-group';
+import { InputGroup } from '@workspace/ds/input-group';
 import { Textarea } from '@workspace/ds/textarea';
 import { expect, userEvent } from 'storybook/test';
 
@@ -17,7 +17,7 @@ const stack = { display: 'grid', gap: '1rem' } as const;
 
 const meta = {
   title: 'Components/InputGroup',
-  component: InputGroup,
+  component: InputGroup.Root,
   tags: ['autodocs'],
   argTypes: {
     variant: {
@@ -48,14 +48,14 @@ const meta = {
           'ring, and the `Input` inside keeps only its text. Use it to attach a hint or an action to one field; use',
           '`Field` to label a field and `Select` to pick from a list.',
           '',
-          '- `InputGroupAddon` takes `align`: `inline-start`, `inline-end`, `block-start` or `block-end`.',
+          '- `InputGroup.Addon` takes `align`: `inline-start`, `inline-end`, `block-start` or `block-end`.',
           '- A block addon turns the group into a column, for a multi-line field.',
-          '- `InputGroupButton` is an `Action`; it takes the group size, one step below the group.',
+          '- `InputGroup.Button` is an `Action`; it takes the group size, one step below the group.',
         ].join('\n'),
       },
     },
   },
-} satisfies Meta<typeof InputGroup>;
+} satisfies Meta<typeof InputGroup.Root>;
 
 export default meta;
 
@@ -64,12 +64,12 @@ type Story = StoryObj<typeof meta>;
 export const Demo: Story = {
   parameters: { docs: { description: { story: 'A search field with a leading icon. Use the controls to change the variant and size.' } } },
   render: (args) => (
-    <InputGroup {...args}>
-      <InputGroupAddon>
+    <InputGroup.Root {...args}>
+      <InputGroup.Addon>
         <Icon name="search" />
-      </InputGroupAddon>
+      </InputGroup.Addon>
       <Input placeholder="Search..." aria-label="Search" />
-    </InputGroup>
+    </InputGroup.Root>
   ),
 };
 
@@ -79,15 +79,15 @@ export const Variants: Story = {
     <div style={stack}>
       {VARIANTS.map((variant) => (
         <Captioned key={variant} caption={variant}>
-          <InputGroup {...args} variant={variant}>
-            <InputGroupAddon>
+          <InputGroup.Root {...args} variant={variant}>
+            <InputGroup.Addon>
               <Icon name="search" />
-            </InputGroupAddon>
+            </InputGroup.Addon>
             <Input placeholder={variant} aria-label={variant} />
-            <InputGroupAddon align="inline-end">
-              <InputGroupButton>Search</InputGroupButton>
-            </InputGroupAddon>
-          </InputGroup>
+            <InputGroup.Addon align="inline-end">
+              <InputGroup.Button>Search</InputGroup.Button>
+            </InputGroup.Addon>
+          </InputGroup.Root>
         </Captioned>
       ))}
     </div>
@@ -99,17 +99,17 @@ export const Sizes: Story = {
   render: (args) => (
     <Matrix rows={SIZES} columns={['group']}>
       {(size) => (
-        <InputGroup {...args} size={size}>
-          <InputGroupAddon>
+        <InputGroup.Root {...args} size={size}>
+          <InputGroup.Addon>
             <Icon name="search" />
-          </InputGroupAddon>
+          </InputGroup.Addon>
           <Input placeholder={size} aria-label={size} />
-          <InputGroupAddon align="inline-end">
-            <InputGroupButton shape="icon" aria-label={`Clear ${size}`}>
+          <InputGroup.Addon align="inline-end">
+            <InputGroup.Button shape="icon" aria-label={`Clear ${size}`}>
               <Icon name="x" />
-            </InputGroupButton>
-          </InputGroupAddon>
-        </InputGroup>
+            </InputGroup.Button>
+          </InputGroup.Addon>
+        </InputGroup.Root>
       )}
     </Matrix>
   ),
@@ -121,10 +121,10 @@ export const Widths: Story = {
     <div style={stack}>
       {WIDTHS.map((width) => (
         <Captioned key={width} caption={width}>
-          <InputGroup width={width}>
+          <InputGroup.Root width={width}>
             <Input placeholder="Search" aria-label={width} />
-            <InputGroupAddon align="inline-end"><Icon name="search" size="sm" /></InputGroupAddon>
-          </InputGroup>
+            <InputGroup.Addon align="inline-end"><Icon name="search" size="sm" /></InputGroup.Addon>
+          </InputGroup.Root>
         </Captioned>
       ))}
     </div>
@@ -140,12 +140,12 @@ export const Addons: Story = {
     <div style={stack}>
       {ALIGNS.map((align) => (
         <Captioned key={align} caption={align}>
-          <InputGroup {...args}>
+          <InputGroup.Root {...args}>
             {align === 'block-start' || align === 'block-end' ? <Textarea aria-label={align} placeholder="Message" /> : <Input aria-label={align} placeholder="Value" />}
-            <InputGroupAddon align={align}>
-              <InputGroupText>{align}</InputGroupText>
-            </InputGroupAddon>
-          </InputGroup>
+            <InputGroup.Addon align={align}>
+              <InputGroup.Text>{align}</InputGroup.Text>
+            </InputGroup.Addon>
+          </InputGroup.Root>
         </Captioned>
       ))}
     </div>
@@ -156,87 +156,87 @@ export const Icons: Story = {
   parameters: { docs: { description: { story: 'Icon addons at the start, at the end, on both sides, and several in one addon.' } } },
   render: (args) => (
     <div style={stack}>
-      <InputGroup {...args}>
+      <InputGroup.Root {...args}>
         <Input placeholder="Search..." aria-label="Search" />
-        <InputGroupAddon>
+        <InputGroup.Addon>
           <Icon name="search" />
-        </InputGroupAddon>
-      </InputGroup>
-      <InputGroup {...args}>
+        </InputGroup.Addon>
+      </InputGroup.Root>
+      <InputGroup.Root {...args}>
         <Input placeholder="Card number" aria-label="Card number" />
-        <InputGroupAddon>
+        <InputGroup.Addon>
           <Icon name="hash" />
-        </InputGroupAddon>
-        <InputGroupAddon align="inline-end">
+        </InputGroup.Addon>
+        <InputGroup.Addon align="inline-end">
           <Icon name="check" />
-        </InputGroupAddon>
-      </InputGroup>
-      <InputGroup {...args}>
+        </InputGroup.Addon>
+      </InputGroup.Root>
+      <InputGroup.Root {...args}>
         <Input placeholder="Rating" aria-label="Rating" />
-        <InputGroupAddon align="inline-end">
+        <InputGroup.Addon align="inline-end">
           <Icon name="star" />
           <Icon name="info" />
-        </InputGroupAddon>
-      </InputGroup>
+        </InputGroup.Addon>
+      </InputGroup.Root>
     </div>
   ),
 };
 
 export const Text: Story = {
-  parameters: { docs: { description: { story: '`InputGroupText` in an addon gives a prefix or suffix: a currency, a scheme, a domain.' } } },
+  parameters: { docs: { description: { story: '`InputGroup.Text` in an addon gives a prefix or suffix: a currency, a scheme, a domain.' } } },
   render: (args) => (
     <div style={stack}>
-      <InputGroup {...args}>
-        <InputGroupAddon>
-          <InputGroupText>$</InputGroupText>
-        </InputGroupAddon>
+      <InputGroup.Root {...args}>
+        <InputGroup.Addon>
+          <InputGroup.Text>$</InputGroup.Text>
+        </InputGroup.Addon>
         <Input placeholder="0.00" aria-label="Amount" />
-        <InputGroupAddon align="inline-end">
-          <InputGroupText>USD</InputGroupText>
-        </InputGroupAddon>
-      </InputGroup>
-      <InputGroup {...args}>
-        <InputGroupAddon>
-          <InputGroupText>https://</InputGroupText>
-        </InputGroupAddon>
+        <InputGroup.Addon align="inline-end">
+          <InputGroup.Text>USD</InputGroup.Text>
+        </InputGroup.Addon>
+      </InputGroup.Root>
+      <InputGroup.Root {...args}>
+        <InputGroup.Addon>
+          <InputGroup.Text>https://</InputGroup.Text>
+        </InputGroup.Addon>
         <Input placeholder="example.com" aria-label="Domain" />
-      </InputGroup>
-      <InputGroup {...args}>
+      </InputGroup.Root>
+      <InputGroup.Root {...args}>
         <Input placeholder="username" aria-label="Username" />
-        <InputGroupAddon align="inline-end">
-          <InputGroupText>@company.com</InputGroupText>
-        </InputGroupAddon>
-      </InputGroup>
+        <InputGroup.Addon align="inline-end">
+          <InputGroup.Text>@company.com</InputGroup.Text>
+        </InputGroup.Addon>
+      </InputGroup.Root>
     </div>
   ),
 };
 
 export const Buttons: Story = {
-  parameters: { docs: { description: { story: '`InputGroupButton` as an icon button, a labelled button, and a paint other than the default.' } } },
+  parameters: { docs: { description: { story: '`InputGroup.Button` as an icon button, a labelled button, and a paint other than the default.' } } },
   render: (args) => (
     <div style={stack}>
-      <InputGroup {...args}>
+      <InputGroup.Root {...args}>
         <Input defaultValue="https://example.com/octo" readOnly aria-label="Link" />
-        <InputGroupAddon align="inline-end">
-          <InputGroupButton shape="icon" aria-label="Copy">
+        <InputGroup.Addon align="inline-end">
+          <InputGroup.Button shape="icon" aria-label="Copy">
             <Icon name="copy" />
-          </InputGroupButton>
-        </InputGroupAddon>
-      </InputGroup>
-      <InputGroup {...args}>
+          </InputGroup.Button>
+        </InputGroup.Addon>
+      </InputGroup.Root>
+      <InputGroup.Root {...args}>
         <Input placeholder="Type to search..." aria-label="Search" />
-        <InputGroupAddon align="inline-end">
-          <InputGroupButton variant="secondary">Search</InputGroupButton>
-        </InputGroupAddon>
-      </InputGroup>
-      <InputGroup {...args}>
+        <InputGroup.Addon align="inline-end">
+          <InputGroup.Button variant="secondary">Search</InputGroup.Button>
+        </InputGroup.Addon>
+      </InputGroup.Root>
+      <InputGroup.Root {...args}>
         <Input placeholder="Pick an option" aria-label="Option" />
-        <InputGroupAddon align="inline-end">
-          <InputGroupButton>
+        <InputGroup.Addon align="inline-end">
+          <InputGroup.Button>
             Options <Icon name="chevron-down" />
-          </InputGroupButton>
-        </InputGroupAddon>
-      </InputGroup>
+          </InputGroup.Button>
+        </InputGroup.Addon>
+      </InputGroup.Root>
     </div>
   ),
 };
@@ -244,15 +244,15 @@ export const Buttons: Story = {
 export const Keyboard: Story = {
   parameters: { docs: { description: { story: 'A key hint at the end of the group, written with a native `kbd`.' } } },
   render: (args) => (
-    <InputGroup {...args}>
-      <InputGroupAddon>
+    <InputGroup.Root {...args}>
+      <InputGroup.Addon>
         <Icon name="search" />
-      </InputGroupAddon>
+      </InputGroup.Addon>
       <Input placeholder="Search..." aria-label="Search" />
-      <InputGroupAddon align="inline-end">
+      <InputGroup.Addon align="inline-end">
         <kbd>⌘K</kbd>
-      </InputGroupAddon>
-    </InputGroup>
+      </InputGroup.Addon>
+    </InputGroup.Root>
   ),
 };
 
@@ -262,24 +262,24 @@ export const MultiLineField: Story = {
     docs: { description: { story: 'A multi-line field with a block addon above and below; the group grows to fit.' } },
   },
   render: (args) => (
-    <InputGroup {...args}>
+    <InputGroup.Root {...args}>
       <Textarea placeholder="console.log('Hello, world!');" aria-label="Code" rows={4} />
-      <InputGroupAddon align="block-start">
-        <InputGroupText>
+      <InputGroup.Addon align="block-start">
+        <InputGroup.Text>
           <Icon name="code-2" />
           script.js
-        </InputGroupText>
-        <InputGroupButton shape="icon" aria-label="Copy" style={{ marginInlineStart: 'auto' }}>
+        </InputGroup.Text>
+        <InputGroup.Button shape="icon" aria-label="Copy" style={{ marginInlineStart: 'auto' }}>
           <Icon name="copy" />
-        </InputGroupButton>
-      </InputGroupAddon>
-      <InputGroupAddon align="block-end">
-        <InputGroupText>Line 1, Column 1</InputGroupText>
-        <InputGroupButton variant="default" size="sm" style={{ marginInlineStart: 'auto' }}>
+        </InputGroup.Button>
+      </InputGroup.Addon>
+      <InputGroup.Addon align="block-end">
+        <InputGroup.Text>Line 1, Column 1</InputGroup.Text>
+        <InputGroup.Button variant="default" size="sm" style={{ marginInlineStart: 'auto' }}>
           Run
-        </InputGroupButton>
-      </InputGroupAddon>
-    </InputGroup>
+        </InputGroup.Button>
+      </InputGroup.Addon>
+    </InputGroup.Root>
   ),
 };
 
@@ -289,12 +289,12 @@ export const Disabled: Story = {
     <div style={stack}>
       {VARIANTS.map((variant) => (
         <Captioned key={variant} caption={variant}>
-          <InputGroup {...args} variant={variant}>
+          <InputGroup.Root {...args} variant={variant}>
             <Input disabled placeholder="Disabled" aria-label={`Disabled ${variant}`} />
-            <InputGroupAddon>
+            <InputGroup.Addon>
               <Icon name="search" />
-            </InputGroupAddon>
-          </InputGroup>
+            </InputGroup.Addon>
+          </InputGroup.Root>
         </Captioned>
       ))}
     </div>
@@ -304,12 +304,12 @@ export const Disabled: Story = {
 export const Invalid: Story = {
   parameters: { docs: { description: { story: '`aria-invalid` on the field paints the invalid border and halo on the group.' } } },
   render: (args) => (
-    <InputGroup {...args}>
+    <InputGroup.Root {...args}>
       <Input aria-invalid defaultValue="Invalid value" aria-label="Invalid" />
-      <InputGroupAddon align="inline-end">
+      <InputGroup.Addon align="inline-end">
         <Icon name="info" />
-      </InputGroupAddon>
-    </InputGroup>
+      </InputGroup.Addon>
+    </InputGroup.Root>
   ),
 };
 
@@ -317,15 +317,15 @@ export const Rtl: Story = {
   parameters: { docs: { description: { story: 'In a right-to-left context the start and end addons swap sides.' } } },
   render: (args) => (
     <div dir="rtl">
-      <InputGroup {...args}>
-        <InputGroupAddon>
+      <InputGroup.Root {...args}>
+        <InputGroup.Addon>
           <Icon name="search" />
-        </InputGroupAddon>
+        </InputGroup.Addon>
         <Input placeholder="بحث..." aria-label="بحث" />
-        <InputGroupAddon align="inline-end">
-          <InputGroupText>١٢ نتيجة</InputGroupText>
-        </InputGroupAddon>
-      </InputGroup>
+        <InputGroup.Addon align="inline-end">
+          <InputGroup.Text>١٢ نتيجة</InputGroup.Text>
+        </InputGroup.Addon>
+      </InputGroup.Root>
     </div>
   ),
 };
@@ -334,12 +334,12 @@ export const AddonClickFocusesField: Story = {
   tags: ['!autodocs'],
   parameters: { docs: { description: { story: 'Pressing an icon addon moves focus to the field.' } } },
   render: (args) => (
-    <InputGroup {...args}>
-      <InputGroupAddon>
+    <InputGroup.Root {...args}>
+      <InputGroup.Addon>
         <Icon name="search" data-testid="addon-icon" />
-      </InputGroupAddon>
+      </InputGroup.Addon>
       <Input placeholder="Search..." aria-label="Search" />
-    </InputGroup>
+    </InputGroup.Root>
   ),
   play: async ({ canvas }) => {
     await userEvent.click(canvas.getByTestId('addon-icon'));

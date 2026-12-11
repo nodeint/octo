@@ -8,15 +8,7 @@ import { Toggle } from '../toggle';
 
 type ToggleGroupVariant = GroupVariant
 
-function ToggleGroup<Value extends string = string>({
-  className,
-  variant = 'ghost',
-  size,
-  orientation = 'horizontal',
-  wrap = false,
-  render,
-  ...props
-}: ToggleGroupPrimitive.Props<Value> & {
+type ToggleGroupProps<Value extends string = string> = ToggleGroupPrimitive.Props<Value> & {
   /**
    * Sets the identity colors (fill, text, border) of the toggles inside, over their own variant,
    * as ButtonGroup does.
@@ -30,7 +22,17 @@ function ToggleGroup<Value extends string = string>({
   orientation?: 'horizontal' | 'vertical'
   /** Toggles wrap onto the next line, and the group can shrink below its content width. */
   wrap?: boolean
-}): React.JSX.Element {
+}
+
+function ToggleGroup<Value extends string = string>({
+  className,
+  variant = 'ghost',
+  size,
+  orientation = 'horizontal',
+  wrap = false,
+  render,
+  ...props
+}: ToggleGroup.Props<Value>): React.JSX.Element {
   const paint = resolveGroupPaint(variant);
   return (
     <ToggleGroupPrimitive
@@ -49,5 +51,10 @@ function ToggleGroup<Value extends string = string>({
   );
 }
 
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: `ToggleGroup.Props`, `.Variant`
+namespace ToggleGroup {
+  export type Props<Value extends string = string> = ToggleGroupProps<Value>;
+  export type Variant = ToggleGroupVariant;
+}
+
 export { ToggleGroup };
-export type { ToggleGroupVariant };

@@ -1,31 +1,22 @@
 import { Toolbar as ToolbarPrimitive } from '@base-ui/react/toolbar';
 
-import { type ActionVariant, type ApprovedActionPaint, resolveToggleVariant, type TogglePaint, withDefaultVariant } from '../../lib/action';
+import { type ApprovedActionPaint, resolveToggleVariant, type TogglePaint, withDefaultVariant } from '../../lib/action';
 import { paintName, type SurfaceEmphasis, type SurfaceTone } from '../../lib/paint';
-import { cn } from '../../lib/utils';
 import { Action } from '../action';
-import { Button } from '../button';
-import { type ButtonGroupSize } from '../button-group/ButtonGroup';
+import { Button as ButtonBase } from '../button';
+import { ButtonGroup } from '../button-group';
 import { Stack } from '../stack';
-import { Toggle } from '../toggle';
+import { Toggle as ToggleBase } from '../toggle';
 
 /** A horizontal strip; vertical is not supported. */
-type ToolbarProps = Omit<ToolbarPrimitive.Root.Props, 'orientation'> & {
-  /** Sets the identity colors of the buttons, toggles and inputs inside, over their own paint, as ButtonGroup does. */
-  tone?: SurfaceTone
-  /** How the rail is painted. */
-  emphasis?: SurfaceEmphasis
-  /** One step of the control scale. The items inside take it and cannot override it. */
-  size?: ButtonGroupSize
-}
-
-function Toolbar({
+function Root({
   className,
   tone = 'base',
   emphasis = 'surface',
   size = 'md',
+  render,
   ...props
-}: ToolbarProps): React.JSX.Element {
+}: Root.Props): React.JSX.Element {
   return (
     <ToolbarPrimitive.Root
       data-toolbar="root"
@@ -33,44 +24,53 @@ function Toolbar({
       data-group-size={size}
       data-group="root"
       className={className}
-      render={<Stack orientation="horizontal" gap="0" />}
+      render={render ?? <Stack orientation="horizontal" gap="0" />}
       {...props}
     />
   );
 }
 
-function ToolbarGroup({
-  className,
-  ...props
-}: ToolbarPrimitive.Group.Props): React.JSX.Element {
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Toolbar.Root.Props`
+namespace Root {
+  export type Props = Omit<ToolbarPrimitive.Root.Props, 'orientation'> & {
+    /** Sets the identity colors of the buttons, toggles and inputs inside, over their own paint, like ButtonGroup. */
+    tone?: SurfaceTone
+    /** How the rail is painted. */
+    emphasis?: SurfaceEmphasis
+    /** One step of the control scale. The items inside take it and cannot override it. */
+    size?: ButtonGroup.Size
+  };
+}
+
+function Group({ className, render, ...props }: Group.Props): React.JSX.Element {
   return (
     <ToolbarPrimitive.Group
       data-toolbar="group"
       className={className}
-      render={<Stack orientation="horizontal" gap="0" />}
+      render={render ?? <Stack orientation="horizontal" gap="0" />}
       {...props}
     />
   );
 }
 
-type ToolbarButtonProps = ToolbarPrimitive.Button.Props & ApprovedActionPaint & {
-  size?: Button.Size
-  shape?: Button.Shape
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Toolbar.Group.Props`
+namespace Group {
+  export type Props = ToolbarPrimitive.Group.Props;
 }
 
 /**
  * Toolbar item button. Compose popups via Base UI `render`:
- * `<ToolbarButton render={<DropdownMenuTrigger />} />`
- * Tooltip: `<TooltipTrigger render={<ToolbarButton />} />`
+ * `<Toolbar.Button render={<DropdownMenu.Trigger />} />`
+ * Tooltip: `<Tooltip.Trigger render={<Toolbar.Button />} />`
  */
-function ToolbarButton({
+function Button({
   className,
   style,
   size = 'md',
   shape = 'default',
   render,
   ...props
-}: ToolbarButtonProps): React.JSX.Element {
+}: Button.Props): React.JSX.Element {
   return (
     <Action.Root<'button'>
       data-toolbar="button"
@@ -78,10 +78,10 @@ function ToolbarButton({
       shape={shape}
       render={(
         <ToolbarPrimitive.Button
-          className={cn('button', className)}
+          className={className}
           style={style}
           focusableWhenDisabled={false}
-          render={render}
+          render={render ?? <button type="button" />}
         />
       )}
       {...withDefaultVariant(props, 'ghost')}
@@ -89,21 +89,21 @@ function ToolbarButton({
   );
 }
 
-type ToolbarToggleProps = Omit<ToolbarButtonProps, 'aria-pressed' | 'variant' | 'tone' | 'emphasis' | 'size'> & TogglePaint & {
-  size?: Toggle.Size
-  /** Controlled pressed state (two-state toolbar item). */
-  pressed?: boolean
-  /** Fill the glyph while pressed, as Toggle does. */
-  fillIcon?: boolean
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Toolbar.Button.Props`
+namespace Button {
+  export type Props = ToolbarPrimitive.Button.Props & ApprovedActionPaint & {
+    size?: ButtonBase.Size
+    shape?: ButtonBase.Shape
+  };
 }
 
 /**
  * Two-state toolbar item — still a Base UI `Toolbar.Button` (roving focus),
  * with the `toggle` recipe's pressed skin (`aria-pressed` / `data-pressed`).
  * Not a two-segment strip; use one toggle per binary mode.
- * Tooltip: `<TooltipTrigger render={<ToolbarToggle />} />`
+ * Tooltip: `<Tooltip.Trigger render={<Toolbar.Toggle />} />`
  */
-function ToolbarToggle({
+function Toggle({
   className,
   style,
   variant,
@@ -114,7 +114,7 @@ function ToolbarToggle({
   fillIcon = false,
   render,
   ...props
-}: ToolbarToggleProps): React.JSX.Element {
+}: Toggle.Props): React.JSX.Element {
   return (
     <Action.Root<'button'>
       type="button"
@@ -130,7 +130,7 @@ function ToolbarToggle({
         <ToolbarPrimitive.Button
           className={className}
           style={style}
-          render={render}
+          render={render ?? <button type="button" />}
         />
       )}
       {...props}
@@ -138,10 +138,18 @@ function ToolbarToggle({
   );
 }
 
-function ToolbarLink({
-  className,
-  ...props
-}: ToolbarPrimitive.Link.Props): React.JSX.Element {
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Toolbar.Toggle.Props`
+namespace Toggle {
+  export type Props = Omit<Button.Props, 'aria-pressed' | 'variant' | 'tone' | 'emphasis' | 'size'> & TogglePaint & {
+    size?: ToggleBase.Size
+    /** Controlled pressed state (two-state toolbar item). */
+    pressed?: boolean
+    /** Fill the glyph while pressed, as Toggle does. */
+    fillIcon?: boolean
+  };
+}
+
+function Link({ className, ...props }: Link.Props): React.JSX.Element {
   return (
     <ToolbarPrimitive.Link
       data-toolbar="link"
@@ -151,10 +159,12 @@ function ToolbarLink({
   );
 }
 
-function ToolbarInput({
-  className,
-  ...props
-}: ToolbarPrimitive.Input.Props): React.JSX.Element {
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Toolbar.Link.Props`
+namespace Link {
+  export type Props = ToolbarPrimitive.Link.Props;
+}
+
+function Input({ className, ...props }: Input.Props): React.JSX.Element {
   return (
     <ToolbarPrimitive.Input
       data-field-control="root"
@@ -164,16 +174,12 @@ function ToolbarInput({
   );
 }
 
-type ToolbarSeparatorProps = Omit<ToolbarPrimitive.Separator.Props, 'orientation'> & {
-  /** Runs the line the full height of the toolbar. Off by default: the line stops short of the top and bottom edge. */
-  bleed?: boolean
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Toolbar.Input.Props`
+namespace Input {
+  export type Props = ToolbarPrimitive.Input.Props;
 }
 
-function ToolbarSeparator({
-  className,
-  bleed = false,
-  ...props
-}: ToolbarSeparatorProps): React.JSX.Element {
+function Separator({ className, bleed = false, ...props }: Separator.Props): React.JSX.Element {
   return (
     <ToolbarPrimitive.Separator
       data-toolbar="separator"
@@ -186,25 +192,12 @@ function ToolbarSeparator({
   );
 }
 
-export {
-  Toolbar,
-  ToolbarButton,
-  ToolbarGroup,
-  ToolbarInput,
-  ToolbarLink,
-  ToolbarSeparator,
-  ToolbarToggle,
-};
-type ToolbarButtonSize = Button.Size
-type ToolbarButtonShape = Button.Shape
-type ToolbarButtonVariant = ActionVariant
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Toolbar.Separator.Props`
+namespace Separator {
+  export type Props = Omit<ToolbarPrimitive.Separator.Props, 'orientation'> & {
+    /** Runs the line the full height of the toolbar. Off by default: it stops short of the top and bottom edge. */
+    bleed?: boolean
+  };
+}
 
-export type {
-  ToolbarButtonProps,
-  ToolbarButtonShape,
-  ToolbarButtonSize,
-  ToolbarButtonVariant,
-  ToolbarProps,
-  ToolbarSeparatorProps,
-  ToolbarToggleProps,
-};
+export { Button, Group, Input, Link, Root, Separator, Toggle };

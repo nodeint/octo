@@ -1,15 +1,8 @@
 import * as React from 'react';
 
 import { cn } from '../../lib/utils';
-import {
-  Collapsible,
-  CollapsibleGuide,
-  CollapsibleIcon,
-  CollapsiblePanel,
-  type CollapsiblePanelProps,
-  type CollapsibleProps,
-  CollapsibleTrigger,
-} from '../collapsible/Collapsible';
+import { Box } from '../box';
+import { Collapsible } from '../collapsible';
 import { Stack } from '../stack';
 import { Text } from '../text';
 import { TextButton } from '../text-button';
@@ -96,33 +89,35 @@ function TraceDescription({ ...props }: Text.Props): React.JSX.Element {
   return <Text variant="caption" emphasis="muted" numeric {...props} />;
 }
 
-type TraceCollapsibleProps = CollapsibleProps;
+type TraceCollapsibleProps = Collapsible.Root.Props;
 
 /** A line that opens to show its details. Put a `TraceLine` in the trigger and the details in the content. */
 function TraceCollapsible({ ...props }: TraceCollapsibleProps): React.JSX.Element {
-  return <Collapsible {...props} />;
+  return <Collapsible.Root {...props} />;
 }
 
 /** The trigger takes the line as its child and adds the chevron that turns while the content is open. */
 function TraceCollapsibleTrigger({
   children,
   ...props
-}: React.ComponentProps<typeof CollapsibleTrigger>): React.JSX.Element {
+}: React.ComponentProps<typeof Collapsible.Trigger>): React.JSX.Element {
   return (
-    <CollapsibleTrigger render={<TextButton variant="ghost" />} {...props}>
+    <Collapsible.Trigger render={<TextButton variant="ghost" />} {...props}>
       {children}
-      <CollapsibleIcon />
-    </CollapsibleTrigger>
+      <Collapsible.Icon />
+    </Collapsible.Trigger>
   );
 }
 
-function TraceCollapsibleContent({ children, ...props }: CollapsiblePanelProps): React.JSX.Element {
+function TraceCollapsibleContent({ children, ...props }: Collapsible.Panel.Props): React.JSX.Element {
   return (
-    <CollapsiblePanel {...props}>
-      <CollapsibleGuide py="xs">
-        {children}
-      </CollapsibleGuide>
-    </CollapsiblePanel>
+    <Collapsible.Panel {...props}>
+      <Box pt="xs">
+        <Collapsible.Guide py="xs">
+          {children}
+        </Collapsible.Guide>
+      </Box>
+    </Collapsible.Panel>
   );
 }
 

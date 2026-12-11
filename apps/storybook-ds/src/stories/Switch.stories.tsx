@@ -1,7 +1,7 @@
 // Deviations from the shadcn page: the RTL example uses a `dir="rtl"` wrapper instead of the shadcn translation
 // helper, and the Size example uses this component's `md` size where shadcn names it `default`.
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Field, FieldChoiceCard, FieldDescription, FieldGroup, FieldHeader, FieldLabel, FieldTitle } from '@workspace/ds/field';
+import { Field } from '@workspace/ds/field';
 import { Switch } from '@workspace/ds/switch';
 
 import { SwitchControl } from '../support/choice';
@@ -35,97 +35,97 @@ export const Demo: Story = {
 
 export const Description: Story = {
   render: () => (
-    <Field orientation="horizontal">
-      <FieldHeader>
-        <FieldLabel htmlFor="switch-focus-mode">Share across devices</FieldLabel>
-        <FieldDescription>Focus is shared across devices, and turns off when you leave the app.</FieldDescription>
-      </FieldHeader>
+    <Field.Root orientation="horizontal">
+      <Field.Header>
+        <Field.Label htmlFor="switch-focus-mode">Share across devices</Field.Label>
+        <Field.Description>Focus is shared across devices, and turns off when you leave the app.</Field.Description>
+      </Field.Header>
       <SwitchControl id="switch-focus-mode" />
-    </Field>
+    </Field.Root>
   ),
 };
 
 export const ChoiceCard: Story = {
   render: () => (
-    <FieldGroup>
-      <FieldChoiceCard htmlFor="switch-share">
-        <Field orientation="horizontal">
-          <FieldHeader>
-            <FieldTitle>Share across devices</FieldTitle>
-            <FieldDescription>Focus is shared across devices, and turns off when you leave the app.</FieldDescription>
-          </FieldHeader>
+    <Field.Group>
+      <Field.ChoiceCard htmlFor="switch-share">
+        <Field.Root orientation="horizontal">
+          <Field.Header>
+            <Field.Title>Share across devices</Field.Title>
+            <Field.Description>Focus is shared across devices, and turns off when you leave the app.</Field.Description>
+          </Field.Header>
           <SwitchControl id="switch-share" />
-        </Field>
-      </FieldChoiceCard>
-      <FieldChoiceCard htmlFor="switch-notifications">
-        <Field orientation="horizontal">
-          <FieldHeader>
-            <FieldTitle>Enable notifications</FieldTitle>
-            <FieldDescription>Receive notifications when focus mode is enabled or disabled.</FieldDescription>
-          </FieldHeader>
+        </Field.Root>
+      </Field.ChoiceCard>
+      <Field.ChoiceCard htmlFor="switch-notifications">
+        <Field.Root orientation="horizontal">
+          <Field.Header>
+            <Field.Title>Enable notifications</Field.Title>
+            <Field.Description>Receive notifications when focus mode is enabled or disabled.</Field.Description>
+          </Field.Header>
           <SwitchControl id="switch-notifications" defaultChecked />
-        </Field>
-      </FieldChoiceCard>
-    </FieldGroup>
+        </Field.Root>
+      </Field.ChoiceCard>
+    </Field.Group>
   ),
 };
 
 export const Disabled: Story = {
   render: () => (
-    <Field orientation="horizontal" data-disabled>
+    <Field.Root orientation="horizontal" data-disabled>
       <SwitchControl id="switch-disabled" disabled />
-      <FieldLabel htmlFor="switch-disabled">Disabled</FieldLabel>
-    </Field>
+      <Field.Label htmlFor="switch-disabled">Disabled</Field.Label>
+    </Field.Root>
   ),
 };
 
 export const Invalid: Story = {
   render: () => (
-    <Field orientation="horizontal" data-invalid>
-      <FieldHeader>
-        <FieldLabel htmlFor="switch-terms">Accept terms and conditions</FieldLabel>
-        <FieldDescription>You must accept the terms and conditions to continue.</FieldDescription>
-      </FieldHeader>
+    <Field.Root orientation="horizontal" data-invalid>
+      <Field.Header>
+        <Field.Label htmlFor="switch-terms">Accept terms and conditions</Field.Label>
+        <Field.Description>You must accept the terms and conditions to continue.</Field.Description>
+      </Field.Header>
       <SwitchControl id="switch-terms" aria-invalid />
-    </Field>
+    </Field.Root>
   ),
 };
 
 export const InvalidChecked: Story = {
   parameters: { docs: { description: { story: 'A checked switch that is invalid fills its track with the destructive color.' } } },
   render: () => (
-    <Field orientation="horizontal" data-invalid>
+    <Field.Root orientation="horizontal" data-invalid>
       <SwitchControl id="switch-invalid-checked" defaultChecked aria-invalid />
-      <FieldLabel htmlFor="switch-invalid-checked">Accept terms and conditions</FieldLabel>
-    </Field>
+      <Field.Label htmlFor="switch-invalid-checked">Accept terms and conditions</Field.Label>
+    </Field.Root>
   ),
 };
 
 export const Size: Story = {
   render: () => (
-    <FieldGroup>
-      <Field orientation="horizontal">
+    <Field.Group>
+      <Field.Root orientation="horizontal">
         <SwitchControl id="switch-size-sm" size="sm" />
-        <FieldLabel htmlFor="switch-size-sm">Small</FieldLabel>
-      </Field>
-      <Field orientation="horizontal">
+        <Field.Label htmlFor="switch-size-sm">Small</Field.Label>
+      </Field.Root>
+      <Field.Root orientation="horizontal">
         <SwitchControl id="switch-size-md" size="md" />
-        <FieldLabel htmlFor="switch-size-md">Default</FieldLabel>
-      </Field>
-    </FieldGroup>
+        <Field.Label htmlFor="switch-size-md">Default</Field.Label>
+      </Field.Root>
+    </Field.Group>
   ),
 };
 
 export const Rtl: Story = {
   render: () => (
-    <Field orientation="horizontal" dir="rtl">
-      <FieldHeader>
-        <FieldLabel htmlFor="switch-focus-mode-rtl" dir="rtl">
+    <Field.Root orientation="horizontal" dir="rtl">
+      <Field.Header>
+        <Field.Label htmlFor="switch-focus-mode-rtl" dir="rtl">
           المشاركة عبر الأجهزة
-        </FieldLabel>
-        <FieldDescription dir="rtl">يتم مشاركة التركيز عبر الأجهزة، ويتم إيقاف تشغيله عند مغادرة التطبيق.</FieldDescription>
-      </FieldHeader>
+        </Field.Label>
+        <Field.Description dir="rtl">يتم مشاركة التركيز عبر الأجهزة، ويتم إيقاف تشغيله عند مغادرة التطبيق.</Field.Description>
+      </Field.Header>
       <SwitchControl id="switch-focus-mode-rtl" dir="rtl" />
-    </Field>
+    </Field.Root>
   ),
 };

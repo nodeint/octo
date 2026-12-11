@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '@workspace/ds/button';
 import { Icon } from '@workspace/ds/icon';
 import { Input } from '@workspace/ds/input';
-import { InputGroup, InputGroupAddon } from '@workspace/ds/input-group';
+import { InputGroup } from '@workspace/ds/input-group';
 import { Kbd } from '@workspace/ds/kbd';
 import { Stack } from '@workspace/ds/stack';
 import { Tooltip, TooltipContent, TooltipPopup, TooltipTrigger } from '@workspace/ds/tooltip';
@@ -20,7 +20,7 @@ const meta = {
       description: {
         component:
           'A key cap that names a key or a shortcut. Use `Kbd.Group` to line several keys up. '
-          + 'Place it in a `Button`, an `InputGroupAddon` or a `TooltipContent` to show the shortcut of that control.',
+          + 'Place it in a `Button`, an `InputGroup.Addon` or a `TooltipContent` to show the shortcut of that control.',
       },
     },
   },
@@ -66,18 +66,18 @@ export const InButton: Story = {
 export const InInputGroup: Story = {
   parameters: {
     storyWidth: 'md',
-    docs: { description: { story: 'A key cap in an `InputGroupAddon` shows the shortcut that focuses the input.' } },
+    docs: { description: { story: 'A key cap in an `InputGroup.Addon` shows the shortcut that focuses the input.' } },
   },
   render: () => (
-    <InputGroup>
+    <InputGroup.Root>
       <Input placeholder="Search..." aria-label="Search" />
-      <InputGroupAddon>
+      <InputGroup.Addon>
         <Icon name="search" />
-      </InputGroupAddon>
-      <InputGroupAddon align="inline-end">
+      </InputGroup.Addon>
+      <InputGroup.Addon align="inline-end">
         <Kbd.Root>⌘ K</Kbd.Root>
-      </InputGroupAddon>
-    </InputGroup>
+      </InputGroup.Addon>
+    </InputGroup.Root>
   ),
 };
 

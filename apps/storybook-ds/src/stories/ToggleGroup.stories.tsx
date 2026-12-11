@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Field, FieldDescription, FieldLabel } from '@workspace/ds/field';
+import { Field } from '@workspace/ds/field';
 import { Icon } from '@workspace/ds/icon';
 import { Toggle } from '@workspace/ds/toggle';
 import { ToggleGroup } from '@workspace/ds/toggle-group';
@@ -147,8 +147,8 @@ export const States: Story = {
 function FontWeightSelector(args: React.ComponentProps<typeof ToggleGroup>): React.JSX.Element {
   const [fontWeight, setFontWeight] = React.useState<string>('normal');
   return (
-    <Field>
-      <FieldLabel>Font Weight</FieldLabel>
+    <Field.Root>
+      <Field.Label>Font Weight</Field.Label>
       <ToggleGroup
         {...args}
         value={[fontWeight]}
@@ -171,10 +171,10 @@ function FontWeightSelector(args: React.ComponentProps<typeof ToggleGroup>): Rea
           </Toggle>
         ))}
       </ToggleGroup>
-      <FieldDescription>
+      <Field.Description>
         Use <code>font-{fontWeight}</code> to set the font weight.
-      </FieldDescription>
-    </Field>
+      </Field.Description>
+    </Field.Root>
   );
 }
 

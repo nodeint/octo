@@ -1,14 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Box } from '@workspace/ds/box';
 import { Button } from '@workspace/ds/button';
-import {
-  Collapsible,
-  CollapsibleGuide,
-  CollapsibleIcon,
-  CollapsiblePanel,
-  type CollapsibleProps,
-  CollapsibleTrigger,
-} from '@workspace/ds/collapsible';
+import { Collapsible } from '@workspace/ds/collapsible';
 import { Grid } from '@workspace/ds/grid';
 import { Input } from '@workspace/ds/input';
 import { Stack } from '@workspace/ds/stack';
@@ -26,7 +19,7 @@ const RIGHT_CHEVRON_TURN: Readonly<Record<string, string>> = { '--collapsible-ic
 
 const meta = {
   title: 'Components/Collapsible',
-  component: Collapsible,
+  component: Collapsible.Root,
   tags: ['autodocs'],
   argTypes: {
     open: { control: 'boolean', description: 'The current open state when controlled by the caller.' },
@@ -45,12 +38,12 @@ const meta = {
       description: {
         component: 'An inline disclosure that animates the height of one panel. Use it for secondary details, '
           + 'such as deployment metadata, and use Tabs to switch between peer views. Compose the trigger with '
-          + 'Button through `render` for a styled control, add CollapsibleIcon for a visual state cue, and put '
-          + 'CollapsibleGuide or any block padding inside CollapsiblePanel so it can collapse to zero height.',
+          + 'Button through `render` for a styled control, add Collapsible.Icon for a visual state cue, and put '
+          + 'Collapsible.Guide or any block padding inside Collapsible.Panel so it can collapse to zero height.',
       },
     },
   },
-} satisfies Meta<typeof Collapsible>;
+} satisfies Meta<typeof Collapsible.Root>;
 
 export default meta;
 
@@ -79,26 +72,26 @@ export const Demo: Story = {
     },
   },
   render: function Render(args) {
-    const [, updateArgs] = useArgs<CollapsibleProps>();
+    const [, updateArgs] = useArgs<Collapsible.Root.Props>();
     return (
       <Stack bordered radius="lg" p="lg" gap="lg">
         <Stack gap="xs">
           <Text render={<h3 />} variant="title-sm" style={{ margin: 0 }}>Web dashboard</Text>
           <Text variant="description">Latest deployment · v2.14.0</Text>
         </Stack>
-        <Collapsible
+        <Collapsible.Root
           {...args}
           onOpenChange={(open, details) => {
             args.onOpenChange?.(open, details);
             updateArgs({ open });
           }}
         >
-          <CollapsibleTrigger render={<Button variant="outline" justify="space-between" />}>
+          <Collapsible.Trigger render={<Button variant="outline" justify="space-between" />}>
             {DETAILS_LABEL}
-            <CollapsibleIcon />
-          </CollapsibleTrigger>
-          <CollapsiblePanel><Box pt="sm"><DeploymentMetadata /></Box></CollapsiblePanel>
-        </Collapsible>
+            <Collapsible.Icon />
+          </Collapsible.Trigger>
+          <Collapsible.Panel><Box pt="xs"><Box pt="sm"><DeploymentMetadata /></Box></Box></Collapsible.Panel>
+        </Collapsible.Root>
       </Stack>
     );
   },
@@ -115,15 +108,15 @@ export const OpenStates: Story = {
         <Stack key={availability} gap="md">
           {(['Closed', 'Open'] as const).map((state) => (
             <Framed key={state} caption={`${availability} · ${state}`}>
-              <Collapsible defaultOpen={state === 'Open'} disabled={availability === 'Disabled'}>
-                <CollapsibleTrigger render={<TextButton variant="ghost" />}>
-                  <CollapsibleIcon />
+              <Collapsible.Root defaultOpen={state === 'Open'} disabled={availability === 'Disabled'}>
+                <Collapsible.Trigger render={<TextButton variant="ghost" />}>
+                  <Collapsible.Icon />
                   <Text variant="label">Build settings</Text>
-                </CollapsibleTrigger>
-                <CollapsiblePanel>
+                </Collapsible.Trigger>
+                <Collapsible.Panel><Box pt="xs">
                   <Box pt="sm"><Text variant="description">Build command <code>pnpm build</code></Text></Box>
-                </CollapsiblePanel>
-              </Collapsible>
+                </Box></Collapsible.Panel>
+              </Collapsible.Root>
             </Framed>
           ))}
         </Stack>
@@ -137,13 +130,13 @@ export const FocusVisible: Story = {
     docs: { description: { story: 'The plain trigger draws a focus ring during keyboard navigation, verified under Vitest with a real Tab press.' } },
   },
   render: () => (
-    <Collapsible defaultOpen>
-      <CollapsibleTrigger render={<TextButton variant="ghost" />}>
-        <CollapsibleIcon />
+    <Collapsible.Root defaultOpen>
+      <Collapsible.Trigger render={<TextButton variant="ghost" />}>
+        <Collapsible.Icon />
         <Text variant="label">Deployment region</Text>
-      </CollapsibleTrigger>
-      <CollapsiblePanel><Box pt="sm"><Text variant="description">Singapore</Text></Box></CollapsiblePanel>
-    </Collapsible>
+      </Collapsible.Trigger>
+      <Collapsible.Panel><Box pt="xs"><Box pt="sm"><Text variant="description">Singapore</Text></Box></Box></Collapsible.Panel>
+    </Collapsible.Root>
   ),
   play: async ({ canvas }) => {
     const pointer = await browserPointer();
@@ -164,19 +157,19 @@ function ControlledDeployment(): React.JSX.Element {
       <Button variant="outline" size="sm" onClick={() => setOpen(!open)}>
         {open ? 'Hide details' : 'Show details'}
       </Button>
-      <Collapsible
+      <Collapsible.Root
         aria-label="Deployment"
         open={open}
         onOpenChange={setOpen}
         render={<Stack<'section'> render={<section />} bordered radius="md" p="md" gap="sm" />}
         style={{ alignSelf: 'stretch' }}
       >
-        <CollapsibleTrigger render={<TextButton variant="ghost" />} style={{ justifyContent: 'space-between' }}>
+        <Collapsible.Trigger render={<TextButton variant="ghost" />} style={{ justifyContent: 'space-between' }}>
           <Text variant="label">{DETAILS_LABEL}</Text>
-          <CollapsibleIcon />
-        </CollapsibleTrigger>
-        <CollapsiblePanel><Box pt="sm"><DeploymentMetadata /></Box></CollapsiblePanel>
-      </Collapsible>
+          <Collapsible.Icon />
+        </Collapsible.Trigger>
+        <Collapsible.Panel><Box pt="xs"><Box pt="sm"><DeploymentMetadata /></Box></Box></Collapsible.Panel>
+      </Collapsible.Root>
     </Stack>
   );
 }
@@ -197,15 +190,15 @@ export const ControlledOpen: Story = {
 
 function Group({ label, children }: { label: string; children: ReactNode }): React.JSX.Element {
   return (
-    <Collapsible defaultOpen>
-      <CollapsibleTrigger render={<TextButton variant="ghost" />}>
-        <CollapsibleIcon name="chevron-right" style={RIGHT_CHEVRON_TURN} />
+    <Collapsible.Root defaultOpen>
+      <Collapsible.Trigger render={<TextButton variant="ghost" />}>
+        <Collapsible.Icon name="chevron-right" style={RIGHT_CHEVRON_TURN} />
         <Text variant="label">{label}</Text>
-      </CollapsibleTrigger>
-      <CollapsiblePanel>
-        <CollapsibleGuide py="sm">{children}</CollapsibleGuide>
-      </CollapsiblePanel>
-    </Collapsible>
+      </Collapsible.Trigger>
+      <Collapsible.Panel><Box pt="xs">
+        <Collapsible.Guide py="sm">{children}</Collapsible.Guide>
+      </Box></Collapsible.Panel>
+    </Collapsible.Root>
   );
 }
 
@@ -233,17 +226,17 @@ export const Nested: Story = {
 
 function ReleaseNotes({ children, label }: { children: ReactNode; label: string }): React.JSX.Element {
   return (
-    <Collapsible defaultOpen>
-      <CollapsibleTrigger render={<TextButton variant="ghost" />} style={{ justifyContent: 'space-between' }}>
+    <Collapsible.Root defaultOpen>
+      <Collapsible.Trigger render={<TextButton variant="ghost" />} style={{ justifyContent: 'space-between' }}>
         <Text variant="label">{label}</Text>
-        <CollapsibleIcon />
-      </CollapsibleTrigger>
-      <CollapsiblePanel>
-        <CollapsibleGuide py="sm">
+        <Collapsible.Icon />
+      </Collapsible.Trigger>
+      <Collapsible.Panel><Box pt="xs">
+        <Collapsible.Guide py="sm">
           <Text render={<p />} variant="body-sm" style={{ margin: 0 }}>{children}</Text>
-        </CollapsibleGuide>
-      </CollapsiblePanel>
-    </Collapsible>
+        </Collapsible.Guide>
+      </Box></Collapsible.Panel>
+    </Collapsible.Root>
   );
 }
 
@@ -279,15 +272,15 @@ export const HiddenUntilFound: Story = {
   },
   render: () => (
     <Box bordered radius="md" p="md">
-      <Collapsible>
-        <CollapsibleTrigger render={<TextButton variant="ghost" />} style={{ justifyContent: 'space-between' }}>
+      <Collapsible.Root>
+        <Collapsible.Trigger render={<TextButton variant="ghost" />} style={{ justifyContent: 'space-between' }}>
           <Text variant="label">Audit record</Text>
-          <CollapsibleIcon />
-        </CollapsibleTrigger>
-        <CollapsiblePanel hiddenUntilFound>
+          <Collapsible.Icon />
+        </Collapsible.Trigger>
+        <Collapsible.Panel hiddenUntilFound><Box pt="xs">
           <Box pt="sm"><Text variant="description">Deployment ID <code>DEP-2140</code></Text></Box>
-        </CollapsiblePanel>
-      </Collapsible>
+        </Box></Collapsible.Panel>
+      </Collapsible.Root>
     </Box>
   ),
 };
@@ -300,18 +293,18 @@ export const KeepMounted: Story = {
     const summaryId = useId();
 
     return (
-      <Collapsible defaultOpen>
-        <CollapsibleTrigger render={<Button variant="outline" />}>
+      <Collapsible.Root defaultOpen>
+        <Collapsible.Trigger render={<Button variant="outline" />}>
           Release notes draft
-          <CollapsibleIcon />
-        </CollapsibleTrigger>
-        <CollapsiblePanel keepMounted>
+          <Collapsible.Icon />
+        </Collapsible.Trigger>
+        <Collapsible.Panel keepMounted><Box pt="xs">
           <Stack gap="xs" pt="sm">
             <Text<'label'> render={<label />} variant="label" htmlFor={summaryId}>Summary</Text>
             <Input id={summaryId} placeholder="Summarize this release" />
           </Stack>
-        </CollapsiblePanel>
-      </Collapsible>
+        </Box></Collapsible.Panel>
+      </Collapsible.Root>
     );
   },
   play: async ({ canvas }) => {
@@ -333,13 +326,13 @@ export const Keyboard: Story = {
     docs: { description: { story: 'Enter expands the focused trigger and Space collapses it again.' } },
   },
   render: () => (
-    <Collapsible>
-      <CollapsibleTrigger render={<Button variant="outline" justify="flex-start" />}>
-        <CollapsibleIcon />
+    <Collapsible.Root>
+      <Collapsible.Trigger render={<Button variant="outline" justify="flex-start" />}>
+        <Collapsible.Icon />
         {DETAILS_LABEL}
-      </CollapsibleTrigger>
-      <CollapsiblePanel><Box pt="sm"><DeploymentMetadata /></Box></CollapsiblePanel>
-    </Collapsible>
+      </Collapsible.Trigger>
+      <Collapsible.Panel><Box pt="xs"><Box pt="sm"><DeploymentMetadata /></Box></Box></Collapsible.Panel>
+    </Collapsible.Root>
   ),
   play: async ({ canvas }) => {
     const trigger = canvas.getByRole('button', { name: DETAILS_LABEL });

@@ -3,7 +3,7 @@ import { Avatar } from '@workspace/ds/avatar';
 import { Badge } from '@workspace/ds/badge';
 import { Banner, BannerAction, BannerContent, BannerDescription, BannerTitle } from '@workspace/ds/banner';
 import { Button } from '@workspace/ds/button';
-import { Field, FieldDescription, FieldGroup, FieldLabel } from '@workspace/ds/field';
+import { Field } from '@workspace/ds/field';
 import { Icon } from '@workspace/ds/icon';
 import { Input } from '@workspace/ds/input';
 import {
@@ -442,21 +442,21 @@ export const WithForm: Story = {
           <ItemDescription>We send receipts and renewal notices to this person.</ItemDescription>
         </Stack>
         <form id="item-billing-form" onSubmit={(event) => event.preventDefault()}>
-          <FieldGroup>
-            <Field>
-              <FieldLabel htmlFor="item-billing-name">Name</FieldLabel>
+          <Field.Group>
+            <Field.Root>
+              <Field.Label htmlFor="item-billing-name">Name</Field.Label>
               <Input id="item-billing-name" placeholder="Evil Rabbit" />
-            </Field>
-            <Field>
-              <FieldLabel htmlFor="item-billing-email">Email</FieldLabel>
+            </Field.Root>
+            <Field.Root>
+              <Field.Label htmlFor="item-billing-email">Email</Field.Label>
               <Input id="item-billing-email" type="email" placeholder="evilrabbit@vercel.com" />
-              <FieldDescription>Receipts go to this address.</FieldDescription>
-            </Field>
+              <Field.Description>Receipts go to this address.</Field.Description>
+            </Field.Root>
             <Stack orientation="horizontal" align='end'>
               <Button type="reset" form="item-billing-form" variant="outline" >Reset</Button>
               <Button type="submit" form="item-billing-form">Save</Button>
             </Stack>
-          </FieldGroup>
+          </Field.Group>
         </form>
       </ItemContent>
     </Item>

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { FieldWidth } from '@workspace/ds';
 import { Button } from '@workspace/ds/button';
-import { Field, FieldDescription, FieldHeader, FieldLabel } from '@workspace/ds/field';
+import { Field } from '@workspace/ds/field';
 import { Textarea } from '@workspace/ds/textarea';
 import { expect, fn, userEvent } from 'storybook/test';
 
@@ -149,13 +149,13 @@ export const ReadOnly: Story = {
 export const WithField: Story = {
   parameters: { docs: { description: { story: 'Inside a `Field`, a label and a description name and explain the field.' } } },
   render: (args) => (
-    <Field>
-      <FieldHeader>
-        <FieldLabel htmlFor="textarea-message">Message</FieldLabel>
-        <FieldDescription>Enter your message below.</FieldDescription>
-      </FieldHeader>
+    <Field.Root>
+      <Field.Header>
+        <Field.Label htmlFor="textarea-message">Message</Field.Label>
+        <Field.Description>Enter your message below.</Field.Description>
+      </Field.Header>
       <Textarea {...args} id="textarea-message" />
-    </Field>
+    </Field.Root>
   ),
 };
 

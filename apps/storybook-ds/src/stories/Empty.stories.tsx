@@ -4,7 +4,7 @@ import { Button } from '@workspace/ds/button';
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@workspace/ds/empty';
 import { Icon } from '@workspace/ds/icon';
 import { Input } from '@workspace/ds/input';
-import { InputGroup, InputGroupAddon } from '@workspace/ds/input-group';
+import { InputGroup } from '@workspace/ds/input-group';
 import { Kbd } from '@workspace/ds/kbd';
 import { LinkButton } from '@workspace/ds/link-button';
 
@@ -187,15 +187,15 @@ export const InInputGroup: Story = {
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
-        <InputGroup>
-          <InputGroupAddon>
+        <InputGroup.Root>
+          <InputGroup.Addon>
             <Icon name="search" />
-          </InputGroupAddon>
+          </InputGroup.Addon>
           <Input aria-label="Search pages" placeholder="Try searching for pages..." />
-          <InputGroupAddon align="inline-end">
+          <InputGroup.Addon align="inline-end">
             <Kbd.Root>/</Kbd.Root>
-          </InputGroupAddon>
-        </InputGroup>
+          </InputGroup.Addon>
+        </InputGroup.Root>
         <EmptyDescription>
           Need help? <a href="#support">Contact support</a>
         </EmptyDescription>

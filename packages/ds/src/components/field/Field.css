@@ -1,117 +1,120 @@
 /*
  * DOM contract (layout is Stack; this file keeps only paint and the rules Stack cannot express):
- * - slots: field-set, field-set-header, field-set-title, field-group, field, field-content, field-header, field-label, field-description, field-error
+ * - parts: set, set-header, set-title, set-description, group, root, content, header, label, title, choice-card, description,
+ *   separator, separator-content, error, error-list
  * - field[data-field-orientation=vertical|horizontal|responsive]; Stack's data-orientation is vertical or horizontal,
  *   and `responsive` reads vertical until the group is wide enough.
  * - field[data-disabled], field[data-invalid]: set by Base UI from the `disabled` and `invalid` props
  * - field-group is a container (field-group) so the responsive orientation reads its width.
  * Direct-child [role=checkbox|radio]: depth is the control and label contract.
  */
-
-[data-field='group'] {
-  container-type: inline-size;
-  container-name: field-group;
-}
-
-/* field-content present: align to the start; the label flexes */
-[data-field='root'][data-orientation='horizontal']:has(:is([data-field='content'], [data-field='header'])) {
-  align-items: flex-start;
-}
-
-[data-field='root'][data-orientation='horizontal']:has(:is([data-field='content'], [data-field='header'])) > :is([data-field='label'], [data-field='title']) {
-  flex: 1 1 auto;
-}
-
-/* a text field beside field-content shares the row with it instead of keeping its own width */
-[data-field='root'][data-orientation='horizontal']:has(:is([data-field='content'], [data-field='header'])) > [data-field-control='root'] {
-  flex: 1 1 0%;
-  min-width: 0;
-}
-
-/* control beside label: the role is intentional (checkbox or radio), not the slot */
-[data-field='root'][data-orientation='horizontal']:has(:is([data-field='content'], [data-field='header'])) > :is([role='checkbox'], [role='radio']) {
-  margin-block-start: 1px;
-}
-
-/* A control with a set width keeps it; the label takes the rest of the row and wraps inside it. */
-[data-field='root'] > [data-field-width] {
-  flex: none;
-}
-
-[data-field='root'][data-orientation='horizontal']:has(> [data-field-width]) > :is([data-field='label'], [data-field='title']) {
-  flex: 1 1 0%;
-  min-width: 0;
-}
-
-@container field-group (width >= 28rem) {
-  [data-field='root'][data-field-orientation='responsive'] {
-    flex-direction: row;
-    align-items: center;
+@layer components {
+  [data-field='group'] {
+    container-type: inline-size;
+    container-name: field-group;
   }
 
-  [data-field='root'][data-field-orientation='responsive']:has(> [data-field-width]) > :is([data-field='label'], [data-field='title']) {
-    flex: 1 1 0%;
-    min-width: 0;
-  }
-
-  [data-field='root'][data-field-orientation='responsive']:has(:is([data-field='content'], [data-field='header'])) {
+  /* field-content present: align to the start; the label flexes */
+  [data-field='root'][data-orientation='horizontal']:has(:is([data-field='content'], [data-field='header'])) {
     align-items: flex-start;
   }
 
-  [data-field='root'][data-field-orientation='responsive']:has(:is([data-field='content'], [data-field='header'])) > :is([data-field='label'], [data-field='title']) {
+  [data-field='root'][data-orientation='horizontal']:has(:is([data-field='content'], [data-field='header'])) > :is([data-field='label'], [data-field='title']) {
     flex: 1 1 auto;
   }
 
-  [data-field='root'][data-field-orientation='responsive']:has(:is([data-field='content'], [data-field='header'])) > [data-field-control='root'] {
+  /* a text field beside field-content shares the row with it instead of keeping its own width */
+  [data-field='root'][data-orientation='horizontal']:has(:is([data-field='content'], [data-field='header'])) > [data-field-control='root'] {
     flex: 1 1 0%;
     min-width: 0;
   }
 
-  [data-field='root'][data-field-orientation='responsive']:has(:is([data-field='content'], [data-field='header'])) > :is([role='checkbox'], [role='radio']) {
+  /* control beside label: the role is intentional (checkbox or radio), not the slot */
+  [data-field='root'][data-orientation='horizontal']:has(:is([data-field='content'], [data-field='header'])) > :is([role='checkbox'], [role='radio']) {
     margin-block-start: 1px;
   }
-}
 
-/* Base UI puts the field state (data-invalid, data-disabled) on the label itself. */
-[data-field='label'][data-invalid] {
-  color: var(--destructive-fg);
-}
+  /* A control with a set width keeps it; the label takes the rest of the row and wraps inside it. */
+  [data-field='root'] > [data-field-width] {
+    flex: none;
+  }
 
-[data-field='label'][data-disabled],
-[data-field='root'][data-disabled] [data-field='title'] {
-  color: var(--variant-fg-muted);
-}
+  [data-field='root'][data-orientation='horizontal']:has(> [data-field-width]) > :is([data-field='label'], [data-field='title']) {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
 
-[data-field='content'],
-[data-field='header'] {
-  flex: 1 1 0%;
-}
+  @container field-group (width >= 28rem) {
+    [data-field='root'][data-field-orientation='responsive'] {
+      flex-direction: row;
+      align-items: center;
+    }
 
-[data-field='title'],
-[data-field='label'] {
-  width: fit-content;
-}
+    [data-field='root'][data-field-orientation='responsive']:has(> [data-field-width]) > :is([data-field='label'], [data-field='title']) {
+      flex: 1 1 0%;
+      min-width: 0;
+    }
 
-[data-field='choice-card']:has([data-checked]) {
-  --box-border-color: var(--primary-border);
-  background-color: var(--primary-subtle-bg);
-}
+    [data-field='root'][data-field-orientation='responsive']:has(:is([data-field='content'], [data-field='header'])) {
+      align-items: flex-start;
+    }
 
-[data-field='description'] {
-  text-align: start;
-}
+    [data-field='root'][data-field-orientation='responsive']:has(:is([data-field='content'], [data-field='header'])) > :is([data-field='label'], [data-field='title']) {
+      flex: 1 1 auto;
+    }
 
-[data-field='root'][data-orientation='horizontal'] [data-field='description'] {
-  text-wrap: balance;
-}
+    [data-field='root'][data-field-orientation='responsive']:has(:is([data-field='content'], [data-field='header'])) > [data-field-control='root'] {
+      flex: 1 1 0%;
+      min-width: 0;
+    }
 
-/* The rules on either side of the text share the row; with no text, the one rule fills it. Long text wraps before it takes the rules' place. */
-[data-field='separator'] > [data-separator='root'] {
-  flex: 1 1 0%;
-  min-width: var(--surface-space-md);
-}
+    [data-field='root'][data-field-orientation='responsive']:has(:is([data-field='content'], [data-field='header'])) > :is([role='checkbox'], [role='radio']) {
+      margin-block-start: 1px;
+    }
+  }
 
-[data-field='error-list'] {
-  margin-inline-start: var(--surface-space-md);
-  list-style: disc;
+  /* Base UI puts the field state (data-invalid, data-disabled) on the label itself. */
+  [data-field='label'][data-invalid] {
+    color: var(--destructive-fg);
+  }
+
+  [data-field='label'][data-disabled],
+  [data-field='root'][data-disabled] [data-field='title'] {
+    color: var(--variant-fg-muted);
+  }
+
+  [data-field='content'],
+  [data-field='header'] {
+    flex: 1 1 0%;
+  }
+
+  [data-field='title'],
+  [data-field='label'] {
+    width: fit-content;
+  }
+
+  [data-field='choice-card']:has([data-checked]) {
+    --box-border-color: var(--primary-border);
+    background-color: var(--primary-subtle-bg);
+  }
+
+  [data-field='description'],
+  [data-field='set-description'] {
+    text-align: start;
+  }
+
+  [data-field='root'][data-orientation='horizontal'] [data-field='description'] {
+    text-wrap: balance;
+  }
+
+  /* The rules on either side of the text share the row; with no text, the one rule fills it. Long text wraps before it takes the rules' place. */
+  [data-field='separator'] > [data-separator='root'] {
+    flex: 1 1 0%;
+    min-width: var(--surface-space-md);
+  }
+
+  [data-field='error-list'] {
+    margin-inline-start: var(--surface-space-md);
+    list-style: disc;
+  }
 }

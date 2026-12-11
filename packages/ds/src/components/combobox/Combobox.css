@@ -40,7 +40,8 @@
   display: none;
 }
 
-[data-combobox='chips'] {
+/* Also matched on the input group root: that sheet loads after this one, so ties on specificity would go to it. */
+[data-combobox='chips'][data-input-group='root'] {
   /* The input group is one row high and paints the box; the chips row grows when it wraps. */
   height: auto;
   flex-wrap: wrap;
@@ -50,7 +51,7 @@
   gap: var(--group-field-gap);
 }
 
-[data-combobox='chips']:has([data-combobox='chip']) {
+[data-combobox='chips'][data-input-group='root']:has([data-combobox='chip']) {
   padding-inline: var(--control-gap-sm);
 }
 

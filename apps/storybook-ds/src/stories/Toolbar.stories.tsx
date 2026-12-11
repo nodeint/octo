@@ -3,14 +3,7 @@ import { Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, 
 import { Icon } from '@workspace/ds/icon';
 import { Select, SelectContent, SelectItem, SelectPopup, SelectTrigger, SelectValue } from '@workspace/ds/select';
 import { Stack } from '@workspace/ds/stack';
-import {
-  Toolbar,
-  ToolbarButton,
-  ToolbarGroup,
-  ToolbarInput,
-  ToolbarSeparator,
-  ToolbarToggle,
-} from '@workspace/ds/toolbar';
+import { Toolbar } from '@workspace/ds/toolbar';
 import { expect, userEvent } from 'storybook/test';
 
 import { Captioned } from '../support/matrix';
@@ -27,13 +20,13 @@ const DOMAINS = ['example.com', 'example.org', 'octo.dev', 'octo.app', 'internal
 
 const meta = {
   title: 'Components/Toolbar',
-  component: Toolbar,
+  component: Toolbar.Root,
   tags: ['autodocs'],
   argTypes: {
     emphasis: { control: 'inline-radio', options: ['surface', 'solid-subtle', 'ghost'] },
     size: { control: 'inline-radio', options: ['xs', 'sm', 'md', 'lg'] },
   },
-} satisfies Meta<typeof Toolbar>;
+} satisfies Meta<typeof Toolbar.Root>;
 
 export default meta;
 
@@ -41,67 +34,67 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {
   render: (args) => (
-    <Toolbar {...args}>
-      <ToolbarButton shape="icon" aria-label="Search">
+    <Toolbar.Root {...args}>
+      <Toolbar.Button shape="icon" aria-label="Search">
         <Icon name="search" />
-      </ToolbarButton>
-      <ToolbarButton shape="icon" aria-label="Settings">
+      </Toolbar.Button>
+      <Toolbar.Button shape="icon" aria-label="Settings">
         <Icon name="settings" />
-      </ToolbarButton>
-    </Toolbar>
+      </Toolbar.Button>
+    </Toolbar.Root>
   ),
 };
 
 export const WithGroupsAndSeparator: Story = {
   render: (args) => (
-    <Toolbar {...args}>
-      <ToolbarGroup>
-        <ToolbarButton shape="icon" aria-label="Add">
+    <Toolbar.Root {...args}>
+      <Toolbar.Group>
+        <Toolbar.Button shape="icon" aria-label="Add">
           <Icon name="plus" />
-        </ToolbarButton>
-        <ToolbarButton shape="icon" aria-label="Edit">
+        </Toolbar.Button>
+        <Toolbar.Button shape="icon" aria-label="Edit">
           <Icon name="edit" />
-        </ToolbarButton>
-      </ToolbarGroup>
-      <ToolbarSeparator />
-      <ToolbarGroup>
-        <ToolbarButton shape="icon" aria-label="Delete">
+        </Toolbar.Button>
+      </Toolbar.Group>
+      <Toolbar.Separator />
+      <Toolbar.Group>
+        <Toolbar.Button shape="icon" aria-label="Delete">
           <Icon name="trash" />
-        </ToolbarButton>
-      </ToolbarGroup>
-    </Toolbar>
+        </Toolbar.Button>
+      </Toolbar.Group>
+    </Toolbar.Root>
   ),
 };
 
 export const WithToggle: Story = {
   render: (args) => (
-    <Toolbar {...args}>
-      <ToolbarToggle aria-label="Favorite">
+    <Toolbar.Root {...args}>
+      <Toolbar.Toggle aria-label="Favorite">
         <Icon name="star" />
-      </ToolbarToggle>
-      <ToolbarToggle pressed aria-label="Favorite pressed">
+      </Toolbar.Toggle>
+      <Toolbar.Toggle pressed aria-label="Favorite pressed">
         <Icon name="star" />
-      </ToolbarToggle>
-      <ToolbarButton>Share</ToolbarButton>
-    </Toolbar>
+      </Toolbar.Toggle>
+      <Toolbar.Button>Share</Toolbar.Button>
+    </Toolbar.Root>
   ),
 };
 
 export const WithInput: Story = {
   render: (args) => (
-    <Toolbar {...args}>
-      <ToolbarInput placeholder="Search" aria-label="Search" />
-      <ToolbarButton shape="icon" aria-label="Search">
+    <Toolbar.Root {...args}>
+      <Toolbar.Input placeholder="Search" aria-label="Search" />
+      <Toolbar.Button shape="icon" aria-label="Search">
         <Icon name="search" />
-      </ToolbarButton>
-    </Toolbar>
+      </Toolbar.Button>
+    </Toolbar.Root>
   ),
 };
 
 export const WithSelect: Story = {
   parameters: { docs: { description: { story: 'A `Select` trigger joins the strip like a button and shares its edges.' } } },
   render: (args) => (
-    <Toolbar {...args}>
+    <Toolbar.Root {...args}>
       <Select items={RECORD_TYPES} defaultValue="a">
         <SelectTrigger aria-label="Record type">
           <SelectValue />
@@ -114,21 +107,21 @@ export const WithSelect: Story = {
           </SelectContent>
         </SelectPopup>
       </Select>
-      <ToolbarSeparator />
-      <ToolbarButton shape="icon" aria-label="Filter">
+      <Toolbar.Separator />
+      <Toolbar.Button shape="icon" aria-label="Filter">
         <Icon name="list-filter" />
-      </ToolbarButton>
-      <ToolbarButton shape="icon" aria-label="Settings">
+      </Toolbar.Button>
+      <Toolbar.Button shape="icon" aria-label="Settings">
         <Icon name="settings" />
-      </ToolbarButton>
-    </Toolbar>
+      </Toolbar.Button>
+    </Toolbar.Root>
   ),
 };
 
 export const WithCombobox: Story = {
   parameters: { docs: { description: { story: 'A `Combobox` input runs edge to edge in the strip, beside the buttons that act on it.' } } },
   render: (args) => (
-    <Toolbar {...args}>
+    <Toolbar.Root {...args}>
       <Combobox items={DOMAINS}>
         <ComboboxInput placeholder="Search domains" aria-label="Domain" />
         <ComboboxPopup>
@@ -140,20 +133,20 @@ export const WithCombobox: Story = {
           </ComboboxContent>
         </ComboboxPopup>
       </Combobox>
-      <ToolbarButton shape="icon" aria-label="Filter">
+      <Toolbar.Button shape="icon" aria-label="Filter">
         <Icon name="list-filter" />
-      </ToolbarButton>
-      <ToolbarButton shape="icon" aria-label="Settings">
+      </Toolbar.Button>
+      <Toolbar.Button shape="icon" aria-label="Settings">
         <Icon name="settings" />
-      </ToolbarButton>
-    </Toolbar>
+      </Toolbar.Button>
+    </Toolbar.Root>
   ),
 };
 
 export const WithSelectAndCombobox: Story = {
   parameters: { docs: { description: { story: 'A `Select` and a `Combobox` in one strip, split by a separator.' } } },
   render: (args) => (
-    <Toolbar {...args}>
+    <Toolbar.Root {...args}>
       <Select items={RECORD_TYPES} defaultValue="a">
         <SelectTrigger aria-label="Record type">
           <SelectValue />
@@ -166,7 +159,7 @@ export const WithSelectAndCombobox: Story = {
           </SelectContent>
         </SelectPopup>
       </Select>
-      <ToolbarSeparator />
+      <Toolbar.Separator />
       <Combobox items={DOMAINS}>
         <ComboboxInput placeholder="Search domains" aria-label="Domain" />
         <ComboboxPopup>
@@ -178,10 +171,10 @@ export const WithSelectAndCombobox: Story = {
           </ComboboxContent>
         </ComboboxPopup>
       </Combobox>
-      <ToolbarButton shape="icon" aria-label="Settings">
+      <Toolbar.Button shape="icon" aria-label="Settings">
         <Icon name="settings" />
-      </ToolbarButton>
-    </Toolbar>
+      </Toolbar.Button>
+    </Toolbar.Root>
   ),
 };
 
@@ -191,15 +184,15 @@ export const Separators: Story = {
     <Stack gap="lg">
       {([false, true] as const).map((bleed) => (
         <Captioned key={String(bleed)} caption={bleed ? 'bleed' : 'default'}>
-          <Toolbar {...args}>
-            <ToolbarButton shape="icon" aria-label="Add">
+          <Toolbar.Root {...args}>
+            <Toolbar.Button shape="icon" aria-label="Add">
               <Icon name="plus" />
-            </ToolbarButton>
-            <ToolbarSeparator bleed={bleed} />
-            <ToolbarButton shape="icon" aria-label="Edit">
+            </Toolbar.Button>
+            <Toolbar.Separator bleed={bleed} />
+            <Toolbar.Button shape="icon" aria-label="Edit">
               <Icon name="edit" />
-            </ToolbarButton>
-          </Toolbar>
+            </Toolbar.Button>
+          </Toolbar.Root>
         </Captioned>
       ))}
     </Stack>
@@ -210,16 +203,16 @@ export const Sizes: Story = {
   render: (args) => (
     <Stack gap="lg">
       {(['xs', 'sm', 'md', 'lg'] as const).map((size) => (
-        <Toolbar key={size} {...args} size={size}>
-          <ToolbarButton shape="icon" aria-label="Add">
+        <Toolbar.Root key={size} {...args} size={size}>
+          <Toolbar.Button shape="icon" aria-label="Add">
             <Icon name="plus" />
-          </ToolbarButton>
-          <ToolbarToggle aria-label="Favorite">
+          </Toolbar.Button>
+          <Toolbar.Toggle aria-label="Favorite">
             <Icon name="star" />
-          </ToolbarToggle>
-          <ToolbarSeparator />
-          <ToolbarInput placeholder="Search" aria-label="Search" />
-        </Toolbar>
+          </Toolbar.Toggle>
+          <Toolbar.Separator />
+          <Toolbar.Input placeholder="Search" aria-label="Search" />
+        </Toolbar.Root>
       ))}
     </Stack>
   ),

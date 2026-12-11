@@ -7,18 +7,7 @@ import type { MenuItemVariant } from '../../lib/menu-item';
 import { Action } from '../action';
 import { Icon } from '../icon';
 import { Kbd } from '../kbd';
-import {
-  ListGroup,
-  ListGroupHeader,
-  ListGroupLabel,
-  ListIcon,
-  ListItemAddon,
-  ListItemButton,
-  ListItemContent,
-  ListItemDescription,
-  ListItemTitle,
-  ListPopupContent,
-} from '../list/List';
+import { List } from '../list';
 import { Separator } from '../separator';
 
 function ContextMenu({ ...props }: ContextMenuPrimitive.Root.Props): React.JSX.Element {
@@ -43,8 +32,8 @@ function ContextMenuTrigger({
   );
 }
 
-/** The surface of the items, a `ListPopupContent`. Put it inside a `ContextMenuPopup`, around the items. */
-const ContextMenuContent = ListPopupContent;
+/** The surface of the items, a `List.PopupContent`. Put it inside a `ContextMenuPopup`, around the items. */
+const ContextMenuContent = List.PopupContent;
 
 type ContextMenuPopupProps = ContextMenuPrimitive.Popup.Props &
   Pick<
@@ -85,14 +74,14 @@ function ContextMenuPopup({
 }
 
 function ContextMenuGroup(props: ContextMenuPrimitive.Group.Props): React.JSX.Element {
-  return <ContextMenuPrimitive.Group render={<ListGroup />} {...props} />;
+  return <ContextMenuPrimitive.Group render={<List.Group />} {...props} />;
 }
 
-/** The title of a group, in a `ListGroupHeader`. */
+/** The title of a group, in a `List.GroupHeader`. */
 function ContextMenuLabel({ children, ...props }: ContextMenuPrimitive.GroupLabel.Props): React.JSX.Element {
   return (
-    <ContextMenuPrimitive.GroupLabel render={<ListGroupHeader />} {...props}>
-      <ListGroupLabel>{children}</ListGroupLabel>
+    <ContextMenuPrimitive.GroupLabel render={<List.GroupHeader />} {...props}>
+      <List.GroupLabel>{children}</List.GroupLabel>
     </ContextMenuPrimitive.GroupLabel>
   );
 }
@@ -108,7 +97,7 @@ type ContextMenuCheckableItemOwnProps = ContextMenuItemOwnProps & {
   checkIndicatorAlign?: Action.AddonAlign
 }
 
-/** A row that runs an action: a `ListItemButton`. Compose its parts with the `ContextMenuItem*` aliases. */
+/** A row that runs an action: a `List.ItemButton`. Compose its parts with the `ContextMenuItem*` aliases. */
 function ContextMenuItem({
   variant = 'ghost',
   size,
@@ -117,7 +106,7 @@ function ContextMenuItem({
   return (
     <ContextMenuPrimitive.Item
       nativeButton
-      render={<ListItemButton variant={variant} size={size} />}
+      render={<List.ItemButton variant={variant} size={size} />}
       {...props}
     />
   );
@@ -136,11 +125,11 @@ function ContextMenuSubTrigger({
   return (
     <ContextMenuPrimitive.SubmenuTrigger
       nativeButton
-      render={<ListItemButton variant={variant} size={size} />}
+      render={<List.ItemButton variant={variant} size={size} />}
       {...props}
     >
       {children}
-      <ListItemAddon align="end"><Icon name="chevron-right" /></ListItemAddon>
+      <List.ItemAddon align="end"><Icon name="chevron-right" /></List.ItemAddon>
     </ContextMenuPrimitive.SubmenuTrigger>
   );
 }
@@ -168,19 +157,19 @@ function ContextMenuCheckboxItem({
   return (
     <ContextMenuPrimitive.CheckboxItem
       nativeButton
-      render={<ListItemButton variant={variant} size={size} />}
+      render={<List.ItemButton variant={variant} size={size} />}
       {...props}
     >
-      <ListItemContent>{children}</ListItemContent>
-      <ListItemAddon align={checkIndicatorAlign}>
+      <List.ItemContent>{children}</List.ItemContent>
+      <List.ItemAddon align={checkIndicatorAlign}>
         <ContextMenuPrimitive.CheckboxItemIndicator><Icon name="check" /></ContextMenuPrimitive.CheckboxItemIndicator>
-      </ListItemAddon>
+      </List.ItemAddon>
     </ContextMenuPrimitive.CheckboxItem>
   );
 }
 
 function ContextMenuRadioGroup(props: ContextMenuPrimitive.RadioGroup.Props): React.JSX.Element {
-  return <ContextMenuPrimitive.RadioGroup render={<ListGroup />} {...props} />;
+  return <ContextMenuPrimitive.RadioGroup render={<List.Group />} {...props} />;
 }
 
 function ContextMenuRadioItem({
@@ -193,13 +182,13 @@ function ContextMenuRadioItem({
   return (
     <ContextMenuPrimitive.RadioItem
       nativeButton
-      render={<ListItemButton variant={variant} size={size} />}
+      render={<List.ItemButton variant={variant} size={size} />}
       {...props}
     >
-      <ListItemContent>{children}</ListItemContent>
-      <ListItemAddon align={checkIndicatorAlign}>
+      <List.ItemContent>{children}</List.ItemContent>
+      <List.ItemAddon align={checkIndicatorAlign}>
         <ContextMenuPrimitive.RadioItemIndicator><Icon name="check" /></ContextMenuPrimitive.RadioItemIndicator>
-      </ListItemAddon>
+      </List.ItemAddon>
     </ContextMenuPrimitive.RadioItem>
   );
 }
@@ -212,18 +201,25 @@ function ContextMenuSeparator(props: ContextMenuPrimitive.Separator.Props): Reac
 /** A key hint at the end of a row. */
 function ContextMenuShortcut({ children, ...props }: Action.Addon.Props): React.JSX.Element {
   return (
-    <ListItemAddon align="end" {...props}>
+    <List.ItemAddon align="end" {...props}>
       <Kbd.Root>{children}</Kbd.Root>
-    </ListItemAddon>
+    </List.ItemAddon>
   );
 }
 
 /** Aliases of the `List` parts (addon, icon, content, title, description) to compose a rich item. */
-const ContextMenuItemAddon = ListItemAddon;
-const ContextMenuItemContent = ListItemContent;
-const ContextMenuItemTitle = ListItemTitle;
-const ContextMenuItemDescription = ListItemDescription;
-const ContextMenuItemIcon = ListIcon;
+const ContextMenuItemAddon = List.ItemAddon;
+const ContextMenuItemContent = List.ItemContent;
+const ContextMenuItemTitle = List.ItemTitle;
+const ContextMenuItemDescription = List.ItemDescription;
+/** Temporary wrapper: `List.Icon` is flat, so the item addon is added here (removed in P8). */
+function ContextMenuItemIcon(props: Icon.Props): React.JSX.Element {
+  return (
+    <List.ItemAddon align="start">
+      <Icon {...props} />
+    </List.ItemAddon>
+  );
+}
 
 export {
   ContextMenu,

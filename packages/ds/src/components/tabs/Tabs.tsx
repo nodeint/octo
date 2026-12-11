@@ -3,101 +3,115 @@
 import { Tabs as TabsPrimitive } from '@base-ui/react/tabs';
 import { createContext, use } from 'react';
 
-import { cn } from '../../lib/utils';
 import { Action } from '../action';
-import { Icon } from '../icon';
 import { Scrollable } from '../scrollable';
 
-type TabsListVariant = 'default' | 'line' | 'filled'
-type TabsLineSide = 'start' | 'end'
-type TabsListSize = 'sm' | 'md' | 'lg'
-type TabsTriggerSize = 'xs' | 'sm' | 'md'
-type TabsOrientation = 'horizontal' | 'vertical'
+type ListVariant = 'default' | 'line' | 'filled'
+type LineSide = 'start' | 'end'
+type ListSize = 'sm' | 'md' | 'lg'
+type TriggerSize = 'xs' | 'sm' | 'md'
+type Orientation = 'horizontal' | 'vertical'
 
 /** The step a trigger takes: one below its list, as the group's item step (styles/recipes/group.css). */
-const TRIGGER_SIZE: Record<TabsListSize, TabsTriggerSize> = { sm: 'xs', md: 'sm', lg: 'md' };
+const TRIGGER_SIZE: Record<ListSize, TriggerSize> = { sm: 'xs', md: 'sm', lg: 'md' };
 
 /** Lets a trigger pick the action size, and with it the label font, that matches its list. */
-const TabsListSizeContext = createContext<TabsTriggerSize>(TRIGGER_SIZE.md);
+const ListSizeContext = createContext<TriggerSize>(TRIGGER_SIZE.md);
 
-/** Lets a list know which way its tabs run, so a scrollable list scrolls along that axis. */
-const TabsOrientationContext = createContext<TabsOrientation>('horizontal');
+/** Lets a list frame know which way its tabs run, so a scrollable list scrolls along that axis. */
+const OrientationContext = createContext<Orientation>('horizontal');
 
-function Tabs({
-  className,
-  orientation = 'horizontal',
-  ...props
-}: TabsPrimitive.Root.Props): React.JSX.Element {
+function Root({ className, orientation = 'horizontal', render, ...props }: Root.Props): React.JSX.Element {
   return (
-    <TabsOrientationContext value={orientation}>
+    <OrientationContext value={orientation}>
       <TabsPrimitive.Root
         data-tabs="root"
         data-orientation={orientation}
         className={className}
+        render={render ?? <div />}
         {...props}
       />
-    </TabsOrientationContext>
+    </OrientationContext>
   );
 }
 
-function TabsList({
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Tabs.Root.Props`
+namespace Root {
+  export type Props = TabsPrimitive.Root.Props;
+}
+
+/**
+ * The row or column of tabs. Put a `Tabs.Indicator` first in it, so it sits behind the triggers.
+ * To scroll a list that overflows, render it as the viewport of a `Tabs.ListFrame`:
+ * `<Tabs.ListFrame><Scrollable.Viewport render={<Tabs.List />} /></Tabs.ListFrame>`, with the same `variant`, `size`,
+ * `track` and `lineSide` on both.
+ */
+function List({
   className,
-  ref,
   variant = 'default',
   size = 'md',
   track = true,
   lineSide = 'end',
   fullWidth = false,
-  scrollable = false,
   children,
+  render,
   ...props
-}: TabsPrimitive.List.Props & {
-  variant?: TabsListVariant
-  /** One step of the control scale; the triggers sit one step below it, inside the list's padding. Default `md`. */
-  size?: TabsListSize
-  /** Whether the `line` variant draws its track, the line the indicator lies on. Ignored by others. Default `true`. */
-  track?: boolean
-  /** Which side of a vertical `line` list the line sits on, in the writing direction. Default `end`. */
-  lineSide?: TabsLineSide
-  /** Stretch the list to its container and share the width evenly between triggers. Default `false`. */
-  fullWidth?: boolean
-  /**
-   * Keep triggers on one line and scroll the list when they overflow, in a `Scrollable.Root` frame that fades each
-   * hidden end and puts an arrow over it. A vertical list scrolls only inside a parent with a definite height.
-   * Default `false`.
-   */
-  scrollable?: boolean
-}): React.JSX.Element {
-  const orientation = use(TabsOrientationContext);
-
-  const renderList = (listProps: React.ComponentProps<'div'>): React.JSX.Element => (
+}: List.Props): React.JSX.Element {
+  return (
     <TabsPrimitive.List
-      {...listProps}
       data-tabs="list"
       data-variant={variant}
       data-track={track}
       data-line-side={lineSide}
       data-full-width={fullWidth}
-      data-tabs-scrollable={scrollable}
       data-group-size={size}
       data-group="root"
-      className={cn(listProps.className, className)}
+      className={className}
+      render={render ?? <div />}
       {...props}
     >
-      <TabsListSizeContext value={TRIGGER_SIZE[size]}>
-        <TabsPrimitive.Indicator data-tabs="indicator" />
+      <ListSizeContext value={TRIGGER_SIZE[size]}>
         {children}
-      </TabsListSizeContext>
+      </ListSizeContext>
     </TabsPrimitive.List>
   );
+}
 
-  if (!scrollable) {
-    return renderList({ ref });
-  }
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Tabs.List.Props`
+namespace List {
+  export type Props = TabsPrimitive.List.Props & {
+    variant?: ListVariant
+    /** One step of the control scale; the triggers sit one step below it, inside the list's padding. Default `md`. */
+    size?: ListSize
+    /** Whether the `line` variant draws its track, the line under the indicator. Ignored by others. Default `true`. */
+    track?: boolean
+    /** Which side of a vertical `line` list the line sits on, in the writing direction. Default `end`. */
+    lineSide?: LineSide
+    /** Stretch the list to its container and share the width evenly between triggers. Default `false`. */
+    fullWidth?: boolean
+  };
+}
+
+/**
+ * The frame of a list that scrolls when its triggers overflow: a `Scrollable.Root` that fades each hidden end. Put a
+ * `Scrollable.Viewport` in it that renders a `Tabs.List`, and a `Scrollable.Arrow` with a glyph for each end that
+ * should have an arrow. The frame keeps the fill, the corner and the track, which must not fade with the list.
+ * A vertical list scrolls only inside a parent with a definite height.
+ */
+function ListFrame({
+  className,
+  variant = 'default',
+  size = 'md',
+  track = true,
+  lineSide = 'end',
+  orientation,
+  ...props
+}: ListFrame.Props): React.JSX.Element {
+  const rootOrientation = use(OrientationContext);
 
   return (
     <Scrollable.Root
-      orientation={orientation}
+      orientation={orientation ?? rootOrientation}
       revealAttribute="aria-selected"
       data-tabs="list-frame"
       data-variant={variant}
@@ -105,16 +119,41 @@ function TabsList({
       data-line-side={lineSide}
       data-group-size={size}
       data-group="root"
-    >
-      <Scrollable.Arrow edge="start">
-        <Icon name={orientation === 'vertical' ? 'chevron-up' : 'chevron-left'} size="sm" />
-      </Scrollable.Arrow>
-      <Scrollable.Viewport ref={ref} render={renderList} />
-      <Scrollable.Arrow edge="end">
-        <Icon name={orientation === 'vertical' ? 'chevron-down' : 'chevron-right'} size="sm" />
-      </Scrollable.Arrow>
-    </Scrollable.Root>
+      className={className}
+      {...props}
+    />
   );
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Tabs.ListFrame.Props`
+namespace ListFrame {
+  export type Props = Scrollable.Root.Props & {
+    /** The same `variant` as the list inside. */
+    variant?: ListVariant
+    /** The same `size` as the list inside. */
+    size?: ListSize
+    /** The same `track` as the list inside. */
+    track?: boolean
+    /** The same `lineSide` as the list inside. */
+    lineSide?: LineSide
+  };
+}
+
+/** The mark behind the active trigger. Put it first in a `Tabs.List`. */
+function Indicator({ className, render, ...props }: Indicator.Props): React.JSX.Element {
+  return (
+    <TabsPrimitive.Indicator
+      data-tabs="indicator"
+      className={className}
+      render={render ?? <span />}
+      {...props}
+    />
+  );
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Tabs.Indicator.Props`
+namespace Indicator {
+  export type Props = TabsPrimitive.Indicator.Props;
 }
 
 /**
@@ -122,36 +161,42 @@ function TabsList({
  * item step; its action size, and so its label font, follows the list's size. The active tab is drawn by the
  * list's indicator.
  */
-function TabsTrigger({ className, style, value, render, ...props }: TabsPrimitive.Tab.Props): React.JSX.Element {
-  const size = use(TabsListSizeContext);
+function Tab({ className, style, value, render, ...props }: Tab.Props): React.JSX.Element {
+  const size = use(ListSizeContext);
   const tabValue: unknown = value;
 
   return (
     <Action.Root<'button'>
-      data-tabs="trigger"
+      data-tabs="tab"
       variant="ghost"
       size={size}
       shape="default"
-      render={<TabsPrimitive.Tab value={tabValue} className={className} style={style} render={render} />}
+      render={<TabsPrimitive.Tab value={tabValue} className={className} style={style} render={render ?? <button />} />}
       {...props}
     />
   );
 }
 
-function TabsContent({ className, ...props }: TabsPrimitive.Panel.Props): React.JSX.Element {
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Tabs.Tab.Props`
+namespace Tab {
+  export type Props = TabsPrimitive.Tab.Props;
+}
+
+function Panel({ className, render, ...props }: Panel.Props): React.JSX.Element {
   return (
     <TabsPrimitive.Panel
-      data-tabs="content"
+      data-tabs="panel"
       className={className}
+      render={render ?? <div />}
       {...props}
     />
   );
 }
 
-export {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-};
-export type { TabsLineSide, TabsListSize, TabsListVariant };
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Tabs.Panel.Props`
+namespace Panel {
+  export type Props = TabsPrimitive.Panel.Props;
+}
+
+export type { LineSide, ListSize, ListVariant };
+export { Indicator, List, ListFrame, Panel, Root, Tab };

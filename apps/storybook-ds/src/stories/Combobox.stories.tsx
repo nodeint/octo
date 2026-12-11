@@ -20,9 +20,9 @@ ComboboxPopup,
   ComboboxValue,
   useComboboxAnchor,
 } from '@workspace/ds/combobox';
-import { Field, FieldLabel } from '@workspace/ds/field';
+import { Field } from '@workspace/ds/field';
 import { Icon } from '@workspace/ds/icon';
-import { InputGroupAddon } from '@workspace/ds/input-group';
+import { InputGroup } from '@workspace/ds/input-group';
 import { Text } from '@workspace/ds/text';
 import * as React from 'react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
@@ -367,9 +367,9 @@ export const WithInputGroup: Story = {
   render: () => (
     <Combobox items={TIMEZONES}>
       <ComboboxInput placeholder="Select a timezone" aria-label="Timezone">
-        <InputGroupAddon>
+        <InputGroup.Addon>
           <Icon name="globe" />
-        </InputGroupAddon>
+        </InputGroup.Addon>
       </ComboboxInput>
       <ComboboxPopup><ComboboxContent>
         <ComboboxEmpty>No timezones found.</ComboboxEmpty>
@@ -395,8 +395,8 @@ export const WithInputGroup: Story = {
 function RtlExample(): React.JSX.Element {
   const anchor = useComboboxAnchor();
   return (
-    <Field dir="rtl">
-      <FieldLabel>الفئات</FieldLabel>
+    <Field.Root dir="rtl">
+      <Field.Label>الفئات</Field.Label>
       <Combobox
         multiple
         autoHighlight
@@ -427,7 +427,7 @@ function RtlExample(): React.JSX.Element {
           </ComboboxList>
         </ComboboxContent></ComboboxPopup>
       </Combobox>
-    </Field>
+    </Field.Root>
   );
 }
 

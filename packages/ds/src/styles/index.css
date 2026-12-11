@@ -40,18 +40,10 @@
 @import "../components/popover/Popover.css" layer(components);
 @import "../components/tooltip/Tooltip.css" layer(components);
 @import "../components/drawer/Drawer.css" layer(components);
-@import "../components/toggle-group/ToggleGroup.css" layer(components);
 @import "../components/item/Item.css" layer(components);
-@import "../components/list/List.css" layer(components);
 @import "../components/sidebar/Sidebar.css" layer(components);
-@import "../components/toolbar/Toolbar.css" layer(components);
-@import "../components/input-group/InputGroup.css" layer(components);
 @import "../components/combobox/Combobox.css" layer(components);
-@import "../components/field/Field.css" layer(components);
-@import "../components/tabs/Tabs.css" layer(components);
-@import "../components/collapsible/Collapsible.css" layer(components);
 @import "../components/tree/Tree.css" layer(components);
-@import "../components/button-group/ButtonGroup.css" layer(components);
 
 /* Appearance */
 @import "./appearance/index.css" layer(appearance);

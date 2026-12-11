@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '@workspace/ds/button';
 import { Input } from '@workspace/ds/input';
-import { InputGroup, InputGroupAddon } from '@workspace/ds/input-group';
+import { InputGroup } from '@workspace/ds/input-group';
 import { Media } from '@workspace/ds/media';
 import { Spinner } from '@workspace/ds/spinner';
 import { Stack } from '@workspace/ds/stack';
@@ -119,12 +119,12 @@ export const InInputGroup: Story = {
     docs: { description: { story: 'A spinner in the end addon of a disabled input shows that a message is being sent.' } },
   },
   render: () => (
-    <InputGroup>
+    <InputGroup.Root>
       <Input aria-label="Message" placeholder="Send a message..." disabled />
-      <InputGroupAddon align="inline-end">
+      <InputGroup.Addon align="inline-end">
         <Spinner />
-      </InputGroupAddon>
-    </InputGroup>
+      </InputGroup.Addon>
+    </InputGroup.Root>
   ),
 };
 

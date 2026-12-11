@@ -2,7 +2,7 @@
 // helper, and the table example omits the `w-8` header class.
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Checkbox } from '@workspace/ds/checkbox';
-import { Field, FieldChoiceCard, FieldDescription, FieldGroup, FieldHeader, FieldLabel, FieldSet, FieldSetDescription, FieldSetHeader, FieldSetTitle, FieldTitle } from '@workspace/ds/field';
+import { Field } from '@workspace/ds/field';
 import { Icon } from '@workspace/ds/icon';
 import { Label } from '@workspace/ds/label';
 import { Table } from '@workspace/ds/table';
@@ -44,8 +44,8 @@ type Story = StoryObj<typeof meta>;
 
 export const Demo: Story = {
   render: () => (
-    <FieldGroup>
-      <Field orientation="horizontal">
+    <Field.Group>
+      <Field.Root orientation="horizontal">
         <Checkbox.Root id="checkbox-demo-1" name="checkbox-demo-1">
           <Checkbox.Indicator>
             <Icon name="check" size="xs" />
@@ -53,28 +53,28 @@ export const Demo: Story = {
           </Checkbox.Indicator>
         </Checkbox.Root>
         <Label htmlFor="checkbox-demo-1">Accept terms and conditions</Label>
-      </Field>
-      <Field orientation="horizontal">
+      </Field.Root>
+      <Field.Root orientation="horizontal">
         <CheckboxControl id="checkbox-demo-2" name="checkbox-demo-2" defaultChecked />
-        <FieldHeader>
-          <FieldLabel htmlFor="checkbox-demo-2">Accept terms and conditions</FieldLabel>
-          <FieldDescription>By clicking this checkbox, you agree to the terms.</FieldDescription>
-        </FieldHeader>
-      </Field>
-      <Field orientation="horizontal" data-disabled>
+        <Field.Header>
+          <Field.Label htmlFor="checkbox-demo-2">Accept terms and conditions</Field.Label>
+          <Field.Description>By clicking this checkbox, you agree to the terms.</Field.Description>
+        </Field.Header>
+      </Field.Root>
+      <Field.Root orientation="horizontal" data-disabled>
         <CheckboxControl id="checkbox-demo-3" name="checkbox-demo-3" disabled />
-        <FieldLabel htmlFor="checkbox-demo-3">Enable notifications</FieldLabel>
-      </Field>
-      <FieldChoiceCard htmlFor="checkbox-demo-4">
-        <Field orientation="horizontal">
+        <Field.Label htmlFor="checkbox-demo-3">Enable notifications</Field.Label>
+      </Field.Root>
+      <Field.ChoiceCard htmlFor="checkbox-demo-4">
+        <Field.Root orientation="horizontal">
           <CheckboxControl id="checkbox-demo-4" name="checkbox-demo-4" />
-          <FieldHeader>
-            <FieldTitle>Enable notifications</FieldTitle>
-            <FieldDescription>You can enable or disable notifications at any time.</FieldDescription>
-          </FieldHeader>
-        </Field>
-      </FieldChoiceCard>
-    </FieldGroup>
+          <Field.Header>
+            <Field.Title>Enable notifications</Field.Title>
+            <Field.Description>You can enable or disable notifications at any time.</Field.Description>
+          </Field.Header>
+        </Field.Root>
+      </Field.ChoiceCard>
+    </Field.Group>
   ),
 };
 
@@ -83,111 +83,111 @@ export const CheckedState: Story = {
     const [checked, setChecked] = React.useState(false);
 
     return (
-      <Field orientation="horizontal">
+      <Field.Root orientation="horizontal">
         <CheckboxControl id="checkbox-checked" checked={checked} onCheckedChange={setChecked} />
-        <FieldLabel htmlFor="checkbox-checked">{checked ? 'Checked' : 'Not checked'}</FieldLabel>
-      </Field>
+        <Field.Label htmlFor="checkbox-checked">{checked ? 'Checked' : 'Not checked'}</Field.Label>
+      </Field.Root>
     );
   },
 };
 
 export const InvalidState: Story = {
   render: () => (
-    <Field orientation="horizontal" data-invalid>
+    <Field.Root orientation="horizontal" data-invalid>
       <CheckboxControl id="checkbox-invalid" name="checkbox-invalid" aria-invalid />
-      <FieldLabel htmlFor="checkbox-invalid">Accept terms and conditions</FieldLabel>
-    </Field>
+      <Field.Label htmlFor="checkbox-invalid">Accept terms and conditions</Field.Label>
+    </Field.Root>
   ),
 };
 
 export const InvalidChecked: Story = {
   parameters: { docs: { description: { story: 'A checked box that is invalid fills with the destructive color, not only its border.' } } },
   render: () => (
-    <FieldGroup>
-      <Field orientation="horizontal" data-invalid>
+    <Field.Group>
+      <Field.Root orientation="horizontal" data-invalid>
         <CheckboxControl id="checkbox-invalid-checked" defaultChecked aria-invalid />
-        <FieldLabel htmlFor="checkbox-invalid-checked">Accept terms and conditions</FieldLabel>
-      </Field>
-      <Field orientation="horizontal" data-invalid>
+        <Field.Label htmlFor="checkbox-invalid-checked">Accept terms and conditions</Field.Label>
+      </Field.Root>
+      <Field.Root orientation="horizontal" data-invalid>
         <CheckboxControl id="checkbox-invalid-indeterminate" indeterminate aria-invalid />
-        <FieldLabel htmlFor="checkbox-invalid-indeterminate">Select all</FieldLabel>
-      </Field>
-    </FieldGroup>
+        <Field.Label htmlFor="checkbox-invalid-indeterminate">Select all</Field.Label>
+      </Field.Root>
+    </Field.Group>
   ),
 };
 
 export const Basic: Story = {
   render: () => (
-    <Field orientation="horizontal">
+    <Field.Root orientation="horizontal">
       <CheckboxControl id="checkbox-basic" name="checkbox-basic" />
-      <FieldLabel htmlFor="checkbox-basic">Accept terms and conditions</FieldLabel>
-    </Field>
+      <Field.Label htmlFor="checkbox-basic">Accept terms and conditions</Field.Label>
+    </Field.Root>
   ),
 };
 
 export const Description: Story = {
   render: () => (
-    <Field orientation="horizontal">
+    <Field.Root orientation="horizontal">
       <CheckboxControl id="checkbox-desc" name="checkbox-desc" defaultChecked />
-      <FieldHeader>
-        <FieldLabel htmlFor="checkbox-desc">Accept terms and conditions</FieldLabel>
-        <FieldDescription>By clicking this checkbox, you agree to the terms and conditions.</FieldDescription>
-      </FieldHeader>
-    </Field>
+      <Field.Header>
+        <Field.Label htmlFor="checkbox-desc">Accept terms and conditions</Field.Label>
+        <Field.Description>By clicking this checkbox, you agree to the terms and conditions.</Field.Description>
+      </Field.Header>
+    </Field.Root>
   ),
 };
 
 export const Disabled: Story = {
   render: () => (
-    <Field orientation="horizontal" data-disabled>
+    <Field.Root orientation="horizontal" data-disabled>
       <CheckboxControl id="checkbox-disabled" name="checkbox-disabled" disabled />
-      <FieldLabel htmlFor="checkbox-disabled">Enable notifications</FieldLabel>
-    </Field>
+      <Field.Label htmlFor="checkbox-disabled">Enable notifications</Field.Label>
+    </Field.Root>
   ),
 };
 
 export const CheckedDisabled: Story = {
   parameters: { docs: { description: { story: 'A checked box that is disabled keeps its check mark visible in light and dark.' } } },
   render: () => (
-    <Field orientation="horizontal" data-disabled>
+    <Field.Root orientation="horizontal" data-disabled>
       <CheckboxControl id="checkbox-checked-disabled" defaultChecked disabled />
-      <FieldLabel htmlFor="checkbox-checked-disabled">Enable notifications</FieldLabel>
-    </Field>
+      <Field.Label htmlFor="checkbox-checked-disabled">Enable notifications</Field.Label>
+    </Field.Root>
   ),
 };
 
 export const Indeterminate: Story = {
   parameters: { docs: { description: { story: 'A mixed state shows a dash instead of a check, enabled and disabled.' } } },
   render: () => (
-    <FieldGroup>
-      <Field orientation="horizontal">
+    <Field.Group>
+      <Field.Root orientation="horizontal">
         <CheckboxControl id="checkbox-indeterminate" indeterminate />
-        <FieldLabel htmlFor="checkbox-indeterminate">Select all</FieldLabel>
-      </Field>
-      <Field orientation="horizontal" data-disabled>
+        <Field.Label htmlFor="checkbox-indeterminate">Select all</Field.Label>
+      </Field.Root>
+      <Field.Root orientation="horizontal" data-disabled>
         <CheckboxControl id="checkbox-indeterminate-disabled" indeterminate disabled />
-        <FieldLabel htmlFor="checkbox-indeterminate-disabled">Select all, disabled</FieldLabel>
-      </Field>
-    </FieldGroup>
+        <Field.Label htmlFor="checkbox-indeterminate-disabled">Select all, disabled</Field.Label>
+      </Field.Root>
+    </Field.Group>
   ),
 };
 
 export const Group: Story = {
   render: () => (
-    <FieldSet>
-      <FieldSetHeader>
-        <FieldSetTitle variant="label">Show these items on the desktop:</FieldSetTitle>
-        <FieldSetDescription>Select the items you want to show on the desktop.</FieldSetDescription>
-      </FieldSetHeader>
-      <FieldGroup>
+    <Field.Set>
+      <Field.SetHeader>
+        <Field.SetTitle variant="label">Show these items on the desktop:</Field.SetTitle>
+        <Field.SetDescription>Select the items you want to show on the desktop.</Field.SetDescription>
+      </Field.SetHeader>
+      <Field.Group>
         {DESKTOP_ITEMS.map((item) => (
-          <Field key={item.id} orientation="horizontal">
+          <Field.Root key={item.id} orientation="horizontal">
             <CheckboxControl id={`checkbox-group-${item.id}`} name={`checkbox-group-${item.id}`} defaultChecked={item.checked} />
-            <FieldLabel htmlFor={`checkbox-group-${item.id}`}>{item.label}</FieldLabel>
-          </Field>
+            <Field.Label htmlFor={`checkbox-group-${item.id}`}>{item.label}</Field.Label>
+          </Field.Root>
         ))}
-      </FieldGroup>
-    </FieldSet>
+      </Field.Group>
+    </Field.Set>
   ),
 };
 
@@ -250,22 +250,22 @@ export const InTable: Story = {
 
 export const Rtl: Story = {
   render: () => (
-    <FieldGroup dir="rtl">
-      <Field orientation="horizontal">
+    <Field.Group dir="rtl">
+      <Field.Root orientation="horizontal">
         <CheckboxControl id="checkbox-rtl-1" name="checkbox-rtl-1" />
         <Label htmlFor="checkbox-rtl-1">قبول الشروط والأحكام</Label>
-      </Field>
-      <Field orientation="horizontal">
+      </Field.Root>
+      <Field.Root orientation="horizontal">
         <CheckboxControl id="checkbox-rtl-2" name="checkbox-rtl-2" defaultChecked />
-        <FieldHeader>
-          <FieldLabel htmlFor="checkbox-rtl-2">قبول الشروط والأحكام</FieldLabel>
-          <FieldDescription>بالنقر على هذا المربع، فإنك توافق على الشروط.</FieldDescription>
-        </FieldHeader>
-      </Field>
-      <Field orientation="horizontal" data-disabled>
+        <Field.Header>
+          <Field.Label htmlFor="checkbox-rtl-2">قبول الشروط والأحكام</Field.Label>
+          <Field.Description>بالنقر على هذا المربع، فإنك توافق على الشروط.</Field.Description>
+        </Field.Header>
+      </Field.Root>
+      <Field.Root orientation="horizontal" data-disabled>
         <CheckboxControl id="checkbox-rtl-3" name="checkbox-rtl-3" disabled />
-        <FieldLabel htmlFor="checkbox-rtl-3">تفعيل الإشعارات</FieldLabel>
-      </Field>
-    </FieldGroup>
+        <Field.Label htmlFor="checkbox-rtl-3">تفعيل الإشعارات</Field.Label>
+      </Field.Root>
+    </Field.Group>
   ),
 };
