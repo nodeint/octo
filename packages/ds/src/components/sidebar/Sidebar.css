@@ -11,154 +11,156 @@
  * --sidebar-duration  how long the whole fold takes: the width, the fades and the icon that settles.
  * --sidebar-motion    the duration with the easing, for a `transition`.
  */
-[data-sidebar='root'] {
-  --sidebar-duration: var(--motion-duration-slow);
-  --sidebar-motion: var(--sidebar-duration) var(--default-transition-timing-function);
+@layer components {
+  [data-sidebar='root'] {
+    --sidebar-duration: var(--motion-duration-slow);
+    --sidebar-motion: var(--sidebar-duration) var(--default-transition-timing-function);
 
-  /* The icon rail is one control of the sidebar's size wide, plus the panel inset on both sides and the border. */
-  --sidebar-control: var(--control-height-md);
-  --sidebar-width-icon: calc(var(--sidebar-control) + 2 * var(--surface-space-sm) + 1px);
+    /* The icon rail is one control of the sidebar's size wide, plus the panel inset on both sides and the border. */
+    --sidebar-control: var(--control-height-md);
+    --sidebar-width-icon: calc(var(--sidebar-control) + 2 * var(--surface-space-sm) + 1px);
 
-  &[data-sidebar-collapsed-size='xs'] {
-    --sidebar-control: var(--control-height-xs);
-  }
-
-  &[data-sidebar-collapsed-size='sm'] {
-    --sidebar-control: var(--control-height-sm);
-  }
-
-  &[data-sidebar-collapsed-size='lg'] {
-    --sidebar-control: var(--control-height-lg);
-  }
-
-  flex: none;
-  width: var(--sidebar-width);
-  transition: width var(--sidebar-motion);
-
-  &[data-sidebar-resizing] {
-    transition: none;
-  }
-
-  &[data-sidebar-mode='hidden'] {
-    display: none;
-  }
-
-  /* The rail narrows over what it holds, so the header, the scroll area and the footer cut what sticks out. */
-  & > :not([data-sidebar='rail']) {
-    overflow-x: clip;
-  }
-
-  /* What holds a hidden part must shrink with the rail instead of wrapping it onto a new line or holding its width. */
-  & [data-sidebar='header'] {
-    flex-wrap: nowrap;
-  }
-
-  & [data-sidebar='header'] > [data-header='media'] {
-    transition: margin-inline-start var(--sidebar-motion);
-  }
-
-  /*
-   * The one transition of every hidden part. `visibility` runs the whole duration: it stays visible until the end when
-   * the part hides, and shows at once when it returns. `height` is the panel's own, so a branch opens at its pace.
-   */
-  & [data-sidebar-collapse] {
-    white-space: nowrap;
-    transition:
-      opacity var(--sidebar-motion),
-      visibility var(--sidebar-duration),
-      max-height var(--sidebar-motion),
-      padding-block var(--sidebar-motion),
-      height var(--motion-duration-slow) var(--ease-standard);
-  }
-
-  & [data-sidebar-collapse='fold'] {
-    overflow: clip;
-    max-height: var(--sidebar-fold-size, none);
-  }
-
-  /* A group header has a fixed height, so that height is its open size and the fold can animate from it. */
-  & [data-sidebar='group-header'] {
-    --sidebar-fold-size: var(--action-height);
-  }
-
-  /* A row keeps its layout and only its icon moves: the label is cut by the row, which the narrowing width shrinks. */
-  & [data-sidebar='menu-item-button'] {
-    overflow: clip;
-    transition:
-      color var(--default-transition-duration) var(--default-transition-timing-function),
-      background-color var(--default-transition-duration) var(--default-transition-timing-function),
-      border-color var(--default-transition-duration) var(--default-transition-timing-function),
-      box-shadow var(--default-transition-duration) var(--default-transition-timing-function),
-      padding-inline-start var(--sidebar-motion),
-      margin-inline-start var(--sidebar-motion),
-      width var(--sidebar-motion);
-  }
-
-  /* Only the icons stay. */
-  &[data-sidebar-mode='icon'] {
-    width: var(--sidebar-width-icon);
-
-    & [data-sidebar-collapse] {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
+    &[data-sidebar-collapsed-size='xs'] {
+      --sidebar-control: var(--control-height-xs);
     }
 
-    & [data-sidebar-collapse='fold'] {
-      max-height: 0;
-      padding-block: 0;
+    &[data-sidebar-collapsed-size='sm'] {
+      --sidebar-control: var(--control-height-sm);
+    }
+
+    &[data-sidebar-collapsed-size='lg'] {
+      --sidebar-control: var(--control-height-lg);
+    }
+
+    flex: none;
+    width: var(--sidebar-width);
+    transition: width var(--sidebar-motion);
+
+    &[data-sidebar-resizing] {
+      transition: none;
+    }
+
+    &[data-sidebar-mode='hidden'] {
+      display: none;
+    }
+
+    /* The rail narrows over what it holds, so the header, the scroll area and the footer cut what sticks out. */
+    & > :not([data-sidebar='rail']) {
+      overflow-x: clip;
+    }
+
+    /* What holds a hidden part must shrink with the rail instead of wrapping it onto a new line or holding its width. */
+    & [data-sidebar='header'] {
+      flex-wrap: nowrap;
+    }
+
+    & [data-sidebar='header'] > [data-sidebar='header-media'] {
+      transition: margin-inline-start var(--sidebar-motion);
     }
 
     /*
-     * The rail is one control of `collapsedSize` wide and a row is one control of its own size, so the row shrinks to a
-     * square and moves to the middle of the rail; its start inset then centers the icon in that square. A row that
-     * leads with an addon, such as an avatar, keeps the inset the Action gives that addon: it already centers it.
+     * The one transition of every hidden part. `visibility` runs the whole duration: it stays visible until the end when
+     * the part hides, and shows at once when it returns. `height` is the panel's own, so a branch opens at its pace.
      */
-    & [data-sidebar='menu-item-button'] {
-      width: var(--action-height);
-      margin-inline-start: calc((var(--sidebar-control) - var(--action-height)) / 2);
+    & [data-sidebar-collapse] {
+      white-space: nowrap;
+      transition:
+        opacity var(--sidebar-motion),
+        visibility var(--sidebar-duration),
+        max-height var(--sidebar-motion),
+        padding-block var(--sidebar-motion),
+        height var(--motion-duration-slow) var(--ease-standard);
+    }
 
-      &:not(:has(> [data-action='addon']:first-child)) {
-        padding-inline-start: calc((var(--action-height) - var(--action-icon)) / 2 - var(--action-border-width));
+    & [data-sidebar-collapse='fold'] {
+      overflow: clip;
+      max-height: var(--sidebar-fold-size, none);
+    }
+
+    /* A group header has a fixed height, so that height is its open size and the fold can animate from it. */
+    & [data-sidebar='group-header'] {
+      --sidebar-fold-size: var(--action-height);
+    }
+
+    /* A row keeps its layout and only its icon moves: the label is cut by the row, which the narrowing width shrinks. */
+    & [data-sidebar='button'] {
+      overflow: clip;
+      transition:
+        color var(--default-transition-duration) var(--default-transition-timing-function),
+        background-color var(--default-transition-duration) var(--default-transition-timing-function),
+        border-color var(--default-transition-duration) var(--default-transition-timing-function),
+        box-shadow var(--default-transition-duration) var(--default-transition-timing-function),
+        padding-inline-start var(--sidebar-motion),
+        margin-inline-start var(--sidebar-motion),
+        width var(--sidebar-motion);
+    }
+
+    /* Only the icons stay. */
+    &[data-sidebar-mode='icon'] {
+      width: var(--sidebar-width-icon);
+
+      & [data-sidebar-collapse] {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      & [data-sidebar-collapse='fold'] {
+        max-height: 0;
+        padding-block: 0;
+      }
+
+      /*
+       * The rail is one control of `collapsedSize` wide and a row is one control of its own size, so the row shrinks to a
+       * square and moves to the middle of the rail; its start inset then centers the icon in that square. A row that
+       * leads with an addon, such as an avatar, keeps the inset the Action gives that addon: it already centers it.
+       */
+      & [data-sidebar='button'] {
+        width: var(--action-height);
+        margin-inline-start: calc((var(--sidebar-control) - var(--action-height)) / 2);
+
+        &:not(:has(> [data-action='addon']:first-child)) {
+          padding-inline-start: calc((var(--action-height) - var(--action-icon)) / 2 - var(--action-border-width));
+        }
+      }
+
+      /* The header media is the header's icon: it moves to the middle of the rail like a row does. */
+      & [data-sidebar='header'] > [data-sidebar='header-media'] {
+        margin-inline-start: calc((var(--sidebar-control) - var(--media-width, var(--media-size))) / 2);
       }
     }
-
-    /* The header media is the header's icon: it moves to the middle of the rail like a row does. */
-    & [data-sidebar='header'] > [data-header='media'] {
-      margin-inline-start: calc((var(--sidebar-control) - var(--media-width, var(--media-size))) / 2);
-    }
-  }
-}
-
-/* A strip over the edge that faces the main area. Its line shows on hover, focus and drag. */
-[data-sidebar='rail'] {
-  position: absolute;
-  inset-block: 0;
-  z-index: var(--z-raised);
-  width: 0.5rem;
-  cursor: col-resize;
-  outline: none;
-  touch-action: none;
-
-  &[data-sidebar-side='left'] {
-    inset-inline-end: -0.25rem;
   }
 
-  &[data-sidebar-side='right'] {
-    inset-inline-start: -0.25rem;
-  }
-
-  &::after {
-    content: '';
+  /* A strip over the edge that faces the main area. Its line shows on hover, focus and drag. */
+  [data-sidebar='rail'] {
     position: absolute;
     inset-block: 0;
-    inset-inline-start: calc(50% - 1px);
-    width: 2px;
-    background-color: transparent;
-    transition: background-color var(--motion-duration-fast) var(--default-transition-timing-function);
-  }
+    z-index: var(--z-raised);
+    width: 0.5rem;
+    cursor: col-resize;
+    outline: none;
+    touch-action: none;
 
-  &:is(:hover, :focus-visible, :active)::after {
-    background-color: var(--base-border);
+    &[data-sidebar-side='left'] {
+      inset-inline-end: -0.25rem;
+    }
+
+    &[data-sidebar-side='right'] {
+      inset-inline-start: -0.25rem;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: calc(50% - 1px);
+      width: 2px;
+      background-color: transparent;
+      transition: background-color var(--motion-duration-fast) var(--default-transition-timing-function);
+    }
+
+    &:is(:hover, :focus-visible, :active)::after {
+      background-color: var(--base-border);
+    }
   }
 }

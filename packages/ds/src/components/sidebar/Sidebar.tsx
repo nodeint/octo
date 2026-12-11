@@ -3,48 +3,22 @@
 import * as React from 'react';
 
 import { withDefaultVariant } from '../../lib/action';
-import { type OmitFromUnion } from '../../lib/paint';
 import { clampWidth, type SidebarSide, widthAfterDrag, widthAfterKey } from '../../lib/sidebar-width';
-import { cn } from '../../lib/utils';
-import { Action } from '../action';
-import { Button } from '../button';
-import { Collapsible } from '../collapsible';
-import { Drawer } from '../drawer';
-import { Icon } from '../icon';
+import type { Action } from '../action';
+import { Button as ButtonBase } from '../button';
 import { List } from '../list';
 import { Panel } from '../panel';
-import { ScrollArea } from '../scroll-area';
-import { Separator } from '../separator';
-import { Stack } from '../stack';
-import type { Text } from '../text';
-import { Tooltip } from '../tooltip';
-import {
-  Tree,
-  TreeBranch,
-  type TreeBranchProps,
-  TreeButton,
-  TreeButtonAddon,
-  type TreeButtonAddonProps,
-  type TreeButtonProps,
-  TreeChevron,
-  TreeGroup,
-  type TreeGroupProps,
-  TreeItem,
-  TreeItemIcon,
-  type TreeItemProps,
-  type TreeProps,
-  TreeTrigger,
-  type TreeTriggerProps,
-} from '../tree/Tree';
+import { Separator as SeparatorBase } from '../separator';
+import { Tree } from '../tree';
 
 /**
  * How much of the sidebar shows. `expanded` shows everything, `icon` keeps a narrow rail of icons, and `hidden`
  * takes no space. In `overlay` the sidebar is open only while `expanded`.
  */
-type SidebarMode = 'expanded' | 'icon' | 'hidden'
+type Mode = 'expanded' | 'icon' | 'hidden'
 
 /** The mode a toggle collapses to. */
-type SidebarCollapsedMode = Exclude<SidebarMode, 'expanded'>
+type CollapsedMode = Exclude<Mode, 'expanded'>
 
 const DEFAULT_WIDTH = 256;
 const DEFAULT_MIN_WIDTH = 200;
@@ -53,9 +27,9 @@ const DEFAULT_MAX_WIDTH = 480;
 /** How far one arrow key press moves the rail, in pixels. */
 const KEYBOARD_STEP = 16;
 
-type SidebarContextValue = {
-  mode: SidebarMode
-  setMode: (mode: SidebarMode) => void
+type ContextValue = {
+  mode: Mode
+  setMode: (mode: Mode) => void
   /** Collapses an expanded sidebar to `collapsedMode`, and expands any other. */
   toggle: () => void
   width: number
@@ -66,15 +40,15 @@ type SidebarContextValue = {
   setResizing: (isResizing: boolean) => void
 }
 
-const SidebarContext = React.createContext<SidebarContextValue | null>(null);
+const SidebarContext = React.createContext<ContextValue | null>(null);
 
 const SidebarSideContext = React.createContext<SidebarSide>('left');
 
-/** The state of the sidebar it is inside. It throws outside a `SidebarProvider`, which owns that state. */
-function useSidebar(): SidebarContextValue {
+/** The state of the sidebar it is inside. It throws outside a `Sidebar.Provider`, which owns that state. */
+function useSidebar(): ContextValue {
   const context = React.useContext(SidebarContext);
   if (context === null) {
-    throw new Error('useSidebar must be used inside a SidebarProvider.');
+    throw new Error('useSidebar must be used inside a Sidebar.Provider.');
   }
   return context;
 }
@@ -94,30 +68,12 @@ function useControllableState<Value>(
   return [isControlled ? controlled : internal, set];
 }
 
-type SidebarProviderProps = {
-  /** The mode, when the parent controls it. */
-  mode?: SidebarMode
-  defaultMode?: SidebarMode
-  onModeChange?: (mode: SidebarMode) => void
-  /** What the toggle collapses to. Defaults to `icon`. */
-  collapsedMode?: SidebarCollapsedMode
-  /** The width in pixels, when the parent controls it. */
-  width?: number
-  defaultWidth?: number
-  onWidthChange?: (width: number) => void
-  /** The narrowest width the rail allows. */
-  minWidth?: number
-  /** The widest width the rail allows. */
-  maxWidth?: number
-  children?: React.ReactNode
-}
-
 /**
- * The state of one sidebar. It renders no element, so it places nothing: a layout puts the `Sidebar` where it wants.
- * Use one provider per sidebar; a left and a right sidebar are two providers. The app stores the state: this
- * provider only reports changes through `onModeChange` and `onWidthChange`.
+ * The state of one sidebar. It renders no element, so it places nothing: a layout puts the `Sidebar.Root` where it
+ * wants. Use one provider per sidebar; a left and a right sidebar are two providers. The app stores the state:
+ * this provider only reports changes through `onModeChange` and `onWidthChange`.
  */
-function SidebarProvider({
+function Provider({
   mode: modeProp,
   defaultMode = 'expanded',
   onModeChange,
@@ -128,7 +84,7 @@ function SidebarProvider({
   minWidth = DEFAULT_MIN_WIDTH,
   maxWidth = DEFAULT_MAX_WIDTH,
   children,
-}: SidebarProviderProps): React.JSX.Element {
+}: Provider.Props): React.JSX.Element {
   const [mode, setMode] = useControllableState(modeProp, defaultMode, onModeChange);
   const [width, setStoredWidth] = useControllableState(widthProp, defaultWidth, onWidthChange);
   const [isResizing, setResizing] = React.useState(false);
@@ -142,7 +98,7 @@ function SidebarProvider({
     [setMode, mode, collapsedMode]
   );
 
-  const value = React.useMemo<SidebarContextValue>(
+  const value = React.useMemo<ContextValue>(
     () => ({
       mode,
       setMode,
@@ -160,68 +116,42 @@ function SidebarProvider({
   return <SidebarContext.Provider value={value}>{children}</SidebarContext.Provider>;
 }
 
-type SidebarProps = Omit<Panel.Root.Props, 'size'> & {
-  /**
-   * The control size the icon rail is one control wide for. A menu row of this size or smaller stays centered in the
-   * rail while the sidebar is collapsed to `icon`; a row sets its own `size`. Default `md`.
-   */
-  collapsedSize?: Action.Size
-
-  /** The edge the sidebar sits on. It sets the border edge, the rail edge and the edge a drawer opens from. */
-  side?: SidebarSide
-  /**
-   * Shows the sidebar in a drawer over the page instead of beside it. The app decides when, for example below a
-   * breakpoint: the design system has no viewport logic.
-   */
-  overlay?: boolean
-  /** The accessible name of the sidebar. */
-  label?: string
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Sidebar.Provider.Props`
+namespace Provider {
+  export type Props = {
+    /** The mode, when the parent controls it. */
+    mode?: Mode;
+    defaultMode?: Mode;
+    onModeChange?: (mode: Mode) => void;
+    /** What the toggle collapses to. Defaults to `icon`. */
+    collapsedMode?: CollapsedMode;
+    /** The width in pixels, when the parent controls it. */
+    width?: number;
+    defaultWidth?: number;
+    onWidthChange?: (width: number) => void;
+    /** The narrowest width the rail allows. */
+    minWidth?: number;
+    /** The widest width the rail allows. */
+    maxWidth?: number;
+    children?: React.ReactNode;
+  };
 }
 
 /**
- * A column of navigation or tools beside the main area. It fills the height its parent gives it and sets no
- * position, so any layout can hold it. Inside it use `SidebarHeader`, `SidebarContent` and `SidebarFooter`.
+ * A column of navigation or tools beside the main area: a `Panel.Root` rendered as `aside`. It fills the height its
+ * parent gives it and sets no position, so any layout can hold it. Inside it use `Sidebar.Header`, `Sidebar.Content`
+ * and `Sidebar.Footer`. To show the same parts over the page, assemble them in a `Drawer` instead.
  */
-function Sidebar({
+function Root({
   side = 'left',
-  overlay = false,
   collapsedSize = 'md',
   label = 'Sidebar',
-  className,
+  render,
   style,
   children,
   ...props
-}: SidebarProps): React.JSX.Element {
-  const { mode, setMode, width, isResizing } = useSidebar();
-
-  if (overlay) {
-    return (
-      <SidebarSideContext.Provider value={side}>
-        <Drawer.Root
-          side={side}
-          open={mode === 'expanded'}
-          onOpenChange={(open) => setMode(open ? 'expanded' : 'hidden')}
-        >
-          {/* Temporary: assembles the drawer parts until P9 moves them to the consumer. */}
-          <Drawer.Portal>
-            <Drawer.Backdrop />
-            <Drawer.Viewport>
-              <Drawer.Popup aria-label={label}>
-                <Drawer.Content
-                  render={<Panel.Root size="sm" tone="base" emphasis="surface-elevate" shadow="overlay" />}
-                  data-sidebar="overlay"
-                  className={className}
-                  {...props}
-                >
-                  {children}
-                </Drawer.Content>
-              </Drawer.Popup>
-            </Drawer.Viewport>
-          </Drawer.Portal>
-        </Drawer.Root>
-      </SidebarSideContext.Provider>
-    );
-  }
+}: Root.Props): React.JSX.Element {
+  const { mode, width, isResizing } = useSidebar();
 
   return (
     <SidebarSideContext.Provider value={side}>
@@ -231,13 +161,13 @@ function Sidebar({
         height="full"
         position="relative"
         bordered={side === 'left' ? 'end' : 'start'}
-        render={<aside aria-label={label} />}
+        aria-label={label}
+        render={render ?? <aside />}
         data-sidebar-side={side}
         data-sidebar-mode={mode}
         data-sidebar-collapsed-size={collapsedSize}
         data-sidebar-resizing={isResizing ? '' : undefined}
         data-sidebar="root"
-        className={className}
         style={{ '--sidebar-width': `${width}px`, ...style } as React.CSSProperties}
         {...props}
       >
@@ -247,181 +177,246 @@ function Sidebar({
   );
 }
 
-/** The pinned top of the sidebar, such as a logo, a workspace switcher or a search field. */
-function SidebarHeader({ className, ...props }: Panel.Header.Props): React.JSX.Element {
-  return <Panel.Header data-sidebar="header" className={className} {...props} />;
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Sidebar.Root.Props`
+namespace Root {
+  export type Props = Omit<Panel.Root.Props, 'size'> & {
+    /**
+     * The control size the icon rail is one control wide for. A menu row of this size or smaller stays centered in
+     * the rail while the sidebar is collapsed to `icon`; a row sets its own `size`. Default `md`.
+     */
+    collapsedSize?: Action.Size;
+    /** The edge the sidebar sits on. It sets the border edge and the rail edge. */
+    side?: SidebarSide;
+    /** The accessible name of the sidebar. */
+    label?: string;
+  };
 }
 
-function SidebarHeaderMedia(props: Panel.HeaderMedia.Props): React.JSX.Element {
-  return <Panel.HeaderMedia {...props} />;
+/** The pinned top of the sidebar, such as a logo, a workspace switcher or a search field. */
+function Header(props: Header.Props): React.JSX.Element {
+  return <Panel.Header data-sidebar="header" {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Sidebar.Header.Props`
+namespace Header {
+  export type Props = Panel.Header.Props;
+}
+
+/** The leading media of a header. It stays centered while the sidebar shows only icons. */
+function HeaderMedia(props: HeaderMedia.Props): React.JSX.Element {
+  return <Panel.HeaderMedia data-sidebar="header-media" {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Sidebar.HeaderMedia.Props`
+namespace HeaderMedia {
+  export type Props = Panel.HeaderMedia.Props;
 }
 
 /** The text column of a header. It is hidden while the sidebar shows only icons. */
-function SidebarHeaderContent(props: Panel.HeaderContent.Props): React.JSX.Element {
-  return <Panel.HeaderContent data-sidebar-collapse="fade" {...props} />;
+function HeaderContent(props: HeaderContent.Props): React.JSX.Element {
+  return <Panel.HeaderContent data-sidebar="header-content" data-sidebar-collapse="fade" {...props} />;
 }
 
-function SidebarHeaderTitle(props: Panel.HeaderTitle.Props): React.JSX.Element {
-  return <Panel.HeaderTitle {...props} />;
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Sidebar.HeaderContent.Props`
+namespace HeaderContent {
+  export type Props = Panel.HeaderContent.Props;
+}
+
+/** The title of a header. */
+function HeaderTitle(props: HeaderTitle.Props): React.JSX.Element {
+  return <Panel.HeaderTitle data-sidebar="header-title" {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Sidebar.HeaderTitle.Props`
+namespace HeaderTitle {
+  export type Props = Panel.HeaderTitle.Props;
 }
 
 /** The trailing controls of a header. They are hidden while the sidebar shows only icons. */
-function SidebarHeaderAction(props: Panel.HeaderAction.Props): React.JSX.Element {
-  return <Panel.HeaderAction data-sidebar-collapse="fade" {...props} />;
+function HeaderAction(props: HeaderAction.Props): React.JSX.Element {
+  return <Panel.HeaderAction data-sidebar="header-action" data-sidebar-collapse="fade" {...props} />;
 }
 
-type SidebarContentProps = Panel.ScrollArea.Props & Pick<ScrollArea.Viewport.Props, 'anchor' | 'maxHeight'> & {
-  /** The element that scrolls. */
-  viewportRef?: React.Ref<HTMLDivElement>;
-  /** `hidden` keeps the scrolling and draws no scrollbar. */
-  scrollbar?: 'auto' | 'hidden';
-};
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Sidebar.HeaderAction.Props`
+namespace HeaderAction {
+  export type Props = Panel.HeaderAction.Props;
+}
 
-/** The part that scrolls: the header and footer stay put. Put groups, menus or any long list in it. */
-function SidebarContent({
-  children,
-  viewportRef,
-  anchor,
-  maxHeight,
-  orientation = 'vertical',
-  scrollbar = 'auto',
-  ...props
-}: SidebarContentProps): React.JSX.Element {
-  // Temporary: assembles the scroll area parts until P9 moves them to the consumer.
-  return (
-    <Panel.ScrollArea data-sidebar="content" orientation={orientation} {...props}>
-      <ScrollArea.Viewport ref={viewportRef} anchor={anchor} maxHeight={maxHeight} orientation={orientation}>
-        <Stack gap="md">{children}</Stack>
-      </ScrollArea.Viewport>
-      {scrollbar === 'hidden' ? null : (
-        <ScrollArea.Scrollbar orientation={orientation}>
-          <ScrollArea.Thumb />
-        </ScrollArea.Scrollbar>
-      )}
-      <ScrollArea.Corner />
-    </Panel.ScrollArea>
-  );
+/**
+ * The part that scrolls: the header and footer stay put. A `Panel.ScrollArea`: put a `ScrollArea.Viewport`, a
+ * `ScrollArea.Scrollbar` and a `ScrollArea.Corner` in it.
+ */
+function Content(props: Content.Props): React.JSX.Element {
+  return <Panel.ScrollArea data-sidebar="content" {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Sidebar.Content.Props`
+namespace Content {
+  export type Props = Panel.ScrollArea.Props;
 }
 
 /** The pinned bottom of the sidebar, such as the signed-in user. It has no rule or fill unless asked. */
-function SidebarFooter({
-  bordered = false,
-  filled = false,
-  className,
-  ...props
-}: Panel.Footer.Props): React.JSX.Element {
-  return <Panel.Footer bordered={bordered} filled={filled} data-sidebar="footer" className={className} {...props} />;
+function Footer({ bordered = false, filled = false, ...props }: Footer.Props): React.JSX.Element {
+  return <Panel.Footer bordered={bordered} filled={filled} data-sidebar="footer" {...props} />;
 }
 
-/** The row above a group's rows. It folds away while the sidebar shows only icons. Put a `SidebarGroupLabel` in it. */
-function SidebarGroupHeader({ className, ...props }: Action.Box.Props): React.JSX.Element {
-  return <List.GroupHeader data-sidebar-collapse="fold" data-sidebar="group-header" className={className} {...props} />;
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Sidebar.Footer.Props`
+namespace Footer {
+  export type Props = Panel.Footer.Props;
 }
 
-/** A trailing slot of a `SidebarGroupHeader` for a button or an icon: a `List.GroupHeaderActions`. */
-function SidebarGroupHeaderActions(props: Action.Addon.Props): React.JSX.Element {
-  return <List.GroupHeaderActions {...props} />;
+/** A set of rows. Put a `Sidebar.GroupHeader` first and name the group with `aria-labelledby` pointing at its `id`. */
+function Group(props: Group.Props): React.JSX.Element {
+  return <List.Group data-sidebar="group" {...props} />;
 }
 
-/** The title of a `SidebarGroup`. Give it an `id` and point the group's `aria-labelledby` at it. */
-function SidebarGroupLabel(props: Text.Props): React.JSX.Element {
-  return <List.GroupLabel {...props} />;
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Sidebar.Group.Props`
+namespace Group {
+  export type Props = List.Group.Props;
 }
 
-type SidebarGroupProps = List.Group.Props;
+/** The row above a group's rows. It folds away while the sidebar shows only icons. */
+function GroupHeader(props: GroupHeader.Props): React.JSX.Element {
+  return <List.GroupHeader data-sidebar="group-header" data-sidebar-collapse="fold" {...props} />;
+}
 
-/** A set of rows. Put a `SidebarGroupHeader` first and name the group with `aria-labelledby` pointing at its `id`. */
-function SidebarGroup(props: SidebarGroupProps): React.JSX.Element {
-  return <List.Group {...props} />;
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Sidebar.GroupHeader.Props`
+namespace GroupHeader {
+  export type Props = List.GroupHeader.Props;
+}
+
+/** A trailing slot of a `Sidebar.GroupHeader` for a button or an icon. */
+function GroupHeaderActions(props: GroupHeaderActions.Props): React.JSX.Element {
+  return <List.GroupHeaderActions data-sidebar="group-header-actions" {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Sidebar.GroupHeaderActions.Props`
+namespace GroupHeaderActions {
+  export type Props = List.GroupHeaderActions.Props;
+}
+
+/** The title of a `Sidebar.Group`. Give it an `id` and point the group's `aria-labelledby` at it. */
+function GroupLabel(props: GroupLabel.Props): React.JSX.Element {
+  return <List.GroupLabel data-sidebar="group-label" {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Sidebar.GroupLabel.Props`
+namespace GroupLabel {
+  export type Props = List.GroupLabel.Props;
 }
 
 /**
- * The menu of a sidebar: a `Tree`, with its keyboard and `role="tree"`. Name it with `aria-label` or `aria-labelledby`.
- * The `SidebarMenu*` parts wrap the `Tree*` parts one to one and add only what the icon rail needs.
+ * The menu of a sidebar: a `Tree.Root`, with its keyboard and `role="tree"`. Name it with `aria-label` or
+ * `aria-labelledby`.
  */
-function SidebarMenu(props: TreeProps): React.JSX.Element {
-  return <Tree {...props} />;
+function Menu(props: Menu.Props): React.JSX.Element {
+  return <Tree.Root data-sidebar="menu" {...props} />;
 }
 
-/** A leaf of the menu: a `TreeItem`. */
-function SidebarMenuItem(props: TreeItemProps): React.JSX.Element {
-  return <TreeItem {...props} />;
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Sidebar.Menu.Props`
+namespace Menu {
+  export type Props = Tree.Root.Props;
 }
 
-/** An item that opens onto a `SidebarMenuGroup`: a `TreeBranch`. */
-function SidebarMenuSub(props: TreeBranchProps): React.JSX.Element {
-  return <TreeBranch {...props} />;
+/** A leaf of the menu: a `Tree.Item`. */
+function MenuItem(props: MenuItem.Props): React.JSX.Element {
+  return <Tree.Item data-sidebar="menu-item" {...props} />;
 }
 
-/** The row of an item: a `TreeButton`. */
-function SidebarButton({ className, ...props }: TreeButtonProps): React.JSX.Element {
-  return <TreeButton data-sidebar="menu-item-button" className={className} {...props} />;
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Sidebar.MenuItem.Props`
+namespace MenuItem {
+  export type Props = Tree.Item.Props;
 }
 
-/** The leading icon of a row: a `TreeItemIcon`. It stays visible while the sidebar shows only icons. */
-function SidebarMenuIcon(props: Icon.Props): React.JSX.Element {
-  return <TreeItemIcon emphasis='subtle' {...props} />;
+/** An item that opens onto a `Sidebar.MenuGroup`: a `Tree.Branch`. */
+function MenuSub(props: MenuSub.Props): React.JSX.Element {
+  return <Tree.Branch data-sidebar="menu-sub" {...props} />;
 }
 
-type SidebarButtonTriggerProps = TreeTriggerProps & {
-  /** The label of the tooltip shown while the sidebar shows only icons. Defaults to `children` when it is text. */
-  tooltip?: string
-};
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Sidebar.MenuSub.Props`
+namespace MenuSub {
+  export type Props = Tree.Branch.Props;
+}
+
+/** The row of an item: a `Tree.Button`. */
+function Button(props: Button.Props): React.JSX.Element {
+  return <Tree.Button data-sidebar="button" {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Sidebar.Button.Props`
+namespace Button {
+  export type Props = Tree.Button.Props;
+}
+
+/** The leading icon of a row: a `Tree.ItemIcon`. It stays visible while the sidebar shows only icons. */
+function MenuIcon(props: MenuIcon.Props): React.JSX.Element {
+  return <Tree.ItemIcon data-sidebar="menu-icon" emphasis="subtle" {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Sidebar.MenuIcon.Props`
+namespace MenuIcon {
+  export type Props = Tree.ItemIcon.Props;
+}
 
 /**
- * The primary action of a row: a `TreeTrigger` whose label is hidden while the sidebar shows only icons. There it
- * takes the tooltip as its accessible name.
+ * The primary action of a row: a `Tree.Trigger`. Put a `Sidebar.ButtonLabel` in it, which hides while the sidebar
+ * shows only icons; there `iconLabel` names the trigger.
  */
-function SidebarButtonTrigger({ tooltip, children, ...props }: SidebarButtonTriggerProps): React.JSX.Element {
+function ButtonTrigger({ iconLabel, ...props }: ButtonTrigger.Props): React.JSX.Element {
   const { mode } = useSidebar();
-  const side = React.useContext(SidebarSideContext);
-  const tooltipLabel = tooltip ?? (typeof children === 'string' ? children : undefined);
-  const isIconOnly = mode === 'icon';
-  const labelRef = React.useRef<HTMLSpanElement>(null);
-  const trigger = (
-    <TreeTrigger aria-label={isIconOnly ? tooltipLabel : undefined} {...props}>
-      <span ref={labelRef} data-sidebar-collapse="fade">{children}</span>
-    </TreeTrigger>
-  );
-  // The tooltip wraps the trigger in every mode, so the label keeps its element when the rail folds and can fade out.
   return (
-    <Tooltip.Root disabled={!isIconOnly || tooltipLabel === undefined}>
-      <Tooltip.Trigger render={trigger} />
-      {tooltipLabel !== undefined && (
-        // The trigger's own box is the label, which the rail hides: the tooltip points at the row, whose icon stays.
-        <Tooltip.Portal>
-          <Tooltip.Positioner side={side === 'left' ? 'right' : 'left'} anchor={() => labelRef.current?.closest("[data-tree='row']") ?? null}>
-            <Tooltip.Popup>
-              <Tooltip.Content>
-                {tooltipLabel}
-                <Tooltip.Arrow />
-              </Tooltip.Content>
-            </Tooltip.Popup>
-          </Tooltip.Positioner>
-        </Tooltip.Portal>
-      )}
-    </Tooltip.Root>
+    <Tree.Trigger
+      data-sidebar="button-trigger"
+      aria-label={mode === 'icon' ? iconLabel : undefined}
+      {...props}
+    />
   );
 }
 
-/**
- * A trailing element of a row, such as a badge or a button: a `TreeButtonAddon`, hidden while the sidebar shows only
- * icons.
- */
-function SidebarButtonAddon({ className, ...props }: TreeButtonAddonProps): React.JSX.Element {
-  return <TreeButtonAddon className={cn(className)} {...props} />;
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Sidebar.ButtonTrigger.Props`
+namespace ButtonTrigger {
+  export type Props = Tree.Trigger.Props & {
+    /** The accessible name while the sidebar shows only icons. */
+    iconLabel?: string;
+  };
 }
 
-/** The chevron at the end of a branch row: a `TreeChevron`, hidden while the sidebar shows only icons. */
-function SidebarMenuChevron(props: Collapsible.Icon.Props): React.ReactNode {
-  return <TreeChevron data-sidebar-collapse="fade" {...props} />;
+/** The text of a `Sidebar.ButtonTrigger`. It fades out while the sidebar shows only icons. */
+function ButtonLabel(props: ButtonLabel.Props): React.JSX.Element {
+  return <span data-sidebar="button-label" data-sidebar-collapse="fade" {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Sidebar.ButtonLabel.Props`
+namespace ButtonLabel {
+  export type Props = React.ComponentProps<'span'>;
+}
+
+/** A trailing element of a row, such as a badge or a button: a `Tree.ButtonAddon`. */
+function ButtonAddon(props: ButtonAddon.Props): React.JSX.Element {
+  return <Tree.ButtonAddon data-sidebar="button-addon" {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Sidebar.ButtonAddon.Props`
+namespace ButtonAddon {
+  export type Props = Tree.ButtonAddon.Props;
+}
+
+/** The chevron at the end of a branch row: a `Tree.Chevron`, hidden while the sidebar shows only icons. */
+function MenuChevron(props: MenuChevron.Props): React.ReactNode {
+  return <Tree.Chevron data-sidebar="menu-chevron" data-sidebar-collapse="fade" {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Sidebar.MenuChevron.Props`
+namespace MenuChevron {
+  export type Props = Tree.Chevron.Props;
 }
 
 /**
- * The children of a branch: a `TreeGroup`, folded away while the sidebar shows only icons. An open panel is as tall as
- * `auto`, which cannot animate, so it publishes its content height as `--sidebar-fold-size` for the fold to run on.
+ * The children of a branch: a `Tree.Group`, folded away while the sidebar shows only icons. Put a `Tree.Guide` and a
+ * `Tree.GroupList` in it. An open panel is as tall as `auto`, which cannot animate, so it publishes its content
+ * height as `--sidebar-fold-size` for the fold to run on.
  */
-function SidebarMenuGroup(props: Omit<TreeGroupProps, 'ref'>): React.JSX.Element {
+function MenuGroup(props: MenuGroup.Props): React.JSX.Element {
   const attach = React.useCallback((panel: HTMLDivElement | null) => {
     if (panel === null) return undefined;
     const publish = (): void => {
@@ -434,21 +429,33 @@ function SidebarMenuGroup(props: Omit<TreeGroupProps, 'ref'>): React.JSX.Element
     for (const child of panel.children) observer.observe(child);
     return () => observer.disconnect();
   }, []);
-  return <TreeGroup ref={attach} data-sidebar-collapse="fold" {...props} />;
+  return <Tree.Group ref={attach} data-sidebar="menu-group" data-sidebar-collapse="fold" {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Sidebar.MenuGroup.Props`
+namespace MenuGroup {
+  export type Props = Omit<Tree.Group.Props, 'ref'>;
 }
 
 /** A rule between groups. */
-function SidebarSeparator(props: React.ComponentProps<typeof Separator>): React.JSX.Element {
-  return <Separator data-sidebar="separator" {...props} />;
+function Separator(props: Separator.Props): React.JSX.Element {
+  return <SeparatorBase data-sidebar="separator" {...props} />;
 }
 
-type SidebarTriggerProps = OmitFromUnion<React.ComponentProps<typeof Button>, 'children'>
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Sidebar.Separator.Props`
+namespace Separator {
+  export type Props = SeparatorBase.Props;
+}
 
-/** An icon button that collapses an expanded sidebar and expands any other. Place it anywhere under the provider. */
-function SidebarTrigger({ onClick, ...props }: SidebarTriggerProps): React.JSX.Element {
+/**
+ * A button that collapses an expanded sidebar and expands any other. It holds the glyph you pass, such as
+ * `<Icon name="panel-left" />`, and is named `Toggle sidebar`. Place it anywhere under the provider.
+ */
+function Trigger({ onClick, ...props }: Trigger.Props): React.JSX.Element {
   const { toggle, mode } = useSidebar();
   return (
-    <Button
+    <ButtonBase
+      data-sidebar="trigger"
       size="sm"
       shape="icon"
       aria-label="Toggle sidebar"
@@ -458,17 +465,20 @@ function SidebarTrigger({ onClick, ...props }: SidebarTriggerProps): React.JSX.E
         if (!event.defaultPrevented) toggle();
       }}
       {...withDefaultVariant(props, 'ghost')}
-    >
-      <Icon name="panel-left" />
-    </Button>
+    />
   );
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Sidebar.Trigger.Props`
+namespace Trigger {
+  export type Props = ButtonBase.Props;
 }
 
 /**
  * The strip on the edge that faces the main area. Dragging it, or pressing the arrow keys, Home or End while it has
  * focus, resizes the sidebar. It shows only while the sidebar is expanded.
  */
-function SidebarRail({ className, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
+function Rail(props: Rail.Props): React.JSX.Element {
   const { width, setWidth, minWidth, maxWidth, setResizing, mode } = useSidebar();
   const side = React.useContext(SidebarSideContext);
   const drag = React.useRef<{ startX: number, startWidth: number } | null>(null);
@@ -486,7 +496,6 @@ function SidebarRail({ className, ...props }: React.ComponentProps<'div'>): Reac
       tabIndex={0}
       data-sidebar="rail"
       data-sidebar-side={side}
-      className={className}
       onPointerDown={(event) => {
         event.currentTarget.setPointerCapture(event.pointerId);
         drag.current = { startX: event.clientX, startWidth: width };
@@ -529,40 +538,38 @@ function SidebarRail({ className, ...props }: React.ComponentProps<'div'>): Reac
   );
 }
 
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Sidebar.Rail.Props`
+namespace Rail {
+  export type Props = React.ComponentProps<'div'>;
+}
+
 export {
-  Sidebar,
-  SidebarButton,
-  SidebarButtonAddon,
-  SidebarButtonTrigger,
-  SidebarContent,
-  SidebarFooter,
-  SidebarGroup,
-  SidebarGroupHeader,
-  SidebarGroupHeaderActions,
-  SidebarGroupLabel,
-  SidebarHeader,
-  SidebarHeaderAction,
-  SidebarHeaderContent,
-  SidebarHeaderMedia,
-  SidebarHeaderTitle,
-  SidebarMenu,
-  SidebarMenuChevron,
-  SidebarMenuGroup,
-  SidebarMenuIcon,
-  SidebarMenuItem,
-  SidebarMenuSub,
-  SidebarProvider,
-  SidebarRail,
-  SidebarSeparator,
-  SidebarTrigger,
+  Button,
+  ButtonAddon,
+  ButtonLabel,
+  ButtonTrigger,
+  Content,
+  Footer,
+  Group,
+  GroupHeader,
+  GroupHeaderActions,
+  GroupLabel,
+  Header,
+  HeaderAction,
+  HeaderContent,
+  HeaderMedia,
+  HeaderTitle,
+  Menu,
+  MenuChevron,
+  MenuGroup,
+  MenuIcon,
+  MenuItem,
+  MenuSub,
+  Provider,
+  Rail,
+  Root,
+  Separator,
+  Trigger,
   useSidebar,
 };
-export type {
-  SidebarButtonTriggerProps,
-  SidebarCollapsedMode,
-  SidebarGroupProps,
-  SidebarMode,
-  SidebarProps,
-  SidebarProviderProps,
-  SidebarTriggerProps,
-};
+export type { CollapsedMode, Mode };

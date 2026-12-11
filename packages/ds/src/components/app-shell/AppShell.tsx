@@ -1,94 +1,75 @@
 import * as React from 'react';
 
-import { cn } from '../../lib/utils';
 import { Flex } from '../flex';
 import { ScrollArea } from '../scroll-area';
 
 /**
- * A page frame that fills the height its parent gives it: an `AppShellHeader` above an `AppShellBody`. Put sidebars
- * and the `AppShellMain` area side by side in the body, in any order, on either side. It places nothing itself, so
+ * A page frame that fills the height its parent gives it: an `AppShell.Header` above an `AppShell.Body`. Put sidebars
+ * and the `AppShell.Main` area side by side in the body, in any order, on either side. It places nothing itself, so
  * a sidebar works the same here as in any other layout.
  */
-function AppShell({ className, ...props }: Flex.Root.Props): React.JSX.Element {
+function Root(props: Root.Props): React.JSX.Element {
   return (
     <Flex.Root
+      data-app-shell="root"
       direction="column"
       height="full"
       width="full"
       overflow="hidden"
       tone="base"
       emphasis="surface"
-      className={cn('app-shell', className)}
       {...props}
     />
   );
 }
 
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `AppShell.Root.Props`
+namespace Root {
+  export type Props = Flex.Root.Props;
+}
+
 /** The top bar. It keeps its height and draws a rule under itself. */
-function AppShellHeader({ className, ...props }: Flex.Root.Props): React.JSX.Element {
+function Header({ render, ...props }: Header.Props): React.JSX.Element {
   return (
     <Flex.Root
-      render={<header />}
+      data-app-shell="header"
+      render={render ?? <header />}
       align="center"
       gap="md"
       px="lg"
       py="sm"
       bordered="bottom"
-      className={cn('app-shell-header', className)}
       {...props}
     />
   );
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `AppShell.Header.Props`
+namespace Header {
+  export type Props = Flex.Root.Props;
 }
 
 /** The row under the header that holds the sidebars and the main area. It takes the free height. */
-function AppShellBody({ className, ...props }: Flex.Root.Props): React.JSX.Element {
-  return (
-    <Flex.Root
-      flex="1"
-      overflow="hidden"
-      className={cn('app-shell-body', className)}
-      {...props}
-    />
-  );
+function Body(props: Body.Props): React.JSX.Element {
+  return <Flex.Root data-app-shell="body" flex="1" overflow="hidden" {...props} />;
 }
 
-type AppShellMainProps = ScrollArea.Root.Props & Pick<ScrollArea.Viewport.Props, 'anchor' | 'maxHeight'> & {
-  /** The element that scrolls. */
-  viewportRef?: React.Ref<HTMLDivElement>;
-  /** `hidden` keeps the scrolling and draws no scrollbar. */
-  scrollbar?: 'auto' | 'hidden';
-};
-
-/** The main area. It takes the free width and scrolls on its own, so the sidebars stay put. */
-function AppShellMain({
-  className,
-  children,
-  viewportRef,
-  anchor,
-  maxHeight,
-  orientation = 'vertical',
-  scrollbar = 'auto',
-  ...props
-}: AppShellMainProps): React.JSX.Element {
-  // Temporary: assembles the scroll area parts until P9 moves the assembly to the consumer (see the P4 sequence).
-  return (
-    <ScrollArea.Root
-      render={<main />}
-      orientation={orientation}
-      className={cn('app-shell-main', className)}
-      {...props}
-    >
-      <ScrollArea.Viewport ref={viewportRef} anchor={anchor} maxHeight={maxHeight} orientation={orientation}>
-        {children}
-      </ScrollArea.Viewport>
-      {scrollbar === 'hidden' ? null : (
-        <ScrollArea.Scrollbar orientation={orientation}>
-          <ScrollArea.Thumb />
-        </ScrollArea.Scrollbar>
-      )}
-      <ScrollArea.Corner />
-    </ScrollArea.Root>
-  );
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `AppShell.Body.Props`
+namespace Body {
+  export type Props = Flex.Root.Props;
 }
 
-export { AppShell, AppShellBody, AppShellHeader, AppShellMain };
+/**
+ * The main area: a `ScrollArea.Root` rendered as `main`. It takes the free width and scrolls on its own, so the
+ * sidebars stay put. Put a `ScrollArea.Viewport`, a `ScrollArea.Scrollbar` and a `ScrollArea.Corner` in it.
+ */
+function Main({ render, ...props }: Main.Props): React.JSX.Element {
+  return <ScrollArea.Root data-app-shell="main" render={render ?? <main />} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `AppShell.Main.Props`
+namespace Main {
+  export type Props = ScrollArea.Root.Props;
+}
+
+export { Body, Header, Main, Root };

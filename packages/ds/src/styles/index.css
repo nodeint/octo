@@ -35,8 +35,6 @@
 
 /* Components */
 @import "./components.css" layer(components);
-@import "../components/sidebar/Sidebar.css" layer(components);
-@import "../components/tree/Tree.css" layer(components);
 
 /* Appearance */
 @import "./appearance/index.css" layer(appearance);

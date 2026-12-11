@@ -1,15 +1,16 @@
 'use client';
 
 import { Collapsible as CollapsiblePrimitive } from '@base-ui/react/collapsible';
+import { useRender } from '@base-ui/react/use-render';
 import * as React from 'react';
 
 import { inlineCenterOffset, resolveTreeKey, type TreeKey, type TreeNavItem } from '../../lib/tree';
 import { Collapsible } from '../collapsible';
-import { Icon } from '../icon';
+import { Icon as IconBase } from '../icon';
 import { List } from '../list';
 import { Stack } from '../stack';
 
-const TRIGGER_SELECTOR = '[data-tree-trigger]';
+const TRIGGER_SELECTOR = '[data-tree="trigger"]';
 
 /** The depth of the item that renders it, counted from 1 at the top of the tree. */
 const TreeLevelContext = React.createContext(1);
@@ -70,18 +71,12 @@ function toTreeKey(key: string, direction: string): TreeKey | undefined {
   return KEY_TO_TREE_KEY[key];
 }
 
-type TreeProps = Stack.Props<'ul'> & {
-  /** Names the tree for assistive technology. A tree needs this or `aria-labelledby`. */
-  'aria-label'?: string
-  'aria-labelledby'?: string
-};
-
 /**
  * The root of a tree. It is a `ul role="tree"` with no gap, and it owns the keyboard: one row is in the tab order,
  * the arrow keys move among the visible rows, Right opens a branch or enters it, Left closes it or goes to its
- * parent, and Home and End jump to the ends. It knows no data: compose `TreeBranch` and `TreeItem` inside it.
+ * parent, and Home and End jump to the ends. It knows no data: compose `Tree.Branch` and `Tree.Item` inside it.
  */
-function Tree({ onKeyDown, className, ...props }: TreeProps): React.JSX.Element {
+function Root({ onKeyDown, render, ...props }: Root.Props): React.JSX.Element {
   const rootRef = React.useRef<HTMLUListElement>(null);
 
   React.useLayoutEffect(() => {
@@ -131,11 +126,10 @@ function Tree({ onKeyDown, className, ...props }: TreeProps): React.JSX.Element 
 
   return (
     <Stack<'ul'>
-      render={<ul />}
+      render={render ?? <ul />}
       role="tree"
       gap="0"
       data-tree="root"
-      className={className}
       ref={rootRef}
       onKeyDown={handleKeyDown}
       onFocus={handleFocus}
@@ -144,49 +138,66 @@ function Tree({ onKeyDown, className, ...props }: TreeProps): React.JSX.Element 
   );
 }
 
-type TreeItemOwnProps = {
-  /** Marks the item as the chosen one: it sets `aria-selected` and the selected paint of its row. */
-  selected?: boolean
-};
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Tree.Root.Props`
+namespace Root {
+  export type Props = Stack.Props<'ul'> & {
+    /** Names the tree for assistive technology. A tree needs this or `aria-labelledby`. */
+    'aria-label'?: string;
+    'aria-labelledby'?: string;
+  };
+}
 
-type TreeItemProps = Omit<React.ComponentProps<'li'>, 'role'> & TreeItemOwnProps;
-
-/** A leaf: a `li role="treeitem"` that holds a `TreeButton`. */
-function TreeItem({ selected = false, className, ...props }: TreeItemProps): React.JSX.Element {
+/** A leaf: a `li role="treeitem"` that holds a `Tree.Button`. */
+function Item({ selected = false, ...props }: Item.Props): React.JSX.Element {
   const level = React.useContext(TreeLevelContext);
   const context = React.useMemo(() => ({ selected }), [selected]);
   return (
     <TreeItemContext value={context}>
-      <li
-        role="treeitem"
-        aria-level={level}
-        aria-selected={selected}
-        data-tree="item"
-        className={className}
-        {...props}
-      />
+      <li role="treeitem" aria-level={level} aria-selected={selected} data-tree="item" {...props} />
     </TreeItemContext>
   );
 }
 
-type TreeBranchProps = Omit<CollapsiblePrimitive.Root.Props, 'render'> & TreeItemOwnProps;
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Tree.Item.Props`
+namespace Item {
+  export type Props = Omit<React.ComponentProps<'li'>, 'role'> & {
+    /** Marks the item as the chosen one: it sets `aria-selected` and the selected paint of its row. */
+    selected?: boolean;
+  };
+}
+
+type BranchElementProps = Omit<React.ComponentProps<'li'>, 'children'> & {
+  children?: React.ReactNode;
+  render: CollapsiblePrimitive.Root.Props['render'];
+  state: CollapsiblePrimitive.Root.State;
+};
+
+/** The element of a branch: a `li`, or the caller's `render`, which also gets the Collapsible's state. */
+function BranchElement({ render, state, ...props }: BranchElementProps): React.ReactElement {
+  return useRender({
+    defaultTagName: 'li',
+    render: typeof render === 'function' ? (elementProps) => render(elementProps, state) : render,
+    props,
+  });
+}
 
 /**
- * An item that opens onto a `TreeGroup`: a Base UI `Collapsible` rendered as a `li role="treeitem"`. `open`,
+ * An item that opens onto a `Tree.Group`: a Base UI `Collapsible` rendered as a `li role="treeitem"`. `open`,
  * `defaultOpen` and `onOpenChange` are the Collapsible's, so each branch owns its state or the caller controls it.
- * It also holds `--tree-guide-x`, the place the guide of its group runs, which a `TreeItemIcon` in its row sets.
+ * It also holds `--tree-guide-x`, the place the guide of its group runs, which a `Tree.ItemIcon` in its row sets.
  */
-function TreeBranch({ selected = false, className, ...props }: TreeBranchProps): React.JSX.Element {
+function Branch({ selected = false, render, ...props }: Branch.Props): React.JSX.Element {
   const level = React.useContext(TreeLevelContext);
   const context = React.useMemo(() => ({ selected }), [selected]);
   return (
     <TreeItemContext value={context}>
       <CollapsiblePrimitive.Root
         data-tree="branch"
-        className={className}
         render={(rootProps, state) => (
-          <li
+          <BranchElement
             {...rootProps}
+            render={render}
+            state={state}
             role="treeitem"
             aria-level={level}
             aria-selected={selected}
@@ -199,45 +210,48 @@ function TreeBranch({ selected = false, className, ...props }: TreeBranchProps):
   );
 }
 
-type TreeButtonProps = Omit<List.Item.Props, 'active' | 'variant' | 'render'>;
-
-/**
- * The row of an item: a `List.Item` that takes the selected paint from its `TreeItem` or `TreeBranch`. Put a
- * `TreeItemIcon`, a `TreeTrigger`, a `TreeChevron` and trailing `TreeButtonAddon`s in it.
- */
-function TreeButton({ className, ...props }: TreeButtonProps): React.JSX.Element {
-  const { selected } = React.useContext(TreeItemContext);
-  return <List.Item active={selected} aria-current={undefined} data-tree="row" className={className} {...props} />;
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Tree.Branch.Props`
+namespace Branch {
+  export type Props = CollapsiblePrimitive.Root.Props & {
+    /** Marks the item as the chosen one: it sets `aria-selected` and the selected paint of its row. */
+    selected?: boolean;
+  };
 }
 
-type TreeTriggerProps = Omit<List.ItemTrigger.Props, 'children'> & {
-  /** The label of the row. */
-  children: React.ReactNode
-};
+/**
+ * The row of an item: a `List.Item` that takes the selected paint from its `Tree.Item` or `Tree.Branch`. Put a
+ * `Tree.ItemIcon`, a `Tree.Trigger` inside `List.ItemContent` and `List.ItemTitle`, a `Tree.Chevron` and trailing
+ * `Tree.ButtonAddon`s in it.
+ */
+function Button(props: Button.Props): React.JSX.Element {
+  const { selected } = React.useContext(TreeItemContext);
+  return <List.Item active={selected} aria-current={undefined} data-tree="button" {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Tree.Button.Props`
+namespace Button {
+  export type Props = Omit<List.Item.Props, 'active' | 'variant' | 'render'>;
+}
 
 /**
- * The primary action of a row, stretched over the whole row, with its label. It is the stop of the keyboard.
- * To fold a branch with it, render it from a trigger:
- * `<Collapsible.Trigger render={<TreeTrigger>Name</TreeTrigger>} />`.
- * To open a page, pass `render` a link.
+ * The primary action of a row: a `List.ItemTrigger`, stretched over the whole row. It is the stop of the keyboard.
+ * Put it in a `List.ItemTitle` inside a `List.ItemContent`. To fold a branch with it, render it from a trigger:
+ * `<Collapsible.Trigger render={<Tree.Trigger>Name</Tree.Trigger>} />`. To open a page, pass `render` a link.
  */
-function TreeTrigger({ children, ...props }: TreeTriggerProps): React.JSX.Element {
-  return (
-    <List.ItemContent data-tree="trigger">
-      <List.ItemTitle>
-        <List.ItemTrigger tabIndex={-1} {...props} data-tree-trigger="">
-          {children}
-        </List.ItemTrigger>
-      </List.ItemTitle>
-    </List.ItemContent>
-  );
+function Trigger(props: Trigger.Props): React.JSX.Element {
+  return <List.ItemTrigger tabIndex={-1} data-tree="trigger" {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Tree.Trigger.Props`
+namespace Trigger {
+  export type Props = List.ItemTrigger.Props;
 }
 
 /**
  * The leading icon of a row: an `Icon` with no wrapper, which reports where its center is, so the guide of the group
  * below runs through it whatever the icon size. A row without one gives its group a guide at the middle of the indent.
  */
-function TreeItemIcon({ className, ...props }: Icon.Props): React.JSX.Element {
+function ItemIcon(props: ItemIcon.Props): React.JSX.Element {
   const ref = React.useRef<SVGSVGElement>(null);
 
   React.useLayoutEffect(() => {
@@ -262,61 +276,76 @@ function TreeItemIcon({ className, ...props }: Icon.Props): React.JSX.Element {
     };
   }, []);
 
-  return <Icon ref={ref} aria-hidden data-tree="item-icon" className={className} {...props} />;
+  return <IconBase ref={ref} aria-hidden data-tree="item-icon" {...props} />;
 }
 
-type TreeButtonAddonProps = React.ComponentProps<typeof List.ItemAddon>;
-
-/**
- * A trailing element of a row, such as a badge or a button: a `List.ItemAddon`. Put it after the `TreeTrigger`, so it
- * stays pressable above the trigger's cover.
- */
-function TreeButtonAddon(props: TreeButtonAddonProps): React.JSX.Element {
-  return <List.ItemAddon {...props} />;
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Tree.ItemIcon.Props`
+namespace ItemIcon {
+  export type Props = IconBase.Props;
 }
 
 /**
- * The chevron at the end of a branch row: a `Collapsible.Icon` (`chevron-right`) with no wrapper, which points down
- * while the branch is open. It sits under the row's trigger, so a press on it reaches the trigger.
+ * A trailing element of a row, such as a badge or a button: a `List.ItemAddon`. Put it after the `Tree.Trigger`'s
+ * column, so it stays pressable above the trigger's cover.
  */
-function TreeChevron({ className, ...props }: Collapsible.Icon.Props): React.ReactNode {
-  return <Collapsible.Icon name="chevron-right" className={className} data-tree="chevron" {...props} />;
+function ButtonAddon(props: ButtonAddon.Props): React.JSX.Element {
+  return <List.ItemAddon data-tree="button-addon" {...props} />;
 }
 
-type TreeGroupProps = Omit<CollapsiblePrimitive.Panel.Props, 'render'>;
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Tree.ButtonAddon.Props`
+namespace ButtonAddon {
+  export type Props = List.ItemAddon.Props;
+}
 
 /**
- * The children of a `TreeBranch`: a panel that animates its height, holding a `ul role="group"` indented by
- * `--tree-indent`, and a guide line at `--tree-guide-x`. Put `TreeItem` and `TreeBranch` in it.
- * It adds no block padding, since the panel animates to zero height.
+ * The chevron at the end of a branch row: a `Collapsible.Icon` (`chevron-right`), which points down while the branch
+ * is open. It sits under the row's trigger, so a press on it reaches the trigger.
  */
-function TreeGroup({ className, children, ...props }: TreeGroupProps): React.JSX.Element {
+function Chevron(props: Chevron.Props): React.ReactNode {
+  return <Collapsible.Icon name="chevron-right" data-tree="chevron" {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Tree.Chevron.Props`
+namespace Chevron {
+  export type Props = Collapsible.Icon.Props;
+}
+
+/**
+ * The children of a `Tree.Branch`: a panel that animates its height, indented by `--tree-indent`. Put a `Tree.Guide`
+ * and a `Tree.GroupList` in it. It adds no block padding, since the panel animates to zero height.
+ */
+function Group({ children, ...props }: Group.Props): React.JSX.Element {
   const level = React.useContext(TreeLevelContext);
   return (
-    <CollapsiblePrimitive.Panel
-      data-tree="group"
-      data-disclosure="panel"
-      data-collapsible="panel"
-      className={className}
-      {...props}
-    >
-      <span aria-hidden data-tree="guide" />
-      <TreeLevelContext value={level + 1}>
-        <Stack<'ul'> render={<ul />} role="group" gap="0">
-          {children}
-        </Stack>
-      </TreeLevelContext>
+    <CollapsiblePrimitive.Panel data-tree="group" data-disclosure="panel" data-collapsible="panel" {...props}>
+      <TreeLevelContext value={level + 1}>{children}</TreeLevelContext>
     </CollapsiblePrimitive.Panel>
   );
 }
 
-export { Tree, TreeBranch, TreeButton, TreeButtonAddon, TreeChevron, TreeGroup, TreeItem, TreeItemIcon, TreeTrigger };
-export type {
-  TreeBranchProps,
-  TreeButtonAddonProps,
-  TreeButtonProps,
-  TreeGroupProps,
-  TreeItemProps,
-  TreeProps,
-  TreeTriggerProps,
-};
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Tree.Group.Props`
+namespace Group {
+  export type Props = CollapsiblePrimitive.Panel.Props;
+}
+
+/** The guide line of a `Tree.Group`, at `--tree-guide-x`. */
+function Guide(props: Guide.Props): React.JSX.Element {
+  return <span aria-hidden data-tree="guide" {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Tree.Guide.Props`
+namespace Guide {
+  export type Props = React.ComponentProps<'span'>;
+}
+
+/** The list of a `Tree.Group`: a `ul role="group"`. Put `Tree.Item` and `Tree.Branch` in it. */
+function GroupList({ render, ...props }: GroupList.Props): React.JSX.Element {
+  return <Stack<'ul'> render={render ?? <ul />} role="group" gap="0" data-tree="group-list" {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Tree.GroupList.Props`
+namespace GroupList {
+  export type Props = Stack.Props<'ul'>;
+}
+
+export { Branch, Button, ButtonAddon, Chevron, Group, GroupList, Guide, Item, ItemIcon, Root, Trigger };

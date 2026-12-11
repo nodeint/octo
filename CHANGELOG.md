@@ -85,15 +85,15 @@
   `EditableText`, `CollapsibleToolbar` and `Pane` go the same way. A consumer selector on an old class or on
   `data-slot` must follow. `pnpm lint:css` gains `octo/data-hook-selector`, which rejects a class or `data-slot`
   selector in component CSS.
-- Add `Sidebar` to `@workspace/ds/sidebar`: a docked column that fills its parent and places nothing itself, so any
-  layout can hold it. `side` puts it left or right. `SidebarProvider` holds one sidebar's `mode` (`expanded`, `icon`,
-  `hidden`) and width, controlled or not, and stores nothing. Parts: `SidebarHeader`, `SidebarContent`, `SidebarFooter`,
-  `SidebarGroup`, `SidebarMenu` and its row parts `SidebarMenuItem`, `SidebarMenuSub`, `SidebarButton`,
-  `SidebarMenuIcon`, `SidebarButtonTrigger`, `SidebarButtonAddon`, `SidebarMenuChevron` and `SidebarMenuGroup`, each a
-  thin wrapper of the `Tree` part of the same name (nested to any depth), `SidebarSeparator`, `SidebarTrigger` and
-  `SidebarRail` (resizes by drag or keyboard). `overlay` shows it in a `Drawer`; the app decides when. Add `useSidebar`
-  and the `--sidebar-width-icon` token.
-- Add `AppShell` (with `AppShellHeader`, `AppShellBody`, `AppShellMain`) to `@workspace/ds/app-shell`, an admin frame.
+- Add the `Sidebar` namespace to `@workspace/ds/sidebar`: a docked column on either `side`, with `expanded`, `icon` and
+  `hidden` modes, `Sidebar.Provider`, `Sidebar.useSidebar` and `--sidebar-width-icon`. Each part renders one element, so
+  the app builds the scroll viewport, group guide and list, and a `Drawer` overlay. To replace `tooltip`, compose a
+  `Tooltip` and pass `ButtonTrigger` an `iconLabel`: string children no longer name it in `icon` mode. Put its text in
+  `ButtonLabel`, and give `Trigger` its glyph.
+- Add `Tree` to `@workspace/ds/tree`. `Tree.Trigger` adds no wrappers: put it in `List.ItemContent` > `List.ItemTitle`.
+- Add the `AppShell` namespace to `@workspace/ds/app-shell`, an admin frame. `AppShell.Main` is a `ScrollArea.Root`: add
+  a `ScrollArea.Viewport` (it takes `anchor`, `maxHeight` and, as `ref`, the old `viewportRef`), a `Scrollbar` with a
+  `Thumb`, and a `Corner`. Leave the `Scrollbar` out instead of `scrollbar="hidden"`.
 - Add `position` (`static`, `relative`, `absolute`, `fixed`, `sticky`), `overflow`, `overflowX` and `overflowY`
   (`visible`, `hidden`, `clip`, `auto`, `scroll`) to `Box`. `BoxPosition` and `BoxOverflow` are exported.
 - Add `Float` to `@workspace/ds/float`: anchors an element's center to an edge, corner or center of a positioned

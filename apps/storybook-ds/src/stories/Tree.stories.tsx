@@ -2,18 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Badge } from '@workspace/ds/badge';
 import { Box } from '@workspace/ds/box';
 import { Collapsible } from '@workspace/ds/collapsible';
-import {
-  Tree,
-  TreeBranch,
-  TreeButton,
-  TreeButtonAddon,
-  TreeChevron,
-  TreeGroup,
-  TreeItem,
-  TreeItemIcon,
-  type TreeProps,
-  TreeTrigger,
-} from '@workspace/ds/tree';
+import { List } from '@workspace/ds/list';
+import { Tree } from '@workspace/ds/tree';
 import { expect, userEvent, waitFor } from 'storybook/test';
 
 const TREE_LABEL = 'Files';
@@ -21,12 +11,12 @@ const HALF = 0.5;
 
 const meta = {
   title: 'Components/Tree',
-  component: Tree,
+  component: Tree.Root,
   tags: ['autodocs'],
   argTypes: {
     'aria-label': { control: 'text', description: 'Names the tree for assistive technology.' },
     'aria-labelledby': { control: false, description: 'Names the tree by the id of a visible label.' },
-    children: { control: false, description: 'TreeItem and TreeBranch rows.' },
+    children: { control: false, description: 'Tree.Item and Tree.Branch rows.' },
     render: { control: false, description: 'Replaces the default `ul`.' },
     className: { table: { disable: true } },
     style: { table: { disable: true } },
@@ -36,19 +26,40 @@ const meta = {
     storyWidth: 'md',
     docs: {
       description: {
-        component: 'Primitives for a tree of folders and files, or any nested navigation: `Tree` is the root and owns '
-          + 'the keyboard, `TreeBranch` opens onto a `TreeGroup`, `TreeItem` is a leaf, and `TreeButton`, '
-          + '`TreeItemIcon`, `TreeTrigger` and `TreeChevron` lay out a row. It holds no data: the caller maps its '
+        component: 'Primitives for a tree of folders and files, or any nested navigation: `Tree.Root` owns the '
+          + 'keyboard, `Tree.Branch` opens onto a `Tree.Group`, `Tree.Item` is a leaf, and `Tree.Button`, '
+          + '`Tree.ItemIcon`, `Tree.Trigger` and `Tree.Chevron` lay out a row. It holds no data: the caller maps its '
           + 'own nodes onto these parts. Use Sidebar for the navigation of an app shell, and Collapsible for one '
           + 'region that opens.',
       },
     },
   },
-} satisfies Meta<typeof Tree>;
+} satisfies Meta<typeof Tree.Root>;
 
 export default meta;
 
 type Story = StoryObj<typeof meta>;
+
+/** The label of a row, with its trigger. */
+function RowTrigger(props: Tree.Trigger.Props): React.JSX.Element {
+  return (
+    <List.ItemContent>
+      <List.ItemTitle>
+        <Tree.Trigger {...props} />
+      </List.ItemTitle>
+    </List.ItemContent>
+  );
+}
+
+/** The rows under a branch, with its guide line. */
+function Branches({ children }: { children: React.ReactNode }): React.JSX.Element {
+  return (
+    <Tree.Group>
+      <Tree.Guide />
+      <Tree.GroupList>{children}</Tree.GroupList>
+    </Tree.Group>
+  );
+}
 
 type FolderProps = {
   name: string
@@ -60,14 +71,14 @@ type FolderProps = {
 
 function Folder({ name, icon = 'folder', defaultOpen = false, selected, children }: FolderProps): React.JSX.Element {
   return (
-    <TreeBranch defaultOpen={defaultOpen} selected={selected}>
-      <TreeButton>
-        <TreeItemIcon name={icon} />
-        <Collapsible.Trigger render={<TreeTrigger>{name}</TreeTrigger>} />
-        <TreeChevron />
-      </TreeButton>
-      <TreeGroup>{children}</TreeGroup>
-    </TreeBranch>
+    <Tree.Branch defaultOpen={defaultOpen} selected={selected}>
+      <Tree.Button>
+        <Tree.ItemIcon name={icon} />
+        <Collapsible.Trigger render={<RowTrigger>{name}</RowTrigger>} />
+        <Tree.Chevron />
+      </Tree.Button>
+      <Branches>{children}</Branches>
+    </Tree.Branch>
   );
 }
 
@@ -80,19 +91,19 @@ type FileProps = {
 
 function File({ name, selected, badge, icon = 'file' }: FileProps): React.JSX.Element {
   return (
-    <TreeItem selected={selected}>
-      <TreeButton>
-        {icon !== false && <TreeItemIcon name={icon} />}
-        <TreeTrigger>{name}</TreeTrigger>
-        {badge !== undefined && <TreeButtonAddon><Badge>{badge}</Badge></TreeButtonAddon>}
-      </TreeButton>
-    </TreeItem>
+    <Tree.Item selected={selected}>
+      <Tree.Button>
+        {icon !== false && <Tree.ItemIcon name={icon} />}
+        <RowTrigger>{name}</RowTrigger>
+        {badge !== undefined && <Tree.ButtonAddon><Badge>{badge}</Badge></Tree.ButtonAddon>}
+      </Tree.Button>
+    </Tree.Item>
   );
 }
 
-function ProjectFiles(props: TreeProps): React.JSX.Element {
+function ProjectFiles(props: Tree.Root.Props): React.JSX.Element {
   return (
-    <Tree aria-label={TREE_LABEL} {...props}>
+    <Tree.Root aria-label={TREE_LABEL} {...props}>
       <Folder name="src" defaultOpen>
         <Folder name="components" defaultOpen>
           <File name="Button.tsx" />
@@ -104,7 +115,7 @@ function ProjectFiles(props: TreeProps): React.JSX.Element {
         <File name="README.md" />
       </Folder>
       <File name="package.json" />
-    </Tree>
+    </Tree.Root>
   );
 }
 
@@ -121,28 +132,28 @@ export const WithoutIcons: Story = {
     docs: { description: { story: 'Rows with no leading icon: the guide falls back to the middle of the indent.' } },
   },
   render: () => (
-    <Tree aria-label="Sections">
-      <TreeBranch defaultOpen>
-        <TreeButton>
-          <Collapsible.Trigger render={<TreeTrigger>Compute</TreeTrigger>} />
-          <TreeChevron />
-        </TreeButton>
-        <TreeGroup>
-          <TreeBranch defaultOpen>
-            <TreeButton>
-              <Collapsible.Trigger render={<TreeTrigger>Workers and Pages</TreeTrigger>} />
-              <TreeChevron />
-            </TreeButton>
-            <TreeGroup>
+    <Tree.Root aria-label="Sections">
+      <Tree.Branch defaultOpen>
+        <Tree.Button>
+          <Collapsible.Trigger render={<RowTrigger>Compute</RowTrigger>} />
+          <Tree.Chevron />
+        </Tree.Button>
+        <Branches>
+          <Tree.Branch defaultOpen>
+            <Tree.Button>
+              <Collapsible.Trigger render={<RowTrigger>Workers and Pages</RowTrigger>} />
+              <Tree.Chevron />
+            </Tree.Button>
+            <Branches>
               <File name="Overview" icon={false} />
               <File name="Workers" icon={false} selected />
               <File name="Pages" icon={false} />
-            </TreeGroup>
-          </TreeBranch>
+            </Branches>
+          </Tree.Branch>
           <File name="Containers" icon={false} />
-        </TreeGroup>
-      </TreeBranch>
-    </Tree>
+        </Branches>
+      </Tree.Branch>
+    </Tree.Root>
   ),
 };
 
@@ -152,13 +163,13 @@ export const Rtl: Story = {
   },
   render: () => (
     <Box dir="rtl" lang="ar">
-      <Tree aria-label="الملفات">
+      <Tree.Root aria-label="الملفات">
         <Folder name="المصدر" defaultOpen>
           <File name="الزر.tsx" />
           <File name="الشجرة.tsx" selected />
         </Folder>
         <File name="package.json" />
-      </Tree>
+      </Tree.Root>
     </Box>
   ),
 };
@@ -242,7 +253,7 @@ export const ClickTogglesBranch: Story = {
   render: () => <ProjectFiles />,
   play: async ({ canvas, canvasElement }) => {
     const trigger = canvas.getByRole('button', { name: 'docs' });
-    const row = trigger.closest("[data-tree='row']");
+    const row = trigger.closest("[data-tree='button']");
     for (const part of ['[data-tree="item-icon"]', '[data-list="item-title"]', '[data-tree="chevron"]']) {
       const rect = row?.querySelector(part)?.getBoundingClientRect();
       if (!rect) {

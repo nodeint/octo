@@ -5,42 +5,27 @@ import { Collapsible } from '@workspace/ds/collapsible';
 import { DropdownMenu } from '@workspace/ds/dropdown-menu';
 import { Flex } from '@workspace/ds/flex';
 import { Icon } from '@workspace/ds/icon';
-import {
-  Sidebar,
-  SidebarButton,
-  SidebarButtonAddon,
-  SidebarButtonTrigger,
-  SidebarContent,
-  SidebarFooter,
-  SidebarGroup,
-  SidebarGroupHeader,
-  SidebarGroupLabel,
-  SidebarHeader,
-  SidebarMenu,
-  SidebarMenuChevron,
-  SidebarMenuGroup,
-  SidebarMenuIcon,
-  SidebarMenuItem,
-  SidebarMenuSub,
-  SidebarProvider,
-  SidebarRail,
-  SidebarTrigger,
-} from '@workspace/ds/sidebar';
+import { Sidebar } from '@workspace/ds/sidebar';
 import { Text } from '@workspace/ds/text';
 import { expect, userEvent, within } from 'storybook/test';
 
 import { openDialog } from '../support/dialog';
 import { DropdownMenuSurface, MenuItemIcon } from '../support/menu';
 import { browserPointer } from '../support/pointer';
-import { AdminSidebar } from '../support/sidebar-demo';
+import {
+  AdminSidebar,
+  SidebarRowTrigger,
+  SidebarScroll,
+  SidebarSubmenu,
+  SidebarToggle,
+} from '../support/sidebar-demo';
 
 const meta = {
   title: 'Components/Sidebar',
-  component: Sidebar,
+  component: Sidebar.Root,
   tags: ['autodocs'],
   argTypes: {
     side: { control: 'inline-radio', options: ['left', 'right'], description: 'The edge the sidebar sits on.' },
-    overlay: { control: 'boolean', description: 'Shows the sidebar in a drawer over the page instead of beside it.' },
     label: { control: 'text', description: 'The accessible name of the sidebar.' },
   },
   parameters: {
@@ -49,12 +34,12 @@ const meta = {
       description: {
         component:
           'A column of navigation or tools beside the main area. It fills the height its parent gives it and sets no '
-          + 'position, so it works in any layout; `AppShell` is one such layout. `SidebarProvider` holds the state of one '
+          + 'position, so it works in any layout; `AppShell` is one such layout. `Sidebar.Provider` holds the state of one '
           + 'sidebar (`mode`: `expanded`, `icon` or `hidden`, and the width). Use `Drawer` for a panel that is never docked.',
       },
     },
   },
-} satisfies Meta<typeof Sidebar>;
+} satisfies Meta<typeof Sidebar.Root>;
 
 export default meta;
 
@@ -68,59 +53,59 @@ function Frame({ children }: { children: React.ReactNode }): React.JSX.Element {
 function Page({ children = 'Main area' }: { children?: React.ReactNode }): React.JSX.Element {
   return (
     <Flex.Root direction="column" gap="sm" p="lg" flex="1">
-      <SidebarTrigger />
+      <SidebarToggle />
       <Text>{children}</Text>
     </Flex.Root>
   );
 }
 
 export const Demo: Story = {
-  args: { side: 'left', overlay: false },
+  args: { side: 'left' },
   parameters: { docs: { description: { story: 'An admin sidebar: groups, a submenu, a badge, a folding group and a footer. Use the controls to move it.' } } },
   render: (args) => (
-    <SidebarProvider>
+    <Sidebar.Provider>
       <Frame>
         {args.side === 'right' && <Page />}
         <AdminSidebar {...args} />
         {args.side !== 'right' && <Page />}
       </Frame>
-    </SidebarProvider>
+    </Sidebar.Provider>
   ),
 };
 
 export const Sides: Story = {
   parameters: { docs: { description: { story: 'A right sidebar takes its border and its resize strip on the other edge.' } } },
   render: () => (
-    <SidebarProvider>
+    <Sidebar.Provider>
       <Frame>
         <Page />
         <AdminSidebar side="right" />
       </Frame>
-    </SidebarProvider>
+    </Sidebar.Provider>
   ),
 };
 
 export const IconOnly: Story = {
   parameters: { docs: { description: { story: 'In `icon` mode only the icons stay, each named by a tooltip and an `aria-label`.' } } },
   render: () => (
-    <SidebarProvider defaultMode="icon">
+    <Sidebar.Provider defaultMode="icon">
       <Frame>
         <AdminSidebar />
         <Page />
       </Frame>
-    </SidebarProvider>
+    </Sidebar.Provider>
   ),
 };
 
 export const Hidden: Story = {
   parameters: { docs: { description: { story: 'In `hidden` mode the sidebar takes no space; the trigger brings it back.' } } },
   render: () => (
-    <SidebarProvider defaultMode="hidden">
+    <Sidebar.Provider defaultMode="hidden">
       <Frame>
         <AdminSidebar />
         <Page />
       </Frame>
-    </SidebarProvider>
+    </Sidebar.Provider>
   ),
 };
 
@@ -128,13 +113,13 @@ export const Overlay: Story = {
   tags: ['!autodocs'],
   parameters: {
     screenshot: 'page',
-    docs: { description: { story: 'With `overlay` the sidebar opens in a drawer from its side, opened here.' } },
+    docs: { description: { story: 'The same parts in a `Drawer` open from the side of the sidebar, opened here.' } },
   },
   render: () => (
-    <SidebarProvider defaultMode="hidden">
-      <SidebarTrigger />
+    <Sidebar.Provider defaultMode="hidden">
+      <SidebarToggle />
       <AdminSidebar overlay />
-    </SidebarProvider>
+    </Sidebar.Provider>
   ),
   play: async ({ canvasElement }) => {
     await openDialog(canvasElement, 'Toggle sidebar');
@@ -156,22 +141,22 @@ export const RowActions: Story = {
     await pointer.hover(canvas.getByRole('button', { name: 'Planning the launch' }));
   },
   render: () => (
-    <SidebarProvider>
+    <Sidebar.Provider>
       <Frame>
-        <Sidebar label="Conversations">
-          <SidebarHeader>
+        <Sidebar.Root label="Conversations">
+          <Sidebar.Header>
             <Media></Media>
-          </SidebarHeader>
-          <SidebarContent>
-            <SidebarGroup aria-labelledby="sidebar-today">
-              <SidebarGroupHeader>
-                <SidebarGroupLabel id="sidebar-today">Today</SidebarGroupLabel>
-              </SidebarGroupHeader>
-              <SidebarMenu aria-label="Today">
-                <SidebarMenuItem selected>
-                  <SidebarButton>
-                    <SidebarButtonTrigger>Planning the launch</SidebarButtonTrigger>
-                    <SidebarButtonAddon>
+          </Sidebar.Header>
+          <SidebarScroll>
+            <Sidebar.Group aria-labelledby="sidebar-today">
+              <Sidebar.GroupHeader>
+                <Sidebar.GroupLabel id="sidebar-today">Today</Sidebar.GroupLabel>
+              </Sidebar.GroupHeader>
+              <Sidebar.Menu aria-label="Today">
+                <Sidebar.MenuItem selected>
+                  <Sidebar.Button>
+                    <SidebarRowTrigger>Planning the launch</SidebarRowTrigger>
+                    <Sidebar.ButtonAddon>
                       <DropdownMenu.Root>
                         <DropdownMenu.Trigger variant="ghost" size="sm" shape="icon" aria-label="More">
                           <Icon name="more-horizontal" />
@@ -183,41 +168,41 @@ export const RowActions: Story = {
                           <DropdownMenu.Item variant="destructive"><MenuItemIcon name="trash" />Delete</DropdownMenu.Item>
                         </DropdownMenuSurface>
                       </DropdownMenu.Root>
-                    </SidebarButtonAddon>
-                  </SidebarButton>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <SidebarButton>
-                    <SidebarButtonTrigger>Pricing page copy</SidebarButtonTrigger>
-                  </SidebarButton>
-                </SidebarMenuItem>
-              </SidebarMenu>
-            </SidebarGroup>
-            <SidebarGroup aria-labelledby="sidebar-yesterday">
-              <SidebarGroupHeader>
-                <SidebarGroupLabel id="sidebar-yesterday">Yesterday</SidebarGroupLabel>
-              </SidebarGroupHeader>
-              <SidebarMenu aria-label="Yesterday">
-                <SidebarMenuItem>
-                  <SidebarButton>
-                    <SidebarButtonTrigger>Weekly report</SidebarButtonTrigger>
-                  </SidebarButton>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <SidebarButton>
-                    <SidebarButtonTrigger>
+                    </Sidebar.ButtonAddon>
+                  </Sidebar.Button>
+                </Sidebar.MenuItem>
+                <Sidebar.MenuItem>
+                  <Sidebar.Button>
+                    <SidebarRowTrigger>Pricing page copy</SidebarRowTrigger>
+                  </Sidebar.Button>
+                </Sidebar.MenuItem>
+              </Sidebar.Menu>
+            </Sidebar.Group>
+            <Sidebar.Group aria-labelledby="sidebar-yesterday">
+              <Sidebar.GroupHeader>
+                <Sidebar.GroupLabel id="sidebar-yesterday">Yesterday</Sidebar.GroupLabel>
+              </Sidebar.GroupHeader>
+              <Sidebar.Menu aria-label="Yesterday">
+                <Sidebar.MenuItem>
+                  <Sidebar.Button>
+                    <SidebarRowTrigger>Weekly report</SidebarRowTrigger>
+                  </Sidebar.Button>
+                </Sidebar.MenuItem>
+                <Sidebar.MenuItem>
+                  <Sidebar.Button>
+                    <SidebarRowTrigger>
                       A conversation with a very long title that has to be cut off
-                    </SidebarButtonTrigger>
-                  </SidebarButton>
-                </SidebarMenuItem>
-              </SidebarMenu>
-            </SidebarGroup>
-          </SidebarContent>
-          <SidebarRail />
-        </Sidebar>
+                    </SidebarRowTrigger>
+                  </Sidebar.Button>
+                </Sidebar.MenuItem>
+              </Sidebar.Menu>
+            </Sidebar.Group>
+          </SidebarScroll>
+          <Sidebar.Rail />
+        </Sidebar.Root>
         <Page />
       </Frame>
-    </SidebarProvider>
+    </Sidebar.Provider>
   ),
 };
 
@@ -225,35 +210,35 @@ export const Buttons: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'A `SidebarButton` is a button in the look of a menu row, outside the menu. Pass `render` to make it the trigger '
+        story: 'A `Sidebar.Button` is a button in the look of a menu row, outside the menu. Pass `render` to make it the trigger '
           + 'of a `DropdownMenu`; in `icon` mode its label folds away and a tooltip names it.',
       },
     },
   },
   render: () => (
-    <SidebarProvider>
+    <Sidebar.Provider>
       <Frame>
-        <Sidebar label="Workspace" collapsedSize="lg">
-          <SidebarHeader>
-            <SidebarButton size="lg">
-              <SidebarMenuIcon name="building" tone="primary" />
-              <SidebarButtonTrigger>App name</SidebarButtonTrigger>
+        <Sidebar.Root label="Workspace" collapsedSize="lg">
+          <Sidebar.Header>
+            <Sidebar.Button size="lg">
+              <Sidebar.MenuIcon name="building" tone="primary" />
+              <SidebarRowTrigger>App name</SidebarRowTrigger>
               <Icon data-sidebar-collapse="fade" name="chevron-right" />
-            </SidebarButton>
-          </SidebarHeader>
-          <SidebarContent>
-            <SidebarButton onClick={() => undefined}>
-              <SidebarMenuIcon name="plus" />
-              <SidebarButtonTrigger>New chat</SidebarButtonTrigger>
-            </SidebarButton>
-          </SidebarContent>
-          <SidebarFooter bordered>
+            </Sidebar.Button>
+          </Sidebar.Header>
+          <SidebarScroll>
+            <Sidebar.Button onClick={() => undefined}>
+              <Sidebar.MenuIcon name="plus" />
+              <SidebarRowTrigger>New chat</SidebarRowTrigger>
+            </Sidebar.Button>
+          </SidebarScroll>
+          <Sidebar.Footer bordered>
             <DropdownMenu.Root>
               <DropdownMenu.Trigger render={(
-                <SidebarButton>
-                  <SidebarMenuIcon name="settings2" />
-                  <SidebarButtonTrigger>Settings</SidebarButtonTrigger>
-                </SidebarButton>
+                <Sidebar.Button>
+                  <Sidebar.MenuIcon name="settings2" />
+                  <SidebarRowTrigger>Settings</SidebarRowTrigger>
+                </Sidebar.Button>
               )} />
               <DropdownMenuSurface side='top' width="anchor">
                   <DropdownMenu.Item><MenuItemIcon name="user" />Profile</DropdownMenu.Item>
@@ -262,12 +247,12 @@ export const Buttons: Story = {
                   <DropdownMenu.Item variant="destructive"><MenuItemIcon name="log-out" />Log out</DropdownMenu.Item>
                 </DropdownMenuSurface>
             </DropdownMenu.Root>
-          </SidebarFooter>
-          <SidebarRail />
-        </Sidebar>
+          </Sidebar.Footer>
+          <Sidebar.Rail />
+        </Sidebar.Root>
         <Page />
       </Frame>
-    </SidebarProvider>
+    </Sidebar.Provider>
   ),
 };
 
@@ -275,14 +260,14 @@ type FolderProps = { name: string, children: React.ReactNode };
 
 function Folder({ name, children }: FolderProps): React.JSX.Element {
   return (
-    <SidebarMenuSub defaultOpen>
-      <SidebarButton>
-        <SidebarMenuIcon name="folder" />
-        <Collapsible.Trigger render={<SidebarButtonTrigger>{name}</SidebarButtonTrigger>} />
-        <SidebarMenuChevron />
-      </SidebarButton>
-      <SidebarMenuGroup>{children}</SidebarMenuGroup>
-    </SidebarMenuSub>
+    <Sidebar.MenuSub defaultOpen>
+      <Sidebar.Button>
+        <Sidebar.MenuIcon name="folder" />
+        <Collapsible.Trigger render={<SidebarRowTrigger>{name}</SidebarRowTrigger>} />
+        <Sidebar.MenuChevron />
+      </Sidebar.Button>
+      <SidebarSubmenu>{children}</SidebarSubmenu>
+    </Sidebar.MenuSub>
   );
 }
 
@@ -290,26 +275,26 @@ type FileProps = { name: string, selected?: boolean, badge?: string };
 
 function File({ name, selected, badge }: FileProps): React.JSX.Element {
   return (
-    <SidebarMenuItem selected={selected}>
-      <SidebarButton>
-        <SidebarMenuIcon name="file" />
-        <SidebarButtonTrigger>{name}</SidebarButtonTrigger>
+    <Sidebar.MenuItem selected={selected}>
+      <Sidebar.Button>
+        <Sidebar.MenuIcon name="file" />
+        <SidebarRowTrigger>{name}</SidebarRowTrigger>
         {badge !== undefined && (
-          <SidebarButtonAddon><Badge>{badge}</Badge></SidebarButtonAddon>
+          <Sidebar.ButtonAddon><Badge>{badge}</Badge></Sidebar.ButtonAddon>
         )}
-      </SidebarButton>
-    </SidebarMenuItem>
+      </Sidebar.Button>
+    </Sidebar.MenuItem>
   );
 }
 
 export const FileTree: Story = {
   parameters: { docs: { description: { story: 'An IDE: nested folders to any depth, and a rail that resizes the sidebar by drag or arrow keys.' } } },
   render: () => (
-    <SidebarProvider defaultWidth={224}>
+    <Sidebar.Provider defaultWidth={224}>
       <Frame>
-        <Sidebar label="Files">
-          <SidebarContent>
-            <SidebarMenu aria-label="Files">
+        <Sidebar.Root label="Files">
+          <SidebarScroll>
+            <Sidebar.Menu aria-label="Files">
               <Folder name="src">
                 <Folder name="components">
                   <File name="Button.tsx" />
@@ -318,13 +303,13 @@ export const FileTree: Story = {
                 <File name="index.ts" badge="M" />
               </Folder>
               <File name="package.json" />
-            </SidebarMenu>
-          </SidebarContent>
-          <SidebarRail />
-        </Sidebar>
+            </Sidebar.Menu>
+          </SidebarScroll>
+          <Sidebar.Rail />
+        </Sidebar.Root>
         <Page>Editor</Page>
       </Frame>
-    </SidebarProvider>
+    </Sidebar.Provider>
   ),
 };
 
@@ -332,12 +317,12 @@ export const ToggleCollapsesToIcons: Story = {
   tags: ['!autodocs'],
   parameters: { docs: { description: { story: 'The trigger collapses an expanded sidebar to icons, and each link keeps its name.' } } },
   render: () => (
-    <SidebarProvider>
+    <Sidebar.Provider>
       <Frame>
         <AdminSidebar />
         <Page />
       </Frame>
-    </SidebarProvider>
+    </Sidebar.Provider>
   ),
   play: async ({ canvas }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Toggle sidebar' }));
@@ -350,12 +335,12 @@ export const RailResizesByKeyboard: Story = {
   tags: ['!autodocs'],
   parameters: { docs: { description: { story: 'With focus on the rail, the arrow keys resize the sidebar and Home and End jump to the limits.' } } },
   render: () => (
-    <SidebarProvider>
+    <Sidebar.Provider>
       <Frame>
         <AdminSidebar />
         <Page />
       </Frame>
-    </SidebarProvider>
+    </Sidebar.Provider>
   ),
   play: async ({ canvasElement }) => {
     const rail = within(canvasElement).getByRole('separator', { name: 'Resize sidebar' });

@@ -1,16 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { AppShell, AppShellBody, AppShellHeader, AppShellMain } from '@workspace/ds/app-shell';
+import { AppShell } from '@workspace/ds/app-shell';
 import { Card } from '@workspace/ds/card';
 import { Grid } from '@workspace/ds/grid';
-import { SidebarProvider, SidebarTrigger } from '@workspace/ds/sidebar';
+import { ScrollArea } from '@workspace/ds/scroll-area';
+import { Sidebar } from '@workspace/ds/sidebar';
 import { Text } from '@workspace/ds/text';
 import { expect, waitFor } from 'storybook/test';
 
-import { AdminSidebar } from '../support/sidebar-demo';
+import { AdminSidebar, SidebarToggle } from '../support/sidebar-demo';
 
 const meta = {
   title: 'Components/AppShell',
-  component: AppShell,
+  component: AppShell.Root,
   tags: ['autodocs'],
   parameters: {
     storyWidth: 'lg',
@@ -22,7 +23,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof AppShell>;
+} satisfies Meta<typeof AppShell.Root>;
 
 export default meta;
 
@@ -38,46 +39,59 @@ function Content(): React.JSX.Element {
   );
 }
 
+/** The main area with its viewport and scrollbar. */
+function Main({ children }: { children: React.ReactNode }): React.JSX.Element {
+  return (
+    <AppShell.Main>
+      <ScrollArea.Viewport>{children}</ScrollArea.Viewport>
+      <ScrollArea.Scrollbar>
+        <ScrollArea.Thumb />
+      </ScrollArea.Scrollbar>
+      <ScrollArea.Corner />
+    </AppShell.Main>
+  );
+}
+
 export const Demo: Story = {
   parameters: { docs: { description: { story: 'A basic admin layout: a sidebar on the left, a header with its trigger, and a main area that scrolls on its own.' } } },
   render: (args) => (
-    <SidebarProvider>
+    <Sidebar.Provider>
       <div style={{ height: '34rem' }}>
-        <AppShell {...args}>
-          <AppShellHeader>
-            <SidebarTrigger />
+        <AppShell.Root {...args}>
+          <AppShell.Header>
+            <SidebarToggle />
             <Text variant="label">Dashboard</Text>
-          </AppShellHeader>
-          <AppShellBody>
+          </AppShell.Header>
+          <AppShell.Body>
             <AdminSidebar />
-            <AppShellMain><Content /></AppShellMain>
-          </AppShellBody>
-        </AppShell>
+            <Main><Content /></Main>
+          </AppShell.Body>
+        </AppShell.Root>
       </div>
-    </SidebarProvider>
+    </Sidebar.Provider>
   ),
 };
 
 export const TwoSidebars: Story = {
   parameters: { docs: { description: { story: 'A left and a right sidebar, each under its own provider, so each keeps its own state.' } } },
   render: () => (
-    <SidebarProvider>
+    <Sidebar.Provider>
       <div style={{ height: '34rem' }}>
-        <AppShell>
-          <AppShellHeader>
-            <SidebarTrigger />
+        <AppShell.Root>
+          <AppShell.Header>
+            <SidebarToggle />
             <Text variant="label">Dashboard</Text>
-          </AppShellHeader>
-          <AppShellBody>
+          </AppShell.Header>
+          <AppShell.Body>
             <AdminSidebar />
-            <AppShellMain><Content /></AppShellMain>
-            <SidebarProvider defaultMode="icon">
+            <Main><Content /></Main>
+            <Sidebar.Provider defaultMode="icon">
               <AdminSidebar side="right" label="Details" />
-            </SidebarProvider>
-          </AppShellBody>
-        </AppShell>
+            </Sidebar.Provider>
+          </AppShell.Body>
+        </AppShell.Root>
       </div>
-    </SidebarProvider>
+    </Sidebar.Provider>
   ),
 };
 
@@ -85,16 +99,16 @@ export const ScrollingMain: Story = {
   parameters: { docs: { description: { story: 'Content taller than the frame scrolls inside the main area, and the header stays put.' } } },
   render: (args) => (
     <div style={{ height: '24rem' }}>
-      <AppShell {...args}>
-        <AppShellHeader>
+      <AppShell.Root {...args}>
+        <AppShell.Header>
           <Text variant="label">Dashboard</Text>
-        </AppShellHeader>
-        <AppShellBody>
-          <AppShellMain>
+        </AppShell.Header>
+        <AppShell.Body>
+          <Main>
             {Array.from({ length: 6 }, (_, index) => <Content key={index} />)}
-          </AppShellMain>
-        </AppShellBody>
-      </AppShell>
+          </Main>
+        </AppShell.Body>
+      </AppShell.Root>
     </div>
   ),
   play: async ({ canvasElement }) => {
