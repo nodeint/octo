@@ -2,6 +2,7 @@ import { Button as ButtonPrimitive } from '@base-ui/react/button';
 
 import { type ActionEmphasis, type ActionTone } from '../../lib/action';
 import type { SurfaceTone } from '../../lib/paint';
+import type { BoxSize } from '../../types';
 import { Action } from '../action/Action';
 import type { ButtonSize } from '../button/Button';
 import type { FlexJustify } from '../flex/Flex';
@@ -38,6 +39,8 @@ type TextButtonProps = ButtonPrimitive.Props & TextButtonPaint & {
   size?: ButtonSize;
   /** Aligns the contents along the main axis. Default `flex-start`. */
   justify?: FlexJustify;
+  /** The width, a step of the `--surface-w-*` scale or `full`. Without it the button is as wide as its content. */
+  width?: BoxSize;
 };
 
 /**
@@ -59,6 +62,7 @@ function TextButton({
   underline = 'none',
   size = 'md',
   justify = 'flex-start',
+  width,
   className,
   style,
   render,
@@ -74,6 +78,7 @@ function TextButton({
       shape="text"
       size={size}
       justify={justify}
+      width={width}
       underline={underline}
       render={<ButtonPrimitive className={className} style={style} render={render} />}
       {...props}

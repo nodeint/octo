@@ -59,7 +59,7 @@ function AccordionTrigger({
     <AccordionPrimitive.Trigger
       data-accordion="trigger"
       className={className}
-      render={render ?? <TextButton variant="ghost" justify="space-between" />}
+      render={render ?? <TextButton variant="ghost" justify="space-between" width="full" />}
       {...props}
     />
   );
