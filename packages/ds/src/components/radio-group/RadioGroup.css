@@ -1,21 +1,23 @@
-[data-radio-group='root'] {
-  display: grid;
-  gap: var(--control-gap-md);
-}
+@layer components {
+  [data-radio-group='root'] {
+    display: grid;
+    gap: var(--control-gap-md);
+  }
 
-[data-radio-group='item'] {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--radio-size);
-  height: var(--radio-size);
-  border-radius: var(--radius-round);
-}
+  [data-radio-group='item'] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--radio-size);
+    height: var(--radio-size);
+    border-radius: var(--radius-round);
+  }
 
-[data-radio-group='indicator'] {
-  pointer-events: none;
-  width: var(--radio-dot-size);
-  height: var(--radio-dot-size);
-  border-radius: var(--radius-round);
-  background-color: currentColor;
+  [data-radio-group='indicator'] {
+    pointer-events: none;
+    width: var(--radio-dot-size);
+    height: var(--radio-dot-size);
+    border-radius: var(--radius-round);
+    background-color: currentColor;
+  }
 }

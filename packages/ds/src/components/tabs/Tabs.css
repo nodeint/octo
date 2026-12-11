@@ -312,7 +312,7 @@
     }
 
     /* The list keeps room under the triggers for the track; the arrows center on the trigger row above it. */
-    [data-tabs='root'][data-orientation='horizontal'] & [data-scrollable='button'] {
+    [data-tabs='root'][data-orientation='horizontal'] & [data-scrollable='arrow'] {
       padding-block-end: var(--control-gap-sm);
     }
   }

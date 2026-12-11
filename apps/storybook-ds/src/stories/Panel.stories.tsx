@@ -4,7 +4,7 @@ import { Panel, PanelBody, PanelFigure, PanelFigureAction, PanelFooter, PanelHea
 import { Stack } from '@workspace/ds/stack';
 import { Text } from '@workspace/ds/text';
 import * as React from 'react';
-import { expect, userEvent } from 'storybook/test';
+import { expect, userEvent, waitFor } from 'storybook/test';
 
 import { StarIcon } from '../support/icons';
 import { Captioned } from '../support/matrix';
@@ -493,6 +493,17 @@ export const ScrollingBody: Story = {
       </PanelFooter>
     </Panel>
   ),
+  play: async ({ canvasElement }) => {
+    const root = canvasElement.querySelector("[data-panel='scroll-area']");
+    const viewport = root?.querySelector<HTMLElement>("[data-scroll-area='viewport']");
+    if (!viewport) throw new Error('The scroll area did not render its viewport.');
+    await expect(viewport.scrollTop).toBe(0);
+    viewport.scrollTo({ top: viewport.scrollHeight, behavior: 'instant' });
+    await waitFor(() => expect(viewport.scrollTop).toBeGreaterThan(0));
+    // Back to the top, so the capture matches the resting state.
+    viewport.scrollTo({ top: 0, behavior: 'instant' });
+    await waitFor(() => expect(viewport.scrollTop).toBe(0));
+  },
 };
 
 export const CustomSpacing: Story = {

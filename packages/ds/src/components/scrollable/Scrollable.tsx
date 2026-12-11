@@ -4,58 +4,29 @@ import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 import { createContext, use, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import { Icon } from '../icon';
-
-type ScrollableOrientation = 'horizontal' | 'vertical'
-type ScrollableEdge = 'start' | 'end' | 'top' | 'bottom'
+type Orientation = 'horizontal' | 'vertical'
+type Edge = 'start' | 'end' | 'top' | 'bottom'
 /** The end an arrow sits at. On a vertical frame `start` is the top and `end` the bottom. */
-type ScrollableArrowEdge = 'start' | 'end'
-
-type ScrollableProps = Omit<React.ComponentProps<'div'>, 'children'> & {
-  /** The axis that scrolls. Default `horizontal`. */
-  orientation?: ScrollableOrientation
-  /**
-   * An attribute that marks the current item (`aria-selected`, `aria-current`). When it changes anywhere in the
-   * viewport, the item that carries it as `"true"` is scrolled into view.
-   */
-  revealAttribute?: string
-  /**
-   * One `ScrollableViewport`, which is the element that scrolls, and a `ScrollableArrow` for each end that should
-   * have an arrow; an end without one only fades.
-   */
-  children: React.ReactNode
-}
-
-type ScrollableViewportProps = React.ComponentProps<'div'> & {
-  /** Renders another element as the one that scrolls, given the props it must receive. */
-  render?: useRender.RenderProp
-}
+type ArrowEdge = 'start' | 'end'
 
 type Overflow = { start: boolean, end: boolean }
 
 /** What an arrow reads from the frame that holds it. */
-type ScrollableContextValue = {
-  orientation: ScrollableOrientation
+type ContextValue = {
+  orientation: Orientation
   overflow: Overflow
-  scrollBy: (edge: ScrollableEdge) => void
+  scrollBy: (edge: Edge) => void
   setViewport: (node: HTMLElement | null) => void
 }
 
-const ScrollableContext = createContext<ScrollableContextValue | null>(null);
+const Context = createContext<ContextValue | null>(null);
 
-const EDGES: Record<ScrollableOrientation, readonly [ScrollableEdge, ScrollableEdge]> = {
+const EDGES: Record<Orientation, readonly [Edge, Edge]> = {
   horizontal: ['start', 'end'],
   vertical: ['top', 'bottom'],
 };
 
-const AXIS: Record<ScrollableOrientation, 'x' | 'y'> = { horizontal: 'x', vertical: 'y' };
-
-const EDGE_ICON: Record<ScrollableEdge, string> = {
-  start: 'chevron-left',
-  end: 'chevron-right',
-  top: 'chevron-up',
-  bottom: 'chevron-down',
-};
+const AXIS: Record<Orientation, 'x' | 'y'> = { horizontal: 'x', vertical: 'y' };
 
 /** Share of the viewport's length one arrow press scrolls. */
 const SCROLL_STEP = 0.75;
@@ -64,7 +35,7 @@ const SCROLL_STEP = 0.75;
 const EDGE_TOLERANCE_PX = 1;
 
 /** Reads which ends still hide content. The offset is taken by its absolute value, so it holds in right-to-left. */
-function measureOverflow(viewport: HTMLElement, orientation: ScrollableOrientation): Overflow {
+function measureOverflow(viewport: HTMLElement, orientation: Orientation): Overflow {
   const isVertical = orientation === 'vertical';
   const offset = Math.abs(isVertical ? viewport.scrollTop : viewport.scrollLeft);
   const visible = isVertical ? viewport.clientHeight : viewport.clientWidth;
@@ -84,7 +55,7 @@ function keepIfSame(next: Overflow): (previous: Overflow) => Overflow {
 /** Tracks which ends of the viewport hide content, and keeps the current item in view. */
 function useOverflow(
   viewportRef: React.RefObject<HTMLElement | null>,
-  orientation: ScrollableOrientation,
+  orientation: Orientation,
   revealAttribute: string | undefined,
 ): Overflow {
   const [overflow, setOverflow] = useState<Overflow>({ start: false, end: false });
@@ -122,8 +93,8 @@ function useOverflow(
 /** Scrolls the viewport one step toward an edge; the inline edges follow the writing direction. */
 function useScrollBy(
   viewportRef: React.RefObject<HTMLElement | null>,
-  orientation: ScrollableOrientation,
-): (edge: ScrollableEdge) => void {
+  orientation: Orientation,
+): (edge: Edge) => void {
   return useCallback((edge) => {
     const viewport = viewportRef.current;
     if (!viewport) {
@@ -142,20 +113,20 @@ function useScrollBy(
 
 /**
  * A frame around one scrolling element. The element fades out at each end that still hides content, and an optional
- * `ScrollableArrow` over a faded end scrolls it (recipes/scroll.css places both). The frame owns what must not
- * fade, such as a fill or a corner; the consumer owns the content of its `ScrollableViewport`.
+ * `Scrollable.Arrow` over a faded end scrolls it (recipes/scroll.css places both). The frame owns what must not
+ * fade, such as a fill or a corner; the consumer owns the content of its `Scrollable.Viewport`.
  *
  * The arrows are explicit: a frame with none only fades. They are pointer-only: they stay out of the tab order
  * and the accessibility tree, because a keyboard reaches hidden items by moving focus to them, which scrolls
  * them into view.
  */
-function Scrollable({
+function Root({
   orientation = 'horizontal',
   revealAttribute,
   className,
   children,
   ...props
-}: ScrollableProps): React.JSX.Element {
+}: Root.Props): React.JSX.Element {
   const ownRef = useRef<HTMLElement | null>(null);
   const setViewport = useCallback((node: HTMLElement | null) => {
     ownRef.current = node;
@@ -163,13 +134,13 @@ function Scrollable({
   const overflow = useOverflow(ownRef, orientation, revealAttribute);
   const scrollBy = useScrollBy(ownRef, orientation);
 
-  const context = useMemo<ScrollableContextValue>(
+  const context = useMemo<ContextValue>(
     () => ({ orientation, overflow, scrollBy, setViewport }),
     [orientation, overflow, scrollBy, setViewport],
   );
 
   return (
-    <ScrollableContext value={context}>
+    <Context value={context}>
       <div
         data-scrollable="root"
         data-orientation={orientation}
@@ -179,16 +150,34 @@ function Scrollable({
       >
         {children}
       </div>
-    </ScrollableContext>
+    </Context>
   );
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Scrollable.Root.Props`
+namespace Root {
+  export type Props = Omit<React.ComponentProps<'div'>, 'children'> & {
+    /** The axis that scrolls. Default `horizontal`. */
+    orientation?: Orientation
+    /**
+     * An attribute that marks the current item (`aria-selected`, `aria-current`). When it changes anywhere in the
+     * viewport, the item that carries it as `"true"` is scrolled into view.
+     */
+    revealAttribute?: string
+    /**
+     * One `Scrollable.Viewport`, which is the element that scrolls, and a `Scrollable.Arrow` for each end that should
+     * have an arrow; an end without one only fades.
+     */
+    children: React.ReactNode
+  }
 }
 
 /**
  * The element that scrolls inside a `Scrollable`. It takes the fade, the hidden scrollbar and the overflow marks the
  * frame measures, and hands itself to the frame. Put the content in it; use `render` to make it another element.
  */
-function ScrollableViewport({ ref, className, render, ...props }: ScrollableViewportProps): React.JSX.Element {
-  const { orientation, overflow, setViewport } = useScrollableContext('ScrollableViewport');
+function Viewport({ ref, className, render, ...props }: Viewport.Props): React.JSX.Element {
+  const { orientation, overflow, setViewport } = useScrollableFrame('Scrollable.Viewport');
 
   return useRender({
     defaultTagName: 'div',
@@ -196,6 +185,7 @@ function ScrollableViewport({ ref, className, render, ...props }: ScrollableView
     props: mergeProps<'div'>(
       {
         'className': className,
+        'data-scrollable': 'viewport',
         'data-scroll': 'fade',
         'data-scroll-axis': AXIS[orientation],
         'data-overflow-start': overflow.start || undefined,
@@ -207,28 +197,29 @@ function ScrollableViewport({ ref, className, render, ...props }: ScrollableView
   });
 }
 
-function useScrollableContext(name: string): ScrollableContextValue {
-  const context = use(ScrollableContext);
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Scrollable.Viewport.Props`
+namespace Viewport {
+  export type Props = React.ComponentProps<'div'> & {
+    /** Renders another element as the one that scrolls, given the props it must receive. */
+    render?: useRender.RenderProp
+  }
+}
+
+function useScrollableFrame(name: string): ContextValue {
+  const context = use(Context);
   if (!context) {
-    throw new Error(`${name} must be rendered inside a Scrollable`);
+    throw new Error(`${name} must be rendered inside a Scrollable.Root`);
   }
   return context;
 }
 
-type ScrollableArrowProps = React.ComponentProps<'button'> & {
-  /** The end the arrow sits at. On a vertical frame `start` is the top and `end` the bottom. */
-  edge: ScrollableArrowEdge
-  /** Renders another element as the arrow, given the props it must receive. */
-  render?: useRender.RenderProp
-}
-
 /**
- * An arrow over one faded end of a `Scrollable`. Render it inside the frame, next to the viewport; it is shown
- * only while that end still hides content, and a press scrolls toward the end. Its children replace the default
- * chevron.
+ * An arrow over one faded end of a `Scrollable.Root`. Render it inside the frame, next to the viewport; it is shown
+ * only while that end still hides content, and a press scrolls toward the end. Its children are the glyph,
+ * which the consumer renders.
  */
-function ScrollableArrow({ edge, className, children, render, ...props }: ScrollableArrowProps): React.JSX.Element {
-  const { orientation, overflow, scrollBy } = useScrollableContext('ScrollableArrow');
+function Arrow({ edge, className, render, ...props }: Arrow.Props): React.JSX.Element {
+  const { orientation, overflow, scrollBy } = useScrollableFrame('Scrollable.Arrow');
   const placed = EDGES[orientation][edge === 'start' ? 0 : 1];
 
   return useRender({
@@ -241,10 +232,9 @@ function ScrollableArrow({ edge, className, children, render, ...props }: Scroll
         'data-edge': placed,
         'data-hidden': !overflow[edge] || undefined,
         'className': className,
-        'data-scrollable': 'button',
+        'data-scrollable': 'arrow',
         'data-scroll': 'button',
         'onClick': () => scrollBy(placed),
-        'children': children ?? <Icon name={EDGE_ICON[placed]} size="sm" />,
       } as React.ComponentProps<'button'>,
       props,
     ),
@@ -252,12 +242,15 @@ function ScrollableArrow({ edge, className, children, render, ...props }: Scroll
   });
 }
 
-export { Scrollable, ScrollableArrow, ScrollableViewport };
-export type {
-  ScrollableArrowEdge,
-  ScrollableArrowProps,
-  ScrollableEdge,
-  ScrollableOrientation,
-  ScrollableProps,
-  ScrollableViewportProps,
-};
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Scrollable.Arrow.Props`
+namespace Arrow {
+  export type Props = React.ComponentProps<'button'> & {
+    /** The end the arrow sits at. On a vertical frame `start` is the top and `end` the bottom. */
+    edge: ArrowEdge
+    /** Renders another element as the arrow, given the props it must receive. */
+    render?: useRender.RenderProp
+  }
+}
+
+export type { ArrowEdge, Edge, Orientation };
+export { Arrow, Root, Viewport };

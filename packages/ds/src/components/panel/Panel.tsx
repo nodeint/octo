@@ -19,8 +19,7 @@ import {
   HeaderMedia,
   HeaderTitle,
 } from '../header/Header';
-import type { ScrollAreaProps } from '../scroll-area/ScrollArea';
-import { ScrollArea } from '../scroll-area/ScrollArea';
+import { ScrollArea } from '../scroll-area';
 import { Stack } from '../stack';
 
 /** One scale for every panel: space and corner radius (`recipes/panel.css`). */
@@ -153,20 +152,46 @@ function PanelBody({ className, ...props }: Box.Props): React.JSX.Element {
   return <Box data-panel="body" className={className} {...props} />;
 }
 
-type PanelScrollAreaProps = ScrollAreaProps;
+type PanelScrollAreaProps = ScrollArea.Root.Props & Pick<ScrollArea.Viewport.Props, 'anchor' | 'maxHeight'> & {
+  /** The element that scrolls. */
+  viewportRef?: React.Ref<HTMLDivElement>;
+  /** `hidden` keeps the scrolling and draws no scrollbar. */
+  scrollbar?: 'auto' | 'hidden';
+};
 
 /**
  * The region between header and footer that scrolls. The panel needs a bounded height, or there is nothing to scroll.
  * It bleeds to the sides so the scrollbar sits on the panel edge, and pads its content with the inset again.
  */
-function PanelScrollArea({ className, ...props }: PanelScrollAreaProps): React.JSX.Element {
+function PanelScrollArea({
+  className,
+  children,
+  viewportRef,
+  anchor,
+  maxHeight,
+  orientation = 'vertical',
+  scrollbar = 'auto',
+  ...props
+}: PanelScrollAreaProps): React.JSX.Element {
+  // Temporary: assembles the scroll area parts until P6 turns this into a single part (see the P4 sequence).
   return (
-    <ScrollArea
+    <ScrollArea.Root
       data-box-bleed="x"
       data-panel="scroll-area"
+      orientation={orientation}
       className={className}
       {...props}
-    />
+    >
+      <ScrollArea.Viewport ref={viewportRef} anchor={anchor} maxHeight={maxHeight} orientation={orientation}>
+        {children}
+      </ScrollArea.Viewport>
+      {scrollbar === 'hidden' ? null : (
+        <ScrollArea.Scrollbar orientation={orientation}>
+          <ScrollArea.Thumb />
+        </ScrollArea.Scrollbar>
+      )}
+      <ScrollArea.Corner />
+    </ScrollArea.Root>
   );
 }
 

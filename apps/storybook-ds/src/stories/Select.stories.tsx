@@ -2,10 +2,10 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { FieldWidth } from '@workspace/ds';
 import { Field, FieldDescription, FieldError, FieldGroup, FieldHeader, FieldLabel } from '@workspace/ds/field';
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectPopup, SelectSeparator, SelectTrigger, SelectValue } from '@workspace/ds/select';
-import { Switch } from '@workspace/ds/switch';
 import * as React from 'react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 
+import { SwitchControl } from '../support/choice';
 import { Captioned, Matrix } from '../support/matrix';
 
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
@@ -294,7 +294,7 @@ export const AlignItem: Story = {
             <FieldLabel htmlFor="select-align-item">Align Item</FieldLabel>
             <FieldDescription>Toggle to align the item with the trigger.</FieldDescription>
           </FieldHeader>
-          <Switch
+          <SwitchControl
             id="select-align-item"
             checked={alignItemWithTrigger}
             onCheckedChange={setAlignItemWithTrigger}

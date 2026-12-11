@@ -2,7 +2,7 @@ import * as React from 'react';
 
 import { cn } from '../../lib/utils';
 import { Flex } from '../flex';
-import { ScrollArea, type ScrollAreaProps } from '../scroll-area/ScrollArea';
+import { ScrollArea } from '../scroll-area';
 
 /**
  * A page frame that fills the height its parent gives it: an `AppShellHeader` above an `AppShellBody`. Put sidebars
@@ -52,12 +52,42 @@ function AppShellBody({ className, ...props }: Flex.Root.Props): React.JSX.Eleme
   );
 }
 
+type AppShellMainProps = ScrollArea.Root.Props & Pick<ScrollArea.Viewport.Props, 'anchor' | 'maxHeight'> & {
+  /** The element that scrolls. */
+  viewportRef?: React.Ref<HTMLDivElement>;
+  /** `hidden` keeps the scrolling and draws no scrollbar. */
+  scrollbar?: 'auto' | 'hidden';
+};
+
 /** The main area. It takes the free width and scrolls on its own, so the sidebars stay put. */
-function AppShellMain({ className, children, ...props }: ScrollAreaProps): React.JSX.Element {
+function AppShellMain({
+  className,
+  children,
+  viewportRef,
+  anchor,
+  maxHeight,
+  orientation = 'vertical',
+  scrollbar = 'auto',
+  ...props
+}: AppShellMainProps): React.JSX.Element {
+  // Temporary: assembles the scroll area parts until P9 moves the assembly to the consumer (see the P4 sequence).
   return (
-    <ScrollArea render={<main />} className={cn('app-shell-main', className)} {...props}>
-      {children}
-    </ScrollArea>
+    <ScrollArea.Root
+      render={<main />}
+      orientation={orientation}
+      className={cn('app-shell-main', className)}
+      {...props}
+    >
+      <ScrollArea.Viewport ref={viewportRef} anchor={anchor} maxHeight={maxHeight} orientation={orientation}>
+        {children}
+      </ScrollArea.Viewport>
+      {scrollbar === 'hidden' ? null : (
+        <ScrollArea.Scrollbar orientation={orientation}>
+          <ScrollArea.Thumb />
+        </ScrollArea.Scrollbar>
+      )}
+      <ScrollArea.Corner />
+    </ScrollArea.Root>
   );
 }
 

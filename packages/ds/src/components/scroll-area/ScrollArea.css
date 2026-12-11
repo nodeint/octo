@@ -1,96 +1,98 @@
-/* The free space of a flex column. The parent is that column and already has a height. */
-[data-scroll-area='root'] {
-  position: relative;
-  flex: 1 1 0%;
-  width: auto;
-  min-width: 0;
-  min-height: 0;
-  overflow: hidden;
-}
+@layer components {
+  /* The free space of a flex column. The parent is that column and already has a height. */
+  [data-scroll-area='root'] {
+    position: relative;
+    flex: 1 1 0%;
+    width: auto;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+  }
 
-/* A strip sizes to its content, so it does not claim the free space of a column. */
-[data-scroll-area='root'][data-orientation='horizontal'] {
-  flex: none;
-}
+  /* A strip sizes to its content, so it does not claim the free space of a column. */
+  [data-scroll-area='root'][data-orientation='horizontal'] {
+    flex: none;
+  }
 
-[data-scroll-area='viewport'] {
-  width: 100%;
-  height: 100%;
-  border-radius: inherit;
-  outline: none;
-  transition-property: color, box-shadow;
-  transition-duration: var(--default-transition-duration);
-  transition-timing-function: var(--default-transition-timing-function);
-}
+  [data-scroll-area='viewport'] {
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    outline: none;
+    transition-property: color, box-shadow;
+    transition-duration: var(--default-transition-duration);
+    transition-timing-function: var(--default-transition-timing-function);
+  }
 
-[data-scroll-area='viewport']:focus-visible {
-  /* Inset: the scroll-area parent clips overflow, so an outer halo would not show. */
-  box-shadow: inset 0 0 0 var(--focus-width) var(--state-focus-halo);
-  outline: var(--focus-width) solid transparent;
-  outline-offset: calc(var(--focus-width) * -1);
-}
+  [data-scroll-area='viewport']:focus-visible {
+    /* Inset: the scroll-area parent clips overflow, so an outer halo would not show. */
+    box-shadow: inset 0 0 0 var(--focus-width) var(--state-focus-halo);
+    outline: var(--focus-width) solid transparent;
+    outline-offset: calc(var(--focus-width) * -1);
+  }
 
-[data-scroll-area='viewport'][data-orientation='horizontal'] {
-  overflow-y: hidden;
-  overscroll-behavior-x: contain;
-}
+  [data-scroll-area='viewport'][data-orientation='horizontal'] {
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+  }
 
-[data-scroll-area='viewport'][data-anchor='none'] {
-  overflow-anchor: none;
-}
+  [data-scroll-area='viewport'][data-anchor='none'] {
+    overflow-anchor: none;
+  }
 
-[data-scroll-area='viewport'][data-max-height='sm'] {
-  max-height: min(var(--surface-h-md), 50vh);
-}
+  [data-scroll-area='viewport'][data-max-height='sm'] {
+    max-height: min(var(--surface-h-md), 50vh);
+  }
 
-[data-scroll-area='viewport'][data-max-height='md'] {
-  max-height: min(var(--surface-h-lg), 50vh);
-}
+  [data-scroll-area='viewport'][data-max-height='md'] {
+    max-height: min(var(--surface-h-lg), 50vh);
+  }
 
-[data-scroll-area='viewport'][data-max-height='lg'] {
-  max-height: min(var(--surface-h-xl), 50vh);
-}
+  [data-scroll-area='viewport'][data-max-height='lg'] {
+    max-height: min(var(--surface-h-xl), 50vh);
+  }
 
-[data-scroll-area='viewport'][data-max-height='xl'] {
-  max-height: min(var(--surface-h-2xl), 50vh);
-}
+  [data-scroll-area='viewport'][data-max-height='xl'] {
+    max-height: min(var(--surface-h-2xl), 50vh);
+  }
 
-/* Hidden at rest so it never covers content. It shows while the user scrolls or points at it. */
-[data-scroll-area='scrollbar'] {
-  display: flex;
-  padding: var(--scrollbar-inset);
-  touch-action: none;
-  opacity: 0;
-  user-select: none;
-  transition-property: color, opacity;
-  transition-duration: var(--default-transition-duration);
-  transition-timing-function: var(--default-transition-timing-function);
-}
+  /* Hidden at rest so it never covers content. It shows while the user scrolls or points at it. */
+  [data-scroll-area='scrollbar'] {
+    display: flex;
+    padding: var(--scrollbar-inset);
+    touch-action: none;
+    opacity: 0;
+    user-select: none;
+    transition-property: color, opacity;
+    transition-duration: var(--default-transition-duration);
+    transition-timing-function: var(--default-transition-timing-function);
+  }
 
-[data-scroll-area='scrollbar'][data-scrolling],
-[data-scroll-area='scrollbar']:hover {
-  opacity: 1;
-}
+  [data-scroll-area='scrollbar'][data-scrolling],
+  [data-scroll-area='scrollbar']:hover {
+    opacity: 1;
+  }
 
-[data-scroll-area='root'][data-auto-hide='false'] > [data-scroll-area='scrollbar'] {
-  opacity: 1;
-}
+  [data-scroll-area='root'][data-auto-hide='false'] > [data-scroll-area='scrollbar'] {
+    opacity: 1;
+  }
 
-[data-scroll-area='scrollbar'][data-orientation='horizontal'] {
-  height: var(--scrollbar-size);
-  flex-direction: column;
-  border-top: var(--surface-border-width) solid transparent;
-}
+  [data-scroll-area='scrollbar'][data-orientation='horizontal'] {
+    height: var(--scrollbar-size);
+    flex-direction: column;
+    border-top: var(--surface-border-width) solid transparent;
+  }
 
-[data-scroll-area='scrollbar'][data-orientation='vertical'] {
-  width: var(--scrollbar-size);
-  height: 100%;
-  border-left: var(--surface-border-width) solid transparent;
-}
+  [data-scroll-area='scrollbar'][data-orientation='vertical'] {
+    width: var(--scrollbar-size);
+    height: 100%;
+    border-left: var(--surface-border-width) solid transparent;
+  }
 
-[data-scroll-area='thumb'] {
-  position: relative;
-  flex: 1 1 0%;
-  border-radius: var(--scrollbar-thumb-radius);
-  background-color: var(--scrollbar-thumb);
+  [data-scroll-area='thumb'] {
+    position: relative;
+    flex: 1 1 0%;
+    border-radius: var(--scrollbar-thumb-radius);
+    background-color: var(--scrollbar-thumb);
+  }
 }

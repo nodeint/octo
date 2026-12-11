@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- Export `Input` and `Textarea` as flat components with `Input.Props` and `Textarea.Props` (breaking), and `Checkbox`,
+  `Switch`, `RadioGroup`, `Slider`, `ScrollArea` and `Scrollable` as namespaces. `Checkbox` is `Checkbox.Root` and
+  `Checkbox.Indicator`; the indicator holds the consumer's glyphs (first is checked, second is indeterminate). `Switch`
+  is `Switch.Root` and `Switch.Thumb`, with `size` on the root. `RadioGroup` is `RadioGroup.Root`, `RadioGroup.Item`
+  and `RadioGroup.Indicator`. `Slider` is `Root`, `Control`, `Track`, `Indicator`, `Thumb`, `Marks`, `Mark`, `MarkTick`
+  and `MarkLabel`: the `marks` prop is removed (render `Slider.Marks` with a `Slider.Mark` per `value`) and
+  `getAriaValueText` moves to `Slider.Thumb`. `ScrollArea` is `Root`, `Viewport`, `Scrollbar`, `Thumb` and `Corner`:
+  `anchor`, `maxHeight` and the viewport `ref` move to `ScrollArea.Viewport`, and `scrollbar="hidden"` is rendering no
+  `ScrollArea.Scrollbar`. `Scrollable` is `Scrollable.Root`, `Scrollable.Viewport` and `Scrollable.Arrow`, which has no
+  default glyph; `data-scrollable="button"` is `"arrow"`. Prefixed types drop the prefix (`Switch.Size`,
+  `ScrollArea.Anchor`). Stylesheets load with the component and are in `@layer components`.
 - Export `Box`, `Stack`, `Text`, `Float`, `Media` and `Grid` as flat components with types in a merged namespace, and
   `Flex` as a namespace (breaking). `BoxProps`, `StackProps`, `TextProps`, `FloatProps`, `MediaProps` and `GridProps`
   become `Box.Props`, `Stack.Props`, `Text.Props`, `Float.Props`, `Media.Props` and `Grid.Props`; the other
@@ -60,9 +71,8 @@
   `AttachmentMedia`. Add `AttachmentMedia`. `AttachmentAction` now defaults to the base tone with ghost emphasis (was
   the `subtle` variant). An attachment is `sm` wide by default (pass `width` to change it); `AttachmentGroup` is a
   wrapping `Stack`.
-- Move `Slider` to `@workspace/ds/slider`. It remains exported from `@workspace/ui`. The styles load from
-  `@workspace/ds/styles.css`. Add `marks`: ticks under the track, each with an optional label. They are decorative and
-  do not snap the thumb.
+- Move `Slider` to `@workspace/ds/slider`. It remains exported from `@workspace/ui`. Add ticks under the track
+  (`Slider.Marks`, `Slider.Mark`), each with an optional label. They are decorative and do not snap the thumb.
 - `Box` padding props `px`, `py`, `pt`, `pb`, `ps` and `pe` now take the `xs` step, as `p` already did.
 - `Collapsible` now defaults to a `Stack` with no gap (was `sm`) (breaking). The panel animates its height to 0, so a
   root gap stayed behind and made the open and close jump. Put the spacing inside `CollapsiblePanel`, for example `pt`
@@ -204,13 +214,14 @@
   covers the trigger edge to edge at every size. `SelectTrigger` keeps `size` as an override for the trigger only. The
   `data-field-size` sets in `field-control.css` are no longer nested in `.field-control`, and `menu.css` reads a
   `--menu-row-px` hook for the row and label padding (default unchanged).
-- Move `Switch` into the design system; it is still exported from `@workspace/ui`. Its stylesheet is imported by
-  `@workspace/ds/styles.css`, so `ui` no longer imports it. The story moves to `storybook-ds`.
-- Move `Checkbox` into the design system; it is still exported from `@workspace/ui`. Its stylesheet is imported by
-  `@workspace/ds/styles.css`, so `ui` no longer imports it. The check mark is an inline SVG, so `ds` does not depend on
-  `Icon`. The story moves to `storybook-ds`.
-- Move `RadioGroup` and `RadioGroupItem` into the design system; both are still exported from `@workspace/ui`. Its
-  stylesheet is imported by `@workspace/ds/styles.css`, so `ui` no longer imports it. The story moves to `storybook-ds`.
+- Move `Switch` into the design system; it is still exported from `@workspace/ui`. Its stylesheet loads with the
+  component, so `ui` no longer imports it. The story moves to `storybook-ds`.
+- Move `Checkbox` into the design system; it is still exported from `@workspace/ui`. Its stylesheet loads with the
+  component, so `ui` no longer imports it. The glyphs are the consumer's, so `ds` does not depend on `Icon`. The story
+  moves to `storybook-ds`.
+- Move `RadioGroup` (`RadioGroup.Root`, `RadioGroup.Item`) into the design system; it is still exported from
+  `@workspace/ui`. Its stylesheet loads with the component, so `ui` no longer imports it. The story moves to
+  `storybook-ds`.
 - Move `Field` (with `FieldSet`, `FieldGroup`, `FieldLabel` and the rest) and `Label` into the design system; both are
   still exported from `@workspace/ui`. `Label` loads its stylesheet with the component, `Field` still from
   `@workspace/ds/styles.css`; `ui` imports neither. The `Field` story moves to `storybook-ds`.

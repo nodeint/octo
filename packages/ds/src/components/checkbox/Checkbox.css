@@ -1,25 +1,33 @@
-[data-checkbox='root'] {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--checkbox-size);
-  height: var(--checkbox-size);
-  border-radius: var(--checkbox-radius);
-}
+@layer components {
+  [data-checkbox='root'] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--checkbox-size);
+    height: var(--checkbox-size);
+    border-radius: var(--checkbox-radius);
+  }
 
-[data-checkbox='indicator'] {
-  display: grid;
-  place-content: center;
-  color: currentColor;
-  transition: none;
-}
+  [data-checkbox='indicator'] {
+    display: grid;
+    place-content: center;
+    color: currentColor;
+    transition: none;
+  }
 
-/* Base UI keeps the indicator mounted while indeterminate, so the glyph is chosen here: a dash, not a check. */
-[data-checkbox='dash'],
-[data-checkbox='indicator'][data-indeterminate] [data-checkbox='check'] {
-  display: none;
-}
+  /*
+   * Base UI keeps the indicator mounted while indeterminate, so the glyph is chosen here: the first child is the
+   * check, the second the dash, which replaces it while indeterminate.
+   */
+  [data-checkbox='indicator'] > :nth-child(2) {
+    display: none;
+  }
 
-[data-checkbox='indicator'][data-indeterminate] [data-checkbox='dash'] {
-  display: inline;
+  [data-checkbox='indicator'][data-indeterminate] > :first-child {
+    display: none;
+  }
+
+  [data-checkbox='indicator'][data-indeterminate] > :nth-child(2) {
+    display: inline;
+  }
 }

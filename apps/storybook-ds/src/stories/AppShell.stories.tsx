@@ -4,6 +4,7 @@ import { Card } from '@workspace/ds/card';
 import { Grid } from '@workspace/ds/grid';
 import { SidebarProvider, SidebarTrigger } from '@workspace/ds/sidebar';
 import { Text } from '@workspace/ds/text';
+import { expect, waitFor } from 'storybook/test';
 
 import { AdminSidebar } from '../support/sidebar-demo';
 
@@ -78,4 +79,29 @@ export const TwoSidebars: Story = {
       </div>
     </SidebarProvider>
   ),
+};
+
+export const ScrollingMain: Story = {
+  parameters: { docs: { description: { story: 'Content taller than the frame scrolls inside the main area, and the header stays put.' } } },
+  render: (args) => (
+    <div style={{ height: '24rem' }}>
+      <AppShell {...args}>
+        <AppShellHeader>
+          <Text variant="label">Dashboard</Text>
+        </AppShellHeader>
+        <AppShellBody>
+          <AppShellMain>
+            {Array.from({ length: 6 }, (_, index) => <Content key={index} />)}
+          </AppShellMain>
+        </AppShellBody>
+      </AppShell>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const viewport = canvasElement.querySelector<HTMLElement>("main [data-scroll-area='viewport']");
+    if (!viewport) throw new Error('The main area did not render its viewport.');
+    await expect(viewport.scrollTop).toBe(0);
+    viewport.scrollTo({ top: viewport.scrollHeight, behavior: 'instant' });
+    await waitFor(() => expect(viewport.scrollTop).toBeGreaterThan(0));
+  },
 };

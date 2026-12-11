@@ -19,6 +19,35 @@ const PREPENDED_ROWS = 3;
 const STABLE_FRAMES = 2;
 const ANCHOR_ROWS = 12;
 
+type AssembledProps = ScrollArea.Root.Props & Pick<ScrollArea.Viewport.Props, 'anchor' | 'maxHeight'> & {
+  /** `hidden` renders no `ScrollArea.Scrollbar`, so the area scrolls without one. */
+  scrollbar?: 'auto' | 'hidden';
+};
+
+/** The usual assembly: viewport around the content, then the scrollbar with its thumb, then the corner. */
+function ScrollAreaDemo({
+  anchor,
+  maxHeight,
+  orientation = 'vertical',
+  scrollbar = 'auto',
+  children,
+  ...props
+}: AssembledProps): React.JSX.Element {
+  return (
+    <ScrollArea.Root orientation={orientation} {...props}>
+      <ScrollArea.Viewport anchor={anchor} maxHeight={maxHeight} orientation={orientation}>
+        {children}
+      </ScrollArea.Viewport>
+      {scrollbar === 'hidden' ? null : (
+        <ScrollArea.Scrollbar orientation={orientation}>
+          <ScrollArea.Thumb />
+        </ScrollArea.Scrollbar>
+      )}
+      <ScrollArea.Corner />
+    </ScrollArea.Root>
+  );
+}
+
 const SCROLLBAR_SELECTOR = '[data-scroll-area="scrollbar"]';
 
 const ACTIVITIES = [
@@ -111,19 +140,25 @@ function nextFrame(): Promise<void> {
   return new Promise((done) => { requestAnimationFrame(() => { done(); }); });
 }
 
-/** The thumb is sized after layout and scroll events, so wait until its box holds still for two frames. */
+function thumbBox(root: HTMLElement): string {
+  const thumb = root.querySelector('[data-scroll-area="thumb"]');
+  if (!(thumb instanceof HTMLElement)) throw new Error('The thumb did not render.');
+  const { top, left, width, height } = thumb.getBoundingClientRect();
+  return [top, left, width, height].join(',');
+}
+
+/**
+ * The thumb is sized after layout and scroll events. Wait until its box holds still for two frames.
+ * Base UI recomputes the thumb on a scroll or a resize of the viewport, not when the content changes, so call this
+ * before changing the content: a `scrollTo` fires its scroll event a frame later, and a late event would size the
+ * thumb for the new content in one run and the old content in another.
+ */
 async function waitForThumbSettled(root: HTMLElement): Promise<void> {
-  const box = (): string => {
-    const thumb = root.querySelector('[data-scroll-area="thumb"]');
-    if (!(thumb instanceof HTMLElement)) throw new Error('The thumb did not render.');
-    const { top, left, width, height } = thumb.getBoundingClientRect();
-    return [top, left, width, height].join(',');
-  };
   let previous = '';
   let stable = 0;
   await waitFor(async () => {
     await nextFrame();
-    const current = box();
+    const current = thumbBox(root);
     stable = current === previous ? stable + 1 : 0;
     previous = current;
     if (stable < STABLE_FRAMES) throw new Error('The thumb is still moving.');
@@ -136,9 +171,9 @@ function Anchored({ anchor }: { anchor: 'auto' | 'none' }): React.JSX.Element {
     <div data-testid={`anchor-${anchor}`}>
       <button type="button" hidden data-testid={`prepend-${anchor}`} onClick={() => setPrepended(PREPENDED_ROWS)} />
       <Frame>
-        <ScrollArea maxHeight="sm" anchor={anchor} autoHide={false}>
+        <ScrollAreaDemo maxHeight="sm" anchor={anchor} autoHide={false}>
           <ActivityList count={ANCHOR_ROWS + prepended} first={-prepended} />
-        </ScrollArea>
+        </ScrollAreaDemo>
       </Frame>
     </div>
   );
@@ -146,42 +181,24 @@ function Anchored({ anchor }: { anchor: 'auto' | 'none' }): React.JSX.Element {
 
 const meta = {
   title: 'Components/ScrollArea',
-  component: ScrollArea,
+  component: ScrollArea.Root,
   tags: ['autodocs'],
   argTypes: {
-    viewportRef: { table: { disable: true } },
     children: { table: { disable: true } },
     className: { table: { disable: true } },
     style: { table: { disable: true } },
     render: { table: { disable: true } },
     overflowEdgeThreshold: { table: { disable: true } },
-    maxHeight: {
-      control: 'inline-radio',
-      options: MAX_HEIGHTS,
-      description: 'Caps the viewport at a step of the overlay height scale. Unset leaves the height to the parent.',
-    },
     orientation: {
       control: 'inline-radio',
       options: ORIENTATIONS,
       description: 'The axis that scrolls.',
       table: { defaultValue: { summary: 'vertical' } },
     },
-    scrollbar: {
-      control: 'inline-radio',
-      options: SCROLLBARS,
-      description: 'Whether the scrollbar is drawn. `hidden` keeps the scrolling.',
-      table: { defaultValue: { summary: 'auto' } },
-    },
     autoHide: {
       control: 'boolean',
       description: 'Hides the scrollbar until the user scrolls or points at it. `false` keeps it visible.',
       table: { defaultValue: { summary: 'true' } },
-    },
-    anchor: {
-      control: 'inline-radio',
-      options: ANCHORS,
-      description: 'How the browser reacts when content above the viewport changes size.',
-      table: { defaultValue: { summary: 'auto' } },
     },
   },
   parameters: {
@@ -198,22 +215,42 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof ScrollArea>;
+} satisfies Meta<typeof ScrollArea.Root>;
 
 export default meta;
 
 type Story = StoryObj<typeof meta>;
+type DemoStory = StoryObj<typeof ScrollAreaDemo>;
 
-export const Demo: Story = {
+export const Demo: DemoStory = {
+  argTypes: {
+      maxHeight: {
+        control: 'inline-radio',
+        options: MAX_HEIGHTS,
+        description: 'Caps the viewport at a step of the overlay height scale. Unset leaves the height to the parent.',
+      },
+      scrollbar: {
+        control: 'inline-radio',
+        options: SCROLLBARS,
+        description: 'Whether the scrollbar is drawn. `hidden` keeps the scrolling.',
+        table: { defaultValue: { summary: 'auto' } },
+      },
+      anchor: {
+        control: 'inline-radio',
+        options: ANCHORS,
+        description: 'How the browser reacts when content above the viewport changes size.',
+        table: { defaultValue: { summary: 'auto' } },
+      },
+  },
   parameters: {
     docs: { description: { story: 'A framed activity list capped by `maxHeight`; use the controls to change the cap, the axis and the auto-hide. Its hover check runs only under Vitest.' } },
   },
   args: { maxHeight: 'sm', orientation: 'vertical', scrollbar: 'auto', anchor: 'auto', autoHide: true },
   render: (args) => (
     <Frame>
-      <ScrollArea {...args}>
+      <ScrollAreaDemo {...args}>
         {args.orientation === 'horizontal' ? <TagStrip /> : <ActivityList />}
-      </ScrollArea>
+      </ScrollAreaDemo>
     </Frame>
   ),
   play: async ({ canvasElement, args }) => {
@@ -237,10 +274,10 @@ export const Orientations: Story = {
   render: () => (
     <Grid2>
       <Captioned caption="vertical">
-        <Frame><ScrollArea maxHeight="sm" autoHide={false}><ActivityList /></ScrollArea></Frame>
+        <Frame><ScrollAreaDemo maxHeight="sm" autoHide={false}><ActivityList /></ScrollAreaDemo></Frame>
       </Captioned>
       <Captioned caption="horizontal">
-        <Frame><ScrollArea orientation="horizontal" autoHide={false}><TagStrip /></ScrollArea></Frame>
+        <Frame><ScrollAreaDemo orientation="horizontal" autoHide={false}><TagStrip /></ScrollAreaDemo></Frame>
       </Captioned>
     </Grid2>
   ),
@@ -260,7 +297,9 @@ export const MaxHeights: Story = {
     <Grid2>
       {MAX_HEIGHTS.map((maxHeight) => (
         <Captioned key={maxHeight} caption={maxHeight}>
-          <Frame><ScrollArea maxHeight={maxHeight} autoHide={false}><ActivityList count={40} /></ScrollArea></Frame>
+          <Frame>
+            <ScrollAreaDemo maxHeight={maxHeight} autoHide={false}><ActivityList count={40} /></ScrollAreaDemo>
+          </Frame>
         </Captioned>
       ))}
     </Grid2>
@@ -286,7 +325,7 @@ export const Scrollbars: Story = {
       {SCROLLBARS.map((scrollbar) => (
         <div key={scrollbar} data-testid={`scrollbar-${scrollbar}`}>
           <Captioned caption={scrollbar}>
-            <Frame><ScrollArea maxHeight="sm" scrollbar={scrollbar}><ActivityList /></ScrollArea></Frame>
+            <Frame><ScrollAreaDemo maxHeight="sm" scrollbar={scrollbar}><ActivityList /></ScrollAreaDemo></Frame>
           </Captioned>
         </div>
       ))}
@@ -322,7 +361,7 @@ export const AutoHide: Story = {
       {[true, false].map((autoHide) => (
         <div key={String(autoHide)} data-testid={`auto-hide-${autoHide}`}>
           <Captioned caption={`autoHide={${autoHide}}`}>
-            <Frame><ScrollArea maxHeight="sm" autoHide={autoHide}><ActivityList /></ScrollArea></Frame>
+            <Frame><ScrollAreaDemo maxHeight="sm" autoHide={autoHide}><ActivityList /></ScrollAreaDemo></Frame>
           </Captioned>
         </div>
       ))}
@@ -363,6 +402,10 @@ export const Anchors: Story = {
     await scrollToMiddle(noneViewport, 'vertical');
     const autoBefore = autoViewport.scrollTop;
     const noneBefore = noneViewport.scrollTop;
+    // Let the scroll events of `scrollToMiddle` land before the rows change, so the thumb is sized once, from the
+    // content the middle offset was measured on.
+    await waitForThumbSettled(auto);
+    await waitForThumbSettled(none);
     await userEvent.click(canvas.getByTestId('prepend-auto'));
     await userEvent.click(canvas.getByTestId('prepend-none'));
     await waitFor(() => expect(autoViewport.scrollTop).toBeGreaterThan(autoBefore));
@@ -382,7 +425,7 @@ export const FocusVisible: Story = {
       },
     },
   },
-  render: () => <Frame><ScrollArea maxHeight="sm" autoHide={false}><ActivityList /></ScrollArea></Frame>,
+  render: () => <Frame><ScrollAreaDemo maxHeight="sm" autoHide={false}><ActivityList /></ScrollAreaDemo></Frame>,
   play: async ({ canvasElement }) => {
     const pointer = await browserPointer();
     if (!pointer) return;
@@ -404,7 +447,7 @@ export const ShortContent: Story = {
       },
     },
   },
-  render: () => <Frame><ScrollArea maxHeight="lg"><ActivityList count={3} /></ScrollArea></Frame>,
+  render: () => <Frame><ScrollAreaDemo maxHeight="lg"><ActivityList count={3} /></ScrollAreaDemo></Frame>,
   play: async ({ canvasElement }) => {
     const viewport = viewportOf(canvasElement);
     await expect(viewport.tabIndex).toBeLessThan(0);

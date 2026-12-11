@@ -12,7 +12,7 @@ type InputProps = Omit<React.ComponentProps<'input'>, 'width'> & {
   onValueChange?: (value: string) => void;
 };
 
-function Input({ className, type, width, onChange, ...props }: InputProps): React.JSX.Element {
+function Input({ className, type, width, onChange, ...props }: Input.Props): React.JSX.Element {
   const [hasFiles, setHasFiles] = React.useState(false);
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>): void => {
@@ -23,6 +23,7 @@ function Input({ className, type, width, onChange, ...props }: InputProps): Reac
   return (
     <InputPrimitive
       type={type}
+      data-input="root"
       data-field-size="md"
       data-field-width={width}
       data-has-value={type === 'file' && hasFiles ? '' : undefined}
@@ -34,5 +35,9 @@ function Input({ className, type, width, onChange, ...props }: InputProps): Reac
   );
 }
 
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Input.Props`
+namespace Input {
+  export type Props = InputProps;
+}
+
 export { Input };
-export type { InputProps };

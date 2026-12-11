@@ -1,17 +1,19 @@
-[data-textarea='root'] {
-  display: flex;
-  field-sizing: content;
-  height: auto;
-  min-height: var(--textarea-min-height);
-  resize: var(--group-field-resize, both);
-  padding-block: 
-    var(--group-field-padding-block-start, var(--control-gap-md))
-    var(--group-field-padding-block-end, var(--control-gap-md));
+@layer components {
+  [data-textarea='root'] {
+    display: flex;
+    field-sizing: content;
+    height: auto;
+    min-height: var(--textarea-min-height);
+    resize: var(--group-field-resize, both);
+    padding-block:
+      var(--group-field-padding-block-start, var(--control-gap-md))
+      var(--group-field-padding-block-end, var(--control-gap-md));
 
-  padding-inline: 
-    var(--group-field-padding-inline-start, var(--group-field-px, var(--field-inset)))
-    var(--group-field-padding-inline-end, var(--group-field-px, var(--field-inset)));
+    padding-inline:
+      var(--group-field-padding-inline-start, var(--group-field-px, var(--field-inset)))
+      var(--group-field-padding-inline-end, var(--group-field-px, var(--field-inset)));
 
-  border-radius: 
-    var(--group-field-radius, var(--field-radius-block));
+    border-radius:
+      var(--group-field-radius, var(--field-radius-block));
+  }
 }

@@ -7,7 +7,7 @@ type TextareaProps = React.ComponentProps<'textarea'> & {
   width?: FieldWidth;
 };
 
-function Textarea({ className, width, ...props }: TextareaProps): React.JSX.Element {
+function Textarea({ className, width, ...props }: Textarea.Props): React.JSX.Element {
   return (
     <textarea
       data-textarea="root"
@@ -20,5 +20,9 @@ function Textarea({ className, width, ...props }: TextareaProps): React.JSX.Elem
   );
 }
 
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Textarea.Props`
+namespace Textarea {
+  export type Props = TextareaProps;
+}
+
 export { Textarea };
-export type { TextareaProps };

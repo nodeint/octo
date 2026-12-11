@@ -1,97 +1,99 @@
-[data-slider='root'] {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  min-width: 0;
-  padding-block: var(--surface-space-sm);
-  touch-action: none;
-  user-select: none;
-}
+@layer components {
+  [data-slider='root'] {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    padding-block: var(--surface-space-sm);
+    touch-action: none;
+    user-select: none;
+  }
 
-[data-slider='root']:has(input:disabled) {
-  pointer-events: none;
-  color: var(--variant-fg-muted);
-  opacity: var(--opacity-dim);
-}
+  [data-slider='root']:has(input:disabled) {
+    pointer-events: none;
+    color: var(--variant-fg-muted);
+    opacity: var(--opacity-dim);
+  }
 
-/* Room for the labels, which hang below the track. */
-[data-slider='root'][data-marks] {
-  padding-block-end: calc(var(--surface-space-sm) + var(--slider-mark-offset) + var(--slider-mark-tick-height) + 1lh);
-  font-size: var(--text-xs);
-  line-height: var(--text-xs--line-height);
-}
+  /* Room for the labels, which hang below the track. */
+  [data-slider='root']:has([data-slider='marks']) {
+    padding-block-end: calc(var(--surface-space-sm) + var(--slider-mark-offset) + var(--slider-mark-tick-height) + 1lh);
+    font-size: var(--text-xs);
+    line-height: var(--text-xs--line-height);
+  }
 
-[data-slider='control'] {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  min-width: 0;
-}
+  [data-slider='control'] {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+  }
 
-[data-slider='track'] {
-  position: relative;
-  width: 100%;
-  height: var(--slider-track-height);
-  border-radius: var(--slider-track-radius);
-  background-color: var(--base-bg-secondary);
-}
+  [data-slider='track'] {
+    position: relative;
+    width: 100%;
+    height: var(--slider-track-height);
+    border-radius: var(--slider-track-radius);
+    background-color: var(--base-bg-secondary);
+  }
 
-[data-slider='indicator'] {
-  border-radius: var(--slider-indicator-radius);
-  background-color: var(--primary-strong-bg);
-}
+  [data-slider='indicator'] {
+    border-radius: var(--slider-indicator-radius);
+    background-color: var(--primary-strong-bg);
+  }
 
-[data-slider='thumb'] {
-  width: var(--slider-thumb-size);
-  height: var(--slider-thumb-size);
-  border-width: var(--slider-thumb-border-width);
-  border-style: solid;
-  border-color: var(--slider-thumb-border);
-  outline: none;
-  transition-property: color, background-color, border-color, box-shadow, transform, translate, opacity;
-  transition-duration: var(--default-transition-duration);
-  transition-timing-function: var(--default-transition-timing-function);
-  border-radius: var(--slider-thumb-radius);
-  background-color: var(--slider-thumb-bg);
-  box-shadow: var(--slider-thumb-shadow);
-}
+  [data-slider='thumb'] {
+    width: var(--slider-thumb-size);
+    height: var(--slider-thumb-size);
+    border-width: var(--slider-thumb-border-width);
+    border-style: solid;
+    border-color: var(--slider-thumb-border);
+    outline: none;
+    transition-property: color, background-color, border-color, box-shadow, transform, translate, opacity;
+    transition-duration: var(--default-transition-duration);
+    transition-timing-function: var(--default-transition-timing-function);
+    border-radius: var(--slider-thumb-radius);
+    background-color: var(--slider-thumb-bg);
+    box-shadow: var(--slider-thumb-shadow);
+  }
 
-/* Focus lands on the range input nested in the thumb div, so the thumb itself is never :focus-visible. */
-[data-slider='thumb']:has(input:focus-visible) {
-  border-color: var(--state-focus-border);
-  box-shadow: var(--state-focus-shadow);
-  outline: var(--focus-width) solid transparent;
-}
+  /* Focus lands on the range input nested in the thumb div, so the thumb itself is never :focus-visible. */
+  [data-slider='thumb']:has(input:focus-visible) {
+    border-color: var(--state-focus-border);
+    box-shadow: var(--state-focus-shadow);
+    outline: var(--focus-width) solid transparent;
+  }
 
-[data-slider='marks'] {
-  position: absolute;
-  inset-inline: 0;
-  top: 100%;
-  pointer-events: none;
-}
+  [data-slider='marks'] {
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    pointer-events: none;
+  }
 
-[data-slider='mark'] {
-  position: absolute;
-  top: var(--slider-mark-offset);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--surface-space-xs);
-  translate: -50% 0;
-}
+  [data-slider='mark'] {
+    position: absolute;
+    top: var(--slider-mark-offset);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--surface-space-xs);
+    translate: -50% 0;
+  }
 
-/* Physical offsets above are keyed to `dir`, so the centering flips with them. */
-[data-slider='mark'][style*='right'] {
-  translate: 50% 0;
-}
+  /* Physical offsets above are keyed to `dir`, so the centering flips with them. */
+  [data-slider='mark'][style*='right'] {
+    translate: 50% 0;
+  }
 
-[data-slider='mark-tick'] {
-  width: var(--field-border-width);
-  height: var(--slider-mark-tick-height);
-  background-color: var(--base-border);
-}
+  [data-slider='mark-tick'] {
+    width: var(--field-border-width);
+    height: var(--slider-mark-tick-height);
+    background-color: var(--base-border);
+  }
 
-[data-slider='mark-label'] {
-  color: var(--variant-fg-muted);
-  white-space: nowrap;
+  [data-slider='mark-label'] {
+    color: var(--variant-fg-muted);
+    white-space: nowrap;
+  }
 }

@@ -1,13 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '@workspace/ds/button';
-import { Checkbox } from '@workspace/ds/checkbox';
 import { Field, FieldChoiceCard, FieldContent, FieldDescription, FieldError, FieldGroup, FieldHeader, FieldLabel, FieldSeparator, FieldSet, FieldSetDescription, FieldSetHeader, FieldSetTitle, FieldTitle } from '@workspace/ds/field';
 import { Input } from '@workspace/ds/input';
 import { Label } from '@workspace/ds/label';
-import { RadioGroup, RadioGroupItem } from '@workspace/ds/radio-group';
+import { RadioGroup } from '@workspace/ds/radio-group';
 import { Stack } from '@workspace/ds/stack';
 import { expect, userEvent } from 'storybook/test';
 
+import { CheckboxControl, RadioControl } from '../support/choice';
 import { Framed } from '../support/matrix';
 
 
@@ -303,13 +303,13 @@ export const Controls: Story = {
     <FieldGroup gap="xl">
       <Framed caption="Checkbox beside a label">
         <Field orientation="horizontal">
-          <Checkbox id="field-control-terms" defaultChecked />
+          <CheckboxControl id="field-control-terms" defaultChecked />
           <FieldLabel htmlFor="field-control-terms">Accept terms and conditions</FieldLabel>
         </Field>
       </Framed>
       <Framed caption="Checkbox with a description">
         <Field orientation="horizontal">
-          <Checkbox id="field-control-sync" defaultChecked />
+          <CheckboxControl id="field-control-sync" defaultChecked />
           <FieldHeader>
             <FieldLabel htmlFor="field-control-sync">Sync folders</FieldLabel>
             <FieldDescription>Your folders are synced with cloud storage.</FieldDescription>
@@ -322,7 +322,7 @@ export const Controls: Story = {
             <FieldLabel htmlFor="field-control-mfa">Multi-factor authentication</FieldLabel>
             <FieldDescription>Use a one-time code sent to your email.</FieldDescription>
           </FieldHeader>
-          <Checkbox id="field-control-mfa" />
+          <CheckboxControl id="field-control-mfa" />
         </Field>
       </Framed>
     </FieldGroup>
@@ -343,7 +343,7 @@ export const ChoiceCards: Story = {
         <FieldSetTitle variant="label">Plan</FieldSetTitle>
         <FieldSetDescription>Select the plan for your team.</FieldSetDescription>
       </FieldSetHeader>
-      <RadioGroup defaultValue="plus">
+      <RadioGroup.Root defaultValue="plus">
         {PLANS.map((plan) => (
           <FieldChoiceCard key={plan.value} htmlFor={`field-plan-${plan.value}`}>
             <Field orientation="horizontal">
@@ -351,11 +351,11 @@ export const ChoiceCards: Story = {
                 <FieldTitle>{plan.title}</FieldTitle>
                 <FieldDescription>{plan.description}</FieldDescription>
               </FieldHeader>
-              <RadioGroupItem value={plan.value} id={`field-plan-${plan.value}`} />
+              <RadioControl value={plan.value} id={`field-plan-${plan.value}`} />
             </Field>
           </FieldChoiceCard>
         ))}
-      </RadioGroup>
+      </RadioGroup.Root>
     </FieldSet>
   ),
 };
@@ -366,7 +366,7 @@ export const LabelAlone: Story = {
   },
   render: () => (
     <Stack orientation="horizontal">
-      <Checkbox id="field-label-terms" />
+      <CheckboxControl id="field-label-terms" />
       <Label htmlFor="field-label-terms">Accept terms and conditions</Label>
     </Stack>
   ),
@@ -485,7 +485,7 @@ export const Composition: Story = {
             <FieldSetDescription>The billing address associated with your payment method.</FieldSetDescription>
           </FieldSetHeader>
           <Field orientation="horizontal">
-            <Checkbox id="field-form-same" defaultChecked />
+            <CheckboxControl id="field-form-same" defaultChecked />
             <FieldLabel htmlFor="field-form-same">Same as shipping address</FieldLabel>
           </Field>
         </FieldSet>

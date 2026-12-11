@@ -3,9 +3,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Checkbox } from '@workspace/ds/checkbox';
 import { Field, FieldChoiceCard, FieldDescription, FieldGroup, FieldHeader, FieldLabel, FieldSet, FieldSetDescription, FieldSetHeader, FieldSetTitle, FieldTitle } from '@workspace/ds/field';
+import { Icon } from '@workspace/ds/icon';
 import { Label } from '@workspace/ds/label';
 import { Table } from '@workspace/ds/table';
 import * as React from 'react';
+
+import { CheckboxControl } from '../support/choice';
 
 const USERS = [
   { id: '1', name: 'Sarah Chen', email: 'sarah.chen@example.com', role: 'Admin' },
@@ -23,7 +26,7 @@ const DESKTOP_ITEMS = [
 
 const meta = {
   title: 'Components/Checkbox',
-  component: Checkbox,
+  component: Checkbox.Root,
   tags: ['autodocs'],
   argTypes: {
     checked: { control: 'boolean' },
@@ -33,7 +36,7 @@ const meta = {
     required: { control: 'boolean' },
   },
   parameters: { storyWidth: 'md' },
-} satisfies Meta<typeof Checkbox>;
+} satisfies Meta<typeof Checkbox.Root>;
 
 export default meta;
 
@@ -43,23 +46,28 @@ export const Demo: Story = {
   render: () => (
     <FieldGroup>
       <Field orientation="horizontal">
-        <Checkbox id="checkbox-demo-1" name="checkbox-demo-1" />
+        <Checkbox.Root id="checkbox-demo-1" name="checkbox-demo-1">
+          <Checkbox.Indicator>
+            <Icon name="check" size="xs" />
+            <Icon name="minus" size="xs" />
+          </Checkbox.Indicator>
+        </Checkbox.Root>
         <Label htmlFor="checkbox-demo-1">Accept terms and conditions</Label>
       </Field>
       <Field orientation="horizontal">
-        <Checkbox id="checkbox-demo-2" name="checkbox-demo-2" defaultChecked />
+        <CheckboxControl id="checkbox-demo-2" name="checkbox-demo-2" defaultChecked />
         <FieldHeader>
           <FieldLabel htmlFor="checkbox-demo-2">Accept terms and conditions</FieldLabel>
           <FieldDescription>By clicking this checkbox, you agree to the terms.</FieldDescription>
         </FieldHeader>
       </Field>
       <Field orientation="horizontal" data-disabled>
-        <Checkbox id="checkbox-demo-3" name="checkbox-demo-3" disabled />
+        <CheckboxControl id="checkbox-demo-3" name="checkbox-demo-3" disabled />
         <FieldLabel htmlFor="checkbox-demo-3">Enable notifications</FieldLabel>
       </Field>
       <FieldChoiceCard htmlFor="checkbox-demo-4">
         <Field orientation="horizontal">
-          <Checkbox id="checkbox-demo-4" name="checkbox-demo-4" />
+          <CheckboxControl id="checkbox-demo-4" name="checkbox-demo-4" />
           <FieldHeader>
             <FieldTitle>Enable notifications</FieldTitle>
             <FieldDescription>You can enable or disable notifications at any time.</FieldDescription>
@@ -76,7 +84,7 @@ export const CheckedState: Story = {
 
     return (
       <Field orientation="horizontal">
-        <Checkbox id="checkbox-checked" checked={checked} onCheckedChange={setChecked} />
+        <CheckboxControl id="checkbox-checked" checked={checked} onCheckedChange={setChecked} />
         <FieldLabel htmlFor="checkbox-checked">{checked ? 'Checked' : 'Not checked'}</FieldLabel>
       </Field>
     );
@@ -86,7 +94,7 @@ export const CheckedState: Story = {
 export const InvalidState: Story = {
   render: () => (
     <Field orientation="horizontal" data-invalid>
-      <Checkbox id="checkbox-invalid" name="checkbox-invalid" aria-invalid />
+      <CheckboxControl id="checkbox-invalid" name="checkbox-invalid" aria-invalid />
       <FieldLabel htmlFor="checkbox-invalid">Accept terms and conditions</FieldLabel>
     </Field>
   ),
@@ -97,11 +105,11 @@ export const InvalidChecked: Story = {
   render: () => (
     <FieldGroup>
       <Field orientation="horizontal" data-invalid>
-        <Checkbox id="checkbox-invalid-checked" defaultChecked aria-invalid />
+        <CheckboxControl id="checkbox-invalid-checked" defaultChecked aria-invalid />
         <FieldLabel htmlFor="checkbox-invalid-checked">Accept terms and conditions</FieldLabel>
       </Field>
       <Field orientation="horizontal" data-invalid>
-        <Checkbox id="checkbox-invalid-indeterminate" indeterminate aria-invalid />
+        <CheckboxControl id="checkbox-invalid-indeterminate" indeterminate aria-invalid />
         <FieldLabel htmlFor="checkbox-invalid-indeterminate">Select all</FieldLabel>
       </Field>
     </FieldGroup>
@@ -111,7 +119,7 @@ export const InvalidChecked: Story = {
 export const Basic: Story = {
   render: () => (
     <Field orientation="horizontal">
-      <Checkbox id="checkbox-basic" name="checkbox-basic" />
+      <CheckboxControl id="checkbox-basic" name="checkbox-basic" />
       <FieldLabel htmlFor="checkbox-basic">Accept terms and conditions</FieldLabel>
     </Field>
   ),
@@ -120,7 +128,7 @@ export const Basic: Story = {
 export const Description: Story = {
   render: () => (
     <Field orientation="horizontal">
-      <Checkbox id="checkbox-desc" name="checkbox-desc" defaultChecked />
+      <CheckboxControl id="checkbox-desc" name="checkbox-desc" defaultChecked />
       <FieldHeader>
         <FieldLabel htmlFor="checkbox-desc">Accept terms and conditions</FieldLabel>
         <FieldDescription>By clicking this checkbox, you agree to the terms and conditions.</FieldDescription>
@@ -132,7 +140,7 @@ export const Description: Story = {
 export const Disabled: Story = {
   render: () => (
     <Field orientation="horizontal" data-disabled>
-      <Checkbox id="checkbox-disabled" name="checkbox-disabled" disabled />
+      <CheckboxControl id="checkbox-disabled" name="checkbox-disabled" disabled />
       <FieldLabel htmlFor="checkbox-disabled">Enable notifications</FieldLabel>
     </Field>
   ),
@@ -142,7 +150,7 @@ export const CheckedDisabled: Story = {
   parameters: { docs: { description: { story: 'A checked box that is disabled keeps its check mark visible in light and dark.' } } },
   render: () => (
     <Field orientation="horizontal" data-disabled>
-      <Checkbox id="checkbox-checked-disabled" defaultChecked disabled />
+      <CheckboxControl id="checkbox-checked-disabled" defaultChecked disabled />
       <FieldLabel htmlFor="checkbox-checked-disabled">Enable notifications</FieldLabel>
     </Field>
   ),
@@ -153,11 +161,11 @@ export const Indeterminate: Story = {
   render: () => (
     <FieldGroup>
       <Field orientation="horizontal">
-        <Checkbox id="checkbox-indeterminate" indeterminate />
+        <CheckboxControl id="checkbox-indeterminate" indeterminate />
         <FieldLabel htmlFor="checkbox-indeterminate">Select all</FieldLabel>
       </Field>
       <Field orientation="horizontal" data-disabled>
-        <Checkbox id="checkbox-indeterminate-disabled" indeterminate disabled />
+        <CheckboxControl id="checkbox-indeterminate-disabled" indeterminate disabled />
         <FieldLabel htmlFor="checkbox-indeterminate-disabled">Select all, disabled</FieldLabel>
       </Field>
     </FieldGroup>
@@ -174,7 +182,7 @@ export const Group: Story = {
       <FieldGroup>
         {DESKTOP_ITEMS.map((item) => (
           <Field key={item.id} orientation="horizontal">
-            <Checkbox id={`checkbox-group-${item.id}`} name={`checkbox-group-${item.id}`} defaultChecked={item.checked} />
+            <CheckboxControl id={`checkbox-group-${item.id}`} name={`checkbox-group-${item.id}`} defaultChecked={item.checked} />
             <FieldLabel htmlFor={`checkbox-group-${item.id}`}>{item.label}</FieldLabel>
           </Field>
         ))}
@@ -210,7 +218,7 @@ export const InTable: Story = {
         <Table.Header>
           <Table.Row>
             <Table.Head>
-              <Checkbox id="checkbox-select-all" aria-label="Select all" checked={isAllSelected} indeterminate={isSomeSelected} onCheckedChange={toggleAll} />
+              <CheckboxControl id="checkbox-select-all" aria-label="Select all" checked={isAllSelected} indeterminate={isSomeSelected} onCheckedChange={toggleAll} />
             </Table.Head>
             <Table.Head>Name</Table.Head>
             <Table.Head>Role</Table.Head>
@@ -220,7 +228,7 @@ export const InTable: Story = {
           {USERS.map((user) => (
             <Table.Row key={user.id} data-state={selected.has(user.id) ? 'selected' : undefined}>
               <Table.Cell>
-                <Checkbox
+                <CheckboxControl
                   id={`checkbox-row-${user.id}`}
                   aria-label={`Select ${user.name}`}
                   checked={selected.has(user.id)}
@@ -244,18 +252,18 @@ export const Rtl: Story = {
   render: () => (
     <FieldGroup dir="rtl">
       <Field orientation="horizontal">
-        <Checkbox id="checkbox-rtl-1" name="checkbox-rtl-1" />
+        <CheckboxControl id="checkbox-rtl-1" name="checkbox-rtl-1" />
         <Label htmlFor="checkbox-rtl-1">قبول الشروط والأحكام</Label>
       </Field>
       <Field orientation="horizontal">
-        <Checkbox id="checkbox-rtl-2" name="checkbox-rtl-2" defaultChecked />
+        <CheckboxControl id="checkbox-rtl-2" name="checkbox-rtl-2" defaultChecked />
         <FieldHeader>
           <FieldLabel htmlFor="checkbox-rtl-2">قبول الشروط والأحكام</FieldLabel>
           <FieldDescription>بالنقر على هذا المربع، فإنك توافق على الشروط.</FieldDescription>
         </FieldHeader>
       </Field>
       <Field orientation="horizontal" data-disabled>
-        <Checkbox id="checkbox-rtl-3" name="checkbox-rtl-3" disabled />
+        <CheckboxControl id="checkbox-rtl-3" name="checkbox-rtl-3" disabled />
         <FieldLabel htmlFor="checkbox-rtl-3">تفعيل الإشعارات</FieldLabel>
       </Field>
     </FieldGroup>

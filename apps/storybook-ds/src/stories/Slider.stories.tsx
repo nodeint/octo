@@ -12,9 +12,47 @@ import * as React from 'react';
 
 const INITIAL_TEMPERATURE = 0.3;
 
+type SliderMark = {
+  /** Where the tick sits, on the same scale as `min` and `max`. */
+  value: number;
+  /** Text under the tick. Omit it for a bare tick. */
+  label?: React.ReactNode;
+};
+
+type SliderDemoProps = Slider.Root.Props & {
+  /** Ticks under the track, each with an optional label. They are decorative and do not snap the thumb: use `step`. */
+  marks?: readonly SliderMark[];
+  /** Builds the `aria-valuetext` of the thumb from its value. */
+  getAriaValueText?: Slider.Thumb.Props['getAriaValueText'];
+};
+
+/** The usual assembly: control, track with its indicator, optional marks, and the thumb. */
+function SliderDemo({ marks, getAriaValueText, ...props }: SliderDemoProps): React.JSX.Element {
+  return (
+    <Slider.Root {...props}>
+      <Slider.Control>
+        <Slider.Track>
+          <Slider.Indicator />
+          {marks?.length ? (
+            <Slider.Marks>
+              {marks.map((mark) => (
+                <Slider.Mark key={mark.value} value={mark.value}>
+                  <Slider.MarkTick />
+                  {mark.label === undefined ? null : <Slider.MarkLabel>{mark.label}</Slider.MarkLabel>}
+                </Slider.Mark>
+              ))}
+            </Slider.Marks>
+          ) : null}
+          <Slider.Thumb getAriaValueText={getAriaValueText} />
+        </Slider.Track>
+      </Slider.Control>
+    </Slider.Root>
+  );
+}
+
 const meta = {
   title: 'Components/Slider',
-  component: Slider,
+  component: Slider.Root,
   tags: ['autodocs'],
   argTypes: {
     min: { control: 'number', description: 'The lowest value the thumb can take.' },
@@ -22,8 +60,6 @@ const meta = {
     step: { control: 'number', description: 'The increment between values.' },
     disabled: { control: 'boolean', description: 'Blocks interaction and dims the slider.' },
     dir: { control: 'inline-radio', options: ['ltr', 'rtl'], description: 'The reading direction, which places the thumb and reverses the arrow keys.' },
-    marks: { control: 'object', description: 'Ticks under the track, each with a `value` and an optional `label`.' },
-    getAriaValueText: { control: false, description: 'Builds the `aria-valuetext` of the thumb from its value.' },
     className: { table: { disable: true } },
     style: { table: { disable: true } },
     ref: { table: { disable: true } },
@@ -38,7 +74,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof Slider>;
+} satisfies Meta<typeof Slider.Root>;
 
 export default meta;
 
@@ -46,11 +82,13 @@ type Story = StoryObj<typeof meta>;
 
 export const Demo: Story = {
   args: { defaultValue: 33, max: 100, step: 1 },
+  render: (args) => <SliderDemo {...args} />,
   parameters: { docs: { description: { story: 'A slider from 0 to 100. Use the controls to change its range and state.' } } },
 };
 
 export const Focused: Story = {
   args: { defaultValue: 33, max: 100, step: 1 },
+  render: (args) => <SliderDemo {...args} />,
   parameters: {
     docs: { description: { story: 'Focus lands on the range input inside the thumb; the thumb still shows the focus ring.' } },
   },
@@ -62,6 +100,7 @@ export const Focused: Story = {
 
 export const Disabled: Story = {
   args: { defaultValue: 50, max: 100, step: 1, disabled: true },
+  render: (args) => <SliderDemo {...args} />,
   parameters: { docs: { description: { story: 'A disabled slider ignores input and is dimmed.' } } },
 };
 
@@ -70,14 +109,19 @@ export const Marks: Story = {
     defaultValue: 50,
     max: 100,
     step: 10,
-    marks: [
+  },
+  render: (args) => (
+    <SliderDemo
+      {...args}
+      marks={[
       { value: 0, label: '0' },
       { value: 25, label: '25' },
       { value: 50, label: '50' },
       { value: 75, label: '75' },
       { value: 100, label: '100' },
-    ],
-  },
+    ]}
+    />
+  ),
   parameters: { docs: { description: { story: 'Ticks with labels sit under the track at their values; a mark without a label is a bare tick.' } } },
 };
 
@@ -92,7 +136,7 @@ export const Controlled: Story = {
           <Label htmlFor="slider-demo-temperature">Temperature</Label>
           <Text variant="description">{value}</Text>
         </Flex.Root>
-        <Slider
+        <SliderDemo
           id="slider-demo-temperature"
           value={value}
           onValueChange={(next) => {
@@ -113,7 +157,7 @@ export const Rtl: Story = {
     max: 100,
     step: 1,
     dir: 'rtl',
-    marks: [{ value: 0, label: '0' }, { value: 50 }, { value: 100, label: '100' }],
   },
+  render: (args) => <SliderDemo {...args} marks={[{ value: 0, label: '0' }, { value: 50 }, { value: 100, label: '100' }]} />,
   parameters: { docs: { description: { story: 'With `dir="rtl"` the thumb starts at the right and the arrow keys reverse.' } } },
 };

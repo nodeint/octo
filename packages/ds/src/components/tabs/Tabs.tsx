@@ -5,7 +5,8 @@ import { createContext, use } from 'react';
 
 import { cn } from '../../lib/utils';
 import { Action } from '../action';
-import { Scrollable, ScrollableArrow, ScrollableViewport } from '../scrollable/Scrollable';
+import { Icon } from '../icon';
+import { Scrollable } from '../scrollable';
 
 type TabsListVariant = 'default' | 'line' | 'filled'
 type TabsLineSide = 'start' | 'end'
@@ -61,7 +62,7 @@ function TabsList({
   /** Stretch the list to its container and share the width evenly between triggers. Default `false`. */
   fullWidth?: boolean
   /**
-   * Keep triggers on one line and scroll the list when they overflow, in a `Scrollable` frame that fades each
+   * Keep triggers on one line and scroll the list when they overflow, in a `Scrollable.Root` frame that fades each
    * hidden end and puts an arrow over it. A vertical list scrolls only inside a parent with a definite height.
    * Default `false`.
    */
@@ -95,7 +96,7 @@ function TabsList({
   }
 
   return (
-    <Scrollable
+    <Scrollable.Root
       orientation={orientation}
       revealAttribute="aria-selected"
       data-tabs="list-frame"
@@ -105,10 +106,14 @@ function TabsList({
       data-group-size={size}
       data-group="root"
     >
-      <ScrollableArrow edge="start" />
-      <ScrollableViewport ref={ref} render={renderList} />
-      <ScrollableArrow edge="end" />
-    </Scrollable>
+      <Scrollable.Arrow edge="start">
+        <Icon name={orientation === 'vertical' ? 'chevron-up' : 'chevron-left'} size="sm" />
+      </Scrollable.Arrow>
+      <Scrollable.Viewport ref={ref} render={renderList} />
+      <Scrollable.Arrow edge="end">
+        <Icon name={orientation === 'vertical' ? 'chevron-down' : 'chevron-right'} size="sm" />
+      </Scrollable.Arrow>
+    </Scrollable.Root>
   );
 }
 

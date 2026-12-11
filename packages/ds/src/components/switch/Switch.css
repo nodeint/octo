@@ -1,76 +1,78 @@
-[data-switch='root'] {
-  --choice-control-border: transparent;
-  --choice-control-surface: var(--base-border);
-  --switch-thumb-direction: 1;
+@layer components {
+  [data-switch='root'] {
+    --choice-control-border: transparent;
+    --choice-control-surface: var(--base-border);
+    --switch-thumb-direction: 1;
 
-  display: inline-flex;
-  align-items: center;
+    display: inline-flex;
+    align-items: center;
 
-  /* The thumb sits --switch-thumb-inset from the outer edge on every side: the border already takes part of it. */
-  padding-inline: calc(var(--switch-thumb-inset) - var(--field-border-width));
-  border-radius: var(--switch-radius);
-}
+    /* The thumb sits --switch-thumb-inset from the outer edge on every side: the border already takes part of it. */
+    padding-inline: calc(var(--switch-thumb-inset) - var(--field-border-width));
+    border-radius: var(--switch-radius);
+  }
 
-[data-switch='root']:dir(rtl) {
-  --switch-thumb-direction: -1;
-}
+  [data-switch='root']:dir(rtl) {
+    --switch-thumb-direction: -1;
+  }
 
-/* Track and thumb come from the switch part tokens, not the control height. */
-[data-switch='root'][data-size='md'] {
-  height: var(--switch-track-height-md);
-  width: var(--switch-track-width-md);
-  --switch-thumb-travel: calc(
-    var(--switch-track-width-md) - var(--switch-thumb-size-md) - 2 * var(--switch-thumb-inset)
-  );
-}
+  /* Track and thumb come from the switch part tokens, not the control height. */
+  [data-switch='root'][data-size='md'] {
+    height: var(--switch-track-height-md);
+    width: var(--switch-track-width-md);
+    --switch-thumb-travel: calc(
+      var(--switch-track-width-md) - var(--switch-thumb-size-md) - 2 * var(--switch-thumb-inset)
+    );
+  }
 
-[data-switch='root'][data-size='sm'] {
-  height: var(--switch-track-height-sm);
-  width: var(--switch-track-width-sm);
-  --switch-thumb-travel: calc(
-    var(--switch-track-width-sm) - var(--switch-thumb-size-sm) - 2 * var(--switch-thumb-inset)
-  );
-}
+  [data-switch='root'][data-size='sm'] {
+    height: var(--switch-track-height-sm);
+    width: var(--switch-track-width-sm);
+    --switch-thumb-travel: calc(
+      var(--switch-track-width-sm) - var(--switch-thumb-size-sm) - 2 * var(--switch-thumb-inset)
+    );
+  }
 
-[data-switch='thumb'] {
-  pointer-events: none;
-  display: block;
-  border-radius: var(--switch-thumb-radius);
-  background-color: var(--base-bg);
-  box-shadow: var(--switch-thumb-shadow);
-  transition-property: transform, translate;
-  transition-duration: var(--default-transition-duration);
-  transition-timing-function: var(--default-transition-timing-function);
-}
+  [data-switch='thumb'] {
+    pointer-events: none;
+    display: block;
+    border-radius: var(--switch-thumb-radius);
+    background-color: var(--base-bg);
+    box-shadow: var(--switch-thumb-shadow);
+    transition-property: transform, translate;
+    transition-duration: var(--default-transition-duration);
+    transition-timing-function: var(--default-transition-timing-function);
+  }
 
-[data-switch='thumb'][data-checked] {
-  background-color: var(--switch-thumb-checked-background);
-}
+  [data-switch='thumb'][data-checked] {
+    background-color: var(--switch-thumb-checked-background);
+  }
 
-[data-switch='thumb'][data-unchecked] {
-  background-color: var(--switch-thumb-unchecked-background);
-}
+  [data-switch='thumb'][data-unchecked] {
+    background-color: var(--switch-thumb-unchecked-background);
+  }
 
-[data-switch='root'][data-size='md'] > [data-switch='thumb'] {
-  width: var(--switch-thumb-size-md);
-  height: var(--switch-thumb-size-md);
-}
+  [data-switch='root'][data-size='md'] > [data-switch='thumb'] {
+    width: var(--switch-thumb-size-md);
+    height: var(--switch-thumb-size-md);
+  }
 
-[data-switch='root'][data-size='sm'] > [data-switch='thumb'] {
-  width: var(--switch-thumb-size-sm);
-  height: var(--switch-thumb-size-sm);
-}
+  [data-switch='root'][data-size='sm'] > [data-switch='thumb'] {
+    width: var(--switch-thumb-size-sm);
+    height: var(--switch-thumb-size-sm);
+  }
 
-/* A disabled thumb takes the muted mark color the recipe sets, so it stays visible on the muted track. */
-[data-switch='root'][data-disabled] > [data-switch='thumb'] {
-  background-color: currentColor;
-}
+  /* A disabled thumb takes the muted mark color the recipe sets, so it stays visible on the muted track. */
+  [data-switch='root'][data-disabled] > [data-switch='thumb'] {
+    background-color: currentColor;
+  }
 
-/* translate is physical: the thumb starts at the inline start, so it travels toward the inline end (negative X in RTL). */
-[data-switch='root'] > [data-switch='thumb'][data-checked] {
-  translate: calc(var(--switch-thumb-travel) * var(--switch-thumb-direction)) 0;
-}
+  /* translate is physical: the thumb starts at the inline start, so it travels toward the inline end (negative X in RTL). */
+  [data-switch='root'] > [data-switch='thumb'][data-checked] {
+    translate: calc(var(--switch-thumb-travel) * var(--switch-thumb-direction)) 0;
+  }
 
-[data-switch='root'] > [data-switch='thumb'][data-unchecked] {
-  translate: 0 0;
+  [data-switch='root'] > [data-switch='thumb'][data-unchecked] {
+    translate: 0 0;
+  }
 }

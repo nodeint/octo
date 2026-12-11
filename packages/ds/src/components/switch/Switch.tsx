@@ -1,17 +1,13 @@
 import { Switch as SwitchPrimitive } from '@base-ui/react/switch';
 
+type Size = 'md' | 'sm';
 
-type SwitchSize = 'md' | 'sm'
-
-type SwitchProps = SwitchPrimitive.Root.Props & {
-  size?: SwitchSize
-}
-
-function Switch({
+function Root({
   className,
+  render,
   size = 'md',
   ...props
-}: SwitchProps): React.JSX.Element {
+}: Root.Props): React.JSX.Element {
   return (
     <SwitchPrimitive.Root
       {...props}
@@ -19,13 +15,33 @@ function Switch({
       data-size={size}
       data-choice-control="root"
       className={className}
-    >
-      <SwitchPrimitive.Thumb
-        data-switch="thumb"
-      />
-    </SwitchPrimitive.Root>
+      render={render ?? <span />}
+    />
   );
 }
 
-export { Switch };
-export type { SwitchProps, SwitchSize };
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Switch.Root.Props`
+namespace Root {
+  export type Props = SwitchPrimitive.Root.Props & {
+    size?: Size;
+  };
+}
+
+function Thumb({ className, render, ...props }: Thumb.Props): React.JSX.Element {
+  return (
+    <SwitchPrimitive.Thumb
+      data-switch="thumb"
+      className={className}
+      render={render ?? <span />}
+      {...props}
+    />
+  );
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Switch.Thumb.Props`
+namespace Thumb {
+  export type Props = SwitchPrimitive.Thumb.Props;
+}
+
+export type { Size };
+export { Root, Thumb };

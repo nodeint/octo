@@ -9,7 +9,7 @@ import { cn } from '../../lib/utils';
 import { Action } from '../action';
 import { Button } from '../button';
 import { Icon } from '../icon';
-import { Input } from '../input/Input';
+import { Input } from '../input';
 import { InputGroup, InputGroupAddon, InputGroupButton, type InputGroupVariant } from '../input-group/InputGroup';
 import { List, ListGroup, ListGroupHeader, ListGroupLabel, ListItem, ListItemAddon, ListItemContent, ListPopupContent, type ListPopupContentProps } from '../list/List';
 import { Separator } from '../separator';

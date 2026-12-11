@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Box } from '@workspace/ds/box';
 import { Button } from '@workspace/ds/button';
-import { Scrollable, ScrollableArrow, ScrollableViewport } from '@workspace/ds/scrollable';
+import { Icon } from '@workspace/ds/icon';
+import { Scrollable } from '@workspace/ds/scrollable';
 import { Stack } from '@workspace/ds/stack';
 import * as React from 'react';
 import { expect, userEvent, waitFor } from 'storybook/test';
@@ -58,13 +59,30 @@ function Item({ current, children }: { current?: boolean, children: React.ReactN
   );
 }
 
+const ARROW_ICONS = {
+  horizontal: { start: 'chevron-left', end: 'chevron-right' },
+  vertical: { start: 'chevron-up', end: 'chevron-down' },
+} as const;
+
+/** An arrow with its glyph: the chevron that points toward the end it sits at. */
+function ArrowGlyph({ edge, orientation }: {
+  edge: Scrollable.Arrow.Props['edge'];
+  orientation: 'horizontal' | 'vertical';
+}): React.JSX.Element {
+  return (
+    <Scrollable.Arrow edge={edge}>
+      <Icon name={ARROW_ICONS[orientation][edge]} size="sm" />
+    </Scrollable.Arrow>
+  );
+}
+
 /** One frame with a row or column of items. `position` scrolls it once it has mounted; `none` has nothing to scroll. */
 function Frame({
   orientation = 'horizontal',
   position = 'start',
   items = labels(ITEM_COUNT),
   ...props
-}: Omit<React.ComponentProps<typeof Scrollable>, 'children'> & {
+}: Omit<Scrollable.Root.Props, 'children'> & {
   position?: Position;
   items?: string[];
 }): React.JSX.Element {
@@ -79,19 +97,19 @@ function Frame({
   }, [isVertical, position]);
 
   return (
-    <Scrollable
+    <Scrollable.Root
       orientation={orientation}
       style={isVertical ? { height: FRAME_HEIGHT } : { width: FRAME_WIDTH }}
       {...props}
     >
-      <ScrollableArrow edge="start" />
-      <ScrollableViewport ref={place}>
+      <ArrowGlyph edge="start" orientation={orientation} />
+      <Scrollable.Viewport ref={place}>
         <Stack orientation={isVertical ? 'vertical' : 'horizontal'} gap="sm" p="sm">
           {items.map((item) => <Item key={item}>{item}</Item>)}
         </Stack>
-      </ScrollableViewport>
-      <ScrollableArrow edge="end" />
-    </Scrollable>
+      </Scrollable.Viewport>
+      <ArrowGlyph edge="end" orientation={orientation} />
+    </Scrollable.Root>
   );
 }
 
@@ -103,22 +121,22 @@ function RevealStrip(): React.JSX.Element {
   return (
     <Stack gap="lg" align="start">
       <Button variant="secondary" size="sm" onClick={() => setCurrent(REVEAL_TARGET)}>{`Select Item ${REVEAL_TARGET}`}</Button>
-      <Scrollable revealAttribute="aria-current" style={{ width: FRAME_WIDTH }}>
-        <ScrollableArrow edge="start" />
-        <ScrollableViewport>
+      <Scrollable.Root revealAttribute="aria-current" style={{ width: FRAME_WIDTH }}>
+        <ArrowGlyph edge="start" orientation="horizontal" />
+        <Scrollable.Viewport>
           <Stack orientation="horizontal" gap="sm" p="sm">
             {items.map((item, index) => <Item key={item} current={index + 1 === current}>{item}</Item>)}
           </Stack>
-        </ScrollableViewport>
-        <ScrollableArrow edge="end" />
-      </Scrollable>
+        </Scrollable.Viewport>
+        <ArrowGlyph edge="end" orientation="horizontal" />
+      </Scrollable.Root>
     </Stack>
   );
 }
 
 const meta = {
   title: 'Components/Scrollable',
-  component: Scrollable,
+  component: Scrollable.Root,
   tags: ['autodocs'],
   args: {
     // A placeholder the stories replace; the real content depends on the axis.
@@ -147,7 +165,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof Scrollable>;
+} satisfies Meta<typeof Scrollable.Root>;
 
 export default meta;
 
