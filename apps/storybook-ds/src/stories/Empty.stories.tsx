@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from '@workspace/ds/avatar';
+import { Avatar } from '@workspace/ds/avatar';
 import { Button } from '@workspace/ds/button';
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@workspace/ds/empty';
 import { Icon } from '@workspace/ds/icon';
@@ -126,10 +126,10 @@ export const AvatarMedia: Story = {
   render: () => (
     <Empty>
       <EmptyMedia>
-        <Avatar size="lg">
-          <AvatarImage src={portrait('L', '#6366f1')} alt="" />
-          <AvatarFallback>LR</AvatarFallback>
-        </Avatar>
+        <Avatar.Root size="lg">
+          <Avatar.Image src={portrait('L', '#6366f1')} alt="" />
+          <Avatar.Fallback>LR</Avatar.Fallback>
+        </Avatar.Root>
       </EmptyMedia>
       <EmptyHeader>
         <EmptyTitle>User Offline</EmptyTitle>
@@ -145,23 +145,23 @@ export const AvatarMedia: Story = {
 };
 
 export const AvatarGroupMedia: Story = {
-  parameters: { docs: { description: { story: 'An `AvatarGroup` as the media, with an invite action.' } } },
+  parameters: { docs: { description: { story: 'An `Avatar.Group` as the media, with an invite action.' } } },
   render: () => (
     <Empty>
-      <AvatarGroup>
-        <Avatar size="lg">
-          <AvatarImage src={portrait('S', '#6366f1')} alt="" />
-          <AvatarFallback>CN</AvatarFallback>
-        </Avatar>
-        <Avatar size="lg">
-          <AvatarImage src={portrait('M', '#f97316')} alt="" />
-          <AvatarFallback>LR</AvatarFallback>
-        </Avatar>
-        <Avatar size="lg">
-          <AvatarImage src={portrait('E', '#10b981')} alt="" />
-          <AvatarFallback>ER</AvatarFallback>
-        </Avatar>
-      </AvatarGroup>
+      <Avatar.Group>
+        <Avatar.Root size="lg">
+          <Avatar.Image src={portrait('S', '#6366f1')} alt="" />
+          <Avatar.Fallback>CN</Avatar.Fallback>
+        </Avatar.Root>
+        <Avatar.Root size="lg">
+          <Avatar.Image src={portrait('M', '#f97316')} alt="" />
+          <Avatar.Fallback>LR</Avatar.Fallback>
+        </Avatar.Root>
+        <Avatar.Root size="lg">
+          <Avatar.Image src={portrait('E', '#10b981')} alt="" />
+          <Avatar.Fallback>ER</Avatar.Fallback>
+        </Avatar.Root>
+      </Avatar.Group>
       <EmptyHeader>
         <EmptyTitle>No Team Members</EmptyTitle>
         <EmptyDescription>Invite your team to collaborate on this project.</EmptyDescription>
@@ -193,7 +193,7 @@ export const InInputGroup: Story = {
           </InputGroupAddon>
           <Input aria-label="Search pages" placeholder="Try searching for pages..." />
           <InputGroupAddon align="inline-end">
-            <Kbd>/</Kbd>
+            <Kbd.Root>/</Kbd.Root>
           </InputGroupAddon>
         </InputGroup>
         <EmptyDescription>

@@ -1,14 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Card, CardContent, CardHeader, CardHeaderContent } from '@workspace/ds/card';
-import type { SkeletonShape, SkeletonSize } from '@workspace/ds/skeleton';
-import { Skeleton, SkeletonText } from '@workspace/ds/skeleton';
+import { Skeleton } from '@workspace/ds/skeleton';
 import { Stack } from '@workspace/ds/stack';
 
 import { Captioned } from '../support/matrix';
 
-const SIZES = ['xs', 'sm', 'md', 'lg'] as const satisfies readonly SkeletonSize[];
+const SIZES = ['xs', 'sm', 'md', 'lg'] as const satisfies readonly Skeleton.Size[];
 
-const SHAPES = ['rect', 'text', 'circle'] as const satisfies readonly SkeletonShape[];
+const SHAPES = ['rect', 'text', 'circle'] as const satisfies readonly Skeleton.Shape[];
 
 const meta = {
   title: 'Components/Skeleton',
@@ -102,13 +101,30 @@ export const Avatar: Story = {
   ),
 };
 
+const LAST_LINE_WIDTH = '75%';
+
+/** A paragraph of `text` skeleton lines; the last is shorter unless there is only one. */
+function Paragraph({ lines = 3 }: { lines?: number }): React.JSX.Element {
+  return (
+    <Stack gap="sm" style={{ width: '16rem' }}>
+      {Array.from({ length: lines }, (_, index) => (
+        <Skeleton
+          key={index}
+          shape="text"
+          style={index === lines - 1 && lines > 1 ? { width: LAST_LINE_WIDTH } : undefined}
+        />
+      ))}
+    </Stack>
+  );
+}
+
 export const Text: Story = {
-  parameters: { docs: { description: { story: '`SkeletonText` stacks `text` lines with a shorter last line; `lines` sets how many.' } } },
+  parameters: { docs: { description: { story: 'A paragraph is a `Stack` of `text` skeletons; make the last one shorter.' } } },
   render: () => (
     <Stack gap="2xl">
-      <Captioned caption="lines 1"><SkeletonText lines={1} style={{ width: '16rem' }} /></Captioned>
-      <Captioned caption="lines 3 (default)"><SkeletonText style={{ width: '16rem' }} /></Captioned>
-      <Captioned caption="lines 5"><SkeletonText lines={5} style={{ width: '16rem' }} /></Captioned>
+      <Captioned caption="lines 1"><Paragraph lines={1} /></Captioned>
+      <Captioned caption="lines 3 (default)"><Paragraph /></Captioned>
+      <Captioned caption="lines 5"><Paragraph lines={5} /></Captioned>
     </Stack>
   ),
 };

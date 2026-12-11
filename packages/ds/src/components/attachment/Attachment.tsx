@@ -15,7 +15,7 @@ import {
   ItemTrigger,
 } from '../item/Item';
 import { Media } from '../media';
-import { Spinner } from '../spinner/Spinner';
+import { Spinner } from '../spinner';
 import { Stack } from '../stack';
 import { Text } from '../text';
 import { TextButton } from '../text-button';

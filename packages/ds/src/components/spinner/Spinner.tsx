@@ -72,7 +72,7 @@ function Shape({ variant }: { variant: SpinnerVariant }): React.JSX.Element {
  * "Loading...", or where many spinners would announce at once.
  * `role` is fixed. Use `Skeleton` instead when the shape of the content that loads is known.
  */
-function Spinner({ className, variant = 'ring', size = 'md', ...props }: SpinnerProps): React.JSX.Element {
+function Spinner({ className, variant = 'ring', size = 'md', ...props }: Spinner.Props): React.JSX.Element {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -89,5 +89,11 @@ function Spinner({ className, variant = 'ring', size = 'md', ...props }: Spinner
   );
 }
 
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Spinner.Props` and the value types
+namespace Spinner {
+  export type Props = SpinnerProps;
+  export type Size = SpinnerSize;
+  export type Variant = SpinnerVariant;
+}
+
 export { Spinner };
-export type { SpinnerProps, SpinnerSize, SpinnerVariant };

@@ -1,28 +1,30 @@
 /* A key cap: a small inline label at the xs step of the control ladder. Inside a group, the group's --group-item-* win. */
-[data-kbd='root'] {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--group-item-gap, var(--control-gap-xs));
-  width: fit-content;
-  height: var(--group-item-height, var(--control-height-xs));
-  padding-inline: var(--group-item-px, var(--action-inset-xs));
-  border-radius: var(--group-item-radius, var(--action-radius-xs));
-  background-color: var(--base-bg-secondary);
-  color: var(--variant-fg-muted);
-  font-family: var(--font-mono);
-  font-size: var(--role-body-sm-size);
-  line-height: var(--role-body-sm-leading);
-  letter-spacing: var(--role-body-sm-tracking);
-  font-weight: var(--role-body-sm-weight);
-  white-space: nowrap;
-  pointer-events: none;
-  user-select: none;
-  --icon-size: var(--group-item-icon, var(--icon-xs));
-}
+@layer components {
+  [data-kbd='root'] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--group-item-gap, var(--control-gap-xs));
+    width: fit-content;
+    height: var(--group-item-height, var(--control-height-xs));
+    padding-inline: var(--group-item-px, var(--action-inset-xs));
+    border-radius: var(--group-item-radius, var(--action-radius-xs));
+    background-color: var(--base-bg-secondary);
+    color: var(--variant-fg-muted);
+    font-family: var(--font-mono);
+    font-size: var(--role-body-sm-size);
+    line-height: var(--role-body-sm-leading);
+    letter-spacing: var(--role-body-sm-tracking);
+    font-weight: var(--role-body-sm-weight);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    --icon-size: var(--group-item-icon, var(--icon-xs));
+  }
 
-[data-kbd='group'] {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--control-gap-xs);
+  [data-kbd='group'] {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--control-gap-xs);
+  }
 }

@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Checkbox } from '@workspace/ds/checkbox';
 import { Field, FieldChoiceCard, FieldDescription, FieldGroup, FieldHeader, FieldLabel, FieldSet, FieldSetDescription, FieldSetHeader, FieldSetTitle, FieldTitle } from '@workspace/ds/field';
 import { Label } from '@workspace/ds/label';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@workspace/ds/table';
+import { Table } from '@workspace/ds/table';
 import * as React from 'react';
 
 const USERS = [
@@ -205,20 +205,21 @@ export const InTable: Story = {
     }
 
     return (
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead>
+      <Table.Container>
+<Table.Root>
+        <Table.Header>
+          <Table.Row>
+            <Table.Head>
               <Checkbox id="checkbox-select-all" aria-label="Select all" checked={isAllSelected} indeterminate={isSomeSelected} onCheckedChange={toggleAll} />
-            </TableHead>
-            <TableHead>Name</TableHead>
-            <TableHead>Role</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
+            </Table.Head>
+            <Table.Head>Name</Table.Head>
+            <Table.Head>Role</Table.Head>
+          </Table.Row>
+        </Table.Header>
+        <Table.Body>
           {USERS.map((user) => (
-            <TableRow key={user.id} data-state={selected.has(user.id) ? 'selected' : undefined}>
-              <TableCell>
+            <Table.Row key={user.id} data-state={selected.has(user.id) ? 'selected' : undefined}>
+              <Table.Cell>
                 <Checkbox
                   id={`checkbox-row-${user.id}`}
                   aria-label={`Select ${user.name}`}
@@ -227,13 +228,14 @@ export const InTable: Story = {
                     toggleRow(user.id, isChecked);
                   }}
                 />
-              </TableCell>
-              <TableCell>{user.name}</TableCell>
-              <TableCell>{user.role}</TableCell>
-            </TableRow>
+              </Table.Cell>
+              <Table.Cell>{user.name}</Table.Cell>
+              <Table.Cell>{user.role}</Table.Cell>
+            </Table.Row>
           ))}
-        </TableBody>
-      </Table>
+        </Table.Body>
+      </Table.Root>
+</Table.Container>
     );
   },
 };

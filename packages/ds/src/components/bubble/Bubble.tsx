@@ -1,70 +1,79 @@
+import { mergeProps } from '@base-ui/react/merge-props';
+import { useRender } from '@base-ui/react/use-render';
 import { createContext, use } from 'react';
 
-import type { OmitFromUnion, SurfaceEmphasis, SurfacePaint, SurfaceTone } from '../../lib/paint';
-import { resolveSurfacePaint } from '../../lib/paint';
-import { Stack } from '../stack';
+import type { SurfaceEmphasis, SurfacePaint, SurfaceTone } from '../../lib/paint';
+import { paintName, resolveSurfacePaint } from '../../lib/paint';
 
-type BubbleAlign = 'start' | 'end'
+type Align = 'start' | 'end';
 
-/** The paint of the bubble: a surface `variant`, or a `tone` with an `emphasis`. Default `variant="primary"`. */
-type BubbleProps = React.ComponentProps<'div'> & SurfacePaint & {
-  /** Which inline edge of the row the bubble sits on. */
-  align?: BubbleAlign
-}
+type Paint = { tone: SurfaceTone, emphasis: SurfaceEmphasis, bordered: boolean };
 
-/** The paint is set on `Bubble` and painted by its `BubbleContent`. */
-type BubbleContentProps = OmitFromUnion<Stack.Props, 'variant' | 'tone' | 'emphasis' | 'gap'>
+const PaintContext = createContext<Paint>(resolveSurfacePaint({}, 'primary'));
 
-type BubblePaint = { tone: SurfaceTone, emphasis: SurfaceEmphasis, bordered: boolean }
-
-const BubblePaintContext = createContext<BubblePaint>(resolveSurfacePaint({}, 'primary'));
-
-function Bubble({
+/** A transparent column for a `Bubble.Content` and what sits below it. It lays out as a column. */
+function Root({
   className,
   variant,
   tone,
   emphasis,
   align = 'start',
+  render,
   ...props
-}: BubbleProps): React.JSX.Element {
+}: Root.Props): React.JSX.Element {
   const paint = resolveSurfacePaint({ variant, tone, emphasis }, 'primary');
+  const element = useRender({
+    defaultTagName: 'div',
+    props: mergeProps<'div'>({ 'data-bubble': 'root', className } as React.ComponentProps<'div'>, props),
+    render,
+    state: { align },
+  });
 
-  return (
-    <BubblePaintContext value={paint}>
-      <Stack
-        data-bubble="root"
-        data-align={align}
-        gap="xs"
-        className={className}
-        {...props}
-      />
-    </BubblePaintContext>
-  );
+  return <PaintContext value={paint}>{element}</PaintContext>;
 }
 
-function BubbleContent({ className, ...props }: BubbleContentProps): React.JSX.Element {
-  const paint = use(BubblePaintContext);
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Bubble.Root.Props`
+namespace Root {
+  /** The paint of the bubble: a surface `variant`, or a `tone` with an `emphasis`. Default `variant="primary"`. */
+  export type Props = useRender.ComponentProps<'div'> & SurfacePaint & {
+    /** Which inline edge of the row the bubble sits on. */
+    align?: Align;
+  };
+}
 
-  return (
-    <Stack
-      data-bubble="content"
-      gap="xs"
-      px="lg"
-      py="md"
-      radius="md"
-      className={className}
-      tone={paint.tone}
-      emphasis={paint.emphasis}
-      bordered={paint.bordered}
-      {...props}
-    />
-  );
+/**
+ * The painted box. The paint comes from `Bubble.Root` and shows as `data-paint` and `data-bordered`; Bubble.css
+ * lays it out, so a `render` replacement keeps all of it.
+ */
+function Content({ className, render, ...props }: Content.Props): React.JSX.Element {
+  const paint = use(PaintContext);
+
+  return useRender({
+    defaultTagName: 'div',
+    props: mergeProps<'div'>({ 'data-bubble': 'content', className } as React.ComponentProps<'div'>, props),
+    render,
+    state: { paint: paintName(paint), bordered: paint.bordered ? 'true' : undefined },
+  });
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Bubble.Content.Props`
+namespace Content {
+  export type Props = useRender.ComponentProps<'div'>;
 }
 
 /** Consecutive bubbles from one sender. Set `align` on each bubble, not on the group. */
-function BubbleGroup({ className, ...props }: React.ComponentProps<'div'>): React.JSX.Element {
-  return <Stack gap="xs" data-bubble="group" className={className} {...props} />;
+function Group({ className, render, ...props }: Group.Props): React.JSX.Element {
+  return useRender({
+    defaultTagName: 'div',
+    props: mergeProps<'div'>({ 'data-bubble': 'group', className } as React.ComponentProps<'div'>, props),
+    render,
+  });
 }
 
-export { Bubble, BubbleContent, BubbleGroup };
-export type { BubbleAlign, BubbleContentProps, BubbleProps };
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Bubble.Group.Props`
+namespace Group {
+  export type Props = useRender.ComponentProps<'div'>;
+}
+
+export type { Align };
+export { Content, Group, Root };

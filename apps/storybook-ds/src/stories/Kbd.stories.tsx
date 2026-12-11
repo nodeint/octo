@@ -3,13 +3,13 @@ import { Button } from '@workspace/ds/button';
 import { Icon } from '@workspace/ds/icon';
 import { Input } from '@workspace/ds/input';
 import { InputGroup, InputGroupAddon } from '@workspace/ds/input-group';
-import { Kbd, KbdGroup } from '@workspace/ds/kbd';
+import { Kbd } from '@workspace/ds/kbd';
 import { Stack } from '@workspace/ds/stack';
 import { Tooltip, TooltipContent, TooltipPopup, TooltipTrigger } from '@workspace/ds/tooltip';
 
 const meta = {
   title: 'Components/Kbd',
-  component: Kbd,
+  component: Kbd.Root,
   tags: ['autodocs'],
   argTypes: {
     children: { control: 'text', description: 'The key label.' },
@@ -19,12 +19,12 @@ const meta = {
     docs: {
       description: {
         component:
-          'A key cap that names a key or a shortcut. Use `KbdGroup` to line several keys up. '
+          'A key cap that names a key or a shortcut. Use `Kbd.Group` to line several keys up. '
           + 'Place it in a `Button`, an `InputGroupAddon` or a `TooltipContent` to show the shortcut of that control.',
       },
     },
   },
-} satisfies Meta<typeof Kbd>;
+} satisfies Meta<typeof Kbd.Root>;
 
 export default meta;
 
@@ -36,20 +36,20 @@ export const Demo: Story = {
 };
 
 export const Group: Story = {
-  parameters: { docs: { description: { story: '`KbdGroup` lines several keys up in one row, with plain text between them.' } } },
+  parameters: { docs: { description: { story: '`Kbd.Group` lines several keys up in one row, with plain text between them.' } } },
   render: () => (
     <Stack gap="lg" align="center">
-      <KbdGroup>
-        <Kbd>⌘</Kbd>
-        <Kbd>⇧</Kbd>
-        <Kbd>⌥</Kbd>
-        <Kbd>⌃</Kbd>
-      </KbdGroup>
-      <KbdGroup>
-        <Kbd>Ctrl</Kbd>
+      <Kbd.Group>
+        <Kbd.Root>⌘</Kbd.Root>
+        <Kbd.Root>⇧</Kbd.Root>
+        <Kbd.Root>⌥</Kbd.Root>
+        <Kbd.Root>⌃</Kbd.Root>
+      </Kbd.Group>
+      <Kbd.Group>
+        <Kbd.Root>Ctrl</Kbd.Root>
         <span>+</span>
-        <Kbd>B</Kbd>
-      </KbdGroup>
+        <Kbd.Root>B</Kbd.Root>
+      </Kbd.Group>
     </Stack>
   ),
 };
@@ -58,7 +58,7 @@ export const InButton: Story = {
   parameters: { docs: { description: { story: 'A key cap inside a `Button` shows the shortcut that runs it.' } } },
   render: () => (
     <Button variant="outline">
-      Accept <Kbd>⏎</Kbd>
+      Accept <Kbd.Root>⏎</Kbd.Root>
     </Button>
   ),
 };
@@ -75,7 +75,7 @@ export const InInputGroup: Story = {
         <Icon name="search" />
       </InputGroupAddon>
       <InputGroupAddon align="inline-end">
-        <Kbd>⌘ K</Kbd>
+        <Kbd.Root>⌘ K</Kbd.Root>
       </InputGroupAddon>
     </InputGroup>
   ),
@@ -92,10 +92,10 @@ export const InTooltip: Story = {
       <TooltipPopup side="bottom" align="start">
         <TooltipContent>
           Print Document{' '}
-          <KbdGroup>
-            <Kbd>Ctrl</Kbd>
-            <Kbd>P</Kbd>
-          </KbdGroup>
+          <Kbd.Group>
+            <Kbd.Root>Ctrl</Kbd.Root>
+            <Kbd.Root>P</Kbd.Root>
+          </Kbd.Group>
         </TooltipContent>
       </TooltipPopup>
     </Tooltip>
@@ -106,17 +106,17 @@ export const Rtl: Story = {
   parameters: { docs: { description: { story: 'In a right-to-left page the keys run from the right.' } } },
   render: () => (
     <Stack gap="lg" align="center" dir="rtl">
-      <KbdGroup>
-        <Kbd>⌘</Kbd>
-        <Kbd>⇧</Kbd>
-        <Kbd>⌥</Kbd>
-        <Kbd>⌃</Kbd>
-      </KbdGroup>
-      <KbdGroup>
-        <Kbd>Ctrl</Kbd>
+      <Kbd.Group>
+        <Kbd.Root>⌘</Kbd.Root>
+        <Kbd.Root>⇧</Kbd.Root>
+        <Kbd.Root>⌥</Kbd.Root>
+        <Kbd.Root>⌃</Kbd.Root>
+      </Kbd.Group>
+      <Kbd.Group>
+        <Kbd.Root>Ctrl</Kbd.Root>
         <span>+</span>
-        <Kbd>B</Kbd>
-      </KbdGroup>
+        <Kbd.Root>B</Kbd.Root>
+      </Kbd.Group>
     </Stack>
   ),
 };

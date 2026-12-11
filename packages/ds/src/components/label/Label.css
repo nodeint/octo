@@ -1,5 +1,7 @@
-[data-label='root'] {
-  display: flex;
-  align-items: center;
-  user-select: none;
+@layer components {
+  [data-label='root'] {
+    display: flex;
+    align-items: center;
+    user-select: none;
+  }
 }

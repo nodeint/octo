@@ -13,7 +13,7 @@ import { Input } from '../input/Input';
 import { InputGroup, InputGroupAddon, InputGroupButton, type InputGroupVariant } from '../input-group/InputGroup';
 import { List, ListGroup, ListGroupHeader, ListGroupLabel, ListItem, ListItemAddon, ListItemContent, ListPopupContent, type ListPopupContentProps } from '../list/List';
 import { Separator } from '../separator';
-import { TextHighlight } from '../text-highlight/TextHighlight';
+import { TextHighlight } from '../text-highlight';
 
 /** The text in the search input, shared with `ComboboxItemText` so it can mark the matching part. */
 const ComboboxQueryContext = React.createContext('');
@@ -324,7 +324,17 @@ function ComboboxItemText({
 
   return (
     <span data-combobox="item-text" className={className} {...props}>
-      {typeof children === 'string' ? <TextHighlight text={children} query={query} /> : children}
+      {typeof children === 'string'
+        ? (
+          <TextHighlight.Root>
+            {TextHighlight.split(children, query).map((segment, index) => (
+              segment.highlighted
+                ? <TextHighlight.Mark key={index}>{segment.text}</TextHighlight.Mark>
+                : <React.Fragment key={index}>{segment.text}</React.Fragment>
+            ))}
+          </TextHighlight.Root>
+        )
+        : children}
     </span>
   );
 }

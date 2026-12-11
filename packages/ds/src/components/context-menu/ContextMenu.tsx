@@ -6,7 +6,7 @@ import * as React from 'react';
 import type { MenuItemVariant } from '../../lib/menu-item';
 import { Action } from '../action';
 import { Icon } from '../icon';
-import { Kbd } from '../kbd/Kbd';
+import { Kbd } from '../kbd';
 import {
   ListGroup,
   ListGroupHeader,
@@ -213,7 +213,7 @@ function ContextMenuSeparator(props: ContextMenuPrimitive.Separator.Props): Reac
 function ContextMenuShortcut({ children, ...props }: Action.Addon.Props): React.JSX.Element {
   return (
     <ListItemAddon align="end" {...props}>
-      <Kbd>{children}</Kbd>
+      <Kbd.Root>{children}</Kbd.Root>
     </ListItemAddon>
   );
 }

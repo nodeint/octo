@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from '@workspace/ds/avatar';
+import { Avatar } from '@workspace/ds/avatar';
 import { Badge } from '@workspace/ds/badge';
 import { Banner, BannerAction, BannerContent, BannerDescription, BannerTitle } from '@workspace/ds/banner';
 import { Button } from '@workspace/ds/button';
@@ -111,10 +111,10 @@ export const WithAvatar: Story = {
   render: () => (
     <Stack gap="xl">
       <Item>
-        <Avatar size="lg">
-          <AvatarImage src={evilrabbitAvatar} alt="Evil Rabbit" />
-          <AvatarFallback>ER</AvatarFallback>
-        </Avatar>
+        <Avatar.Root size="lg">
+          <Avatar.Image src={evilrabbitAvatar} alt="Evil Rabbit" />
+          <Avatar.Fallback>ER</Avatar.Fallback>
+        </Avatar.Root>
         <ItemContent>
           <ItemTitle>Evil Rabbit</ItemTitle>
           <ItemDescription>Last seen 5 months ago</ItemDescription>
@@ -126,14 +126,14 @@ export const WithAvatar: Story = {
         </ItemActions>
       </Item>
       <Item>
-        <AvatarGroup>
+        <Avatar.Group>
           {PEOPLE.map((person) => (
-            <Avatar key={person.username}>
-              <AvatarImage src={person.avatar} alt={`@${person.username}`} />
-              <AvatarFallback>{person.username.slice(0, INITIALS_LENGTH).toUpperCase()}</AvatarFallback>
-            </Avatar>
+            <Avatar.Root key={person.username}>
+              <Avatar.Image src={person.avatar} alt={`@${person.username}`} />
+              <Avatar.Fallback>{person.username.slice(0, INITIALS_LENGTH).toUpperCase()}</Avatar.Fallback>
+            </Avatar.Root>
           ))}
-        </AvatarGroup>
+        </Avatar.Group>
         <ItemContent>
           <ItemTitle>No Team Members</ItemTitle>
           <ItemDescription>Invite your team to collaborate on this project.</ItemDescription>
@@ -206,10 +206,10 @@ export const WithMeta: Story = {
         <React.Fragment key={person.username}>
           {index > 0 && <ItemSeparator />}
           <Item>
-            <Avatar>
-              <AvatarImage src={person.avatar} alt="" />
-              <AvatarFallback>{person.username.charAt(0)}</AvatarFallback>
-            </Avatar>
+            <Avatar.Root>
+              <Avatar.Image src={person.avatar} alt="" />
+              <Avatar.Fallback>{person.username.charAt(0)}</Avatar.Fallback>
+            </Avatar.Root>
             <ItemContent>
               <ItemTitle>{person.username}</ItemTitle>
               <ItemMeta>Last seen 2 days ago</ItemMeta>
@@ -229,10 +229,10 @@ export const Group: Story = {
       {PEOPLE.map((person, index) => (
         <React.Fragment key={person.username}>
           <Item>
-            <Avatar>
-              <AvatarImage src={person.avatar} alt={person.username} />
-              <AvatarFallback>{person.username.charAt(0)}</AvatarFallback>
-            </Avatar>
+            <Avatar.Root>
+              <Avatar.Image src={person.avatar} alt={person.username} />
+              <Avatar.Fallback>{person.username.charAt(0)}</Avatar.Fallback>
+            </Avatar.Root>
             <ItemContent>
               <ItemTitle>{person.username}</ItemTitle>
               <ItemDescription>{person.email}</ItemDescription>
@@ -258,10 +258,10 @@ export const Footer: Story = {
     <Stack gap="xl">
       {PEOPLE.map((person) => (
         <Item key={person.username}>
-          <Avatar>
-            <AvatarImage src={person.avatar} alt="" />
-            <AvatarFallback>{person.username.charAt(0)}</AvatarFallback>
-          </Avatar>
+          <Avatar.Root>
+            <Avatar.Image src={person.avatar} alt="" />
+            <Avatar.Fallback>{person.username.charAt(0)}</Avatar.Fallback>
+          </Avatar.Root>
           <ItemContent>
             <ItemTitle>{person.username}</ItemTitle>
             <ItemDescription>{person.email}</ItemDescription>
@@ -311,10 +311,10 @@ function TriggerRows(): React.JSX.Element {
           <React.Fragment key={person.username}>
             {index > 0 && <ItemSeparator />}
             <Item>
-              <Avatar>
-                <AvatarImage src={person.avatar} alt="" />
-                <AvatarFallback>{person.username.charAt(0)}</AvatarFallback>
-              </Avatar>
+              <Avatar.Root>
+                <Avatar.Image src={person.avatar} alt="" />
+                <Avatar.Fallback>{person.username.charAt(0)}</Avatar.Fallback>
+              </Avatar.Root>
               <ItemContent>
                 <ItemTitle>
                   <ItemTrigger onClick={() => setLastAction(`Opened ${person.username}`)}>

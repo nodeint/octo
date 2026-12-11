@@ -9,18 +9,23 @@
   `Flex.Justify`). `Flex` is `Flex.Root` and `Spacer` is `Flex.Spacer`; `FlexProps` is `Flex.Root.Props`.
   `GRID_COLUMN_COUNTS` is `Grid.COLUMN_COUNTS`. `Grid` renders `data-grid="root"` (was `data-layout="grid"`). Their
   stylesheets load with the component and are in `@layer components`.
-- Export `Icon`, `Button`, `TextButton`, `LinkButton`, `Toggle` and `Separator` as flat components with types in a merged
-  namespace, and `Action` as a namespace (breaking). `IconProps`, `ButtonProps`, `TextButtonProps`, `LinkButtonProps`,
-  `ToggleProps` and `SeparatorProps` become `Icon.Props`, `Button.Props`, `TextButton.Props`, `LinkButton.Props`,
-  `Toggle.Props` and `Separator.Props`; the other prefixed types drop the prefix (`Icon.Size`, `Button.Size`,
-  `Toggle.Size`, `Separator.Thickness`). `Action` is `Action.Root`, `ActionBox` is `Action.Box` and `ActionAddon` is
-  `Action.Addon`; `ActionProps`, `ActionBoxProps` and `ActionAddonProps` are their `Props`, and `ActionSize` and the
-  other action value types are `Action.Size` and so on. `IconProvider` is `Icon.Provider`. `LinkButton` renders
-  `data-link-button="root"` and `data-underline` (was `data-link`), and `Button` and `TextButton` render
-  `data-button="root"` and `data-text-button="root"`. `Action.Box` renders `data-action="box"` (was `data-action="root"`);
-  `Action.Root` keeps `data-action="root"`, so selectors for an
-  `ActionBox` must use `[data-action='box']`. Their stylesheets load with the component and are in
-  `@layer components`.
+- Export `Icon`, `Button`, `TextButton`, `LinkButton`, `Toggle` and `Separator` as flat components with types in a
+  merged namespace, and `Action` as a namespace (breaking). `IconProps`, `ButtonProps`, `TextButtonProps`,
+  `LinkButtonProps`, `ToggleProps` and `SeparatorProps` become `Icon.Props`, `Button.Props`, `TextButton.Props`,
+  `LinkButton.Props`, `Toggle.Props` and `Separator.Props`; the other prefixed types drop the prefix (`Icon.Size`,
+  `Button.Size`, `Toggle.Size`, `Separator.Thickness`). `Action` is `Action.Root`, `ActionBox` is `Action.Box` and
+  `ActionAddon` is `Action.Addon`; `ActionProps`, `ActionBoxProps` and `ActionAddonProps` are their `Props`, and
+  `ActionSize` and the other action value types are `Action.Size` and so on. `IconProvider` is `Icon.Provider`.
+  `LinkButton` renders `data-link-button="root"` and `data-underline` (was `data-link`), and `Button` and `TextButton`
+  render `data-button="root"` and `data-text-button="root"`. `Action.Box` renders `data-action="box"` (was
+  `data-action="root"`); `Action.Root` keeps `data-action="root"`, so selectors for an `ActionBox` must use
+  `[data-action='box']`. Their stylesheets load with the component and are in `@layer components`.
+- Export `Badge`, `Label`, `Spinner` and `Skeleton` as flat components and `Avatar`, `Bubble`, `Kbd`, `Table` and
+  `TextHighlight` as namespaces (breaking). Prefixed names and types move into the namespace: `BadgeProps` is
+  `Badge.Props`, `AvatarImage` is `Avatar.Image`, `Avatar`, `Bubble` and `Kbd` are `.Root`. `Table.Root` has no scroll
+  frame: use `Table.Container`. `TextHighlight` takes no `text` and `query`: render `TextHighlight.split(text, query)`
+  in `TextHighlight.Root`, each match in `TextHighlight.Mark`. `SkeletonText` is removed. Stylesheets are in `@layer
+  components`.
 - Select parts by `data-<component>` attributes instead of classes and `data-slot`. The recipe classes `action`, `box`,
   `stack`, `group`, `icon`, `field-control`, `choice-control`, `disclosure-*`, `floating-*`, `scroll-*`, `panel-*` and
   `modal-*` become `data-action="root"`, `data-panel="header"`, `data-modal="content"` and so on; the modal's
@@ -31,21 +36,19 @@
   selector in component CSS.
 - Add `Sidebar` to `@workspace/ds/sidebar`: a docked column that fills its parent and places nothing itself, so any
   layout can hold it. `side` puts it left or right. `SidebarProvider` holds one sidebar's `mode` (`expanded`, `icon`,
-  `hidden`) and width, controlled or not, and stores nothing. Parts: `SidebarHeader`, `SidebarContent`,
-  `SidebarFooter`, `SidebarGroup`, `SidebarMenu` and its row parts `SidebarMenuItem`, `SidebarMenuSub`, `SidebarButton`,
+  `hidden`) and width, controlled or not, and stores nothing. Parts: `SidebarHeader`, `SidebarContent`, `SidebarFooter`,
+  `SidebarGroup`, `SidebarMenu` and its row parts `SidebarMenuItem`, `SidebarMenuSub`, `SidebarButton`,
   `SidebarMenuIcon`, `SidebarButtonTrigger`, `SidebarButtonAddon`, `SidebarMenuChevron` and `SidebarMenuGroup`, each a
-  thin wrapper of the `Tree` part of
-  the same name (nested to any depth),
-  `SidebarSeparator`, `SidebarTrigger` and `SidebarRail` (resizes by drag or keyboard). `overlay` shows it in a
-  `Drawer`; the app decides when. Add `useSidebar` and the `--sidebar-width-icon` token.
+  thin wrapper of the `Tree` part of the same name (nested to any depth), `SidebarSeparator`, `SidebarTrigger` and
+  `SidebarRail` (resizes by drag or keyboard). `overlay` shows it in a `Drawer`; the app decides when. Add `useSidebar`
+  and the `--sidebar-width-icon` token.
 - Add `AppShell` to `@workspace/ds/app-shell`: `AppShell`, `AppShellHeader`, `AppShellBody` and `AppShellMain`,
   a basic admin frame to try a sidebar in.
 - Add `position` (`static`, `relative`, `absolute`, `fixed`, `sticky`), `overflow`, `overflowX` and `overflowY`
   (`visible`, `hidden`, `clip`, `auto`, `scroll`) to `Box`. `BoxPosition` and `BoxOverflow` are exported.
 - Add `Float` to `@workspace/ds/float`: anchors an element's center to an edge, corner or center of a positioned
   container with `placement`, `offsetX`, `offsetY` and `offset`, and `inside` to put its edge, not its center, on the
-  anchor. It follows the writing direction.
-  `AttachmentPreviewAction` is now a `Float`; its look is unchanged.
+  anchor. It follows the writing direction. `AttachmentPreviewAction` is now a `Float`; its look is unchanged.
 - Add `opacity` to `Media` (`dim` fades the frame) and a `none` step to its `radius` (square corners).
 - `Attachment` has no `orientation` (breaking). Put an `AttachmentPreview` first for a picture over the row; `bleed`
   reaches the top and sides. `AttachmentPreviewAction` is a control over its corner. `AttachmentOrientation` is removed.
@@ -76,31 +79,27 @@
   no `variant` draws a border. The `bare` prop is removed (breaking); pass `px="0"`, `py="0"` and `bordered={false}` to
   drop the padding and the border. `Item` and its parts render a `Stack` and carry no custom class, so a row has no
   focus ring of its own; `ItemTrigger` still covers the row and a row with one takes its paint's hover fill on hover.
-- Move `Badge` to `@workspace/ds/badge`. It remains exported from `@workspace/ui`. The styles load from
-  `@workspace/ds/styles.css`. Add `bordered` to turn the border on or off; unset follows the paint.
+- Move `Badge` to `@workspace/ds/badge`. It remains exported from `@workspace/ui`. Its stylesheet loads with the
+  component. Add `bordered` to turn the border on or off; unset follows the paint.
 - Move `Empty` (with `EmptyMedia` and its other parts) to `@workspace/ds/empty`. All remain exported from
   `@workspace/ui`. `Empty` now renders a `Box` and takes its props; the `variant` prop and `EmptyVariant` type are
   removed (breaking): use `bordered={false}` and `radius="0"` in place of `variant="plain"`, and `variant` now paints
   the box. The styles load from `@workspace/ds/styles.css`.
-- Move `Kbd` and `KbdGroup` to `@workspace/ds/kbd`. They remain exported from `@workspace/ui`. The styles load from
-  `@workspace/ds/styles.css`.
+- Move `Kbd` (`Kbd.Root` and `Kbd.Group`) to `@workspace/ds/kbd`. It remains exported from `@workspace/ui`. Its
+  stylesheet loads with the component.
 - Move `Breadcrumb` (with its parts) to `@workspace/ds/breadcrumb`. All remain exported from `@workspace/ui`. It has no
   stylesheet of its own.
 - Add the `--icon-xl` token (1.5rem) and an `xl` step to `Icon`.
-- Move `Spinner` to `@workspace/ds/spinner`. It remains exported from `@workspace/ui`. The styles load from
-  `@workspace/ds/styles.css`.
-  `Spinner` now draws its own SVG instead of the `loader-2` icon, so it no longer depends on the icon pack.
+- Move `Spinner` to `@workspace/ds/spinner`. It remains exported from `@workspace/ui`. Its stylesheet loads with the
+  component. `Spinner` now draws its own SVG instead of the `loader-2` icon, so it no longer depends on the icon pack.
   Add `variant` (`ring`, `spokes`, `dots`, `pulse`) and `size` (`xs` to `xl`, the icon steps). `ring` replaces the pack
-  glyph and may differ slightly from it.
-  `role` and `data-slot` can no longer be overridden; `aria-label` still can. Under `prefers-reduced-motion` the turn
-  slows to 4s.
-- Move `Skeleton` to `@workspace/ds/skeleton`. It remains exported from `@workspace/ui`. The styles load from
-  `@workspace/ds/styles.css`.
-  Add `SkeletonText` (`lines`). `SkeletonSize` is now `ButtonSize` (`xs` to `lg`); `xl` is removed.
-  `Skeleton` now renders a `Box`, so it takes `Box` props including `variant`, `tone` and `emphasis` for its paint.
-  Add `shape` (`rect`, `text`, `circle`). `size` now sets only the height, so a `size` skeleton no longer forces `width:
-  100%`.
-  The skeleton is `aria-hidden`, and its pulse stops under `prefers-reduced-motion`. It no longer takes `children`.
+  glyph and may differ slightly from it. `role` and `data-slot` can no longer be overridden; `aria-label` still can.
+  Under `prefers-reduced-motion` the turn slows to 4s.
+- Move `Skeleton` to `@workspace/ds/skeleton`. It remains exported from `@workspace/ui`. Its stylesheet loads with the
+  component. `Skeleton.Size` is now `Button.Size` (`xs` to `lg`); `xl` is removed. `Skeleton` now renders a `Box`, so it
+  takes `Box` props including `variant`, `tone` and `emphasis` for its paint. Add `shape` (`rect`, `text`, `circle`).
+  `size` now sets only the height, so a `size` skeleton no longer forces `width: 100%`. The skeleton is `aria-hidden`,
+  and its pulse stops under `prefers-reduced-motion`. It no longer takes `children`.
 - Move `Toolbar` (with its parts) to `@workspace/ds/toolbar`. All remain exported from `@workspace/ui`. The styles load
   from `@workspace/ds/styles.css`.
 - Move `Toggle` and `ToggleGroup` to `@workspace/ds/toggle` and `@workspace/ds/toggle-group`. Both remain exported from
@@ -108,9 +107,8 @@
 - Move `Drawer` (with its parts) to `@workspace/ds/drawer`. All remain exported from `@workspace/ui`. The styles load
   from `@workspace/ds/styles.css`.
 - Move `Tooltip` (with its parts) to `@workspace/ds/tooltip`. All remain exported from `@workspace/ui`. The styles load
-  from `@workspace/ds/styles.css`.
-  The tooltip arrow now juts out by `--tooltip-arrow-reach` (replaces `--tooltip-arrow-inset`) on every side and layout,
-  and keeps clear of the content's rounded corners.
+  from `@workspace/ds/styles.css`. The tooltip arrow now juts out by `--tooltip-arrow-reach` (replaces
+  `--tooltip-arrow-inset`) on every side and layout, and keeps clear of the content's rounded corners.
 - Add `width` (`FieldWidth`: `hug` or a box size step) to `Input`, `Textarea`, `InputGroup`, `ComboboxInput` and
   `ComboboxChips`, and widen `SelectTrigger` `width` to the same set. A horizontal `Field` gives the label the rest of
   the row beside a sized control.
@@ -119,10 +117,9 @@
 - Move `Popover` (with its parts) to `@workspace/ds/popover`. All remain exported from `@workspace/ui`. The styles load
   from `@workspace/ds/styles.css`.
 - Move `DropdownMenu` and `ContextMenu` (with their parts) to `@workspace/ds/dropdown-menu` and
-  `@workspace/ds/context-menu`,
-  and `OverlayWidth` to `@workspace/ds`. All remain exported from `@workspace/ui`. Both menus now style only with the
-  shared
-  `menu` and `floating` recipes; their own `dropdown-menu-*` and `context-menu-*` classes and CSS files are removed.
+  `@workspace/ds/context-menu`, and `OverlayWidth` to `@workspace/ds`. All remain exported from `@workspace/ui`. Both
+  menus now style only with the shared `menu` and `floating` recipes; their own `dropdown-menu-*` and `context-menu-*`
+  classes and CSS files are removed.
 - Move `ButtonGroup` and `ButtonGroupSeparator` to `@workspace/ds/button-group`. All remain exported from
   `@workspace/ui`. The styles load from `@workspace/ds/styles.css`.
 - Add `Accordion` at `@workspace/ds/accordion`, exported as a namespace like Base UI: `Accordion.Root`,
@@ -133,13 +130,12 @@
 - `Button` accepts `justify` to align its contents, for example `justify="space-between"`.
 - `Box` takes `bordered="start"` and `bordered="end"`, the inline edges, which swap in right-to-left; `left` and `right`
   stay physical. `CollapsibleGuide` draws a guide line along the inline start edge and indents its content.
-- Move `Collapsible`, `CollapsibleTrigger`, `CollapsiblePanel`, `CollapsibleGuide` and `CollapsibleIcon`
-  to `@workspace/ds/collapsible`. All remain exported from `@workspace/ui`. The styles load from
-  `@workspace/ds/styles.css` and the stories live under `Components/Collapsible` in Storybook DS.
-  The root renders a `Stack` with `sm` spacing. Pass a custom `Stack` through `render` to set a different gap.
-  The panel inherits its container's text role. The plain trigger spans the row and can render a `Button` for
-  styling. `CollapsibleIcon` turns the default chevron down by 180 degrees when open. Use `name` to pick the glyph
-  and `--collapsible-icon-open-rotate` to set the angle.
+- Move `Collapsible`, `CollapsibleTrigger`, `CollapsiblePanel`, `CollapsibleGuide` and `CollapsibleIcon` to
+  `@workspace/ds/collapsible`. All remain exported from `@workspace/ui`. The styles load from `@workspace/ds/styles.css`
+  and the stories live under `Components/Collapsible` in Storybook DS. The root renders a `Stack` with `sm` spacing.
+  Pass a custom `Stack` through `render` to set a different gap. The panel inherits its container's text role. The plain
+  trigger spans the row and can render a `Button` for styling. `CollapsibleIcon` turns the default chevron down by 180
+  degrees when open. Use `name` to pick the glyph and `--collapsible-icon-open-rotate` to set the angle.
 - Round the items inside a group concentrically: `--group-item-radius` is now the group's corner minus its padding
   (never below zero) instead of a fixed step, so the curves of a group and the items it holds stay evenly spaced.
   It applies to `InputGroup`, `Toolbar` and `TabsList`.
@@ -150,49 +146,45 @@
   selected tab is drawn by the Base UI `Tabs.Indicator` instead of a pseudo-element. The `--tab-indicator-offset`,
   `--tab-trigger-shrink` and every `--tab-active-*` and `--tab-line-*` token are removed; the pill behind the active
   tab uses `--base-bg-elevate`.
-- Move `Bubble` (with `BubbleContent`, `BubbleGroup`, `BubbleAlign`, `BubbleContentProps` and `BubbleProps`) into the
-  design
-  system; all are still exported from `@workspace/ui`. Its stylesheet is imported by `@workspace/ds/styles.css`, so
-  `ui` no longer imports it. The story moves to `storybook-ds` as `Components/Bubble`; the `Show More / Collapsible`
-  story is dropped because `ds` has no `Collapsible`.
-- `Bubble` renders `Stack`s and paints with the surface paint: `variant` takes a surface variant (`primary` by default)
-  or `tone` with `emphasis`. The custom variants are gone: `default` is `primary`, `muted` is `subtle`, `ghost` is
-  `plain`, and `tinted` is `tone="primary" emphasis="solid-subtle"`. `BubbleVariant` is removed,
-  `BubbleContent` takes the `Stack` props, and the `--bubble-edge` token is dropped.
-- Move `Avatar` (with `AvatarImage`, `AvatarFallback`, `AvatarBadge`, `AvatarGroup`, `AvatarGroupCount` and
-  `AvatarSize`)
-  into the design system; all are still exported from `@workspace/ui`. Its stylesheet is imported by
-  `@workspace/ds/styles.css`, so `ui` no longer imports it. The story moves to `storybook-ds` as `Components/Avatar`;
-  the `Dropdown` story is dropped because `ds` has no menu.
+- Move `Bubble` (as `Bubble.Root`, `Bubble.Content` and `Bubble.Group`) into the design system; all are still exported
+  from `@workspace/ui`. Its stylesheet loads with the component, so `ui` no longer imports it. The story moves to
+  `storybook-ds` as `Components/Bubble`; the `Show More / Collapsible` story is dropped because `ds` has no
+  `Collapsible`.
+- `Bubble` is laid out and painted by `Bubble.css` through its own `data-bubble` hooks and `data-paint`, so a `render`
+  replacement keeps the column, paint, padding and radius. It paints with the surface paint: `variant` takes a surface
+  variant (`primary` by default) or `tone` with `emphasis`. The custom variants are gone: `default` is `primary`,
+  `muted` is `subtle`, `ghost` is `plain`, and `tinted` is `tone="primary" emphasis="solid-subtle"`. `BubbleVariant`
+  is removed, `Bubble.Content` takes `div` props, and the `--bubble-edge` token is dropped.
+- Move `Avatar` (as `Avatar.Root`, `Image`, `Fallback`, `Badge`, `Group` and `GroupCount`) into the design system; all
+  are still exported from `@workspace/ui`. Its stylesheet loads with the component, so `ui` no longer imports it. The
+  story moves to `storybook-ds` as `Components/Avatar`; the `Dropdown` story is dropped because `ds` has no menu.
 - `Header` renders a `Box`, so it takes the `Box` props (padding, border, paint, and so on).
 - `Media` renders a `Box` and takes `bordered` (off by default), so `variant="outline"` no longer draws a border
   on its own.
-- Move `Alert` into the design system and rename it `Banner` (with `BannerContent`, `BannerTitle`,
-  `BannerDescription`, `BannerAction`, `BannerMedia` and `BannerVariant`); all are exported from `@workspace/ui`.
-  The `alert` and `alert-*` classes and slots become `banner` and `banner-*`. `Banner` renders a `Header` and adds
-  `BannerMedia` (a `HeaderMedia`), so it no longer uses the `list` recipe. The story moves to `storybook-ds` as
-  `Components/Banner`.
-- Move `Table` (with `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell` and `TableCaption`)
-  into the design system; all are still exported from `@workspace/ui`. Its stylesheet is imported by
-  `@workspace/ds/styles.css`, so `ui` no longer imports it. The story moves to `storybook-ds` as `Components/Table`;
-  the `Actions` story's dropdown menu becomes buttons because `ds` has no menu.
-- Add `ComboboxItemText`, which marks the part of an item's label that matches the search input with `TextHighlight`.
-  `Combobox` is now a thin wrapper of the Base UI root that tracks the input value, controlled or not, to feed it.
-  Highlighting is opt in: an item that does not use `ComboboxItemText` renders as before.
+- Move `Alert` into the design system and rename it `Banner` (with `BannerContent`, `BannerTitle`, `BannerDescription`,
+  `BannerAction`, `BannerMedia` and `BannerVariant`); all are exported from `@workspace/ui`. The `alert` and `alert-*`
+  classes and slots become `banner` and `banner-*`. `Banner` renders a `Header` and adds `BannerMedia` (a
+  `HeaderMedia`), so it no longer uses the `list` recipe. The story moves to `storybook-ds` as `Components/Banner`.
+- Move `Table` (as `Table.Container`, `Root`, `Header`, `Body`, `Footer`, `Row`, `Head`, `Cell` and `Caption`) into the
+  design system; all are still exported from `@workspace/ui`. Its stylesheet loads with the component, so `ui` no longer
+  imports it. The story moves to `storybook-ds` as `Components/Table`; the `Actions` story's dropdown menu becomes
+  buttons because `ds` has no menu.
+- Add `ComboboxItemText`, which marks the part of an item's label that matches the search input with
+  `TextHighlight.Root` and `TextHighlight.Mark`. `Combobox` is now a thin wrapper of the Base UI root that tracks the
+  input value, controlled or not, to feed it. Highlighting is opt in: an item that does not use `ComboboxItemText`
+  renders as before.
 - Move `HighlightedText` into the design system and rename it `TextHighlight`; it is exported from `@workspace/ui` under
-  the new name only. Its stylesheet is imported by `@workspace/ds/styles.css`, so `ui` no longer imports it. The class
-  names become `text-highlight` and `text-highlight-mark`, and the `data-slot` values follow. The story moves to
-  `storybook-ds` as `Components/TextHighlight`.
+  the new name only. Its stylesheet loads with the component, so `ui` no longer imports it. The class names become
+  `text-highlight` and `text-highlight-mark`, and the `data-slot` values follow. The story moves to `storybook-ds` as
+  `Components/TextHighlight`.
 - Move the focus and invalid ring of a group into the `group` recipe and remove the `state-ring-group` class. The recipe
   sets `--group-focus-*` and `--group-invalid-*` tokens that `InputGroup` reads on its own border, shadow and outline,
-  so
-  the ring no longer depends on layer order. A `ghost` `InputGroup` draws no focus ring.
+  so the ring no longer depends on layer order. A `ghost` `InputGroup` draws no focus ring.
 - Add `ComboboxSearch`, the search box for a `ComboboxContent` popup, and a `variant` prop on `ComboboxInput`.
   `ComboboxChips` is now an `InputGroup`, so it shares its ring and size tokens.
 - Move `Combobox` (with `ComboboxInput`, `ComboboxChips`, `ComboboxContent`, `ComboboxItem` and the rest) into the
-  design
-  system; all are still exported from `@workspace/ui`. Its stylesheet is imported by `@workspace/ds/styles.css`, so `ui`
-  no longer imports it. The story moves to `storybook-ds` as `Components/Combobox`.
+  design system; all are still exported from `@workspace/ui`. Its stylesheet is imported by `@workspace/ds/styles.css`,
+  so `ui` no longer imports it. The story moves to `storybook-ds` as `Components/Combobox`.
 - Move `Textarea` into the design system; it is still exported from `@workspace/ui`. Its stylesheet is imported by
   `@workspace/ds/styles.css`, so `ui` no longer imports it. The `textarea` class is kept. The story moves to
   `storybook-ds`.
@@ -220,8 +212,8 @@
 - Move `RadioGroup` and `RadioGroupItem` into the design system; both are still exported from `@workspace/ui`. Its
   stylesheet is imported by `@workspace/ds/styles.css`, so `ui` no longer imports it. The story moves to `storybook-ds`.
 - Move `Field` (with `FieldSet`, `FieldGroup`, `FieldLabel` and the rest) and `Label` into the design system; both are
-  still exported from `@workspace/ui`. Their stylesheets are imported by `@workspace/ds/styles.css`, so `ui` no
-  longer imports them. The `Field` story moves to `storybook-ds`.
+  still exported from `@workspace/ui`. `Label` loads its stylesheet with the component, `Field` still from
+  `@workspace/ds/styles.css`; `ui` imports neither. The `Field` story moves to `storybook-ds`.
 - Move `Dialog` into the design system; it is still exported from `@workspace/ui`. It has no stylesheet of its own and
   is built from `Panel`, `PanelHeader*`, `PanelBody`, `PanelScrollArea` and `PanelFooter`. `DialogHeader` now wraps
   `DialogHeaderMedia`, `DialogHeaderContent` and `DialogHeaderAction`; the `leading` prop is removed. `DialogClose` is
@@ -258,17 +250,15 @@
   its tone's border color; `variant="outline"` is `ghost` with a border, and `Box` draws a border only through
   `bordered` (the paint ring is removed; `bordered={false}` removes the border of an `outline` preset).
 - Replace the `--panel-w-*`, `--panel-h-*` and `--box-size-*` tokens with one size scale on two axes, `--surface-w-*`
-  and
-  `--surface-h-*`, from `xs` (8rem) to `4xl` (60rem) (breaking, no alias). Floating, modal, tooltip, empty, menu and
+  and `--surface-h-*`, from `xs` (8rem) to `4xl` (60rem) (breaking, no alias). Floating, modal, tooltip, empty, menu and
   attachment min-width keep their sizes. The vertical attachment widens from 6 and 7rem to 8rem, and `ScrollArea`
   `max-height` `lg` goes from 27 to 30rem and `xl` from 37.5 to 40rem.
 - Add `width` and `height` props to `Box`, and so to `Stack`, `Flex` and `Grid`, with the type `BoxSize`: a step of the
   box size scale, or `full` for 100%. The types reject `width` together with `bleed="x"` or `bleed="all"`, so
   `PaneHeader` and `PaneFooter` no longer accept `width`.
 - Add the DS `Header` family (`Header`, `HeaderMedia`, `HeaderContent`, `HeaderAction`, `HeaderTitle`,
-  `HeaderDescription`). `Header` takes a `size` of `md` or `sm`, and the title and description take `render`. The
-  `Card` header parts are built from it. `@workspace/ui` now re-exports DS components by name and does
-  not export `Header`.
+  `HeaderDescription`). `Header` takes a `size` of `md` or `sm`, and the title and description take `render`. The `Card`
+  header parts are built from it. `@workspace/ui` now re-exports DS components by name and does not export `Header`.
 - `Card` headers share a new `header` recipe. They gain a gap between media, content and actions, and
   between actions, and they wrap, so a full-width header media sits above the text. Add `CardHeaderMedia`.
 - Move `Card` into the design system; it is still exported from `@workspace/ui`. Only `CardMedia` bleeds to the card

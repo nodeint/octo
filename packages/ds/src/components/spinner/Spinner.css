@@ -1,92 +1,94 @@
 /* --icon-size is set by a recipe that sizes the glyphs inside it, such as an action; it wins over the step. */
-[data-spinner='root'] {
-  --spinner-stroke-width: 2px;
+@layer components {
+  [data-spinner='root'] {
+    --spinner-stroke-width: 2px;
 
-  width: var(--icon-size, var(--icon-md));
-  height: var(--icon-size, var(--icon-md));
-  flex-shrink: 0;
+    width: var(--icon-size, var(--icon-md));
+    height: var(--icon-size, var(--icon-md));
+    flex-shrink: 0;
 
-  &[data-size='xs'] {
-    width: var(--icon-size, var(--icon-xs));
-    height: var(--icon-size, var(--icon-xs));
-  }
+    &[data-size='xs'] {
+      width: var(--icon-size, var(--icon-xs));
+      height: var(--icon-size, var(--icon-xs));
+    }
 
-  &[data-size='sm'] {
-    width: var(--icon-size, var(--icon-sm));
-    height: var(--icon-size, var(--icon-sm));
-  }
+    &[data-size='sm'] {
+      width: var(--icon-size, var(--icon-sm));
+      height: var(--icon-size, var(--icon-sm));
+    }
 
-  &[data-size='lg'] {
-    width: var(--icon-size, var(--icon-lg));
-    height: var(--icon-size, var(--icon-lg));
-  }
+    &[data-size='lg'] {
+      width: var(--icon-size, var(--icon-lg));
+      height: var(--icon-size, var(--icon-lg));
+    }
 
-  &[data-size='xl'] {
-    width: var(--icon-size, var(--icon-xl));
-    height: var(--icon-size, var(--icon-xl));
-  }
+    &[data-size='xl'] {
+      width: var(--icon-size, var(--icon-xl));
+      height: var(--icon-size, var(--icon-xl));
+    }
 
-  &[data-variant='ring'] {
-    fill: none;
-    stroke: currentColor;
-    stroke-width: var(--spinner-stroke-width);
-    stroke-linecap: round;
-    animation: spinner-spin 1s linear infinite;
-  }
+    &[data-variant='ring'] {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: var(--spinner-stroke-width);
+      stroke-linecap: round;
+      animation: spinner-spin 1s linear infinite;
+    }
 
-  &[data-variant='spokes'] line {
-    stroke: currentColor;
-    stroke-width: var(--spinner-stroke-width);
-    stroke-linecap: round;
-    animation: spinner-fade 1s linear infinite;
-  }
+    &[data-variant='spokes'] line {
+      stroke: currentColor;
+      stroke-width: var(--spinner-stroke-width);
+      stroke-linecap: round;
+      animation: spinner-fade 1s linear infinite;
+    }
 
-  &[data-variant='dots'] circle {
-    fill: currentColor;
-    animation: spinner-fade 1s ease-in-out infinite;
-  }
+    &[data-variant='dots'] circle {
+      fill: currentColor;
+      animation: spinner-fade 1s ease-in-out infinite;
+    }
 
-  &[data-variant='pulse'] circle {
-    fill: currentColor;
-    transform-origin: center;
-    animation: spinner-swell 1s ease-out infinite;
-  }
-
-  /* The motion is the only sign of activity, so it slows down instead of stopping. */
-  @media (prefers-reduced-motion: reduce) {
-    &[data-variant='ring'],
-    &[data-variant='spokes'] line,
-    &[data-variant='dots'] circle,
     &[data-variant='pulse'] circle {
-      animation-duration: 4s;
+      fill: currentColor;
+      transform-origin: center;
+      animation: spinner-swell 1s ease-out infinite;
+    }
+
+    /* The motion is the only sign of activity, so it slows down instead of stopping. */
+    @media (prefers-reduced-motion: reduce) {
+      &[data-variant='ring'],
+      &[data-variant='spokes'] line,
+      &[data-variant='dots'] circle,
+      &[data-variant='pulse'] circle {
+        animation-duration: 4s;
+      }
     }
   }
-}
 
-@keyframes spinner-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes spinner-fade {
-  0% {
-    opacity: 1;
+  @keyframes spinner-spin {
+    to {
+      transform: rotate(360deg);
+    }
   }
 
-  100% {
-    opacity: 0.15;
-  }
-}
+  @keyframes spinner-fade {
+    0% {
+      opacity: 1;
+    }
 
-@keyframes spinner-swell {
-  0% {
-    opacity: 1;
-    transform: scale(0.2);
+    100% {
+      opacity: 0.15;
+    }
   }
 
-  100% {
-    opacity: 0;
-    transform: scale(1);
+  @keyframes spinner-swell {
+    0% {
+      opacity: 1;
+      transform: scale(0.2);
+    }
+
+    100% {
+      opacity: 0;
+      transform: scale(1);
+    }
   }
 }

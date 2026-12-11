@@ -3,17 +3,16 @@ import { Button } from '@workspace/ds/button';
 import { Input } from '@workspace/ds/input';
 import { InputGroup, InputGroupAddon } from '@workspace/ds/input-group';
 import { Media } from '@workspace/ds/media';
-import type { SpinnerSize, SpinnerVariant } from '@workspace/ds/spinner';
 import { Spinner } from '@workspace/ds/spinner';
 import { Stack } from '@workspace/ds/stack';
 
 import { Captioned } from '../support/matrix';
 
-const SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const satisfies readonly SpinnerSize[];
+const SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const satisfies readonly Spinner.Size[];
 
 const MEDIA_SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const satisfies readonly Media.Size[];
 
-const VARIANTS = ['ring', 'spokes', 'dots', 'pulse'] as const satisfies readonly SpinnerVariant[];
+const VARIANTS = ['ring', 'spokes', 'dots', 'pulse'] as const satisfies readonly Spinner.Variant[];
 
 const meta = {
   title: 'Components/Spinner',

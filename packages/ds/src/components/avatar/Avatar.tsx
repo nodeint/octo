@@ -5,26 +5,16 @@ import { createContext, use } from 'react';
 
 import { Box } from '../box';
 
-type AvatarSize = 'md' | 'sm' | 'lg'
+type Size = 'md' | 'sm' | 'lg';
 
-type AvatarProps = AvatarPrimitive.Root.Props & {
-  /** Ignored inside an `AvatarGroup` that sets `size`. Default `md`. */
-  size?: AvatarSize
-}
+const GroupContext = createContext<Size | undefined>(undefined);
 
-type AvatarGroupProps = useRender.ComponentProps<'div'> & {
-  /** The size of every avatar and the count in the group; wins over each avatar's own `size`. */
-  size?: AvatarSize
-}
-
-const AvatarGroupContext = createContext<AvatarSize | undefined>(undefined);
-
-function Avatar({
+function Root({
   className,
   size,
   ...props
-}: AvatarProps): React.JSX.Element {
-  const groupSize = use(AvatarGroupContext);
+}: Root.Props): React.JSX.Element {
+  const groupSize = use(GroupContext);
   return (
     <AvatarPrimitive.Root
       {...props}
@@ -35,7 +25,15 @@ function Avatar({
   );
 }
 
-function AvatarImage({ className, ...props }: AvatarPrimitive.Image.Props): React.JSX.Element {
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Avatar.Root.Props`
+namespace Root {
+  export type Props = AvatarPrimitive.Root.Props & {
+    /** Ignored inside an `Avatar.Group` that sets `size`. Default `md`. */
+    size?: Size;
+  };
+}
+
+function Image({ className, ...props }: Image.Props): React.JSX.Element {
   return (
     <AvatarPrimitive.Image
       data-avatar="image"
@@ -45,13 +43,19 @@ function AvatarImage({ className, ...props }: AvatarPrimitive.Image.Props): Reac
   );
 }
 
-function AvatarFallback({
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Avatar.Image.Props`
+namespace Image {
+  export type Props = AvatarPrimitive.Image.Props;
+}
+
+function Fallback({
   className,
+  render,
   ...props
-}: AvatarPrimitive.Fallback.Props): React.JSX.Element {
+}: Fallback.Props): React.JSX.Element {
   return (
     <AvatarPrimitive.Fallback
-      render={<Box variant="secondary" />}
+      render={render ?? <Box variant="secondary" />}
       data-avatar="fallback"
       className={className}
       {...props}
@@ -59,11 +63,16 @@ function AvatarFallback({
   );
 }
 
-function AvatarBadge({
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Avatar.Fallback.Props`
+namespace Fallback {
+  export type Props = AvatarPrimitive.Fallback.Props;
+}
+
+function Badge({
   className,
   render,
   ...props
-}: useRender.ComponentProps<'span'>): React.JSX.Element {
+}: Badge.Props): React.JSX.Element {
   return (
     <Box<'span'>
       variant="primary"
@@ -75,26 +84,39 @@ function AvatarBadge({
   );
 }
 
-function AvatarGroup({
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Avatar.Badge.Props`
+namespace Badge {
+  export type Props = useRender.ComponentProps<'span'>;
+}
+
+function Group({
   className,
   render,
   size,
   ...props
-}: AvatarGroupProps): React.JSX.Element {
+}: Group.Props): React.JSX.Element {
   const element = useRender({
     defaultTagName: 'div',
     props: mergeProps<'div'>({ 'data-avatar': 'group', className } as React.ComponentProps<'div'>, props),
     render,
     state: { slot: 'avatar-group', size },
   });
-  return <AvatarGroupContext value={size}>{element}</AvatarGroupContext>;
+  return <GroupContext value={size}>{element}</GroupContext>;
 }
 
-function AvatarGroupCount({
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Avatar.Group.Props`
+namespace Group {
+  export type Props = useRender.ComponentProps<'div'> & {
+    /** The size of every avatar and the count in the group; wins over each avatar's own `size`. */
+    size?: Size;
+  };
+}
+
+function GroupCount({
   className,
   render,
   ...props
-}: useRender.ComponentProps<'div'>): React.JSX.Element {
+}: GroupCount.Props): React.JSX.Element {
   return (
     <Box<'div'>
       variant="secondary"
@@ -106,12 +128,10 @@ function AvatarGroupCount({
   );
 }
 
-export {
-  Avatar,
-  AvatarBadge,
-  AvatarFallback,
-  AvatarGroup,
-  AvatarGroupCount,
-  AvatarImage,
-};
-export type { AvatarGroupProps, AvatarProps, AvatarSize };
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Avatar.GroupCount.Props`
+namespace GroupCount {
+  export type Props = useRender.ComponentProps<'div'>;
+}
+
+export type { Size };
+export { Badge, Fallback, Group, GroupCount, Image, Root };

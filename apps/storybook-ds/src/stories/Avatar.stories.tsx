@@ -1,19 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type { AvatarSize } from '@workspace/ds/avatar';
-import {
-  Avatar,
-  AvatarBadge,
-  AvatarFallback,
-  AvatarGroup,
-  AvatarGroupCount,
-  AvatarImage,
-} from '@workspace/ds/avatar';
+import { Avatar } from '@workspace/ds/avatar';
 import { Stack } from '@workspace/ds/stack';
 
 import { PlusIcon } from '../support/icons';
 import { Captioned } from '../support/matrix';
 
-const SIZES = ['sm', 'md', 'lg'] as const satisfies readonly AvatarSize[];
+const SIZES = ['sm', 'md', 'lg'] as const satisfies readonly Avatar.Size[];
 
 function portrait(letter: string, color: string): string {
   const svg =
@@ -34,16 +26,16 @@ const ONLINE = { backgroundColor: 'var(--success-strong, #16a34a)' } as const;
 
 function Person({ person }: { person: (typeof PEOPLE)[number] }): React.JSX.Element {
   return (
-    <Avatar>
-      <AvatarImage src={person.src} alt={person.alt} />
-      <AvatarFallback>{person.fallback}</AvatarFallback>
-    </Avatar>
+    <Avatar.Root>
+      <Avatar.Image src={person.src} alt={person.alt} />
+      <Avatar.Fallback>{person.fallback}</Avatar.Fallback>
+    </Avatar.Root>
   );
 }
 
 const meta = {
   title: 'Components/Avatar',
-  component: Avatar,
+  component: Avatar.Root,
   tags: ['autodocs'],
   argTypes: {
     size: {
@@ -57,12 +49,12 @@ const meta = {
       description: {
         component:
           'A round picture of a person or entity, with initials as a fallback while the image is missing or loading. '
-          + 'Add `AvatarBadge` for a status dot and wrap several in `AvatarGroup` to stack them. '
+          + 'Add `Avatar.Badge` for a status dot and wrap several in `Avatar.Group` to stack them. '
           + 'Use `Media` for a square or ratio-shaped mark.',
       },
     },
   },
-} satisfies Meta<typeof Avatar>;
+} satisfies Meta<typeof Avatar.Root>;
 
 export default meta;
 
@@ -72,10 +64,10 @@ export const Demo: Story = {
   args: { size: 'md' },
   parameters: { docs: { description: { story: 'An avatar with an image and a fallback. Use the controls to change its size.' } } },
   render: (args) => (
-    <Avatar {...args}>
-      <AvatarImage src={PEOPLE[0].src} alt={PEOPLE[0].alt} />
-      <AvatarFallback>{PEOPLE[0].fallback}</AvatarFallback>
-    </Avatar>
+    <Avatar.Root {...args}>
+      <Avatar.Image src={PEOPLE[0].src} alt={PEOPLE[0].alt} />
+      <Avatar.Fallback>{PEOPLE[0].fallback}</Avatar.Fallback>
+    </Avatar.Root>
   ),
 };
 
@@ -85,10 +77,10 @@ export const Sizes: Story = {
     <Stack orientation="horizontal" gap="xl" align="end">
       {SIZES.map((size) => (
         <Captioned key={size} caption={size}>
-          <Avatar size={size}>
-            <AvatarImage src={PEOPLE[0].src} alt={PEOPLE[0].alt} />
-            <AvatarFallback>CN</AvatarFallback>
-          </Avatar>
+          <Avatar.Root size={size}>
+            <Avatar.Image src={PEOPLE[0].src} alt={PEOPLE[0].alt} />
+            <Avatar.Fallback>CN</Avatar.Fallback>
+          </Avatar.Root>
         </Captioned>
       ))}
     </Stack>
@@ -101,10 +93,10 @@ export const Fallback: Story = {
     <Stack orientation="horizontal" gap="xl" align="end">
       {SIZES.map((size) => (
         <Captioned key={size} caption={size}>
-          <Avatar size={size}>
-            <AvatarImage src="" alt="" />
-            <AvatarFallback>CN</AvatarFallback>
-          </Avatar>
+          <Avatar.Root size={size}>
+            <Avatar.Image src="" alt="" />
+            <Avatar.Fallback>CN</Avatar.Fallback>
+          </Avatar.Root>
         </Captioned>
       ))}
     </Stack>
@@ -117,22 +109,22 @@ export const Badges: Story = {
     <Stack orientation="horizontal" gap="xl" align="end">
       {SIZES.map((size) => (
         <Captioned key={`dot-${size}`} caption={`dot ${size}`}>
-          <Avatar size={size}>
-            <AvatarImage src={PEOPLE[2].src} alt={PEOPLE[2].alt} />
-            <AvatarFallback>ER</AvatarFallback>
-            <AvatarBadge style={ONLINE} />
-          </Avatar>
+          <Avatar.Root size={size}>
+            <Avatar.Image src={PEOPLE[2].src} alt={PEOPLE[2].alt} />
+            <Avatar.Fallback>ER</Avatar.Fallback>
+            <Avatar.Badge style={ONLINE} />
+          </Avatar.Root>
         </Captioned>
       ))}
       {SIZES.map((size) => (
         <Captioned key={`icon-${size}`} caption={`icon ${size}`}>
-          <Avatar size={size}>
-            <AvatarImage src={PEOPLE[1].src} alt={PEOPLE[1].alt} />
-            <AvatarFallback>PP</AvatarFallback>
-            <AvatarBadge>
+          <Avatar.Root size={size}>
+            <Avatar.Image src={PEOPLE[1].src} alt={PEOPLE[1].alt} />
+            <Avatar.Fallback>PP</Avatar.Fallback>
+            <Avatar.Badge>
               <PlusIcon />
-            </AvatarBadge>
-          </Avatar>
+            </Avatar.Badge>
+          </Avatar.Root>
         </Captioned>
       ))}
     </Stack>
@@ -144,23 +136,23 @@ export const Groups: Story = {
   render: () => (
     <Stack gap="xl">
       <Captioned caption="plain">
-        <AvatarGroup>
+        <Avatar.Group>
           {PEOPLE.map((person) => <Person key={person.alt} person={person} />)}
-        </AvatarGroup>
+        </Avatar.Group>
       </Captioned>
       <Captioned caption="count">
-        <AvatarGroup>
+        <Avatar.Group>
           {PEOPLE.map((person) => <Person key={person.alt} person={person} />)}
-          <AvatarGroupCount>+3</AvatarGroupCount>
-        </AvatarGroup>
+          <Avatar.GroupCount>+3</Avatar.GroupCount>
+        </Avatar.Group>
       </Captioned>
       <Captioned caption="icon">
-        <AvatarGroup>
+        <Avatar.Group>
           {PEOPLE.map((person) => <Person key={person.alt} person={person} />)}
-          <AvatarGroupCount>
+          <Avatar.GroupCount>
             <PlusIcon />
-          </AvatarGroupCount>
-        </AvatarGroup>
+          </Avatar.GroupCount>
+        </Avatar.Group>
       </Captioned>
     </Stack>
   ),
@@ -172,15 +164,15 @@ export const Rtl: Story = {
     <div dir="rtl">
       <Stack orientation="horizontal" gap="2xl">
         <Person person={PEOPLE[0]} />
-        <Avatar>
-          <AvatarImage src={PEOPLE[2].src} alt={PEOPLE[2].alt} />
-          <AvatarFallback>ER</AvatarFallback>
-          <AvatarBadge style={ONLINE} />
-        </Avatar>
-        <AvatarGroup>
+        <Avatar.Root>
+          <Avatar.Image src={PEOPLE[2].src} alt={PEOPLE[2].alt} />
+          <Avatar.Fallback>ER</Avatar.Fallback>
+          <Avatar.Badge style={ONLINE} />
+        </Avatar.Root>
+        <Avatar.Group>
           {PEOPLE.map((person) => <Person key={person.alt} person={person} />)}
-          <AvatarGroupCount>+3</AvatarGroupCount>
-        </AvatarGroup>
+          <Avatar.GroupCount>+3</Avatar.GroupCount>
+        </Avatar.Group>
       </Stack>
     </div>
   ),

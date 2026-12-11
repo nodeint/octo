@@ -1,7 +1,6 @@
 import type { OmitFromUnion } from '../../lib/paint';
 import { Box } from '../box';
-import { Button } from '../button';
-import { Stack } from '../stack';
+import type { Button } from '../button';
 
 /** The control height scale shared with `Button`, `Select` and `Toggle`. */
 type SkeletonSize = Button.Size;
@@ -28,8 +27,9 @@ const SHAPE_RADIUS = { rect: 'sm', text: 'xs', circle: undefined } as const;
 /**
  * A pulsing placeholder for content that is still loading. It is hidden from assistive technology; mark the region
  * that loads with `aria-busy="true"` so the wait is announced once. The pulse stops under `prefers-reduced-motion`.
+ * For a paragraph, put several `shape="text"` skeletons in a `Stack`.
  */
-function Skeleton({ className, shape = 'rect', size, ...props }: SkeletonProps): React.JSX.Element {
+function Skeleton({ className, shape = 'rect', size, ...props }: Skeleton.Props): React.JSX.Element {
   const isUnpainted = props.tone === undefined && props.variant === undefined;
   const painted = isUnpainted ? { ...props, variant: 'secondary' as const } : props;
   return (
@@ -45,25 +45,11 @@ function Skeleton({ className, shape = 'rect', size, ...props }: SkeletonProps):
   );
 }
 
-type SkeletonTextProps = OmitFromUnion<Stack.Props, 'children' | 'orientation' | 'align' | 'wrap'> & {
-  /** How many lines. The last one is shorter. Default 3. */
-  lines?: number;
-};
-
-/** A paragraph of `text` skeleton lines. The last line is three quarters wide, unless there is only one. */
-function SkeletonText({ lines = 3, gap = 'sm', ...props }: SkeletonTextProps): React.JSX.Element {
-  return (
-    <Stack data-skeleton="text" gap={gap} {...props}>
-      {Array.from({ length: lines }, (_, index) => (
-        <Skeleton
-          key={index}
-          shape="text"
-          style={index === lines - 1 && lines > 1 ? { width: '75%' } : undefined}
-        />
-      ))}
-    </Stack>
-  );
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Skeleton.Props` and the value types
+namespace Skeleton {
+  export type Props = SkeletonProps;
+  export type Shape = SkeletonShape;
+  export type Size = SkeletonSize;
 }
 
-export { Skeleton, SkeletonText };
-export type { SkeletonProps, SkeletonShape, SkeletonSize, SkeletonTextProps };
+export { Skeleton };

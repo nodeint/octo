@@ -1,4 +1,4 @@
-import { Avatar, AvatarFallback, AvatarImage } from '@workspace/ds';
+import { Avatar } from '@workspace/ds';
 import { Badge } from '@workspace/ds/badge';
 import { Button } from '@workspace/ds/button';
 import { CollapsibleTrigger } from '@workspace/ds/collapsible';
@@ -106,10 +106,10 @@ export function AdminSidebar(props: SidebarProps): React.JSX.Element {
         <SidebarMenu aria-label="Account" width="full">
           <SidebarButton size="lg">
             <SidebarButtonAddon>
-              <Avatar>
-                <AvatarImage src="" alt="" />
-                <AvatarFallback>AL</AvatarFallback>
-              </Avatar>
+              <Avatar.Root>
+                <Avatar.Image src="" alt="" />
+                <Avatar.Fallback>AL</Avatar.Fallback>
+              </Avatar.Root>
             </SidebarButtonAddon>
             <SidebarButtonTrigger tooltip="Account">
               Ada Lovelace

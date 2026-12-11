@@ -24,7 +24,7 @@ function Badge({
   bordered,
   render,
   ...props
-}: BadgeProps): React.JSX.Element {
+}: Badge.Props): React.JSX.Element {
   const paint = resolveSurfacePaint({ variant, tone, emphasis }, 'outline');
   return useRender({
     defaultTagName: 'span',
@@ -46,5 +46,11 @@ function Badge({
   });
 }
 
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Badge.Props` and the value types
+namespace Badge {
+  export type Props = BadgeProps;
+  export type Size = BadgeSize;
+  export type Variant = BadgeVariant;
+}
+
 export { Badge };
-export type { BadgeProps, BadgeSize, BadgeVariant };

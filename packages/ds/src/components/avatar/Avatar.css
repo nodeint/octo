@@ -1,133 +1,135 @@
 /* Box follows the control ladder by size: sm is control-sm, default is control-md, lg is control-lg. */
-[data-avatar='root'] {
-  --avatar-ring: 0 0 0 calc(var(--surface-border-width) * 2) var(--base-bg); /* the gap that cuts a badge or an overlapping avatar out of its neighbor */
+@layer components {
+  [data-avatar='root'] {
+    --avatar-ring: 0 0 0 calc(var(--surface-border-width) * 2) var(--base-bg); /* the gap that cuts a badge or an overlapping avatar out of its neighbor */
 
-  position: relative;
-  display: flex;
-  flex-shrink: 0;
-  width: var(--avatar-size);
-  height: var(--avatar-size);
-  border-radius: var(--radius-round);
-  user-select: none;
-}
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+    width: var(--avatar-size);
+    height: var(--avatar-size);
+    border-radius: var(--radius-round);
+    user-select: none;
+  }
 
-/* The size scale lives on the avatar and on the group, so the count and the overlap read one value. */
-[data-avatar='root'],
-[data-avatar='group'] {
-  --avatar-size: var(--control-height-md);
-}
+  /* The size scale lives on the avatar and on the group, so the count and the overlap read one value. */
+  [data-avatar='root'],
+  [data-avatar='group'] {
+    --avatar-size: var(--control-height-md);
+  }
 
-[data-avatar='root'][data-size='sm'],
-[data-avatar='group'][data-size='sm'] {
-  --avatar-size: var(--control-height-sm);
-}
+  [data-avatar='root'][data-size='sm'],
+  [data-avatar='group'][data-size='sm'] {
+    --avatar-size: var(--control-height-sm);
+  }
 
-[data-avatar='root'][data-size='lg'],
-[data-avatar='group'][data-size='lg'] {
-  --avatar-size: var(--control-height-lg);
-}
+  [data-avatar='root'][data-size='lg'],
+  [data-avatar='group'][data-size='lg'] {
+    --avatar-size: var(--control-height-lg);
+  }
 
-[data-avatar='root']::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: var(--radius-round);
-  mix-blend-mode: darken;
-}
+  [data-avatar='root']::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-round);
+    mix-blend-mode: darken;
+  }
 
-[data-avatar='image'] {
-  width: 100%;
-  height: 100%;
-  aspect-ratio: 1;
-  border-radius: var(--radius-round);
-  object-fit: cover;
-}
+  [data-avatar='image'] {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1;
+    border-radius: var(--radius-round);
+    object-fit: cover;
+  }
 
-[data-avatar='fallback'] {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-  border-radius: var(--radius-round);
-  font-size: var(--role-description-size);
-  line-height: var(--role-description-leading);
-  letter-spacing: var(--role-description-tracking);
-}
+  [data-avatar='fallback'] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-round);
+    font-size: var(--role-description-size);
+    line-height: var(--role-description-leading);
+    letter-spacing: var(--role-description-tracking);
+  }
 
-[data-avatar='root'][data-size='sm'] [data-avatar='fallback'] {
-  font-size: var(--role-body-sm-size);
-  line-height: var(--role-body-sm-leading);
-  letter-spacing: var(--role-body-sm-tracking);
-}
+  [data-avatar='root'][data-size='sm'] [data-avatar='fallback'] {
+    font-size: var(--role-body-sm-size);
+    line-height: var(--role-body-sm-leading);
+    letter-spacing: var(--role-body-sm-tracking);
+  }
 
-[data-avatar='badge'] {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  z-index: var(--z-raised);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--radius-round);
-  box-shadow: var(--avatar-ring);
-  user-select: none;
-}
+  [data-avatar='badge'] {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: var(--z-raised);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-round);
+    box-shadow: var(--avatar-ring);
+    user-select: none;
+  }
 
-[data-avatar='root'][data-size='sm'] [data-avatar='badge'] {
-  width: calc(var(--avatar-badge-size) * 0.75);
-  height: calc(var(--avatar-badge-size) * 0.75);
-}
+  [data-avatar='root'][data-size='sm'] [data-avatar='badge'] {
+    width: calc(var(--avatar-badge-size) * 0.75);
+    height: calc(var(--avatar-badge-size) * 0.75);
+  }
 
-[data-avatar='root'][data-size='sm'] [data-avatar='badge'] > svg {
-  display: none;
-}
+  [data-avatar='root'][data-size='sm'] [data-avatar='badge'] > svg {
+    display: none;
+  }
 
-[data-avatar='root'][data-size='md'] [data-avatar='badge']{
-  width: var(--avatar-badge-size);
-  height: var(--avatar-badge-size);
-}
+  [data-avatar='root'][data-size='md'] [data-avatar='badge']{
+    width: var(--avatar-badge-size);
+    height: var(--avatar-badge-size);
+  }
 
-[data-avatar='root'][data-size='lg'] [data-avatar='badge'] {
-  width: calc(var(--avatar-badge-size) * 1.25);
-  height: calc(var(--avatar-badge-size) * 1.25);
-}
+  [data-avatar='root'][data-size='lg'] [data-avatar='badge'] {
+    width: calc(var(--avatar-badge-size) * 1.25);
+    height: calc(var(--avatar-badge-size) * 1.25);
+  }
 
-[data-avatar='group'] {
-  --avatar-group-overlap: 0.25; /* share of the avatar size that the next avatar covers */
+  [data-avatar='group'] {
+    --avatar-group-overlap: 0.25; /* share of the avatar size that the next avatar covers */
 
-  display: flex;
-}
+    display: flex;
+  }
 
-[data-avatar='group'] > * + * {
-  margin-inline-start: calc(var(--avatar-size) * var(--avatar-group-overlap) * -1);
-}
+  [data-avatar='group'] > * + * {
+    margin-inline-start: calc(var(--avatar-size) * var(--avatar-group-overlap) * -1);
+  }
 
-[data-avatar='group'] [data-avatar='root'] {
-  box-shadow: var(--avatar-ring);
-}
+  [data-avatar='group'] [data-avatar='root'] {
+    box-shadow: var(--avatar-ring);
+  }
 
-[data-avatar='group-count'] {
-  position: relative;
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: var(--avatar-size);
-  height: var(--avatar-size);
-  border-radius: var(--radius-round);
-  font-size: var(--role-description-size);
-  line-height: var(--role-description-leading);
-  letter-spacing: var(--role-description-tracking);
-  box-shadow: var(--avatar-ring);
-}
+  [data-avatar='group-count'] {
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--avatar-size);
+    height: var(--avatar-size);
+    border-radius: var(--radius-round);
+    font-size: var(--role-description-size);
+    line-height: var(--role-description-leading);
+    letter-spacing: var(--role-description-tracking);
+    box-shadow: var(--avatar-ring);
+  }
 
-[data-avatar='group-count'] > svg {
-  width: var(--icon-lg);
-  height: var(--icon-lg);
-}
+  [data-avatar='group-count'] > svg {
+    width: var(--icon-lg);
+    height: var(--icon-lg);
+  }
 
-[data-avatar='group'][data-size='sm'] [data-avatar='group-count'] > svg {
-  width: var(--icon-md);
-  height: var(--icon-md);
+  [data-avatar='group'][data-size='sm'] [data-avatar='group-count'] > svg {
+    width: var(--icon-md);
+    height: var(--icon-md);
+  }
 }

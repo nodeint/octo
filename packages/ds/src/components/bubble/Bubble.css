@@ -1,37 +1,57 @@
 /*
  * DOM contract: the bubble is a transparent column, and data-bubble="content" is the painted box.
  * Anything else in the column (a show-more control) sits below the box.
- * The paint, padding and corner radius come from the Box props of the content; this file keeps only the rest.
+ * The column layout, padding and radius are selected here by the part's own hook. The paint is the shared --variant-*
+ * colors, which data-paint (set from the Root) selects, so a render replacement looks the same as the default element.
  */
-[data-bubble='root'] {
-  position: relative;
-  width: fit-content;
-  max-width: 80%;
-  min-width: 0;
-}
+@layer components {
+  [data-bubble='root'],
+  [data-bubble='group'],
+  [data-bubble='content'] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--surface-space-xs);
+  }
 
-[data-bubble='root'][data-align='end'] {
-  align-self: flex-end;
-}
+  [data-bubble='root'] {
+    position: relative;
+    width: fit-content;
+    max-width: 80%;
+    min-width: 0;
+  }
 
-[data-bubble='content'] {
-  align-items: flex-start;
-  width: fit-content;
-  max-width: 100%;
-  min-width: 0;
-  overflow: hidden;
-  overflow-wrap: anywhere;
-}
+  [data-bubble='root'][data-align='end'] {
+    align-self: flex-end;
+  }
 
-[data-bubble='content']:is(button, a) {
-  text-align: start;
-  outline: none;
-}
+  [data-bubble='content'] {
+    padding: var(--surface-space-md) var(--surface-space-lg);
+    border: 0 solid var(--variant-border);
+    border-radius: var(--surface-radius-md);
+    color: var(--variant-fg);
+    background-color: var(--variant-bg);
+    align-items: flex-start;
+    width: fit-content;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+  }
 
-[data-bubble='root'][data-align='end'] > [data-bubble='content'] {
-  align-self: flex-end;
-}
+  [data-bubble='content'][data-bordered='true'] {
+    border-width: var(--surface-border-width);
+  }
 
-[data-bubble='group'] {
-  min-width: 0;
+  [data-bubble='content']:is(button, a) {
+    text-align: start;
+    outline: none;
+  }
+
+  [data-bubble='root'][data-align='end'] > [data-bubble='content'] {
+    align-self: flex-end;
+  }
+
+  [data-bubble='group'] {
+    min-width: 0;
+  }
 }

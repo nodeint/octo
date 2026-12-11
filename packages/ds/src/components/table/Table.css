@@ -1,80 +1,82 @@
-[data-table='container'] {
-  position: relative;
-  width: 100%;
-  overflow-x: auto;
-}
+@layer components {
+  [data-table='container'] {
+    position: relative;
+    width: 100%;
+    overflow-x: auto;
+  }
 
-[data-table='root'] {
-  width: 100%;
-  caption-side: bottom;
-}
+  [data-table='root'] {
+    width: 100%;
+    caption-side: bottom;
+  }
 
-[data-table='header'] tr {
-  border-bottom: var(--surface-border-width) solid var(--base-border-subtle);
-}
+  [data-table='header'] tr {
+    border-bottom: var(--surface-border-width) solid var(--base-border-subtle);
+  }
 
-[data-table='body'] tr:last-child {
-  border-width: 0;
-}
+  [data-table='body'] tr:last-child {
+    border-width: 0;
+  }
 
-[data-table='footer'] {
-  border-top: var(--surface-border-width) solid var(--base-border-subtle);
-  background-color: var(--base-bg-secondary);
-  font-size: var(--role-label-size);
-  line-height: var(--role-label-leading);
-  letter-spacing: var(--role-label-tracking);
-  font-weight: var(--role-label-weight);
-}
+  [data-table='footer'] {
+    border-top: var(--surface-border-width) solid var(--base-border-subtle);
+    background-color: var(--base-bg-secondary);
+    font-size: var(--role-label-size);
+    line-height: var(--role-label-leading);
+    letter-spacing: var(--role-label-tracking);
+    font-weight: var(--role-label-weight);
+  }
 
-[data-table='footer'] > tr:last-child {
-  border-bottom-width: 0;
-}
+  [data-table='footer'] > tr:last-child {
+    border-bottom-width: 0;
+  }
 
-[data-table='row'] {
-  border-bottom: var(--surface-border-width) solid var(--base-border-subtle);
-  transition-property: color, background-color;
-  transition-duration: var(--motion-duration-fast);
-  transition-timing-function: var(--default-transition-timing-function);
-}
+  [data-table='row'] {
+    border-bottom: var(--surface-border-width) solid var(--base-border-subtle);
+    transition-property: color, background-color;
+    transition-duration: var(--motion-duration-fast);
+    transition-timing-function: var(--default-transition-timing-function);
+  }
 
-[data-table='row']:hover {
-  background-color: var(--base-bg-hover);
-}
+  [data-table='row']:hover {
+    background-color: var(--base-bg-hover);
+  }
 
-[data-table='row']:has([aria-expanded='true']),
-[data-table='row'][data-state='selected'] {
-  background-color: var(--base-bg-secondary);
-}
+  [data-table='row']:has([aria-expanded='true']),
+  [data-table='row'][data-state='selected'] {
+    background-color: var(--base-bg-secondary);
+  }
 
-[data-table='head'] {
-  height: var(--control-height-md);
-  padding-inline: var(--surface-space-sm);
-  text-align: start;
-  vertical-align: middle;
-  font-size: var(--role-label-size);
-  line-height: var(--role-label-leading);
-  letter-spacing: var(--role-label-tracking);
-  font-weight: var(--role-label-weight);
-  white-space: nowrap;
-  color: var(--variant-fg);
-}
+  [data-table='head'] {
+    height: var(--control-height-md);
+    padding-inline: var(--surface-space-sm);
+    text-align: start;
+    vertical-align: middle;
+    font-size: var(--role-label-size);
+    line-height: var(--role-label-leading);
+    letter-spacing: var(--role-label-tracking);
+    font-weight: var(--role-label-weight);
+    white-space: nowrap;
+    color: var(--variant-fg);
+  }
 
-[data-table='cell'] {
-  padding: var(--surface-space-sm);
-  vertical-align: middle;
-  white-space: nowrap;
-}
+  [data-table='cell'] {
+    padding: var(--surface-space-sm);
+    vertical-align: middle;
+    white-space: nowrap;
+  }
 
-[data-table='head']:has([role='checkbox']),
-[data-table='cell']:has([role='checkbox']) {
-  padding-inline-end: 0;
-}
+  [data-table='head']:has([role='checkbox']),
+  [data-table='cell']:has([role='checkbox']) {
+    padding-inline-end: 0;
+  }
 
-[data-table='caption'] {
-  margin-block-start: var(--surface-space-md);
-  font-size: var(--role-description-size);
-  line-height: var(--role-description-leading);
-  letter-spacing: var(--role-description-tracking);
-  font-weight: var(--role-description-weight);
-  color: var(--variant-fg-subtle);
+  [data-table='caption'] {
+    margin-block-start: var(--surface-space-md);
+    font-size: var(--role-description-size);
+    line-height: var(--role-description-leading);
+    letter-spacing: var(--role-description-tracking);
+    font-weight: var(--role-description-weight);
+    color: var(--variant-fg-subtle);
+  }
 }
