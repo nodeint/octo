@@ -40,6 +40,7 @@ export * from './components/radio-group';
 export * from './components/scroll-area';
 export * from './components/scrollable';
 export * from './components/select';
+export * from './components/sensitive-input';
 export * from './components/separator';
 export * from './components/sidebar';
 export * from './components/skeleton';

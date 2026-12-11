@@ -58,6 +58,7 @@
     "./scroll-area": "./src/components/scroll-area/index.ts",
     "./scrollable": "./src/components/scrollable/index.ts",
     "./select": "./src/components/select/index.ts",
+    "./sensitive-input": "./src/components/sensitive-input/index.ts",
     "./separator": "./src/components/separator/index.ts",
     "./sidebar": "./src/components/sidebar/index.ts",
     "./skeleton": "./src/components/skeleton/index.ts",

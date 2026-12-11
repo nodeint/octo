@@ -10,6 +10,8 @@ type InputProps = Omit<React.ComponentProps<'input'>, 'width'> & {
   width?: FieldWidth;
   /** Base UI controlled callback. The native `onChange` event is not enough for a controlled input. */
   onValueChange?: (value: string) => void;
+  /** Replaces the rendered `<input>`; the function form receives the field state. */
+  render?: InputPrimitive.Props['render'];
 };
 
 function Input({ className, type, width, onChange, ...props }: Input.Props): React.JSX.Element {

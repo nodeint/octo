@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add `SensitiveInput`, a masked field for passwords and API keys with `Root`, `Input`, `Toggle` and `Copy` parts.
 - Export `Select`, `Combobox`, `DropdownMenu` and `ContextMenu` as namespaces (breaking): parts take the old suffix and
   Base UI names (`SelectLabel` is `Select.GroupLabel`, `DropdownMenuSubTrigger` is `SubmenuTrigger`);
   `useComboboxAnchor` is `Combobox.useAnchor`. Popups no longer add the portal or positioner: assemble `Portal`,

@@ -1,0 +1,15 @@
+/*
+ * DOM contract: root data-sensitive-input=root (also an InputGroup root), data-sensitive-input=input,
+ * data-sensitive-input=toggle, data-sensitive-input=copy.
+ */
+@layer components {
+  /* Edge draws its own reveal button inside a password input; the toggle replaces it. */
+  [data-sensitive-input='input']::-ms-reveal {
+    display: none;
+  }
+
+  /* The toggle sets aria-pressed while the value shows; the field keeps its own hover, with no pressed fill. */
+  [data-action='root'][data-sensitive-input='toggle'][aria-pressed='true']:not(:hover) {
+    background-color: transparent;
+  }
+}

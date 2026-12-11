@@ -71,6 +71,7 @@ In the **Shape** column, `Single` is one component and `Compound` is a namespace
 | ScrollArea | `scroll-area` | Compound | A scrollable region with an overlay scrollbar |
 | Scrollable | `scrollable` | Compound | An overflowing strip or list with faded ends and arrows |
 | Select | `select` | Compound | A single choice from a known list |
+| SensitiveInput | `sensitive-input` | Compound | A password or API key field with show/hide and copy |
 | Separator | `separator` | Single | A divider line between groups |
 | Sidebar | `sidebar` | Compound | A navigation or tools column beside the main area |
 | Skeleton | `skeleton` | Single | A loading placeholder for content of a known shape |
