@@ -3,32 +3,48 @@
 import { AlertDialog as AlertDialogPrimitive } from '@base-ui/react/alert-dialog';
 import * as React from 'react';
 
-import type { OmitFromUnion } from '../../lib/paint';
-import { cn } from '../../lib/utils';
 import { Button } from '../button';
 import { Panel } from '../panel';
 
 /** The width step of the dialog, from the `--surface-w-*` scale (`modal.css`). */
-type AlertDialogSize = 'md' | 'sm';
+type Size = 'md' | 'sm';
 
-type AlertDialogActionProps = Button.Props;
-type AlertDialogCancelProps = OmitFromUnion<Button.Props, 'render'>;
-
-function AlertDialog(props: AlertDialogPrimitive.Root.Props): React.JSX.Element {
+/**
+ * An alert dialog: assemble `AlertDialog.Root`, a `AlertDialog.Trigger`, and in a `AlertDialog.Portal` a
+ * `AlertDialog.Backdrop` and the `AlertDialog.Popup`.
+ */
+function Root(props: Root.Props): React.JSX.Element {
   return <AlertDialogPrimitive.Root {...props} />;
 }
 
-function AlertDialogTrigger(props: AlertDialogPrimitive.Trigger.Props): React.JSX.Element {
-  return <AlertDialogPrimitive.Trigger {...props} />;
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `AlertDialog.Root.Props`
+namespace Root {
+  export type Props = AlertDialogPrimitive.Root.Props;
 }
 
-function AlertDialogPortal(props: AlertDialogPrimitive.Portal.Props): React.JSX.Element {
-  return <AlertDialogPrimitive.Portal {...props} />;
+function Trigger({ className, ...props }: Trigger.Props): React.JSX.Element {
+  return <AlertDialogPrimitive.Trigger data-alert-dialog="trigger" className={className} {...props} />;
 }
 
-function AlertDialogOverlay({ className, ...props }: AlertDialogPrimitive.Backdrop.Props): React.JSX.Element {
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `AlertDialog.Trigger.Props`
+namespace Trigger {
+  export type Props = AlertDialogPrimitive.Trigger.Props;
+}
+
+function Portal(props: Portal.Props): React.JSX.Element {
+  return <AlertDialogPrimitive.Portal data-alert-dialog="portal" {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `AlertDialog.Portal.Props`
+namespace Portal {
+  export type Props = AlertDialogPrimitive.Portal.Props;
+}
+
+/** The scrim behind the popup. Put it in the `AlertDialog.Portal`, before the popup. */
+function Backdrop({ className, ...props }: Backdrop.Props): React.JSX.Element {
   return (
     <AlertDialogPrimitive.Backdrop
+      data-alert-dialog="backdrop"
       data-modal="overlay"
       data-modal-placement="centered"
       className={className}
@@ -37,102 +53,143 @@ function AlertDialogOverlay({ className, ...props }: AlertDialogPrimitive.Backdr
   );
 }
 
-type AlertDialogContentProps = AlertDialogPrimitive.Popup.Props & {
-  /** The width of the dialog. Default `md`. */
-  size?: AlertDialogSize;
-};
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `AlertDialog.Backdrop.Props`
+namespace Backdrop {
+  export type Props = AlertDialogPrimitive.Backdrop.Props;
+}
 
-/** The dialog in a portal, over its overlay. It is a `Panel`, so its parts are the `Panel` parts. */
-function AlertDialogContent({ className, size = 'md', ...props }: AlertDialogContentProps): React.JSX.Element {
+/** The dialog surface. It is a `Panel` by default, so its parts are the `Panel` parts. */
+function Popup({ className, render, size = 'md', ...props }: Popup.Props): React.JSX.Element {
   return (
-    <AlertDialogPortal>
-      <AlertDialogOverlay />
-      <AlertDialogPrimitive.Popup
-        data-size={size}
-        render={<Panel.Root tone="base" emphasis="surface-elevate" />}
-        data-modal="content"
-        data-modal-placement="centered"
-        className={className}
-        {...props}
-      />
-    </AlertDialogPortal>
+    <AlertDialogPrimitive.Popup
+      data-size={size}
+      render={render ?? <Panel.Root tone="base" emphasis="surface-elevate" />}
+      data-alert-dialog="popup"
+      data-modal="content"
+      data-modal-placement="centered"
+      className={className}
+      {...props}
+    />
   );
 }
 
-function AlertDialogHeader(props: Panel.Header.Props): React.JSX.Element {
-  return <Panel.Header {...props} />;
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `AlertDialog.Popup.Props`
+namespace Popup {
+  export type Props = AlertDialogPrimitive.Popup.Props & {
+    /** The width of the dialog. Default `md`. */
+    size?: Size;
+  };
 }
 
-function AlertDialogHeaderMedia(props: Panel.HeaderMedia.Props): React.JSX.Element {
-  return <Panel.HeaderMedia {...props} />;
+function Header({ className, ...props }: Header.Props): React.JSX.Element {
+  return <Panel.Header data-alert-dialog="header" className={className} {...props} />;
 }
 
-function AlertDialogHeaderContent(props: Panel.HeaderContent.Props): React.JSX.Element {
-  return <Panel.HeaderContent {...props} />;
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `AlertDialog.Header.Props`
+namespace Header {
+  export type Props = Panel.Header.Props;
 }
 
-function AlertDialogTitle(props: AlertDialogPrimitive.Title.Props): React.JSX.Element {
+function HeaderMedia({ className, ...props }: HeaderMedia.Props): React.JSX.Element {
+  return <Panel.HeaderMedia data-alert-dialog="header-media" className={className} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `AlertDialog.HeaderMedia.Props`
+namespace HeaderMedia {
+  export type Props = Panel.HeaderMedia.Props;
+}
+
+function HeaderContent({ className, ...props }: HeaderContent.Props): React.JSX.Element {
+  return <Panel.HeaderContent data-alert-dialog="header-content" className={className} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `AlertDialog.HeaderContent.Props`
+namespace HeaderContent {
+  export type Props = Panel.HeaderContent.Props;
+}
+
+function Title({ className, render, ...props }: Title.Props): React.JSX.Element {
   return (
     <AlertDialogPrimitive.Title
-      render={<Panel.HeaderTitle />}
+      data-alert-dialog="title"
+      className={className}
+      render={render ?? <Panel.HeaderTitle />}
       {...props}
     />
   );
 }
 
-function AlertDialogDescription(props: AlertDialogPrimitive.Description.Props): React.JSX.Element {
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `AlertDialog.Title.Props`
+namespace Title {
+  export type Props = AlertDialogPrimitive.Title.Props;
+}
+
+function Description({ className, render, ...props }: Description.Props): React.JSX.Element {
   return (
     <AlertDialogPrimitive.Description
-      render={<Panel.HeaderDescription />}
+      data-alert-dialog="description"
+      className={className}
+      render={render ?? <Panel.HeaderDescription />}
       {...props}
     />
   );
 }
 
-function AlertDialogFooter({ className, ...props }: Panel.Footer.Props): React.JSX.Element {
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `AlertDialog.Description.Props`
+namespace Description {
+  export type Props = AlertDialogPrimitive.Description.Props;
+}
+
+/** The band of actions. They are right-aligned unless `justify` says otherwise. */
+function Footer({ className, ...props }: Footer.Props): React.JSX.Element {
+  return <Panel.Footer data-alert-dialog="footer" className={className} justify="flex-end" {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `AlertDialog.Footer.Props`
+namespace Footer {
+  export type Props = Panel.Footer.Props;
+}
+
+/** A `Button`. It does not close the dialog; the caller decides what confirming does. */
+function Action({ className, ...props }: Action.Props): React.JSX.Element {
+  return <Button data-alert-dialog="action" className={className} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `AlertDialog.Action.Props`
+namespace Action {
+  export type Props = Button.Props;
+}
+
+/** Closes the dialog. It is an `outline` `Button` by default; pass `render` to wear another. */
+function Cancel({ className, render, ...props }: Cancel.Props): React.JSX.Element {
   return (
-    <Panel.Footer
-      className={cn('modal-footer', className)}
-      justify="flex-end"
+    <AlertDialogPrimitive.Close
+      data-alert-dialog="cancel"
+      className={className}
+      render={render ?? <Button variant="outline" />}
       {...props}
     />
   );
 }
 
-/** An `Button` with the primary paint. It does not close the dialog; the caller decides what confirming does. */
-function AlertDialogAction(props: AlertDialogActionProps): React.JSX.Element {
-  return <Button {...props} />;
-}
-
-/** An `Button` that closes the dialog. Its paint is `outline` unless the caller picks one. */
-function AlertDialogCancel(props: AlertDialogCancelProps): React.JSX.Element {
-  const paint = props.tone === undefined ? { variant: 'outline' as const, ...props } : props;
-  return (
-    <Button
-      render={<AlertDialogPrimitive.Close />}
-      {...paint}
-    />
-  );
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `AlertDialog.Cancel.Props`
+namespace Cancel {
+  export type Props = AlertDialogPrimitive.Close.Props;
 }
 
 export {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogHeaderContent,
-  AlertDialogHeaderMedia,
-  AlertDialogOverlay,
-  AlertDialogPortal,
-  AlertDialogTitle,
-  AlertDialogTrigger,
+  Action,
+  Backdrop,
+  Cancel,
+  Description,
+  Footer,
+  Header,
+  HeaderContent,
+  HeaderMedia,
+  Popup,
+  Portal,
+  Root,
+  Title,
+  Trigger,
 };
-export type {
-  AlertDialogActionProps,
-  AlertDialogCancelProps,
-  AlertDialogContentProps,
-  AlertDialogSize,
-};
+export type { Size };

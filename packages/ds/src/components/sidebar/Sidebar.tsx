@@ -9,14 +9,7 @@ import { cn } from '../../lib/utils';
 import { Action } from '../action';
 import { Button } from '../button';
 import { Collapsible } from '../collapsible';
-import {
-  Drawer,
-  DrawerContent,
-  DrawerContentPopup,
-  DrawerOverlay,
-  DrawerPortal,
-  DrawerViewport,
-} from '../drawer/Drawer';
+import { Drawer } from '../drawer';
 import { Icon } from '../icon';
 import { List } from '../list';
 import { Panel } from '../panel';
@@ -24,7 +17,7 @@ import { ScrollArea } from '../scroll-area';
 import { Separator } from '../separator';
 import { Stack } from '../stack';
 import type { Text } from '../text';
-import { Tooltip, TooltipContent, TooltipPopup, TooltipTrigger } from '../tooltip/Tooltip';
+import { Tooltip } from '../tooltip';
 import {
   Tree,
   TreeBranch,
@@ -204,22 +197,28 @@ function Sidebar({
   if (overlay) {
     return (
       <SidebarSideContext.Provider value={side}>
-        <Drawer
+        <Drawer.Root
           side={side}
           open={mode === 'expanded'}
           onOpenChange={(open) => setMode(open ? 'expanded' : 'hidden')}
         >
-          <DrawerPortal>
-            <DrawerOverlay />
-            <DrawerViewport>
-              <DrawerContentPopup aria-label={label}>
-                <DrawerContent size="sm" data-sidebar="overlay" className={className} {...props}>
+          {/* Temporary: assembles the drawer parts until P9 moves them to the consumer. */}
+          <Drawer.Portal>
+            <Drawer.Backdrop />
+            <Drawer.Viewport>
+              <Drawer.Popup aria-label={label}>
+                <Drawer.Content
+                  render={<Panel.Root size="sm" tone="base" emphasis="surface-elevate" shadow="overlay" />}
+                  data-sidebar="overlay"
+                  className={className}
+                  {...props}
+                >
                   {children}
-                </DrawerContent>
-              </DrawerContentPopup>
-            </DrawerViewport>
-          </DrawerPortal>
-        </Drawer>
+                </Drawer.Content>
+              </Drawer.Popup>
+            </Drawer.Viewport>
+          </Drawer.Portal>
+        </Drawer.Root>
       </SidebarSideContext.Provider>
     );
   }
@@ -386,15 +385,22 @@ function SidebarButtonTrigger({ tooltip, children, ...props }: SidebarButtonTrig
   );
   // The tooltip wraps the trigger in every mode, so the label keeps its element when the rail folds and can fade out.
   return (
-    <Tooltip disabled={!isIconOnly || tooltipLabel === undefined}>
-      <TooltipTrigger render={trigger} />
+    <Tooltip.Root disabled={!isIconOnly || tooltipLabel === undefined}>
+      <Tooltip.Trigger render={trigger} />
       {tooltipLabel !== undefined && (
         // The trigger's own box is the label, which the rail hides: the tooltip points at the row, whose icon stays.
-        <TooltipPopup side={side === 'left' ? 'right' : 'left'} anchor={() => labelRef.current?.closest("[data-tree='row']") ?? null}>
-          <TooltipContent>{tooltipLabel}</TooltipContent>
-        </TooltipPopup>
+        <Tooltip.Portal>
+          <Tooltip.Positioner side={side === 'left' ? 'right' : 'left'} anchor={() => labelRef.current?.closest("[data-tree='row']") ?? null}>
+            <Tooltip.Popup>
+              <Tooltip.Content>
+                {tooltipLabel}
+                <Tooltip.Arrow />
+              </Tooltip.Content>
+            </Tooltip.Popup>
+          </Tooltip.Positioner>
+        </Tooltip.Portal>
       )}
-    </Tooltip>
+    </Tooltip.Root>
   );
 }
 

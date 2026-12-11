@@ -1,9 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '@workspace/ds/button';
-import { Dialog, DialogBody, DialogClose, DialogCloseButton, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogHeaderContent, DialogHeaderMedia, DialogTitle, DialogTrigger } from '@workspace/ds/dialog';
+import { Dialog } from '@workspace/ds/dialog';
 import { Field } from '@workspace/ds/field';
 import { Float } from '@workspace/ds/float';
+import { Icon } from '@workspace/ds/icon';
 import { Input } from '@workspace/ds/input';
+import { Panel } from '@workspace/ds/panel';
+import { ScrollArea } from '@workspace/ds/scroll-area';
 import { Stack } from '@workspace/ds/stack';
 import * as React from 'react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
@@ -22,14 +25,14 @@ const PARAGRAPHS = Array.from({ length: 40 }, (_, index) => ({ id: index, text: 
 
 const meta = {
   title: 'Components/Dialog',
-  component: DialogContent,
+  component: Dialog.Popup,
   tags: ['autodocs'],
   argTypes: {
     size: { control: 'inline-radio', options: SIZES, description: 'The width of the dialog. Default `md`.' },
     scroll: {
       control: 'inline-radio',
       options: SCROLLS,
-      description: 'Where a tall dialog scrolls: `inside` scrolls `DialogBody`, `outside` scrolls the viewport. Default `none`.',
+      description: 'Where a tall dialog scrolls: `inside` scrolls `Panel.ScrollArea`, `outside` scrolls the viewport. Default `none`.',
     },
     className: { table: { disable: true } },
     render: { table: { disable: true } },
@@ -45,7 +48,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof DialogContent>;
+} satisfies Meta<typeof Dialog.Popup>;
 
 export default meta;
 
@@ -55,22 +58,60 @@ const openProfile: NonNullable<Story['play']> = async ({ canvasElement }) => {
   await openDialog(canvasElement, 'Open dialog');
 };
 
+/**
+ * The dialog assembled from its parts: a portal holding the backdrop and the popup, which sits in a viewport when
+ * the dialog scrolls outside.
+ */
+function Shell({ size, scroll, children, ...props }: Dialog.Popup.Props): React.JSX.Element {
+  const popup = <Dialog.Popup size={size} scroll={scroll} {...props}>{children}</Dialog.Popup>;
+  return (
+    <Dialog.Portal>
+      <Dialog.Backdrop />
+      {scroll === 'outside' ? <Dialog.Viewport size={size}>{popup}</Dialog.Viewport> : popup}
+    </Dialog.Portal>
+  );
+}
+
+/** A `full` dialog reads `scroll="none"` as `inside`. */
+function scrollsInside(
+  size: (typeof SIZES)[number] | undefined,
+  scroll: (typeof SCROLLS)[number] | undefined,
+): boolean {
+  return scroll === 'inside' || (size === 'full' && (scroll === undefined || scroll === 'none'));
+}
+
+/** The content between header and footer: a `Panel.ScrollArea` when the dialog scrolls inside, else a `Dialog.Body`. */
+function Body({ scrolls, children }: { scrolls: boolean; children: React.ReactNode }): React.JSX.Element {
+  if (!scrolls) return <Dialog.Body>{children}</Dialog.Body>;
+  return (
+    <Panel.ScrollArea>
+      <ScrollArea.Viewport>{children}</ScrollArea.Viewport>
+      <ScrollArea.Scrollbar>
+        <ScrollArea.Thumb />
+      </ScrollArea.Scrollbar>
+      <ScrollArea.Corner />
+    </Panel.ScrollArea>
+  );
+}
+
 function Profile({ size, showCloseButton = true, scroll }: {
   size?: (typeof SIZES)[number];
   showCloseButton?: boolean;
   scroll?: (typeof SCROLLS)[number];
 }): React.JSX.Element {
   return (
-    <Dialog>
-      <DialogTrigger render={<Button variant="outline">Open dialog</Button>} />
-      <DialogContent size={size} scroll={scroll}>
-        <DialogHeader>
-          <DialogHeaderContent>
-            <DialogTitle>Edit profile</DialogTitle>
-            <DialogDescription>Make changes to your profile here. Click save when you&apos;re done.</DialogDescription>
-          </DialogHeaderContent>
-        </DialogHeader>
-        <DialogBody>
+    <Dialog.Root>
+      <Dialog.Trigger render={<Button variant="outline">Open dialog</Button>} />
+      <Shell size={size} scroll={scroll}>
+        <Dialog.Header>
+          <Dialog.HeaderContent>
+            <Dialog.Title>Edit profile</Dialog.Title>
+            <Dialog.Description>
+              Make changes to your profile here. Click save when you&apos;re done.
+            </Dialog.Description>
+          </Dialog.HeaderContent>
+        </Dialog.Header>
+        <Body scrolls={scrollsInside(size, scroll)}>
           <Field.Group>
             <Field.Root>
               <Field.Label htmlFor="profile-name">Name</Field.Label>
@@ -81,14 +122,14 @@ function Profile({ size, showCloseButton = true, scroll }: {
               <Input id="profile-username" defaultValue="@peduarte" />
             </Field.Root>
           </Field.Group>
-        </DialogBody>
-        <DialogFooter>
-          <DialogClose>Cancel</DialogClose>
+        </Body>
+        <Dialog.Footer>
+          <Dialog.Close>Cancel</Dialog.Close>
           <Button>Save changes</Button>
-        </DialogFooter>
-        {showCloseButton ? <Float placement="top-end" inside offset="sm"><DialogCloseButton /></Float> : null}
-      </DialogContent>
-    </Dialog>
+        </Dialog.Footer>
+        {showCloseButton ? <Float placement="top-end" inside offset="sm"><Dialog.CloseButton><Icon name="x" /></Dialog.CloseButton></Float> : null}
+      </Shell>
+    </Dialog.Root>
   );
 }
 
@@ -162,26 +203,26 @@ export const CloseButtonHidden: Story = {
 };
 
 function Share({ layout }: { layout: 'end' | 'stack' }): React.JSX.Element {
-  const footerProps: React.ComponentProps<typeof DialogFooter> =
+  const footerProps: React.ComponentProps<typeof Dialog.Footer> =
     layout === 'stack' ? { direction: 'column' } : { justify: 'flex-end' };
   return (
-    <Dialog>
-      <DialogTrigger render={<Button variant="outline">Open dialog</Button>} />
-      <DialogContent size="sm">
-        <DialogHeader>
-          <DialogHeaderMedia size="lg">!</DialogHeaderMedia>
-          <DialogHeaderContent>
-            <DialogTitle>Share link</DialogTitle>
-            <DialogDescription>Anyone who has this link will be able to view this.</DialogDescription>
-          </DialogHeaderContent>
-        </DialogHeader>
-        <DialogFooter {...footerProps}>
-          <DialogClose>Cancel</DialogClose>
+    <Dialog.Root>
+      <Dialog.Trigger render={<Button variant="outline">Open dialog</Button>} />
+      <Shell size="sm">
+        <Dialog.Header>
+          <Dialog.HeaderMedia size="lg">!</Dialog.HeaderMedia>
+          <Dialog.HeaderContent>
+            <Dialog.Title>Share link</Dialog.Title>
+            <Dialog.Description>Anyone who has this link will be able to view this.</Dialog.Description>
+          </Dialog.HeaderContent>
+        </Dialog.Header>
+        <Dialog.Footer {...footerProps}>
+          <Dialog.Close>Cancel</Dialog.Close>
           <Button>Copy link</Button>
-        </DialogFooter>
-        <Float placement="top-end" inside offset="sm"><DialogCloseButton /></Float>
-      </DialogContent>
-    </Dialog>
+        </Dialog.Footer>
+        <Float placement="top-end" inside offset="sm"><Dialog.CloseButton><Icon name="x" /></Dialog.CloseButton></Float>
+      </Shell>
+    </Dialog.Root>
   );
 }
 
@@ -203,26 +244,29 @@ export const FooterLayoutStack: Story = {
   play: openProfile,
 };
 
-function LongDialog({ scroll, size }: { scroll?: 'inside' | 'outside'; size?: (typeof SIZES)[number] }): React.JSX.Element {
+function LongDialog({ scroll, size, popupRef }: {
+  scroll?: 'inside' | 'outside';
+  size?: (typeof SIZES)[number];
+  popupRef?: React.Ref<HTMLDivElement>;
+}): React.JSX.Element {
+  const paragraphs = PARAGRAPHS.map((paragraph) => <p key={paragraph.id}>{paragraph.text}</p>);
   return (
-    <Dialog>
-      <DialogTrigger render={<Button variant="outline">Open dialog</Button>} />
-      <DialogContent scroll={scroll} size={size}>
-        <DialogHeader>
-          <DialogHeaderContent>
-            <DialogTitle>Terms of service</DialogTitle>
-            <DialogDescription>The footer stays visible while the content scrolls.</DialogDescription>
-          </DialogHeaderContent>
-        </DialogHeader>
-        <DialogBody>
-          {PARAGRAPHS.map((paragraph) => <p key={paragraph.id}>{paragraph.text}</p>)}
-        </DialogBody>
-        <DialogFooter>
-          <DialogClose>Close</DialogClose>
-        </DialogFooter>
-        <Float placement="top-end" inside offset="sm"><DialogCloseButton /></Float>
-      </DialogContent>
-    </Dialog>
+    <Dialog.Root>
+      <Dialog.Trigger render={<Button variant="outline">Open dialog</Button>} />
+      <Shell ref={popupRef} scroll={scroll} size={size}>
+        <Dialog.Header>
+          <Dialog.HeaderContent>
+            <Dialog.Title>Terms of service</Dialog.Title>
+            <Dialog.Description>The footer stays visible while the content scrolls.</Dialog.Description>
+          </Dialog.HeaderContent>
+        </Dialog.Header>
+        <Body scrolls={scrollsInside(size, scroll)}>{paragraphs}</Body>
+        <Dialog.Footer>
+          <Dialog.Close>Close</Dialog.Close>
+        </Dialog.Footer>
+        <Float placement="top-end" inside offset="sm"><Dialog.CloseButton><Icon name="x" /></Dialog.CloseButton></Float>
+      </Shell>
+    </Dialog.Root>
   );
 }
 
@@ -245,25 +289,25 @@ export const Rtl: Story = {
   },
   render: () => (
     <Stack dir="rtl">
-      <Dialog>
-        <DialogTrigger render={<Button variant="outline">فتح الحوار</Button>} />
-        <DialogContent size="sm" dir="rtl">
-          <DialogHeader>
-            <DialogHeaderContent>
-              <DialogTitle>تعديل الملف الشخصي</DialogTitle>
-              <DialogDescription>قم بإجراء تغييرات على ملفك الشخصي هنا. انقر على حفظ عند الانتهاء.</DialogDescription>
-            </DialogHeaderContent>
-          </DialogHeader>
-          <DialogBody>
+      <Dialog.Root>
+        <Dialog.Trigger render={<Button variant="outline">فتح الحوار</Button>} />
+        <Shell size="sm" dir="rtl">
+          <Dialog.Header>
+            <Dialog.HeaderContent>
+              <Dialog.Title>تعديل الملف الشخصي</Dialog.Title>
+              <Dialog.Description>قم بإجراء تغييرات على ملفك الشخصي هنا. انقر على حفظ عند الانتهاء.</Dialog.Description>
+            </Dialog.HeaderContent>
+          </Dialog.Header>
+          <Dialog.Body>
             <Input aria-label="الاسم" defaultValue="بيدرو دوارتي" />
-          </DialogBody>
-          <DialogFooter>
-            <DialogClose>إلغاء</DialogClose>
+          </Dialog.Body>
+          <Dialog.Footer>
+            <Dialog.Close>إلغاء</Dialog.Close>
             <Button>حفظ التغييرات</Button>
-          </DialogFooter>
-          <Float placement="top-end" inside offset="sm"><DialogCloseButton /></Float>
-        </DialogContent>
-      </Dialog>
+          </Dialog.Footer>
+          <Float placement="top-end" inside offset="sm"><Dialog.CloseButton><Icon name="x" /></Dialog.CloseButton></Float>
+        </Shell>
+      </Dialog.Root>
     </Stack>
   ),
 };
@@ -282,12 +326,14 @@ export const CloseClosesDialog: Story = {
   },
 };
 
+const callerPopupRef = React.createRef<HTMLDivElement>();
+
 export const OutsideScrollsViewport: Story = {
   tags: ['!autodocs'],
   parameters: {
     screenshot: 'page',
     docs: { description: { story: 'With `scroll="outside"` the viewport scrolls and the dialog keeps its full height.' } } },
-  render: () => <LongDialog scroll="outside" />,
+  render: () => <LongDialog scroll="outside" popupRef={callerPopupRef} />,
   play: async ({ canvasElement, canvas }) => {
     const body = within(canvasElement.ownerDocument.body);
     await userEvent.click(canvas.getByRole('button', { name: 'Open dialog' }));
@@ -297,6 +343,9 @@ export const OutsideScrollsViewport: Story = {
     if (viewport === null) throw new Error('The dialog is not inside a viewport.');
     await expect(viewport.scrollHeight).toBeGreaterThan(viewport.clientHeight);
     await expect(dialog.scrollHeight).toBe(dialog.clientHeight);
+    // A caller's `ref` must not take away the initial focus on the popup, which keeps the viewport at the top.
+    await expect(callerPopupRef.current).toBe(dialog);
+    await waitFor(() => expect(dialog).toHaveFocus());
     await expect(viewport.scrollTop).toBe(0);
     viewport.scrollTop = viewport.scrollHeight;
     const gap = viewport.getBoundingClientRect().bottom - dialog.getBoundingClientRect().bottom;
@@ -340,5 +389,49 @@ export const FullScreenOutsideScrolls: Story = {
     if (viewport === null) throw new Error('The dialog is not inside a viewport.');
     await expect(viewport.scrollHeight).toBeGreaterThan(viewport.clientHeight);
     await expect(dialog.scrollHeight).toBe(dialog.clientHeight);
+  },
+};
+
+const followedPopupRef = React.createRef<HTMLDivElement>();
+
+/** A dialog whose popup element is replaced by another while it is open. */
+function ReplaceablePopup(): React.JSX.Element {
+  const [replaced, setReplaced] = React.useState(false);
+  return (
+    <Dialog.Root defaultOpen>
+      <Dialog.Portal>
+        <Dialog.Backdrop />
+        <Dialog.Popup
+          ref={followedPopupRef}
+          render={<Panel.Root tone="base" emphasis="surface-elevate" render={replaced ? <section /> : <div />} />}
+        >
+          <Dialog.Header>
+            <Dialog.HeaderContent>
+              <Dialog.Title>Edit profile</Dialog.Title>
+            </Dialog.HeaderContent>
+          </Dialog.Header>
+          <Dialog.Body>
+            <Button variant="outline" onClick={() => setReplaced(true)}>Replace element</Button>
+          </Dialog.Body>
+        </Dialog.Popup>
+      </Dialog.Portal>
+    </Dialog.Root>
+  );
+}
+
+export const CallerRefFollowsRender: Story = {
+  tags: ['!autodocs'],
+  parameters: {
+    screenshot: 'page',
+    docs: { description: { story: 'A caller `ref` holds the current popup element after `render` replaces it.' } },
+  },
+  render: () => <ReplaceablePopup />,
+  play: async ({ canvasElement }) => {
+    const body = within(canvasElement.ownerDocument.body);
+    const first = await body.findByRole('dialog');
+    await waitFor(() => expect(followedPopupRef.current).toBe(first));
+    await userEvent.click(body.getByRole('button', { name: 'Replace element' }));
+    await waitFor(() => expect(body.getByRole('dialog').tagName).toBe('SECTION'));
+    await expect(followedPopupRef.current).toBe(body.getByRole('dialog'));
   },
 };

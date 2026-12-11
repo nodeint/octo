@@ -3,13 +3,10 @@
 import { Drawer as DrawerPrimitive } from '@base-ui/react/drawer';
 import * as React from 'react';
 
-import { cn } from '../../lib/utils';
 import { Button } from '../button';
-import { Icon } from '../icon';
 import { Panel } from '../panel';
-import { ScrollArea } from '../scroll-area';
 
-type DrawerSide = 'top' | 'right' | 'bottom' | 'left'
+type Side = 'top' | 'right' | 'bottom' | 'left';
 
 /** The side a drawer opens from is the direction it is swiped back toward. */
 const SWIPE_DIRECTION_BY_SIDE = {
@@ -17,40 +14,62 @@ const SWIPE_DIRECTION_BY_SIDE = {
   right: 'right',
   bottom: 'down',
   left: 'left',
-} as const satisfies Record<DrawerSide, DrawerPrimitive.Root.Props['swipeDirection']>;
+} as const satisfies Record<Side, DrawerPrimitive.Root.Props['swipeDirection']>;
 
-const DrawerSideContext = React.createContext<DrawerSide>('right');
+const SideContext = React.createContext<Side>('right');
 
-function Drawer({
-  side = 'right',
-  ...props
-}: Omit<DrawerPrimitive.Root.Props, 'swipeDirection'> & {
-  /** The edge the drawer opens from; swiping toward it closes the drawer. */
-  side?: DrawerSide
-}): React.JSX.Element {
+/**
+ * A drawer: assemble `Drawer.Root`, a `Drawer.Trigger`, and in a `Drawer.Portal` a `Drawer.Backdrop` and a
+ * `Drawer.Viewport` that holds the `Drawer.Popup` and, in it, a `Drawer.Content`.
+ */
+function Root({ side = 'right', ...props }: Root.Props): React.JSX.Element {
   return (
-    <DrawerSideContext.Provider value={side}>
+    <SideContext.Provider value={side}>
       <DrawerPrimitive.Root swipeDirection={SWIPE_DIRECTION_BY_SIDE[side]} {...props} />
-    </DrawerSideContext.Provider>
+    </SideContext.Provider>
   );
 }
 
-function DrawerTrigger({ ...props }: DrawerPrimitive.Trigger.Props): React.JSX.Element {
-  return <DrawerPrimitive.Trigger data-drawer="trigger" {...props} />;
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Drawer.Root.Props`
+namespace Root {
+  export type Props = Omit<DrawerPrimitive.Root.Props, 'swipeDirection'> & {
+    /** The edge the drawer opens from; swiping toward it closes the drawer. */
+    side?: Side;
+  };
 }
 
-function DrawerClose({ ...props }: DrawerPrimitive.Close.Props): React.JSX.Element {
-  return <DrawerPrimitive.Close data-drawer="close" {...props} />;
+function Trigger({ className, ...props }: Trigger.Props): React.JSX.Element {
+  return <DrawerPrimitive.Trigger data-drawer="trigger" className={className} {...props} />;
 }
 
-function DrawerPortal({ ...props }: DrawerPrimitive.Portal.Props): React.JSX.Element {
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Drawer.Trigger.Props`
+namespace Trigger {
+  export type Props = DrawerPrimitive.Trigger.Props;
+}
+
+function Close({ className, ...props }: Close.Props): React.JSX.Element {
+  return <DrawerPrimitive.Close data-drawer="close" className={className} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Drawer.Close.Props`
+namespace Close {
+  export type Props = DrawerPrimitive.Close.Props;
+}
+
+function Portal(props: Portal.Props): React.JSX.Element {
   return <DrawerPrimitive.Portal data-drawer="portal" {...props} />;
 }
 
-function DrawerOverlay({ className, ...props }: DrawerPrimitive.Backdrop.Props): React.JSX.Element {
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Drawer.Portal.Props`
+namespace Portal {
+  export type Props = DrawerPrimitive.Portal.Props;
+}
+
+/** The scrim behind the popup. Put it in the `Drawer.Portal`, before the viewport. */
+function Backdrop({ className, ...props }: Backdrop.Props): React.JSX.Element {
   return (
     <DrawerPrimitive.Backdrop
-      data-drawer="overlay"
+      data-drawer="backdrop"
       data-modal="overlay"
       data-modal-placement="side"
       className={className}
@@ -59,9 +78,14 @@ function DrawerOverlay({ className, ...props }: DrawerPrimitive.Backdrop.Props):
   );
 }
 
-/** Positions the popup on the edge the drawer opens from. Place it in `DrawerPortal`, after `DrawerOverlay`. */
-function DrawerViewport({ className, ...props }: DrawerPrimitive.Viewport.Props): React.JSX.Element {
-  const side = React.useContext(DrawerSideContext);
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Drawer.Backdrop.Props`
+namespace Backdrop {
+  export type Props = DrawerPrimitive.Backdrop.Props;
+}
+
+/** Positions the popup on the edge the drawer opens from. Place it in `Drawer.Portal`, after `Drawer.Backdrop`. */
+function Viewport({ className, ...props }: Viewport.Props): React.JSX.Element {
+  const side = React.useContext(SideContext);
 
   return (
     <DrawerPrimitive.Viewport
@@ -75,9 +99,14 @@ function DrawerViewport({ className, ...props }: DrawerPrimitive.Viewport.Props)
   );
 }
 
-/** The drawer's popup: it places, slides and stacks the drawer. The surface is the `DrawerContent` inside it. */
-function DrawerContentPopup({ className, ...props }: DrawerPrimitive.Popup.Props): React.JSX.Element {
-  const side = React.useContext(DrawerSideContext);
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Drawer.Viewport.Props`
+namespace Viewport {
+  export type Props = DrawerPrimitive.Viewport.Props;
+}
+
+/** The drawer's popup: it places, slides and stacks the drawer. The surface is the `Drawer.Content` inside it. */
+function Popup({ className, ...props }: Popup.Props): React.JSX.Element {
+  const side = React.useContext(SideContext);
 
   return (
     <DrawerPrimitive.Popup
@@ -91,38 +120,45 @@ function DrawerContentPopup({ className, ...props }: DrawerPrimitive.Popup.Props
   );
 }
 
-/**
- * The button that closes the drawer. Place it inside `DrawerContentPopup`; it sets no position, so the consumer
- * places it, for example in a `Float` with `inside` and `top-end`.
- */
-function DrawerCloseButton({ ...props }: DrawerPrimitive.Close.Props): React.JSX.Element {
-  return (
-    <DrawerPrimitive.Close
-      data-drawer="close-button"
-      render={<Button variant="ghost" size="sm" shape="icon" />}
-      {...props}
-    >
-      <Icon name="x" />
-      <span className="sr-only">Close</span>
-    </DrawerPrimitive.Close>
-  );
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Drawer.Popup.Props`
+namespace Popup {
+  export type Props = DrawerPrimitive.Popup.Props;
 }
 
 /**
- * The drawer's content (`Drawer.Content`): a `Panel`, so its parts are the `Panel` parts.
- * Place it inside `DrawerContentPopup`.
+ * The button that closes the drawer. It holds the glyph you pass, such as `<Icon name="x" />`. Place it inside
+ * `Drawer.Popup`; it sets no position, so the consumer places it, for example in a `Float` with `inside` and
+ * `top-end`. It is named `Close`; pass `aria-label` to rename it.
  */
-function DrawerContent({
-  className,
-  ...props
-}: Omit<DrawerPrimitive.Content.Props, 'render'> & Omit<Panel.Root.Props, keyof DrawerPrimitive.Content.Props>): React.JSX.Element {
-  const side = React.useContext(DrawerSideContext);
+function CloseButton({ className, render, ...props }: CloseButton.Props): React.JSX.Element {
+  return (
+    <DrawerPrimitive.Close
+      data-drawer="close-button"
+      aria-label="Close"
+      className={className}
+      render={render ?? <Button variant="ghost" size="sm" shape="icon" />}
+      {...props}
+    />
+  );
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Drawer.CloseButton.Props`
+namespace CloseButton {
+  export type Props = DrawerPrimitive.Close.Props;
+}
+
+/**
+ * The drawer's surface: a `Panel` by default, so its parts are the `Panel` parts. Pass `render` with a
+ * `Panel.Root` to set its size or paint. Place it inside `Drawer.Popup`.
+ */
+function Content({ className, render, ...props }: Content.Props): React.JSX.Element {
+  const side = React.useContext(SideContext);
 
   return (
     <DrawerPrimitive.Content
       data-drawer="content"
       data-side={side}
-      render={<Panel.Root tone="base" emphasis="surface-elevate" shadow="overlay" />}
+      render={render ?? <Panel.Root tone="base" emphasis="surface-elevate" shadow="overlay" />}
       data-modal="content"
       data-modal-placement="side"
       className={className}
@@ -131,103 +167,102 @@ function DrawerContent({
   );
 }
 
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Drawer.Content.Props`
+namespace Content {
+  export type Props = DrawerPrimitive.Content.Props;
+}
+
 /**
  * The header band of the drawer, a `Panel.Header`.
- * Put `DrawerHeaderContent` in it to hold the title and description.
+ * Put `Drawer.HeaderContent` in it to hold the title and description.
  */
-function DrawerHeader(props: Panel.Header.Props): React.JSX.Element {
-  return <Panel.Header data-drawer="header" {...props} />;
+function Header({ className, ...props }: Header.Props): React.JSX.Element {
+  return <Panel.Header data-drawer="header" className={className} {...props} />;
 }
 
-function DrawerHeaderContent(props: Panel.HeaderContent.Props): React.JSX.Element {
-  return <Panel.HeaderContent data-drawer="header-content" {...props} />;
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Drawer.Header.Props`
+namespace Header {
+  export type Props = Panel.Header.Props;
 }
 
-type DrawerBodyProps = Panel.ScrollArea.Props & Pick<ScrollArea.Viewport.Props, 'anchor' | 'maxHeight'> & {
-  /** The element that scrolls. */
-  viewportRef?: React.Ref<HTMLDivElement>;
-  /** `hidden` keeps the scrolling and draws no scrollbar. */
-  scrollbar?: 'auto' | 'hidden';
-};
-
-/** The content between header and footer. It takes the free height and scrolls when the content is taller. */
-function DrawerBody({
-  className,
-  children,
-  viewportRef,
-  anchor,
-  maxHeight,
-  orientation = 'vertical',
-  scrollbar = 'auto',
-  ...props
-}: DrawerBodyProps): React.JSX.Element {
-  // Temporary: assembles the scroll area parts until P7 moves them to the consumer.
-  return (
-    <Panel.ScrollArea data-drawer="body" orientation={orientation} className={className} {...props}>
-      <ScrollArea.Viewport ref={viewportRef} anchor={anchor} maxHeight={maxHeight} orientation={orientation}>
-        {children}
-      </ScrollArea.Viewport>
-      {scrollbar === 'hidden' ? null : (
-        <ScrollArea.Scrollbar orientation={orientation}>
-          <ScrollArea.Thumb />
-        </ScrollArea.Scrollbar>
-      )}
-      <ScrollArea.Corner />
-    </Panel.ScrollArea>
-  );
+function HeaderContent({ className, ...props }: HeaderContent.Props): React.JSX.Element {
+  return <Panel.HeaderContent data-drawer="header-content" className={className} {...props} />;
 }
 
-function DrawerFooter({ className, ...props }: Panel.Footer.Props): React.JSX.Element {
-  return (
-    <Panel.Footer
-      data-drawer="footer"
-      className={cn('modal-footer', className)}
-      justify='flex-end'
-      {...props}
-    />
-  );
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Drawer.HeaderContent.Props`
+namespace HeaderContent {
+  export type Props = Panel.HeaderContent.Props;
 }
 
-function DrawerTitle({ className, ...props }: DrawerPrimitive.Title.Props): React.JSX.Element {
+/**
+ * The region between header and footer that takes the free height and scrolls when the content is taller: a
+ * `Panel.ScrollArea`. Put a `ScrollArea.Viewport`, a `ScrollArea.Scrollbar` and a `ScrollArea.Corner` in it.
+ */
+function Body({ className, orientation = 'vertical', ...props }: Body.Props): React.JSX.Element {
+  return <Panel.ScrollArea data-drawer="body" orientation={orientation} className={className} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Drawer.Body.Props`
+namespace Body {
+  export type Props = Panel.ScrollArea.Props;
+}
+
+function Footer({ className, ...props }: Footer.Props): React.JSX.Element {
+  return <Panel.Footer data-drawer="footer" className={className} justify="flex-end" {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Drawer.Footer.Props`
+namespace Footer {
+  export type Props = Panel.Footer.Props;
+}
+
+function Title({ className, render, ...props }: Title.Props): React.JSX.Element {
   return (
     <DrawerPrimitive.Title
       data-drawer="title"
-      render={<Panel.HeaderTitle />}
+      render={render ?? <Panel.HeaderTitle />}
       className={className}
       {...props}
     />
   );
 }
 
-function DrawerDescription({
-  className,
-  ...props
-}: DrawerPrimitive.Description.Props): React.JSX.Element {
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Drawer.Title.Props`
+namespace Title {
+  export type Props = DrawerPrimitive.Title.Props;
+}
+
+function Description({ className, render, ...props }: Description.Props): React.JSX.Element {
   return (
     <DrawerPrimitive.Description
       data-drawer="description"
-      render={<Panel.HeaderDescription />}
+      render={render ?? <Panel.HeaderDescription />}
       className={className}
       {...props}
     />
   );
 }
 
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Drawer.Description.Props`
+namespace Description {
+  export type Props = DrawerPrimitive.Description.Props;
+}
+
 export {
-  Drawer,
-  DrawerBody,
-  DrawerClose,
-  DrawerCloseButton,
-  DrawerContent,
-  DrawerContentPopup,
-  DrawerDescription,
-  DrawerFooter,
-  DrawerHeader,
-  DrawerHeaderContent,
-  DrawerOverlay,
-  DrawerPortal,
-  DrawerTitle,
-  DrawerTrigger,
-  DrawerViewport,
+  Backdrop,
+  Body,
+  Close,
+  CloseButton,
+  Content,
+  Description,
+  Footer,
+  Header,
+  HeaderContent,
+  Popup,
+  Portal,
+  Root,
+  Title,
+  Trigger,
+  Viewport,
 };
-export type { DrawerSide };
+export type { Side };

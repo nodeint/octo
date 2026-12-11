@@ -5,7 +5,7 @@ import { Input } from '@workspace/ds/input';
 import { InputGroup } from '@workspace/ds/input-group';
 import { Kbd } from '@workspace/ds/kbd';
 import { Stack } from '@workspace/ds/stack';
-import { Tooltip, TooltipContent, TooltipPopup, TooltipTrigger } from '@workspace/ds/tooltip';
+import { Tooltip } from '@workspace/ds/tooltip';
 
 const meta = {
   title: 'Components/Kbd',
@@ -20,7 +20,7 @@ const meta = {
       description: {
         component:
           'A key cap that names a key or a shortcut. Use `Kbd.Group` to line several keys up. '
-          + 'Place it in a `Button`, an `InputGroup.Addon` or a `TooltipContent` to show the shortcut of that control.',
+          + 'Place it in a `Button`, an `InputGroup.Addon` or a `Tooltip.Content` to show the shortcut of that control.',
       },
     },
   },
@@ -84,21 +84,26 @@ export const InInputGroup: Story = {
 export const InTooltip: Story = {
   parameters: {
     screenshot: 'popup',
-    docs: { description: { story: 'In a `TooltipContent` the key cap takes a translucent fill so it reads on the dark popup.' } },
+    docs: { description: { story: 'In a `Tooltip.Content` the key cap takes a translucent fill so it reads on the dark popup.' } },
   },
   render: (_args, { viewMode }) => (
-    <Tooltip defaultOpen={viewMode !== 'docs'}>
-      <TooltipTrigger render={<Button variant="outline" />}>Print</TooltipTrigger>
-      <TooltipPopup side="bottom" align="start">
-        <TooltipContent>
-          Print Document{' '}
-          <Kbd.Group>
-            <Kbd.Root>Ctrl</Kbd.Root>
-            <Kbd.Root>P</Kbd.Root>
-          </Kbd.Group>
-        </TooltipContent>
-      </TooltipPopup>
-    </Tooltip>
+    <Tooltip.Root defaultOpen={viewMode !== 'docs'}>
+      <Tooltip.Trigger render={<Button variant="outline" />}>Print</Tooltip.Trigger>
+      <Tooltip.Portal>
+        <Tooltip.Positioner side="bottom" align="start">
+          <Tooltip.Popup>
+            <Tooltip.Content>
+              Print Document{' '}
+              <Kbd.Group>
+                <Kbd.Root>Ctrl</Kbd.Root>
+                <Kbd.Root>P</Kbd.Root>
+              </Kbd.Group>
+              <Tooltip.Arrow />
+            </Tooltip.Content>
+          </Tooltip.Popup>
+        </Tooltip.Positioner>
+      </Tooltip.Portal>
+    </Tooltip.Root>
   ),
 };
 

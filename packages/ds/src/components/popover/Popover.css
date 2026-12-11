@@ -1,46 +1,48 @@
-[data-popover='content'] {
-  display: flex;
-  flex-direction: column;
-  min-width: var(--surface-w-sm);
-  overflow: hidden;
-  font-size: var(--role-body-size);
-  line-height: var(--role-body-leading);
-  letter-spacing: var(--role-body-tracking);
-  font-weight: var(--role-body-weight);
+@layer components {
+  [data-popover='content'] {
+    display: flex;
+    flex-direction: column;
+    min-width: var(--surface-w-sm);
+    overflow: hidden;
+    font-size: var(--role-body-size);
+    line-height: var(--role-body-leading);
+    letter-spacing: var(--role-body-tracking);
+    font-weight: var(--role-body-weight);
 
-  &[data-width='anchor'] {
-    width: var(--anchor-width);
+    &[data-width='anchor'] {
+      width: var(--anchor-width);
+    }
+
+    &[data-inset='none'] {
+      max-height: var(--available-height);
+    }
   }
 
-  &[data-inset='none'] {
-    max-height: var(--available-height);
+  [data-popover='header'] {
+    display: flex;
+    flex-direction: column;
+    font-size: var(--role-body-size);
+    line-height: var(--role-body-leading);
+    letter-spacing: var(--role-body-tracking);
   }
-}
-
-[data-popover='header'] {
-  display: flex;
-  flex-direction: column;
-  font-size: var(--role-body-size);
-  line-height: var(--role-body-leading);
-  letter-spacing: var(--role-body-tracking);
-}
 
 
-[data-popover='title'] {
-  font-size: var(--role-label-size);
-  line-height: var(--role-label-leading);
-  letter-spacing: var(--role-label-tracking);
-  font-weight: var(--role-label-weight);
-}
+  [data-popover='title'] {
+    font-size: var(--role-label-size);
+    line-height: var(--role-label-leading);
+    letter-spacing: var(--role-label-tracking);
+    font-weight: var(--role-label-weight);
+  }
 
-[data-popover='description'] {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  overflow: hidden;
-  font-size: var(--role-description-size);
-  line-height: var(--role-description-leading);
-  letter-spacing: var(--role-description-tracking);
-  font-weight: var(--role-description-weight);
-  color: var(--variant-fg-subtle);
+  [data-popover='description'] {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    font-size: var(--role-description-size);
+    line-height: var(--role-description-leading);
+    letter-spacing: var(--role-description-tracking);
+    font-weight: var(--role-description-weight);
+    color: var(--variant-fg-subtle);
+  }
 }

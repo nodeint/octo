@@ -1,59 +1,61 @@
-[data-tooltip='content'] {
-  display: flex;
-  align-items: center;
-  width: fit-content;
-  max-width: var(--surface-w-lg);
-  padding: var(--tooltip-pad-y) var(--tooltip-pad-x);
-  gap: var(--tooltip-gap);
-  background-color: var(--variant-fg);
-  font-size: var(--role-body-sm-size);
-  line-height: var(--role-body-sm-leading);
-  letter-spacing: var(--role-body-sm-tracking);
-  font-weight: var(--role-body-sm-weight);
-  color: var(--base-bg);
-}
+@layer components {
+  [data-tooltip='content'] {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    max-width: var(--surface-w-lg);
+    padding: var(--tooltip-pad-y) var(--tooltip-pad-x);
+    gap: var(--tooltip-gap);
+    background-color: var(--variant-fg);
+    font-size: var(--role-body-sm-size);
+    line-height: var(--role-body-sm-leading);
+    letter-spacing: var(--role-body-sm-tracking);
+    font-weight: var(--role-body-sm-weight);
+    color: var(--base-bg);
+  }
 
-[data-tooltip='content']:has([data-kbd='root']) {
-  padding-inline-end: var(--action-inset-xs);
-}
+  [data-tooltip='content']:has([data-kbd='root']) {
+    padding-inline-end: var(--action-inset-xs);
+  }
 
-[data-tooltip='content'] [data-kbd='root'] {
-  position: relative;
-  isolation: isolate;
-  z-index: var(--z-floating);
-  border-radius: var(--surface-radius-xs);
-}
+  [data-tooltip='content'] [data-kbd='root'] {
+    position: relative;
+    isolation: isolate;
+    z-index: var(--z-floating);
+    border-radius: var(--surface-radius-xs);
+  }
 
-[data-tooltip='arrow'] {
-  z-index: var(--z-floating);
-  width: var(--tooltip-arrow-size);
-  height: var(--tooltip-arrow-size);
-  rotate: 45deg;
-  border-radius: var(--tooltip-arrow-radius);
-  background-color: var(--variant-fg);
-  fill: var(--variant-fg);
-}
+  [data-tooltip='arrow'] {
+    z-index: var(--z-floating);
+    width: var(--tooltip-arrow-size);
+    height: var(--tooltip-arrow-size);
+    rotate: 45deg;
+    border-radius: var(--tooltip-arrow-radius);
+    background-color: var(--variant-fg);
+    fill: var(--variant-fg);
+  }
 
-/*
- * The arrow is a square turned 45°. Base UI sets one axis inline, to centre it on the anchor; each side sets the other
- * so the tip juts out of the body by exactly --tooltip-arrow-reach, whatever the layout's spacing. The reach must not
- * exceed the popup's side offset, or the tip would run into the trigger. 0.2071 is (√2 − 1) / 2: how far the turned
- * square's tip lies beyond the edge of the unturned one.
- */
-[data-tooltip='arrow'][data-side='top'] {
-  bottom: calc(var(--tooltip-arrow-size) * 0.2071 - var(--tooltip-arrow-reach));
-}
+  /*
+   * The arrow is a square turned 45°. Base UI sets one axis inline, to centre it on the anchor; each side sets the other
+   * so the tip juts out of the body by exactly --tooltip-arrow-reach, whatever the layout's spacing. The reach must not
+   * exceed the popup's side offset, or the tip would run into the trigger. 0.2071 is (√2 − 1) / 2: how far the turned
+   * square's tip lies beyond the edge of the unturned one.
+   */
+  [data-tooltip='arrow'][data-side='top'] {
+    bottom: calc(var(--tooltip-arrow-size) * 0.2071 - var(--tooltip-arrow-reach));
+  }
 
-[data-tooltip='arrow'][data-side='bottom'] {
-  top: calc(var(--tooltip-arrow-size) * 0.2071 - var(--tooltip-arrow-reach));
-}
+  [data-tooltip='arrow'][data-side='bottom'] {
+    top: calc(var(--tooltip-arrow-size) * 0.2071 - var(--tooltip-arrow-reach));
+  }
 
-[data-tooltip='arrow'][data-side='inline-end'],
-[data-tooltip='arrow'][data-side='right'] {
-  left: calc(var(--tooltip-arrow-size) * 0.2071 - var(--tooltip-arrow-reach));
-}
+  [data-tooltip='arrow'][data-side='inline-end'],
+  [data-tooltip='arrow'][data-side='right'] {
+    left: calc(var(--tooltip-arrow-size) * 0.2071 - var(--tooltip-arrow-reach));
+  }
 
-[data-tooltip='arrow'][data-side='inline-start'],
-[data-tooltip='arrow'][data-side='left'] {
-  right: calc(var(--tooltip-arrow-size) * 0.2071 - var(--tooltip-arrow-reach));
+  [data-tooltip='arrow'][data-side='inline-start'],
+  [data-tooltip='arrow'][data-side='left'] {
+    right: calc(var(--tooltip-arrow-size) * 0.2071 - var(--tooltip-arrow-reach));
+  }
 }

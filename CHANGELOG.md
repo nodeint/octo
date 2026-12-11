@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- Export `Dialog`, `AlertDialog`, `Drawer`, `Popover` and `Tooltip` as namespaces (breaking): parts take the old suffix
+  and Base UI names (`DialogContent` is `Dialog.Popup`, `DialogOverlay` and `DrawerOverlay` are `Backdrop`,
+  `AlertDialogContent` is `AlertDialog.Popup`, `AlertDialogOverlay` is `AlertDialog.Backdrop`, `DrawerContentPopup` is
+  `Drawer.Popup`, `PopoverPopup` and `TooltipPopup` are `Popup`). `Dialog.Popup`, `AlertDialog.Popup`, `Popover.Popup`
+  and `Tooltip.Popup` no longer add the portal, backdrop, viewport or positioner: assemble `Portal`, `Backdrop`,
+  `Viewport` (for `scroll="outside"`), `Positioner` (takes `side`, `align` and the other positioning props) and `Popup`.
+  `Tooltip.Content` no longer adds the arrow: put a `Tooltip.Arrow` last. The close buttons hold your glyph
+  (`<Icon name="x" />`). `Dialog.Close` and `AlertDialog.Cancel` take `render`, not `Button` props. `Dialog.Body` no
+  longer scrolls: use `Panel.ScrollArea`. `Drawer.Body` is a `Panel.ScrollArea`: put the viewport, scrollbar and corner
+  in it; `viewportRef` (now `ref`), `anchor` and `maxHeight` move to `ScrollArea.Viewport`, `orientation` also goes on
+  both, and `scrollbar="hidden"` is rendering no `ScrollArea.Scrollbar`. `Drawer.Content` takes
+  `render` for the `Panel.Root` size. `data-drawer="overlay"` is `"backdrop"`. Stylesheets load with the component and
+  are in `@layer components`.
 - Export `Header`, `Item`, `Panel`, `Card`, `Banner`, `Empty`, `Attachment` and `Trace` as namespaces (breaking): parts
   take the old suffix (`PanelBody` is `Panel.Body`). `Header.Action` renders `data-header="action"` (was `"actions"`).
   `Item.Title` and `Item.Trigger` no longer wrap text: use `Text overflow="truncate"`. `Panel.ScrollArea` is one
@@ -118,27 +131,20 @@
   takes `Box` props including `variant`, `tone` and `emphasis` for its paint. Add `shape` (`rect`, `text`, `circle`).
   `size` now sets only the height, so a `size` skeleton no longer forces `width: 100%`. The skeleton is `aria-hidden`,
   and its pulse stops under `prefers-reduced-motion`. It no longer takes `children`.
-- Move `Toolbar` to `@workspace/ds/toolbar`; it remains exported from `@workspace/ui`.
-- Move `Toggle` and `ToggleGroup` to `@workspace/ds/toggle` and `@workspace/ds/toggle-group`. Both remain exported from
-  `@workspace/ui`. The styles load from `@workspace/ds/styles.css`.
-- Move `Drawer` (with its parts) to `@workspace/ds/drawer`. All remain exported from `@workspace/ui`. The styles load
-  from `@workspace/ds/styles.css`.
-- Move `Tooltip` (with its parts) to `@workspace/ds/tooltip`. All remain exported from `@workspace/ui`. The styles load
-  from `@workspace/ds/styles.css`. The tooltip arrow now juts out by `--tooltip-arrow-reach` (replaces
+- Move `Toolbar`, `Toggle`, `ToggleGroup`, `Drawer`, `Tooltip`, `Popover` (these three with their parts), `ButtonGroup`
+  and `ButtonGroupSeparator` to `@workspace/ds/toolbar`, `/toggle`, `/toggle-group`, `/drawer`, `/tooltip`, `/popover`
+  and `/button-group`. All remain exported from `@workspace/ui`. Except `Toolbar`'s, their styles load from
+  `@workspace/ds/styles.css`. The tooltip arrow now juts out by `--tooltip-arrow-reach` (replaces
   `--tooltip-arrow-inset`) on every side and layout, and keeps clear of the content's rounded corners.
 - Add `width` (`FieldWidth`: `hug` or a box size step) to `Input`, `Textarea`, `InputGroup`, `ComboboxInput` and
   `ComboboxChips`, and widen `SelectTrigger` `width` to the same set. A horizontal `Field` gives the label the rest of
   the row beside a sized control.
 - Stop `--box-elevation` inheriting, so a `Box`, `Stack` or `Grid` inside a shadowed `Box` no longer paints its
   ancestor's shadow.
-- Move `Popover` (with its parts) to `@workspace/ds/popover`. All remain exported from `@workspace/ui`. The styles load
-  from `@workspace/ds/styles.css`.
 - Move `DropdownMenu` and `ContextMenu` (with their parts) to `@workspace/ds/dropdown-menu` and
   `@workspace/ds/context-menu`, and `OverlayWidth` to `@workspace/ds`. All remain exported from `@workspace/ui`. Both
   menus now style only with the shared `menu` and `floating` recipes; their own `dropdown-menu-*` and `context-menu-*`
   classes and CSS files are removed.
-- Move `ButtonGroup` and `ButtonGroupSeparator` to `@workspace/ds/button-group`. All remain exported from
-  `@workspace/ui`. The styles load from `@workspace/ds/styles.css`.
 - Add `Accordion` at `@workspace/ds/accordion`, exported as a namespace like Base UI: `Accordion.Root`,
   `Accordion.Item`, `Accordion.Header`, `Accordion.Trigger`, `Accordion.Panel`, `Accordion.Separator`,
   `Accordion.Guide` and `Accordion.Icon`, with props types such as `Accordion.Root.Props`.
@@ -216,14 +222,9 @@
   covers the trigger edge to edge at every size. `SelectTrigger` keeps `size` as an override for the trigger only. The
   `data-field-size` sets in `field-control.css` are no longer nested in `.field-control`, and `menu.css` reads a
   `--menu-row-px` hook for the row and label padding (default unchanged).
-- Move `Switch` into the design system; it is still exported from `@workspace/ui`. Its stylesheet loads with the
-  component, so `ui` no longer imports it. The story moves to `storybook-ds`.
-- Move `Checkbox` into the design system; it is still exported from `@workspace/ui`. Its stylesheet loads with the
-  component, so `ui` no longer imports it. The glyphs are the consumer's, so `ds` does not depend on `Icon`. The story
-  moves to `storybook-ds`.
-- Move `RadioGroup` (`RadioGroup.Root`, `RadioGroup.Item`) into the design system; it is still exported from
-  `@workspace/ui`. Its stylesheet loads with the component, so `ui` no longer imports it. The story moves to
-  `storybook-ds`.
+- Move `Switch`, `Checkbox` and `RadioGroup` (`RadioGroup.Root`, `RadioGroup.Item`) into the design system; all are
+  still exported from `@workspace/ui`. Their stylesheets load with the component, so `ui` no longer imports them. The
+  `Checkbox` glyphs are the consumer's, so `ds` does not depend on `Icon`. The stories move to `storybook-ds`.
 - Move `Field` (with `FieldSet`, `FieldGroup`, `FieldLabel` and the rest) and `Label` into the design system; both are
   still exported from `@workspace/ui`. `Label` loads its stylesheet with the component, `Field` still from
   `@workspace/ds/styles.css`; `ui` imports neither. The `Field` story moves to `storybook-ds`.
@@ -250,9 +251,8 @@
   `crimson`, `plum`, `iris`, `jade`, `grass`, `bronze`, `gold`, `brown`, `mint`, `sage` and `sand` are new.
   `data-appearance-base` takes `gray`, `mauve`, `slate`, `sage`, `olive` or `sand`. Role slots such as
   `--primary-strong-bg` keep their names; the `--base-0` … `--base-1000` scale is now `--base-1` … `--base-12`.
-- Move `Input` from `@workspace/ui` to `@workspace/ds`; `@workspace/ui` still re-exports it.
-- Move `Separator` from `@workspace/ui` to `@workspace/ds`; `@workspace/ui` still re-exports it. `Separator` also takes
-  `thickness` (`thin`, `thick`) and `lineStyle` (`solid`, `dashed`, `dotted`).
+- Move `Input` and `Separator` from `@workspace/ui` to `@workspace/ds`; `@workspace/ui` still re-exports them.
+  `Separator` also takes `thickness` (`thin`, `thick`) and `lineStyle` (`solid`, `dashed`, `dotted`).
 - Add `autoHide` to `ScrollArea`: `false` keeps the scrollbar visible instead of showing it only on hover or while
   scrolling.
 - Remove `Section` and its parts, `SectionBodyProps`, `SectionBodyWidth`, `SectionFooterProps`, `SectionFooterAlign` and

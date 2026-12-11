@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogHeaderContent, AlertDialogHeaderMedia, AlertDialogTitle, AlertDialogTrigger } from '@workspace/ds/alert-dialog';
+import { AlertDialog } from '@workspace/ds/alert-dialog';
 import { Button } from '@workspace/ds/button';
 import { LinkButton } from '@workspace/ds/link-button';
 import { Stack } from '@workspace/ds/stack';
@@ -12,7 +12,7 @@ const SIZES = ['md', 'sm'] as const;
 
 const meta = {
   title: 'Components/AlertDialog',
-  component: AlertDialogContent,
+  component: AlertDialog.Popup,
   tags: ['autodocs'],
   argTypes: {
     size: { control: 'inline-radio', options: SIZES, description: 'The width of the dialog. Default `md`.' },
@@ -29,7 +29,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof AlertDialogContent>;
+} satisfies Meta<typeof AlertDialog.Popup>;
 
 export default meta;
 
@@ -39,27 +39,37 @@ const openConfirm: NonNullable<Story['play']> = async ({ canvasElement }) => {
   await openDialog(canvasElement, 'Show dialog', 'alertdialog');
 };
 
+/** The dialog assembled from its parts: a portal holding the backdrop and the popup. */
+function Shell(props: AlertDialog.Popup.Props): React.JSX.Element {
+  return (
+    <AlertDialog.Portal>
+      <AlertDialog.Backdrop />
+      <AlertDialog.Popup {...props} />
+    </AlertDialog.Portal>
+  );
+}
+
 function Confirm({ size, media }: { size?: 'md' | 'sm'; media?: string }): React.JSX.Element {
   return (
-    <AlertDialog>
-      <AlertDialogTrigger render={<Button variant="outline">Show dialog</Button>} />
-      <AlertDialogContent size={size}>
-        <AlertDialogHeader>
-          {media === undefined ? null : <AlertDialogHeaderMedia size="lg">{media}</AlertDialogHeaderMedia>}
-          <AlertDialogHeaderContent>
-            <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
-            <AlertDialogDescription>
+    <AlertDialog.Root>
+      <AlertDialog.Trigger render={<Button variant="outline">Show dialog</Button>} />
+      <Shell size={size}>
+        <AlertDialog.Header>
+          {media === undefined ? null : <AlertDialog.HeaderMedia size="lg">{media}</AlertDialog.HeaderMedia>}
+          <AlertDialog.HeaderContent>
+            <AlertDialog.Title>Are you absolutely sure?</AlertDialog.Title>
+            <AlertDialog.Description>
               This action cannot be undone. This will permanently delete your account and remove your data from our
               servers.
-            </AlertDialogDescription>
-          </AlertDialogHeaderContent>
-        </AlertDialogHeader>
-        <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
-          <AlertDialogAction>Continue</AlertDialogAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
+            </AlertDialog.Description>
+          </AlertDialog.HeaderContent>
+        </AlertDialog.Header>
+        <AlertDialog.Footer>
+          <AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
+          <AlertDialog.Action>Continue</AlertDialog.Action>
+        </AlertDialog.Footer>
+      </Shell>
+    </AlertDialog.Root>
   );
 }
 
@@ -114,24 +124,24 @@ export const Destructive: Story = {
     await openDialog(canvasElement, 'Delete chat', 'alertdialog');
   },
   render: () => (
-    <AlertDialog>
-      <AlertDialogTrigger render={<Button variant="destructive">Delete chat</Button>} />
-      <AlertDialogContent size="sm">
-        <AlertDialogHeader>
-          <AlertDialogHeaderContent>
-            <AlertDialogTitle>Delete chat?</AlertDialogTitle>
-            <AlertDialogDescription>
+    <AlertDialog.Root>
+      <AlertDialog.Trigger render={<Button variant="destructive">Delete chat</Button>} />
+      <Shell size="sm">
+        <AlertDialog.Header>
+          <AlertDialog.HeaderContent>
+            <AlertDialog.Title>Delete chat?</AlertDialog.Title>
+            <AlertDialog.Description>
               This will permanently delete this chat conversation. View <LinkButton href="#">Settings</LinkButton> to delete any
               memories saved during this chat.
-            </AlertDialogDescription>
-          </AlertDialogHeaderContent>
-        </AlertDialogHeader>
-        <AlertDialogFooter>
-          <AlertDialogCancel variant="outline">Cancel</AlertDialogCancel>
-          <AlertDialogAction variant="destructive">Delete</AlertDialogAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
+            </AlertDialog.Description>
+          </AlertDialog.HeaderContent>
+        </AlertDialog.Header>
+        <AlertDialog.Footer>
+          <AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
+          <AlertDialog.Action variant="destructive">Delete</AlertDialog.Action>
+        </AlertDialog.Footer>
+      </Shell>
+    </AlertDialog.Root>
   ),
 };
 
@@ -145,24 +155,24 @@ export const Rtl: Story = {
   },
   render: () => (
     <Stack dir="rtl">
-      <AlertDialog>
-        <AlertDialogTrigger render={<Button variant="outline">إظهار الحوار</Button>} />
-        <AlertDialogContent dir="rtl">
-          <AlertDialogHeader>
-            <AlertDialogHeaderMedia size="lg">!</AlertDialogHeaderMedia>
-            <AlertDialogHeaderContent>
-              <AlertDialogTitle>هل أنت متأكد تمامًا؟</AlertDialogTitle>
-              <AlertDialogDescription>
+      <AlertDialog.Root>
+        <AlertDialog.Trigger render={<Button variant="outline">إظهار الحوار</Button>} />
+        <Shell dir="rtl">
+          <AlertDialog.Header>
+            <AlertDialog.HeaderMedia size="lg">!</AlertDialog.HeaderMedia>
+            <AlertDialog.HeaderContent>
+              <AlertDialog.Title>هل أنت متأكد تمامًا؟</AlertDialog.Title>
+              <AlertDialog.Description>
                 لا يمكن التراجع عن هذا الإجراء. سيؤدي هذا إلى حذف حسابك نهائيًا من خوادمنا.
-              </AlertDialogDescription>
-            </AlertDialogHeaderContent>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>إلغاء</AlertDialogCancel>
-            <AlertDialogAction>متابعة</AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+              </AlertDialog.Description>
+            </AlertDialog.HeaderContent>
+          </AlertDialog.Header>
+          <AlertDialog.Footer>
+            <AlertDialog.Cancel>إلغاء</AlertDialog.Cancel>
+            <AlertDialog.Action>متابعة</AlertDialog.Action>
+          </AlertDialog.Footer>
+        </Shell>
+      </AlertDialog.Root>
     </Stack>
   ),
 };

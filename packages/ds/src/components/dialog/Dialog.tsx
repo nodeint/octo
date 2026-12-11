@@ -1,48 +1,58 @@
 'use client';
 
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog';
+import { useMergedRefs } from '@base-ui/utils/useMergedRefs';
 import * as React from 'react';
 
-import type { OmitFromUnion } from '../../lib/paint';
-import { cn } from '../../lib/utils';
-import type { Box } from '../box';
+import { Box } from '../box';
 import { Button } from '../button';
-import { Icon } from '../icon';
 import { Panel } from '../panel';
-import { ScrollArea } from '../scroll-area';
 
 /** The width step of the dialog, from the `--surface-w-*` scale (`modal.css`). `full` covers the whole screen. */
-type DialogSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
-
-/** `end` right-aligns the actions in a row from 40rem; `stack` keeps them in a column at every width. */
-type DialogFooterLayout = 'end' | 'stack';
-
-type DialogCloseProps = OmitFromUnion<Button.Props, 'render'>;
+type Size = 'sm' | 'md' | 'lg' | 'xl' | 'full';
 
 /**
- * Where a tall dialog scrolls. `none` grows with its content; `inside` fixes the height and scrolls the body;
- * `outside` scrolls the viewport.
+ * Where a tall dialog scrolls. `none` grows with its content; `inside` fixes the height and scrolls a
+ * `Panel.ScrollArea` in the dialog; `outside` scrolls the `Dialog.Viewport`.
  */
-type DialogScroll = 'none' | 'inside' | 'outside';
+type Scroll = 'none' | 'inside' | 'outside';
 
-/** Tells `DialogBody` whether the panel has a fixed height, so the body is the part that scrolls. */
-const DialogScrollInsideContext = React.createContext(false);
-
-function Dialog(props: DialogPrimitive.Root.Props): React.JSX.Element {
+/**
+ * A dialog: assemble `Dialog.Root`, a `Dialog.Trigger`, and in a `Dialog.Portal` a `Dialog.Backdrop` and the
+ * `Dialog.Popup` (inside a `Dialog.Viewport` when `scroll="outside"`).
+ */
+function Root(props: Root.Props): React.JSX.Element {
   return <DialogPrimitive.Root {...props} />;
 }
 
-function DialogTrigger(props: DialogPrimitive.Trigger.Props): React.JSX.Element {
-  return <DialogPrimitive.Trigger {...props} />;
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Dialog.Root.Props`
+namespace Root {
+  export type Props = DialogPrimitive.Root.Props;
 }
 
-function DialogPortal(props: DialogPrimitive.Portal.Props): React.JSX.Element {
-  return <DialogPrimitive.Portal {...props} />;
+function Trigger({ className, ...props }: Trigger.Props): React.JSX.Element {
+  return <DialogPrimitive.Trigger data-dialog="trigger" className={className} {...props} />;
 }
 
-function DialogOverlay({ className, ...props }: DialogPrimitive.Backdrop.Props): React.JSX.Element {
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Dialog.Trigger.Props`
+namespace Trigger {
+  export type Props = DialogPrimitive.Trigger.Props;
+}
+
+function Portal(props: Portal.Props): React.JSX.Element {
+  return <DialogPrimitive.Portal data-dialog="portal" {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Dialog.Portal.Props`
+namespace Portal {
+  export type Props = DialogPrimitive.Portal.Props;
+}
+
+/** The scrim behind the popup. Put it in the `Dialog.Portal`, before the popup. */
+function Backdrop({ className, ...props }: Backdrop.Props): React.JSX.Element {
   return (
     <DialogPrimitive.Backdrop
+      data-dialog="backdrop"
       data-modal="overlay"
       data-modal-placement="centered"
       className={className}
@@ -51,148 +61,225 @@ function DialogOverlay({ className, ...props }: DialogPrimitive.Backdrop.Props):
   );
 }
 
-type DialogContentProps = DialogPrimitive.Popup.Props & {
-  /** The width of the dialog; `full` covers the whole screen. Default `md`. */
-  size?: DialogSize;
-  /**
-   * Where a tall dialog scrolls. `inside` fixes the height to the viewport and scrolls `DialogBody`;
-   * `outside` lets the dialog grow and scrolls the page-wide viewport behind it. Default `none`, which a `full`
-   * dialog reads as `inside`: its height is the screen, so without a scroll area its content would be cut off.
-   */
-  scroll?: DialogScroll;
-};
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Dialog.Backdrop.Props`
+namespace Backdrop {
+  export type Props = DialogPrimitive.Backdrop.Props;
+}
 
-/** The dialog in a portal, over its overlay. It is a `Panel`, so its parts are the `Panel` parts. */
-function DialogContent({
+/**
+ * Scrolls a tall dialog on the page edge, above the scrim. Wrap the `Dialog.Popup` in it for `scroll="outside"`,
+ * with the same `size`.
+ */
+function Viewport({ className, size = 'md', ...props }: Viewport.Props): React.JSX.Element {
+  return (
+    <DialogPrimitive.Viewport
+      data-dialog="viewport"
+      data-size={size}
+      data-modal="viewport"
+      data-modal-placement="centered"
+      className={className}
+      {...props}
+    />
+  );
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Dialog.Viewport.Props`
+namespace Viewport {
+  export type Props = DialogPrimitive.Viewport.Props & {
+    /** The width of the dialog inside; `full` drops the side padding. Default `md`. */
+    size?: Size;
+  };
+}
+
+/** The dialog surface. It is a `Panel` by default, so its parts are the `Panel` parts. */
+function Popup({
   className,
-  children,
+  render,
+  ref,
   size = 'md',
   scroll: scrollProp = 'none',
   ...props
-}: DialogContentProps): React.JSX.Element {
+}: Popup.Props): React.JSX.Element {
   const scroll = size === 'full' && scrollProp === 'none' ? 'inside' : scrollProp;
   const popupRef = React.useRef<HTMLDivElement>(null);
-  const popup = (
+  // A caller's `ref` must not replace ours, which holds the initial focus.
+  const mergedRef = useMergedRefs(popupRef, ref);
+  return (
     <DialogPrimitive.Popup
-      ref={popupRef}
+      ref={mergedRef}
       // Focusing the first tabbable control would scroll the viewport to a footer action; focus the dialog instead.
       initialFocus={scroll === 'outside' ? popupRef : undefined}
       data-size={size}
       data-modal-scroll={scroll === 'none' ? undefined : scroll}
-      render={<Panel.Root tone="base" emphasis="surface-elevate" />}
+      render={render ?? <Panel.Root tone="base" emphasis="surface-elevate" />}
+      data-dialog="popup"
       data-modal="content"
       data-modal-placement="centered"
       className={className}
       {...props}
-    >
-      <DialogScrollInsideContext.Provider value={scroll === 'inside'}>{children}</DialogScrollInsideContext.Provider>
-    </DialogPrimitive.Popup>
+    />
   );
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Dialog.Popup.Props`
+namespace Popup {
+  export type Props = DialogPrimitive.Popup.Props & {
+    /** The width of the dialog; `full` covers the whole screen. Default `md`. */
+    size?: Size;
+    /**
+     * Where a tall dialog scrolls. `inside` fixes the height to the viewport so a `Panel.ScrollArea` in it scrolls;
+     * `outside` lets the dialog grow and scrolls the `Dialog.Viewport` around it. Default `none`, which a `full`
+     * dialog reads as `inside`: its height is the screen, so without a scroll area its content would be cut off.
+     */
+    scroll?: Scroll;
+  };
+}
+
+function Header({ className, ...props }: Header.Props): React.JSX.Element {
+  return <Panel.Header data-dialog="header" className={className} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Dialog.Header.Props`
+namespace Header {
+  export type Props = Panel.Header.Props;
+}
+
+function HeaderMedia({ className, ...props }: HeaderMedia.Props): React.JSX.Element {
+  return <Panel.HeaderMedia data-dialog="header-media" className={className} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Dialog.HeaderMedia.Props`
+namespace HeaderMedia {
+  export type Props = Panel.HeaderMedia.Props;
+}
+
+function HeaderContent({ className, ...props }: HeaderContent.Props): React.JSX.Element {
+  return <Panel.HeaderContent data-dialog="header-content" className={className} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Dialog.HeaderContent.Props`
+namespace HeaderContent {
+  export type Props = Panel.HeaderContent.Props;
+}
+
+function HeaderAction({ className, ...props }: HeaderAction.Props): React.JSX.Element {
+  return <Panel.HeaderAction data-dialog="header-action" className={className} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Dialog.HeaderAction.Props`
+namespace HeaderAction {
+  export type Props = Panel.HeaderAction.Props;
+}
+
+function Title({ className, render, ...props }: Title.Props): React.JSX.Element {
   return (
-    <DialogPortal>
-      <DialogOverlay />
-      {scroll === 'outside'
-        ? <DialogPrimitive.Viewport data-size={size} data-modal="viewport" data-modal-placement="centered">{popup}</DialogPrimitive.Viewport>
-        : popup}
-    </DialogPortal>
+    <DialogPrimitive.Title
+      data-dialog="title"
+      className={className}
+      render={render ?? <Panel.HeaderTitle />}
+      {...props}
+    />
   );
 }
 
-function DialogHeader(props: Panel.Header.Props): React.JSX.Element {
-  return <Panel.Header {...props} />;
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Dialog.Title.Props`
+namespace Title {
+  export type Props = DialogPrimitive.Title.Props;
 }
 
-function DialogHeaderMedia(props: Panel.HeaderMedia.Props): React.JSX.Element {
-  return <Panel.HeaderMedia {...props} />;
-}
-
-function DialogHeaderContent(props: Panel.HeaderContent.Props): React.JSX.Element {
-  return <Panel.HeaderContent {...props} />;
-}
-
-function DialogHeaderAction(props: Panel.HeaderAction.Props): React.JSX.Element {
-  return <Panel.HeaderAction {...props} />;
-}
-
-function DialogTitle(props: DialogPrimitive.Title.Props): React.JSX.Element {
-  return <DialogPrimitive.Title render={<Panel.HeaderTitle />} {...props} />;
-}
-
-function DialogDescription(props: DialogPrimitive.Description.Props): React.JSX.Element {
+function Description({ className, render, ...props }: Description.Props): React.JSX.Element {
   return (
     <DialogPrimitive.Description
-      render={<Panel.HeaderDescription />}
+      data-dialog="description"
+      className={className}
+      render={render ?? <Panel.HeaderDescription />}
       {...props}
     />
   );
 }
 
-/** The content between header and footer. With `scroll="inside"` it is the part that scrolls. */
-function DialogBody({ children, ...props }: Omit<Box.Props, 'maxHeight'>): React.JSX.Element {
-  const isScrollInside = React.useContext(DialogScrollInsideContext);
-  if (!isScrollInside) return <Panel.Body {...props}>{children}</Panel.Body>;
-  // Temporary: assembles the scroll area parts until P7 moves them to the consumer.
-  return (
-    <Panel.ScrollArea {...props}>
-      <ScrollArea.Viewport>
-        {children}
-      </ScrollArea.Viewport>
-      <ScrollArea.Scrollbar>
-        <ScrollArea.Thumb />
-      </ScrollArea.Scrollbar>
-      <ScrollArea.Corner />
-    </Panel.ScrollArea>
-  );
-}
-
-type DialogFooterProps = Panel.Footer.Props;
-
-function DialogFooter({ className, ...props }: DialogFooterProps): React.JSX.Element {
-  return (
-    <Panel.Footer
-      className={cn('modal-footer', className)}
-      justify="flex-end"
-      {...props}
-    />
-  );
-}
-
-/** An `Button` that closes the dialog. Its paint is `outline` unless the caller picks one. */
-function DialogClose(props: DialogCloseProps): React.JSX.Element {
-  const paint = props.tone === undefined ? { variant: 'outline' as const, ...props } : props;
-  return <Button render={<DialogPrimitive.Close />} {...paint} />;
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Dialog.Description.Props`
+namespace Description {
+  export type Props = DialogPrimitive.Description.Props;
 }
 
 /**
- * The icon button that closes the dialog. Place it inside `DialogContent`; it sets no position, so the consumer
- * places it, for example in a `Float` with `inside` and `top-end`.
+ * The content between header and footer. For `scroll="inside"` use a `Panel.ScrollArea` instead and put a
+ * `ScrollArea.Viewport`, `ScrollArea.Scrollbar` and `ScrollArea.Corner` in it.
  */
-function DialogCloseButton(props: DialogPrimitive.Close.Props): React.JSX.Element {
+function Body({ className, ...props }: Body.Props): React.JSX.Element {
+  return <Panel.Body data-dialog="body" className={className} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Dialog.Body.Props`
+namespace Body {
+  export type Props = Omit<Box.Props, 'maxHeight'>;
+}
+
+/** The band of actions. They are right-aligned unless `justify` says otherwise. */
+function Footer({ className, ...props }: Footer.Props): React.JSX.Element {
+  return <Panel.Footer data-dialog="footer" className={className} justify="flex-end" {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Dialog.Footer.Props`
+namespace Footer {
+  export type Props = Panel.Footer.Props;
+}
+
+/** Closes the dialog. It is an `outline` `Button` by default; pass `render` to wear another. */
+function Close({ className, render, ...props }: Close.Props): React.JSX.Element {
   return (
     <DialogPrimitive.Close
-      render={<Button variant="ghost" size="sm" shape="icon" aria-label="Close" />}
+      data-dialog="close"
+      className={className}
+      render={render ?? <Button variant="outline" />}
       {...props}
-    >
-      <Icon name="x" />
-    </DialogPrimitive.Close>
+    />
   );
 }
 
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Dialog.Close.Props`
+namespace Close {
+  export type Props = DialogPrimitive.Close.Props;
+}
+
+/**
+ * The icon button that closes the dialog. It holds the glyph you pass, such as `<Icon name="x" />`. Place it inside
+ * `Dialog.Popup`; it sets no position, so the consumer places it, for example in a `Float` with `inside` and
+ * `top-end`.
+ */
+function CloseButton({ className, render, ...props }: CloseButton.Props): React.JSX.Element {
+  return (
+    <DialogPrimitive.Close
+      data-dialog="close-button"
+      className={className}
+      render={render ?? <Button variant="ghost" size="sm" shape="icon" aria-label="Close" />}
+      {...props}
+    />
+  );
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Dialog.CloseButton.Props`
+namespace CloseButton {
+  export type Props = DialogPrimitive.Close.Props;
+}
+
 export {
-  Dialog,
-  DialogBody,
-  DialogClose,
-  DialogCloseButton,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogHeaderAction,
-  DialogHeaderContent,
-  DialogHeaderMedia,
-  DialogOverlay,
-  DialogPortal,
-  DialogTitle,
-  DialogTrigger,
+  Backdrop,
+  Body,
+  Close,
+  CloseButton,
+  Description,
+  Footer,
+  Header,
+  HeaderAction,
+  HeaderContent,
+  HeaderMedia,
+  Popup,
+  Portal,
+  Root,
+  Title,
+  Trigger,
+  Viewport,
 };
-export type { DialogCloseProps, DialogContentProps, DialogFooterLayout, DialogFooterProps, DialogScroll, DialogSize };
+export type { Scroll, Size };

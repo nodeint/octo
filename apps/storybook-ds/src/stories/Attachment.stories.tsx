@@ -1,16 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Attachment } from '@workspace/ds/attachment';
 import { Button } from '@workspace/ds/button';
-import {
-  Dialog,
-  DialogCloseButton,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogHeaderContent,
-  DialogTitle,
-  DialogTrigger,
-} from '@workspace/ds/dialog';
+import { Dialog } from '@workspace/ds/dialog';
 import { Float } from '@workspace/ds/float';
 import { Icon } from '@workspace/ds/icon';
 import { Spinner } from '@workspace/ds/spinner';
@@ -263,14 +254,14 @@ export const Group: Story = {
 
 export const Trigger: Story = {
   render: () => (
-    <Dialog>
+    <Dialog.Root>
       <Attachment.Root>
         <Attachment.Media>
           <Icon name="search" />
         </Attachment.Media>
         <Attachment.Content>
           <Attachment.Title>
-            <DialogTrigger render={<Attachment.Trigger />}>research-summary.pdf</DialogTrigger>
+            <Dialog.Trigger render={<Attachment.Trigger />}>research-summary.pdf</Dialog.Trigger>
           </Attachment.Title>
           <Attachment.Description>Open preview dialog</Attachment.Description>
         </Attachment.Content>
@@ -283,19 +274,19 @@ export const Trigger: Story = {
           </Attachment.Action>
         </Attachment.Actions>
       </Attachment.Root>
-      <DialogContent size="sm">
-        <DialogHeader>
-          <DialogHeaderContent>
-            <DialogTitle>research-summary.pdf</DialogTitle>
-            <DialogDescription>
+      <Dialog.Portal><Dialog.Backdrop /><Dialog.Popup size="sm">
+        <Dialog.Header>
+          <Dialog.HeaderContent>
+            <Dialog.Title>research-summary.pdf</Dialog.Title>
+            <Dialog.Description>
               The attachment trigger sits in the title, covers the card and opens the dialog, while the actions
               stay independently clickable above it.
-            </DialogDescription>
-          </DialogHeaderContent>
-        </DialogHeader>
-        <Float placement="top-end" inside offset="sm"><DialogCloseButton /></Float>
-      </DialogContent>
-    </Dialog>
+            </Dialog.Description>
+          </Dialog.HeaderContent>
+        </Dialog.Header>
+        <Float placement="top-end" inside offset="sm"><Dialog.CloseButton><Icon name="x" /></Dialog.CloseButton></Float>
+      </Dialog.Popup></Dialog.Portal>
+    </Dialog.Root>
   ),
 };
 

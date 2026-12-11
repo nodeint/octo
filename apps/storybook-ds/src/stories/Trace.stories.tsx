@@ -1,24 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '@workspace/ds/button';
 import { Collapsible as CollapsibleParts } from '@workspace/ds/collapsible';
-import { Dialog, DialogBody, DialogCloseButton, DialogContent, DialogDescription, DialogHeader, DialogHeaderContent, DialogTitle, DialogTrigger } from '@workspace/ds/dialog';
-import {
-  Drawer,
-  DrawerBody,
-  DrawerCloseButton,
-  DrawerContent,
-  DrawerContentPopup,
-  DrawerDescription,
-  DrawerHeader,
-  DrawerHeaderContent,
-  DrawerOverlay,
-  DrawerPortal,
-  DrawerTitle,
-  DrawerTrigger,
-  DrawerViewport,
-} from '@workspace/ds/drawer';
+import { Dialog } from '@workspace/ds/dialog';
+import { Drawer } from '@workspace/ds/drawer';
 import { Float } from '@workspace/ds/float';
 import { Icon } from '@workspace/ds/icon';
+import { ScrollArea } from '@workspace/ds/scroll-area';
 import { Spinner } from '@workspace/ds/spinner';
 import { Stack } from '@workspace/ds/stack';
 import { Trace } from '@workspace/ds/trace';
@@ -283,8 +270,8 @@ export const DialogStory: Story = {
 
     return (
       <Trace.Root>
-        <Dialog>
-          <DialogTrigger>
+        <Dialog.Root>
+          <Dialog.Trigger>
             <Trace.Line>
               <Trace.Icon>
                 <Icon name="globe" />
@@ -294,17 +281,17 @@ export const DialogStory: Story = {
                 <Icon name="chevron-right" />
               </Trace.Icon>
             </Trace.Line>
-          </DialogTrigger>
-          <DialogContent>
-            <DialogHeader>
-              <DialogHeaderContent>
-                <DialogTitle>Searched the web for cache keys</DialogTitle>
-                <DialogDescription>
+          </Dialog.Trigger>
+          <Dialog.Portal><Dialog.Backdrop /><Dialog.Popup>
+            <Dialog.Header>
+              <Dialog.HeaderContent>
+                <Dialog.Title>Searched the web for cache keys</Dialog.Title>
+                <Dialog.Description>
                   Three results were used in the response.
-                </DialogDescription>
-              </DialogHeaderContent>
-            </DialogHeader>
-            <DialogBody>
+                </Dialog.Description>
+              </Dialog.HeaderContent>
+            </Dialog.Header>
+            <Dialog.Body>
               <Trace.Root>
                 {results.map((result) => (
                   <a
@@ -328,10 +315,10 @@ export const DialogStory: Story = {
                   </a>
                 ))}
               </Trace.Root>
-            </DialogBody>
-            <Float placement="top-end" inside offset="sm"><DialogCloseButton /></Float>
-          </DialogContent>
-        </Dialog>
+            </Dialog.Body>
+            <Float placement="top-end" inside offset="sm"><Dialog.CloseButton><Icon name="x" /></Dialog.CloseButton></Float>
+          </Dialog.Popup></Dialog.Portal>
+        </Dialog.Root>
       </Trace.Root>
     );
   },
@@ -341,8 +328,8 @@ export const DrawerStory: Story = {
   name: 'Drawer',
   render: () => (
     <Trace.Root>
-      <Drawer>
-        <DrawerTrigger>
+      <Drawer.Root>
+        <Drawer.Trigger>
           <Trace.Line>
             <Trace.Icon>
               <Icon name="folder" />
@@ -352,26 +339,32 @@ export const DrawerStory: Story = {
               <Icon name="chevron-right" />
             </Trace.Icon>
           </Trace.Line>
-        </DrawerTrigger>
-        <DrawerPortal><DrawerOverlay /><DrawerViewport><DrawerContentPopup><DrawerContent>
-          <DrawerHeader>
-            <DrawerHeaderContent>
-              <DrawerTitle>Explored 4 files</DrawerTitle>
-              <DrawerDescription>
+        </Drawer.Trigger>
+        <Drawer.Portal><Drawer.Backdrop /><Drawer.Viewport><Drawer.Popup><Drawer.Content>
+          <Drawer.Header>
+            <Drawer.HeaderContent>
+              <Drawer.Title>Explored 4 files</Drawer.Title>
+              <Drawer.Description>
                 Files read while preparing the response.
-              </DrawerDescription>
-            </DrawerHeaderContent>
-          </DrawerHeader>
-          <DrawerBody>
+              </Drawer.Description>
+            </Drawer.HeaderContent>
+          </Drawer.Header>
+          <Drawer.Body><ScrollArea.Viewport>
             <ul style={{ fontFamily: 'monospace', fontSize: '0.75rem' }}>
               <li>apps/v4/lib/docs.ts</li>
               <li>apps/v4/lib/components.ts</li>
               <li>apps/v4/next.config.mjs</li>
               <li>apps/v4/package.json</li>
             </ul>
-          </DrawerBody>
-        </DrawerContent><Float placement="top-end" inside offset="sm" data-modal="close-button"><DrawerCloseButton /></Float></DrawerContentPopup></DrawerViewport></DrawerPortal>
-      </Drawer>
+          </ScrollArea.Viewport>
+            <ScrollArea.Scrollbar><ScrollArea.Thumb /></ScrollArea.Scrollbar>
+            <ScrollArea.Corner />
+          </Drawer.Body>
+        </Drawer.Content>
+        <Float placement="top-end" inside offset="sm" data-modal="close-button">
+          <Drawer.CloseButton><Icon name="x" /></Drawer.CloseButton>
+        </Float></Drawer.Popup></Drawer.Viewport></Drawer.Portal>
+      </Drawer.Root>
     </Trace.Root>
   ),
 };
