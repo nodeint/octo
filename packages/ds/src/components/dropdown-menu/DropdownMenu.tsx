@@ -6,9 +6,9 @@ import * as React from 'react';
 import { type ApprovedActionPaint, withDefaultVariant } from '../../lib/action';
 import type { MenuItemVariant } from '../../lib/menu-item';
 import { cn } from '../../lib/utils';
-import { Action, type ActionAddonAlign, type ActionAddonProps, type ActionSize } from '../action/Action';
-import type { ButtonShape, ButtonSize } from '../button/Button';
-import { Icon } from '../icon/Icon';
+import { Action } from '../action';
+import { Button } from '../button';
+import { Icon } from '../icon';
 import {
   ListGroup,
   ListGroupHeader,
@@ -21,7 +21,7 @@ import {
   ListItemTitle,
   ListPopupContent,
 } from '../list/List';
-import { Separator } from '../separator/Separator';
+import { Separator } from '../separator';
 
 function DropdownMenu({ ...props }: MenuPrimitive.Root.Props): React.JSX.Element {
   return <MenuPrimitive.Root {...props} />;
@@ -32,8 +32,8 @@ function DropdownMenuPortal({ ...props }: MenuPrimitive.Portal.Props): React.JSX
 }
 
 type DropdownMenuTriggerProps = MenuPrimitive.Trigger.Props & ApprovedActionPaint & {
-  size?: ButtonSize
-  shape?: ButtonShape
+  size?: Button.Size
+  shape?: Button.Shape
 }
 
 /**
@@ -62,7 +62,7 @@ function DropdownMenuTrigger({
     );
   }
   return (
-    <Action<'button'>
+    <Action.Root<'button'>
       size={size}
       shape={shape}
       render={<MenuPrimitive.Trigger nativeButton className={cn('button', className)} style={style} render={render} />}
@@ -126,12 +126,12 @@ function DropdownMenuLabel({ children, ...props }: MenuPrimitive.GroupLabel.Prop
 type DropdownMenuItemOwnProps = {
   /** `destructive` marks an action that removes something. Default `ghost`. */
   variant?: MenuItemVariant
-  size?: ActionSize
+  size?: Action.Size
 }
 
 type DropdownMenuCheckableItemOwnProps = DropdownMenuItemOwnProps & {
   /** The end of the row the check indicator sits at. Default `end`. */
-  checkIndicatorAlign?: ActionAddonAlign
+  checkIndicatorAlign?: Action.AddonAlign
 }
 
 /** A row that runs an action: a `ListItemButton`. Compose its parts with the `DropdownMenuItem*` aliases. */
@@ -243,7 +243,7 @@ function DropdownMenuSeparator(props: MenuPrimitive.Separator.Props): React.JSX.
 }
 
 /** A key hint at the end of a row. */
-function DropdownMenuShortcut({ style, ...props }: ActionAddonProps): React.JSX.Element {
+function DropdownMenuShortcut({ style, ...props }: Action.Addon.Props): React.JSX.Element {
   return <ListItemAddon align="end" style={{ marginInlineStart: 'auto', ...style }} {...props} />;
 }
 

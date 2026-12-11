@@ -33,17 +33,24 @@ function LinkButton({
   underline = 'hover',
   render,
   ...props
-}: LinkButtonProps): React.JSX.Element {
+}: LinkButton.Props): React.JSX.Element {
   return useRender({
     defaultTagName: 'a',
     props: mergeProps<'a'>({}, props),
     state: {
+      'link-button': 'root',
       'paint': paintName({ tone, emphasis }),
-      'link': underline,
+      underline,
     },
     render,
   });
 }
 
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `LinkButton.Props` and the value types
+namespace LinkButton {
+  export type Props = LinkButtonProps;
+  export type Underline = LinkButtonUnderline;
+  export type Emphasis = LinkButtonEmphasis;
+}
+
 export { LinkButton };
-export type { LinkButtonEmphasis, LinkButtonProps, LinkButtonUnderline };

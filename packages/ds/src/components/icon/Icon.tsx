@@ -7,16 +7,13 @@ import type { ComponentType, ReactNode } from 'react';
 import { paintName, type SurfaceTone } from '../../lib/paint';
 import type { Text } from '../text';
 import { ICON_NAMES, type IconName } from './iconNames';
-import { useIconPack } from './IconProvider';
+import { type IconGlyph, type IconPack, IconProvider, useIconPack } from './IconProvider';
 
 
-/** Runtime-only component icon (custom SVG). Prefer catalog {@link IconName} + {@link Icon}. */
-export type IconComponent = ComponentType<{ className?: string }>;
+/** Runtime-only component icon (custom SVG). Prefer a catalog {@link IconName} with {@link Icon}. */
+type IconComponent = ComponentType<{ className?: string }>;
 
-export type { IconName } from './iconNames';
-export type { IconGlyph, IconPack } from './IconProvider';
-export { IconProvider } from './IconProvider';
-export type IconSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+type IconSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 
 type IconBaseProps = Omit<React.ComponentProps<'svg'>, 'children'> & {
   /** Control icon size token (`--icon-*`). Omit to size via `className`. */
@@ -30,7 +27,7 @@ type IconBaseProps = Omit<React.ComponentProps<'svg'>, 'children'> & {
   emphasis?: Text.Emphasis;
 };
 
-export type IconProps = IconBaseProps & {
+type IconProps = IconBaseProps & {
   /**
    * Closed catalog id. `undefined` / `null` / empty → renders nothing.
    * Host icon id strings accepted; unknown ids throw in development.
@@ -117,9 +114,23 @@ function CatalogIcon(
  * <Icon render={<MyLogo />} tone="primary" />
  * ```
  */
-export function Icon({ render, ...props }: IconProps): ReactNode {
+function Icon({ render, ...props }: Icon.Props): ReactNode {
   if (render !== undefined) {
     return <RenderedIcon {...props} render={render} />;
   }
   return <CatalogIcon {...props} />;
 }
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- holds the `Provider` value, not only types
+namespace Icon {
+  export type Props = IconProps;
+  export type Size = IconSize;
+  export type Name = IconName;
+  export type Component = IconComponent;
+  export type Glyph = IconGlyph;
+  export type Pack = IconPack;
+  /** Gives every `Icon` below it the glyphs of a pack. */
+  export const Provider = IconProvider;
+}
+
+export { Icon };

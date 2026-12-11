@@ -9,6 +9,18 @@
   `Flex.Justify`). `Flex` is `Flex.Root` and `Spacer` is `Flex.Spacer`; `FlexProps` is `Flex.Root.Props`.
   `GRID_COLUMN_COUNTS` is `Grid.COLUMN_COUNTS`. `Grid` renders `data-grid="root"` (was `data-layout="grid"`). Their
   stylesheets load with the component and are in `@layer components`.
+- Export `Icon`, `Button`, `TextButton`, `LinkButton`, `Toggle` and `Separator` as flat components with types in a merged
+  namespace, and `Action` as a namespace (breaking). `IconProps`, `ButtonProps`, `TextButtonProps`, `LinkButtonProps`,
+  `ToggleProps` and `SeparatorProps` become `Icon.Props`, `Button.Props`, `TextButton.Props`, `LinkButton.Props`,
+  `Toggle.Props` and `Separator.Props`; the other prefixed types drop the prefix (`Icon.Size`, `Button.Size`,
+  `Toggle.Size`, `Separator.Thickness`). `Action` is `Action.Root`, `ActionBox` is `Action.Box` and `ActionAddon` is
+  `Action.Addon`; `ActionProps`, `ActionBoxProps` and `ActionAddonProps` are their `Props`, and `ActionSize` and the
+  other action value types are `Action.Size` and so on. `IconProvider` is `Icon.Provider`. `LinkButton` renders
+  `data-link-button="root"` and `data-underline` (was `data-link`), and `Button` and `TextButton` render
+  `data-button="root"` and `data-text-button="root"`. `Action.Box` renders `data-action="box"` (was `data-action="root"`);
+  `Action.Root` keeps `data-action="root"`, so selectors for an
+  `ActionBox` must use `[data-action='box']`. Their stylesheets load with the component and are in
+  `@layer components`.
 - Select parts by `data-<component>` attributes instead of classes and `data-slot`. The recipe classes `action`, `box`,
   `stack`, `group`, `icon`, `field-control`, `choice-control`, `disclosure-*`, `floating-*`, `scroll-*`, `panel-*` and
   `modal-*` become `data-action="root"`, `data-panel="header"`, `data-modal="content"` and so on; the modal's

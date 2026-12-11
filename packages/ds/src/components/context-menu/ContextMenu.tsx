@@ -4,8 +4,8 @@ import { ContextMenu as ContextMenuPrimitive } from '@base-ui/react/context-menu
 import * as React from 'react';
 
 import type { MenuItemVariant } from '../../lib/menu-item';
-import type { ActionAddonAlign, ActionAddonProps, ActionSize } from '../action/Action';
-import { Icon } from '../icon/Icon';
+import { Action } from '../action';
+import { Icon } from '../icon';
 import { Kbd } from '../kbd/Kbd';
 import {
   ListGroup,
@@ -19,7 +19,7 @@ import {
   ListItemTitle,
   ListPopupContent,
 } from '../list/List';
-import { Separator } from '../separator/Separator';
+import { Separator } from '../separator';
 
 function ContextMenu({ ...props }: ContextMenuPrimitive.Root.Props): React.JSX.Element {
   return <ContextMenuPrimitive.Root {...props} />;
@@ -100,12 +100,12 @@ function ContextMenuLabel({ children, ...props }: ContextMenuPrimitive.GroupLabe
 type ContextMenuItemOwnProps = {
   /** `destructive` marks an action that removes something. Default `ghost`. */
   variant?: MenuItemVariant
-  size?: ActionSize
+  size?: Action.Size
 }
 
 type ContextMenuCheckableItemOwnProps = ContextMenuItemOwnProps & {
   /** The end of the row the check indicator sits at. Default `end`. */
-  checkIndicatorAlign?: ActionAddonAlign
+  checkIndicatorAlign?: Action.AddonAlign
 }
 
 /** A row that runs an action: a `ListItemButton`. Compose its parts with the `ContextMenuItem*` aliases. */
@@ -210,7 +210,7 @@ function ContextMenuSeparator(props: ContextMenuPrimitive.Separator.Props): Reac
 }
 
 /** A key hint at the end of a row. */
-function ContextMenuShortcut({ children, ...props }: ActionAddonProps): React.JSX.Element {
+function ContextMenuShortcut({ children, ...props }: Action.Addon.Props): React.JSX.Element {
   return (
     <ListItemAddon align="end" {...props}>
       <Kbd>{children}</Kbd>

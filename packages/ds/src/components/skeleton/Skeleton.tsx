@@ -1,10 +1,10 @@
 import type { OmitFromUnion } from '../../lib/paint';
 import { Box } from '../box';
-import type { ButtonSize } from '../button/Button';
+import { Button } from '../button';
 import { Stack } from '../stack';
 
 /** The control height scale shared with `Button`, `Select` and `Toggle`. */
-type SkeletonSize = ButtonSize;
+type SkeletonSize = Button.Size;
 
 /**
  * `rect` is a block with the surface corner. `text` is a line as tall as the font size it sits in, with a small corner.

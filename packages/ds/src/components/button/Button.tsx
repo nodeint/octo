@@ -2,7 +2,7 @@ import { Button as ButtonPrimitive } from '@base-ui/react/button';
 
 import type { ApprovedActionPaint } from '../../lib/action';
 import type { FlexItem } from '../../lib/flex';
-import { Action } from '../action/Action';
+import { Action } from '../action';
 import type { Flex } from '../flex';
 
 type ButtonSize = 'xs' | 'sm' | 'md' | 'lg';
@@ -52,9 +52,10 @@ function Button({
   style,
   render,
   ...props
-}: ButtonProps): React.JSX.Element {
+}: Button.Props): React.JSX.Element {
   return (
-    <Action<'button'>
+    <Action.Root<'button'>
+      data-button="root"
       size={size}
       shape={shape}
       radius={radius}
@@ -67,5 +68,12 @@ function Button({
   );
 }
 
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Button.Props` and the prop value types
+namespace Button {
+  export type Props = ButtonProps;
+  export type Size = ButtonSize;
+  export type Shape = ButtonShape;
+  export type Radius = ButtonRadius;
+}
+
 export { Button };
-export type { ButtonProps, ButtonRadius, ButtonShape, ButtonSize };

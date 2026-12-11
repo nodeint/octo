@@ -1,7 +1,7 @@
 /**
  * Closed product icon catalog — kebab-case ids (Lucide-equivalent).
  * Grow explicitly per PR: add the id here, then add it to every icon pack (the pack type requires all ids).
- * Consumers pass **names only**; glyphs come from the `IconPack` given to `IconProvider`.
+ * Consumers pass **names only**; glyphs come from the `Icon.Pack` given to `Icon.Provider`.
  */
 export const ICON_NAMES = [
     'align-vertical-space-around',

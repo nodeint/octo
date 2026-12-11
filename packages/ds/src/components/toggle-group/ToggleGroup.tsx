@@ -4,7 +4,7 @@ import { ToggleGroup as ToggleGroupPrimitive } from '@base-ui/react/toggle-group
 
 import { type GroupVariant, resolveGroupPaint } from '../../lib/group-paint';
 import { Stack } from '../stack';
-import type { ToggleSize } from '../toggle/Toggle';
+import { Toggle } from '../toggle';
 
 type ToggleGroupVariant = GroupVariant
 
@@ -26,7 +26,7 @@ function ToggleGroup<Value extends string = string>({
    * One step of the control scale. The toggles inside take it and cannot override it.
    * Without it each keeps its own.
    */
-  size?: ToggleSize
+  size?: Toggle.Size
   orientation?: 'horizontal' | 'vertical'
   /** Toggles wrap onto the next line, and the group can shrink below its content width. */
   wrap?: boolean

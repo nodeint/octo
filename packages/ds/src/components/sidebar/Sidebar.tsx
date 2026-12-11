@@ -6,8 +6,8 @@ import { withDefaultVariant } from '../../lib/action';
 import { type OmitFromUnion } from '../../lib/paint';
 import { clampWidth, type SidebarSide, widthAfterDrag, widthAfterKey } from '../../lib/sidebar-width';
 import { cn } from '../../lib/utils';
-import { type ActionAddonProps, type ActionBoxProps, type ActionSize } from '../action/Action';
-import { Button } from '../button/Button';
+import { Action } from '../action';
+import { Button } from '../button';
 import type { CollapsibleIconProps } from '../collapsible/Collapsible';
 import {
   Drawer,
@@ -17,7 +17,7 @@ import {
   DrawerPortal,
   DrawerViewport,
 } from '../drawer/Drawer';
-import { Icon, type IconProps } from '../icon/Icon';
+import { Icon } from '../icon';
 import { ListGroup, ListGroupHeader, ListGroupHeaderActions, ListGroupLabel, type ListGroupProps } from '../list/List';
 import {
   Panel,
@@ -30,7 +30,7 @@ import {
   type PanelProps,
   PanelScrollArea,
 } from '../panel/Panel';
-import { Separator } from '../separator/Separator';
+import { Separator } from '../separator';
 import { Stack } from '../stack';
 import type { Text } from '../text';
 import { Tooltip, TooltipContent, TooltipPopup, TooltipTrigger } from '../tooltip/Tooltip';
@@ -181,7 +181,7 @@ type SidebarProps = Omit<PanelProps, 'size'> & {
    * The control size the icon rail is one control wide for. A menu row of this size or smaller stays centered in the
    * rail while the sidebar is collapsed to `icon`; a row sets its own `size`. Default `md`.
    */
-  collapsedSize?: ActionSize
+  collapsedSize?: Action.Size
 
   /** The edge the sidebar sits on. It sets the border edge, the rail edge and the edge a drawer opens from. */
   side?: SidebarSide
@@ -300,12 +300,12 @@ function SidebarFooter({
 }
 
 /** The row above a group's rows. It folds away while the sidebar shows only icons. Put a `SidebarGroupLabel` in it. */
-function SidebarGroupHeader({ className, ...props }: ActionBoxProps): React.JSX.Element {
+function SidebarGroupHeader({ className, ...props }: Action.Box.Props): React.JSX.Element {
   return <ListGroupHeader data-sidebar-collapse="fold" data-sidebar="group-header" className={className} {...props} />;
 }
 
 /** A trailing slot of a `SidebarGroupHeader` for a button or an icon: a `ListGroupHeaderActions`. */
-function SidebarGroupHeaderActions(props: ActionAddonProps): React.JSX.Element {
+function SidebarGroupHeaderActions(props: Action.Addon.Props): React.JSX.Element {
   return <ListGroupHeaderActions {...props} />;
 }
 
@@ -345,7 +345,7 @@ function SidebarButton({ className, ...props }: TreeButtonProps): React.JSX.Elem
 }
 
 /** The leading icon of a row: a `TreeItemIcon`. It stays visible while the sidebar shows only icons. */
-function SidebarMenuIcon(props: IconProps): React.JSX.Element {
+function SidebarMenuIcon(props: Icon.Props): React.JSX.Element {
   return <TreeItemIcon emphasis='subtle' {...props} />;
 }
 

@@ -1,7 +1,7 @@
-import type { IconSize } from '../icon/Icon';
+import { Icon } from '../icon';
 
 /** The icon scale, so a spinner sits beside an `Icon` of the same step. */
-type SpinnerSize = IconSize;
+type SpinnerSize = Icon.Size;
 
 /**
  * `ring` is an arc that turns. `spokes` is a wheel of bars whose fade chases around it.

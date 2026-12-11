@@ -4,8 +4,8 @@ import { Drawer as DrawerPrimitive } from '@base-ui/react/drawer';
 import * as React from 'react';
 
 import { cn } from '../../lib/utils';
-import { Button } from '../button/Button';
-import { Icon } from '../icon/Icon';
+import { Button } from '../button';
+import { Icon } from '../icon';
 import type { PanelProps } from '../panel/Panel';
 import {
   Panel,

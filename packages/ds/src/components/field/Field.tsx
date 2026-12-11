@@ -6,7 +6,7 @@ import type { ReactNode } from 'react';
 
 import type { OmitFromUnion } from '../../lib/paint';
 import { Box } from '../box';
-import { Separator } from '../separator/Separator';
+import { Separator } from '../separator';
 import { Stack } from '../stack';
 import { Text } from '../text';
 

@@ -1,10 +1,10 @@
 import { Accordion as AccordionPrimitive } from '@base-ui/react/accordion';
 
 import { Box } from '../box';
-import { Icon as IconBase, type IconProps } from '../icon/Icon';
-import { Separator as SeparatorBase, type SeparatorProps } from '../separator/Separator';
+import { Icon as IconBase } from '../icon';
+import { Separator as SeparatorBase } from '../separator';
 import { Stack } from '../stack';
-import { TextButton } from '../text-button/TextButton';
+import { TextButton } from '../text-button';
 
 /**
  * A stack of items, each with a trigger that opens one panel. The root is a `Stack`; `multiple` lets several items
@@ -82,7 +82,7 @@ function Separator({ className, ...props }: Separator.Props): React.JSX.Element 
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Accordion.Separator.Props`
 namespace Separator {
-  export type Props = SeparatorProps;
+  export type Props = SeparatorBase.Props;
 }
 
 /** The panel. It animates its height to 0, so put block spacing on an element inside it. */
@@ -152,7 +152,7 @@ function Icon({ name = 'chevron-down', className, ...props }: Icon.Props): React
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Accordion.Icon.Props`
 namespace Icon {
-  export type Props = IconProps;
+  export type Props = IconBase.Props;
 }
 
 export { Guide, Header, Icon, Item, Panel, Root, Separator, Trigger };

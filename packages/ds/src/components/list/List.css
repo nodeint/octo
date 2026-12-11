@@ -34,7 +34,7 @@
  * The trigger stretches over the whole row, so a click anywhere on the row acts and trailing buttons stay above it.
  * Keyed by `data-list` and `data-action`, which a render prop that merges props over the trigger does not replace.
  */
-[data-list='item-trigger'][data-action='root'] {
+[data-list='item-trigger'][data-action='root']:not([data-list='item']) {
   outline: none;
   box-shadow: none;
 

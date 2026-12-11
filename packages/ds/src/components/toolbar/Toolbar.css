@@ -41,10 +41,11 @@
 }
 
 /*
+ * The item match is repeated to outrank the Action rules, which load after this sheet until the toolbar moves to a folder entry.
  * Items: no border, no corner and no ring of their own. An input-group would otherwise draw the ring tokens that its
  * parent strip sets while a sibling holds focus, so the shadow and outline are set here, not inherited.
  */
-:is([data-toolbar='root'], [data-toolbar='group']) > :is([data-action='root'], [data-field-control='root'], [data-input-group='root']) {
+:is([data-toolbar='root'], [data-toolbar='group']) > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-input-group='root']):is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-input-group='root']) {
   border-width: 0;
   border-radius: 0;
   box-shadow: none;
@@ -52,14 +53,14 @@
 }
 
 /* The two ends of the strip take its corner, whether or not a group holds them. */
-[data-toolbar='root'] > :is([data-action='root'], [data-field-control='root'], [data-input-group='root']):first-child,
-[data-toolbar='root'] > [data-toolbar='group']:first-child > :is([data-action='root'], [data-field-control='root'], [data-input-group='root']):first-child {
+[data-toolbar='root'] > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-input-group='root']):first-child,
+[data-toolbar='root'] > [data-toolbar='group']:first-child > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-input-group='root']):first-child {
   border-start-start-radius: var(--group-radius);
   border-end-start-radius: var(--group-radius);
 }
 
-[data-toolbar='root'] > :is([data-action='root'], [data-field-control='root'], [data-input-group='root']):last-child,
-[data-toolbar='root'] > [data-toolbar='group']:last-child > :is([data-action='root'], [data-field-control='root'], [data-input-group='root']):last-child {
+[data-toolbar='root'] > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-input-group='root']):last-child,
+[data-toolbar='root'] > [data-toolbar='group']:last-child > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-input-group='root']):last-child {
   border-start-end-radius: var(--group-radius);
   border-end-end-radius: var(--group-radius);
 }
@@ -73,7 +74,7 @@
  * Focus and invalid: the control ring. With no border to recolor, the edge is an inset line of the border width, and
  * the halo is the shared ring shadow outside. The item is raised so the ring covers the strip's border.
  */
-:is([data-toolbar='root'], [data-toolbar='group']) > :is([data-action='root'], [data-field-control='root']):focus-visible,
+:is([data-toolbar='root'], [data-toolbar='group']) > :is([data-action='root'], [data-action='box'], [data-field-control='root']):focus-visible,
 :is([data-toolbar='root'], [data-toolbar='group']) > [data-input-group='root']:has(:focus-visible) {
   position: relative;
   z-index: var(--z-raised);
@@ -82,7 +83,7 @@
 }
 
 /* After focus on purpose: invalid paint wins while focused, so there is one ring. */
-:is([data-toolbar='root'], [data-toolbar='group']) > :is([data-action='root'], [data-field-control='root'])[aria-invalid='true'],
+:is([data-toolbar='root'], [data-toolbar='group']) > :is([data-action='root'], [data-action='box'], [data-field-control='root'])[aria-invalid='true'],
 :is([data-toolbar='root'], [data-toolbar='group']) > [data-input-group='root']:has([aria-invalid='true']) {
   position: relative;
   z-index: var(--z-raised);

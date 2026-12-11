@@ -1,8 +1,8 @@
 import { cn } from '../../lib/utils';
-import { Icon } from '../icon/Icon';
-import { LinkButton, type LinkButtonProps } from '../link-button/LinkButton';
+import { Icon } from '../icon';
+import { LinkButton } from '../link-button';
 import { Stack } from '../stack';
-import { TextButton, type TextButtonProps, type TextButtonVariant } from '../text-button/TextButton';
+import { TextButton } from '../text-button';
 
 function Breadcrumb({ className, ...props }: React.ComponentProps<'nav'>): React.JSX.Element {
   return (
@@ -36,7 +36,7 @@ function BreadcrumbItem(props: Stack.Props): React.JSX.Element {
   );
 }
 
-type BreadcrumbLinkProps = Omit<LinkButtonProps, 'tone' | 'emphasis'>;
+type BreadcrumbLinkProps = Omit<LinkButton.Props, 'tone' | 'emphasis'>;
 
 /** A link to an ancestor page. It renders an `<a>` that underlines on hover; pass `render` to swap in a router link. */
 function BreadcrumbLink(props: BreadcrumbLinkProps): React.JSX.Element {
@@ -49,9 +49,9 @@ function BreadcrumbLink(props: BreadcrumbLinkProps): React.JSX.Element {
   );
 }
 
-type BreadcrumbButtonProps = Omit<TextButtonProps, 'tone' | 'emphasis' | 'variant'> & {
+type BreadcrumbButtonProps = Omit<TextButton.Props, 'tone' | 'emphasis' | 'variant'> & {
   /** The `TextButton` paint preset. Default `muted`. */
-  variant?: TextButtonVariant;
+  variant?: TextButton.Variant;
 };
 
 /**

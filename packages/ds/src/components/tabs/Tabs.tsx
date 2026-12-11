@@ -4,7 +4,7 @@ import { Tabs as TabsPrimitive } from '@base-ui/react/tabs';
 import { createContext, use } from 'react';
 
 import { cn } from '../../lib/utils';
-import { Action } from '../action/Action';
+import { Action } from '../action';
 import { Scrollable, ScrollableArrow, ScrollableViewport } from '../scrollable/Scrollable';
 
 type TabsListVariant = 'default' | 'line' | 'filled'
@@ -122,7 +122,7 @@ function TabsTrigger({ className, style, value, render, ...props }: TabsPrimitiv
   const tabValue: unknown = value;
 
   return (
-    <Action<'button'>
+    <Action.Root<'button'>
       data-tabs="trigger"
       variant="ghost"
       size={size}

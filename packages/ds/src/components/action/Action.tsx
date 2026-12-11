@@ -5,7 +5,7 @@ import { type ActionPaint, resolveActionPaint, withDefaultVariant } from '../../
 import { toBoxState } from '../../lib/box-state';
 import { paintName } from '../../lib/paint';
 import type { BoxPaddingProps, BoxStyleProps } from '../../types';
-import type { Box } from '../box';
+import type { Box as BoxStyles } from '../box';
 import type { Flex } from '../flex';
 
 /**
@@ -30,7 +30,7 @@ type ActionHeight = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | 'auto';
 type ActionShape = 'default' | 'icon' | 'text';
 
 /** `adaptive` rounds the action concentrically with the Box around it; else a step of `--action-radius-*`. */
-type ActionRadius = Box.Radius | 'adaptive';
+type ActionRadius = BoxStyles.Radius | 'adaptive';
 
 /** When the label of a `text` shape is underlined. */
 type ActionUnderline = 'none' | 'hover' | 'always';
@@ -51,7 +51,7 @@ type ActionBoxBaseProps<Element extends React.ElementType = 'div'> = useRender.C
     /** The corner radius on every corner. */
     radius?: ActionRadius;
     /** The width, a step of the `--surface-w-*` scale or `full`. */
-    width?: Box.Size;
+    width?: BoxStyles.Size;
     /** The height, a step of the `--control-height-*` scale or `full`. */
     height?: ActionHeight;
     /** The space between children, a step of the `--control-gap-*` scale. */
@@ -70,8 +70,8 @@ type ActionProps<Element extends React.ElementType = 'div'> = ActionBoxProps<Ele
 /** The paint name and the border edge an action draws. Without `variant`, `tone` and `emphasis` it is `default`. */
 function resolveActionBoxPaint(
   input: { variant?: ActionPaint['variant'], tone?: ActionPaint['tone'], emphasis?: ActionPaint['emphasis'] },
-  bordered: Box.Bordered | undefined
-): { paint: string, edge: Box.Bordered | undefined } {
+  bordered: BoxStyles.Bordered | undefined
+): { paint: string, edge: BoxStyles.Bordered | undefined } {
   const resolved = resolveActionPaint(input, 'default');
   return { paint: paintName(resolved), edge: bordered ?? (resolved.bordered ? true : undefined) };
 }
@@ -80,7 +80,7 @@ type ActionOwn = {
   interactive: boolean
   className: string | undefined
   paint: string
-  edge: Box.Bordered | undefined
+  edge: BoxStyles.Bordered | undefined
   size: ActionSize | undefined
   shape: ActionShape | undefined
   justify: Flex.Justify | undefined
@@ -107,7 +107,7 @@ function mergeActionProps(own: ActionOwn, props: React.ComponentProps<'div'>): R
     ...mergeProps<'div'>(
       {
         'className': own.className,
-        'data-action': 'root',
+        'data-action': own.interactive ? 'root' : 'box',
         'data-action-interactive': own.interactive ? '' : undefined,
         'data-box': 'root',
         'data-box-scale': 'action',
@@ -171,37 +171,38 @@ function renderAction({
 }
 
 /**
- * `Action` and `ActionBox` type their props from the tag they render. The implementation cannot narrow that,
- * so the signature is declared here.
- */
-type ActionComponent = <Element extends React.ElementType = 'div'>(props: ActionProps<Element>) => React.JSX.Element;
-
-type ActionBoxComponent = <Element extends React.ElementType = 'div'>(props: ActionBoxProps<Element>) => React.JSX.Element;
-
-/**
  * A `div` laid out like a `Box` but sized from the control and action scales: padding reads `--action-inset-*`,
  * gap `--control-gap-*`, height `--control-height-*`, radius and border width `--action-*`. It paints like an
  * `Action` but is not pressable: no pointer, touch target, hover, pressed, focus or disabled paint. Use it for a
  * label, a chip or a status that must match the controls beside it. Without `variant` or `tone` it is `ghost`.
  */
-function ActionBoxRoot(props: ActionBoxProps): React.JSX.Element {
+function Box<Element extends React.ElementType = 'div'>(props: Box.Props<Element>): React.JSX.Element;
+function Box(props: Box.Props): React.JSX.Element {
   return renderAction({ ...withDefaultVariant(props, 'ghost'), interactive: false });
 }
 
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Action.Box.Props`
+namespace Box {
+  export type Props<Element extends React.ElementType = 'div'> = ActionBoxProps<Element>;
+}
+
 /**
- * An `ActionBox` that a person can press. It takes the `data-action-interactive` attribute, so it has the pointer, the
+ * An `Action.Box` that a person can press. It takes the `data-action-interactive` attribute, so it has the pointer, the
  * touch target and the hover, pressed, focus and disabled paint of a button.
  *
  * Accessibility contract: a `div` is neither focusable nor announced as pressable. The caller gives it
- * `role`, `tabIndex` and the key handlers, or swaps the element with `render` (`<Action render={<a href />} />`).
+ * `role`, `tabIndex` and the key handlers, or swaps the element with `render` (`<Action.Root render={<a href />} />`).
  * Disable it with `aria-disabled`.
  */
-function ActionRoot(props: ActionProps): React.JSX.Element {
+function Root<Element extends React.ElementType = 'div'>(props: Root.Props<Element>): React.JSX.Element;
+function Root(props: Root.Props): React.JSX.Element {
   return renderAction({ ...props, interactive: true });
 }
 
-const ActionBox = ActionBoxRoot as ActionBoxComponent;
-const Action = ActionRoot as ActionComponent;
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Action.Root.Props`
+namespace Root {
+  export type Props<Element extends React.ElementType = 'div'> = ActionProps<Element>;
+}
 
 /** The side of the action an addon sits on. */
 type ActionAddonAlign = 'start' | 'end';
@@ -221,7 +222,7 @@ type ActionAddonProps = useRender.ComponentProps<'div'> & {
  * `(action height - addon height) / 2`, so the addon is as far from the edge as from the top and the bottom.
  * A padding prop of the action wins over that inset.
  */
-function ActionAddon({ align, className, render, ...props }: ActionAddonProps): React.JSX.Element {
+function Addon({ align, className, render, ...props }: Addon.Props): React.JSX.Element {
   return useRender({
     defaultTagName: 'div',
     props: mergeProps<'div'>(
@@ -236,17 +237,19 @@ function ActionAddon({ align, className, render, ...props }: ActionAddonProps): 
   });
 }
 
-export { Action, ActionAddon, ActionBox };
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Action.Addon.Props`
+namespace Addon {
+  export type Props = ActionAddonProps;
+}
+
+export { Addon, Box, Root };
 export type {
-  ActionAddonAlign,
-  ActionAddonProps,
-  ActionBoxProps,
-  ActionGap,
-  ActionHeight,
-  ActionPadding,
-  ActionProps,
-  ActionRadius,
-  ActionShape,
-  ActionSize,
-  ActionUnderline,
+  ActionAddonAlign as AddonAlign,
+  ActionGap as Gap,
+  ActionHeight as Height,
+  ActionPadding as Padding,
+  ActionRadius as Radius,
+  ActionShape as Shape,
+  ActionSize as Size,
+  ActionUnderline as Underline,
 };

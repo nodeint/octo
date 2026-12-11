@@ -3,11 +3,11 @@ import { Toolbar as ToolbarPrimitive } from '@base-ui/react/toolbar';
 import { type ActionVariant, type ApprovedActionPaint, resolveToggleVariant, type TogglePaint, withDefaultVariant } from '../../lib/action';
 import { paintName, type SurfaceEmphasis, type SurfaceTone } from '../../lib/paint';
 import { cn } from '../../lib/utils';
-import { Action } from '../action/Action';
-import { type ButtonShape, type ButtonSize } from '../button/Button';
+import { Action } from '../action';
+import { Button } from '../button';
 import { type ButtonGroupSize } from '../button-group/ButtonGroup';
 import { Stack } from '../stack';
-import { type ToggleSize } from '../toggle/Toggle';
+import { Toggle } from '../toggle';
 
 /** A horizontal strip; vertical is not supported. */
 type ToolbarProps = Omit<ToolbarPrimitive.Root.Props, 'orientation'> & {
@@ -54,8 +54,8 @@ function ToolbarGroup({
 }
 
 type ToolbarButtonProps = ToolbarPrimitive.Button.Props & ApprovedActionPaint & {
-  size?: ButtonSize
-  shape?: ButtonShape
+  size?: Button.Size
+  shape?: Button.Shape
 }
 
 /**
@@ -72,7 +72,7 @@ function ToolbarButton({
   ...props
 }: ToolbarButtonProps): React.JSX.Element {
   return (
-    <Action<'button'>
+    <Action.Root<'button'>
       data-toolbar="button"
       size={size}
       shape={shape}
@@ -90,7 +90,7 @@ function ToolbarButton({
 }
 
 type ToolbarToggleProps = Omit<ToolbarButtonProps, 'aria-pressed' | 'variant' | 'tone' | 'emphasis' | 'size'> & TogglePaint & {
-  size?: ToggleSize
+  size?: Toggle.Size
   /** Controlled pressed state (two-state toolbar item). */
   pressed?: boolean
   /** Fill the glyph while pressed, as Toggle does. */
@@ -116,7 +116,7 @@ function ToolbarToggle({
   ...props
 }: ToolbarToggleProps): React.JSX.Element {
   return (
-    <Action<'button'>
+    <Action.Root<'button'>
       type="button"
       data-toolbar="toggle"
       data-toggle="root"
@@ -195,8 +195,8 @@ export {
   ToolbarSeparator,
   ToolbarToggle,
 };
-type ToolbarButtonSize = ButtonSize
-type ToolbarButtonShape = ButtonShape
+type ToolbarButtonSize = Button.Size
+type ToolbarButtonShape = Button.Shape
 type ToolbarButtonVariant = ActionVariant
 
 export type {

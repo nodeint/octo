@@ -5,7 +5,7 @@ import { Select as SelectPrimitive } from '@base-ui/react/select';
 import * as React from 'react';
 
 import type { FieldWidth } from '../../lib/field-width';
-import { Icon } from '../icon/Icon';
+import { Icon } from '../icon';
 import {
   List,
   ListGroup,
@@ -18,7 +18,7 @@ import {
   ListPopupContent,
   type ListPopupContentProps,
 } from '../list/List';
-import { Separator } from '../separator/Separator';
+import { Separator } from '../separator';
 
 type SelectTriggerSize = 'xs' | 'sm' | 'md' | 'lg'
 

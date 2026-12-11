@@ -19,7 +19,7 @@ function Separator({
   thickness = 'thin',
   lineStyle = 'solid',
   ...props
-}: SeparatorProps): React.JSX.Element {
+}: Separator.Props): React.JSX.Element {
   return (
     <SeparatorPrimitive
       data-separator="root"
@@ -32,5 +32,11 @@ function Separator({
   );
 }
 
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Separator.Props` and the value types
+namespace Separator {
+  export type Props = SeparatorProps;
+  export type Thickness = SeparatorThickness;
+  export type LineStyle = SeparatorLineStyle;
+}
+
 export { Separator };
-export type { SeparatorLineStyle, SeparatorProps, SeparatorThickness };

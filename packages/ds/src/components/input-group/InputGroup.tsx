@@ -4,7 +4,7 @@ import { withDefaultVariant } from '../../lib/action';
 import type { FieldWidth } from '../../lib/field-width';
 import { type GroupFieldVariant, resolveGroupPaint } from '../../lib/group-paint';
 import type { OmitFromUnion } from '../../lib/paint';
-import { Button, type ButtonProps } from '../button/Button';
+import { Button } from '../button';
 
 type InputGroupAddonAlign = 'inline-start' | 'inline-end' | 'block-start' | 'block-end'
 type InputGroupVariant = Exclude<GroupFieldVariant, 'secondary'>
@@ -82,7 +82,7 @@ function InputGroupButton({
   type = 'button',
   size = 'xs',
   ...props
-}: OmitFromUnion<ButtonProps, 'size' | 'type'> & {
+}: OmitFromUnion<Button.Props, 'size' | 'type'> & {
   type?: 'button' | 'submit' | 'reset'
   size?: InputGroupButtonSize
 }): React.JSX.Element {

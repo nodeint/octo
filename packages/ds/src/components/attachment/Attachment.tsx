@@ -3,7 +3,7 @@ import * as React from 'react';
 import { withDefaultVariant } from '../../lib/action';
 import { cn } from '../../lib/utils';
 import { Box } from '../box';
-import { Button } from '../button/Button';
+import { Button } from '../button';
 import { Float } from '../float';
 import {
   Item,
@@ -18,7 +18,7 @@ import { Media } from '../media';
 import { Spinner } from '../spinner/Spinner';
 import { Stack } from '../stack';
 import { Text } from '../text';
-import { TextButton } from '../text-button/TextButton';
+import { TextButton } from '../text-button';
 
 type AttachmentState = 'idle' | 'uploading' | 'processing' | 'error' | 'done';
 type AttachmentContextValue = { state: AttachmentState };

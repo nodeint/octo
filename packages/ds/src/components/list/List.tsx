@@ -1,6 +1,6 @@
 import type { MenuItemVariant } from '../../lib/menu-item';
-import { Action, ActionAddon, type ActionAddonProps, ActionBox, type ActionBoxProps, type ActionProps, type ActionSize } from '../action/Action';
-import { Icon, type IconProps } from '../icon/Icon';
+import { Action } from '../action';
+import { Icon } from '../icon';
 import { Stack } from '../stack';
 import { Text } from '../text';
 
@@ -46,13 +46,13 @@ function ListGroup(props: ListGroupProps): React.JSX.Element {
 }
 
 /** The row above a group's rows. Put a `ListGroupLabel` in it, and an optional trailing button beside it. */
-function ListGroupHeader(props: ActionBoxProps): React.JSX.Element {
-  return <ActionBox justify="space-between" size="md" height="auto" pt="sm" data-list="group-header" {...props} />;
+function ListGroupHeader(props: Action.Box.Props): React.JSX.Element {
+  return <Action.Box justify="space-between" size="md" height="auto" pt="sm" data-list="group-header" {...props} />;
 }
 
-/** A trailing slot of a `ListGroupHeader` for a button or an icon: an `ActionAddon`, so the header pads its side. */
-function ListGroupHeaderActions(props: ActionAddonProps): React.JSX.Element {
-  return <ActionAddon data-list="group-header-actions" {...props} />;
+/** A trailing slot of a `ListGroupHeader` for a button or an icon: an `Action.Addon`, so the header pads its side. */
+function ListGroupHeaderActions(props: Action.Addon.Props): React.JSX.Element {
+  return <Action.Addon data-list="group-header-actions" {...props} />;
 }
 
 /** The title of a `ListGroup`. Give it an `id` and point the group's `aria-labelledby` at it. */
@@ -68,12 +68,12 @@ type ListItemOwnProps = {
   /** Marks the row for the page the user is on: it sets `aria-current="page"` and the selected paint. */
   active?: boolean;
   /** The preset of height, inset, gap and radius of the row. Default `md`. */
-  size?: ActionSize;
+  size?: Action.Size;
 };
 
-type ListItemProps = Omit<ActionProps<'div'>, 'variant' | 'tone' | 'emphasis' | 'size' | 'shape'> & ListItemOwnProps;
+type ListItemProps = Omit<Action.Root.Props<'div'>, 'variant' | 'tone' | 'emphasis' | 'size' | 'shape'> & ListItemOwnProps;
 
-type ListItemButtonProps = Omit<ActionProps<'button'>, 'variant' | 'tone' | 'emphasis' | 'size' | 'shape'> & ListItemOwnProps;
+type ListItemButtonProps = Omit<Action.Root.Props<'button'>, 'variant' | 'tone' | 'emphasis' | 'size' | 'shape'> & ListItemOwnProps;
 
 /** The paint of a row: the selected pair for the current page, else the pair of its variant. */
 function listItemPaint(
@@ -94,7 +94,7 @@ function listItemPaint(
  */
 function ListItem({ variant = 'ghost', active = false, size = 'md', className, ...props }: ListItemProps): React.JSX.Element {
   return (
-    <Action
+    <Action.Root
       {...listItemPaint(variant, active)}
       size={size}
       width="full"
@@ -119,7 +119,7 @@ function ListItem({ variant = 'ghost', active = false, size = 'md', className, .
  */
 function ListItemButton({ variant = 'ghost', active = false, size = 'md', render, className, ...props }: ListItemButtonProps): React.JSX.Element {
   return (
-    <Action<'button'>
+    <Action.Root<'button'>
       {...listItemPaint(variant, active)}
       size={size}
       width="full"
@@ -134,15 +134,15 @@ function ListItemButton({ variant = 'ghost', active = false, size = 'md', render
 }
 
 /**
- * A leading or trailing element of a row, such as an icon, a badge or a button: an `ActionAddon`, one control step
+ * A leading or trailing element of a row, such as an icon, a badge or a button: an `Action.Addon`, one control step
  * smaller than the row. Its side follows its order: before `ListItemContent` it leads, after it it trails, and
  * the row pads that side. It never shrinks.
  * It sits at the stacking step of a `ListItemTrigger`'s cover, so an addon after the trigger stays pressable
  * and one before it does not block the row.
  */
-function ListItemAddon(props: ActionAddonProps): React.JSX.Element {
+function ListItemAddon(props: Action.Addon.Props): React.JSX.Element {
   return (
-    <ActionAddon
+    <Action.Addon
       render={<span />}
       data-list="item-addon"
       {...props}
@@ -150,7 +150,7 @@ function ListItemAddon(props: ActionAddonProps): React.JSX.Element {
   );
 }
 
-type ListIconProps = IconProps;
+type ListIconProps = Icon.Props;
 
 /** The leading icon of a row: an `Icon` in a `ListItemAddon` at the start. It takes the props of `Icon`. */
 function ListIcon(props: ListIconProps): React.JSX.Element {
@@ -174,7 +174,7 @@ function ListItemContent(props: Stack.Props): React.JSX.Element {
   );
 }
 
-type ListItemTriggerProps = Omit<ActionProps<'button'>, 'variant' | 'tone' | 'emphasis' | 'size' | 'shape'>;
+type ListItemTriggerProps = Omit<Action.Root.Props<'button'>, 'variant' | 'tone' | 'emphasis' | 'size' | 'shape'>;
 
 /**
  * The primary action of a `ListItem`: a button (or a rendered link) that stretches over the whole row.
@@ -183,7 +183,7 @@ type ListItemTriggerProps = Omit<ActionProps<'button'>, 'variant' | 'tone' | 'em
  */
 function ListItemTrigger({ render, className, ...props }: ListItemTriggerProps): React.JSX.Element {
   return (
-    <Action<'button'>
+    <Action.Root<'button'>
       variant="ghost"
       shape="text"
       render={render ?? <button type="button" />}

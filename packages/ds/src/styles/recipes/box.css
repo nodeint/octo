@@ -91,7 +91,7 @@
   }
 
   /* An action paints itself (styles of components/action/Action.css), with its hover and group colors. */
-  &[data-paint]:not([data-action='root']) {
+  &[data-paint]:not(:is([data-action='root'], [data-action='box'])) {
     color: var(--variant-fg);
     background-color: var(--variant-bg);
     border-color: var(--box-border-color);

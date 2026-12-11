@@ -3,7 +3,7 @@
 import { Toggle as TogglePrimitive } from '@base-ui/react/toggle';
 
 import { resolveToggleVariant, type TogglePaint } from '../../lib/action';
-import { Action } from '../action/Action';
+import { Action } from '../action';
 
 type ToggleSize = 'xs' | 'sm' | 'md' | 'lg'
 /** `icon` is a square toggle that holds only a glyph. */
@@ -26,9 +26,9 @@ function Toggle({
   fillIcon = false,
   render,
   ...props
-}: ToggleProps): React.JSX.Element {
+}: Toggle.Props): React.JSX.Element {
   return (
-    <Action<'button'>
+    <Action.Root<'button'>
       data-toggle="root"
       variant={resolveToggleVariant({ variant, emphasis }, 'ghost')}
       size={size}
@@ -40,5 +40,11 @@ function Toggle({
   );
 }
 
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Toggle.Props` and the prop value types
+namespace Toggle {
+  export type Props = ToggleProps;
+  export type Size = ToggleSize;
+  export type Shape = ToggleShape;
+}
+
 export { Toggle };
-export type { ToggleProps, ToggleShape, ToggleSize };

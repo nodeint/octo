@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Action, ActionAddon } from '@workspace/ds/action';
+import { Action } from '@workspace/ds/action';
 
 import { PlusIcon } from '../support/icons';
 import { Captioned, Matrix } from '../support/matrix';
@@ -19,7 +19,7 @@ const HIDDEN = [
 
 const meta = {
   title: 'Components/Action',
-  component: Action,
+  component: Action.Root,
   tags: ['autodocs'],
   argTypes: {
     variant: { control: 'select', options: VARIANTS, description: 'The paint of one button preset. Default `default`.' },
@@ -41,7 +41,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof Action>;
+} satisfies Meta<typeof Action.Root>;
 
 export default meta;
 
@@ -58,11 +58,11 @@ export const Variants: Story = {
     <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
       {VARIANTS.map((variant) => (
         <Captioned key={variant} caption={variant}>
-          <Action variant={variant} p="md" radius="md">Action</Action>
+          <Action.Root variant={variant} p="md" radius="md">Action</Action.Root>
         </Captioned>
       ))}
       <Captioned caption="unset">
-        <Action p="md" radius="md">Action</Action>
+        <Action.Root p="md" radius="md">Action</Action.Root>
       </Captioned>
     </div>
   ),
@@ -74,7 +74,7 @@ export const Sizes: Story = {
     <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'flex-end' }}>
       {SIZES.map((size) => (
         <Captioned key={size} caption={size}>
-          <Action variant="secondary" size={size}>Action</Action>
+          <Action.Root variant="secondary" size={size}>Action</Action.Root>
         </Captioned>
       ))}
     </div>
@@ -85,12 +85,12 @@ export const SizeOverrides: Story = {
   parameters: { docs: { description: { story: 'A box prop wins over its part of the size: here `px` and `radius` replace the `md` inset and radius.' } } },
   render: () => (
     <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-      <Captioned caption="md"><Action variant="secondary" size="md">Action</Action></Captioned>
+      <Captioned caption="md"><Action.Root variant="secondary" size="md">Action</Action.Root></Captioned>
       <Captioned caption="md, px lg, radius 0">
-        <Action variant="secondary" size="md" px="lg" radius="0">Action</Action>
+        <Action.Root variant="secondary" size="md" px="lg" radius="0">Action</Action.Root>
       </Captioned>
       <Captioned caption="md, bordered">
-        <Action variant="secondary" size="md" bordered>Action</Action>
+        <Action.Root variant="secondary" size="md" bordered>Action</Action.Root>
       </Captioned>
     </div>
   ),
@@ -102,7 +102,7 @@ export const Paddings: Story = {
     <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
       {PADDINGS.map((p) => (
         <Captioned key={p} caption={p}>
-          <Action variant="secondary" p={p} radius="md">Action</Action>
+          <Action.Root variant="secondary" p={p} radius="md">Action</Action.Root>
         </Captioned>
       ))}
     </div>
@@ -115,7 +115,7 @@ export const Gaps: Story = {
     <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
       {GAPS.map((gap) => (
         <Captioned key={gap} caption={gap}>
-          <Action variant="secondary" p="md" radius="md" gap={gap}><span>One</span><span>Two</span></Action>
+          <Action.Root variant="secondary" p="md" radius="md" gap={gap}><span>One</span><span>Two</span></Action.Root>
         </Captioned>
       ))}
     </div>
@@ -126,18 +126,18 @@ export const Addons: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'An `ActionAddon` is one control step smaller than the action. `align` picks the side, and the action pads that side by (action height - addon height) / 2.',
+        story: 'An `Action.Addon` is one control step smaller than the action. `align` picks the side, and the action pads that side by (action height - addon height) / 2.',
       },
     },
   },
   render: () => (
     <Matrix columns={SIZES} rows={['Start', 'End', 'Both'] as const}>
       {(position, size) => (
-        <Action variant="secondary" size={size}>
-          {position !== 'End' && <ActionAddon><PlusIcon /></ActionAddon>}
+        <Action.Root variant="secondary" size={size}>
+          {position !== 'End' && <Action.Addon><PlusIcon /></Action.Addon>}
           Action
-          {position !== 'Start' && <ActionAddon align="end"><PlusIcon /></ActionAddon>}
-        </Action>
+          {position !== 'Start' && <Action.Addon align="end"><PlusIcon /></Action.Addon>}
+        </Action.Root>
       )}
     </Matrix>
   ),
@@ -149,7 +149,7 @@ export const Heights: Story = {
     <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'flex-end' }}>
       {HEIGHTS.map((height) => (
         <Captioned key={height} caption={height}>
-          <Action variant="secondary" px="md" radius="md" height={height}>Action</Action>
+          <Action.Root variant="secondary" px="md" radius="md" height={height}>Action</Action.Root>
         </Captioned>
       ))}
     </div>
@@ -162,7 +162,7 @@ export const Radii: Story = {
     <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
       {RADII.map((radius) => (
         <Captioned key={radius} caption={radius}>
-          <Action variant="secondary" p="md" radius={radius}>Action</Action>
+          <Action.Root variant="secondary" p="md" radius={radius}>Action</Action.Root>
         </Captioned>
       ))}
     </div>
@@ -177,14 +177,14 @@ export const Borders: Story = {
   render: () => (
     <Matrix rows={BORDER_ROWS} columns={BORDER_COLUMNS}>
       {(variant, bordered) => (
-        <Action
+        <Action.Root
           variant={variant}
           bordered={bordered === 'unset' ? undefined : bordered === 'true'}
           p="md"
           radius="md"
         >
           Action
-        </Action>
+        </Action.Root>
       )}
     </Matrix>
   ),
@@ -194,12 +194,12 @@ export const States: Story = {
   parameters: { docs: { description: { story: 'The rest, pressed (`aria-pressed`) and disabled (`aria-disabled`) states.' } } },
   render: () => (
     <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-      <Captioned caption="rest"><Action variant="secondary" p="md" radius="md">Action</Action></Captioned>
+      <Captioned caption="rest"><Action.Root variant="secondary" p="md" radius="md">Action</Action.Root></Captioned>
       <Captioned caption="pressed">
-        <Action variant="secondary" p="md" radius="md" aria-pressed="true">Action</Action>
+        <Action.Root variant="secondary" p="md" radius="md" aria-pressed="true">Action</Action.Root>
       </Captioned>
       <Captioned caption="disabled">
-        <Action variant="secondary" p="md" radius="md" aria-disabled="true">Action</Action>
+        <Action.Root variant="secondary" p="md" radius="md" aria-disabled="true">Action</Action.Root>
       </Captioned>
     </div>
   ),

@@ -5,8 +5,7 @@ import * as React from 'react';
 
 import type { OmitFromUnion } from '../../lib/paint';
 import { cn } from '../../lib/utils';
-import type { ButtonProps } from '../button/Button';
-import { Button } from '../button/Button';
+import { Button } from '../button';
 import {
   Panel,
   PanelFooter,
@@ -20,8 +19,8 @@ import {
 /** The width step of the dialog, from the `--surface-w-*` scale (`modal.css`). */
 type AlertDialogSize = 'md' | 'sm';
 
-type AlertDialogActionProps = ButtonProps;
-type AlertDialogCancelProps = OmitFromUnion<ButtonProps, 'render'>;
+type AlertDialogActionProps = Button.Props;
+type AlertDialogCancelProps = OmitFromUnion<Button.Props, 'render'>;
 
 function AlertDialog(props: AlertDialogPrimitive.Root.Props): React.JSX.Element {
   return <AlertDialogPrimitive.Root {...props} />;

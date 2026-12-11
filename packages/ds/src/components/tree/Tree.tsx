@@ -5,7 +5,7 @@ import * as React from 'react';
 
 import { inlineCenterOffset, resolveTreeKey, type TreeKey, type TreeNavItem } from '../../lib/tree';
 import { CollapsibleIcon, type CollapsibleIconProps } from '../collapsible/Collapsible';
-import { Icon, type IconProps } from '../icon/Icon';
+import { Icon } from '../icon';
 import {
   ListItem,
   ListItemAddon,
@@ -245,7 +245,7 @@ function TreeTrigger({ children, ...props }: TreeTriggerProps): React.JSX.Elemen
  * The leading icon of a row: an `Icon` with no wrapper, which reports where its center is, so the guide of the group
  * below runs through it whatever the icon size. A row without one gives its group a guide at the middle of the indent.
  */
-function TreeItemIcon({ className, ...props }: IconProps): React.JSX.Element {
+function TreeItemIcon({ className, ...props }: Icon.Props): React.JSX.Element {
   const ref = React.useRef<SVGSVGElement>(null);
 
   React.useLayoutEffect(() => {

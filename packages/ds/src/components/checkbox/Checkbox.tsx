@@ -2,7 +2,7 @@
 
 import { Checkbox as CheckboxPrimitive } from '@base-ui/react/checkbox';
 
-import { Icon } from '../icon/Icon';
+import { Icon } from '../icon';
 
 function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props): React.JSX.Element {
   return (

@@ -12,7 +12,7 @@ import {
 } from '../collapsible/Collapsible';
 import { Stack } from '../stack';
 import { Text } from '../text';
-import { TextButton } from '../text-button/TextButton';
+import { TextButton } from '../text-button';
 
 type TraceStatus = 'running' | 'error' | 'pending';
 type TraceEmphasis = 'quiet' | 'strong';

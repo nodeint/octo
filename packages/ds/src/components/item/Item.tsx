@@ -4,7 +4,7 @@ import * as React from 'react';
 
 import type { Box } from '../box';
 import { Media } from '../media';
-import { Separator } from '../separator/Separator';
+import { Separator } from '../separator';
 import { Stack } from '../stack';
 import { Text } from '../text';
 

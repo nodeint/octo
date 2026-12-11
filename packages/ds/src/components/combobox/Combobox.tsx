@@ -6,13 +6,13 @@ import * as React from 'react';
 import { type ApprovedActionPaint, withDefaultVariant } from '../../lib/action';
 import type { FieldWidth } from '../../lib/field-width';
 import { cn } from '../../lib/utils';
-import { Action } from '../action/Action';
-import { Button, type ButtonShape, type ButtonSize } from '../button/Button';
-import { Icon } from '../icon/Icon';
+import { Action } from '../action';
+import { Button } from '../button';
+import { Icon } from '../icon';
 import { Input } from '../input/Input';
 import { InputGroup, InputGroupAddon, InputGroupButton, type InputGroupVariant } from '../input-group/InputGroup';
 import { List, ListGroup, ListGroupHeader, ListGroupLabel, ListItem, ListItemAddon, ListItemContent, ListPopupContent, type ListPopupContentProps } from '../list/List';
-import { Separator } from '../separator/Separator';
+import { Separator } from '../separator';
 import { TextHighlight } from '../text-highlight/TextHighlight';
 
 /** The text in the search input, shared with `ComboboxItemText` so it can mark the matching part. */
@@ -67,9 +67,9 @@ function ComboboxTrigger({
   ...props
 }: ComboboxPrimitive.Trigger.Props
   & ApprovedActionPaint
-  & { size?: ButtonSize, shape?: ButtonShape }): React.JSX.Element {
+  & { size?: Button.Size, shape?: Button.Shape }): React.JSX.Element {
   return (
-    <Action<'button'>
+    <Action.Root<'button'>
       data-combobox="trigger"
       size={size}
       shape={shape}
@@ -78,7 +78,7 @@ function ComboboxTrigger({
     >
       {children}
       <Icon name="chevron-down" size="sm" data-combobox="icon-muted" />
-    </Action>
+    </Action.Root>
   );
 }
 

@@ -1,7 +1,7 @@
 import { Collapsible as CollapsiblePrimitive } from '@base-ui/react/collapsible';
 
 import { Box } from '../box';
-import { Icon, type IconProps } from '../icon/Icon';
+import { Icon } from '../icon';
 import { Stack } from '../stack';
 
 /**
@@ -100,7 +100,7 @@ function CollapsibleGuide({
   );
 }
 
-type CollapsibleIconProps = IconProps
+type CollapsibleIconProps = Icon.Props
 
 /**
  * The glyph of a `CollapsibleTrigger`. It is a `chevron-down` that turns half a turn while the panel is open; `name`

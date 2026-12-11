@@ -4,7 +4,7 @@ import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 import { createContext, use, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import { Icon } from '../icon/Icon';
+import { Icon } from '../icon';
 
 type ScrollableOrientation = 'horizontal' | 'vertical'
 type ScrollableEdge = 'start' | 'end' | 'top' | 'bottom'

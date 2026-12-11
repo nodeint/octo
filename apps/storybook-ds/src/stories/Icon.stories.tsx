@@ -1,19 +1,19 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Flex } from '@workspace/ds/flex';
-import { Icon, type IconPack, IconProvider, type IconSize } from '@workspace/ds/icon';
+import { Icon } from '@workspace/ds/icon';
 import { lucideIconPack } from '@workspace/ds/icons/lucide';
 import { phosphorIconPack } from '@workspace/ds/icons/phosphor';
 import { tablerIconPack } from '@workspace/ds/icons/tabler';
 
 import { Matrix } from '../support/matrix';
 
-const SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const satisfies readonly IconSize[];
+const SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const satisfies readonly Icon.Size[];
 const PACK_NAMES = ['lucide', 'phosphor', 'tabler'] as const;
 const PACKS = {
   lucide: lucideIconPack,
   phosphor: phosphorIconPack,
   tabler: tablerIconPack,
-} as const satisfies Record<(typeof PACK_NAMES)[number], IconPack>;
+} as const satisfies Record<(typeof PACK_NAMES)[number], Icon.Pack>;
 const TONES = ['base', 'primary', 'destructive', 'success', 'warning', 'info'] as const;
 const EMPHASES = ['strong', 'subtle', 'muted'] as const;
 function CustomMark(props: React.ComponentProps<'svg'>): React.JSX.Element {
@@ -59,7 +59,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A glyph from the closed icon catalog, sized by the icon scale. Use it beside text or inside an `Action`; pass a catalog name, never an SVG. The drawing comes from the nearest `IconProvider`; there is no default pack.',
+          'A glyph from the closed icon catalog, sized by the icon scale. Use it beside text or inside an `Action`; pass a catalog name, never an SVG. The drawing comes from the nearest `Icon.Provider`; there is no default pack.',
       },
     },
   },
@@ -99,13 +99,13 @@ export const Names: Story = {
 };
 
 export const Packs: Story = {
-  parameters: { docs: { description: { story: 'The same catalog names drawn by each icon pack, one `IconProvider` per row.' } } },
+  parameters: { docs: { description: { story: 'The same catalog names drawn by each icon pack, one `Icon.Provider` per row.' } } },
   render: (args) => (
     <Matrix rows={PACK_NAMES} columns={NAMES}>
       {(packName, name) => (
-        <IconProvider pack={PACKS[packName]}>
+        <Icon.Provider pack={PACKS[packName]}>
           <Icon {...args} name={name} />
-        </IconProvider>
+        </Icon.Provider>
       )}
     </Matrix>
   ),

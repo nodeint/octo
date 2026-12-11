@@ -106,7 +106,7 @@
 }
 
 /* A clear or trigger button inside a combobox input row keeps its own hover; no pressed fill. */
-[data-combobox-pressed-reset][data-pressed] {
+[data-action='root'][data-combobox-pressed-reset][data-pressed] {
   background-color: transparent;
 }
 

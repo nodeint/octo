@@ -2,9 +2,9 @@ import { Button as ButtonPrimitive } from '@base-ui/react/button';
 
 import { type ActionEmphasis, type ActionTone } from '../../lib/action';
 import type { SurfaceTone } from '../../lib/paint';
-import { Action } from '../action/Action';
+import { Action } from '../action';
 import type { Box } from '../box';
-import type { ButtonSize } from '../button/Button';
+import type { Button } from '../button';
 import type { Flex } from '../flex';
 
 type TextButtonUnderline = 'none' | 'hover' | 'always';
@@ -36,7 +36,7 @@ type TextButtonProps = ButtonPrimitive.Props & TextButtonPaint & {
    * The gap, icon size, radius and text step (font size and line height) of the `Button` size set. It adds no
    * height and no padding. Without it the button sets no font and inherits the parent's.
    */
-  size?: ButtonSize;
+  size?: Button.Size;
   /** Aligns the contents along the main axis. Default `flex-start`. */
   justify?: Flex.Justify;
   /** The width, a step of the `--surface-w-*` scale or `full`. Without it the button is as wide as its content. */
@@ -67,12 +67,13 @@ function TextButton({
   style,
   render,
   ...props
-}: TextButtonProps): React.JSX.Element {
+}: TextButton.Props): React.JSX.Element {
   const paint = tone === undefined && emphasis === undefined
     ? TEXT_BUTTON_PRESETS[variant]
     : { tone: tone ?? 'primary', emphasis: emphasis ?? 'ghost' };
   return (
-    <Action<'button'>
+    <Action.Root<'button'>
+      data-text-button="root"
       tone={paint.tone}
       emphasis={paint.emphasis}
       shape="text"
@@ -86,5 +87,12 @@ function TextButton({
   );
 }
 
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `TextButton.Props` and the value types
+namespace TextButton {
+  export type Props = TextButtonProps;
+  export type Underline = TextButtonUnderline;
+  export type Emphasis = TextButtonEmphasis;
+  export type Variant = TextButtonVariant;
+}
+
 export { TextButton };
-export type { TextButtonEmphasis, TextButtonProps, TextButtonUnderline, TextButtonVariant };

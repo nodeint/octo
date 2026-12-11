@@ -6,9 +6,8 @@ import * as React from 'react';
 import type { OmitFromUnion } from '../../lib/paint';
 import { cn } from '../../lib/utils';
 import type { Box } from '../box';
-import type { ButtonProps } from '../button/Button';
-import { Button } from '../button/Button';
-import { Icon } from '../icon/Icon';
+import { Button } from '../button';
+import { Icon } from '../icon';
 import {
   Panel,
   PanelBody,
@@ -28,7 +27,7 @@ type DialogSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
 /** `end` right-aligns the actions in a row from 40rem; `stack` keeps them in a column at every width. */
 type DialogFooterLayout = 'end' | 'stack';
 
-type DialogCloseProps = OmitFromUnion<ButtonProps, 'render'>;
+type DialogCloseProps = OmitFromUnion<Button.Props, 'render'>;
 
 /**
  * Where a tall dialog scrolls. `none` grows with its content; `inside` fixes the height and scrolls the body;

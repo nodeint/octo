@@ -1,6 +1,6 @@
 
 import type { PaintName } from '../../lib/paint';
-import { Separator } from '../separator/Separator';
+import { Separator } from '../separator';
 
 type ButtonGroupOrientation = 'horizontal' | 'vertical'
 type ButtonGroupVariant = 'outline' | 'secondary' | 'primary'
