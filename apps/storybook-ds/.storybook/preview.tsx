@@ -69,25 +69,27 @@ function ComponentDocsPage(): React.JSX.Element {
 /** Space, in px, kept around a dialog or popup in its screenshot so the ring drawn outside its box is not cropped. */
 const DIALOG_SHOT_MARGIN = 8;
 
-/**
- * Captures the open dialog with its border. A dialog draws that border as a box-shadow ring outside its box, and an
- * element screenshot stops at the box, so this captures a transparent probe that extends past the dialog instead.
- */
-async function matchDialogScreenshot(doc: Document, id: string): Promise<void> {
+/** Captures the area of the page that covers every rect, plus `margin` px on each side, through a transparent probe. */
+async function matchAreaScreenshot(
+  doc: Document,
+  id: string,
+  { rects, margin = DIALOG_SHOT_MARGIN }: { rects: readonly DOMRect[]; margin?: number },
+): Promise<void> {
   const { expect } = await import('vitest');
   const { page } = await import('vitest/browser');
-  const dialog = doc.querySelector('[role="dialog"], [role="alertdialog"]');
-  if (dialog === null) throw new Error('No open dialog to screenshot.');
-  const rect = dialog.getBoundingClientRect();
+  const left = Math.min(...rects.map((rect) => rect.left));
+  const top = Math.min(...rects.map((rect) => rect.top));
+  const right = Math.max(...rects.map((rect) => rect.right));
+  const bottom = Math.max(...rects.map((rect) => rect.bottom));
   const probe = doc.createElement('div');
   probe.setAttribute('aria-hidden', 'true');
   Object.assign(probe.style, {
     position: 'fixed',
     pointerEvents: 'none',
-    left: `${rect.left - DIALOG_SHOT_MARGIN}px`,
-    top: `${rect.top - DIALOG_SHOT_MARGIN}px`,
-    width: `${rect.width + DIALOG_SHOT_MARGIN + DIALOG_SHOT_MARGIN}px`,
-    height: `${rect.height + DIALOG_SHOT_MARGIN + DIALOG_SHOT_MARGIN}px`,
+    left: `${left - margin}px`,
+    top: `${top - margin}px`,
+    width: `${right - left + margin + margin}px`,
+    height: `${bottom - top + margin + margin}px`,
   });
   doc.body.append(probe);
   try {
@@ -95,6 +97,16 @@ async function matchDialogScreenshot(doc: Document, id: string): Promise<void> {
   } finally {
     probe.remove();
   }
+}
+
+/**
+ * Captures the open dialog with its border. A dialog draws that border as a box-shadow ring outside its box, and an
+ * element screenshot stops at the box, so this captures a transparent probe that extends past the dialog instead.
+ */
+async function matchDialogScreenshot(doc: Document, id: string): Promise<void> {
+  const dialog = doc.querySelector('[role="dialog"], [role="alertdialog"]');
+  if (dialog === null) throw new Error('No open dialog to screenshot.');
+  await matchAreaScreenshot(doc, id, { rects: [dialog.getBoundingClientRect()] });
 }
 
 /**
@@ -111,8 +123,6 @@ async function settleLayout(doc: Document): Promise<void> {
 }
 
 async function matchPopupScreenshot(canvas: HTMLElement, id: string): Promise<void> {
-  const { expect } = await import('vitest');
-  const { page } = await import('vitest/browser');
   const doc = canvas.ownerDocument;
   await settleLayout(doc);
   const popup = doc.querySelector("[data-floating='popup']");
@@ -120,27 +130,21 @@ async function matchPopupScreenshot(canvas: HTMLElement, id: string): Promise<vo
   const content = Array.from(canvas.querySelectorAll<HTMLElement>('*')).find((element) => Object.values(element.dataset).includes('root')) ?? null;
   if (popup === null) throw new Error('No open popup to screenshot.');
   if (content === null) throw new Error('No story content to screenshot.');
-  const rects = [content.getBoundingClientRect(), popup.getBoundingClientRect()];
-  const left = Math.min(...rects.map((rect) => rect.left));
-  const top = Math.min(...rects.map((rect) => rect.top));
-  const right = Math.max(...rects.map((rect) => rect.right));
-  const bottom = Math.max(...rects.map((rect) => rect.bottom));
-  const probe = doc.createElement('div');
-  probe.setAttribute('aria-hidden', 'true');
-  Object.assign(probe.style, {
-    position: 'fixed',
-    pointerEvents: 'none',
-    left: `${left - DIALOG_SHOT_MARGIN}px`,
-    top: `${top - DIALOG_SHOT_MARGIN}px`,
-    width: `${right - left + DIALOG_SHOT_MARGIN + DIALOG_SHOT_MARGIN}px`,
-    height: `${bottom - top + DIALOG_SHOT_MARGIN + DIALOG_SHOT_MARGIN}px`,
+  await matchAreaScreenshot(doc, id, { rects: [content.getBoundingClientRect(), popup.getBoundingClientRect()] });
+}
+
+/** Space, in px, around the toasts, so their floating shadow is not cropped. */
+const TOAST_SHOT_MARGIN = 16;
+
+/** Captures the shown toasts only; the trigger and the page around them stay out. */
+async function matchToastScreenshot(doc: Document, id: string): Promise<void> {
+  await settleLayout(doc);
+  const toasts = doc.querySelectorAll("[data-toast='root']:not([data-limited])");
+  if (toasts.length === 0) throw new Error('No toast to screenshot.');
+  await matchAreaScreenshot(doc, id, {
+    rects: Array.from(toasts, (toast) => toast.getBoundingClientRect()),
+    margin: TOAST_SHOT_MARGIN,
   });
-  doc.body.append(probe);
-  try {
-    await expect.element(page.elementLocator(probe)).toMatchScreenshot(id);
-  } finally {
-    probe.remove();
-  }
 }
 
 /**
@@ -148,7 +152,7 @@ async function matchPopupScreenshot(canvas: HTMLElement, id: string): Promise<vo
  * By default only the story canvas is captured. A story that leaves a portal popup open sets
  * `parameters.screenshot`: `'page'` captures the whole page (the popup and its scrim), `'dialog'` captures
  * the open `dialog` or `alertdialog` with its border, and `'popup'` captures the story content with its open
- * floating popup (`[data-floating='popup']`).
+ * floating popup (`[data-floating='popup']`). `'toast'` captures only the shown toasts.
  */
 const matchScreenshot: NonNullable<Preview['afterEach']> = async (context) => {
   if (import.meta.env.MODE !== 'test') return;
@@ -171,22 +175,35 @@ const matchScreenshot: NonNullable<Preview['afterEach']> = async (context) => {
   }
 };
 
+/** Captures a story whose content is in a portal, outside the canvas. */
+async function matchOverlayScreenshot(
+  screenshot: 'page' | 'dialog' | 'popup' | 'toast',
+  canvas: HTMLElement,
+  id: string,
+): Promise<void> {
+  const { expect } = await import('vitest');
+  const { page } = await import('vitest/browser');
+  const doc = canvas.ownerDocument;
+  // The popup fades and zooms in; capture only once every animation has settled.
+  await Promise.all(doc.getAnimations().map((animation) => animation.finished));
+  if (screenshot === 'dialog') {
+    await matchDialogScreenshot(doc, id);
+  } else if (screenshot === 'popup') {
+    await matchPopupScreenshot(canvas, id);
+  } else if (screenshot === 'toast') {
+    await matchToastScreenshot(doc, id);
+  } else {
+    await expect.element(page.elementLocator(doc.body)).toMatchScreenshot(id);
+  }
+}
+
 async function captureScreenshot(context: Parameters<NonNullable<Preview['afterEach']>>[0]): Promise<void> {
   const { expect } = await import('vitest');
   const { page } = await import('vitest/browser');
   const canvas = context.canvasElement;
   const { screenshot } = context.parameters;
-  if (screenshot === 'page' || screenshot === 'dialog' || screenshot === 'popup') {
-    const doc = canvas.ownerDocument;
-    // The popup fades and zooms in; capture only once every animation has settled.
-    await Promise.all(doc.getAnimations().map((animation) => animation.finished));
-    if (screenshot === 'dialog') {
-      await matchDialogScreenshot(doc, context.id);
-    } else if (screenshot === 'popup') {
-      await matchPopupScreenshot(canvas, context.id);
-    } else {
-      await expect.element(page.elementLocator(doc.body)).toMatchScreenshot(context.id);
-    }
+  if (screenshot === 'page' || screenshot === 'dialog' || screenshot === 'popup' || screenshot === 'toast') {
+    await matchOverlayScreenshot(screenshot, canvas, context.id);
     return;
   }
   // Layout observers (a scrollbar thumb sizing itself) settle a frame or two after the last interaction.

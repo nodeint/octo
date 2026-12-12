@@ -1,0 +1,114 @@
+/*
+ * Toast: Base UI stacks, swipes and measures the toasts; this file places the viewport at the bottom right and turns
+ * Base UI's variables into the stack. Index 0 is the front toast. The paint comes from Box, the row from Header.
+ */
+@layer components {
+  [data-toast='viewport'] {
+    --toast-inset: var(--surface-space-lg);
+
+    position: fixed;
+    z-index: var(--z-top);
+    inset-block-end: var(--toast-inset);
+    inset-inline-end: var(--toast-inset);
+    width: min(var(--surface-w-lg), calc(100vw - 2 * var(--toast-inset)));
+    outline: none;
+  }
+
+  [data-toast='root'] {
+    --toast-gap: var(--surface-space-sm);
+    --toast-peek: var(--surface-space-sm);
+    --toast-scale: max(0, 1 - var(--toast-index) * 0.1);
+    --toast-shrink: calc(1 - var(--toast-scale));
+    --toast-current-height: var(--toast-frontmost-height, var(--toast-height));
+    --toast-expanded-y: calc(
+      var(--toast-offset-y) * -1 - var(--toast-index) * var(--toast-gap) + var(--toast-swipe-movement-y)
+    );
+
+    position: absolute;
+    z-index: calc(1000 - var(--toast-index));
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    height: var(--toast-current-height);
+    transform-origin: bottom center;
+    transform: translateX(var(--toast-swipe-movement-x))
+      translateY(
+        calc(
+          var(--toast-swipe-movement-y) - var(--toast-index) * var(--toast-peek) -
+            var(--toast-shrink) * var(--toast-current-height)
+        )
+      )
+      scale(var(--toast-scale));
+    transition:
+      transform var(--motion-duration-slow) var(--ease-enter),
+      opacity var(--motion-duration-slow),
+      height var(--motion-duration-normal);
+    user-select: none;
+    outline: none;
+
+    /* Focus: focus border plus a soft halo over the elevation; the transparent outline shows in forced-colors mode. */
+    &:focus-visible {
+      border-color: var(--variant-border-focus);
+      box-shadow: var(--box-elevation, 0 0 #0000), var(--variant-shadow-focus);
+      outline: var(--focus-width) solid transparent;
+    }
+
+    /* Bridges the gap above each toast, so the stack stays expanded while the pointer crosses it. */
+    &::after {
+      position: absolute;
+      bottom: 100%;
+      left: 0;
+      width: 100%;
+      height: calc(var(--toast-gap) + 1px);
+      content: '';
+    }
+
+    &[data-expanded] {
+      height: var(--toast-height);
+      transform: translateX(var(--toast-swipe-movement-x)) translateY(var(--toast-expanded-y));
+    }
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      transform: translateY(150%);
+    }
+
+    &[data-limited] {
+      opacity: 0;
+    }
+
+    &[data-ending-style] {
+      opacity: 0;
+
+      &[data-swipe-direction='down'] {
+        transform: translateY(calc(var(--toast-swipe-movement-y) + 150%));
+      }
+
+      &[data-swipe-direction='right'] {
+        transform: translateX(calc(var(--toast-swipe-movement-x) + 150%)) translateY(var(--toast-expanded-y));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      & {
+        transition-duration: 1ms;
+      }
+    }
+  }
+
+  /* One line of icon, text and buttons from the top, unlike the centered, wrapping Header row. */
+  [data-toast='content'] {
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    overflow: hidden;
+    transition: opacity var(--motion-duration-normal);
+
+    &[data-behind] {
+      opacity: 0;
+    }
+
+    &[data-expanded] {
+      opacity: 1;
+    }
+  }
+}

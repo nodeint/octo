@@ -54,6 +54,7 @@ export * from './components/text';
 export * from './components/text-button';
 export * from './components/text-highlight';
 export * from './components/textarea';
+export * from './components/toast';
 export * from './components/toggle';
 export * from './components/toggle-group';
 export * from './components/toolbar';

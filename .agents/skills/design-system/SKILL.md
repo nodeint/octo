@@ -85,6 +85,7 @@ In the **Shape** column, `Single` is one component and `Compound` is a namespace
 | TextButton | `text-button` | Single | A quiet command |
 | TextHighlight | `text-highlight` | Compound | Marking the parts of text that match a search query |
 | Textarea | `textarea` | Single | A multi-line text field |
+| Toast | `toast` | Compound | A brief stacked notification that dismisses itself |
 | Toggle | `toggle` | Single | A two-state button |
 | ToggleGroup | `toggle-group` | Single | Toggles that share a value |
 | Toolbar | `toolbar` | Compound | A horizontal strip of buttons, toggles, and inputs |

@@ -72,6 +72,7 @@
     "./text": "./src/components/text/index.ts",
     "./text-highlight": "./src/components/text-highlight/index.ts",
     "./textarea": "./src/components/textarea/index.ts",
+    "./toast": "./src/components/toast/index.ts",
     "./toggle": "./src/components/toggle/index.ts",
     "./toggle-group": "./src/components/toggle-group/index.ts",
     "./toolbar": "./src/components/toolbar/index.ts",
