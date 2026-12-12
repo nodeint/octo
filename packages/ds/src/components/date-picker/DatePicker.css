@@ -59,7 +59,7 @@
   }
 
   [data-date-picker='segment'] {
-    padding-inline: 1px;
+    padding-inline: var(--action-inset-xs);
     border-radius: var(--action-radius-sm, 2px);
     outline: none;
     caret-color: transparent;
@@ -70,6 +70,7 @@
 
     &[data-type='literal'] {
       color: var(--variant-fg-muted);
+      padding-inline: 1px;
     }
 
     &[data-focused] {

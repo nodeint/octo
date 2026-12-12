@@ -273,7 +273,7 @@ function Popup({ className, children }: Popup.Props): React.JSX.Element {
         <Popover.Popup
           data-date-picker="popup"
           className={className}
-          finalFocus={() => groupRef.current?.querySelector<HTMLElement>('[role="spinbutton"]') ?? true}
+          finalFocus={() => groupRef.current?.querySelector<HTMLElement>('[data-date-picker="trigger"]') ?? true}
         >
           <Popover.Content data-date-picker="content">
             {children ?? <DefaultCalendar mode={mode} />}

@@ -137,7 +137,7 @@ export const Bounds: Story = {
 export const PickingADate: Story = {
   tags: ['!autodocs'],
   parameters: {
-    docs: { description: { story: 'Pressing the button opens the calendar. Picking a day fills the field and closes the calendar.' } },
+    docs: { description: { story: 'Pressing the button opens the calendar. Picking a day fills the field, closes the calendar and returns focus to the button.' } },
   },
   render: () => <DatePicker.Root aria-label="Date" defaultValue={FIXED_DATE} />,
   play: async ({ canvasElement }) => {
@@ -147,6 +147,7 @@ export const PickingADate: Story = {
     await userEvent.click(await body.findByRole('button', { name: /December 15, 2026/ }));
     await waitFor(() => expect(screen.queryByRole('grid')).toBeNull());
     await expect(canvas.getByRole('group', { name: 'Date' })).toHaveTextContent('12/15/2026');
+    await expect(canvas.getByRole('button', { name: /calendar/i })).toHaveFocus();
   },
 };
 
@@ -162,7 +163,7 @@ export const OpenCalendar: Story = {
 
 export const EscapeClosesCalendar: Story = {
   tags: ['!autodocs'],
-  parameters: { docs: { description: { story: 'Escape closes the calendar and returns focus to the first segment of the field.' } } },
+  parameters: { docs: { description: { story: 'Escape closes the calendar and returns focus to the calendar button.' } } },
   render: () => <DatePicker.Root aria-label="Date" defaultValue={FIXED_DATE} />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -170,7 +171,7 @@ export const EscapeClosesCalendar: Story = {
     await within(canvasElement.ownerDocument.body).findByRole('grid');
     await userEvent.keyboard('{Escape}');
     await waitFor(() => expect(screen.queryByRole('grid')).toBeNull());
-    await expect(canvas.getAllByRole('spinbutton')[0]).toHaveFocus();
+    await expect(canvas.getByRole('button', { name: /calendar/i })).toHaveFocus();
   },
 };
 
