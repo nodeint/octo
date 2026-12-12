@@ -13,6 +13,8 @@
   }
 
   [data-date-picker='group'] {
+    padding-inline-start: var(--group-action-px);
+
     &:has([data-date-picker='segment']:focus):not([data-group-variant='ghost']) {
       --group-focus-border: var(--state-focus-border);
       --group-focus-shadow: var(--state-focus-shadow);
@@ -40,20 +42,20 @@
     flex: 0 1 auto;
     width: auto;
     padding-inline: 0;
-
-    &[slot='start'] {
-      padding-inline-start: var(--group-field-padding-inline-start, calc(var(--group-field-px) - var(--field-border-width)));
-    }
   }
 
   [data-date-picker='segment'] {
     caret-color: transparent;
 
+    &:first-child {
+      margin-inline-start: calc(var(--action-inset-start) * -1);
+    }
     &[data-placeholder] {
       color: var(--placeholder);
     }
 
     &[data-type='literal'] {
+      margin-inline-start: 0;
       color: var(--variant-fg-muted);
     }
 

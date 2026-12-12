@@ -67,7 +67,8 @@
 
     /* The row shape. A group's --group-action-* values resize it. */
     &[data-shape='default'][data-action-size]:not([data-box-p], [data-box-px], [data-box-ps], [data-box-pe]) {
-      padding-inline: calc(var(--group-action-px, var(--action-inset)) - var(--action-border-width));
+      padding-inline-start: calc(var(--group-action-px, var(--action-inset-start)) - var(--action-border-width));
+      padding-inline-end: calc(var(--group-action-px, var(--action-inset-end)) - var(--action-border-width));
     }
 
     /*
@@ -95,7 +96,8 @@
      * Height, gap and radius need no rule here: the size's --action-* values are read by the rules above, and a box prop wins.
      */
     :where(&[data-box-scale='action'][data-action-size]:not([data-shape], [data-box-p], [data-box-px], [data-box-ps], [data-box-pe])) {
-      padding-inline: calc(var(--action-inset) - var(--action-border-width));
+      padding-inline-start: calc(var(--action-inset-start) - var(--action-border-width));
+      padding-inline-end: calc(var(--action-inset-end) - var(--action-border-width));
     }
 
     /* Icon glyph size beside the text. A size-* class on the svg opts out. */
@@ -255,7 +257,7 @@
    * data-action-size is separate from data-size, which other components use for their own scales
    * (dialog width, card padding, item rows). Text fields have their own sets in field-control.css. Every step defines every slot.
    *   height          row height, and the side of an icon-only square
-   *   px              inline inset, before the border is taken off
+   *   inset-start/end inline inset of each side, before the border is taken off
    *   gap             space between a glyph and its label
    *   icon            glyph beside a label
    *   addon-height    height of an Action.Addon: the control step one below the size (xs keeps xs)
@@ -270,7 +272,8 @@
   [data-action-size] {
     &[data-action-size='xs'] {
       --action-height: var(--control-height-xs);
-      --action-inset: var(--action-inset-xs);
+      --action-inset-start: var(--action-inset-xs);
+      --action-inset-end: var(--action-inset-xs);
       --action-gap: var(--control-gap-xs);
       --action-icon: var(--icon-xs);
       --action-addon-height: var(--control-height-xs);
@@ -285,7 +288,8 @@
 
     &[data-action-size='sm'] {
       --action-height: var(--control-height-sm);
-      --action-inset: var(--action-inset-sm);
+      --action-inset-start: var(--action-inset-sm);
+      --action-inset-end: var(--action-inset-sm);
       --action-gap: var(--control-gap-sm);
       --action-icon: var(--icon-sm);
       --action-addon-height: var(--control-height-xs);
@@ -300,7 +304,8 @@
 
     &[data-action-size='md'] {
       --action-height: var(--control-height-md);
-      --action-inset: var(--action-inset-md);
+      --action-inset-start: var(--action-inset-md);
+      --action-inset-end: var(--action-inset-md);
       --action-gap: var(--control-gap-md);
       --action-icon: var(--icon-md);
       --action-addon-height: var(--control-height-sm);
@@ -315,7 +320,8 @@
 
     &[data-action-size='lg'] {
       --action-height: var(--control-height-lg);
-      --action-inset: var(--action-inset-lg);
+      --action-inset-start: var(--action-inset-lg);
+      --action-inset-end: var(--action-inset-lg);
       --action-gap: var(--control-gap-lg);
       --action-icon: var(--icon-md);
       --action-addon-height: var(--control-height-md);
@@ -326,6 +332,140 @@
       --action-leading: var(--role-action-leading);
       --action-tracking: var(--role-action-tracking);
       --action-font-weight: var(--role-action-weight);
+    }
+  }
+
+  /*
+   * The inline inset, split by side: --action-inset-start and --action-inset-end, from the size's step. It is the
+   * distance from the outer edge to the content, border included, so a padding prop (`p`, `px`, `ps`, `pe`) that
+   * takes the padding over from the rules above sets them too, to its step plus the border. `p` sets both sides,
+   * `px` wins over it, and `ps` and `pe` win over `px`.
+   */
+  :is([data-action='root'], [data-action='box']) {
+    &[data-box-p='xxs'] {
+      --action-inset-start: calc(var(--box-pad-xxs) + var(--action-border-width));
+      --action-inset-end: calc(var(--box-pad-xxs) + var(--action-border-width));
+    }
+
+    &[data-box-p='xs'] {
+      --action-inset-start: calc(var(--box-pad-xs) + var(--action-border-width));
+      --action-inset-end: calc(var(--box-pad-xs) + var(--action-border-width));
+    }
+
+    &[data-box-p='sm'] {
+      --action-inset-start: calc(var(--box-pad-sm) + var(--action-border-width));
+      --action-inset-end: calc(var(--box-pad-sm) + var(--action-border-width));
+    }
+
+    &[data-box-p='md'] {
+      --action-inset-start: calc(var(--box-pad-md) + var(--action-border-width));
+      --action-inset-end: calc(var(--box-pad-md) + var(--action-border-width));
+    }
+
+    &[data-box-p='lg'] {
+      --action-inset-start: calc(var(--box-pad-lg) + var(--action-border-width));
+      --action-inset-end: calc(var(--box-pad-lg) + var(--action-border-width));
+    }
+
+    &[data-box-p='0'] {
+      --action-inset-start: var(--action-border-width);
+      --action-inset-end: var(--action-border-width);
+    }
+
+    &[data-box-p='inset'] {
+      --action-inset-start: calc(var(--inset) + var(--action-border-width));
+      --action-inset-end: calc(var(--inset) + var(--action-border-width));
+    }
+
+    &[data-box-px='xxs'] {
+      --action-inset-start: calc(var(--box-pad-xxs) + var(--action-border-width));
+      --action-inset-end: calc(var(--box-pad-xxs) + var(--action-border-width));
+    }
+
+    &[data-box-px='xs'] {
+      --action-inset-start: calc(var(--box-pad-xs) + var(--action-border-width));
+      --action-inset-end: calc(var(--box-pad-xs) + var(--action-border-width));
+    }
+
+    &[data-box-px='sm'] {
+      --action-inset-start: calc(var(--box-pad-sm) + var(--action-border-width));
+      --action-inset-end: calc(var(--box-pad-sm) + var(--action-border-width));
+    }
+
+    &[data-box-px='md'] {
+      --action-inset-start: calc(var(--box-pad-md) + var(--action-border-width));
+      --action-inset-end: calc(var(--box-pad-md) + var(--action-border-width));
+    }
+
+    &[data-box-px='lg'] {
+      --action-inset-start: calc(var(--box-pad-lg) + var(--action-border-width));
+      --action-inset-end: calc(var(--box-pad-lg) + var(--action-border-width));
+    }
+
+    &[data-box-px='0'] {
+      --action-inset-start: var(--action-border-width);
+      --action-inset-end: var(--action-border-width);
+    }
+
+    &[data-box-px='inset'] {
+      --action-inset-start: calc(var(--inset) + var(--action-border-width));
+      --action-inset-end: calc(var(--inset) + var(--action-border-width));
+    }
+
+    &[data-box-ps='xxs'] {
+      --action-inset-start: calc(var(--box-pad-xxs) + var(--action-border-width));
+    }
+
+    &[data-box-ps='xs'] {
+      --action-inset-start: calc(var(--box-pad-xs) + var(--action-border-width));
+    }
+
+    &[data-box-ps='sm'] {
+      --action-inset-start: calc(var(--box-pad-sm) + var(--action-border-width));
+    }
+
+    &[data-box-ps='md'] {
+      --action-inset-start: calc(var(--box-pad-md) + var(--action-border-width));
+    }
+
+    &[data-box-ps='lg'] {
+      --action-inset-start: calc(var(--box-pad-lg) + var(--action-border-width));
+    }
+
+    &[data-box-ps='0'] {
+      --action-inset-start: var(--action-border-width);
+    }
+
+    &[data-box-ps='inset'] {
+      --action-inset-start: calc(var(--inset) + var(--action-border-width));
+    }
+
+    &[data-box-pe='xxs'] {
+      --action-inset-end: calc(var(--box-pad-xxs) + var(--action-border-width));
+    }
+
+    &[data-box-pe='xs'] {
+      --action-inset-end: calc(var(--box-pad-xs) + var(--action-border-width));
+    }
+
+    &[data-box-pe='sm'] {
+      --action-inset-end: calc(var(--box-pad-sm) + var(--action-border-width));
+    }
+
+    &[data-box-pe='md'] {
+      --action-inset-end: calc(var(--box-pad-md) + var(--action-border-width));
+    }
+
+    &[data-box-pe='lg'] {
+      --action-inset-end: calc(var(--box-pad-lg) + var(--action-border-width));
+    }
+
+    &[data-box-pe='0'] {
+      --action-inset-end: var(--action-border-width);
+    }
+
+    &[data-box-pe='inset'] {
+      --action-inset-end: calc(var(--inset) + var(--action-border-width));
     }
   }
 

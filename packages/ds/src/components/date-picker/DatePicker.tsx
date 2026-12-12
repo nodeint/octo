@@ -192,7 +192,7 @@ namespace Group {
  */
 function Input({ children, slot }: Input.Props): React.JSX.Element {
   return (
-    <InputPrimitive data-field-control="root" data-date-picker="input" slot={slot}>
+    <InputPrimitive data-date-picker="input" slot={slot}>
       {children ?? ((segment) => <Segment segment={segment} />)}
     </InputPrimitive>
   );
@@ -219,7 +219,7 @@ function Segment({ ...props }: Segment.Props): React.JSX.Element {
     <Action.Box
       variant="ghost"
       size="sm"
-      px="xs"
+      px="xxs"
       render={<SegmentPrimitive data-date-picker="segment" {...props} />}
     />
   );
@@ -270,14 +270,13 @@ namespace Trigger {
  * The popup that holds the calendar, placed against the field. Without `children` it holds a `Calendar.Root`, or
  * in a range picker two calendars, each with its own month and year selects.
  */
-function Popup({ className, children }: Popup.Props): React.JSX.Element {
+function Popup({ children }: Popup.Props): React.JSX.Element {
   const { mode, groupRef } = useDatePicker();
   return (
     <Popover.Portal>
       <Popover.Positioner anchor={groupRef} align="start">
         <Popover.Popup
           data-date-picker="popup"
-        
           finalFocus={() => groupRef.current?.querySelector<HTMLElement>('[data-date-picker="trigger"]') ?? true}
         >
           <Popover.Content data-date-picker="content">

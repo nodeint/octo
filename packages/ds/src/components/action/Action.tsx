@@ -15,7 +15,7 @@ import type { Flex } from '../flex';
 type ActionSize = 'xs' | 'sm' | 'md' | 'lg';
 
 /** A step of the action inset scale (`--action-inset-*`). */
-type ActionPadding = 'xs' | 'sm' | 'md' | 'lg';
+type ActionPadding = 'xxs' | 'xs' | 'sm' | 'md' | 'lg';
 
 /** A step of the control gap scale (`--control-gap-*`); `0` removes the gap. */
 type ActionGap = 0 | '0' | 'xs' | 'sm' | 'md' | 'lg' | 'xl';
@@ -132,7 +132,10 @@ function renderAction({
   const { paint, edge } = resolveActionBoxPaint({ variant, tone, emphasis }, bordered);
   return useRender({
     defaultTagName: 'div',
-    props: mergeActionProps({ interactive, className, paint, edge, size, shape, justify, underline, radius }, props),
+    props: mergeActionProps(
+      { interactive, className, paint, edge, size, shape, justify, underline, radius },
+      props
+    ),
     state: toBoxState({
       paint,
       edge,
