@@ -42,6 +42,7 @@ In the **Shape** column, `Single` is one component and `Compound` is a namespace
 | Bubble | `bubble` | Compound | A chat message bubble aligned to the start or end |
 | Button | `button` | Single | A command |
 | ButtonGroup | `button-group` | Compound | Related actions joined edge to edge |
+| Calendar | `calendar` | Compound | A grid of days to pick one date |
 | Card | `card` | Compound | A bordered self-contained item |
 | Checkbox | `checkbox` | Compound | A checked, unchecked, or indeterminate choice |
 | Collapsible | `collapsible` | Compound | One region of secondary content that opens and closes |

@@ -11,6 +11,7 @@ export * from './components/breadcrumb';
 export * from './components/bubble';
 export * from './components/button';
 export * from './components/button-group';
+export * from './components/calendar';
 export * from './components/card';
 export * from './components/checkbox';
 export * from './components/collapsible';
