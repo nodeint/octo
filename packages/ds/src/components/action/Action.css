@@ -172,8 +172,8 @@
       }
     }
 
-    /* sizes: read the set below */
-    &[data-action-size] {
+    /* sizes: read the set below. A `radius` prop (data-box-radius) wins, so the corner props of the box recipe can refine it. */
+    &[data-action-size]:not([data-box-radius]) {
       border-radius: var(--group-action-radius, var(--action-radius));
     }
 
