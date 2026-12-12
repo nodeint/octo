@@ -1,85 +1,87 @@
 import * as React from 'react';
 
+import { Box } from '../box';
+
 /** The scrolling frame around `Table.Root`, so a wide table scrolls inside its parent. */
-function Container({ className, ...props }: Container.Props): React.JSX.Element {
-  return <div data-table="container" className={className} {...props} />;
+function Container({ ...props }: Container.Props): React.JSX.Element {
+  return <Box data-table="container" width='full' {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Table.Container.Props`
 namespace Container {
-  export type Props = React.ComponentProps<'div'>;
+  export type Props = Box.Props;
 }
 
-function Root({ className, ...props }: Root.Props): React.JSX.Element {
-  return <table data-table="root" className={className} {...props} />;
+function Root({ ...props }: Root.Props): React.JSX.Element {
+  return <Box<'table'> render={<table />} data-table="root" width='full' {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Table.Root.Props`
 namespace Root {
-  export type Props = React.ComponentProps<'table'>;
+  export type Props = Box.Props<'table'>;
 }
 
-function Header({ className, ...props }: Header.Props): React.JSX.Element {
-  return <thead data-table="header" className={className} {...props} />;
+function Header({ ...props }: Header.Props): React.JSX.Element {
+  return <Box<'thead'> render={<thead />} data-table="header" bordered="bottom" {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Table.Header.Props`
 namespace Header {
-  export type Props = React.ComponentProps<'thead'>;
+  export type Props = Box.Props<'thead'>;
 }
 
-function Body({ className, ...props }: Body.Props): React.JSX.Element {
-  return <tbody data-table="body" className={className} {...props} />;
+function Body({ ...props }: Body.Props): React.JSX.Element {
+  return <Box<'tbody'> render={<tbody />} data-table="body" {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Table.Body.Props`
 namespace Body {
-  export type Props = React.ComponentProps<'tbody'>;
+  export type Props = Box.Props<'tbody'>;
 }
 
-function Footer({ className, ...props }: Footer.Props): React.JSX.Element {
-  return <tfoot data-table="footer" className={className} {...props} />;
+function Footer({ ...props }: Footer.Props): React.JSX.Element {
+  return <Box<'tfoot'> render={<tfoot />} data-table="footer" {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Table.Footer.Props`
 namespace Footer {
-  export type Props = React.ComponentProps<'tfoot'>;
+  export type Props = Box.Props<'tfoot'>;
 }
 
-function Row({ className, ...props }: Row.Props): React.JSX.Element {
-  return <tr data-table="row" className={className} {...props} />;
+function Row({ ...props }: Row.Props): React.JSX.Element {
+  return <Box<'tr'> render={<tr />} data-table="row" bordered="bottom" {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Table.Row.Props`
 namespace Row {
-  export type Props = React.ComponentProps<'tr'>;
+  export type Props = Box.Props<'tr'>;
 }
 
-function Head({ className, ...props }: Head.Props): React.JSX.Element {
-  return <th data-table="head" className={className} {...props} />;
+function Head({ ...props }: Head.Props): React.JSX.Element {
+  return <Box<'th'> render={<th />} data-table="head" {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Table.Head.Props`
 namespace Head {
-  export type Props = React.ComponentProps<'th'>;
+  export type Props = Box.Props<'th'>;
 }
 
-function Cell({ className, ...props }: Cell.Props): React.JSX.Element {
-  return <td data-table="cell" className={className} {...props} />;
+function Cell({ ...props }: Cell.Props): React.JSX.Element {
+  return <Box<'td'> render={<td />} data-table="cell" {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Table.Cell.Props`
 namespace Cell {
-  export type Props = React.ComponentProps<'td'>;
+  export type Props = Box.Props<'td'>;
 }
 
-function Caption({ className, ...props }: Caption.Props): React.JSX.Element {
-  return <caption data-table="caption" className={className} {...props} />;
+function Caption({ ...props }: Caption.Props): React.JSX.Element {
+  return <Box<'caption'> render={<caption />} data-table="caption" {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Table.Caption.Props`
 namespace Caption {
-  export type Props = React.ComponentProps<'caption'>;
+  export type Props = Box.Props<'caption'>;
 }
 
 export { Body, Caption, Cell, Container, Footer, Head, Header, Root, Row };
