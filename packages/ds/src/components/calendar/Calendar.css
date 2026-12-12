@@ -1,8 +1,9 @@
 /*
- * Contract: [data-calendar='root'], 'header', 'heading', 'nav-button', 'grid', 'grid-header', 'header-cell',
+ * Contract: [data-calendar='root'] (a `Calendar.RangeRoot` adds [data-calendar-mode='range']), 'header', 'heading', 'nav-button', 'grid', 'grid-header', 'header-cell',
  * 'grid-body', 'cell'. The nav button is an [data-action='root'] (components/action/Action.css), so this file only
  * places it. A cell is the focusable day: react-aria sets its state as data attributes (data-selected, data-today,
- * data-outside-month, data-disabled, data-unavailable, data-hovered, data-pressed, data-focus-visible).
+ * data-selection-start, data-selection-end, data-outside-month, data-disabled, data-unavailable, data-hovered,
+ * data-pressed, data-focus-visible).
  */
 @layer components {
   [data-calendar='root'] {
@@ -96,6 +97,27 @@
 
     &[data-selected][data-hovered] {
       background-color: var(--primary-strong-bg-hover);
+    }
+
+    /* In a range, the days between the two ends take a soft band; the ends keep the strong paint. */
+    [data-calendar-mode='range'] &[data-selected]:not([data-selection-start], [data-selection-end]) {
+      border-radius: 0;
+      background-color: var(--primary-subtle-bg);
+      color: var(--primary-fg);
+
+      &[data-hovered] {
+        background-color: var(--primary-subtle-bg-hover);
+      }
+    }
+
+    [data-calendar-mode='range'] &[data-selection-start]:not([data-selection-end]) {
+      border-start-end-radius: 0;
+      border-end-end-radius: 0;
+    }
+
+    [data-calendar-mode='range'] &[data-selection-end]:not([data-selection-start]) {
+      border-start-start-radius: 0;
+      border-end-start-radius: 0;
     }
 
     &[data-unavailable] {

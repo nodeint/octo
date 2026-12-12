@@ -28,10 +28,10 @@ const meta = {
     isInvalid: { control: 'boolean', description: 'Marks the selection as invalid.' },
     autoFocus: { control: 'boolean', description: 'Focuses the calendar on mount.' },
     visibleDuration: { control: false, description: 'How many months show at once, such as `{ months: 2 }`.' },
-    pageBehavior: { control: 'inline-radio', options: ['visible', 'single'], description: 'Whether the buttons page by the visible range or by one month.' },
+    pageBehavior: { control: 'inline-radio', options: ['visible', 'single'], description: 'Whether the buttons page by the visible months or by one month.' },
     firstDayOfWeek: { control: 'inline-radio', options: ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'], description: 'The first column of the grid. Without it the locale decides.' },
     isDateUnavailable: { control: false, description: 'Marks a date as taken. It stays focusable but cannot be picked.' },
-    onChange: { control: false, description: 'Runs with the new date when the user picks one.' },
+    onChange: { control: false, description: 'Runs with the new date when the user picks one. In `Calendar.RangeRoot` it gets `{ start, end }`.' },
     children: { control: false, description: 'The parts of the calendar. Without it the calendar renders the usual assembly.' },
     className: { table: { disable: true } },
     style: { table: { disable: true } },
@@ -40,7 +40,7 @@ const meta = {
   parameters: {
     docs: {
       description: {
-        component: 'A grid of days that picks one date by click or arrow keys. Use it inline on a page; wrap it in a '
+        component: 'A grid of days that picks one date, or with `Calendar.RangeRoot` a span of dates, by click or arrow keys. Use it inline on a page; wrap it in a '
           + 'Popover for a date field. Dates are `@internationalized/date` values, built on react-aria-components.',
       },
     },
@@ -71,9 +71,19 @@ export const ReadOnly: Story = {
   parameters: { docs: { description: { story: 'A read-only calendar shows the selection but cannot change it.' } } },
 };
 
-export const Range: Story = {
+export const Bounds: Story = {
   args: { defaultValue: FIXED_DATE, minValue: MIN_DATE, maxValue: MAX_DATE, 'aria-label': 'Date' },
   parameters: { docs: { description: { story: 'Dates before `minValue` or after `maxValue` are disabled.' } } },
+};
+
+export const DateRange: Story = {
+  render: () => (
+    <Calendar.RangeRoot
+      aria-label="Dates"
+      defaultValue={{ start: parseDate('2026-12-10'), end: parseDate('2026-12-16') }}
+    />
+  ),
+  parameters: { docs: { description: { story: '`Calendar.RangeRoot` picks a start day and an end day; `value` and `onChange` carry `{ start, end }`.' } } },
 };
 
 export const Unavailable: Story = {
@@ -140,6 +150,22 @@ export const Controlled: Story = {
   parameters: { docs: { description: { story: 'The parent owns the date through `value` and `onChange`.' } } },
 };
 
+export const ControlledDateRange: Story = {
+  render: () => {
+    const [value, setValue] = React.useState<{ start: CalendarDate; end: CalendarDate } | null>(null);
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+        <Calendar.RangeRoot aria-label="Dates" value={value} onChange={setValue}>
+          <SelectHeader />
+          <Calendar.Grid />
+        </Calendar.RangeRoot>
+        <Text>Selected: {value ? `${value.start.toString()} – ${value.end.toString()}` : 'none'}</Text>
+      </div>
+    );
+  },
+  parameters: { docs: { description: { story: 'The parent owns the range through `value` and `onChange`; the month and year selects work as in a single calendar.' } } },
+};
+
 export const PickingADate: Story = {
   tags: ['!autodocs'],
   args: { defaultValue: FIXED_DATE, 'aria-label': 'Date' },
@@ -149,6 +175,19 @@ export const PickingADate: Story = {
     await expect(canvas.getByRole('button', { name: /December 15, 2026 selected/ })).toBeVisible();
     await userEvent.click(canvas.getAllByRole('button', { name: 'Next' })[0]);
     await expect(await canvas.findByText('January 2027', { selector: '[data-calendar="heading"]' })).toBeVisible();
+  },
+};
+
+export const PickingADateRange: Story = {
+  tags: ['!autodocs'],
+  render: () => <Calendar.RangeRoot aria-label="Dates" defaultFocusedValue={FIXED_DATE} />,
+  parameters: { docs: { description: { story: 'Pressing two days selects the range between them.' } } },
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole('button', { name: /December 8, 2026/ }));
+    await userEvent.click(canvas.getByRole('button', { name: /December 11, 2026/ }));
+    await expect(canvas.getByRole('button', { name: /December 8, 2026 selected/ })).toBeVisible();
+    await expect(canvas.getByRole('button', { name: /December 9, 2026 selected/ })).toBeVisible();
+    await expect(canvas.getByRole('button', { name: /December 11, 2026 selected/ })).toBeVisible();
   },
 };
 

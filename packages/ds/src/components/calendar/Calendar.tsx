@@ -14,6 +14,8 @@ import {
   composeRenderProps,
   type DateValue,
   Heading as HeadingPrimitive,
+  RangeCalendar as RangeCalendarPrimitive,
+  RangeCalendarStateContext,
   useLocale,
 } from 'react-aria-components';
 
@@ -53,6 +55,38 @@ namespace Root {
     className?: string;
     /** The parts of the calendar. Without it the calendar renders the usual assembly. */
     children?: React.ComponentProps<typeof CalendarPrimitive<Value>>['children'];
+  };
+}
+
+/**
+ * A calendar that picks a range of dates: the user presses a start day, then an end day. It takes the same parts as
+ * `Calendar.Root`, and `value` and `onChange` carry `{ start, end }` instead of one date. A cell carries
+ * `data-selection-start` and `data-selection-end` on the two ends of the picked range, besides `data-selected`.
+ */
+function RangeRoot<Value extends DateValue>(
+  { className, children, ...props }: RangeRoot.Props<Value>,
+): React.JSX.Element {
+  return (
+    <RangeCalendarPrimitive<Value>
+      data-calendar="root"
+      data-calendar-mode="range"
+      className={className}
+      {...props}
+    >
+      {composeRenderProps(children, (content) => content ?? <DefaultLayout />)}
+    </RangeCalendarPrimitive>
+  );
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Calendar.RangeRoot.Props`
+namespace RangeRoot {
+  export type Props<Value extends DateValue = DateValue> = Omit<
+    React.ComponentProps<typeof RangeCalendarPrimitive<Value>>,
+    'children' | 'className'
+  > & {
+    className?: string;
+    /** The parts of the calendar. Without it the calendar renders the usual assembly. */
+    children?: React.ComponentProps<typeof RangeCalendarPrimitive<Value>>['children'];
   };
 }
 
@@ -114,7 +148,7 @@ namespace NextButton {
   export type Props = Omit<NavButton.Props, 'slot'>;
 }
 
-/** A ghost icon button that react-aria wires to the calendar: it moves the visible range and labels itself. */
+/** A ghost icon button that react-aria wires to the calendar: it moves the visible months and labels itself. */
 function NavButton({ className, style, ...props }: NavButton.Props): React.JSX.Element {
   return (
     <Action.Root<'button'>
@@ -257,10 +291,10 @@ function monthOptions(date: CalendarDate, locale: string, timeZone: string): Par
 function yearOptions(
   date: CalendarDate,
   format: { locale: string; timeZone: string },
-  range: { first: number; last: number },
+  years: { first: number; last: number },
 ): PartOption[] {
   const { locale, timeZone } = format;
-  const { first, last } = range;
+  const { first, last } = years;
   const formatter = new DateFormatter(locale, { year: 'numeric', timeZone, calendar: date.calendar.identifier });
   const label = (year: number): string => formatter.format(date.set({ year }).toDate(timeZone));
   return Array.from({ length: Math.max(0, last - first + 1) }, (_, index) => ({
@@ -269,9 +303,15 @@ function yearOptions(
   }));
 }
 
-function useCalendarState(): NonNullable<React.ContextType<typeof CalendarStateContext>> {
-  const state = useContext(CalendarStateContext);
-  if (!state) throw new Error('Calendar.MonthSelect and Calendar.YearSelect must be inside Calendar.Root');
+/** The state of the enclosing `Calendar.Root` or `Calendar.RangeRoot`; both expose the same focus and bounds. */
+function useCalendarState(): Pick<
+  NonNullable<React.ContextType<typeof CalendarStateContext>>,
+  'focusedDate' | 'maxValue' | 'minValue' | 'setFocusedDate' | 'timeZone'
+> {
+  const single = useContext(CalendarStateContext);
+  const range = useContext(RangeCalendarStateContext);
+  const state = single ?? range;
+  if (!state) throw new Error('Calendar.MonthSelect and Calendar.YearSelect must be inside Calendar.Root or Calendar.RangeRoot');
   return state;
 }
 
@@ -338,5 +378,6 @@ namespace YearSelect {
 }
 
 export {
-  Cell, Grid, GridBody, GridHeader, Header, HeaderCell, Heading, MonthSelect, NextButton, PrevButton, Root, YearSelect,
+  Cell, Grid, GridBody, GridHeader, Header, HeaderCell, Heading, MonthSelect, NextButton, PrevButton, RangeRoot, Root,
+  YearSelect,
 };
