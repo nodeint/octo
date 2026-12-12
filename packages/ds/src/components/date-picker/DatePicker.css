@@ -1,6 +1,6 @@
 /*
  * Contract: [data-date-picker='root'] (a `DatePicker.RangeRoot` adds [data-date-picker-mode='range']), 'group',
- * 'input', 'segment', 'separator', 'addon', 'trigger', 'popup', 'content', 'months'. The group is also an
+ * 'input', 'segment', 'separator', 'addon', 'trigger', 'popup', 'content'. The group is also an
  * [data-input-group='root'] (components/input-group/InputGroup.css), which paints the border, the fill and the size;
  * this file lays out its inputs and draws the focus and invalid ring for a segment, which sits deeper than the
  * direct child the group recipe reads. react-aria sets data-focused, data-invalid, data-disabled, data-placeholder,
@@ -88,8 +88,8 @@
     user-select: none;
   }
 
-  [data-date-picker='months'] {
-    display: flex;
-    gap: var(--control-gap-lg, 1.5rem);
+  /* The trigger sits at the end of the box: the inputs of a range hug their content, so the addon takes the slack. */
+  [data-date-picker='addon'] {
+    margin-inline-start: auto;
   }
 }

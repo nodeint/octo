@@ -198,6 +198,7 @@ export const PickingADateRange: Story = {
     const body = within(canvasElement.ownerDocument.body);
     await userEvent.click(canvas.getByRole('button', { name: /calendar/i }));
     await expect(await body.findAllByRole('grid')).toHaveLength(VISIBLE_MONTHS);
+    await expect(body.getByRole('button', { name: /December 12, 2026/ })).toHaveFocus();
     await userEvent.click(await body.findByRole('button', { name: /December 10, 2026/ }));
     await expect(body.getAllByRole('grid')).toHaveLength(VISIBLE_MONTHS);
     await userEvent.click(await body.findByRole('button', { name: /January 5, 2027/ }));

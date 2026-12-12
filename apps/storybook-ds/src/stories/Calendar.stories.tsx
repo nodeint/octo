@@ -11,6 +11,8 @@ import { expect, screen, userEvent, waitFor, within } from 'storybook/test';
 const FIXED_DATE = parseDate('2026-12-12');
 const MIN_DATE = parseDate('2026-12-05');
 const MAX_DATE = parseDate('2026-12-20');
+type RangeGroupValue = NonNullable<React.ComponentProps<typeof Calendar.RangeGroup>['value']>;
+const FIXED_RANGE = { start: parseDate('2026-12-10'), end: parseDate('2026-12-16') };
 
 const meta = {
   title: 'Components/Calendar',
@@ -166,6 +168,22 @@ export const ControlledDateRange: Story = {
   parameters: { docs: { description: { story: 'The parent owns the range through `value` and `onChange`; the month and year selects work as in a single calendar.' } } },
 };
 
+export const RangeGroup: Story = {
+  render: () => {
+    const [value, setValue] = React.useState<RangeGroupValue | null>(FIXED_RANGE);
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+        <Calendar.RangeGroup aria-label="Dates" value={value} onChange={setValue} />
+        <Text>Selected: {value ? `${value.start.toString()} – ${value.end.toString()}` : 'none'}</Text>
+      </div>
+    );
+  },
+  parameters: {
+    storyWidth: 'lg',
+    docs: { description: { story: '`Calendar.RangeGroup` shows two calendars that move on their own and pick one range; the two ends can sit in different months.' } },
+  },
+};
+
 export const PickingADate: Story = {
   tags: ['!autodocs'],
   args: { defaultValue: FIXED_DATE, 'aria-label': 'Date' },
@@ -232,3 +250,24 @@ export const InPopover: Story = {
     await waitFor(() => expect(grid).toBeVisible());
   },
 };
+
+export const PickingARangeAcrossCalendars: Story = {
+  tags: ['!autodocs'],
+  parameters: {
+    storyWidth: 'lg',
+    docs: { description: { story: 'The first press starts a range in one calendar and the second ends it in another; moving one calendar leaves the other where it is.' } },
+  },
+  render: () => <Calendar.RangeGroup aria-label="Dates" defaultValue={FIXED_RANGE} />,
+  play: async ({ canvas }) => {
+    const [startMonth, endMonth] = canvas.getAllByRole('combobox', { name: 'Month' });
+    await userEvent.click(endMonth);
+    await userEvent.click(await screen.findByRole('option', { name: 'March' }));
+    await expect(startMonth).toHaveTextContent('December');
+    await userEvent.click(canvas.getByRole('button', { name: /December 20, 2026/ }));
+    await userEvent.click(canvas.getByRole('button', { name: /March 9, 2027/ }));
+    const painted = (label: RegExp): HTMLElement | null => canvas.getByRole('button', { name: label }).querySelector('[data-range-start], [data-range-end]');
+    await expect(painted(/December 20, 2026/)).toHaveAttribute('data-range-start');
+    await expect(painted(/March 9, 2027/)).toHaveAttribute('data-range-end');
+  },
+};
+

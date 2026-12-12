@@ -110,8 +110,8 @@ namespace Root {
 }
 
 /**
- * A date picker for a span of dates: a start field and an end field, and a calendar of two months. `value` and
- * `onChange` carry `{ start, end }`.
+ * A date picker for a span of dates: a start field and an end field, and two calendars that move on their own.
+ * `value` and `onChange` carry `{ start, end }`.
  */
 function RangeRoot<Value extends DateValue>(
   { className, children, variant, size, width, ...props }: RangeRoot.Props<Value>,
@@ -263,7 +263,7 @@ namespace Trigger {
 
 /**
  * The popup that holds the calendar, placed against the field. Without `children` it holds a `Calendar.Root`, or
- * in a range picker a `Calendar.RangeRoot` of two months.
+ * in a range picker two calendars, each with its own month and year selects.
  */
 function Popup({ className, children }: Popup.Props): React.JSX.Element {
   const { mode, groupRef } = useDatePicker();
@@ -295,19 +295,7 @@ namespace Popup {
 
 function DefaultCalendar({ mode }: { mode: Mode }): React.JSX.Element {
   if (mode === 'single') return <Calendar.Root />;
-  return (
-    <Calendar.RangeRoot visibleDuration={{ months: 2 }}>
-      <Calendar.Header>
-        <Calendar.PrevButton />
-        <Calendar.Heading />
-        <Calendar.NextButton />
-      </Calendar.Header>
-      <div data-date-picker="months">
-        <Calendar.Grid />
-        <Calendar.Grid offset={{ months: 1 }} />
-      </div>
-    </Calendar.RangeRoot>
-  );
+  return <Calendar.RangeGroup />;
 }
 
 export type { Size, Variant };

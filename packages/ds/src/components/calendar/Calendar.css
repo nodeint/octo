@@ -1,6 +1,6 @@
 /*
  * Contract: [data-calendar='root'] (a `Calendar.RangeRoot` adds [data-calendar-mode='range']), 'header', 'heading', 'nav-button', 'grid', 'grid-header', 'header-cell',
- * 'grid-body', 'cell'. The nav button is an [data-action='root'] (components/action/Action.css), so this file only
+ * 'grid-body', 'cell', 'range-group', 'month-heading', 'range-paint'. The nav button is an [data-action='root'] (components/action/Action.css), so this file only
  * places it. A cell is the focusable day: react-aria sets its state as data attributes (data-selected, data-today,
  * data-selection-start, data-selection-end, data-outside-month, data-disabled, data-unavailable, data-hovered,
  * data-pressed, data-focus-visible).
@@ -134,6 +134,52 @@
     &[data-focus-visible] {
       box-shadow: var(--state-focus-shadow);
       outline: var(--focus-width) solid transparent;
+    }
+  }
+
+  /* A group of calendars sits side by side; each one is a calendar of its own. */
+  [data-calendar='range-group'] {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--control-gap-lg, 1.5rem);
+  }
+
+  /* The month and year selects sit together in the middle of the header, between the two buttons. */
+  [data-calendar='month-heading'] {
+    display: flex;
+    align-items: center;
+    gap: var(--control-gap-xs);
+  }
+
+  /*
+   * The range of a group is painted on a span inside the cell, as the group, not the calendar, knows the range. The
+   * ends take the strong paint and round their outer corners; the days between take the soft band.
+   */
+  [data-calendar='range-paint'] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+
+    &[data-in-range] {
+      background-color: var(--primary-subtle-bg);
+      color: var(--primary-fg);
+    }
+
+    &[data-range-start] {
+      border-start-start-radius: var(--action-radius-md);
+      border-end-start-radius: var(--action-radius-md);
+    }
+
+    &[data-range-end] {
+      border-start-end-radius: var(--action-radius-md);
+      border-end-end-radius: var(--action-radius-md);
+    }
+
+    &:is([data-range-start], [data-range-end]) {
+      background-color: var(--primary-strong-bg);
+      color: var(--primary-strong-fg);
     }
   }
 }
