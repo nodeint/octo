@@ -1,7 +1,7 @@
 import { CalendarDate } from '@internationalized/date';
 import { expect, test } from 'vitest';
 
-import { hoverDay, initialViews, moveView, paintDay, pressDay, shownRange } from './range-selection';
+import { hoverDay, initialViews, moveView, paintDay, pressDay, shownRange } from './CalendarRangeGroup';
 
 const day = (year: number, month: number, date: number): CalendarDate => new CalendarDate(year, month, date);
 
