@@ -23,34 +23,22 @@
       --group-invalid-border: var(--state-invalid-border);
       --group-invalid-shadow: var(--state-invalid-shadow);
     }
-
-    &[data-disabled] {
-      border-color: var(--input-group-border-disabled);
-      background-color: var(--input-group-bg-disabled);
-      color: var(--variant-fg-muted);
-    }
   }
 
+  /* The input is a [data-field-control='root'] (styles/recipes/field-control.css): the size, the inset and the font come from it. */
   [data-date-picker='input'] {
     display: flex;
-    flex: 1 1 0%;
     align-items: center;
-    min-width: 0;
-    padding-inline:
-      var(--group-field-padding-inline-start, calc(var(--group-field-px) - var(--field-border-width)))
-      var(--group-field-padding-inline-end, calc(var(--group-field-px) - var(--field-border-width)));
-    font-size: var(--role-field-size);
-    line-height: var(--role-field-leading);
-    letter-spacing: var(--role-field-tracking);
-    font-weight: var(--role-field-weight);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
     cursor: text;
+    gap: 0;
   }
 
   /* In a range the two inputs share the box: the dash sits between them, so each keeps one inset. */
   [data-date-picker-mode='range'] [data-date-picker='input'] {
     flex: 0 1 auto;
+    width: auto;
     padding-inline: 0;
 
     &[slot='start'] {
@@ -59,9 +47,6 @@
   }
 
   [data-date-picker='segment'] {
-    padding-inline: var(--action-inset-xs);
-    border-radius: var(--action-radius-sm, 2px);
-    outline: none;
     caret-color: transparent;
 
     &[data-placeholder] {
@@ -70,12 +55,11 @@
 
     &[data-type='literal'] {
       color: var(--variant-fg-muted);
-      padding-inline: 1px;
     }
 
     &[data-focused] {
-      background-color: var(--primary-strong-bg);
-      color: var(--primary-strong-fg);
+      background-color: var(--variant-bg-hover);
+      color: var(--variant-fg-hover);
     }
 
     &[data-disabled] {
@@ -84,7 +68,7 @@
   }
 
   [data-date-picker='separator'] {
-    padding-inline: var(--group-gap, 0.25rem);
+    padding-inline: var(--group-gap, var(--control-gap-xs));
     color: var(--variant-fg-muted);
     user-select: none;
   }

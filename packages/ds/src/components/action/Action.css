@@ -66,35 +66,35 @@
     }
 
     /* The row shape. A group's --group-action-* values resize it. */
-    &[data-shape='default'][data-action-size] {
+    &[data-shape='default'][data-action-size]:not([data-box-p], [data-box-px], [data-box-ps], [data-box-pe]) {
       padding-inline: calc(var(--group-action-px, var(--action-inset)) - var(--action-border-width));
     }
 
     /*
      * An Action.Addon on a side: the action pads that side by --action-padding-with-addon, half of the height the addon leaves free,
      * (action height - addon height) / 2 less the border, so the addon is equally far from the top, the bottom and the
-     * edge: the border is part of the height, and the padding sits inside it. A padding prop of the box recipe wins, as over the rule above.
+     * edge: the border is part of the height, and the padding sits inside it. A padding prop on that side (`p`, `px`, `ps`, `pe`) wins, as over the rule above.
      * The side is data-align when the addon has one; else its order: the first child leads, one after a non-addon
      * child trails. The icon-only and text shapes have no inset.
      */
     &[data-action-size]:not([data-shape='icon'], [data-shape='text']) {
-      &:has(> [data-action='addon'][data-align='start']),
-      &:has(> [data-action='addon']:not([data-align]):first-child) {
+      &:not([data-box-p], [data-box-px], [data-box-ps]):has(> [data-action='addon'][data-align='start']),
+      &:not([data-box-p], [data-box-px], [data-box-ps]):has(> [data-action='addon']:not([data-align]):first-child) {
         padding-inline-start: var(--action-padding-with-addon);
       }
 
-      &:has(> [data-action='addon'][data-align='end']),
-      &:has(> :not([data-action='addon']) ~ [data-action='addon']:not([data-align])) {
+      &:not([data-box-p], [data-box-px], [data-box-pe]):has(> [data-action='addon'][data-align='end']),
+      &:not([data-box-p], [data-box-px], [data-box-pe]):has(> :not([data-action='addon']) ~ [data-action='addon']:not([data-align])) {
         padding-inline-end: var(--action-padding-with-addon);
       }
     }
 
     /*
      * The Action (a box with data-box-scale='action'): a size gives it the row's inline inset, less the border that
-     * the action always lays out. :where() keeps the specificity at zero, so a padding prop of the box recipe (`p`, `px`, `ps`, `pe`), which loads after this file, wins over the size.
+     * the action always lays out. The recipes layer loads before this one, so a padding prop (`p`, `px`, `ps`, `pe`) wins only because these rules skip an element that has one.
      * Height, gap and radius need no rule here: the size's --action-* values are read by the rules above, and a box prop wins.
      */
-    :where(&[data-box-scale='action'][data-action-size]:not([data-shape])) {
+    :where(&[data-box-scale='action'][data-action-size]:not([data-shape], [data-box-p], [data-box-px], [data-box-ps], [data-box-pe])) {
       padding-inline: calc(var(--action-inset) - var(--action-border-width));
     }
 

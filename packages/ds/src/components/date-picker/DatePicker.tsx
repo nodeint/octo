@@ -14,10 +14,11 @@ import {
 } from 'react-aria-components';
 
 import type { FieldWidth } from '../../lib/field-width';
-import { type GroupFieldVariant, resolveGroupPaint } from '../../lib/group-paint';
+import type { GroupFieldVariant } from '../../lib/group-paint';
 import { Action } from '../action';
 import { Calendar } from '../calendar';
 import { Icon } from '../icon';
+import { InputGroup } from '../input-group';
 import { Popover } from '../popover';
 
 type Mode = 'single' | 'range';
@@ -87,7 +88,7 @@ function Root<Value extends DateValue>(
   { className, children, variant, size, width, ...props }: Root.Props<Value>,
 ): React.JSX.Element {
   return (
-    <DatePickerPrimitive<Value> data-date-picker="root" className={className} {...props}>
+    <DatePickerPrimitive<Value> data-date-picker="root" {...props}>
       {composeRenderProps(children, (content, { state }) => (
         <Shell mode="single" state={state} variant={variant} size={size} width={width}>
           {content ?? <DefaultLayout mode="single" />}
@@ -120,7 +121,7 @@ function RangeRoot<Value extends DateValue>(
     <DateRangePickerPrimitive<Value>
       data-date-picker="root"
       data-date-picker-mode="range"
-      className={className}
+    
       {...props}
     >
       {composeRenderProps(children, (content, { state }) => (
@@ -164,22 +165,14 @@ function DefaultLayout({ mode }: { mode: Mode }): React.JSX.Element {
   );
 }
 
-/** The box of the field. It paints like an `InputGroup`: border, fill and one focus ring for the segment in focus. */
-function Group({ className, ref, ...props }: Group.Props): React.JSX.Element {
+/** The box of the field: an `InputGroup.Root` that react-aria drives. It paints the border, the fill and the ring. */
+function Group({ ref, ...props }: Group.Props): React.JSX.Element {
   const { variant, size, width, groupRef } = useDatePicker();
-  const paint = resolveGroupPaint(variant);
   return (
     <GroupPrimitive
       ref={useMergedRefs(groupRef, ref)}
-      data-group-variant={variant}
-      data-group-size={size}
-      data-field-width={width}
-      data-paint={paint.paint}
-      data-bordered={paint.bordered ? '' : undefined}
-      data-group="root"
-      data-input-group="root"
       data-date-picker="group"
-      className={className}
+      render={(domProps) => <InputGroup.Root variant={variant} size={size} width={width} {...domProps} />}
       {...props}
     />
   );
@@ -197,9 +190,9 @@ namespace Group {
  * The typed date: one segment per part (day, month, year). In a range picker give each input a `slot`,
  * `start` or `end`.
  */
-function Input({ className, children, slot }: Input.Props): React.JSX.Element {
+function Input({ children, slot }: Input.Props): React.JSX.Element {
   return (
-    <InputPrimitive data-date-picker="input" className={className} slot={slot}>
+    <InputPrimitive data-field-control="root" data-date-picker="input" slot={slot}>
       {children ?? ((segment) => <Segment segment={segment} />)}
     </InputPrimitive>
   );
@@ -216,8 +209,20 @@ namespace Input {
   };
 }
 
-function Segment({ className, ...props }: Segment.Props): React.JSX.Element {
-  return <SegmentPrimitive data-date-picker="segment" className={className} {...props} />;
+function Segment({ ...props }: Segment.Props): React.JSX.Element {
+  const { segment } = props;
+  // A literal (the `/` between parts) is plain text; a part (day, month, year) paints like a ghost action.
+  if (segment.type === 'literal') {
+    return <SegmentPrimitive data-date-picker="segment" {...props} />;
+  }
+  return (
+    <Action.Box
+      variant="ghost"
+      size="sm"
+      px="xs"
+      render={<SegmentPrimitive data-date-picker="segment" {...props} />}
+    />
+  );
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `DatePicker.Segment.Props`
@@ -227,7 +232,7 @@ namespace Segment {
 
 /** The dash between the start and end inputs of a range picker. */
 function Separator({ className, children = '–', ...props }: Separator.Props): React.JSX.Element {
-  return <span aria-hidden="true" data-date-picker="separator" className={className} {...props}>{children}</span>;
+  return <span aria-hidden="true" data-date-picker="separator" {...props}>{children}</span>;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `DatePicker.Separator.Props`
@@ -238,16 +243,16 @@ namespace Separator {
 /** The button that opens the calendar. react-aria names it and wires it to the popup. */
 function Trigger({ className, children, ...props }: Trigger.Props): React.JSX.Element {
   return (
-    <div data-input-group="addon" data-align="inline-end" data-date-picker="addon">
+    <InputGroup.Addon align="inline-end" data-date-picker="addon">
       <Action.Root<'button'>
         variant="ghost"
         size="xs"
         shape="icon"
-        render={<AriaButton data-date-picker="trigger" className={className} {...props} />}
+        render={<AriaButton data-date-picker="trigger" {...props} />}
       >
         {children ?? <Icon name="calendar" />}
       </Action.Root>
-    </div>
+    </InputGroup.Addon>
   );
 }
 
@@ -272,7 +277,7 @@ function Popup({ className, children }: Popup.Props): React.JSX.Element {
       <Popover.Positioner anchor={groupRef} align="start">
         <Popover.Popup
           data-date-picker="popup"
-          className={className}
+        
           finalFocus={() => groupRef.current?.querySelector<HTMLElement>('[data-date-picker="trigger"]') ?? true}
         >
           <Popover.Content data-date-picker="content">
