@@ -106,8 +106,8 @@ function Content({ className, width, inset, anchorWidth, ...props }: Content.Pro
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Popover.Content.Props`
 namespace Content {
   export type Props = React.ComponentProps<'div'> & {
-    /** A step of the box size scale. Omitted, the popover is as wide as its content. */
-    width?: Box.Size;
+    /** A step of the `--surface-w-*` scale or `full`. Omitted, the popover is as wide as its content. */
+    width?: Box.Width;
     /** `none` drops the padding and caps the height to the viewport, for content that paints its own edges. */
     inset?: 'none';
     /** Match the width of the anchor, for a panel that opens over its own field. Use it without `width`. */

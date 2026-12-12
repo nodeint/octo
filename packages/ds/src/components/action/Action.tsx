@@ -51,7 +51,7 @@ type ActionBoxBaseProps<Element extends React.ElementType = 'div'> = useRender.C
     /** The corner radius on every corner. */
     radius?: ActionRadius;
     /** The width, a step of the `--surface-w-*` scale or `full`. */
-    width?: BoxStyles.Size;
+    width?: BoxStyles.Width;
     /** The height, a step of the `--control-height-*` scale or `full`. */
     height?: ActionHeight;
     /** The space between children, a step of the `--control-gap-*` scale. */

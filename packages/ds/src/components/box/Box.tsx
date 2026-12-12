@@ -10,6 +10,7 @@ import type {
   BoxBorderType,
   BoxBorderWidth,
   BoxGap,
+  BoxHeight,
   BoxMaxHeight,
   BoxOverflow,
   BoxPadding,
@@ -18,7 +19,6 @@ import type {
   BoxPosition,
   BoxRadius,
   BoxShadow,
-  BoxSize,
   BoxStyleProps,
   BoxWidth,
   BoxZ,
@@ -39,9 +39,9 @@ type BoxBaseProps<Element extends React.ElementType = 'div'> = useRender.Compone
      * The width, a step of the `--surface-w-*` scale, `full`, or `anchor` for the width of the anchor of a popup
      * (`--anchor-width`, at least `--surface-w-sm`). Ignored while `bleed` covers the inline axis.
      */
-    width?: BoxWidth;
-    /** The height, a step of the `--surface-h-*` scale or `full`. */
-    height?: BoxSize;
+    width?: BoxWidth | 'anchor';
+    /** The height, a step of the `--surface-h-*` scale, `full`, or an `action-*` step for the height of an action. */
+    height?: BoxHeight;
     /**
      * The tallest the box grows: a step of the `--surface-h-*` scale, `full`, or `available` for the space a popup has
      * left in the viewport (`--available-height`). Pair with `overflowY` to scroll.
@@ -168,7 +168,8 @@ namespace Box {
   export type Position = BoxPosition;
   export type Radius = BoxRadius;
   export type Shadow = BoxShadow;
-  export type Size = BoxSize;
+  export type Height = BoxHeight;
+  export type MaxHeight = BoxMaxHeight;
   export type Width = BoxWidth;
   export type Z = BoxZ;
 }

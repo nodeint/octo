@@ -40,7 +40,7 @@ type TextButtonProps = ButtonPrimitive.Props & TextButtonPaint & {
   /** Aligns the contents along the main axis. Default `flex-start`. */
   justify?: Flex.Justify;
   /** The width, a step of the `--surface-w-*` scale or `full`. Without it the button is as wide as its content. */
-  width?: Box.Size;
+  width?: Box.Width;
 };
 
 /**
