@@ -2,5 +2,5 @@
 
 ## Unreleased
 
-- Add components: `Accordion`, `Action`, `ActionLink`, `AppShell`, `Calendar`, `DatePicker`, `Float`, `Header`,
+- Add components: `Accordion`, `Action`, `ActionLink`, `AppShell`, `Calendar`, `DataTable`, `DatePicker`, `Float`, `Header`,
   `SensitiveInput`, `Sidebar`, `Toast`, `Tree`.

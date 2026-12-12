@@ -1,0 +1,102 @@
+/*
+ * Contract: [data-data-table='container'], 'root', 'header', 'column', 'selection-column', 'resizer', 'body', 'row',
+ * 'cell', 'selection-cell', 'checkbox', 'footer'. Layout and type come from Box, Flex and Text inside each part;
+ * this file keeps only what those cannot reach: the table elements themselves and the states react-aria sets as
+ * data attributes (data-selected, data-hovered, data-disabled, data-focus-visible, data-resizing).
+ */
+@layer components {
+  [data-data-table='container'] {
+    position: relative;
+    overflow: auto;
+  }
+
+  [data-data-table='root'] {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  [data-data-table='column'],
+  [data-data-table='selection-column'] {
+    padding: 0;
+    text-align: start;
+    color: var(--variant-fg);
+  }
+
+  [data-data-table='cell'],
+  [data-data-table='selection-cell'] {
+    padding: 0;
+  }
+
+  [data-data-table='header'] > tr,
+  [data-data-table='row'] {
+    border-bottom: var(--surface-border-width) solid var(--base-border-subtle);
+  }
+
+  [data-data-table='body'] > [data-data-table='row']:last-child {
+    border-bottom-width: 0;
+  }
+
+  [data-data-table='footer'] {
+    border-top: var(--surface-border-width) solid var(--base-border-subtle);
+    background-color: var(--base-bg-secondary);
+  }
+
+  [data-data-table='row'] {
+    &[data-hovered] {
+      background-color: var(--base-bg-hover);
+    }
+
+    &[data-selected] {
+      background-color: var(--base-bg-secondary);
+    }
+
+    &[data-disabled] {
+      opacity: var(--opacity-dim);
+    }
+  }
+
+  [data-data-table='column'][data-sort-direction],
+  [data-data-table='row'][data-href] {
+    cursor: pointer;
+  }
+
+  [data-data-table='root'],
+  [data-data-table='column'],
+  [data-data-table='row'],
+  [data-data-table='cell'],
+  [data-data-table='selection-cell'] {
+    outline: none;
+
+    &[data-focus-visible] {
+      box-shadow: inset var(--state-focus-shadow);
+    }
+  }
+
+  /* The drag handle sits on the end edge of its column; its rule is the visible line. */
+  [data-data-table='column'] {
+    position: relative;
+  }
+
+  [data-data-table='resizer'] {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    box-sizing: border-box;
+    width: var(--surface-space-sm);
+    border-inline-end: var(--surface-border-width) solid var(--base-border-subtle);
+    cursor: col-resize;
+    touch-action: none;
+
+    &[data-resizing],
+    &[data-focus-visible] {
+      border-inline-end-color: var(--state-focus-border);
+    }
+  }
+
+  /* React Aria owns the real input, so the box mirrors the focus ring that `:focus-visible` gives a Base UI one. */
+  [data-data-table='checkbox'] [data-choice-control='root'][data-focus-visible] {
+    border-color: var(--state-focus-border);
+    box-shadow: var(--state-focus-shadow);
+  }
+}
