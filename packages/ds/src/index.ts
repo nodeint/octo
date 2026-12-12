@@ -36,6 +36,7 @@ export * from './components/label';
 export * from './components/link-button';
 export * from './components/list';
 export * from './components/media';
+export * from './components/pagination';
 export * from './components/panel';
 export * from './components/popover';
 export * from './components/radio-group';

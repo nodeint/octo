@@ -54,6 +54,7 @@
     "./label": "./src/components/label/index.ts",
     "./list": "./src/components/list/index.ts",
     "./media": "./src/components/media/index.ts",
+    "./pagination": "./src/components/pagination/index.ts",
     "./panel": "./src/components/panel/index.ts",
     "./popover": "./src/components/popover/index.ts",
     "./radio-group": "./src/components/radio-group/index.ts",

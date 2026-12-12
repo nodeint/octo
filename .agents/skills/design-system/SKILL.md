@@ -67,6 +67,7 @@ In the **Shape** column, `Single` is one component and `Compound` is a namespace
 | LinkButton | `link-button` | Single | Navigation with quiet button paint |
 | List | `list` | Compound | A short list of pressable commands or links outside a menu |
 | Media | `media` | Single | A small square or ratio-shaped icon or image |
+| Pagination | `pagination` | Compound | A bar with the shown range, a page size choice, and first, previous, next and last page controls |
 | Panel | `panel` | Compound | A dashboard tile or settings section with a scrolling body |
 | Popover | `popover` | Compound | Interactive floating content anchored to a trigger |
 | RadioGroup | `radio-group` | Compound | One choice among a few visible options |
