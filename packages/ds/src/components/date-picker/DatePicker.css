@@ -1,0 +1,95 @@
+/*
+ * Contract: [data-date-picker='root'] (a `DatePicker.RangeRoot` adds [data-date-picker-mode='range']), 'group',
+ * 'input', 'segment', 'separator', 'addon', 'trigger', 'popup', 'content', 'months'. The group is also an
+ * [data-input-group='root'] (components/input-group/InputGroup.css), which paints the border, the fill and the size;
+ * this file lays out its inputs and draws the focus and invalid ring for a segment, which sits deeper than the
+ * direct child the group recipe reads. react-aria sets data-focused, data-invalid, data-disabled, data-placeholder,
+ * data-focus-visible and data-type on the parts.
+ */
+@layer components {
+  [data-date-picker='root'] {
+    display: block;
+    min-width: 0;
+  }
+
+  [data-date-picker='group'] {
+    &:has([data-date-picker='segment']:focus):not([data-group-variant='ghost']) {
+      --group-focus-border: var(--state-focus-border);
+      --group-focus-shadow: var(--state-focus-shadow);
+      --group-focus-outline: var(--focus-width) solid transparent;
+    }
+
+    &[data-invalid] {
+      --group-invalid-border: var(--state-invalid-border);
+      --group-invalid-shadow: var(--state-invalid-shadow);
+    }
+
+    &[data-disabled] {
+      border-color: var(--input-group-border-disabled);
+      background-color: var(--input-group-bg-disabled);
+      color: var(--variant-fg-muted);
+    }
+  }
+
+  [data-date-picker='input'] {
+    display: flex;
+    flex: 1 1 0%;
+    align-items: center;
+    min-width: 0;
+    padding-inline:
+      var(--group-field-padding-inline-start, calc(var(--group-field-px) - var(--field-border-width)))
+      var(--group-field-padding-inline-end, calc(var(--group-field-px) - var(--field-border-width)));
+    font-size: var(--role-field-size);
+    line-height: var(--role-field-leading);
+    letter-spacing: var(--role-field-tracking);
+    font-weight: var(--role-field-weight);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    cursor: text;
+  }
+
+  /* In a range the two inputs share the box: the dash sits between them, so each keeps one inset. */
+  [data-date-picker-mode='range'] [data-date-picker='input'] {
+    flex: 0 1 auto;
+    padding-inline: 0;
+
+    &[slot='start'] {
+      padding-inline-start: var(--group-field-padding-inline-start, calc(var(--group-field-px) - var(--field-border-width)));
+    }
+  }
+
+  [data-date-picker='segment'] {
+    padding-inline: 1px;
+    border-radius: var(--action-radius-sm, 2px);
+    outline: none;
+    caret-color: transparent;
+
+    &[data-placeholder] {
+      color: var(--placeholder);
+    }
+
+    &[data-type='literal'] {
+      color: var(--variant-fg-muted);
+    }
+
+    &[data-focused] {
+      background-color: var(--primary-strong-bg);
+      color: var(--primary-strong-fg);
+    }
+
+    &[data-disabled] {
+      color: var(--variant-fg-muted);
+    }
+  }
+
+  [data-date-picker='separator'] {
+    padding-inline: var(--group-gap, 0.25rem);
+    color: var(--variant-fg-muted);
+    user-select: none;
+  }
+
+  [data-date-picker='months'] {
+    display: flex;
+    gap: var(--control-gap-lg, 1.5rem);
+  }
+}

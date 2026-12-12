@@ -48,6 +48,7 @@ In the **Shape** column, `Single` is one component and `Compound` is a namespace
 | Collapsible | `collapsible` | Compound | One region of secondary content that opens and closes |
 | Combobox | `combobox` | Compound | A single choice from a searchable list |
 | ContextMenu | `context-menu` | Compound | A menu that opens on right click or long press |
+| DatePicker | `date-picker` | Compound | A typed date field with a calendar popup, for one date or a span of dates |
 | Dialog | `dialog` | Compound | A centered modal for content or a form |
 | Drawer | `drawer` | Compound | A panel that slides in from a screen edge |
 | DropdownMenu | `dropdown-menu` | Compound | A menu of actions that opens from a button |
