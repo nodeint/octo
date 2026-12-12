@@ -46,8 +46,8 @@
   --control-height-lg: 3rem;
   --control-height-xl: 4rem;
 
-  --action-inset-xs: 0.25rem;
-  --action-inset-sm: 0.5rem;
+  --action-inset-xs: 0.5rem;
+  --action-inset-sm: 0.75rem;
   --action-inset-md: 0.75rem;
   --action-inset-lg: 0.75rem;
 

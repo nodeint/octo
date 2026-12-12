@@ -11,7 +11,8 @@ import {
   useSlottedContext,
 } from 'react-aria-components';
 
-import { Cell, Grid, GridBody, GridHeader, Header, HeaderCell, NextButton, PrevButton } from './CalendarParts';
+import { Stack } from '../stack';
+import { Cell, Day, type DayEdge, type DayKind, Grid, GridBody, GridHeader, Header, HeaderCell, NextButton, PrevButton } from './CalendarParts';
 import { Root } from './CalendarRoot';
 import { MonthSelect, YearSelect } from './CalendarSelect';
 
@@ -124,10 +125,10 @@ function RangeGroup(
   const settings = resolveSettings(props, inherited, draft);
   return (
     <RangeGroupContext.Provider value={{ range: shownRange(draft, picked), onDayEnter: handleDayEnter }}>
-      <div data-calendar="range-group" className={className}>
+      <Stack data-calendar="range-group" orientation="horizontal" align="start" gap="lg" className={className}>
         <GroupMonth side="first" view={views.first} settings={settings} onViewChange={handleViewChange} onPress={handlePress} />
         <GroupMonth side="second" view={views.second} settings={settings} onViewChange={handleViewChange} onPress={handlePress} />
-      </div>
+      </Stack>
     </RangeGroupContext.Provider>
   );
 }
@@ -207,10 +208,10 @@ function GroupMonth({ side, view, settings, onViewChange, onPress }: GroupMonthP
     >
       <Header>
         <PrevButton />
-        <div data-calendar="month-heading">
+        <Stack data-calendar="month-heading" orientation="horizontal" gap="xs">
           <MonthSelect />
           <YearSelect />
-        </div>
+        </Stack>
         <NextButton />
       </Header>
       <Grid>
@@ -233,8 +234,14 @@ function RangeCell({ date }: { date: CalendarDate }): React.JSX.Element {
   const paint = paintDay(date, group.range);
   return (
     <Cell date={date} onHoverStart={() => { group.onDayEnter(date); }}>
-      {({ formattedDate, isOutsideMonth, isFocused }) => (
-        <RangeDay date={date} label={formattedDate} isFocused={isFocused} paint={isOutsideMonth ? null : paint} />
+      {({ formattedDate, isOutsideMonth, isFocused, isPressed }) => (
+        <RangeDay
+          date={date}
+          label={formattedDate}
+          isFocused={isFocused}
+          isPressed={isPressed}
+          paint={isOutsideMonth ? null : paint}
+        />
       )}
     </Cell>
   );
@@ -244,27 +251,24 @@ type RangeDayProps = {
   readonly date: CalendarDate;
   readonly label: string;
   readonly isFocused: boolean;
+  readonly isPressed: boolean;
   /** How the day sits in the range, or `null` when it is not painted. */
   readonly paint: DayPaint | null;
 };
 
 /** The paint of a day. A day that takes keyboard focus ends the draft range there, as the pointer does. */
-function RangeDay({ date, label, isFocused, paint }: RangeDayProps): React.JSX.Element {
+function RangeDay({ date, label, isFocused, isPressed, paint }: RangeDayProps): React.JSX.Element {
   const group = useRangeGroup();
   const enter = useEffectEvent(() => { group.onDayEnter(date); });
   useEffect(() => {
     if (isFocused) enter();
   }, [isFocused]);
-  return (
-    <span
-      data-calendar="range-paint"
-      data-in-range={paint ? '' : undefined}
-      data-range-start={paint?.isStart ? '' : undefined}
-      data-range-end={paint?.isEnd ? '' : undefined}
-    >
-      {label}
-    </span>
-  );
+  const isEnd = paint?.isStart || paint?.isEnd;
+  let edge: DayEdge | undefined;
+  if (paint && paint.isStart !== paint.isEnd) edge = paint.isStart ? 'start' : 'end';
+  let kind: DayKind = 'plain';
+  if (paint) kind = isEnd ? 'selected' : 'band';
+  return <Day kind={kind} edge={edge} isPressed={isPressed}>{label}</Day>;
 }
 
 export { RangeGroup };

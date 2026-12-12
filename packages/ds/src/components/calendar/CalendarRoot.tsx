@@ -7,6 +7,7 @@ import {
   RangeCalendar as RangeCalendarPrimitive,
 } from 'react-aria-components';
 
+import { Stack } from '../stack';
 import { Grid, Header, Heading, NextButton, PrevButton } from './CalendarParts';
 
 /**
@@ -23,7 +24,7 @@ function Root<Value extends DateValue>({ className, children, ...props }: Root.P
       className={className}
       {...props}
     >
-      {composeRenderProps(children, (content) => content ?? <DefaultLayout />)}
+      {composeRenderProps(children, (content) => <Stack gap="md">{content ?? <DefaultLayout />}</Stack>)}
     </CalendarPrimitive>
   );
 }
@@ -55,7 +56,7 @@ function RangeRoot<Value extends DateValue>(
       className={className}
       {...props}
     >
-      {composeRenderProps(children, (content) => content ?? <DefaultLayout />)}
+      {composeRenderProps(children, (content) => <Stack gap="md">{content ?? <DefaultLayout />}</Stack>)}
     </RangeCalendarPrimitive>
   );
 }

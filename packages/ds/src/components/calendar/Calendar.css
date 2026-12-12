@@ -1,40 +1,14 @@
 /*
  * Contract: [data-calendar='root'] (a `Calendar.RangeRoot` adds [data-calendar-mode='range']), 'header', 'heading', 'nav-button', 'grid', 'grid-header', 'header-cell',
- * 'grid-body', 'cell', 'range-group', 'month-heading', 'range-paint'. The nav button is an [data-action='root'] (components/action/Action.css), so this file only
- * places it. A cell is the focusable day: react-aria sets its state as data attributes (data-selected, data-today,
+ * 'grid-body', 'cell', 'range-group', 'month-heading'. The nav button is an [data-action='root'] (components/action/Action.css), so this file only
+ * places it. The layout parts are DS components (Flex, Stack, Text) and the paint of a day is an Action. A cell is the focusable day: react-aria sets its state as data attributes (data-selected, data-today,
  * data-selection-start, data-selection-end, data-outside-month, data-disabled, data-unavailable, data-hovered,
  * data-pressed, data-focus-visible).
  */
 @layer components {
   [data-calendar='root'] {
-    --calendar-cell-size: var(--control-height-md);
-
-    display: inline-flex;
-    flex-direction: column;
-    gap: var(--control-gap-md);
     width: fit-content;
     max-width: 100%;
-  }
-
-  [data-calendar='header'] {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--control-gap-sm);
-  }
-
-  [data-calendar='heading'] {
-    flex: 1;
-    margin: 0;
-    font-size: var(--text-sm);
-    line-height: var(--text-sm--line-height);
-    font-weight: 500;
-    text-align: center;
-  }
-
-  /* The month and year selects replace the heading: they sit together in the middle of the header. */
-  [data-calendar='header']:has([data-calendar='month-select'], [data-calendar='year-select']) {
-    gap: var(--control-gap-xs);
   }
 
   [data-calendar='grid'] {
@@ -43,143 +17,30 @@
   }
 
   [data-calendar='header-cell'] {
-    width: var(--calendar-cell-size);
-    height: var(--calendar-cell-size);
     padding: 0;
-    color: var(--variant-fg-muted);
-    font-size: var(--text-xs);
-    line-height: var(--text-xs--line-height);
-    font-weight: 400;
-    text-align: center;
   }
 
   [data-calendar='grid'] td {
     padding: 0;
   }
 
+  /* The cell is the focusable day; the `Action` inside it draws the paint. */
   [data-calendar='cell'] {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    width: var(--calendar-cell-size);
-    height: var(--calendar-cell-size);
-    border-radius: var(--action-radius-md);
     outline: none;
-    cursor: default;
-    color: var(--base-fg);
-    font-size: var(--text-sm);
-    line-height: var(--text-sm--line-height);
-    font-variant-numeric: tabular-nums;
-    transition-property: color, background-color, box-shadow;
-    transition-duration: var(--default-transition-duration);
-    transition-timing-function: var(--default-transition-timing-function);
-
-    &[data-hovered] {
-      background-color: var(--base-bg-hover);
-    }
-
-    &[data-pressed] {
-      background-color: var(--base-bg-active);
-    }
-
-    &[data-today]:not([data-selected]) {
-      background-color: var(--base-bg-secondary);
-    }
-
-    &[data-outside-month] {
-      color: var(--variant-fg-muted);
-    }
-
-    &[data-selected] {
-      background-color: var(--primary-strong-bg);
-      color: var(--primary-strong-fg);
-    }
-
-    &[data-selected][data-hovered] {
-      background-color: var(--primary-strong-bg-hover);
-    }
-
-    /* In a range, the days between the two ends take a soft band; the ends keep the strong paint. */
-    [data-calendar-mode='range'] &[data-selected]:not([data-selection-start], [data-selection-end]) {
-      border-radius: 0;
-      background-color: var(--primary-subtle-bg);
-      color: var(--primary-fg);
-
-      &[data-hovered] {
-        background-color: var(--primary-subtle-bg-hover);
-      }
-    }
-
-    [data-calendar-mode='range'] &[data-selection-start]:not([data-selection-end]) {
-      border-start-end-radius: 0;
-      border-end-end-radius: 0;
-    }
-
-    [data-calendar-mode='range'] &[data-selection-end]:not([data-selection-start]) {
-      border-start-start-radius: 0;
-      border-end-start-radius: 0;
-    }
 
     &[data-unavailable] {
       text-decoration: line-through;
-      color: var(--variant-fg-muted);
     }
 
     &[data-disabled] {
       pointer-events: none;
-      color: var(--variant-fg-muted);
       opacity: var(--opacity-dim);
     }
 
-    &[data-focus-visible] {
-      box-shadow: var(--state-focus-shadow);
-      outline: var(--focus-width) solid transparent;
-    }
-  }
-
-  /* A group of calendars sits side by side; each one is a calendar of its own. */
-  [data-calendar='range-group'] {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--control-gap-lg, 1.5rem);
-  }
-
-  /* The month and year selects sit together in the middle of the header, between the two buttons. */
-  [data-calendar='month-heading'] {
-    display: flex;
-    align-items: center;
-    gap: var(--control-gap-xs);
-  }
-
-  /*
-   * The range of a group is painted on a span inside the cell, as the group, not the calendar, knows the range. The
-   * ends take the strong paint and round their outer corners; the days between take the soft band.
-   */
-  [data-calendar='range-paint'] {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 100%;
-
-    &[data-in-range] {
-      background-color: var(--primary-subtle-bg);
-      color: var(--primary-fg);
-    }
-
-    &[data-range-start] {
-      border-start-start-radius: var(--action-radius-md);
-      border-end-start-radius: var(--action-radius-md);
-    }
-
-    &[data-range-end] {
-      border-start-end-radius: var(--action-radius-md);
-      border-end-end-radius: var(--action-radius-md);
-    }
-
-    &:is([data-range-start], [data-range-end]) {
-      background-color: var(--primary-strong-bg);
-      color: var(--primary-strong-fg);
+    &[data-focus-visible] > [data-action] {
+      border-color: var(--variant-border-focus);
+      box-shadow: var(--variant-shadow-focus);
     }
   }
 }
