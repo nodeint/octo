@@ -13,9 +13,15 @@ import { Pagination as PaginationBase } from '../pagination';
 import { Resizer } from '../resizer';
 import { Stack } from '../stack';
 import { Table } from '../table';
+import { CellDivider } from './CellDivider';
 import type { DataTableFeatures } from './features';
-import { PinnedDivider } from './PinnedDivider';
-import { getPinnedEdge, getPinnedHeaderEdge, getPinnedHeaderProps, getPinnedProps } from './pinning';
+import {
+  type CellEdge,
+  getPinnedEdge,
+  getPinnedHeaderEdge,
+  getPinnedHeaderProps,
+  getPinnedProps,
+} from './pinning';
 
 type DataTableInstance<TData extends RowData> = ReactTable<DataTableFeatures, TData>;
 
@@ -106,15 +112,14 @@ function ColumnGroup({ table }: { table: DataTableInstance<RowData> }): React.JS
   );
 }
 
-/** The handle that resizes a leaf column. One pinned to the end has it on its start edge, the one that moves. */
-function ColumnResizer({ table, column }: ColumnResizerProps): React.JSX.Element {
+/** The handle that resizes a leaf column. */
+function ColumnResizer({ table, column, edge }: ColumnResizerProps): React.JSX.Element {
   const { minSize = MIN_COLUMN_WIDTH, maxSize = Number.MAX_SAFE_INTEGER } = column.columnDef;
   return (
     <Resizer
       data-data-table="resizer"
-      autoHide={false}
       aria-label={`Resize ${column.id} column`}
-      edge={column.getIsPinned() === 'end' ? 'start' : 'end'}
+      edge={edge}
       value={column.getSize()}
       min={Math.max(minSize, MIN_COLUMN_WIDTH)}
       max={maxSize === Number.MAX_SAFE_INTEGER ? undefined : maxSize}
@@ -127,6 +132,7 @@ function ColumnResizer({ table, column }: ColumnResizerProps): React.JSX.Element
 type ColumnResizerProps = {
   table: DataTableInstance<RowData>
   column: Column<DataTableFeatures, RowData>
+  edge: CellEdge
 };
 
 type HeaderCellProps = {
@@ -139,6 +145,10 @@ function HeaderCell({ table, header, paint }: HeaderCellProps): React.JSX.Elemen
   const titleId = React.useId();
   const { column } = header;
   const isResizable = !header.isPlaceholder && column.columns.length === 0 && column.getCanResize();
+  // A column pinned to the end is resized from its start edge, the one that moves.
+  const resizeEdge = column.getIsPinned() === 'end' ? 'start' : 'end';
+  // One line per edge: where the pinned region closes, else where the column is resized.
+  const dividerEdge = getPinnedHeaderEdge(table, header) ?? (isResizable ? resizeEdge : undefined);
   const title = header.isPlaceholder ? null : <table.FlexRender header={header} />;
   return (
     <Table.Head
@@ -150,8 +160,8 @@ function HeaderCell({ table, header, paint }: HeaderCellProps): React.JSX.Elemen
       {...getPinnedHeaderProps(header, paint)}
     >
       {isResizable ? <div id={titleId} data-data-table="title">{title}</div> : title}
-      {isResizable && <ColumnResizer table={table} column={column} />}
-      <PinnedDivider edge={getPinnedHeaderEdge(table, header)} />
+      <CellDivider edge={dividerEdge} />
+      {isResizable && <ColumnResizer table={table} column={column} edge={resizeEdge} />}
     </Table.Head>
   );
 }
@@ -195,7 +205,7 @@ function BodyRow({ table, row, isLast }: BodyRowProps): React.JSX.Element {
         (cell) => (
           <Table.Cell key={cell.id} {...getPinnedProps(cell.column, paint)}>
             <table.FlexRender cell={cell} />
-            <PinnedDivider edge={getPinnedEdge(table, cell.column)} />
+            <CellDivider edge={getPinnedEdge(table, cell.column)} />
           </Table.Cell>
         ),
         <Table.Cell key="filler" aria-hidden data-data-table="filler" />
@@ -217,7 +227,7 @@ function FooterRow({ table, headers }: FooterRowProps): React.JSX.Element {
         (header) => (
           <Table.Cell key={header.id} colSpan={header.colSpan} {...getPinnedHeaderProps(header, BAND_PAINT)}>
             {header.isPlaceholder ? null : <table.FlexRender footer={header} />}
-            <PinnedDivider edge={getPinnedHeaderEdge(table, header)} />
+            <CellDivider edge={getPinnedHeaderEdge(table, header)} />
           </Table.Cell>
         ),
         <Table.Cell key="filler" aria-hidden data-data-table="filler" />

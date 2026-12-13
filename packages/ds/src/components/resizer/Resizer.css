@@ -1,5 +1,8 @@
 @layer components {
-  /* A strip over an edge of the resized element. Its line shows on hover, focus and drag, or always without auto hide. */
+  /*
+   * A strip just inside an edge of the resized element, so a parent that clips its overflow cuts none of it. Its line
+   * is the outermost pixel of that edge and shows on hover, focus and drag; a resting divider belongs to the parent.
+   */
   [data-resizer='root'] {
     position: absolute;
     inset-block: 0;
@@ -10,30 +13,34 @@
     user-select: none;
     touch-action: none;
 
-    &:where([data-edge='start']) {
-      inset-inline-start: -0.25rem;
-    }
-
-    &:where([data-edge='end']) {
-      inset-inline-end: -0.25rem;
-    }
-
     &::after {
       content: '';
       position: absolute;
       inset-block: 0;
-      inset-inline-start: calc(50% - 1px);
       width: var(--surface-border-width);
       background-color: transparent;
       transition: background-color var(--motion-duration-fast) var(--default-transition-timing-function);
     }
 
-    &:where(:not([data-auto-hide]))::after {
-      background-color: var(--base-border-subtle);
+    &:where([data-edge='start']) {
+      inset-inline-start: 0;
+
+      &::after {
+        inset-inline-start: 0;
+      }
     }
 
+    &:where([data-edge='end']) {
+      inset-inline-end: 0;
+
+      &::after {
+        inset-inline-end: 0;
+      }
+    }
+
+    /* Stronger than any border token in both themes, so it shows over a divider of the parent. */
     &:is(:hover, :focus-visible, :active, [data-resizing])::after {
-      background-color: var(--base-border);
+      background-color: var(--base-fg-muted);
     }
   }
 }

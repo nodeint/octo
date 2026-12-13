@@ -11,7 +11,7 @@ type PinnedProps = Box.Paint & {
   style?: React.CSSProperties
 };
 
-type PinnedEdge = 'start' | 'end';
+type CellEdge = 'start' | 'end';
 
 type PinnedTable = Pick<
   ReactTable<DataTableFeatures, RowData>,
@@ -21,25 +21,25 @@ type PinnedTable = Pick<
 /** The leaf header at one end of a header: of its first sub header all the way down, or of its last. */
 function getLeafHeader(
   header: Header<DataTableFeatures, RowData>,
-  end: PinnedEdge
+  end: CellEdge
 ): Header<DataTableFeatures, RowData> {
   const next = end === 'start' ? header.subHeaders[0] : header.subHeaders.at(-1);
   return next === undefined ? header : getLeafHeader(next, end);
 }
 
 /**
- * The side of the pinned columns this leaf column closes, where the scrolling columns pass under: `start` for the last
- * column pinned to the start, `end` for the first one pinned to the end.
+ * The edge of a cell of this leaf column that closes a pinned region, where the scrolling columns pass under: `end` for
+ * the last column pinned to the start, `start` for the first one pinned to the end.
  */
-function getPinnedEdge(table: PinnedTable, column: Column<DataTableFeatures, RowData>): PinnedEdge | undefined {
+function getPinnedEdge(table: PinnedTable, column: Column<DataTableFeatures, RowData>): CellEdge | undefined {
   if (table.getStartVisibleLeafColumns().at(-1)?.id === column.id) {
-    return 'start';
+    return 'end';
   }
-  return table.getEndVisibleLeafColumns()[0]?.id === column.id ? 'end' : undefined;
+  return table.getEndVisibleLeafColumns()[0]?.id === column.id ? 'start' : undefined;
 }
 
 /** The edge a header or footer cell closes. A group closes it with the leaf that faces the scrolling columns. */
-function getPinnedHeaderEdge(table: PinnedTable, header: Header<DataTableFeatures, RowData>): PinnedEdge | undefined {
+function getPinnedHeaderEdge(table: PinnedTable, header: Header<DataTableFeatures, RowData>): CellEdge | undefined {
   const isEnd = getLeafHeader(header, 'start').column.getIsPinned() === 'end';
   return getPinnedEdge(table, getLeafHeader(header, isEnd ? 'start' : 'end').column);
 }
@@ -71,4 +71,4 @@ function getPinnedHeaderProps(header: Header<DataTableFeatures, RowData>, paint:
 }
 
 export { getPinnedEdge, getPinnedHeaderEdge, getPinnedHeaderProps, getPinnedProps };
-export type { PinnedEdge };
+export type { CellEdge };

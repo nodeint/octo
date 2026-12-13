@@ -18,9 +18,9 @@ function toDirection(element: Element, edge: ResizeEdge): ReturnType<typeof toGr
 }
 
 /**
- * The handle on an edge of a resizable element: a focusable separator that is dragged, or moved with the arrow keys,
- * Home and End. It holds no width of its own: it reports the next one, inside `min` and `max`. Place it in a positioned
- * parent and give it an `aria-label`.
+ * The handle inside an edge of a resizable element: a focusable separator that is dragged, or moved with the arrow
+ * keys, Home and End. It holds no width of its own: it reports the next one, inside `min` and `max`. Place it in a
+ * positioned parent, which draws any resting divider, and give it an `aria-label`.
  */
 function Resizer({
   edge = 'end',
@@ -28,7 +28,6 @@ function Resizer({
   min = 0,
   max = Number.POSITIVE_INFINITY,
   step = KEYBOARD_STEP,
-  autoHide = true,
   onValueChange,
   onResizingChange,
   ...props
@@ -45,6 +44,10 @@ function Resizer({
   const stop = () => {
     if (drag.current !== null) setDrag(null);
   };
+
+  // An unmounted handle gets no `pointerup`, so the drag it started ends here.
+  const endDragOnUnmount = React.useEffectEvent(stop);
+  React.useEffect(() => () => endDragOnUnmount(), []);
 
   return (
     <div
@@ -92,7 +95,6 @@ function Resizer({
       tabIndex={0}
       data-resizer="root"
       data-edge={edge}
-      data-auto-hide={autoHide ? '' : undefined}
       data-resizing={isResizing ? '' : undefined}
     />
   );
@@ -112,8 +114,6 @@ namespace Resizer {
     max?: number
     /** How far one arrow key press moves the handle, in pixels. Default 16. */
     step?: number
-    /** Shows the line only on hover, focus and drag. Default `true`. */
-    autoHide?: boolean
     /** Called with the next width while the handle is dragged or moved by a key. */
     onValueChange: (value: number) => void
     /** Called when a drag starts and ends. */

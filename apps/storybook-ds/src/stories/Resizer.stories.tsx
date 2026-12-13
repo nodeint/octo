@@ -3,9 +3,7 @@ import { Box } from '@workspace/ds/box';
 import { Resizer } from '@workspace/ds/resizer';
 import { Text } from '@workspace/ds/text';
 import * as React from 'react';
-import { expect, fn, userEvent } from 'storybook/test';
-
-import { Captioned } from '../support/matrix';
+import { expect, fn, userEvent, waitFor } from 'storybook/test';
 
 /* eslint-disable no-magic-numbers -- story data: widths are the content */
 const EDGES = ['start', 'end'] as const;
@@ -43,20 +41,19 @@ const meta = {
     min: { control: 'number', description: 'The narrowest width. Default 0.' },
     max: { control: 'number', description: 'The widest width. Without one, End does nothing.' },
     step: { control: 'number', description: 'How far one arrow key press moves the handle, in pixels. Default 16.' },
-    autoHide: { control: 'boolean', description: 'Shows the line only on hover, focus and drag. Default `true`.' },
     onValueChange: { description: 'Called with the next width while the handle is dragged or moved by a key.' },
     onResizingChange: { description: 'Called when a drag starts and ends.' },
     className: { table: { disable: true } },
   },
-  args: { edge: 'end', autoHide: true, value: DEFAULT_WIDTH, min: 160, max: 400, step: 16, 'aria-label': 'Resize box', onValueChange: fn() },
+  args: { edge: 'end', value: DEFAULT_WIDTH, min: 160, max: 400, step: 16, 'aria-label': 'Resize box', onValueChange: fn() },
   parameters: {
     storyWidth: 'lg',
     docs: {
       description: {
         component:
-          'The handle on an edge of a resizable element, dragged or moved with the arrow keys, Home and End. It holds '
-          + 'no width: the parent keeps it. Place it in a positioned parent and restyle it through `className` or a '
-          + '`data-*` hook. `Sidebar.Rail` and the columns of `DataTable` already use it.',
+          'The handle inside an edge of a resizable element, dragged or moved with the arrow keys, Home and End. It holds '
+          + 'no width: the parent keeps it. Place it in a positioned parent, which '
+          + 'draws any resting divider: the handle shows its line only on hover, focus and drag. `Sidebar.Rail` and the columns of `DataTable` already use it.',
       },
     },
   },
@@ -80,19 +77,6 @@ export const Edges: Story = {
   ),
 };
 
-export const AutoHide: Story = {
-  parameters: { docs: { description: { story: 'Without `autoHide` the line of the handle is always drawn.' } } },
-  render: (args) => (
-    <Box style={{ display: 'grid', gap: '1rem' }}>
-      {[true, false].map((autoHide) => (
-        <Captioned key={String(autoHide)} caption={`autoHide={${autoHide}}`}>
-          <ResizableBox {...args} autoHide={autoHide} aria-label={`Resize with autoHide ${autoHide}`} />
-        </Captioned>
-      ))}
-    </Box>
-  ),
-};
-
 export const KeysStayInsideLimits: Story = {
   tags: ['!autodocs'],
   parameters: { docs: { description: { story: 'Arrow keys step the width, and Home and End jump to the limits.' } } },
@@ -105,5 +89,32 @@ export const KeysStayInsideLimits: Story = {
     await expect(args.onValueChange).toHaveBeenLastCalledWith(400);
     await userEvent.keyboard('{Home}');
     await expect(args.onValueChange).toHaveBeenLastCalledWith(160);
+  },
+};
+
+export const UnmountEndsTheDrag: Story = {
+  tags: ['!autodocs'],
+  parameters: { docs: { description: { story: 'A handle removed while it is dragged reports that resizing ended.' } } },
+  args: { onResizingChange: fn() },
+  render: function Render(args) {
+    const [isShown, setShown] = React.useState(true);
+    return (
+      <Box position="relative" bordered radius="md" p="md" style={{ width: DEFAULT_WIDTH }}>
+        <Text>{isShown ? 'Press the handle' : 'Handle removed'}</Text>
+        {isShown && (
+          <Resizer
+            {...args}
+            onResizingChange={(isResizing) => {
+              args.onResizingChange?.(isResizing);
+              if (isResizing) setShown(false);
+            }}
+          />
+        )}
+      </Box>
+    );
+  },
+  play: async ({ canvas, args }) => {
+    await userEvent.pointer({ keys: '[MouseLeft>]', target: canvas.getByRole('separator', { name: 'Resize box' }) });
+    await waitFor(() => expect(args.onResizingChange).toHaveBeenLastCalledWith(false));
   },
 };

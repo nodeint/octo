@@ -49,6 +49,11 @@
       overflow-x: clip;
     }
 
+    /* A rail on the end edge sits where the scrollbar would, so the scrollbar moves in by the width of the rail. */
+    &:has(> [data-sidebar='rail'][data-edge='end']) [data-scroll-area='scrollbar'][data-orientation='vertical'] {
+      margin-inline-end: 0.5rem;
+    }
+
     /* What holds a hidden part must shrink with the rail instead of wrapping it onto a new line or holding its width. */
     & [data-sidebar='header'] {
       flex-wrap: nowrap;
