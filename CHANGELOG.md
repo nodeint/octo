@@ -4,3 +4,5 @@
 
 - Add components: `Accordion`, `Action`, `ActionLink`, `AppShell`, `Calendar`, `DatePicker`, `Float`, `Header`,
   `SensitiveInput`, `Sidebar`, `Toast`, `Tree`.
+- Align the default spacing scale to a 4px grid with a 2px step for fine adjustments.
+- Use an 8px default small corner radius for surfaces, fields, and actions.

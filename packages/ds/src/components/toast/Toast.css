@@ -4,7 +4,7 @@
  */
 @layer components {
   [data-toast='viewport'] {
-    --toast-inset: var(--surface-space-lg);
+    --toast-inset: var(--space-lg);
 
     position: fixed;
     z-index: var(--z-top);
@@ -15,8 +15,8 @@
   }
 
   [data-toast='root'] {
-    --toast-gap: var(--surface-space-sm);
-    --toast-peek: var(--surface-space-sm);
+    --toast-gap: var(--space-sm);
+    --toast-peek: var(--space-sm);
     --toast-scale: max(0, 1 - var(--toast-index) * 0.1);
     --toast-shrink: calc(1 - var(--toast-scale));
     --toast-current-height: var(--toast-frontmost-height, var(--toast-height));

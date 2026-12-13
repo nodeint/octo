@@ -13,12 +13,12 @@
  *   data-panel-figure-bleed     direct panel-figure children bleed to the edge; data-panel-figure-placement leading|trailing moves it to the start or end of the content
  *   data-panel-reveal-scope    hovering or focusing inside it reveals a data-reveal='hover-keep-pressed' media action
  *
- * Size: the Panel size picks p and radius (--surface-space-* and --surface-radius-*). --panel-gap is the one value left here,
+ * Size: the Panel size picks p and radius (--space-* and --surface-radius-*). --panel-gap is the one value left here,
  * the block padding of the body and of a part that touches a figure; it is the space step of the same size.
- *   xs  --surface-space-sm    sm  --surface-space-md    md  --surface-space-md    lg  --surface-space-md
+ *   xs  --space-sm    sm  --space-md    md  --space-md    lg  --space-md
  */
 [data-panel='root'] {
-  --panel-gap: var(--surface-space-md);
+  --panel-gap: var(--space-md);
 
   overflow: hidden;
 
@@ -29,11 +29,11 @@
   }
 
   &[data-panel-size='xs'] {
-    --panel-gap: var(--surface-space-sm);
+    --panel-gap: var(--space-sm);
   }
 
   &[data-panel-size='lg'] {
-    --panel-gap: var(--surface-space-md);
+    --panel-gap: var(--space-md);
   }
 }
 

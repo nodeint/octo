@@ -10,7 +10,7 @@
   [data-bubble='content'] {
     display: flex;
     flex-direction: column;
-    gap: var(--surface-space-xs);
+    gap: var(--space-xs);
   }
 
   [data-bubble='root'] {
@@ -25,7 +25,7 @@
   }
 
   [data-bubble='content'] {
-    padding: var(--surface-space-md) var(--surface-space-lg);
+    padding: var(--space-md) var(--space-lg);
     border: 0 solid var(--variant-border);
     border-radius: var(--surface-radius-md);
     color: var(--variant-fg);

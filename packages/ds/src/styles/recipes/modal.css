@@ -60,7 +60,7 @@
   z-index: var(--z-floating);
   top: 50%;
   left: 50%;
-  width: calc(100% - var(--surface-space-md) * 2);
+  width: calc(100% - var(--space-md) * 2);
   translate: -50% -50%;
   animation-duration: var(--motion-duration-fast);
 
@@ -84,7 +84,7 @@
     width: 100%;
     /* The gap to the screen edge is a margin, not viewport padding: a scroll container's end padding is not always
        part of its scrollable overflow, which left a tall panel flush with the bottom. */
-    margin-block: var(--surface-space-md);
+    margin-block: var(--space-md);
   }
 
   @media (min-width: 40rem) {
@@ -139,7 +139,7 @@
   /* `safe` centers a short panel and starts a tall one at the top, so it can always be scrolled to. */
   align-content: safe center;
   justify-items: center;
-  padding-inline: var(--surface-space-md);
+  padding-inline: var(--space-md);
   overflow-y: auto;
   overscroll-behavior: contain;
 

@@ -6,14 +6,15 @@
 
 :root {
   /* Space: one scale for padding and for the gap between children. Outside the design system, spacing reads a step of it. */
-  --surface-space-xs: 0.25rem;
-  --surface-space-sm: 0.5rem;
-  --surface-space-md: 1rem;
-  --surface-space-lg: 1.5rem;
-  --surface-space-xl: 2rem;
-  --surface-space-2xl: 3rem;
-  --surface-space-3xl: 4rem;
-  --surface-space-4xl: 6rem;
+  --space-xxs: 0.125rem;
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 0.75rem;
+  --space-lg: 1rem;
+  --space-xl: 1.5rem;
+  --space-2xl: 2.5rem;
+  --space-3xl: 4rem;
+  --space-4xl: 6rem;
 
   /* Box size: fixed and capped block sizes, one scale on each axis. Smaller than xs is a control size. */
   --surface-w-xs: 8rem;
@@ -41,21 +42,21 @@
   --control-target-min: 1rem;
 
   --control-height-xs: 1.25rem;
-  --control-height-sm: 1.625rem;
+  --control-height-sm: 1.75rem;
   --control-height-md: 2.25rem;
   --control-height-lg: 3rem;
   --control-height-xl: 4rem;
 
-  --action-inset-xxs: 0.25rem;
-  --action-inset-xs: 0.5rem;
-  --action-inset-sm: 0.75rem;
-  --action-inset-md: 0.75rem;
-  --action-inset-lg: 0.75rem;
+  --action-inset-xxs: var(--space-xxs);
+  --action-inset-xs: var(--space-sm);
+  --action-inset-sm: var(--space-sm);
+  --action-inset-md: var(--space-md);
+  --action-inset-lg: var(--space-lg);
 
-  --field-inset-xs: 0.5rem;
-  --field-inset-sm: 0.75rem;
-  --field-inset-md: 0.75rem;
-  --field-inset-lg: 0.75rem;
+  --field-inset-xs: var(--space-xs);
+  --field-inset-sm: var(--space-sm);
+  --field-inset-md: var(--space-md);
+  --field-inset-lg: var(--space-lg);
 
   --control-gap-xs: 0.25rem;
   --control-gap-sm: 0.25rem;
@@ -75,34 +76,40 @@
   --icon-xl: 1.5rem;
 
   /*
-   * Radius: three sets, each with its own values, so an appearance can shape them apart.
+   * Radius: surface, field, and action share a default scale. An appearance can override each set independently.
    * surface: cards, panes, menus, dialogs, list rows, media. field: single-line inputs. action: buttons, links, tabs.
    * pill: half the control height. block: a multi-line field or a stack of actions.
    * Components read a set, never a raw value.
    */
-  --radius-round: 9999px;
+  --radius-full: 9999px;
+
+  --radius-xs: 0.375rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
 
   --control-radius-pill-xs: calc(var(--control-height-xs) / 2);
   --control-radius-pill-sm: calc(var(--control-height-sm) / 2);
   --control-radius-pill-md: calc(var(--control-height-md) / 2);
   --control-radius-pill-lg: calc(var(--control-height-lg) / 2);
 
-  --surface-radius-xs: 0.375rem;
-  --surface-radius-sm: 0.525rem;
-  --surface-radius-md: 0.75rem;
-  --surface-radius-lg: 1rem;
+  --surface-radius-xs: var(--radius-xs);
+  --surface-radius-sm: var(--radius-sm);
+  --surface-radius-md: var(--radius-md);
+  --surface-radius-lg: var(--radius-lg);
 
-  --field-radius-xs: 0.375rem;
-  --field-radius-sm: 0.525rem;
-  --field-radius-md: 0.75rem;
-  --field-radius-lg: 1rem;
-  --field-radius-block: 1rem;
+  --field-radius-xs: var(--radius-xs);
+  --field-radius-sm: var(--radius-sm);
+  --field-radius-md: var(--radius-md);
+  --field-radius-lg: var(--radius-lg);
+  --field-radius-block: var(--radius-lg);
 
-  --action-radius-xs: 0.375rem;
-  --action-radius-sm: 0.525rem;
-  --action-radius-md: 0.75rem;
-  --action-radius-lg: 1rem;
-  --action-radius-block: 1rem;
+  --action-radius-xs: var(--radius-xs);
+  --action-radius-sm: var(--radius-sm);
+  --action-radius-md: var(--radius-md);
+  --action-radius-lg: var(--radius-lg);
+  --action-radius-block: var(--radius-lg);
 
   /*
    * Border width: three sets, as with radius, so an appearance can weigh them apart. Components read a set, never a step.

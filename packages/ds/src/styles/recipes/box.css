@@ -25,21 +25,23 @@
  * its scales stop at the step each of them defines (padding and radius at lg, gap and height at xl) and it has no width scale.
  */
 [data-box='root'] {
-  --box-pad-xs: var(--surface-space-xs);
-  --box-pad-sm: var(--surface-space-sm);
-  --box-pad-md: var(--surface-space-md);
-  --box-pad-lg: var(--surface-space-lg);
-  --box-pad-xl: var(--surface-space-xl);
-  --box-pad-2xl: var(--surface-space-2xl);
+  --box-pad-xxs: var(--space-xxs);
+  --box-pad-xs: var(--space-xs);
+  --box-pad-sm: var(--space-sm);
+  --box-pad-md: var(--space-md);
+  --box-pad-lg: var(--space-lg);
+  --box-pad-xl: var(--space-xl);
+  --box-pad-2xl: var(--space-2xl);
 
-  --box-gap-xs: var(--surface-space-xs);
-  --box-gap-sm: var(--surface-space-sm);
-  --box-gap-md: var(--surface-space-md);
-  --box-gap-lg: var(--surface-space-lg);
-  --box-gap-xl: var(--surface-space-xl);
-  --box-gap-2xl: var(--surface-space-2xl);
-  --box-gap-3xl: var(--surface-space-3xl);
-  --box-gap-4xl: var(--surface-space-4xl);
+  --box-gap-xxs: var(--space-xxs);
+  --box-gap-xs: var(--space-xs);
+  --box-gap-sm: var(--space-sm);
+  --box-gap-md: var(--space-md);
+  --box-gap-lg: var(--space-lg);
+  --box-gap-xl: var(--space-xl);
+  --box-gap-2xl: var(--space-2xl);
+  --box-gap-3xl: var(--space-3xl);
+  --box-gap-4xl: var(--space-4xl);
 
   --box-h-xs: var(--surface-h-xs);
   --box-h-sm: var(--surface-h-sm);
@@ -700,6 +702,10 @@
 [data-box-gap] {
   &[data-box-gap='0'] {
     gap: 0;
+  }
+
+  &[data-box-gap='xxs'] {
+    gap: var(--box-gap-xxs);
   }
 
   &[data-box-gap='xs'] {

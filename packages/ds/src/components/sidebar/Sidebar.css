@@ -18,7 +18,7 @@
 
     /* The icon rail is one control of the sidebar's size wide, plus the panel inset on both sides and the border. */
     --sidebar-control: var(--control-height-md);
-    --sidebar-width-icon: calc(var(--sidebar-control) + 2 * var(--surface-space-sm) + 1px);
+    --sidebar-width-icon: calc(var(--sidebar-control) + 2 * var(--space-sm) + 1px);
 
     &[data-sidebar-collapsed-size='xs'] {
       --sidebar-control: var(--control-height-xs);

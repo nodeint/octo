@@ -21,10 +21,10 @@ type FloatOffset = 'inset' | 'xs' | 'sm' | 'md' | 'lg' | (string & {});
 
 const OFFSET_TOKENS: Record<string, string> = {
   inset: 'var(--inset)',
-  xs: 'var(--surface-space-xs)',
-  sm: 'var(--surface-space-sm)',
-  md: 'var(--surface-space-md)',
-  lg: 'var(--surface-space-lg)',
+  xs: 'var(--space-xs)',
+  sm: 'var(--space-sm)',
+  md: 'var(--space-md)',
+  lg: 'var(--space-lg)',
 };
 
 function resolveOffset(offset: FloatOffset | undefined): string | undefined {

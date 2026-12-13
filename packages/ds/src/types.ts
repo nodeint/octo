@@ -16,7 +16,7 @@ type BoxBorderType = 'solid' | 'dashed' | 'dotted';
 type BoxBordered = boolean | BoxBorderSide;
 type BoxShadow = 'none' | 'resting' | 'raised' | 'floating' | 'overlay';
 /** A step of the gap scale; `0` removes the gap. */
-type BoxGap = 0 | '0' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl';
+type BoxGap = 0 | '0' | 'xxs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl';
 
 /**
  * A step of the stacking scale (`--z-*`). It orders a box over its siblings only when the box is positioned
@@ -30,7 +30,7 @@ type BoxPosition = 'static' | 'relative' | 'absolute' | 'fixed' | 'sticky';
 /** What a box does with content that overflows it. `clip` crops without making a scroll container. */
 type BoxOverflow = 'visible' | 'hidden' | 'clip' | 'auto' | 'scroll';
 
-type BoxPadding = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
+type BoxPadding = 'xxs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
 
 /**
  * A side or axis takes a step, `0` to clear the padding that `p` or an axis would give it,
