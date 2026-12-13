@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add the `DataTable` component: `Table` driven by TanStack Table v9, with sorting, row selection, column
+  filtering, column visibility and pagination.
 - Add components: `Accordion`, `Action`, `ActionLink`, `AppShell`, `Calendar`, `DatePicker`, `Float`, `Header`,
   `SensitiveInput`, `Sidebar`, `Toast`, `Tree`.
 - Align the default spacing scale to a 4px grid with a 2px step for fine adjustments.

@@ -1,0 +1,190 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { createColumnHelper, useTable } from '@tanstack/react-table';
+import { DataTable, type DataTableFeatures, dataTableFeatures } from '@workspace/ds/data-table';
+import { DropdownMenu } from '@workspace/ds/dropdown-menu';
+import { Flex } from '@workspace/ds/flex';
+import { Icon } from '@workspace/ds/icon';
+import { List } from '@workspace/ds/list';
+import { Text } from '@workspace/ds/text';
+import { expect, screen, userEvent } from 'storybook/test';
+
+/* eslint-disable no-magic-numbers -- story data: amounts and counts are the content */
+type Payment = {
+  id: string
+  email: string
+  status: 'Pending' | 'Processing' | 'Success' | 'Failed'
+  amount: number
+};
+
+const PAYMENTS: Payment[] = [
+  { id: 'PAY001', email: 'ken99@example.com', status: 'Success', amount: 316 },
+  { id: 'PAY002', email: 'abe45@example.com', status: 'Success', amount: 242 },
+  { id: 'PAY003', email: 'monserrat44@example.com', status: 'Processing', amount: 837 },
+  { id: 'PAY004', email: 'silas22@example.com', status: 'Pending', amount: 874 },
+  { id: 'PAY005', email: 'carmella@example.com', status: 'Failed', amount: 721 },
+  { id: 'PAY006', email: 'derek@example.com', status: 'Pending', amount: 129 },
+  { id: 'PAY007', email: 'fiona@example.com', status: 'Success', amount: 465 },
+  { id: 'PAY008', email: 'gustavo@example.com', status: 'Processing', amount: 58 },
+  { id: 'PAY009', email: 'hana@example.com', status: 'Success', amount: 990 },
+  { id: 'PAY010', email: 'ivan@example.com', status: 'Failed', amount: 204 },
+  { id: 'PAY011', email: 'julia@example.com', status: 'Pending', amount: 613 },
+  { id: 'PAY012', email: 'kofi@example.com', status: 'Success', amount: 377 },
+];
+
+const NO_PAYMENTS: Payment[] = [];
+
+const columnHelper = createColumnHelper<DataTableFeatures, Payment>();
+
+const COLUMNS = columnHelper.columns([
+  columnHelper.display({
+    id: 'select',
+    header: ({ table }) => <DataTable.SelectAll table={table} />,
+    cell: ({ row }) => <DataTable.SelectRow row={row} />,
+    enableHiding: false,
+  }),
+  columnHelper.accessor('status', {
+    header: ({ column }) => <DataTable.ColumnHeader column={column} title="Status" />,
+  }),
+  columnHelper.accessor('email', {
+    header: ({ column }) => <DataTable.ColumnHeader column={column} title="Email" />,
+  }),
+  columnHelper.accessor('amount', {
+    header: ({ column }) => (
+      <Flex.Root justify="flex-end"><DataTable.ColumnHeader column={column} title="Amount" /></Flex.Root>
+    ),
+    cell: ({ getValue }) => <Text align="end" numeric render={<div />}>{`$${getValue().toFixed(2)}`}</Text>,
+  }),
+  columnHelper.display({
+    id: 'actions',
+    cell: ({ row }) => (
+      <Flex.Root justify="flex-end">
+        <DropdownMenu.Root>
+          <DropdownMenu.Trigger aria-label={`Actions for ${row.original.id}`} variant="ghost" size="sm" shape="icon">
+            <Icon name="more-horizontal" />
+          </DropdownMenu.Trigger>
+          <DropdownMenu.Portal>
+            <DropdownMenu.Positioner align="end">
+              <DropdownMenu.Popup>
+                <DropdownMenu.Content>
+                  <DropdownMenu.Item onClick={() => void navigator.clipboard.writeText(row.original.id)}>
+                    <List.ItemTitle>Copy payment ID</List.ItemTitle>
+                  </DropdownMenu.Item>
+                  <DropdownMenu.Item variant="destructive">
+                    <List.ItemTitle>Delete</List.ItemTitle>
+                  </DropdownMenu.Item>
+                </DropdownMenu.Content>
+              </DropdownMenu.Popup>
+            </DropdownMenu.Positioner>
+          </DropdownMenu.Portal>
+        </DropdownMenu.Root>
+      </Flex.Root>
+    ),
+    enableHiding: false,
+  }),
+]);
+
+const COLUMN_LABELS = { status: 'Status', email: 'Email', amount: 'Amount' };
+
+type PaymentsProps = {
+  data?: Payment[]
+  gap?: DataTable.Root.Props<Payment>['gap']
+};
+
+function Payments({ data = PAYMENTS, gap }: PaymentsProps): React.JSX.Element {
+  const table = useTable({
+    features: dataTableFeatures,
+    columns: COLUMNS,
+    data,
+    getRowId: (payment) => payment.id,
+    initialState: { pagination: { pageIndex: 0, pageSize: 10 } },
+  });
+  return (
+    <DataTable.Root table={table} gap={gap}>
+      <Flex.Root gap="sm" justify="space-between">
+        <DataTable.Filter columnId="email" aria-label="Filter emails" placeholder="Filter emails..." width="md" />
+        <DataTable.ViewOptions labels={COLUMN_LABELS} />
+      </Flex.Root>
+      <DataTable.Content />
+      <Text emphasis="subtle">
+        {`${table.getFilteredSelectedRowModel().rows.length} of ${table.getFilteredRowModel().rows.length} row(s) selected.`}
+      </Text>
+      <DataTable.Pagination />
+    </DataTable.Root>
+  );
+}
+
+const meta = {
+  title: 'Components/DataTable',
+  component: DataTable.Root,
+  tags: ['autodocs'],
+  argTypes: {
+    table: { table: { disable: true } },
+    gap: { control: 'inline-radio', options: ['sm', 'md', 'lg'], description: 'The space between the parts.' },
+  },
+  parameters: {
+    storyWidth: 'lg',
+    docs: {
+      description: {
+        component:
+          'A `Table` driven by a TanStack Table instance, with sorting, row selection, filtering, column visibility '
+          + 'and pagination. Call `useTable` with `dataTableFeatures`, then compose `DataTable.Filter`, '
+          + '`DataTable.ViewOptions`, `DataTable.Content` and `DataTable.Pagination` inside `DataTable.Root`. '
+          + 'Use `Table` for rows that need none of this.',
+      },
+    },
+  },
+} satisfies Meta<typeof DataTable.Root>;
+
+export default meta;
+
+type Story = StoryObj<PaymentsProps>;
+
+export const Demo: Story = {
+  args: { gap: 'md' },
+  parameters: { docs: { description: { story: 'Payments with every part: filter, column menu, selection, row actions and pages.' } } },
+  render: (args) => <Payments {...args} />,
+};
+
+export const Empty: Story = {
+  parameters: { docs: { description: { story: 'Without rows the body shows the `empty` message of `DataTable.Content`.' } } },
+  render: () => <Payments data={NO_PAYMENTS} />,
+};
+
+export const SortFromHeader: Story = {
+  tags: ['!autodocs'],
+  parameters: { docs: { description: { story: 'The header menu sorts the column and marks the header cell.' } } },
+  render: () => <Payments />,
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Amount' }));
+    await userEvent.click(await screen.findByRole('menuitem', { name: 'Ascending' }));
+    await expect(canvas.getByRole('columnheader', { name: 'Amount' })).toHaveAttribute('aria-sort', 'ascending');
+    await expect(canvas.getAllByRole('row')[1]).toHaveTextContent('gustavo@example.com');
+  },
+};
+
+export const FilterAndSelect: Story = {
+  tags: ['!autodocs'],
+  parameters: { docs: { description: { story: 'Typing filters the rows, and the header box selects the rows left.' } } },
+  render: () => <Payments />,
+  play: async ({ canvas }) => {
+    await userEvent.type(canvas.getByRole('textbox', { name: 'Filter emails' }), 'ken');
+    await expect(canvas.getAllByRole('row')).toHaveLength(2);
+    await userEvent.click(canvas.getByRole('checkbox', { name: 'Select all rows on this page' }));
+    await expect(canvas.getByRole('checkbox', { name: 'Select row' })).toBeChecked();
+    await expect(canvas.getByText('1 of 1 row(s) selected.')).toBeVisible();
+  },
+};
+
+export const PagesAndColumns: Story = {
+  tags: ['!autodocs'],
+  parameters: { docs: { description: { story: 'The controls move between pages, and the column menu hides a column.' } } },
+  render: () => <Payments />,
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Next page' }));
+    await expect(canvas.getByText('Showing 11-12 of 12')).toBeVisible();
+    await userEvent.click(canvas.getByRole('button', { name: 'View' }));
+    await userEvent.click(await screen.findByRole('menuitemcheckbox', { name: 'Status' }));
+    await expect(canvas.queryByRole('columnheader', { name: 'Status' })).toBeNull();
+    await userEvent.keyboard('{Escape}');
+  },
+};

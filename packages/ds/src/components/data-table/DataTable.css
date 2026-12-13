@@ -1,0 +1,6 @@
+@layer components {
+  /* The sort trigger's own inset is pulled back so its title lines up with the cells below. */
+  [data-data-table='column-header'] {
+    margin-inline: calc(-1 * var(--action-inset-start)) calc(-1 * var(--action-inset-end));
+  }
+}
