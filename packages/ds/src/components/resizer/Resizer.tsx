@@ -28,6 +28,7 @@ function Resizer({
   min = 0,
   max = Number.POSITIVE_INFINITY,
   step = KEYBOARD_STEP,
+  autoHide = true,
   onValueChange,
   onResizingChange,
   ...props
@@ -91,6 +92,7 @@ function Resizer({
       tabIndex={0}
       data-resizer="root"
       data-edge={edge}
+      data-auto-hide={autoHide ? '' : undefined}
       data-resizing={isResizing ? '' : undefined}
     />
   );
@@ -110,6 +112,8 @@ namespace Resizer {
     max?: number
     /** How far one arrow key press moves the handle, in pixels. Default 16. */
     step?: number
+    /** Shows the line only on hover, focus and drag. Default `true`. */
+    autoHide?: boolean
     /** Called with the next width while the handle is dragged or moved by a key. */
     onValueChange: (value: number) => void
     /** Called when a drag starts and ends. */

@@ -5,6 +5,8 @@ import { Text } from '@workspace/ds/text';
 import * as React from 'react';
 import { expect, fn, userEvent } from 'storybook/test';
 
+import { Captioned } from '../support/matrix';
+
 /* eslint-disable no-magic-numbers -- story data: widths are the content */
 const EDGES = ['start', 'end'] as const;
 const DEFAULT_WIDTH = 240;
@@ -41,11 +43,12 @@ const meta = {
     min: { control: 'number', description: 'The narrowest width. Default 0.' },
     max: { control: 'number', description: 'The widest width. Without one, End does nothing.' },
     step: { control: 'number', description: 'How far one arrow key press moves the handle, in pixels. Default 16.' },
+    autoHide: { control: 'boolean', description: 'Shows the line only on hover, focus and drag. Default `true`.' },
     onValueChange: { description: 'Called with the next width while the handle is dragged or moved by a key.' },
     onResizingChange: { description: 'Called when a drag starts and ends.' },
     className: { table: { disable: true } },
   },
-  args: { edge: 'end', value: DEFAULT_WIDTH, min: 160, max: 400, step: 16, 'aria-label': 'Resize box', onValueChange: fn() },
+  args: { edge: 'end', autoHide: true, value: DEFAULT_WIDTH, min: 160, max: 400, step: 16, 'aria-label': 'Resize box', onValueChange: fn() },
   parameters: {
     storyWidth: 'lg',
     docs: {
@@ -73,6 +76,19 @@ export const Edges: Story = {
   render: (args) => (
     <Box style={{ display: 'grid', gap: '1rem' }}>
       {EDGES.map((edge) => <ResizableBox key={edge} {...args} edge={edge} aria-label={`Resize from ${edge}`} />)}
+    </Box>
+  ),
+};
+
+export const AutoHide: Story = {
+  parameters: { docs: { description: { story: 'Without `autoHide` the line of the handle is always drawn.' } } },
+  render: (args) => (
+    <Box style={{ display: 'grid', gap: '1rem' }}>
+      {[true, false].map((autoHide) => (
+        <Captioned key={String(autoHide)} caption={`autoHide={${autoHide}}`}>
+          <ResizableBox {...args} autoHide={autoHide} aria-label={`Resize with autoHide ${autoHide}`} />
+        </Captioned>
+      ))}
     </Box>
   ),
 };

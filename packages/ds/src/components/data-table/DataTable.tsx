@@ -112,6 +112,7 @@ function ColumnResizer({ table, column }: ColumnResizerProps): React.JSX.Element
   return (
     <Resizer
       data-data-table="resizer"
+      autoHide={false}
       aria-label={`Resize ${column.id} column`}
       edge={column.getIsPinned() === 'end' ? 'start' : 'end'}
       value={column.getSize()}

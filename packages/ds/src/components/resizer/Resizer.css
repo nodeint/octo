@@ -1,5 +1,5 @@
 @layer components {
-  /* A strip over an edge of the resized element. Its line shows on hover, focus and drag. */
+  /* A strip over an edge of the resized element. Its line shows on hover, focus and drag, or always without auto hide. */
   [data-resizer='root'] {
     position: absolute;
     inset-block: 0;
@@ -23,9 +23,13 @@
       position: absolute;
       inset-block: 0;
       inset-inline-start: calc(50% - 1px);
-      width: 2px;
+      width: var(--surface-border-width);
       background-color: transparent;
       transition: background-color var(--motion-duration-fast) var(--default-transition-timing-function);
+    }
+
+    &:where(:not([data-auto-hide]))::after {
+      background-color: var(--base-border-subtle);
     }
 
     &:is(:hover, :focus-visible, :active, [data-resizing])::after {
