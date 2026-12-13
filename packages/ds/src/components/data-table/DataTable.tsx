@@ -13,7 +13,8 @@ import { Pagination as PaginationBase } from '../pagination';
 import { Stack } from '../stack';
 import { Table } from '../table';
 import type { DataTableFeatures } from './features';
-import { getPinnedHeaderProps, getPinnedProps } from './pinning';
+import { PinnedDivider } from './PinnedDivider';
+import { getPinnedEdge, getPinnedHeaderEdge, getPinnedHeaderProps, getPinnedProps } from './pinning';
 
 type DataTableInstance<TData extends RowData> = ReactTable<DataTableFeatures, TData>;
 
@@ -83,6 +84,7 @@ function HeaderRow({ table, headerGroup, paint }: HeaderRowProps): React.JSX.Ele
           {...getPinnedHeaderProps(header, paint)}
         >
           {header.isPlaceholder ? null : <table.FlexRender header={header} />}
+          <PinnedDivider edge={getPinnedHeaderEdge(table, header)} />
         </Table.Head>
       ))}
     </Table.Row>
@@ -116,6 +118,7 @@ function BodyRow({ table, row, isLast }: BodyRowProps): React.JSX.Element {
           {...getPinnedProps(cell.column, cell.column.getSize(), paint)}
         >
           <table.FlexRender cell={cell} />
+          <PinnedDivider edge={getPinnedEdge(table, cell.column)} />
         </Table.Cell>
       ))}
     </Table.Row>
@@ -132,6 +135,7 @@ function FooterRow({ table, footerGroup }: FooterRowProps): React.JSX.Element {
           {...getPinnedHeaderProps(header, BAND_PAINT)}
         >
           {header.isPlaceholder ? null : <table.FlexRender footer={header} />}
+          <PinnedDivider edge={getPinnedHeaderEdge(table, header)} />
         </Table.Cell>
       ))}
     </Table.Row>

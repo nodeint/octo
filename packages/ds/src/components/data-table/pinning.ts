@@ -1,4 +1,4 @@
-import type { Column, Header, RowData } from '@tanstack/react-table';
+import type { Column, Header, ReactTable, RowData } from '@tanstack/react-table';
 import type * as React from 'react';
 
 import type { Box } from '../box';
@@ -10,6 +10,39 @@ type PinnedProps = Box.Paint & {
   z?: Box.Z
   style?: React.CSSProperties
 };
+
+type PinnedEdge = 'start' | 'end';
+
+type PinnedTable = Pick<
+  ReactTable<DataTableFeatures, RowData>,
+  'getStartVisibleLeafColumns' | 'getEndVisibleLeafColumns'
+>;
+
+/** The leaf header at one end of a header: of its first sub header all the way down, or of its last. */
+function getLeafHeader(
+  header: Header<DataTableFeatures, RowData>,
+  end: PinnedEdge
+): Header<DataTableFeatures, RowData> {
+  const next = end === 'start' ? header.subHeaders[0] : header.subHeaders.at(-1);
+  return next === undefined ? header : getLeafHeader(next, end);
+}
+
+/**
+ * The side of the pinned columns this leaf column closes, where the scrolling columns pass under: `start` for the last
+ * column pinned to the start, `end` for the first one pinned to the end.
+ */
+function getPinnedEdge(table: PinnedTable, column: Column<DataTableFeatures, RowData>): PinnedEdge | undefined {
+  if (table.getStartVisibleLeafColumns().at(-1)?.id === column.id) {
+    return 'start';
+  }
+  return table.getEndVisibleLeafColumns()[0]?.id === column.id ? 'end' : undefined;
+}
+
+/** The edge a header or footer cell closes. A group closes it with the leaf that faces the scrolling columns. */
+function getPinnedHeaderEdge(table: PinnedTable, header: Header<DataTableFeatures, RowData>): PinnedEdge | undefined {
+  const isEnd = getLeafHeader(header, 'start').column.getIsPinned() === 'end';
+  return getPinnedEdge(table, getLeafHeader(header, isEnd ? 'start' : 'end').column);
+}
 
 /**
  * The Box props that hold a cell of a pinned column to its edge; none for a column that is not pinned. `column` is the
@@ -36,13 +69,10 @@ function getPinnedProps(column: Column<DataTableFeatures, RowData>, width: numbe
 
 /** The props of a header or footer cell. A group takes its offset from the leaf nearest the edge it is pinned to. */
 function getPinnedHeaderProps(header: Header<DataTableFeatures, RowData>, paint: Box.Paint): PinnedProps {
-  let leaf = header;
-  while (leaf.subHeaders.length > 0) {
-    const [first] = leaf.subHeaders;
-    const next = first.column.getIsPinned() === 'end' ? leaf.subHeaders.at(-1) : first;
-    leaf = next ?? first;
-  }
-  return getPinnedProps(leaf.column, header.getSize(), paint);
+  const isEnd = getLeafHeader(header, 'start').column.getIsPinned() === 'end';
+  const { column } = getLeafHeader(header, isEnd ? 'end' : 'start');
+  return getPinnedProps(column, header.getSize(), paint);
 }
 
-export { getPinnedHeaderProps, getPinnedProps };
+export { getPinnedEdge, getPinnedHeaderEdge, getPinnedHeaderProps, getPinnedProps };
+export type { PinnedEdge };

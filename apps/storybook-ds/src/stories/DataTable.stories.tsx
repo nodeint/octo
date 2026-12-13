@@ -185,7 +185,7 @@ export const StickyHeaderAndFooter: Story = {
 };
 
 export const PinnedColumns: Story = {
-  parameters: { docs: { description: { story: 'Columns in the `columnPinning` state stay at the start or end while the others scroll.' } } },
+  parameters: { docs: { description: { story: 'Columns in the `columnPinning` state stay at the start or end, divided by a line, while the others scroll.' } } },
   render: () => (
     <Payments
       columns={COLUMNS_WITH_TOTAL}
@@ -210,6 +210,8 @@ export const PinnedColumns: Story = {
     await expect(action.getBoundingClientRect().left).toBeCloseTo(actionLeft, -1);
     await expect(select.getBoundingClientRect().left).toBeCloseTo(frame.getBoundingClientRect().left, -1);
     await expect(status.getBoundingClientRect().left).toBeCloseTo(select.getBoundingClientRect().right, -1);
+    await expect(status.querySelector('[data-separator]')).not.toBeNull();
+    await expect(select.querySelector('[data-separator]')).toBeNull();
   },
 };
 
