@@ -95,21 +95,15 @@ namespace GroupLabel {
 type ItemOwnProps = {
   /** `ghost` is a plain row; `destructive` marks one that removes something. Default `ghost`. */
   variant?: ItemVariant;
-  /** Marks the row for the page the user is on: it sets `aria-current="page"` and the selected paint. */
+  /** Marks the row for the page the user is on: it sets `aria-current="page"`, and `data-active` for the paint. */
   active?: boolean;
   /** The preset of height, inset, gap and radius of the row. Default `md`. */
   size?: ItemSize;
 };
 
-/** The paint of a row: the selected pair for the current page, else the pair of its variant. */
-function itemPaint(
-  variant: ItemVariant,
-  isActive: boolean,
-): { tone: 'base' | 'destructive', emphasis: 'ghost' | 'solid-subtle' } {
-  if (isActive) {
-    return { tone: 'base', emphasis: 'solid-subtle' };
-  }
-  return { tone: variant === 'destructive' ? 'destructive' : 'base', emphasis: 'ghost' };
+/** The tone of a row's `ghost` paint. */
+function itemTone(variant: ItemVariant): 'base' | 'destructive' {
+  return variant === 'destructive' ? 'destructive' : 'base';
 }
 
 /**
@@ -121,11 +115,13 @@ function itemPaint(
 function Item({ variant = 'ghost', active = false, size = 'md', className, ...props }: Item.Props): React.JSX.Element {
   return (
     <Action.Root
-      {...itemPaint(variant, active)}
+      tone={itemTone(variant)}
+      emphasis="ghost"
       size={size}
       width="full"
       justify="flex-start"
       aria-current={active ? 'page' : undefined}
+      data-active={active ? '' : undefined}
       className={className}
       data-list="item"
       {...props}
@@ -151,11 +147,13 @@ namespace Item {
 function ItemButton({ variant = 'ghost', active = false, size = 'md', render, className, ...props }: ItemButton.Props): React.JSX.Element {
   return (
     <Action.Root<'button'>
-      {...itemPaint(variant, active)}
+      tone={itemTone(variant)}
+      emphasis="ghost"
       size={size}
       width="full"
       justify="flex-start"
       aria-current={active ? 'page' : undefined}
+      data-active={active ? '' : undefined}
       render={render ?? <button type="button" />}
       className={className}
       data-list="item"

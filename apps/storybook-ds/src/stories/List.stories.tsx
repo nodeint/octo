@@ -1,30 +1,74 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { MenuItemVariant } from '@workspace/ds';
+import { Badge } from '@workspace/ds/badge';
 import { Button } from '@workspace/ds/button';
-import { Icon } from '@workspace/ds/icon';
 import { List } from '@workspace/ds/list';
+import { Separator } from '@workspace/ds/separator';
 import { expect, fn, userEvent, waitFor } from 'storybook/test';
 
-import { ArrowIcon, StarIcon } from '../support/icons';
-import { Captioned, Matrix } from '../support/matrix';
+import { Matrix } from '../support/matrix';
 import { browserPointer } from '../support/pointer';
 
 const SIZES = ['sm', 'md', 'lg'] as const;
 /** The button that fills the addon of each row size: one control step below the row. */
 const ADDON_BUTTON_SIZES = { sm: 'xs', md: 'sm', lg: 'md' } as const;
 const VARIANTS = ['ghost', 'destructive'] as const satisfies readonly MenuItemVariant[];
+/** The widths of one list inside a matrix cell. */
+const CELL_WIDTHS = { narrow: '7rem', wide: '9rem', described: '15rem' } as const;
+
+type IconName = List.Icon.Props['name'];
+
+type Entry = Readonly<{ icon: IconName, title: string, description: string }>;
+
+const PAGES: readonly Entry[] = [
+  { icon: 'home', title: 'Home', description: 'What changed since your last visit' },
+  { icon: 'inbox', title: 'Inbox', description: 'Mentions and replies' },
+  { icon: 'star', title: 'Starred', description: 'Pages you pinned to the top' },
+  { icon: 'settings', title: 'Settings', description: 'Members, billing and access' },
+];
+
+const PAIR_OF_PAGES = PAGES.filter((page) => page.icon === 'home' || page.icon === 'inbox');
+
+/** One row per page, with a leading icon; `lg` rows also show the description. */
+function PageRows(props: Omit<List.ItemButton.Props, 'children'>): React.JSX.Element {
+  return (
+    <>
+      {PAGES.map((page) => (
+        <List.ItemButton key={page.title} {...props}>
+          <List.Icon name={page.icon} />
+          <List.ItemContent>
+            <List.ItemTitle>{page.title}</List.ItemTitle>
+            {props.size === 'lg' && <List.ItemDescription>{page.description}</List.ItemDescription>}
+          </List.ItemContent>
+        </List.ItemButton>
+      ))}
+    </>
+  );
+}
+
+/** A row that is only an icon and a title. */
+function CommandRow({ icon, children, ...props }: List.ItemButton.Props & { icon: IconName }): React.JSX.Element {
+  return (
+    <List.ItemButton {...props}>
+      <List.Icon name={icon} />
+      <List.ItemContent><List.ItemTitle>{children}</List.ItemTitle></List.ItemContent>
+    </List.ItemButton>
+  );
+}
 
 const meta = {
   title: 'Components/List',
   component: List.ItemButton,
   tags: ['autodocs'],
-  args: { variant: 'ghost' },
+  args: { variant: 'ghost', size: 'md' },
   argTypes: {
     variant: {
       control: 'inline-radio',
       options: VARIANTS,
       description: '`ghost` is a plain row; `destructive` marks one that removes something.',
     },
+    size: { control: 'inline-radio', options: SIZES, description: 'The height, inset, gap and radius of a row.' },
+    active: { control: 'boolean', description: 'Marks the row for the page the user is on.' },
     disabled: {
       control: 'boolean',
       description: 'Disables the row. Use it rather than `aria-disabled`, which only paints.',
@@ -37,9 +81,10 @@ const meta = {
     docs: {
       description: {
         component:
-          'A pressable row: an optional leading icon, a title with an optional description, and an optional trailing icon. '
-          + 'Use it for a short list of commands or links outside a menu; inside a menu, put `List.ItemContent` in a '
-          + '`DropdownMenu.Item`. Use `Item` for a row that is a surface with media and actions.',
+          'A column of pressable rows, each with an optional leading icon, a title with an optional description, and '
+          + 'an optional trailing addon. Use it for a short list of commands or links outside a menu; inside a menu, '
+          + 'put `List.ItemContent` in a `DropdownMenu.Item`. Use `Item` for a row that is a surface with media and '
+          + 'actions.',
       },
     },
   },
@@ -50,97 +95,85 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Demo: Story = {
-  parameters: {
-    docs: { description: { story: 'A row with an icon on each side. Use the controls to change its paint or disable it.' } },
-  },
+  args: { size: 'lg' },
+  parameters: { docs: { description: { story: 'A list of pages. The controls apply to every row.' } } },
   render: (args) => (
-    <List.ItemButton size="lg" {...args}>
-      <StarIcon />
-      <List.ItemContent>
-        <List.ItemTitle>Starred</List.ItemTitle>
-        <List.ItemDescription>Pages you pinned to the top</List.ItemDescription>
-      </List.ItemContent>
-      <ArrowIcon />
-    </List.ItemButton>
+    <List.Root>
+      <PageRows {...args} />
+    </List.Root>
   ),
 };
 
 export const Variants: Story = {
-  parameters: { docs: { description: { story: 'Both paints: the plain row and the one that marks a removal.' } } },
+  parameters: {
+    storyWidth: 'lg',
+    docs: { description: { story: 'Both paints in a list: plain rows and rows that mark a removal.' } },
+  },
   render: () => (
-    <Matrix rows={VARIANTS} columns={['row']}>
-      {(variant) => (
-        <List.ItemButton variant={variant}>
-          <StarIcon />
-          <List.ItemContent><List.ItemTitle>{variant}</List.ItemTitle></List.ItemContent>
-        </List.ItemButton>
+    <Matrix rows={['list']} columns={VARIANTS}>
+      {(_row, variant) => (
+        <List.Root width="sm">
+          <CommandRow variant={variant} icon="file">Archive page</CommandRow>
+          <CommandRow variant={variant} icon="folder">Remove folder</CommandRow>
+          <CommandRow variant={variant} icon="trash">Empty trash</CommandRow>
+        </List.Root>
       )}
     </Matrix>
   ),
 };
 
-export const Slots: Story = {
+export const Sizes: Story = {
   parameters: {
-    docs: { description: { story: 'Each slot filled and empty: the text alone, with a description, and an icon on either side.' } },
+    storyWidth: 'lg',
+    docs: { description: { story: 'The same list in every row size; `lg` has room for a description.' } },
+  },
+  render: () => (
+    <Matrix rows={['list']} columns={SIZES}>
+      {(_row, size) => (
+        <div style={{ width: size === 'lg' ? CELL_WIDTHS.described : CELL_WIDTHS.narrow }}>
+          <List.Root>
+            <PageRows size={size} />
+          </List.Root>
+        </div>
+      )}
+    </Matrix>
+  ),
+};
+
+export const Active: Story = {
+  parameters: {
+    docs: { description: { story: 'The `active` row is the current page: it takes the selected paint and `aria-current`.' } },
   },
   render: () => (
     <List.Root>
-      <Captioned caption="title">
-        <List.ItemButton><List.ItemContent><List.ItemTitle>Rename</List.ItemTitle></List.ItemContent></List.ItemButton>
-      </Captioned>
-      <Captioned caption="title and description">
-        <List.ItemButton size="lg">
-          <List.ItemContent>
-            <List.ItemTitle>Rename</List.ItemTitle>
-            <List.ItemDescription>Change the name everyone sees</List.ItemDescription>
-          </List.ItemContent>
-        </List.ItemButton>
-      </Captioned>
-      <Captioned caption="leading icon">
-        <List.ItemButton>
-          <StarIcon />
-          <List.ItemContent><List.ItemTitle>Rename</List.ItemTitle></List.ItemContent>
-        </List.ItemButton>
-      </Captioned>
-      <Captioned caption="trailing icon">
-        <List.ItemButton>
-          <List.ItemContent><List.ItemTitle>Rename</List.ItemTitle></List.ItemContent>
-          <ArrowIcon />
-        </List.ItemButton>
-      </Captioned>
-      <Captioned caption="both icons with a description">
-        <List.ItemButton size="lg">
-          <StarIcon />
-          <List.ItemContent>
-            <List.ItemTitle>Rename</List.ItemTitle>
-            <List.ItemDescription>Change the name everyone sees</List.ItemDescription>
-          </List.ItemContent>
-          <ArrowIcon />
-        </List.ItemButton>
-      </Captioned>
+      <CommandRow icon="home">Home</CommandRow>
+      <CommandRow icon="inbox" active>Inbox</CommandRow>
+      <CommandRow icon="star">Starred</CommandRow>
     </List.Root>
   ),
 };
 
 export const Disabled: Story = {
   parameters: {
-    docs: { description: { story: 'A disabled row, by native `disabled` and by `aria-disabled`, which only paints the state.' } },
+    storyWidth: 'lg',
+    docs: {
+      description: {
+        story: 'A disabled row among enabled ones, by native `disabled` and by `aria-disabled`, which only paints the state.',
+      },
+    },
   },
   render: () => (
-    <List.Root>
-      <Captioned caption="disabled">
-        <List.ItemButton disabled>
-          <StarIcon />
-          <List.ItemContent><List.ItemTitle>Starred</List.ItemTitle></List.ItemContent>
-        </List.ItemButton>
-      </Captioned>
-      <Captioned caption="aria-disabled">
-        <List.ItemButton aria-disabled="true">
-          <StarIcon />
-          <List.ItemContent><List.ItemTitle>Starred</List.ItemTitle></List.ItemContent>
-        </List.ItemButton>
-      </Captioned>
-    </List.Root>
+    <Matrix rows={['list']} columns={['disabled', 'aria-disabled'] as const}>
+      {(_row, way) => (
+        <List.Root width="xs">
+          <CommandRow icon="copy">Duplicate</CommandRow>
+          <CommandRow icon="pencil" {...(way === 'disabled' ? { disabled: true } : { 'aria-disabled': true })}>
+            Rename
+          </CommandRow>
+          <CommandRow icon="download">Export</CommandRow>
+        </List.Root>
+      )}
+    </Matrix>
   ),
 };
 
@@ -150,102 +183,9 @@ export const Focus: Story = {
     await userEvent.tab();
   },
   render: () => (
-    <List.ItemButton>
-      <StarIcon />
-      <List.ItemContent><List.ItemTitle>Starred</List.ItemTitle></List.ItemContent>
-    </List.ItemButton>
-  ),
-};
-
-export const AsLink: Story = {
-  parameters: { docs: { description: { story: 'With `render`, the row is a link and keeps the same look.' } } },
-  render: () => (
-    <List.ItemButton render={<a href="#docs" />}>
-      <StarIcon />
-      <List.ItemContent><List.ItemTitle>Documentation</List.ItemTitle></List.ItemContent>
-      <ArrowIcon />
-    </List.ItemButton>
-  ),
-};
-
-export const LongContent: Story = {
-  parameters: {
-    docs: { description: { story: 'A long title truncates and a long description clamps to one line; icons keep their size.' } },
-  },
-  render: () => (
-    <List.ItemButton size="lg">
-      <StarIcon />
-      <List.ItemContent>
-        <List.ItemTitle>A title that is much longer than the row can show on a single line</List.ItemTitle>
-        <List.ItemDescription>
-          A description that runs on and on, well past the end of the row, so that it has to be clamped
-        </List.ItemDescription>
-      </List.ItemContent>
-      <ArrowIcon />
-    </List.ItemButton>
-  ),
-};
-
-export const ClickRunsHandler: Story = {
-  tags: ['!autodocs'],
-  parameters: { docs: { description: { story: 'An enabled row runs `onClick` once per click, and a disabled one is a disabled button.' } } },
-  args: { onClick: fn() },
-  play: async ({ canvas, args }) => {
-    await userEvent.click(canvas.getByRole('button', { name: 'Open' }));
-    await expect(args.onClick).toHaveBeenCalledTimes(1);
-    await expect(canvas.getByRole('button', { name: 'Locked' })).toBeDisabled();
-  },
-  render: (args) => (
     <List.Root>
-      <List.ItemButton {...args}>
-        <List.ItemContent><List.ItemTitle>Open</List.ItemTitle></List.ItemContent>
-      </List.ItemButton>
-      <List.ItemButton disabled onClick={args.onClick}>
-        <List.ItemContent><List.ItemTitle>Locked</List.ItemTitle></List.ItemContent>
-      </List.ItemButton>
+      <PageRows />
     </List.Root>
-  ),
-};
-
-export const HoverPaintsRow: Story = {
-  tags: ['!autodocs'],
-  parameters: { docs: { description: { story: 'Hovering a row fills it. The check runs only under Vitest, which has a real pointer.' } } },
-  play: async ({ canvas }) => {
-    const pointer = await browserPointer();
-    if (pointer === undefined) return;
-    const row = canvas.getByRole('button', { name: 'Starred' });
-    const rest = getComputedStyle(row).backgroundColor;
-    await pointer.hover(row);
-    await waitFor(() => expect(getComputedStyle(row).backgroundColor).not.toBe(rest));
-  },
-  render: () => (
-    <List.ItemButton>
-      <StarIcon />
-      <List.ItemContent><List.ItemTitle>Starred</List.ItemTitle></List.ItemContent>
-    </List.ItemButton>
-  ),
-};
-
-export const WithTrigger: Story = {
-  parameters: {
-    docs: {
-      description: {
-        story: 'A `List.Item` with a `List.ItemTrigger` in its title: the trigger covers the row, and the trailing '
-          + 'button acts on its own.',
-      },
-    },
-  },
-  render: () => (
-    <List.Item size="lg">
-      <List.ItemAddon><StarIcon /></List.ItemAddon>
-      <List.ItemContent>
-        <List.ItemTitle><List.ItemTrigger>Starred</List.ItemTrigger></List.ItemTitle>
-        <List.ItemDescription>Pages you pinned to the top</List.ItemDescription>
-      </List.ItemContent>
-      <List.ItemAddon>
-        <Button shape="icon" variant="ghost" aria-label="More"><ArrowIcon /></Button>
-      </List.ItemAddon>
-    </List.Item>
   ),
 };
 
@@ -261,22 +201,187 @@ export const Addons: Story = {
   render: () => (
     <Matrix rows={SIZES} columns={['Start', 'End', 'Both'] as const}>
       {(size, position) => (
-        <div style={{ width: '9rem' }}>
-          <List.Item size={size} active>
-            {position !== 'End' && <Icon name="file-text" />}
-            <List.ItemContent>
-              <List.ItemTitle><List.ItemTrigger>Notes</List.ItemTrigger></List.ItemTitle>
-            </List.ItemContent>
-            {position !== 'Start' && (
-              <List.ItemAddon align="end">
-                <Button shape="icon" size={ADDON_BUTTON_SIZES[size]} variant="outline" aria-label="More options">
-                  <Icon name="more-horizontal" />
-                </Button>
-              </List.ItemAddon>
-            )}
-          </List.Item>
+        <div style={{ width: CELL_WIDTHS.wide }}>
+          <List.Root>
+            {PAIR_OF_PAGES.map((page, index) => (
+              <List.Item key={page.title} size={size} active={index === 0}>
+                {position !== 'End' && <List.Icon name={page.icon} />}
+                <List.ItemContent>
+                  <List.ItemTitle><List.ItemTrigger>{page.title}</List.ItemTrigger></List.ItemTitle>
+                </List.ItemContent>
+                {position !== 'Start' && (
+                  <List.ItemAddon align="end">
+                    <Button shape="icon" size={ADDON_BUTTON_SIZES[size]} variant="outline" aria-label={`More options for ${page.title}`}>
+                      <List.Icon name="more-horizontal" />
+                    </Button>
+                  </List.ItemAddon>
+                )}
+              </List.Item>
+            ))}
+          </List.Root>
         </div>
       )}
     </Matrix>
+  ),
+};
+
+export const WithTrigger: Story = {
+  parameters: {
+    storyWidth: 'md',
+    docs: {
+      description: {
+        story: 'In a list of `List.Item` rows, each `List.ItemTrigger` covers its row and the trailing button acts on its own.',
+      },
+    },
+  },
+  render: () => (
+    <List.Root>
+      {PAGES.map((page) => (
+        <List.Item key={page.title} size="lg">
+          <List.Icon name={page.icon} />
+          <List.ItemContent>
+            <List.ItemTitle><List.ItemTrigger>{page.title}</List.ItemTrigger></List.ItemTitle>
+            <List.ItemDescription>{page.description}</List.ItemDescription>
+          </List.ItemContent>
+          <List.ItemAddon>
+            <Button shape="icon" variant="ghost" aria-label={`More options for ${page.title}`}>
+              <List.Icon name="more-horizontal" />
+            </Button>
+          </List.ItemAddon>
+        </List.Item>
+      ))}
+    </List.Root>
+  ),
+};
+
+export const Groups: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story: 'A `List.Group` is named by its `List.GroupLabel`; its header can hold a button in `List.GroupHeaderActions`.',
+      },
+    },
+  },
+  render: () => (
+    <List.Root gap="sm">
+      <List.Group aria-labelledby="list-favorites">
+        <List.GroupHeader>
+          <List.GroupLabel id="list-favorites">Favorites</List.GroupLabel>
+        </List.GroupHeader>
+        <CommandRow icon="star">Roadmap</CommandRow>
+        <CommandRow icon="star">Release notes</CommandRow>
+      </List.Group>
+      <List.Group aria-labelledby="list-projects">
+        <List.GroupHeader>
+          <List.GroupLabel id="list-projects">Projects</List.GroupLabel>
+          <List.GroupHeaderActions>
+            <Button shape="icon" size="sm" variant="ghost" aria-label="New project">
+              <List.Icon name="plus" />
+            </Button>
+          </List.GroupHeaderActions>
+        </List.GroupHeader>
+        <List.ItemButton>
+          <List.Icon name="folder" />
+          <List.ItemContent><List.ItemTitle>Design system</List.ItemTitle></List.ItemContent>
+          <List.ItemAddon><Badge>12</Badge></List.ItemAddon>
+        </List.ItemButton>
+        <CommandRow icon="folder">Website</CommandRow>
+      </List.Group>
+    </List.Root>
+  ),
+};
+
+export const PopupContent: Story = {
+  parameters: {
+    docs: {
+      description: { story: '`List.PopupContent` is the elevated surface of a menu, select or combobox popup around the rows.' },
+    },
+  },
+  render: () => (
+    <List.PopupContent>
+      <List.Group aria-labelledby="list-page-actions">
+        <List.GroupHeader>
+          <List.GroupLabel id="list-page-actions">Page</List.GroupLabel>
+        </List.GroupHeader>
+        <CommandRow icon="pencil">Rename</CommandRow>
+        <CommandRow icon="copy">Duplicate</CommandRow>
+      </List.Group>
+      <Separator />
+      <CommandRow icon="trash" variant="destructive">Delete</CommandRow>
+    </List.PopupContent>
+  ),
+};
+
+export const AsLink: Story = {
+  parameters: { docs: { description: { story: 'With `render`, each row is a link and keeps the same look.' } } },
+  render: () => (
+    <List.Root render={<nav aria-label="Resources" />}>
+      <CommandRow icon="book" render={<a href="#docs" />}>Documentation</CommandRow>
+      <CommandRow icon="history" render={<a href="#changelog" />}>Changelog</CommandRow>
+      <CommandRow icon="circle-help" render={<a href="#support" />}>Support</CommandRow>
+    </List.Root>
+  ),
+};
+
+export const LongContent: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story: 'Among short rows, a long title truncates and a long description clamps to one line; addons keep their size.',
+      },
+    },
+  },
+  render: () => (
+    <List.Root>
+      <CommandRow size="lg" icon="file-text">Notes</CommandRow>
+      <List.ItemButton size="lg">
+        <List.Icon name="file-text" />
+        <List.ItemContent>
+          <List.ItemTitle>A title that is much longer than the row can show on a single line</List.ItemTitle>
+          <List.ItemDescription>
+            A description that runs on and on, well past the end of the row, so that it has to be clamped
+          </List.ItemDescription>
+        </List.ItemContent>
+        <List.ItemAddon><List.Icon name="chevron-right" /></List.ItemAddon>
+      </List.ItemButton>
+      <CommandRow size="lg" icon="file-text">Drafts</CommandRow>
+    </List.Root>
+  ),
+};
+
+export const ClickRunsHandler: Story = {
+  tags: ['!autodocs'],
+  parameters: { docs: { description: { story: 'An enabled row runs `onClick` once per click, and a disabled one is a disabled button.' } } },
+  args: { onClick: fn() },
+  play: async ({ canvas, args }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Open' }));
+    await expect(args.onClick).toHaveBeenCalledTimes(1);
+    await expect(canvas.getByRole('button', { name: 'Locked' })).toBeDisabled();
+  },
+  render: (args) => (
+    <List.Root>
+      <CommandRow {...args} icon="folder">Open</CommandRow>
+      <CommandRow icon="key-round" disabled onClick={args.onClick}>Locked</CommandRow>
+    </List.Root>
+  ),
+};
+
+export const HoverPaintsRow: Story = {
+  tags: ['!autodocs'],
+  parameters: {
+    docs: { description: { story: 'Hovering a row fills that row only. The check runs only under Vitest, which has a real pointer.' } },
+  },
+  play: async ({ canvas }) => {
+    const pointer = await browserPointer();
+    if (pointer === undefined) return;
+    const row = canvas.getByRole('button', { name: 'Starred' });
+    const rest = getComputedStyle(row).backgroundColor;
+    await pointer.hover(row);
+    await waitFor(() => expect(getComputedStyle(row).backgroundColor).not.toBe(rest));
+  },
+  render: () => (
+    <List.Root>
+      <PageRows />
+    </List.Root>
   ),
 };

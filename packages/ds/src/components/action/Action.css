@@ -147,7 +147,8 @@
 
       &[aria-expanded='true'],
       &[aria-pressed='true'],
-      &[data-pressed] {
+      &[data-pressed],
+      &[data-active] {
         background-color: var(--group-action-bg-active, var(--variant-bg-active));
         border-color: var(--group-action-border-active, var(--action-border-color-hover, transparent));
         color: var(--group-action-fg-active, var(--variant-fg-active));
@@ -214,7 +215,8 @@
       &[aria-disabled='true'],
       &[aria-expanded='true'],
       &[aria-pressed='true'],
-      &[data-pressed] {
+      &[data-pressed],
+      &[data-active] {
         background-color: transparent;
         border-width: 0;
       }

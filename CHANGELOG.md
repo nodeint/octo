@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `Action` paints `data-active` like a pressed state, and an `active` `List` row uses it, so the current row stands
+  out more than a hovered one.
 - Add the `flush` prop to `Action`, `Button` and `DropdownMenu.Trigger`: pull an action out by its own inline
   padding, so its label lines up with the content around it.
 - Add the `Resizer` component: a drag and keyboard handle that `Sidebar.Rail` now uses. The handle sits inside
