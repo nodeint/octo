@@ -2,7 +2,7 @@
   [data-separator='root'] {
     --separator-thickness: var(--surface-border-width);
     --separator-style: solid;
-    --separator-color: var(--base-border);
+    --separator-color: var(--base-border-subtle);
 
     flex-shrink: 0;
     margin: 0;
