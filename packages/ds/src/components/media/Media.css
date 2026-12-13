@@ -47,12 +47,6 @@
       --media-radius: var(--surface-radius-md);
       --media-icon-size: var(--icon-lg);
     }
-
-    &[data-media-size='xl'] {
-      --media-size: var(--control-height-xl);
-      --media-radius: var(--surface-radius-md);
-      --media-icon-size: var(--icon-lg);
-    }
   }
 
   /*

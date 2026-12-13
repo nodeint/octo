@@ -7,7 +7,7 @@ import { StarIcon } from '../support/icons';
 import { Captioned, Matrix } from '../support/matrix';
 import { SEMANTIC_TONES, SWATCH_TONES } from '../support/tones';
 
-const SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
+const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
 const RATIOS = ['1:1', '4:3', '3:4', '16:9', '9:16'] as const;
 const VARIANTS = [
   'primary',
@@ -130,12 +130,12 @@ export const Ratios: Story = {
     <Matrix rows={['icon', 'image'] as const} columns={RATIOS}>
       {(row, ratio) => row === 'icon'
         ? (
-          <Media size="xl" ratio={ratio}>
+          <Media size="lg" ratio={ratio}>
             <StarIcon />
           </Media>
         )
         : (
-          <Media size="xl" kind="image" ratio={ratio}>
+          <Media size="lg" kind="image" ratio={ratio}>
             <img src={picture('#6366f1')} alt="" />
           </Media>
         )}

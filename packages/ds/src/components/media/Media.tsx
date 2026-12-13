@@ -1,7 +1,7 @@
 import { resolveSurfacePaint, type SurfacePaint, type SurfaceVariant } from '../../lib/paint';
 import { Box } from '../box';
 
-type MediaSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'fill';
+type MediaSize = 'xs' | 'sm' | 'md' | 'lg' | 'fill';
 type MediaVariant = SurfaceVariant
 /** What the media holds: `image` fills the step and clips its img; `default` hugs its content. */
 type MediaRatio = '1:1' | '4:3' | '3:4' | '16:9' | '9:16'
@@ -13,8 +13,8 @@ type MediaOpacity = 'dim'
 
 type MediaProps = React.ComponentProps<'div'> & SurfacePaint & {
   /**
-   * xs to lg = a mark beside text. Without a size the media takes the step its parent hands down.
-   * xl = a hero mark that fills its box. fill = as wide as its container and square.
+   * `xs` through `lg` size a mark beside text. Defaults to `md`.
+   * `fill` spans the container width and uses the selected aspect ratio.
    */
   size?: MediaSize
   kind?: MediaKind

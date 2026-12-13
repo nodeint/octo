@@ -7,8 +7,7 @@ import { Captioned, Matrix } from '../support/matrix';
 const VARIANTS = ['default', 'secondary', 'outline', 'ghost', 'muted', 'destructive'] as const;
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
 const PADDINGS = ['xs', 'sm', 'md', 'lg'] as const;
-const GAPS = ['0', 'xs', 'sm', 'md', 'lg', 'xl'] as const;
-const HEIGHTS = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
+const GAPS = ['0', ...SIZES] as const;
 const RADII = ['0', 'xs', 'sm', 'md', 'lg'] as const;
 const HIDDEN = [
   'tone', 'emphasis', 'px', 'py', 'pt', 'pb', 'ps', 'pe', 'bleed', 'borderWidth', 'borderType', 'radiusTop',
@@ -26,7 +25,7 @@ const meta = {
     size: { control: 'inline-radio', options: SIZES, description: 'A preset of height, inset, gap, radius and text step. A box prop wins over its part.' },
     p: { control: 'select', options: PADDINGS, description: 'Padding on every side, a step of `--action-inset-*`.' },
     gap: { control: 'select', options: GAPS, description: 'Space between children, a step of `--control-gap-*`.' },
-    height: { control: 'select', options: HEIGHTS, description: 'Height, a step of `--control-height-*`, or `full`.' },
+    height: { control: 'select', options: SIZES, description: 'Height, a step of `--control-height-*`, or `full`.' },
     radius: { control: 'select', options: RADII, description: 'Corner radius, a step of `--action-radius-*`.' },
     bordered: { control: 'boolean', description: 'Draws the border in the paint\'s border color.' },
     ...Object.fromEntries(HIDDEN.map((name) => [name, { table: { disable: true } }])),
@@ -147,7 +146,7 @@ export const Heights: Story = {
   parameters: { docs: { description: { story: 'Every height step, read from `--control-height-*`.' } } },
   render: () => (
     <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'flex-end' }}>
-      {HEIGHTS.map((height) => (
+      {SIZES.map((height) => (
         <Captioned key={height} caption={height}>
           <Action.Root variant="secondary" px="md" radius="md" height={height}>Action</Action.Root>
         </Captioned>

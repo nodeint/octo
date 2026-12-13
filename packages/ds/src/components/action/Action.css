@@ -494,10 +494,6 @@
     &[data-box-height='lg'] {
       --action-height: var(--control-height-lg);
     }
-
-    &[data-box-height='xl'] {
-      --action-height: var(--control-height-xl);
-    }
   }
 
   /*
@@ -524,11 +520,6 @@
     &[data-box-height='lg'] {
       --action-addon-height: var(--control-height-md);
       --action-addon-icon: var(--icon-md);
-    }
-
-    &[data-box-height='xl'] {
-      --action-addon-height: var(--control-height-lg);
-      --action-addon-icon: var(--icon-lg);
     }
   }
 

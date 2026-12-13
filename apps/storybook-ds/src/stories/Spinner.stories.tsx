@@ -10,7 +10,7 @@ import { Captioned } from '../support/matrix';
 
 const SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const satisfies readonly Spinner.Size[];
 
-const MEDIA_SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const satisfies readonly Media.Size[];
+const MEDIA_SIZES = ['xs', 'sm', 'md', 'lg'] as const satisfies readonly Media.Size[];
 
 const VARIANTS = ['ring', 'spokes', 'dots', 'pulse'] as const satisfies readonly Spinner.Variant[];
 

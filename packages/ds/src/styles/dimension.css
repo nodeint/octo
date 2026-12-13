@@ -36,7 +36,7 @@
   --surface-h-4xl: 60rem;
 
   /*
-   * Control size: one step (xs … xl) owns height, inline padding, and gap.
+   * Control size: one step (xs … lg) owns height, inline padding, and gap.
    * --control-target-min is the touch target: 44px for a coarse pointer, 16px for a fine one.
    */
   --control-target-min: 1rem;
@@ -45,7 +45,6 @@
   --control-height-sm: 1.75rem;
   --control-height-md: 2.25rem;
   --control-height-lg: 3rem;
-  --control-height-xl: 4rem;
 
   --action-inset-xxs: var(--space-xxs);
   --action-inset-xs: var(--space-sm);
@@ -62,7 +61,6 @@
   --control-gap-sm: 0.25rem;
   --control-gap-md: 0.5rem;
   --control-gap-lg: 0.5rem;
-  --control-gap-xl: 0.5rem;
 
   @media (pointer: coarse) {
     --control-target-min: 2.75rem;

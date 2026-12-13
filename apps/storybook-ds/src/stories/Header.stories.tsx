@@ -244,7 +244,7 @@ export const NarrowWrapping: Story = {
   },
   render: (args) => (
     <Header.Root {...args}>
-      <Header.Media size="xl">A</Header.Media>
+      <Header.Media size="lg">A</Header.Media>
       <Header.Content>
         <Header.Title>Title</Header.Title>
         <Header.Description>Description stays visible</Header.Description>

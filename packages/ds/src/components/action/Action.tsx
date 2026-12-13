@@ -18,13 +18,13 @@ type ActionSize = 'xs' | 'sm' | 'md' | 'lg';
 type ActionPadding = 'xxs' | 'xs' | 'sm' | 'md' | 'lg';
 
 /** A step of the control gap scale (`--control-gap-*`); `0` removes the gap. */
-type ActionGap = 0 | '0' | 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+type ActionGap = ActionSize | 0 | '0';
 
 /**
  * A step of the control height scale (`--control-height-*`), `full` for 100%,
  * or `auto` for the height of the content.
  */
-type ActionHeight = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | 'auto';
+type ActionHeight = ActionSize | 'full' | 'auto';
 
 /** The row shapes the action recipe lays out: a row with its inset, an icon-only square, or the label alone. */
 type ActionShape = 'default' | 'icon' | 'text';
