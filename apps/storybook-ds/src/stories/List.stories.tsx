@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { MenuItemVariant } from '@workspace/ds';
 import { Button } from '@workspace/ds/button';
+import { Icon } from '@workspace/ds/icon';
 import { List } from '@workspace/ds/list';
 import { expect, fn, userEvent, waitFor } from 'storybook/test';
 
@@ -8,6 +9,9 @@ import { ArrowIcon, StarIcon } from '../support/icons';
 import { Captioned, Matrix } from '../support/matrix';
 import { browserPointer } from '../support/pointer';
 
+const SIZES = ['sm', 'md', 'lg'] as const;
+/** The button that fills the addon of each row size: one control step below the row. */
+const ADDON_BUTTON_SIZES = { sm: 'xs', md: 'sm', lg: 'md' } as const;
 const VARIANTS = ['ghost', 'destructive'] as const satisfies readonly MenuItemVariant[];
 
 const meta = {
@@ -50,7 +54,7 @@ export const Demo: Story = {
     docs: { description: { story: 'A row with an icon on each side. Use the controls to change its paint or disable it.' } },
   },
   render: (args) => (
-    <List.ItemButton {...args}>
+    <List.ItemButton size="lg" {...args}>
       <StarIcon />
       <List.ItemContent>
         <List.ItemTitle>Starred</List.ItemTitle>
@@ -85,7 +89,7 @@ export const Slots: Story = {
         <List.ItemButton><List.ItemContent><List.ItemTitle>Rename</List.ItemTitle></List.ItemContent></List.ItemButton>
       </Captioned>
       <Captioned caption="title and description">
-        <List.ItemButton>
+        <List.ItemButton size="lg">
           <List.ItemContent>
             <List.ItemTitle>Rename</List.ItemTitle>
             <List.ItemDescription>Change the name everyone sees</List.ItemDescription>
@@ -105,7 +109,7 @@ export const Slots: Story = {
         </List.ItemButton>
       </Captioned>
       <Captioned caption="both icons with a description">
-        <List.ItemButton>
+        <List.ItemButton size="lg">
           <StarIcon />
           <List.ItemContent>
             <List.ItemTitle>Rename</List.ItemTitle>
@@ -169,7 +173,7 @@ export const LongContent: Story = {
     docs: { description: { story: 'A long title truncates and a long description clamps to one line; icons keep their size.' } },
   },
   render: () => (
-    <List.ItemButton>
+    <List.ItemButton size="lg">
       <StarIcon />
       <List.ItemContent>
         <List.ItemTitle>A title that is much longer than the row can show on a single line</List.ItemTitle>
@@ -232,7 +236,7 @@ export const WithTrigger: Story = {
     },
   },
   render: () => (
-    <List.Item>
+    <List.Item size="lg">
       <List.ItemAddon><StarIcon /></List.ItemAddon>
       <List.ItemContent>
         <List.ItemTitle><List.ItemTrigger>Starred</List.ItemTrigger></List.ItemTitle>
@@ -247,13 +251,32 @@ export const WithTrigger: Story = {
 
 export const Addons: Story = {
   parameters: {
-    docs: { description: { story: 'A `List.ItemAddon` leads the row at `start` and trails it at `end`.' } },
+    storyWidth: 'lg',
+    docs: {
+      description: {
+        story: 'A `List.ItemAddon` is one control step smaller than the row. `align` picks the side, and the row pads that side by (row height - addon height) / 2, so a button in it is as far from the edge as from the top and the bottom.',
+      },
+    },
   },
   render: () => (
-    <List.ItemButton>
-      <List.ItemAddon><StarIcon /></List.ItemAddon>
-      <List.ItemContent><List.ItemTitle>Starred</List.ItemTitle></List.ItemContent>
-      <List.ItemAddon><ArrowIcon /></List.ItemAddon>
-    </List.ItemButton>
+    <Matrix rows={SIZES} columns={['Start', 'End', 'Both'] as const}>
+      {(size, position) => (
+        <div style={{ width: '9rem' }}>
+          <List.Item size={size} active>
+            {position !== 'End' && <Icon name="file-text" />}
+            <List.ItemContent>
+              <List.ItemTitle><List.ItemTrigger>Notes</List.ItemTrigger></List.ItemTitle>
+            </List.ItemContent>
+            {position !== 'Start' && (
+              <List.ItemAddon align="end">
+                <Button shape="icon" size={ADDON_BUTTON_SIZES[size]} variant="outline" aria-label="More options">
+                  <Icon name="more-horizontal" />
+                </Button>
+              </List.ItemAddon>
+            )}
+          </List.Item>
+        </div>
+      )}
+    </Matrix>
   ),
 };

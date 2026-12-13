@@ -16,6 +16,105 @@
   }
 
   /*
+   * The addon slot (`List.ItemAddon`, `List.GroupHeaderActions`) is row-high: only its height is set, the width follows
+   * the content.
+   */
+  :is([data-list='item-addon'], [data-list='group-header-actions']) {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    height: var(--list-addon-height);
+    min-width: var(--list-addon-height);
+
+    /* `align` places the addon at that end of the row, wherever it is among the children (the DOM order is unchanged). */
+    &[data-align='start'] {
+      order: -1;
+    }
+
+    &[data-align='end'] {
+      order: 1;
+    }
+  }
+
+  :is([data-action='root'], [data-action='box']):is([data-action-size], [data-box-height]:not([data-box-height='full'])) :is([data-list='item-addon'], [data-list='group-header-actions']) svg {
+    --icon-size: var(--list-addon-icon);
+    width: var(--icon-size);
+    height: var(--icon-size);
+  }
+
+  /*
+   * An addon on a side: the row pads that side by --list-addon-padding, half of the height the addon leaves free,
+   * (row height - addon height) / 2 less the border, so the addon is equally far from the top, the bottom and the
+   * edge: the border is part of the height, and the padding sits inside it. A padding prop on that side (`p`, `px`,
+   * `ps`, `pe`) wins, as over the size preset. The side is data-align when the addon has one; else its order: the first
+   * child leads, one after a non-addon child trails. The icon-only and text shapes have no inset.
+   */
+  :is([data-action='root'], [data-action='box'])[data-action-size]:not([data-shape='icon'], [data-shape='text']) {
+    &:not([data-box-p], [data-box-px], [data-box-ps]):has(> :is([data-list='item-addon'], [data-list='group-header-actions'])[data-align='start']),
+    &:not([data-box-p], [data-box-px], [data-box-ps]):has(> :is([data-list='item-addon'], [data-list='group-header-actions']):not([data-align]):first-child) {
+      --action-inset-start: calc(var(--list-addon-padding) + var(--action-border-width));
+      padding-inline-start: var(--list-addon-padding);
+    }
+
+    &:not([data-box-p], [data-box-px], [data-box-pe]):has(> :is([data-list='item-addon'], [data-list='group-header-actions'])[data-align='end']),
+    &:not([data-box-p], [data-box-px], [data-box-pe]):has(> :not([data-list='item-addon'], [data-list='group-header-actions']) ~ :is([data-list='item-addon'], [data-list='group-header-actions']):not([data-align])) {
+      --action-inset-end: calc(var(--list-addon-padding) + var(--action-border-width));
+      padding-inline-end: var(--list-addon-padding);
+    }
+  }
+
+  /*
+   * The addon steps of each action size: its height is the control step one below the size, its glyph
+   * follows, and --list-addon-padding is the padding of the side it sits on, (height - addon height) / 2 less the border.
+   */
+  [data-action-size] {
+    &[data-action-size='sm'] {
+      --list-addon-height: var(--control-height-xs);
+      --list-addon-icon: var(--icon-xs);
+      --list-addon-padding: calc((var(--control-height-sm) - var(--control-height-xs)) / 2 - var(--action-border-width));
+    }
+
+    &[data-action-size='md'] {
+      --list-addon-height: var(--control-height-sm);
+      --list-addon-icon: var(--icon-sm);
+      --list-addon-padding: calc((var(--control-height-md) - var(--control-height-sm)) / 2 - var(--action-border-width));
+    }
+
+    &[data-action-size='lg'] {
+      --list-addon-height: var(--control-height-md);
+      --list-addon-icon: var(--icon-md);
+      --list-addon-padding: calc((var(--control-height-lg) - var(--control-height-md)) / 2 - var(--action-border-width));
+    }
+  }
+
+  /*
+   * A `height` step sets the addon too: one control step below it (xs keeps xs). It comes after the
+   * sizes, so with both props the addon follows the height. It does not change the padding. `full` has no step.
+   */
+  :is([data-action='root'], [data-action='box'])[data-box-height] {
+    &[data-box-height='xs'] {
+      --list-addon-height: var(--control-height-xs);
+      --list-addon-icon: var(--icon-xs);
+    }
+
+    &[data-box-height='sm'] {
+      --list-addon-height: var(--control-height-xs);
+      --list-addon-icon: var(--icon-xs);
+    }
+
+    &[data-box-height='md'] {
+      --list-addon-height: var(--control-height-sm);
+      --list-addon-icon: var(--icon-sm);
+    }
+
+    &[data-box-height='lg'] {
+      --list-addon-height: var(--control-height-md);
+      --list-addon-icon: var(--icon-md);
+    }
+  }
+
+  /*
    * An addon sits above the trigger's cover so a button in it stays pressable. The addon itself lets the pointer through,
    * so one with only an icon or a badge does not block the row; only what a person can press in it takes the pointer.
    */

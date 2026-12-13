@@ -4,14 +4,13 @@ import { ContextMenu as ContextMenuPrimitive } from '@base-ui/react/context-menu
 import * as React from 'react';
 
 import type { MenuItemVariant } from '../../lib/menu-item';
-import type { Action } from '../action';
 import { List } from '../list';
 import { Separator as SeparatorBase } from '../separator';
 
 type ItemOwnProps = {
   /** `destructive` marks an action that removes something. Default `ghost`. */
   variant?: MenuItemVariant
-  size?: Action.Size
+  size?: List.ItemSize
 }
 
 function Root(props: Root.Props): React.JSX.Element {

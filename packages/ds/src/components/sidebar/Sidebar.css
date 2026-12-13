@@ -118,13 +118,13 @@
       /*
        * The rail is one control of `collapsedSize` wide and a row is one control of its own size, so the row shrinks to a
        * square and moves to the middle of the rail; its start inset then centers the icon in that square. A row that
-       * leads with an addon, such as an avatar, keeps the inset the Action gives that addon: it already centers it.
+       * leads with an addon, such as an avatar, keeps the inset the List gives that addon: it already centers it.
        */
       & [data-sidebar='button'] {
         width: var(--action-height);
         margin-inline-start: calc((var(--sidebar-control) - var(--action-height)) / 2);
 
-        &:not(:has(> [data-action='addon']:first-child)) {
+        &:not(:has(> [data-list='item-addon']:first-child)) {
           padding-inline-start: calc((var(--action-height) - var(--action-icon)) / 2 - var(--action-border-width));
         }
       }

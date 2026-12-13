@@ -219,47 +219,8 @@ namespace Root {
   export type Props<Element extends React.ElementType = 'div'> = ActionProps<Element>;
 }
 
-/** The side of the action an addon sits on. */
-type ActionAddonAlign = 'start' | 'end';
-
-type ActionAddonProps = useRender.ComponentProps<'div'> & {
-  /**
-   * The end of the action the addon is placed at, whatever its place among the children, and the side the action pads.
-   * Without it the order decides: the first child leads, one after the content trails.
-   */
-  align?: ActionAddonAlign;
-};
-
-/**
- * A leading or trailing slot of an `Action` (an icon, a badge, an avatar). Its height is the control step one below
- * the action's size (`--action-addon-height`), and its width follows its content. The side it sits on follows its
- * order among the children (`align` overrides it), and the action pads that side by
- * `(action height - addon height) / 2`, so the addon is as far from the edge as from the top and the bottom.
- * A padding prop of the action wins over that inset.
- */
-function Addon({ align, className, render, ...props }: Addon.Props): React.JSX.Element {
-  return useRender({
-    defaultTagName: 'div',
-    props: mergeProps<'div'>(
-      {
-        className,
-        'data-action': 'addon',
-        'data-align': align,
-      } as React.ComponentProps<'div'>,
-      props
-    ),
-    render,
-  });
-}
-
-// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Action.Addon.Props`
-namespace Addon {
-  export type Props = ActionAddonProps;
-}
-
-export { Addon, Box, Root };
+export { Box, Root };
 export type {
-  ActionAddonAlign as AddonAlign,
   ActionFlush as Flush,
   ActionGap as Gap,
   ActionHeight as Height,

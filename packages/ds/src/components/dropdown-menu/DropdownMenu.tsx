@@ -13,7 +13,7 @@ import { Separator as SeparatorBase } from '../separator';
 type ItemOwnProps = {
   /** `destructive` marks an action that removes something. Default `ghost`. */
   variant?: MenuItemVariant
-  size?: Action.Size
+  size?: List.ItemSize
 }
 
 function Root(props: Root.Props): React.JSX.Element {

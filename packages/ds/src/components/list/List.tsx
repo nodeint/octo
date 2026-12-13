@@ -1,3 +1,6 @@
+import { mergeProps } from '@base-ui/react/merge-props';
+import { useRender } from '@base-ui/react/use-render';
+
 import type { MenuItemVariant } from '../../lib/menu-item';
 import { Action } from '../action';
 import { Icon as IconBase } from '../icon';
@@ -5,6 +8,9 @@ import { Stack } from '../stack';
 import { Text } from '../text';
 
 type ItemVariant = MenuItemVariant;
+
+/** The sizes of a row: the sizes of an action without `xs`. */
+type ItemSize = Exclude<Action.Size, 'xs'>;
 
 /** A column of `List.Item` or `List.ItemButton` rows. It sets no `role`, so a button in it stays a plain button. */
 function Root(props: Root.Props): React.JSX.Element {
@@ -66,14 +72,14 @@ namespace GroupHeader {
   export type Props = Action.Box.Props;
 }
 
-/** A trailing slot of a `List.GroupHeader` for a button or an icon: an `Action.Addon`, so the header pads its side. */
-function GroupHeaderActions(props: GroupHeaderActions.Props): React.JSX.Element {
-  return <Action.Addon data-list="group-header-actions" {...props} />;
+/** A trailing slot of a `List.GroupHeader` for a button or an icon: a `div` addon, so the header pads its side. */
+function GroupHeaderActions({ render, ...props }: GroupHeaderActions.Props): React.JSX.Element {
+  return <ItemAddon render={render ?? <div />} data-list="group-header-actions" {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `List.GroupHeaderActions.Props`
 namespace GroupHeaderActions {
-  export type Props = Action.Addon.Props;
+  export type Props = ItemAddon.Props;
 }
 
 /** The title of a `List.Group`. Give it an `id` and point the group's `aria-labelledby` at it. */
@@ -92,7 +98,7 @@ type ItemOwnProps = {
   /** Marks the row for the page the user is on: it sets `aria-current="page"` and the selected paint. */
   active?: boolean;
   /** The preset of height, inset, gap and radius of the row. Default `md`. */
-  size?: Action.Size;
+  size?: ItemSize;
 };
 
 /** The paint of a row: the selected pair for the current page, else the pair of its variant. */
@@ -163,26 +169,37 @@ namespace ItemButton {
   export type Props = Omit<Action.Root.Props<'button'>, 'variant' | 'tone' | 'emphasis' | 'size' | 'shape'> & ItemOwnProps;
 }
 
+/** The side of the row an addon sits on. */
+type ItemAddonAlign = 'start' | 'end';
+
 /**
- * A leading or trailing element of a row, such as an icon, a badge or a button: an `Action.Addon`, one control step
- * smaller than the row. Its side follows its order: before `List.ItemContent` it leads, after it it trails, and
- * the row pads that side. It never shrinks.
+ * A leading or trailing element of a row, such as an icon, a badge or a button, one control step smaller than the row
+ * (`--list-addon-height` in List.css); its width follows its content. Its side follows its order: before
+ * `List.ItemContent` it leads, after it it trails (`align` overrides it), and the row pads that side by
+ * `(row height - addon height) / 2`. A padding prop of the row wins over that inset. It never shrinks.
  * It sits at the stacking step of a `List.ItemTrigger`'s cover, so an addon after the trigger stays pressable
  * and one before it does not block the row.
  */
-function ItemAddon({ render, ...props }: ItemAddon.Props): React.JSX.Element {
-  return (
-    <Action.Addon
-      render={render ?? <span />}
-      data-list="item-addon"
-      {...props}
-    />
-  );
+function ItemAddon({ align, className, render, ...props }: ItemAddon.Props): React.JSX.Element {
+  return useRender({
+    defaultTagName: 'span',
+    props: mergeProps<'span'>(
+      { className, 'data-list': 'item-addon', 'data-align': align } as React.ComponentProps<'span'>,
+      props
+    ),
+    render,
+  });
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `List.ItemAddon.Props`
 namespace ItemAddon {
-  export type Props = Action.Addon.Props;
+  export type Props = useRender.ComponentProps<'span'> & {
+    /**
+     * The end of the row the addon is placed at, whatever its place among the children, and the side the row pads.
+     * Without it the order decides: the first child leads, one after the content trails.
+     */
+    align?: ItemAddonAlign;
+  };
 }
 
 /** The leading glyph of a row. Put it in a `List.ItemAddon` at the start. It takes the props of `Icon`. */
@@ -256,7 +273,7 @@ namespace ItemDescription {
   export type Props = React.ComponentProps<'span'>;
 }
 
-export type { ItemVariant };
+export type { ItemAddonAlign, ItemSize, ItemVariant };
 export {
   Group,
   GroupHeader,
