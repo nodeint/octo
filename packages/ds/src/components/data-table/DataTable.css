@@ -3,4 +3,38 @@
   [data-data-table='column-header'] {
     margin-inline: calc(-1 * var(--action-inset-start)) calc(-1 * var(--action-inset-end));
   }
+
+  /* Column widths come from the `colgroup` alone, so content never widens its column. */
+  [data-data-table='table'] {
+    table-layout: fixed;
+
+    & :is([data-table='head'], [data-table='cell']) {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* The filler can be narrower than the padding of a cell. */
+    & [data-data-table='filler'] {
+      padding: 0;
+    }
+
+    /* A cell clips what leaves it, so the handle and its line sit inside the edge. */
+    & [data-data-table='resizer'] {
+      &[data-edge='start'] {
+        inset-inline-start: 0;
+
+        &::after {
+          inset-inline-start: 0;
+        }
+      }
+
+      &[data-edge='end'] {
+        inset-inline-end: 0;
+
+        &::after {
+          inset-inline-start: calc(100% - 2px);
+        }
+      }
+    }
+  }
 }

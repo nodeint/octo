@@ -3,11 +3,12 @@
 import * as React from 'react';
 
 import { withDefaultVariant } from '../../lib/action';
-import { clampWidth, type SidebarSide, widthAfterDrag, widthAfterKey } from '../../lib/sidebar-width';
+import { clampWidth } from '../../lib/resize-width';
 import type { Action } from '../action';
 import { Button as ButtonBase } from '../button';
 import { List } from '../list';
 import { Panel } from '../panel';
+import { Resizer } from '../resizer';
 import { Separator as SeparatorBase } from '../separator';
 import { Tree } from '../tree';
 
@@ -24,8 +25,7 @@ const DEFAULT_WIDTH = 256;
 const DEFAULT_MIN_WIDTH = 200;
 const DEFAULT_MAX_WIDTH = 480;
 
-/** How far one arrow key press moves the rail, in pixels. */
-const KEYBOARD_STEP = 16;
+type SidebarSide = 'left' | 'right'
 
 type ContextValue = {
   mode: Mode
@@ -481,58 +481,20 @@ namespace Trigger {
 function Rail(props: Rail.Props): React.JSX.Element {
   const { width, setWidth, minWidth, maxWidth, setResizing, mode } = useSidebar();
   const side = React.useContext(SidebarSideContext);
-  const drag = React.useRef<{ startX: number, startWidth: number } | null>(null);
 
   if (mode !== 'expanded') return <></>;
 
   return (
-    <div
-      role="separator"
-      aria-orientation="vertical"
+    <Resizer
       aria-label="Resize sidebar"
-      aria-valuenow={width}
-      aria-valuemin={minWidth}
-      aria-valuemax={maxWidth}
-      tabIndex={0}
       data-sidebar="rail"
       data-sidebar-side={side}
-      onPointerDown={(event) => {
-        event.currentTarget.setPointerCapture(event.pointerId);
-        drag.current = { startX: event.clientX, startWidth: width };
-        setResizing(true);
-      }}
-      onPointerMove={(event) => {
-        if (drag.current === null) return;
-        setWidth(widthAfterDrag({
-          side,
-          startWidth: drag.current.startWidth,
-          startX: drag.current.startX,
-          currentX: event.clientX,
-          min: minWidth,
-          max: maxWidth,
-        }));
-      }}
-      onPointerUp={() => {
-        drag.current = null;
-        setResizing(false);
-      }}
-      onPointerCancel={() => {
-        drag.current = null;
-        setResizing(false);
-      }}
-      onKeyDown={(event) => {
-        const next = widthAfterKey({
-          side,
-          key: event.key,
-          width,
-          step: KEYBOARD_STEP,
-          min: minWidth,
-          max: maxWidth,
-        });
-        if (next === undefined) return;
-        event.preventDefault();
-        setWidth(next);
-      }}
+      edge={side === 'left' ? 'end' : 'start'}
+      value={width}
+      min={minWidth}
+      max={maxWidth}
+      onValueChange={setWidth}
+      onResizingChange={setResizing}
       {...props}
     />
   );

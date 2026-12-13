@@ -59,6 +59,7 @@
     "./panel": "./src/components/panel/index.ts",
     "./popover": "./src/components/popover/index.ts",
     "./radio-group": "./src/components/radio-group/index.ts",
+    "./resizer": "./src/components/resizer/index.ts",
     "./scroll-area": "./src/components/scroll-area/index.ts",
     "./scrollable": "./src/components/scrollable/index.ts",
     "./select": "./src/components/select/index.ts",

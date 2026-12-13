@@ -1,6 +1,6 @@
 'use client';
 
-import type { Column, Header, HeaderGroup, ReactTable, Row as TableRow, RowData } from '@tanstack/react-table';
+import type { Column, Header, ReactTable, Row as TableRow, RowData } from '@tanstack/react-table';
 import * as React from 'react';
 
 import type { Box } from '../box';
@@ -10,6 +10,7 @@ import { Icon } from '../icon';
 import { Input } from '../input';
 import { List } from '../list';
 import { Pagination as PaginationBase } from '../pagination';
+import { Resizer } from '../resizer';
 import { Stack } from '../stack';
 import { Table } from '../table';
 import type { DataTableFeatures } from './features';
@@ -23,6 +24,8 @@ const SURFACE_PAINT = { tone: 'base', emphasis: 'surface' } as const;
 /** The fill of a header or footer band. */
 const BAND_PAINT = { variant: 'secondary' } as const;
 const SELECTED_PAINT = BAND_PAINT;
+/** The narrowest a column can be dragged: room for the cell padding and a few characters. */
+const MIN_COLUMN_WIDTH = 48;
 
 const DataTableContext = React.createContext<DataTableInstance<RowData> | null>(null);
 
@@ -67,34 +70,108 @@ function toAriaSort(direction: false | 'asc' | 'desc'): React.AriaAttributes['ar
   return direction === 'asc' ? 'ascending' : 'descending';
 }
 
-type HeaderRowProps = {
-  table: DataTableInstance<RowData>
-  headerGroup: HeaderGroup<DataTableFeatures, RowData>
-  paint: Box.Paint
+/** What a row renders in each pinned region. */
+type Regions<Item> = {
+  start: readonly Item[]
+  center: readonly Item[]
+  end: readonly Item[]
 };
 
-function HeaderRow({ table, headerGroup, paint }: HeaderRowProps): React.JSX.Element {
+/**
+ * A row in the order of the `colgroup`: the filler takes the width the columns leave free, before the columns pinned to
+ * the end, so those stay on the edge of the table.
+ */
+function withFiller<Item>(
+  { start, center, end }: Regions<Item>,
+  render: (item: Item) => React.JSX.Element,
+  filler: React.JSX.Element
+): React.JSX.Element[] {
+  return [...start.map(render), ...center.map(render), filler, ...end.map(render)];
+}
+
+/** The `colgroup` sets every column width, so a header, its cells and the pinned offsets cannot disagree. */
+function ColumnGroup({ table }: { table: DataTableInstance<RowData> }): React.JSX.Element {
   return (
-    <Table.Row>
-      {headerGroup.headers.map((header) => (
-        <Table.Head
-          key={header.id}
-          colSpan={header.colSpan}
-          aria-sort={toAriaSort(header.column.getIsSorted())}
-          {...getPinnedHeaderProps(header, paint)}
-        >
-          {header.isPlaceholder ? null : <table.FlexRender header={header} />}
-          <PinnedDivider edge={getPinnedHeaderEdge(table, header)} />
-        </Table.Head>
-      ))}
-    </Table.Row>
+    <colgroup>
+      {withFiller(
+        {
+          start: table.getStartVisibleLeafColumns(),
+          center: table.getCenterVisibleLeafColumns(),
+          end: table.getEndVisibleLeafColumns(),
+        },
+        (column) => <col key={column.id} style={{ width: column.getSize() }} />,
+        <col key="filler" data-data-table="filler" />
+      )}
+    </colgroup>
   );
 }
 
-type FooterRowProps = {
+/** The handle that resizes a leaf column. One pinned to the end has it on its start edge, the one that moves. */
+function ColumnResizer({ table, column }: ColumnResizerProps): React.JSX.Element {
+  const { minSize = MIN_COLUMN_WIDTH, maxSize = Number.MAX_SAFE_INTEGER } = column.columnDef;
+  return (
+    <Resizer
+      data-data-table="resizer"
+      aria-label={`Resize ${column.id} column`}
+      edge={column.getIsPinned() === 'end' ? 'start' : 'end'}
+      value={column.getSize()}
+      min={Math.max(minSize, MIN_COLUMN_WIDTH)}
+      max={maxSize === Number.MAX_SAFE_INTEGER ? undefined : maxSize}
+      onValueChange={(width) => table.setColumnSizing((sizing) => ({ ...sizing, [column.id]: width }))}
+      onDoubleClick={() => column.resetSize()}
+    />
+  );
+}
+
+type ColumnResizerProps = {
   table: DataTableInstance<RowData>
-  footerGroup: HeaderGroup<DataTableFeatures, RowData>
+  column: Column<DataTableFeatures, RowData>
 };
+
+type HeaderCellProps = {
+  table: DataTableInstance<RowData>
+  header: Header<DataTableFeatures, RowData>
+  paint: Box.Paint
+};
+
+function HeaderCell({ table, header, paint }: HeaderCellProps): React.JSX.Element {
+  const titleId = React.useId();
+  const { column } = header;
+  const isResizable = !header.isPlaceholder && column.columns.length === 0 && column.getCanResize();
+  const title = header.isPlaceholder ? null : <table.FlexRender header={header} />;
+  return (
+    <Table.Head
+      colSpan={header.colSpan}
+      aria-sort={toAriaSort(column.getIsSorted())}
+      // Keeps the name of the handle out of the name of the column header.
+      aria-labelledby={isResizable ? titleId : undefined}
+      position="relative"
+      {...getPinnedHeaderProps(header, paint)}
+    >
+      {isResizable ? <div id={titleId} data-data-table="title">{title}</div> : title}
+      {isResizable && <ColumnResizer table={table} column={column} />}
+      <PinnedDivider edge={getPinnedHeaderEdge(table, header)} />
+    </Table.Head>
+  );
+}
+
+type HeaderRowProps = {
+  table: DataTableInstance<RowData>
+  headers: Regions<Header<DataTableFeatures, RowData>>
+  paint: Box.Paint
+};
+
+function HeaderRow({ table, headers, paint }: HeaderRowProps): React.JSX.Element {
+  return (
+    <Table.Row>
+      {withFiller(
+        headers,
+        (header) => <HeaderCell key={header.id} table={table} header={header} paint={paint} />,
+        <Table.Head key="filler" aria-hidden data-data-table="filler" />
+      )}
+    </Table.Row>
+  );
+}
 
 type BodyRowProps = {
   table: DataTableInstance<RowData>
@@ -112,43 +189,71 @@ function BodyRow({ table, row, isLast }: BodyRowProps): React.JSX.Element {
       variant={isSelected ? 'secondary' : undefined}
       data-selected={isSelected ? '' : undefined}
     >
-      {row.getVisibleCells().map((cell) => (
-        <Table.Cell
-          key={cell.id}
-          {...getPinnedProps(cell.column, cell.column.getSize(), paint)}
-        >
-          <table.FlexRender cell={cell} />
-          <PinnedDivider edge={getPinnedEdge(table, cell.column)} />
-        </Table.Cell>
-      ))}
+      {withFiller(
+        { start: row.getStartVisibleCells(), center: row.getCenterVisibleCells(), end: row.getEndVisibleCells() },
+        (cell) => (
+          <Table.Cell key={cell.id} {...getPinnedProps(cell.column, paint)}>
+            <table.FlexRender cell={cell} />
+            <PinnedDivider edge={getPinnedEdge(table, cell.column)} />
+          </Table.Cell>
+        ),
+        <Table.Cell key="filler" aria-hidden data-data-table="filler" />
+      )}
     </Table.Row>
   );
 }
 
-function FooterRow({ table, footerGroup }: FooterRowProps): React.JSX.Element {
+type FooterRowProps = {
+  table: DataTableInstance<RowData>
+  headers: Regions<Header<DataTableFeatures, RowData>>
+};
+
+function FooterRow({ table, headers }: FooterRowProps): React.JSX.Element {
   return (
     <Table.Row>
-      {footerGroup.headers.map((header) => (
-        <Table.Cell
-          key={header.id}
-          colSpan={header.colSpan}
-          {...getPinnedHeaderProps(header, BAND_PAINT)}
-        >
-          {header.isPlaceholder ? null : <table.FlexRender footer={header} />}
-          <PinnedDivider edge={getPinnedHeaderEdge(table, header)} />
-        </Table.Cell>
-      ))}
+      {withFiller(
+        headers,
+        (header) => (
+          <Table.Cell key={header.id} colSpan={header.colSpan} {...getPinnedHeaderProps(header, BAND_PAINT)}>
+            {header.isPlaceholder ? null : <table.FlexRender footer={header} />}
+            <PinnedDivider edge={getPinnedHeaderEdge(table, header)} />
+          </Table.Cell>
+        ),
+        <Table.Cell key="filler" aria-hidden data-data-table="filler" />
+      )}
     </Table.Row>
   );
+}
+
+type HeaderRegions = {
+  id: string
+  headers: Regions<Header<DataTableFeatures, RowData>>
+};
+
+/** The header groups of every depth, each split into the pinned regions. */
+function getHeaderRows(table: DataTableInstance<RowData>): HeaderRegions[] {
+  const start = table.getStartHeaderGroups();
+  const center = table.getCenterHeaderGroups();
+  const end = table.getEndHeaderGroups();
+  return table.getHeaderGroups().map((headerGroup, depth) => ({
+    id: headerGroup.id,
+    headers: {
+      start: start[depth]?.headers ?? [],
+      center: center[depth]?.headers ?? [],
+      end: end[depth]?.headers ?? [],
+    },
+  }));
 }
 
 function hasFooter(header: Header<DataTableFeatures, RowData>): boolean {
   return !header.isPlaceholder && header.column.columnDef.footer !== undefined;
 }
 
-/** The footer groups that have something to show: a column without `footer` leaves its cell empty. */
-function getFilledFooterGroups(table: DataTableInstance<RowData>): HeaderGroup<DataTableFeatures, RowData>[] {
-  return table.getFooterGroups().filter((footerGroup) => footerGroup.headers.some(hasFooter));
+/** The footer rows that have something to show: a column without `footer` leaves its cell empty. */
+function getFilledFooterRows(headerRows: HeaderRegions[]): HeaderRegions[] {
+  return headerRows
+    .filter(({ headers }) => [...headers.start, ...headers.center, ...headers.end].some(hasFooter))
+    .reverse();
 }
 
 // Above the pinned body cells, which are `raised`.
@@ -158,8 +263,9 @@ const STICKY_FOOTER = { position: 'sticky', bottom: '0', z: 'chrome' } as const;
 
 /**
  * The table of the current page: a header from the column definitions, the rows, or `empty` without rows, and a
- * footer when a column defines `footer`. Columns in the table's `columnPinning` state stay in view while the others
- * scroll; give each a `size` that fits its content, because the offsets of pinned columns add up those sizes.
+ * footer when a column defines `footer`. Each column is as wide as its `size` (150 by default) and is resized from its
+ * header unless its definition sets `enableResizing: false`; a filler takes the width left free. Columns in the
+ * table's `columnPinning` state stay in view while the others scroll.
  */
 function Content({
   empty = 'No results.',
@@ -167,25 +273,28 @@ function Content({
   stickyFooter = false,
   maxHeight,
   children,
+  style,
   ...props
 }: Content.Props): React.JSX.Element {
   const table = useDataTable('DataTable.Content');
   const { rows } = table.getRowModel();
-  const footerGroups = getFilledFooterGroups(table);
+  const headerRows = getHeaderRows(table);
+  const footerRows = getFilledFooterRows(headerRows);
   return (
     <Table.Container
       data-data-table="container"
       maxHeight={maxHeight}
       {...(table.getIsSomeColumnsPinned() ? SURFACE_PAINT : {})}
     >
-      <Table.Root data-data-table="table" {...props}>
+      <Table.Root data-data-table="table" style={{ minWidth: table.getTotalSize(), ...style }} {...props}>
         {children}
+        <ColumnGroup table={table} />
         <Table.Header {...(stickyHeader ? STICKY_HEADER : {})}>
-          {table.getHeaderGroups().map((headerGroup) => (
+          {headerRows.map(({ id, headers }) => (
             <HeaderRow
-              key={headerGroup.id}
+              key={id}
               table={table}
-              headerGroup={headerGroup}
+              headers={headers}
               paint={stickyHeader ? BAND_PAINT : SURFACE_PAINT}
             />
           ))}
@@ -196,14 +305,14 @@ function Content({
           ))}
           {rows.length === 0 && (
             <Table.Row>
-              <Table.Cell colSpan={table.getVisibleLeafColumns().length} textAlign="center" py="xl">{empty}</Table.Cell>
+              <Table.Cell colSpan={table.getVisibleLeafColumns().length + 1} textAlign="center" py="xl">{empty}</Table.Cell>
             </Table.Row>
           )}
         </Table.Body>
-        {footerGroups.length > 0 && (
+        {footerRows.length > 0 && (
           <Table.Footer {...(stickyFooter ? STICKY_FOOTER : {})}>
-            {footerGroups.map((footerGroup) => (
-              <FooterRow key={footerGroup.id} table={table} footerGroup={footerGroup} />
+            {footerRows.map(({ id, headers }) => (
+              <FooterRow key={id} table={table} headers={headers} />
             ))}
           </Table.Footer>
         )}

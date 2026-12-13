@@ -72,6 +72,7 @@ In the **Shape** column, `Single` is one component and `Compound` is a namespace
 | Panel | `panel` | Compound | A dashboard tile or settings section with a scrolling body |
 | Popover | `popover` | Compound | Interactive floating content anchored to a trigger |
 | RadioGroup | `radio-group` | Compound | One choice among a few visible options |
+| Resizer | `resizer` | Single | A drag and keyboard handle on an edge of a resizable element |
 | ScrollArea | `scroll-area` | Compound | A scrollable region with an overlay scrollbar |
 | Scrollable | `scrollable` | Compound | An overflowing strip or list with faded ends and arrows |
 | Select | `select` | Compound | A single choice from a known list |

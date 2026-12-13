@@ -130,37 +130,4 @@
       }
     }
   }
-
-  /* A strip over the edge that faces the main area. Its line shows on hover, focus and drag. */
-  [data-sidebar='rail'] {
-    position: absolute;
-    inset-block: 0;
-    z-index: var(--z-raised);
-    width: 0.5rem;
-    cursor: col-resize;
-    outline: none;
-    touch-action: none;
-
-    &[data-sidebar-side='left'] {
-      inset-inline-end: -0.25rem;
-    }
-
-    &[data-sidebar-side='right'] {
-      inset-inline-start: -0.25rem;
-    }
-
-    &::after {
-      content: '';
-      position: absolute;
-      inset-block: 0;
-      inset-inline-start: calc(50% - 1px);
-      width: 2px;
-      background-color: transparent;
-      transition: background-color var(--motion-duration-fast) var(--default-transition-timing-function);
-    }
-
-    &:is(:hover, :focus-visible, :active)::after {
-      background-color: var(--base-border);
-    }
-  }
 }

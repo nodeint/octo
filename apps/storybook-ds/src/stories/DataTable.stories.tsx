@@ -6,7 +6,7 @@ import { Flex } from '@workspace/ds/flex';
 import { Icon } from '@workspace/ds/icon';
 import { List } from '@workspace/ds/list';
 import { Text } from '@workspace/ds/text';
-import { expect, screen, userEvent } from 'storybook/test';
+import { expect, fireEvent, screen, userEvent } from 'storybook/test';
 
 /* eslint-disable no-magic-numbers -- story data: amounts and counts are the content */
 type Payment = {
@@ -41,18 +41,21 @@ function createColumns(total?: () => React.JSX.Element) {
     columnHelper.display({
       id: 'select',
       size: 48,
+      enableResizing: false,
       header: ({ table }) => <DataTable.SelectAll table={table} />,
       cell: ({ row }) => <DataTable.SelectRow row={row} />,
       enableHiding: false,
     }),
     columnHelper.accessor('status', {
-      size: 140,
+      size: 112,
       header: ({ column }) => <DataTable.ColumnHeader column={column} title="Status" />,
     }),
     columnHelper.accessor('email', {
+      size: 196,
       header: ({ column }) => <DataTable.ColumnHeader column={column} title="Email" />,
     }),
     columnHelper.accessor('amount', {
+      size: 96,
       footer: total,
       header: ({ column }) => (
         <Flex.Root justify="flex-end"><DataTable.ColumnHeader column={column} title="Amount" /></Flex.Root>
@@ -61,7 +64,8 @@ function createColumns(total?: () => React.JSX.Element) {
     }),
     columnHelper.display({
       id: 'actions',
-      size: 64,
+      size: 56,
+      enableResizing: false,
       cell: ({ row }) => (
         <Flex.Root justify="flex-end">
           <DropdownMenu.Root>
@@ -144,7 +148,7 @@ const meta = {
       description: {
         component:
           'A `Table` driven by a TanStack Table instance, with sorting, row selection, filtering, column visibility, '
-          + 'pagination, a sticky header and footer, and pinned columns. Call `useTable` with `dataTableFeatures`, then compose `DataTable.Filter`, '
+          + 'pagination, a sticky header and footer, pinned columns and column resizing. Call `useTable` with `dataTableFeatures`, then compose `DataTable.Filter`, '
           + '`DataTable.ViewOptions`, `DataTable.Content` and `DataTable.Pagination` inside `DataTable.Root`. '
           + 'Use `Table` for rows that need none of this.',
       },
@@ -212,6 +216,66 @@ export const PinnedColumns: Story = {
     await expect(status.getBoundingClientRect().left).toBeCloseTo(select.getBoundingClientRect().right, -1);
     await expect(status.querySelector('[data-separator]')).not.toBeNull();
     await expect(select.querySelector('[data-separator]')).toBeNull();
+  },
+};
+
+/** Drags a resize handle sideways by `distance` pixels with mouse pointer events. */
+async function drag(handle: HTMLElement, distance: number) {
+  const { left } = handle.getBoundingClientRect();
+  const pointer = { pointerId: 1, button: 0 };
+  await fireEvent.pointerDown(handle, { ...pointer, clientX: left });
+  await fireEvent.pointerMove(handle, { ...pointer, clientX: left + distance });
+  await fireEvent.pointerUp(handle, { ...pointer, clientX: left + distance });
+}
+
+const width = (element: Element) => element.getBoundingClientRect().width;
+
+export const ResizableColumns: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story: 'Drag the handle of a header, or focus it and press the arrow keys, to resize a column; a double click '
+          + 'restores its `size`.',
+      },
+    },
+  },
+  render: () => <Payments />,
+  play: async ({ canvas }) => {
+    const status = canvas.getByRole('columnheader', { name: 'Status' });
+    const email = canvas.getByRole('columnheader', { name: 'Email' });
+    const [cell] = canvas.getAllByRole('cell', { name: 'ken99@example.com' });
+
+    await expect(canvas.queryByRole('separator', { name: 'Resize select column' })).toBeNull();
+    await drag(canvas.getByRole('separator', { name: 'Resize status column' }), 40);
+    await expect(width(status)).toBeCloseTo(152, 0);
+    await expect(email.getBoundingClientRect().left).toBeCloseTo(status.getBoundingClientRect().right, 0);
+    await expect(cell.getBoundingClientRect().left).toBeCloseTo(email.getBoundingClientRect().left, 0);
+
+    await userEvent.dblClick(canvas.getByRole('separator', { name: 'Resize status column' }));
+    await expect(width(status)).toBeCloseTo(112, 0);
+
+    canvas.getByRole('separator', { name: 'Resize email column' }).focus();
+    await userEvent.keyboard('{ArrowRight}');
+    await expect(width(email)).toBeCloseTo(212, 0);
+  },
+};
+
+export const ResizableEndPinnedColumn: Story = {
+  parameters: {
+    docs: { description: { story: 'A column pinned to the end has the handle on its start edge and stays on the edge of the frame.' } },
+  },
+  render: () => <Payments pinning={{ start: ['select', 'status'], end: ['amount', 'actions'] }} />,
+  play: async ({ canvas }) => {
+    const frame = canvas.getByRole('table').parentElement;
+    if (frame === null) {
+      throw new Error('The table has no frame');
+    }
+    const amount = canvas.getByRole('columnheader', { name: 'Amount' });
+    // Dragging toward the start widens it.
+    await drag(canvas.getByRole('separator', { name: 'Resize amount column' }), -30);
+    await expect(width(amount)).toBeCloseTo(126, 0);
+    await expect(canvas.getByRole('columnheader', { name: '' }).getBoundingClientRect().right)
+      .toBeCloseTo(frame.getBoundingClientRect().right, -1);
   },
 };
 

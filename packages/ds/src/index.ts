@@ -41,6 +41,7 @@ export * from './components/pagination';
 export * from './components/panel';
 export * from './components/popover';
 export * from './components/radio-group';
+export * from './components/resizer';
 export * from './components/scroll-area';
 export * from './components/scrollable';
 export * from './components/select';

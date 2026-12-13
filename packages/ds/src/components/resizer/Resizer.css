@@ -1,0 +1,35 @@
+@layer components {
+  /* A strip over an edge of the resized element. Its line shows on hover, focus and drag. */
+  [data-resizer='root'] {
+    position: absolute;
+    inset-block: 0;
+    z-index: var(--z-raised);
+    width: 0.5rem;
+    cursor: col-resize;
+    outline: none;
+    user-select: none;
+    touch-action: none;
+
+    &:where([data-edge='start']) {
+      inset-inline-start: -0.25rem;
+    }
+
+    &:where([data-edge='end']) {
+      inset-inline-end: -0.25rem;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: calc(50% - 1px);
+      width: 2px;
+      background-color: transparent;
+      transition: background-color var(--motion-duration-fast) var(--default-transition-timing-function);
+    }
+
+    &:is(:hover, :focus-visible, :active, [data-resizing])::after {
+      background-color: var(--base-border);
+    }
+  }
+}

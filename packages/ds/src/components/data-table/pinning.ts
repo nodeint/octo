@@ -46,9 +46,9 @@ function getPinnedHeaderEdge(table: PinnedTable, header: Header<DataTableFeature
 
 /**
  * The Box props that hold a cell of a pinned column to its edge; none for a column that is not pinned. `column` is the
- * leaf column the offset is measured from. The cell takes `width`, which the offsets of its neighbors count on.
+ * leaf column the offset is measured from. Widths come from the `colgroup` of the table.
  */
-function getPinnedProps(column: Column<DataTableFeatures, RowData>, width: number, paint: Box.Paint): PinnedProps {
+function getPinnedProps(column: Column<DataTableFeatures, RowData>, paint: Box.Paint): PinnedProps {
   const side = column.getIsPinned();
   if (side === false) {
     return {};
@@ -57,13 +57,9 @@ function getPinnedProps(column: Column<DataTableFeatures, RowData>, width: numbe
     ...paint,
     position: 'sticky',
     z: 'raised',
-    style: {
-      width,
-      minWidth: width,
-      ...(side === 'start'
-        ? { insetInlineStart: column.getStart('start') }
-        : { insetInlineEnd: column.getAfter('end') }),
-    },
+    style: side === 'start'
+      ? { insetInlineStart: column.getStart('start') }
+      : { insetInlineEnd: column.getAfter('end') },
   };
 }
 
@@ -71,7 +67,7 @@ function getPinnedProps(column: Column<DataTableFeatures, RowData>, width: numbe
 function getPinnedHeaderProps(header: Header<DataTableFeatures, RowData>, paint: Box.Paint): PinnedProps {
   const isEnd = getLeafHeader(header, 'start').column.getIsPinned() === 'end';
   const { column } = getLeafHeader(header, isEnd ? 'end' : 'start');
-  return getPinnedProps(column, header.getSize(), paint);
+  return getPinnedProps(column, paint);
 }
 
 export { getPinnedEdge, getPinnedHeaderEdge, getPinnedHeaderProps, getPinnedProps };

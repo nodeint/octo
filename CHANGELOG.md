@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add the `Resizer` component: a drag and keyboard handle that `Sidebar.Rail` now uses.
+- Add column resizing to `DataTable`. Columns are as wide as their `size` (150 by default) instead of fitting their
+  content; set `enableResizing: false` on a column to fix its width.
 - Add the `top` and `bottom` props to Box, so a `sticky` box can hold to an edge.
 - Add the `stickyHeader`, `stickyFooter`, and `maxHeight` props to `DataTable.Content`, and render column `footer`
   definitions.
