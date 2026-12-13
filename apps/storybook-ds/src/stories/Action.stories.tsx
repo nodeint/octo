@@ -2,13 +2,14 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Action } from '@workspace/ds/action';
 
 import { PlusIcon } from '../support/icons';
-import { Captioned, Matrix } from '../support/matrix';
+import { Captioned, Framed, Matrix } from '../support/matrix';
 
 const VARIANTS = ['default', 'secondary', 'outline', 'ghost', 'muted', 'destructive'] as const;
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
 const PADDINGS = ['xs', 'sm', 'md', 'lg'] as const;
 const GAPS = ['0', ...SIZES] as const;
 const RADII = ['0', 'xs', 'sm', 'md', 'lg'] as const;
+const FLUSHES = ['x', 'start', 'end'] as const;
 const HIDDEN = [
   'tone', 'emphasis', 'px', 'py', 'pt', 'pb', 'ps', 'pe', 'bleed', 'borderWidth', 'borderType', 'radiusTop',
   'radiusBottom', 'radiusStart', 'radiusEnd', 'radiusTopStart', 'radiusTopEnd', 'radiusBottomStart',
@@ -28,6 +29,7 @@ const meta = {
     height: { control: 'select', options: SIZES, description: 'Height, a step of `--control-height-*`, or `full`.' },
     radius: { control: 'select', options: RADII, description: 'Corner radius, a step of `--action-radius-*`.' },
     bordered: { control: 'boolean', description: 'Draws the border in the paint\'s border color.' },
+    flush: { control: 'select', options: FLUSHES, description: 'Pulls the action out by its inline padding on one side, or both with `x`.' },
     ...Object.fromEntries(HIDDEN.map((name) => [name, { table: { disable: true } }])),
   },
   parameters: {
@@ -163,6 +165,35 @@ export const Radii: Story = {
         <Captioned key={radius} caption={radius}>
           <Action.Root variant="secondary" p="md" radius={radius}>Action</Action.Root>
         </Captioned>
+      ))}
+    </div>
+  ),
+};
+
+export const Flushes: Story = {
+  parameters: {
+    storyWidth: 'md',
+    docs: {
+      description: {
+        story: '`flush` pulls the action out by its own inline padding, so the label on that side lines up with the text above it; `x` does both sides.',
+      },
+    },
+  },
+  render: () => (
+    <div style={{ display: 'grid', gap: '1rem' }}>
+      {([undefined, ...FLUSHES] as const).map((flush) => (
+        <Framed key={flush ?? 'unset'} caption={flush ?? 'unset'}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'auto auto', justifyContent: 'space-between', justifyItems: 'start', rowGap: '0.5rem' }}>
+            <span>Text start</span>
+            <span style={{ justifySelf: 'end' }}>Text end</span>
+            {flush === 'end'
+              ? <span />
+              : <Action.Root variant="secondary" size="md" flush={flush}>Action</Action.Root>}
+            {flush !== 'start' && (
+              <Action.Root variant="secondary" size="md" flush={flush} style={{ justifySelf: 'end' }}>Action</Action.Root>
+            )}
+          </div>
+        </Framed>
       ))}
     </div>
   ),

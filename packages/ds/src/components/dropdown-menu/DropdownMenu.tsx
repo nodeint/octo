@@ -36,6 +36,7 @@ function Trigger({
   variant = 'secondary',
   tone,
   emphasis,
+  flush,
   render,
   ...props
 }: Trigger.Props): React.JSX.Element {
@@ -44,7 +45,7 @@ function Trigger({
   return (
     <MenuPrimitive.Trigger
       data-dropdown-menu="trigger"
-      render={render ?? <Action.Root<'button'> render={<button />} size={size} shape={shape} {...paint} />}
+      render={render ?? <Action.Root<'button'> render={<button />} size={size} shape={shape} flush={flush} {...paint} />}
       {...props}
       // The painted button needs its own default; Base UI keeps the one it adds to a custom `render`.
       {...(render === undefined && { type: props.type ?? 'button' })}
@@ -57,6 +58,7 @@ namespace Trigger {
   export type Props = MenuPrimitive.Trigger.Props & ApprovedActionPaint & {
     size?: Button.Size
     shape?: Button.Shape
+    flush?: Button.Flush
   };
 }
 

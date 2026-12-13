@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add the `flush` prop to `Action`, `Button` and `DropdownMenu.Trigger`: pull an action out by its own inline
+  padding, so its label lines up with the content around it.
 - Add the `Resizer` component: a drag and keyboard handle that `Sidebar.Rail` now uses. The handle sits inside
   the edge and shows its line on hover, focus and drag.
 - Add column resizing to `DataTable`. Columns are as wide as their `size` (150 by default) instead of fitting their

@@ -19,6 +19,8 @@ type ButtonProps = ButtonPrimitive.Props & ApprovedActionPaint & {
   /** `icon` is a square of the control height; it needs an `aria-label`. Default `default`. */
   shape?: ButtonShape;
   radius?: ButtonRadius;
+  /** Pulls the action out by its own inline padding; see `Action`. */
+  flush?: Action.Flush;
   /** The flex item sizing of the action inside a flex container. */
   flex?: FlexItem;
   /** Aligns the contents along the main axis. Defaults to center. */
@@ -45,6 +47,7 @@ function Button({
   size = 'md',
   shape = 'default',
   radius,
+  flush,
   flex,
   justify,
   bordered,
@@ -59,6 +62,7 @@ function Button({
       size={size}
       shape={shape}
       radius={radius}
+      flush={flush}
       flex={flex}
       justify={justify}
       bordered={bordered}
@@ -74,6 +78,7 @@ namespace Button {
   export type Size = ButtonSize;
   export type Shape = ButtonShape;
   export type Radius = ButtonRadius;
+  export type Flush = Action.Flush;
 }
 
 export { Button };

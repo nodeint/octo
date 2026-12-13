@@ -23,6 +23,7 @@ const meta = {
     variant: { control: 'select', options: VARIANTS, description: 'The paint of the trigger button.' },
     size: { control: 'inline-radio', options: SIZES, description: 'The control size of the trigger button.' },
     shape: { control: 'inline-radio', options: ['default', 'icon'], description: '`icon` is a square of the control height.' },
+    flush: { control: 'select', options: ['x', 'start', 'end'], description: 'Pulls the trigger out by its inline padding.' },
     nativeButton: { table: { disable: true } },
     className: { table: { disable: true } },
     render: { table: { disable: true } },

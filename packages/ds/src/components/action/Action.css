@@ -81,11 +81,13 @@
     &[data-action-size]:not([data-shape='icon'], [data-shape='text']) {
       &:not([data-box-p], [data-box-px], [data-box-ps]):has(> [data-action='addon'][data-align='start']),
       &:not([data-box-p], [data-box-px], [data-box-ps]):has(> [data-action='addon']:not([data-align]):first-child) {
+        --action-inset-start: calc(var(--action-padding-with-addon) + var(--action-border-width));
         padding-inline-start: var(--action-padding-with-addon);
       }
 
       &:not([data-box-p], [data-box-px], [data-box-pe]):has(> [data-action='addon'][data-align='end']),
       &:not([data-box-p], [data-box-px], [data-box-pe]):has(> :not([data-action='addon']) ~ [data-action='addon']:not([data-align])) {
+        --action-inset-end: calc(var(--action-padding-with-addon) + var(--action-border-width));
         padding-inline-end: var(--action-padding-with-addon);
       }
     }
@@ -98,6 +100,20 @@
     :where(&[data-box-scale='action'][data-action-size]:not([data-shape], [data-box-p], [data-box-px], [data-box-ps], [data-box-pe])) {
       padding-inline-start: calc(var(--action-inset-start) - var(--action-border-width));
       padding-inline-end: calc(var(--action-inset-end) - var(--action-border-width));
+    }
+
+    /*
+     * Flush: a margin that cancels the inline inset, so the content sits on the edge the action's box would have taken.
+     * A side needs an inset of the action's own, from a size or a padding prop: without one the variable is inherited.
+     */
+    &:not([data-shape='icon'], [data-shape='text']) {
+      &:is([data-action-flush='x'], [data-action-flush='start']):is([data-action-size], [data-box-p], [data-box-px], [data-box-ps]) {
+        margin-inline-start: calc(var(--action-inset-start) * -1);
+      }
+
+      &:is([data-action-flush='x'], [data-action-flush='end']):is([data-action-size], [data-box-p], [data-box-px], [data-box-pe]) {
+        margin-inline-end: calc(var(--action-inset-end) * -1);
+      }
     }
 
     /* Icon glyph size beside the text. A size-* class on the svg opts out. */

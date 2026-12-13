@@ -32,6 +32,9 @@ type ActionShape = 'default' | 'icon' | 'text';
 /** `adaptive` rounds the action concentrically with the Box around it; else a step of `--action-radius-*`. */
 type ActionRadius = BoxStyles.Radius | 'adaptive';
 
+/** The inline side whose padding the action pulls back with a negative margin; `x` is both. */
+type ActionFlush = 'x' | 'start' | 'end';
+
 /** When the label of a `text` shape is underlined. */
 type ActionUnderline = 'none' | 'hover' | 'always';
 
@@ -46,6 +49,12 @@ type ActionBoxBaseProps<Element extends React.ElementType = 'div'> = useRender.C
     shape?: ActionShape;
     /** When the label of a `text` shape is underlined. Default `none`. */
     underline?: ActionUnderline;
+    /**
+     * Pulls the action out by its own inline padding, so its content lines up with the text around it while the fill
+     * reaches past it. It needs a `size` or a padding prop, does nothing on the `icon` and `text` shapes, and is
+     * not for an action in a group.
+     */
+    flush?: ActionFlush;
     /** Aligns the contents along the main axis. Defaults to center. */
     justify?: Flex.Justify;
     /** The corner radius on every corner. */
@@ -86,6 +95,7 @@ type ActionOwn = {
   justify: Flex.Justify | undefined
   underline: ActionUnderline | undefined
   radius: ActionRadius | undefined
+  flush: ActionFlush | undefined
 };
 
 /**
@@ -100,6 +110,7 @@ function mergeActionProps(own: ActionOwn, props: React.ComponentProps<'div'>): R
     'data-shape': own.shape,
     'data-action-justify': own.justify,
     'data-underline': own.underline,
+    'data-action-flush': own.flush,
     'data-action-radius': own.radius === 'adaptive' ? 'adaptive' : undefined,
   };
   const defined = Object.entries(owned).filter(([name, value]) => value !== undefined || name === 'data-bordered');
@@ -121,7 +132,7 @@ function mergeActionProps(own: ActionOwn, props: React.ComponentProps<'div'>): R
 /** The props, the paint and the layout that `Action` and `ActionBox` share; `interactive` is the only difference. */
 function renderAction({
   interactive,
-  variant, tone, emphasis, size, shape, justify, underline, bleed, width, height,
+  variant, tone, emphasis, size, shape, justify, underline, flush, bleed, width, height,
   radius, radiusTop, radiusBottom, radiusStart, radiusEnd,
   radiusTopStart, radiusTopEnd, radiusBottomStart, radiusBottomEnd,
   shadow, z, position, top, bottom, overflow, overflowX, overflowY, flex, gap,
@@ -133,7 +144,7 @@ function renderAction({
   return useRender({
     defaultTagName: 'div',
     props: mergeActionProps(
-      { interactive, className, paint, edge, size, shape, justify, underline, radius },
+      { interactive, className, paint, edge, size, shape, justify, underline, radius, flush },
       props
     ),
     state: toBoxState({
@@ -249,6 +260,7 @@ namespace Addon {
 export { Addon, Box, Root };
 export type {
   ActionAddonAlign as AddonAlign,
+  ActionFlush as Flush,
   ActionGap as Gap,
   ActionHeight as Height,
   ActionPadding as Padding,

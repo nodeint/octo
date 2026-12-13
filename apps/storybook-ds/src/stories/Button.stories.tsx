@@ -64,6 +64,11 @@ const meta = {
       table: { defaultValue: { summary: 'default' } },
     },
     disabled: { control: 'boolean', description: 'Native `disabled`: blocks activation and focus.' },
+    flush: {
+      control: 'select',
+      options: ['x', 'start', 'end'],
+      description: 'Pulls the button out by its inline padding; see `Flushes` under `Action`.',
+    },
     flex: {
       control: false,
       options: [undefined, 'grow', '1', '2', '3', '4'],

@@ -366,7 +366,7 @@ function ColumnHeader<TData extends RowData, TValue>({
   }
   return (
     <DropdownMenu.Root>
-      <DropdownMenu.Trigger data-data-table="column-header" variant="ghost" size="sm">
+      <DropdownMenu.Trigger data-data-table="column-header" variant="ghost" size="sm" flush="x">
         {title}
         <Icon name={toSortIcon(column.getIsSorted())} size="xs" />
       </DropdownMenu.Trigger>

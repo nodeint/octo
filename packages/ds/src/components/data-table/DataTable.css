@@ -1,9 +1,4 @@
 @layer components {
-  /* The sort trigger's own inset is pulled back so its title lines up with the cells below. */
-  [data-data-table='column-header'] {
-    margin-inline: calc(-1 * var(--action-inset-start)) calc(-1 * var(--action-inset-end));
-  }
-
   /* Column widths come from the `colgroup` alone, so content never widens its column. */
   [data-data-table='table'] {
     table-layout: fixed;
