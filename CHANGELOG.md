@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add the `alignSelf` prop to `Box`, `Action` and the components built on them: place one item on the cross axis of
+  its flex or grid container.
 - `Action` paints `data-active` like a pressed state, and an `active` `List` row uses it, so the current row stands
   out more than a hovered one.
 - Add the `flush` prop to `Action`, `Button` and `DropdownMenu.Trigger`: pull an action out by its own inline

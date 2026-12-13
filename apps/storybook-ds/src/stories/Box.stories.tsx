@@ -18,6 +18,7 @@ const TEXT_ALIGNMENTS = ['start', 'center', 'end'] as const satisfies readonly B
 const SIZES = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl', 'full'] as const;
 const WIDTHS = SIZES;
 const HEIGHTS = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl'] as const;
+const ALIGN_SELVES = ['start', 'center', 'end', 'stretch', 'baseline'] as const;
 const EMPHASES = ['solid', 'solid-subtle', 'ghost', 'ghost-subtle'] as const;
 const VARIANTS = [
   'primary',
@@ -79,6 +80,7 @@ const meta = {
       options: [undefined, 'grow', '1', '2', '3', '4'],
       description: 'The flex item sizing of the box inside a flex container: `grow`, or a weight from 1 to 4. The Demo is not in a flex container, so see the `FlexItems` story.',
     },
+    alignSelf: { control: 'select', options: [undefined, ...ALIGN_SELVES], description: 'The cross axis placement in a flex or grid container. See the `AlignSelves` story.' },
     gap: { control: false, options: [undefined, ...GAPS] , description: 'The space between children of a flex or grid box. The Demo is a single child in a block box, so see the `Gaps` story.' },
     textAlign: { control: 'inline-radio', options: [undefined, ...TEXT_ALIGNMENTS], description: 'Aligns text within the box.' },
     p: { control: 'select', options: [undefined, ...PADDINGS, 'inset'] , description: 'Padding on every side.' },
@@ -588,6 +590,19 @@ export const FlexItems: Story = {
         </Captioned>
       ))}
     </Stack>
+  ),
+};
+
+export const AlignSelves: Story = {
+  parameters: {
+    docs: { description: { story: '`alignSelf` places one item on the cross axis of its flex container, over the container\'s alignment.' } },
+  },
+  render: () => (
+    <div style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start', height: '8rem' }}>
+      {ALIGN_SELVES.map((alignSelf) => (
+        <Box key={alignSelf} alignSelf={alignSelf} variant="secondary" radius="sm" p="md">{alignSelf}</Box>
+      ))}
+    </div>
   ),
 };
 

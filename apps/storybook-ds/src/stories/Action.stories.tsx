@@ -9,6 +9,7 @@ const PADDINGS = ['xs', 'sm', 'md', 'lg'] as const;
 const GAPS = ['0', ...SIZES] as const;
 const RADII = ['0', 'xs', 'sm', 'md', 'lg'] as const;
 const FLUSHES = ['x', 'start', 'end'] as const;
+const ALIGN_SELVES = ['start', 'center', 'end', 'stretch', 'baseline'] as const;
 const HIDDEN = [
   'tone', 'emphasis', 'px', 'py', 'pt', 'pb', 'ps', 'pe', 'bleed', 'borderWidth', 'borderType', 'radiusTop',
   'radiusBottom', 'radiusStart', 'radiusEnd', 'radiusTopStart', 'radiusTopEnd', 'radiusBottomStart',
@@ -29,6 +30,7 @@ const meta = {
     radius: { control: 'select', options: RADII, description: 'Corner radius, a step of `--action-radius-*`.' },
     bordered: { control: 'boolean', description: 'Draws the border in the paint\'s border color.' },
     flush: { control: 'select', options: FLUSHES, description: 'Pulls the action out by its inline padding on one side, or both with `x`.' },
+    alignSelf: { control: 'select', options: [undefined, ...ALIGN_SELVES], description: 'The cross axis placement in a flex or grid container. See the `AlignSelves` story.' },
     ...Object.fromEntries(HIDDEN.map((name) => [name, { table: { disable: true } }])),
   },
   parameters: {
@@ -195,6 +197,19 @@ export const Borders: Story = {
         </Action.Root>
       )}
     </Matrix>
+  ),
+};
+
+export const AlignSelves: Story = {
+  parameters: {
+    docs: { description: { story: '`alignSelf` places one item on the cross axis of its flex container, over the container\'s alignment.' } },
+  },
+  render: () => (
+    <div style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start', height: '8rem' }}>
+      {ALIGN_SELVES.map((alignSelf) => (
+        <Action.Root key={alignSelf} alignSelf={alignSelf} variant="secondary" p="md" radius="md">{alignSelf}</Action.Root>
+      ))}
+    </div>
   ),
 };
 

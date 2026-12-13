@@ -4,6 +4,7 @@ import { useRender } from '@base-ui/react/use-render';
 import { toBoxState } from '../../lib/box-state';
 import { paintName, resolveSurfacePaint, type SurfacePaint } from '../../lib/paint';
 import type {
+  BoxAlignSelf,
   BoxBleed,
   BoxBordered,
   BoxBorderSide,
@@ -97,7 +98,7 @@ function Box({
   overflow,
   overflowX,
   overflowY,
-  flex,
+  flex, alignSelf,
   gap,
   textAlign,
   p,
@@ -138,7 +139,7 @@ function Box({
       overflow,
       overflowX,
       overflowY,
-      flex,
+      flex, alignSelf,
       gap,
       textAlign,
       p,
@@ -159,6 +160,7 @@ function Box({
 namespace Box {
   /** `Element` is the tag the box renders (`div` by default); it types the native props of that tag. */
   export type Props<Element extends React.ElementType = 'div'> = BoxProps<Element>;
+  export type AlignSelf = BoxAlignSelf;
   export type Bleed = BoxBleed;
   export type Bordered = BoxBordered;
   export type BorderSide = BoxBorderSide;

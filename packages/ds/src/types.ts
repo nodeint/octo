@@ -36,6 +36,9 @@ type BoxOverflow = 'visible' | 'hidden' | 'clip' | 'auto' | 'scroll';
 /** Inline text alignment. Start and end follow the writing direction. */
 type TextAlignment = 'start' | 'center' | 'end';
 
+/** Where a flex or grid item sits on the cross axis. Start and end follow the writing direction. */
+type BoxAlignSelf = 'start' | 'center' | 'end' | 'stretch' | 'baseline';
+
 type BoxPadding = 'xxs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
 
 /**
@@ -117,6 +120,8 @@ type BoxStyleProps = {
   overflowY?: BoxOverflow;
   /** The flex item sizing of the box inside a flex container. */
   flex?: FlexItem;
+  /** The cross axis alignment of the box inside a flex or grid container. Wins over the container's alignment. */
+  alignSelf?: BoxAlignSelf;
   /**
    * The border, drawn in the paint's border color (the base border color when unpainted).
    * Without it the box has no border, except a preset that carries one (`variant="outline"`); `false` removes that one.
@@ -151,6 +156,7 @@ type BoxPaddingProps<Step extends string = BoxPadding> = {
 };
 
 export type {
+  BoxAlignSelf,
   BoxBleed,
   BoxBordered,
   BoxBorderSide,

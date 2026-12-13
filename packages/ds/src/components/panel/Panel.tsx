@@ -31,7 +31,7 @@ function Root({
   transition,
   figureBleed,
   revealScope,
-  className,
+
   variant,
   tone,
   emphasis,
@@ -51,7 +51,7 @@ function Root({
         p={PANEL_PADDING[size]}
         radius={size}
         data-panel="root"
-        className={className}
+      
         bordered={true}
         {...paint}
         {...props}
@@ -78,7 +78,7 @@ namespace Root {
  * A header whose type set follows the panel size. With `bordered` or `filled` it is a band: it bleeds to the top and
  * sides, pads itself by the size step, and draws its rule or surface fill with Box props.
  */
-function Header({ bordered, filled, className, ...props }: Header.Props): React.JSX.Element {
+function Header({ bordered, filled, ...props }: Header.Props): React.JSX.Element {
   const size = React.useContext(SizeContext);
   const isBand = bordered || filled;
   return (
@@ -91,7 +91,7 @@ function Header({ bordered, filled, className, ...props }: Header.Props): React.
       bordered={bordered ? 'bottom' : undefined}
       {...(filled ? FILLED_PAINT : {})}
       data-panel="header"
-      className={className}
+    
       {...props}
     />
   );
@@ -108,8 +108,8 @@ namespace Header {
 }
 
 /** The header media. It adds no panel styling: `Header` owns the layout, so a `fill` size puts it above the title. */
-function HeaderMedia({ className, ...props }: HeaderMedia.Props): React.JSX.Element {
-  return <HeaderBase.Media data-panel="header-media" className={className} {...props} />;
+function HeaderMedia({ ...props }: HeaderMedia.Props): React.JSX.Element {
+  return <HeaderBase.Media data-panel="header-media" {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Panel.HeaderMedia.Props`
@@ -118,8 +118,8 @@ namespace HeaderMedia {
 }
 
 /** The text column of a panel header. `Header` owns its layout. */
-function HeaderContent({ className, ...props }: HeaderContent.Props): React.JSX.Element {
-  return <HeaderBase.Content data-panel="header-content" className={className} {...props} />;
+function HeaderContent({ ...props }: HeaderContent.Props): React.JSX.Element {
+  return <HeaderBase.Content data-panel="header-content" {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Panel.HeaderContent.Props`
@@ -128,8 +128,8 @@ namespace HeaderContent {
 }
 
 /** The trailing actions of a panel header. `Header` owns its layout. */
-function HeaderAction({ className, ...props }: HeaderAction.Props): React.JSX.Element {
-  return <HeaderBase.Action data-panel="header-action" className={className} {...props} />;
+function HeaderAction({ ...props }: HeaderAction.Props): React.JSX.Element {
+  return <HeaderBase.Action data-panel="header-action" alignSelf='start'  {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Panel.HeaderAction.Props`
@@ -138,8 +138,8 @@ namespace HeaderAction {
 }
 
 /** The title of a panel header. `Header` owns its type, which follows the size `Panel.Header` hands down. */
-function HeaderTitle({ className, ...props }: HeaderTitle.Props): React.JSX.Element {
-  return <HeaderBase.Title data-panel="header-title" className={className} {...props} />;
+function HeaderTitle({ ...props }: HeaderTitle.Props): React.JSX.Element {
+  return <HeaderBase.Title data-panel="header-title" {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Panel.HeaderTitle.Props`
@@ -148,8 +148,8 @@ namespace HeaderTitle {
 }
 
 /** The description of a panel header. `Header` owns its type, which follows the size `Panel.Header` hands down. */
-function HeaderDescription({ className, ...props }: HeaderDescription.Props): React.JSX.Element {
-  return <HeaderBase.Description data-panel="header-description" className={className} {...props} />;
+function HeaderDescription({ ...props }: HeaderDescription.Props): React.JSX.Element {
+  return <HeaderBase.Description data-panel="header-description" {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Panel.HeaderDescription.Props`
@@ -158,8 +158,8 @@ namespace HeaderDescription {
 }
 
 /** A `Box` for the content between header and footer. It pads its block axis with the panel gap. */
-function Body({ className, ...props }: Body.Props): React.JSX.Element {
-  return <Box data-panel="body" className={className} {...props} />;
+function Body({ ...props }: Body.Props): React.JSX.Element {
+  return <Box data-panel="body" {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Panel.Body.Props`
@@ -173,12 +173,12 @@ namespace Body {
  * The panel needs a bounded height, or there is nothing to scroll.
  * It bleeds to the sides so the scrollbar sits on the panel edge, and pads its content with the inset again.
  */
-function ScrollAreaRoot({ className, ...props }: ScrollAreaRoot.Props): React.JSX.Element {
+function ScrollAreaRoot({ ...props }: ScrollAreaRoot.Props): React.JSX.Element {
   return (
     <ScrollArea.Root
       data-box-bleed="x"
       data-panel="scroll-area"
-      className={className}
+    
       {...props}
     />
   );
@@ -195,12 +195,12 @@ namespace ScrollAreaRoot {
  */
 type FigurePlacement = 'leading' | 'trailing';
 
-function Figure({ placement, className, ...props }: Figure.Props): React.JSX.Element {
+function Figure({ placement, ...props }: Figure.Props): React.JSX.Element {
   return (
     <div
       data-panel-figure-placement={placement}
       data-panel="figure"
-      className={className}
+    
       {...props}
     />
   );
@@ -218,11 +218,11 @@ namespace Figure {
   };
 }
 
-function FigureAction({ className, ...props }: FigureAction.Props): React.JSX.Element {
+function FigureAction({ ...props }: FigureAction.Props): React.JSX.Element {
   return (
     <div
       data-panel="figure-action"
-      className={className}
+    
       {...props}
     />
   );
@@ -238,7 +238,7 @@ namespace FigureAction {
  * a fill it bleeds to the bottom and sides, pads itself by the size step, and draws its rule, surface fill and bottom
  * corners with Box props. Both are on unless turned off.
  */
-function Footer({ bordered = true, filled = true, className, ...props }: Footer.Props): React.JSX.Element {
+function Footer({ bordered = true, filled = true, ...props }: Footer.Props): React.JSX.Element {
   const size = React.useContext(SizeContext);
   const isBand = bordered || filled;
   return (
@@ -253,7 +253,7 @@ function Footer({ bordered = true, filled = true, className, ...props }: Footer.
       bordered={bordered ? 'top' : undefined}
       {...(filled ? FILLED_PAINT : {})}
       data-panel="footer"
-      className={className}
+    
       gap="sm"
       {...props}
     />
