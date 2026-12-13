@@ -2,7 +2,19 @@
 
 import { Checkbox as CheckboxPrimitive } from '@base-ui/react/checkbox';
 
-function Root({ className, render, ...props }: Root.Props): React.JSX.Element {
+import { Icon } from '../icon';
+
+function Root({
+  children = (
+    <Indicator>
+      <Icon name="check" size="xs" />
+      <Icon name="minus" size="xs" />
+    </Indicator>
+  ),
+  className,
+  render,
+  ...props
+}: Root.Props): React.JSX.Element {
   return (
     <CheckboxPrimitive.Root
       data-checkbox="root"
@@ -10,7 +22,9 @@ function Root({ className, render, ...props }: Root.Props): React.JSX.Element {
       className={className}
       render={render ?? <span />}
       {...props}
-    />
+    >
+      {children}
+    </CheckboxPrimitive.Root>
   );
 }
 

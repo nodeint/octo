@@ -19,7 +19,7 @@ namespace Root {
   export type Props = RadioGroupPrimitive.Props;
 }
 
-function Item({ className, render, ...props }: Item.Props): React.JSX.Element {
+function Item({ children = <Indicator />, className, render, ...props }: Item.Props): React.JSX.Element {
   return (
     <RadioPrimitive.Root
       data-radio-group="item"
@@ -27,7 +27,9 @@ function Item({ className, render, ...props }: Item.Props): React.JSX.Element {
       className={className}
       render={render ?? <span />}
       {...props}
-    />
+    >
+      {children}
+    </RadioPrimitive.Root>
   );
 }
 

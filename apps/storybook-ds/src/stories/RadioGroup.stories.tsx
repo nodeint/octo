@@ -4,8 +4,6 @@ import { Field } from '@workspace/ds/field';
 import { Label } from '@workspace/ds/label';
 import { RadioGroup } from '@workspace/ds/radio-group';
 
-import { RadioControl } from '../support/choice';
-
 const DENSITIES = [
   { value: 'default', label: 'Default', description: 'Standard spacing for most use cases.' },
   { value: 'comfortable', label: 'Comfortable', description: 'More space between elements.' },
@@ -57,11 +55,11 @@ export const Demo: Story = {
   render: (args) => (
     <RadioGroup.Root {...args}>
       <Field.Root orientation="horizontal">
-        <RadioControl value="option-one" id="radio-demo-1" />
+        <RadioGroup.Item value="option-one" id="radio-demo-1" />
         <Label htmlFor="radio-demo-1">Option One</Label>
       </Field.Root>
       <Field.Root orientation="horizontal">
-        <RadioControl value="option-two" id="radio-demo-2" />
+        <RadioGroup.Item value="option-two" id="radio-demo-2" />
         <Label htmlFor="radio-demo-2">Option Two</Label>
       </Field.Root>
     </RadioGroup.Root>
@@ -73,7 +71,7 @@ export const Description: Story = {
     <RadioGroup.Root defaultValue="comfortable">
       {DENSITIES.map((item) => (
         <Field.Root key={item.value} orientation="horizontal">
-          <RadioControl value={item.value} id={`radio-desc-${item.value}`} />
+          <RadioGroup.Item value={item.value} id={`radio-desc-${item.value}`} />
           <Field.Header>
             <Field.Label htmlFor={`radio-desc-${item.value}`}>{item.label}</Field.Label>
             <Field.Description>{item.description}</Field.Description>
@@ -94,7 +92,7 @@ export const ChoiceCard: Story = {
               <Field.Title>{plan.title}</Field.Title>
               <Field.Description>{plan.description}</Field.Description>
             </Field.Header>
-            <RadioControl value={plan.value} id={`radio-plan-${plan.value}`} />
+            <RadioGroup.Item value={plan.value} id={`radio-plan-${plan.value}`} />
           </Field.Root>
         </Field.ChoiceCard>
       ))}
@@ -112,7 +110,7 @@ export const Fieldset: Story = {
       <RadioGroup.Root defaultValue="monthly">
         {BILLING.map((item) => (
           <Field.Root key={item.value} orientation="horizontal">
-            <RadioControl value={item.value} id={`radio-plan-billing-${item.value}`} />
+            <RadioGroup.Item value={item.value} id={`radio-plan-billing-${item.value}`} />
             <Field.Label htmlFor={`radio-plan-billing-${item.value}`}>{item.label}</Field.Label>
           </Field.Root>
         ))}
@@ -125,15 +123,15 @@ export const Disabled: Story = {
   render: () => (
     <RadioGroup.Root defaultValue="option2">
       <Field.Root orientation="horizontal" data-disabled>
-        <RadioControl value="option1" id="radio-disabled-1" disabled />
+        <RadioGroup.Item value="option1" id="radio-disabled-1" disabled />
         <Field.Label htmlFor="radio-disabled-1">Disabled</Field.Label>
       </Field.Root>
       <Field.Root orientation="horizontal">
-        <RadioControl value="option2" id="radio-disabled-2" />
+        <RadioGroup.Item value="option2" id="radio-disabled-2" />
         <Field.Label htmlFor="radio-disabled-2">Option 2</Field.Label>
       </Field.Root>
       <Field.Root orientation="horizontal">
-        <RadioControl value="option3" id="radio-disabled-3" />
+        <RadioGroup.Item value="option3" id="radio-disabled-3" />
         <Field.Label htmlFor="radio-disabled-3">Option 3</Field.Label>
       </Field.Root>
     </RadioGroup.Root>
@@ -150,7 +148,7 @@ export const Invalid: Story = {
       <RadioGroup.Root defaultValue="email">
         {NOTIFICATIONS.map((item) => (
           <Field.Root key={item.value} orientation="horizontal" data-invalid>
-            <RadioControl value={item.value} id={`radio-invalid-${item.value}`} aria-invalid />
+            <RadioGroup.Item value={item.value} id={`radio-invalid-${item.value}`} aria-invalid />
             <Field.Label htmlFor={`radio-invalid-${item.value}`}>{item.label}</Field.Label>
           </Field.Root>
         ))}
@@ -164,7 +162,7 @@ export const Rtl: Story = {
     <RadioGroup.Root defaultValue="comfortable" dir="rtl">
       {RTL_DENSITIES.map((item) => (
         <Field.Root key={item.value} orientation="horizontal">
-          <RadioControl value={item.value} id={`radio-rtl-${item.value}`} dir="rtl" />
+          <RadioGroup.Item value={item.value} id={`radio-rtl-${item.value}`} dir="rtl" />
           <Field.Header>
             <Field.Label htmlFor={`radio-rtl-${item.value}`} dir="rtl">
               {item.label}

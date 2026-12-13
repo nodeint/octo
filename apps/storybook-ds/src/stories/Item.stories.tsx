@@ -3,6 +3,7 @@ import { Avatar } from '@workspace/ds/avatar';
 import { Badge } from '@workspace/ds/badge';
 import { Banner } from '@workspace/ds/banner';
 import { Button } from '@workspace/ds/button';
+import { Checkbox } from '@workspace/ds/checkbox';
 import { Field } from '@workspace/ds/field';
 import { Icon } from '@workspace/ds/icon';
 import { Input } from '@workspace/ds/input';
@@ -18,7 +19,6 @@ import shadcnAvatar from '../assets/avatars/shadcn.jpg';
 import song1 from '../assets/avatars/song-1.png';
 import song2 from '../assets/avatars/song-2.png';
 import song3 from '../assets/avatars/song-3.png';
-import { CheckboxControl } from '../support/choice';
 import { browserPointer } from '../support/pointer';
 
 const INITIALS_LENGTH = 2;
@@ -143,7 +143,7 @@ export const WithCheckbox: Story = {
         <React.Fragment key={person.username}>
           {index > 0 && <Item.Separator />}
           <Item.Root render={<label />} role="listitem" align='start'>
-            <CheckboxControl name={person.username} defaultChecked={index === 0} aria-label={person.username} />
+            <Checkbox.Root name={person.username} defaultChecked={index === 0} aria-label={person.username} />
             <Item.Content>
               <Item.Title>{person.username}</Item.Title>
               <Item.Description>{person.email}</Item.Description>

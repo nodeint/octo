@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '@workspace/ds/button';
+import { Checkbox } from '@workspace/ds/checkbox';
 import { Field } from '@workspace/ds/field';
 import { Input } from '@workspace/ds/input';
 import { Label } from '@workspace/ds/label';
@@ -8,7 +9,6 @@ import { Separator } from '@workspace/ds/separator';
 import { Stack } from '@workspace/ds/stack';
 import { expect, userEvent } from 'storybook/test';
 
-import { CheckboxControl, RadioControl } from '../support/choice';
 import { Framed } from '../support/matrix';
 
 
@@ -316,13 +316,13 @@ export const Controls: Story = {
     <Field.Group gap="xl">
       <Framed caption="Checkbox beside a label">
         <Field.Root orientation="horizontal">
-          <CheckboxControl id="field-control-terms" defaultChecked />
+          <Checkbox.Root id="field-control-terms" defaultChecked />
           <Field.Label htmlFor="field-control-terms">Accept terms and conditions</Field.Label>
         </Field.Root>
       </Framed>
       <Framed caption="Checkbox with a description">
         <Field.Root orientation="horizontal">
-          <CheckboxControl id="field-control-sync" defaultChecked />
+          <Checkbox.Root id="field-control-sync" defaultChecked />
           <Field.Header>
             <Field.Label htmlFor="field-control-sync">Sync folders</Field.Label>
             <Field.Description>Your folders are synced with cloud storage.</Field.Description>
@@ -335,7 +335,7 @@ export const Controls: Story = {
             <Field.Label htmlFor="field-control-mfa">Multi-factor authentication</Field.Label>
             <Field.Description>Use a one-time code sent to your email.</Field.Description>
           </Field.Header>
-          <CheckboxControl id="field-control-mfa" />
+          <Checkbox.Root id="field-control-mfa" />
         </Field.Root>
       </Framed>
     </Field.Group>
@@ -364,7 +364,7 @@ export const ChoiceCards: Story = {
                 <Field.Title>{plan.title}</Field.Title>
                 <Field.Description>{plan.description}</Field.Description>
               </Field.Header>
-              <RadioControl value={plan.value} id={`field-plan-${plan.value}`} />
+              <RadioGroup.Item value={plan.value} id={`field-plan-${plan.value}`} />
             </Field.Root>
           </Field.ChoiceCard>
         ))}
@@ -379,7 +379,7 @@ export const LabelAlone: Story = {
   },
   render: () => (
     <Stack orientation="horizontal">
-      <CheckboxControl id="field-label-terms" />
+      <Checkbox.Root id="field-label-terms" />
       <Label htmlFor="field-label-terms">Accept terms and conditions</Label>
     </Stack>
   ),
@@ -506,7 +506,7 @@ export const Composition: Story = {
             <Field.SetDescription>The billing address associated with your payment method.</Field.SetDescription>
           </Field.SetHeader>
           <Field.Root orientation="horizontal">
-            <CheckboxControl id="field-form-same" defaultChecked />
+            <Checkbox.Root id="field-form-same" defaultChecked />
             <Field.Label htmlFor="field-form-same">Same as shipping address</Field.Label>
           </Field.Root>
         </Field.Set>

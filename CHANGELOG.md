@@ -9,3 +9,4 @@
 - Remove the `xl` control step from Action height and gap and from Media size. Use `lg` for the largest fixed step.
 - Add the `textAlign` prop to Box for start, center, and end text alignment.
 - Draw the rounded table border on `Table.Container`, which scrolls horizontally when the table is wider than its frame.
+- Render the default marks in `Checkbox.Root` and `RadioGroup.Item` and the thumb in `Switch.Root`.

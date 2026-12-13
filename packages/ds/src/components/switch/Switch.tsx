@@ -3,6 +3,7 @@ import { Switch as SwitchPrimitive } from '@base-ui/react/switch';
 type Size = 'md' | 'sm';
 
 function Root({
+  children = <Thumb />,
   className,
   render,
   size = 'md',
@@ -16,7 +17,9 @@ function Root({
       data-choice-control="root"
       className={className}
       render={render ?? <span />}
-    />
+    >
+      {children}
+    </SwitchPrimitive.Root>
   );
 }
 
