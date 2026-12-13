@@ -14,6 +14,7 @@ const ZS = ['base', 'raised', 'chrome', 'floating', 'top'] as const;
 const POSITIONS = ['static', 'relative', 'absolute', 'fixed', 'sticky'] as const;
 const OVERFLOWS = ['visible', 'hidden', 'clip', 'auto', 'scroll'] as const;
 const GAPS = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl'] as const;
+const TEXT_ALIGNMENTS = ['start', 'center', 'end'] as const satisfies readonly Box.TextAlign[];
 const SIZES = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl', 'full'] as const;
 const WIDTHS = SIZES;
 const HEIGHTS = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl'] as const;
@@ -77,6 +78,7 @@ const meta = {
       description: 'The flex item sizing of the box inside a flex container: `grow`, or a weight from 1 to 4. The Demo is not in a flex container, so see the `FlexItems` story.',
     },
     gap: { control: false, options: [undefined, ...GAPS] , description: 'The space between children of a flex or grid box. The Demo is a single child in a block box, so see the `Gaps` story.' },
+    textAlign: { control: 'inline-radio', options: [undefined, ...TEXT_ALIGNMENTS], description: 'Aligns text within the box.' },
     p: { control: 'select', options: [undefined, ...PADDINGS, 'inset'] , description: 'Padding on every side.' },
     px: { control: 'select', options: [undefined, ...PADDINGS, '0', 'inset'] , description: 'Inline padding.' },
     py: { control: 'select', options: [undefined, ...PADDINGS, '0', 'inset'] , description: 'Block padding.' },
@@ -436,6 +438,20 @@ export const Overflows: Story = {
           <div style={{ width: '10rem', height: '10rem', background: 'var(--surface-muted, #8884)' }}>x hidden, y auto</div>
         </Box>
       </Captioned>
+    </Stack>
+  ),
+};
+
+export const TextAlignments: Story = {
+  parameters: {
+    storyWidth: 'sm',
+    docs: { description: { story: 'Align text to the inline start, center, or end of the box.' } },
+  },
+  render: () => (
+    <Stack gap="sm">
+      {TEXT_ALIGNMENTS.map((textAlign) => (
+        <Sample key={textAlign} textAlign={textAlign} label={textAlign} bordered />
+      ))}
     </Stack>
   ),
 };

@@ -4,7 +4,6 @@ import { Stack } from '@workspace/ds/stack';
 import { Table } from '@workspace/ds/table';
 
 const RTL_ROWS = 3;
-const END = { textAlign: 'end' } as const;
 
 const INVOICES = [
   { invoice: 'INV001', paymentStatus: 'Paid', totalAmount: '$250.00', paymentMethod: 'Credit Card' },
@@ -47,29 +46,28 @@ export const Demo: Story = {
   render: (args) => (
     <Table.Container>
 <Table.Root {...args}>
-      <Table.Caption>A list of your recent invoices.</Table.Caption>
       <Table.Header>
         <Table.Row>
           <Table.Head>Invoice</Table.Head>
           <Table.Head>Status</Table.Head>
           <Table.Head>Method</Table.Head>
-          <Table.Head style={END}>Amount</Table.Head>
+          <Table.Head textAlign="end">Amount</Table.Head>
         </Table.Row>
       </Table.Header>
       <Table.Body>
         {INVOICES.map((invoice) => (
-          <Table.Row key={invoice.invoice}>
+          <Table.Row key={invoice.invoice} bordered="bottom">
             <Table.Cell>{invoice.invoice}</Table.Cell>
             <Table.Cell>{invoice.paymentStatus}</Table.Cell>
             <Table.Cell>{invoice.paymentMethod}</Table.Cell>
-            <Table.Cell style={END}>{invoice.totalAmount}</Table.Cell>
+            <Table.Cell textAlign="end">{invoice.totalAmount}</Table.Cell>
           </Table.Row>
         ))}
       </Table.Body>
       <Table.Footer>
         <Table.Row>
           <Table.Cell colSpan={3}>Total</Table.Cell>
-          <Table.Cell style={END}>$2,500.00</Table.Cell>
+          <Table.Cell textAlign="end">$2,500.00</Table.Cell>
         </Table.Row>
       </Table.Footer>
     </Table.Root>
@@ -86,7 +84,7 @@ export const Composition: Story = {
         <Table.Row>
           <Table.Head>Product</Table.Head>
           <Table.Head>Price</Table.Head>
-          <Table.Head style={END}>Actions</Table.Head>
+          <Table.Head textAlign="end">Actions</Table.Head>
         </Table.Row>
       </Table.Header>
       <Table.Body>
@@ -94,7 +92,7 @@ export const Composition: Story = {
           <Table.Row key={product.name}>
             <Table.Cell>{product.name}</Table.Cell>
             <Table.Cell>{product.price}</Table.Cell>
-            <Table.Cell style={END}>
+            <Table.Cell textAlign="end">
               <Stack orientation="horizontal" gap="sm" style={{ justifyContent: 'flex-end' }}>
                 <Button variant="ghost" size="sm">Edit</Button>
                 <Button variant="destructive" size="sm">Delete</Button>

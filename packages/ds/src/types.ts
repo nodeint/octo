@@ -30,6 +30,9 @@ type BoxPosition = 'static' | 'relative' | 'absolute' | 'fixed' | 'sticky';
 /** What a box does with content that overflows it. `clip` crops without making a scroll container. */
 type BoxOverflow = 'visible' | 'hidden' | 'clip' | 'auto' | 'scroll';
 
+/** Inline text alignment. Start and end follow the writing direction. */
+type TextAlignment = 'start' | 'center' | 'end';
+
 type BoxPadding = 'xxs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
 
 /**
@@ -159,4 +162,5 @@ export type {
   BoxStyleProps,
   BoxWidth,
   BoxZ,
+  TextAlignment,
 };

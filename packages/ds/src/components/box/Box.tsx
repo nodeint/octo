@@ -22,6 +22,7 @@ import type {
   BoxStyleProps,
   BoxWidth,
   BoxZ,
+  TextAlignment,
 } from '../../types';
 
 /**
@@ -49,6 +50,8 @@ type BoxBaseProps<Element extends React.ElementType = 'div'> = useRender.Compone
     maxHeight?: BoxMaxHeight;
     /** The space between children. Takes effect on a flex or grid box, such as Stack and Grid. */
     gap?: BoxGap;
+    /** Aligns text within the box. Start and end follow the writing direction. */
+    textAlign?: TextAlignment;
   };
 
 /**
@@ -95,6 +98,7 @@ function Box({
   overflowY,
   flex,
   gap,
+  textAlign,
   p,
   px,
   py,
@@ -109,13 +113,11 @@ function Box({
   render,
   ...props
 }: Box.Props): React.JSX.Element {
-  const { paint, edge } = resolveBoxPaint({ variant, tone, emphasis }, bordered);
   return useRender({
     defaultTagName: 'div',
     props: mergeProps<'div'>({ 'data-box': 'root', className } as React.ComponentProps<'div'>, props),
     state: toBoxState({
-      paint,
-      edge,
+      ...resolveBoxPaint({ variant, tone, emphasis }, bordered),
       bleed,
       width,
       height,
@@ -137,6 +139,7 @@ function Box({
       overflowY,
       flex,
       gap,
+      textAlign,
       p,
       px,
       py,
@@ -168,6 +171,7 @@ namespace Box {
   export type Position = BoxPosition;
   export type Radius = BoxRadius;
   export type Shadow = BoxShadow;
+  export type TextAlign = TextAlignment;
   export type Height = BoxHeight;
   export type MaxHeight = BoxMaxHeight;
   export type Width = BoxWidth;

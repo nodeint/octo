@@ -1,4 +1,4 @@
-import type { BoxBleed, BoxBordered, BoxPaddingProps, BoxStyleProps } from '../types';
+import type { BoxBleed, BoxBordered, BoxPaddingProps, BoxStyleProps, TextAlignment } from '../types';
 
 type BoxStateInput = Omit<BoxStyleProps, 'bordered'> & BoxPaddingProps<string> & {
   /** The `data-paint` name, if the box is painted. */
@@ -9,6 +9,7 @@ type BoxStateInput = Omit<BoxStyleProps, 'bordered'> & BoxPaddingProps<string> &
   height?: string;
   maxHeight?: string;
   gap?: string | number;
+  textAlign?: TextAlignment;
 };
 
 function joinBleed(bleed: BoxBleed | readonly BoxBleed[] | undefined): string | undefined {
@@ -43,6 +44,7 @@ function toBoxState(input: BoxStateInput): Record<string, string | number | unde
     'box-overflow-y': input.overflowY,
     'box-flex': input.flex,
     'box-gap': input.gap,
+    'box-text-align': input.textAlign,
     'box-p': input.p,
     'box-px': input.px,
     'box-py': input.py,

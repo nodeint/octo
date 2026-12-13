@@ -4,7 +4,7 @@ import { Box } from '../box';
 
 /** The scrolling frame around `Table.Root`, so a wide table scrolls inside its parent. */
 function Container({ ...props }: Container.Props): React.JSX.Element {
-  return <Box data-table="container" width='full' {...props} />;
+  return <Box data-table="container" width="full" bordered radius="lg" overflowX="auto" {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Table.Container.Props`
@@ -13,7 +13,7 @@ namespace Container {
 }
 
 function Root({ ...props }: Root.Props): React.JSX.Element {
-  return <Box<'table'> render={<table />} data-table="root" width='full' {...props} />;
+  return <Box<'table'> render={<table />} data-table="root" width="full" {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Table.Root.Props`
@@ -40,7 +40,7 @@ namespace Body {
 }
 
 function Footer({ ...props }: Footer.Props): React.JSX.Element {
-  return <Box<'tfoot'> render={<tfoot />} data-table="footer" {...props} />;
+  return <Box<'tfoot'> render={<tfoot />} data-table="footer" variant="secondary" {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Table.Footer.Props`
@@ -49,7 +49,7 @@ namespace Footer {
 }
 
 function Row({ ...props }: Row.Props): React.JSX.Element {
-  return <Box<'tr'> render={<tr />} data-table="row" bordered="bottom" {...props} />;
+  return <Box<'tr'> render={<tr />} data-table="row" {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Table.Row.Props`
@@ -58,7 +58,7 @@ namespace Row {
 }
 
 function Head({ ...props }: Head.Props): React.JSX.Element {
-  return <Box<'th'> render={<th />} data-table="head" {...props} />;
+  return <Box<'th'> render={<th />} data-table="head" px="md" py="sm"  textAlign="start" {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Table.Head.Props`
@@ -67,7 +67,7 @@ namespace Head {
 }
 
 function Cell({ ...props }: Cell.Props): React.JSX.Element {
-  return <Box<'td'> render={<td />} data-table="cell" {...props} />;
+  return <Box<'td'> render={<td />} px="md"  py="sm" data-table="cell" {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Table.Cell.Props`

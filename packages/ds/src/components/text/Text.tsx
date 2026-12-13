@@ -2,6 +2,7 @@ import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 
 import { paintName, type SurfaceTone } from '../../lib/paint';
+import type { TextAlignment } from '../../types';
 
 type TextRole =
   | 'display'
@@ -21,8 +22,6 @@ type TextRole =
   | 'code'
   | 'field';
 
-type TextAlign = 'start' | 'center' | 'end';
-
 /** How strong the text color is within its tone: `strong` is the main text color. */
 type TextEmphasis = 'strong' | 'subtle' | 'muted';
 
@@ -39,7 +38,7 @@ type TextOverflow = 'truncate' | 'clamp-1' | 'clamp-2' | 'clamp-3' | 'break' | '
 type TextProps<Element extends React.ElementType = 'span'> = useRender.ComponentProps<Element> & {
   /** The text role: size, weight, leading, family, and color come from it. Left unset, the text inherits. */
   variant?: TextRole;
-  align?: TextAlign;
+  align?: TextAlignment;
   /**
    * The color family of the text. Left unset, the text keeps the color it inherits (or its role's color).
    * Without `emphasis` the text takes the tone's `strong` level.
@@ -91,7 +90,7 @@ function Text({
 namespace Text {
   export type Props<Element extends React.ElementType = 'span'> = TextProps<Element>;
   export type Role = TextRole;
-  export type Align = TextAlign;
+  export type Align = TextAlignment;
   export type Emphasis = TextEmphasis;
   export type LineHeight = TextLineHeight;
   export type Overflow = TextOverflow;
