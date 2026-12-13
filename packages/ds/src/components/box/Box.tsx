@@ -12,6 +12,7 @@ import type {
   BoxGap,
   BoxHeight,
   BoxMaxHeight,
+  BoxOffset,
   BoxOverflow,
   BoxPadding,
   BoxPaddingProps,
@@ -92,7 +93,7 @@ function Box({
   radiusBottomEnd,
   shadow,
   z,
-  position,
+  position, top, bottom,
   overflow,
   overflowX,
   overflowY,
@@ -133,7 +134,7 @@ function Box({
       radiusBottomEnd,
       shadow,
       z,
-      position,
+      position, top, bottom,
       overflow,
       overflowX,
       overflowY,
@@ -164,6 +165,7 @@ namespace Box {
   export type BorderType = BoxBorderType;
   export type BorderWidth = BoxBorderWidth;
   export type Gap = BoxGap;
+  export type Offset = BoxOffset;
   export type Overflow = BoxOverflow;
   export type Padding = BoxPadding;
   export type PaddingSide = BoxPaddingSide;

@@ -35,68 +35,85 @@ const NO_PAYMENTS: Payment[] = [];
 
 const columnHelper = createColumnHelper<DataTableFeatures, Payment>();
 
-const COLUMNS = columnHelper.columns([
-  columnHelper.display({
-    id: 'select',
-    header: ({ table }) => <DataTable.SelectAll table={table} />,
-    cell: ({ row }) => <DataTable.SelectRow row={row} />,
-    enableHiding: false,
-  }),
-  columnHelper.accessor('status', {
-    header: ({ column }) => <DataTable.ColumnHeader column={column} title="Status" />,
-  }),
-  columnHelper.accessor('email', {
-    header: ({ column }) => <DataTable.ColumnHeader column={column} title="Email" />,
-  }),
-  columnHelper.accessor('amount', {
-    header: ({ column }) => (
-      <Flex.Root justify="flex-end"><DataTable.ColumnHeader column={column} title="Amount" /></Flex.Root>
-    ),
-    cell: ({ getValue }) => <Text align="end" numeric render={<div />}>{`$${getValue().toFixed(2)}`}</Text>,
-  }),
-  columnHelper.display({
-    id: 'actions',
-    cell: ({ row }) => (
-      <Flex.Root justify="flex-end">
-        <DropdownMenu.Root>
-          <DropdownMenu.Trigger aria-label={`Actions for ${row.original.id}`} variant="ghost" size="sm" shape="icon">
-            <Icon name="more-horizontal" />
-          </DropdownMenu.Trigger>
-          <DropdownMenu.Portal>
-            <DropdownMenu.Positioner align="end">
-              <DropdownMenu.Popup>
-                <DropdownMenu.Content>
-                  <DropdownMenu.Item onClick={() => void navigator.clipboard.writeText(row.original.id)}>
-                    <List.ItemTitle>Copy payment ID</List.ItemTitle>
-                  </DropdownMenu.Item>
-                  <DropdownMenu.Item variant="destructive">
-                    <List.ItemTitle>Delete</List.ItemTitle>
-                  </DropdownMenu.Item>
-                </DropdownMenu.Content>
-              </DropdownMenu.Popup>
-            </DropdownMenu.Positioner>
-          </DropdownMenu.Portal>
-        </DropdownMenu.Root>
-      </Flex.Root>
-    ),
-    enableHiding: false,
-  }),
-]);
+/** The columns of the payments table; `total` adds a footer under the amounts. */
+function createColumns(total?: () => React.JSX.Element) {
+  return columnHelper.columns([
+    columnHelper.display({
+      id: 'select',
+      size: 48,
+      header: ({ table }) => <DataTable.SelectAll table={table} />,
+      cell: ({ row }) => <DataTable.SelectRow row={row} />,
+      enableHiding: false,
+    }),
+    columnHelper.accessor('status', {
+      size: 140,
+      header: ({ column }) => <DataTable.ColumnHeader column={column} title="Status" />,
+    }),
+    columnHelper.accessor('email', {
+      header: ({ column }) => <DataTable.ColumnHeader column={column} title="Email" />,
+    }),
+    columnHelper.accessor('amount', {
+      footer: total,
+      header: ({ column }) => (
+        <Flex.Root justify="flex-end"><DataTable.ColumnHeader column={column} title="Amount" /></Flex.Root>
+      ),
+      cell: ({ getValue }) => <Text align="end" numeric render={<div />}>{`$${getValue().toFixed(2)}`}</Text>,
+    }),
+    columnHelper.display({
+      id: 'actions',
+      size: 64,
+      cell: ({ row }) => (
+        <Flex.Root justify="flex-end">
+          <DropdownMenu.Root>
+            <DropdownMenu.Trigger aria-label={`Actions for ${row.original.id}`} variant="ghost" size="sm" shape="icon">
+              <Icon name="more-horizontal" />
+            </DropdownMenu.Trigger>
+            <DropdownMenu.Portal>
+              <DropdownMenu.Positioner align="end">
+                <DropdownMenu.Popup>
+                  <DropdownMenu.Content>
+                    <DropdownMenu.Item onClick={() => void navigator.clipboard.writeText(row.original.id)}>
+                      <List.ItemTitle>Copy payment ID</List.ItemTitle>
+                    </DropdownMenu.Item>
+                    <DropdownMenu.Item variant="destructive">
+                      <List.ItemTitle>Delete</List.ItemTitle>
+                    </DropdownMenu.Item>
+                  </DropdownMenu.Content>
+                </DropdownMenu.Popup>
+              </DropdownMenu.Positioner>
+            </DropdownMenu.Portal>
+          </DropdownMenu.Root>
+        </Flex.Root>
+      ),
+      enableHiding: false,
+    }),
+  ]);
+}
+
+const COLUMNS = createColumns();
+
+const COLUMNS_WITH_TOTAL = createColumns(() => {
+  const total = PAYMENTS.reduce((sum, payment) => sum + payment.amount, 0);
+  return <Text align="end" numeric render={<div />}>{`$${total.toFixed(2)}`}</Text>;
+});
 
 const COLUMN_LABELS = { status: 'Status', email: 'Email', amount: 'Amount' };
 
 type PaymentsProps = {
   data?: Payment[]
   gap?: DataTable.Root.Props<Payment>['gap']
+  content?: DataTable.Content.Props
+  columns?: typeof COLUMNS
+  pinning?: { start: string[], end: string[] }
 };
 
-function Payments({ data = PAYMENTS, gap }: PaymentsProps): React.JSX.Element {
+function Payments({ data = PAYMENTS, gap, content, columns = COLUMNS, pinning }: PaymentsProps): React.JSX.Element {
   const table = useTable({
     features: dataTableFeatures,
-    columns: COLUMNS,
+    columns,
     data,
     getRowId: (payment) => payment.id,
-    initialState: { pagination: { pageIndex: 0, pageSize: 10 } },
+    initialState: { pagination: { pageIndex: 0, pageSize: 10 }, columnPinning: pinning },
   });
   return (
     <DataTable.Root table={table} gap={gap}>
@@ -104,7 +121,7 @@ function Payments({ data = PAYMENTS, gap }: PaymentsProps): React.JSX.Element {
         <DataTable.Filter columnId="email" aria-label="Filter emails" placeholder="Filter emails..." width="md" />
         <DataTable.ViewOptions labels={COLUMN_LABELS} />
       </Flex.Root>
-      <DataTable.Content />
+      <DataTable.Content {...content} />
       <Text emphasis="subtle">
         {`${table.getFilteredSelectedRowModel().rows.length} of ${table.getFilteredRowModel().rows.length} row(s) selected.`}
       </Text>
@@ -126,8 +143,8 @@ const meta = {
     docs: {
       description: {
         component:
-          'A `Table` driven by a TanStack Table instance, with sorting, row selection, filtering, column visibility '
-          + 'and pagination. Call `useTable` with `dataTableFeatures`, then compose `DataTable.Filter`, '
+          'A `Table` driven by a TanStack Table instance, with sorting, row selection, filtering, column visibility, '
+          + 'pagination, a sticky header and footer, and pinned columns. Call `useTable` with `dataTableFeatures`, then compose `DataTable.Filter`, '
           + '`DataTable.ViewOptions`, `DataTable.Content` and `DataTable.Pagination` inside `DataTable.Root`. '
           + 'Use `Table` for rows that need none of this.',
       },
@@ -148,6 +165,52 @@ export const Demo: Story = {
 export const Empty: Story = {
   parameters: { docs: { description: { story: 'Without rows the body shows the `empty` message of `DataTable.Content`.' } } },
   render: () => <Payments data={NO_PAYMENTS} />,
+};
+
+export const StickyHeaderAndFooter: Story = {
+  parameters: { docs: { description: { story: '`maxHeight` scrolls the rows, while `stickyHeader` and `stickyFooter` keep the titles and the total in view.' } } },
+  render: () => <Payments columns={COLUMNS_WITH_TOTAL} content={{ maxHeight: 'lg', stickyHeader: true, stickyFooter: true }} />,
+  play: async ({ canvas }) => {
+    const frame = canvas.getByRole('table').parentElement;
+    if (frame === null) {
+      throw new Error('The table has no frame');
+    }
+    const header = canvas.getByRole('columnheader', { name: 'Email' });
+    const total = canvas.getByRole('cell', { name: '$5826.00' });
+    frame.scrollTop = frame.scrollHeight / 4;
+    await expect(frame.scrollTop).toBeGreaterThan(0);
+    await expect(header.getBoundingClientRect().top).toBeCloseTo(frame.getBoundingClientRect().top, -1);
+    await expect(total.getBoundingClientRect().bottom).toBeCloseTo(frame.getBoundingClientRect().bottom, -1);
+  },
+};
+
+export const PinnedColumns: Story = {
+  parameters: { docs: { description: { story: 'Columns in the `columnPinning` state stay at the start or end while the others scroll.' } } },
+  render: () => (
+    <Payments
+      columns={COLUMNS_WITH_TOTAL}
+      pinning={{ start: ['select', 'status'], end: ['actions'] }}
+      content={{ width: '3xl', maxHeight: 'lg', stickyHeader: true, stickyFooter: true }}
+    />
+  ),
+  play: async ({ canvas }) => {
+    const frame = canvas.getByRole('table').parentElement;
+    if (frame === null) {
+      throw new Error('The table has no frame');
+    }
+    const select = canvas.getByRole('columnheader', { name: 'Select all rows on this page' });
+    const status = canvas.getByRole('columnheader', { name: 'Status' });
+    const email = canvas.getByRole('columnheader', { name: 'Email' });
+    const [action] = canvas.getAllByRole('button', { name: /^Actions for/u });
+    const emailLeft = email.getBoundingClientRect().left;
+    const actionLeft = action.getBoundingClientRect().left;
+    frame.scrollLeft = 48;
+    await expect(frame.scrollLeft).toBeGreaterThan(0);
+    await expect(email.getBoundingClientRect().left).toBeLessThan(emailLeft);
+    await expect(action.getBoundingClientRect().left).toBeCloseTo(actionLeft, -1);
+    await expect(select.getBoundingClientRect().left).toBeCloseTo(frame.getBoundingClientRect().left, -1);
+    await expect(status.getBoundingClientRect().left).toBeCloseTo(select.getBoundingClientRect().right, -1);
+  },
 };
 
 export const SortFromHeader: Story = {

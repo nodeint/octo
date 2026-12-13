@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Add the `top` and `bottom` props to Box, so a `sticky` box can hold to an edge.
+- Add the `stickyHeader`, `stickyFooter`, and `maxHeight` props to `DataTable.Content`, and render column `footer`
+  definitions.
+- Add column pinning to `DataTable`: columns in the table's `columnPinning` state stay at the start or end.
 - Add the `DataTable` component: `Table` driven by TanStack Table v9, with sorting, row selection, column
   filtering, column visibility and pagination.
 - Add components: `Accordion`, `Action`, `ActionLink`, `AppShell`, `Calendar`, `DatePicker`, `Float`, `Header`,

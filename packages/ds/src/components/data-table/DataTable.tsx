@@ -1,8 +1,9 @@
 'use client';
 
-import type { Column, HeaderGroup, ReactTable, Row as TableRow, RowData } from '@tanstack/react-table';
+import type { Column, Header, HeaderGroup, ReactTable, Row as TableRow, RowData } from '@tanstack/react-table';
 import * as React from 'react';
 
+import type { Box } from '../box';
 import { Checkbox } from '../checkbox';
 import { DropdownMenu } from '../dropdown-menu';
 import { Icon } from '../icon';
@@ -12,8 +13,15 @@ import { Pagination as PaginationBase } from '../pagination';
 import { Stack } from '../stack';
 import { Table } from '../table';
 import type { DataTableFeatures } from './features';
+import { getPinnedHeaderProps, getPinnedProps } from './pinning';
 
 type DataTableInstance<TData extends RowData> = ReactTable<DataTableFeatures, TData>;
+
+/** The fill of the table frame and of the cells pinned over it. */
+const SURFACE_PAINT = { tone: 'base', emphasis: 'surface' } as const;
+/** The fill of a header or footer band. */
+const BAND_PAINT = { variant: 'secondary' } as const;
+const SELECTED_PAINT = BAND_PAINT;
 
 const DataTableContext = React.createContext<DataTableInstance<RowData> | null>(null);
 
@@ -61,19 +69,30 @@ function toAriaSort(direction: false | 'asc' | 'desc'): React.AriaAttributes['ar
 type HeaderRowProps = {
   table: DataTableInstance<RowData>
   headerGroup: HeaderGroup<DataTableFeatures, RowData>
+  paint: Box.Paint
 };
 
-function HeaderRow({ table, headerGroup }: HeaderRowProps): React.JSX.Element {
+function HeaderRow({ table, headerGroup, paint }: HeaderRowProps): React.JSX.Element {
   return (
     <Table.Row>
       {headerGroup.headers.map((header) => (
-        <Table.Head key={header.id} colSpan={header.colSpan} aria-sort={toAriaSort(header.column.getIsSorted())}>
+        <Table.Head
+          key={header.id}
+          colSpan={header.colSpan}
+          aria-sort={toAriaSort(header.column.getIsSorted())}
+          {...getPinnedHeaderProps(header, paint)}
+        >
           {header.isPlaceholder ? null : <table.FlexRender header={header} />}
         </Table.Head>
       ))}
     </Table.Row>
   );
 }
+
+type FooterRowProps = {
+  table: DataTableInstance<RowData>
+  footerGroup: HeaderGroup<DataTableFeatures, RowData>
+};
 
 type BodyRowProps = {
   table: DataTableInstance<RowData>
@@ -83,6 +102,8 @@ type BodyRowProps = {
 
 function BodyRow({ table, row, isLast }: BodyRowProps): React.JSX.Element {
   const isSelected = row.getIsSelected();
+  // A pinned cell needs an opaque fill of its own: the columns scroll under it.
+  const paint = isSelected ? SELECTED_PAINT : SURFACE_PAINT;
   return (
     <Table.Row
       bordered={isLast ? false : 'bottom'}
@@ -90,7 +111,10 @@ function BodyRow({ table, row, isLast }: BodyRowProps): React.JSX.Element {
       data-selected={isSelected ? '' : undefined}
     >
       {row.getVisibleCells().map((cell) => (
-        <Table.Cell key={cell.id}>
+        <Table.Cell
+          key={cell.id}
+          {...getPinnedProps(cell.column, cell.column.getSize(), paint)}
+        >
           <table.FlexRender cell={cell} />
         </Table.Cell>
       ))}
@@ -98,17 +122,68 @@ function BodyRow({ table, row, isLast }: BodyRowProps): React.JSX.Element {
   );
 }
 
-/** The table of the current page: a header from the column definitions, the rows, or `empty` without rows. */
-function Content({ empty = 'No results.', children, ...props }: Content.Props): React.JSX.Element {
+function FooterRow({ table, footerGroup }: FooterRowProps): React.JSX.Element {
+  return (
+    <Table.Row>
+      {footerGroup.headers.map((header) => (
+        <Table.Cell
+          key={header.id}
+          colSpan={header.colSpan}
+          {...getPinnedHeaderProps(header, BAND_PAINT)}
+        >
+          {header.isPlaceholder ? null : <table.FlexRender footer={header} />}
+        </Table.Cell>
+      ))}
+    </Table.Row>
+  );
+}
+
+function hasFooter(header: Header<DataTableFeatures, RowData>): boolean {
+  return !header.isPlaceholder && header.column.columnDef.footer !== undefined;
+}
+
+/** The footer groups that have something to show: a column without `footer` leaves its cell empty. */
+function getFilledFooterGroups(table: DataTableInstance<RowData>): HeaderGroup<DataTableFeatures, RowData>[] {
+  return table.getFooterGroups().filter((footerGroup) => footerGroup.headers.some(hasFooter));
+}
+
+// Above the pinned body cells, which are `raised`.
+const STICKY_HEADER = { position: 'sticky', top: '0', z: 'chrome', ...BAND_PAINT } as const;
+
+const STICKY_FOOTER = { position: 'sticky', bottom: '0', z: 'chrome' } as const;
+
+/**
+ * The table of the current page: a header from the column definitions, the rows, or `empty` without rows, and a
+ * footer when a column defines `footer`. Columns in the table's `columnPinning` state stay in view while the others
+ * scroll; give each a `size` that fits its content, because the offsets of pinned columns add up those sizes.
+ */
+function Content({
+  empty = 'No results.',
+  stickyHeader = false,
+  stickyFooter = false,
+  maxHeight,
+  children,
+  ...props
+}: Content.Props): React.JSX.Element {
   const table = useDataTable('DataTable.Content');
   const { rows } = table.getRowModel();
+  const footerGroups = getFilledFooterGroups(table);
   return (
-    <Table.Container data-data-table="container">
+    <Table.Container
+      data-data-table="container"
+      maxHeight={maxHeight}
+      {...(table.getIsSomeColumnsPinned() ? SURFACE_PAINT : {})}
+    >
       <Table.Root data-data-table="table" {...props}>
         {children}
-        <Table.Header>
+        <Table.Header {...(stickyHeader ? STICKY_HEADER : {})}>
           {table.getHeaderGroups().map((headerGroup) => (
-            <HeaderRow key={headerGroup.id} table={table} headerGroup={headerGroup} />
+            <HeaderRow
+              key={headerGroup.id}
+              table={table}
+              headerGroup={headerGroup}
+              paint={stickyHeader ? BAND_PAINT : SURFACE_PAINT}
+            />
           ))}
         </Table.Header>
         <Table.Body>
@@ -121,6 +196,13 @@ function Content({ empty = 'No results.', children, ...props }: Content.Props): 
             </Table.Row>
           )}
         </Table.Body>
+        {footerGroups.length > 0 && (
+          <Table.Footer {...(stickyFooter ? STICKY_FOOTER : {})}>
+            {footerGroups.map((footerGroup) => (
+              <FooterRow key={footerGroup.id} table={table} footerGroup={footerGroup} />
+            ))}
+          </Table.Footer>
+        )}
       </Table.Root>
     </Table.Container>
   );
@@ -131,6 +213,12 @@ namespace Content {
   export type Props = Table.Root.Props & {
     /** What the body shows when there are no rows. */
     empty?: React.ReactNode
+    /** Keeps the header in view while the rows scroll. Needs `maxHeight`. */
+    stickyHeader?: boolean
+    /** Keeps the footer in view while the rows scroll. Needs `maxHeight`. */
+    stickyFooter?: boolean
+    /** The tallest the table frame grows before its rows scroll; see `Box` `maxHeight`. */
+    maxHeight?: Box.MaxHeight
   };
 }
 

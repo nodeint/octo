@@ -124,7 +124,7 @@ function renderAction({
   variant, tone, emphasis, size, shape, justify, underline, bleed, width, height,
   radius, radiusTop, radiusBottom, radiusStart, radiusEnd,
   radiusTopStart, radiusTopEnd, radiusBottomStart, radiusBottomEnd,
-  shadow, z, position, overflow, overflowX, overflowY, flex, gap,
+  shadow, z, position, top, bottom, overflow, overflowX, overflowY, flex, gap,
   p, px, py, pt, pb, ps, pe, bordered, borderWidth, borderType,
   className, render,
   ...props
@@ -154,6 +154,7 @@ function renderAction({
       shadow,
       z,
       position,
+      top, bottom,
       overflow,
       overflowX,
       overflowY,

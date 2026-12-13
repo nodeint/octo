@@ -631,6 +631,14 @@
   }
 }
 
+[data-box-top='0'] {
+  top: 0;
+}
+
+[data-box-bottom='0'] {
+  bottom: 0;
+}
+
 [data-box-text-align='start'] {
   text-align: start;
 }

@@ -69,6 +69,8 @@ const meta = {
     shadow: { control: 'inline-radio', options: [undefined, 'none', 'resting', 'raised', 'floating', 'overlay'] , description: 'The elevation role.' },
     z: { control: 'inline-radio', options: [undefined, ...ZS], description: 'The stacking step. Takes effect on a positioned box or a flex or grid item.' },
     position: { control: 'inline-radio', options: [undefined, ...POSITIONS], description: 'The positioning scheme. `relative` anchors a `Float` inside the box.' },
+    top: { control: 'inline-radio', options: [undefined, '0'], description: 'The offset from the top edge of a positioned box. A `sticky` box needs one to stick.' },
+    bottom: { control: 'inline-radio', options: [undefined, '0'], description: 'The offset from the bottom edge of a positioned box.' },
     overflow: { control: 'inline-radio', options: [undefined, ...OVERFLOWS], description: 'Clipping or scrolling of overflowing content on both axes.' },
     overflowX: { control: 'inline-radio', options: [undefined, ...OVERFLOWS], description: 'Overflow on the inline axis. Wins over `overflow`.' },
     overflowY: { control: 'inline-radio', options: [undefined, ...OVERFLOWS], description: 'Overflow on the block axis. Wins over `overflow`.' },
@@ -415,6 +417,23 @@ export const Positions: Story = {
         <Captioned key={position} caption={`position="${position}"`}>
           <Box position="relative" variant="outline" radius="md" height="sm" width="sm">
             <Sample position={position} variant="secondary" radius="md" label={position} style={{ inset: '1rem auto auto 1rem' }} />
+          </Box>
+        </Captioned>
+      ))}
+    </Stack>
+  ),
+};
+
+export const Offsets: Story = {
+  parameters: { docs: { description: { story: 'A sticky box holds to the edge it has an offset from while the frame scrolls.' } } },
+  render: () => (
+    <Stack orientation="horizontal" gap="xl" align="start">
+      {(['top', 'bottom'] as const).map((edge) => (
+        <Captioned key={edge} caption={`${edge}="0"`}>
+          <Box variant="outline" radius="md" height="sm" width="sm" overflowY="auto" tabIndex={0}>
+            {edge === 'bottom' && <Box height="md" p="md">Rows above</Box>}
+            <Sample position="sticky" {...{ [edge]: '0' }} variant="secondary" label="Stays in view" />
+            {edge === 'top' && <Box height="md" p="md">Rows below</Box>}
           </Box>
         </Captioned>
       ))}

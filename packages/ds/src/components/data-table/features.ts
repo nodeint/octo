@@ -1,5 +1,7 @@
 import {
   columnFilteringFeature,
+  columnPinningFeature,
+  columnSizingFeature,
   columnVisibilityFeature,
   createFilteredRowModel,
   createPaginatedRowModel,
@@ -19,6 +21,8 @@ import {
  */
 export const dataTableFeatures = tableFeatures({
   columnFilteringFeature,
+  columnPinningFeature,
+  columnSizingFeature,
   columnVisibilityFeature,
   rowPaginationFeature,
   rowSelectionFeature,

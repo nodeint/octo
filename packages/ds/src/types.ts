@@ -27,6 +27,9 @@ type BoxZ = 'base' | 'raised' | 'chrome' | 'floating' | 'top';
 /** The CSS `position`. A positioned box anchors a `Float` and takes `z`. */
 type BoxPosition = 'static' | 'relative' | 'absolute' | 'fixed' | 'sticky';
 
+/** An offset from an edge of the containing block or, for a sticky box, of its scroll container. */
+type BoxOffset = '0';
+
 /** What a box does with content that overflows it. `clip` crops without making a scroll container. */
 type BoxOverflow = 'visible' | 'hidden' | 'clip' | 'auto' | 'scroll';
 
@@ -102,6 +105,10 @@ type BoxStyleProps = {
   z?: BoxZ;
   /** The positioning scheme. `relative` makes the box the anchor of a `Float` inside it. */
   position?: BoxPosition;
+  /** The CSS `top`. A `sticky` box sticks to that edge once it gets an offset. */
+  top?: BoxOffset;
+  /** The CSS `bottom`. */
+  bottom?: BoxOffset;
   /** Clipping or scrolling of overflowing content on both axes. `overflowX` and `overflowY` win over it. */
   overflow?: BoxOverflow;
   /** Overflow on the inline axis. Wins over `overflow`. */
@@ -152,6 +159,7 @@ export type {
   BoxGap,
   BoxHeight,
   BoxMaxHeight,
+  BoxOffset,
   BoxOverflow,
   BoxPadding,
   BoxPaddingProps,
