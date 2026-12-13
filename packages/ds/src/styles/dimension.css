@@ -117,7 +117,7 @@
    * action: buttons, badges, tabs. A `calc(padding - border)` reads the same set as the border it offsets.
    * A stronger line (Box `borderWidth="thick"`, a thick Separator) is twice its set.
    */
-  --surface-border-width: 0.0625rem;
-  --field-border-width: 0.0625rem;
-  --action-border-width: 0.0625rem;
+  --surface-border-width: 1px;
+  --field-border-width: 1px;
+  --action-border-width:  1px;
 }
