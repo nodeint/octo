@@ -7,6 +7,10 @@ import { useTheme } from '@workspace/ds/theme-provider';
 import { Toast } from '@workspace/ds/toast';
 import { NavLink, Outlet, useLocation } from 'react-router';
 
+import { type BreadcrumbHandle, RouteBreadcrumb } from '../../components/route-breadcrumb';
+
+export const handle = { breadcrumb: 'Admin' } satisfies BreadcrumbHandle;
+
 export default function AdminLayout(): React.ReactElement {
   const { mode, setMode } = useTheme();
   const { pathname } = useLocation();
@@ -61,9 +65,12 @@ export default function AdminLayout(): React.ReactElement {
           </Sidebar.Root>
           <AppShell.Page>
             <AppShell.Header ps="md" justify='space-between'>
-              <Sidebar.Trigger>
-                <Icon name="panel-left" />
-              </Sidebar.Trigger>
+              <Stack orientation="horizontal" gap="md">
+                <Sidebar.Trigger>
+                  <Icon name="panel-left" />
+                </Sidebar.Trigger>
+                <RouteBreadcrumb />
+              </Stack>
               <Stack alignSelf="end">
                 <LightModeMenu value={mode} onValueChange={setMode} />
               </Stack>

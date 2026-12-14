@@ -2,6 +2,7 @@ import { DataTable } from '@workspace/ds/data-table';
 import { Stack } from '@workspace/ds/stack';
 import { useNavigation, useRevalidator } from 'react-router';
 
+import type { BreadcrumbHandle } from '../../components/route-breadcrumb';
 import { UsersDialogs } from '../../features/users/components/dialogs/users-dialogs';
 import { UsersHeader } from '../../features/users/components/filters/users-header';
 import { UsersStats } from '../../features/users/components/filters/users-stats';
@@ -18,6 +19,8 @@ import { parseUserQuery, type UserCounts, type UserPage } from '../../features/u
 import { handleUserAction } from '../../features/users/server/user-action.server';
 import { listUsers } from '../../features/users/server/user-store.server';
 import type { Route } from './+types/users';
+
+export const handle = { breadcrumb: 'Users' } satisfies BreadcrumbHandle;
 
 export function meta(): Route.MetaDescriptors {
   return [{ title: 'Users' }];
