@@ -129,7 +129,7 @@ export const Demo: Story = {
 
 export const WithoutIcons: Story = {
   parameters: {
-    docs: { description: { story: 'Rows with no leading icon: the guide falls back to the middle of the indent.' } },
+    docs: { description: { story: 'Rows with no leading icon: the guide falls back to the inline-start edge of the branch.' } },
   },
   render: () => (
     <Tree.Root aria-label="Sections">

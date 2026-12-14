@@ -1,6 +1,6 @@
 /*
  * Contract: [data-accordion='root'] (a Stack), [data-accordion='item'], [data-accordion='header'], [data-accordion='trigger'], [data-accordion='icon'],
- * [data-accordion='content']. The icon and panel add the `disclosure` recipe classes, which own the turn and the height
+ * [data-accordion='content'], [data-accordion='guide']. The icon and panel add the `disclosure` recipe classes, which own the turn and the height
  * animation; this file hands the recipe its input tokens. Items have no border; place an AccordionSeparator between them.
  * --accordion-icon-open-rotate (180deg) sets the turn of the icon while its trigger has data-panel-open.
  */

@@ -3,6 +3,7 @@ import { Box } from '@workspace/ds/box';
 import { Button } from '@workspace/ds/button';
 import { Collapsible } from '@workspace/ds/collapsible';
 import { Grid } from '@workspace/ds/grid';
+import { Guide } from '@workspace/ds/guide';
 import { Input } from '@workspace/ds/input';
 import { Stack } from '@workspace/ds/stack';
 import { Text } from '@workspace/ds/text';
@@ -39,7 +40,7 @@ const meta = {
         component: 'An inline disclosure that animates the height of one panel. Use it for secondary details, '
           + 'such as deployment metadata, and use Tabs to switch between peer views. Compose the trigger with '
           + 'Button through `render` for a styled control, add Collapsible.Icon for a visual state cue, and put '
-          + 'Collapsible.Guide or any block padding inside Collapsible.Panel so it can collapse to zero height.',
+          + 'Collapsible.Guide in Collapsible.Panel, and any block padding on an element inside it so the panel can collapse to zero height.',
       },
     },
   },
@@ -192,12 +193,14 @@ function Group({ label, children }: { label: string; children: ReactNode }): Rea
   return (
     <Collapsible.Root defaultOpen>
       <Collapsible.Trigger render={<TextButton variant="ghost" />}>
-        <Collapsible.Icon name="chevron-right" style={RIGHT_CHEVRON_TURN} />
+        <Guide.Anchor><Collapsible.Icon name="chevron-right" style={RIGHT_CHEVRON_TURN} /></Guide.Anchor>
         <Text variant="label">{label}</Text>
       </Collapsible.Trigger>
-      <Collapsible.Panel><Box pt="xs">
-        <Collapsible.Guide py="sm">{children}</Collapsible.Guide>
-      </Box></Collapsible.Panel>
+      <Collapsible.Panel>
+        <Collapsible.Guide>
+          <Box py="sm">{children}</Box>
+        </Collapsible.Guide>
+      </Collapsible.Panel>
     </Collapsible.Root>
   );
 }
@@ -231,11 +234,13 @@ function ReleaseNotes({ children, label }: { children: ReactNode; label: string 
         <Text variant="label">{label}</Text>
         <Collapsible.Icon />
       </Collapsible.Trigger>
-      <Collapsible.Panel><Box pt="xs">
-        <Collapsible.Guide py="sm">
-          <Text render={<p />} variant="body-sm" style={{ margin: 0 }}>{children}</Text>
+      <Collapsible.Panel>
+        <Collapsible.Guide>
+          <Box py="sm">
+            <Text render={<p />} variant="body-sm" style={{ margin: 0 }}>{children}</Text>
+          </Box>
         </Collapsible.Guide>
-      </Box></Collapsible.Panel>
+      </Collapsible.Panel>
     </Collapsible.Root>
   );
 }

@@ -2,6 +2,7 @@ import * as React from 'react';
 
 import { Box } from '../box';
 import { Collapsible as CollapsibleBase } from '../collapsible';
+import { Guide } from '../guide';
 import { Stack } from '../stack';
 import { Text } from '../text';
 import { TextButton } from '../text-button';
@@ -61,13 +62,18 @@ namespace Line {
   };
 }
 
-/** The line's mark: an `Icon` or a `Spinner`. It is hidden from assistive technology. */
+/**
+ * The line's mark: an `Icon` or a `Spinner`. It is hidden from assistive technology. In a `Trace.CollapsibleTrigger`
+ * it anchors the guide of the `Collapsible.Guide` below, which runs through its center.
+ */
 function Icon({ render, ...props }: Icon.Props): React.JSX.Element {
   const { status, emphasis } = React.useContext(LineContext);
+  const anchor = Guide.useAnchor<HTMLDivElement>();
   const isError = status === 'error';
   return (
     <Stack
       data-trace="icon"
+      ref={anchor}
       orientation="horizontal"
       gap="0"
       aria-hidden="true"
@@ -144,7 +150,7 @@ namespace CollapsibleTrigger {
   export type Props = CollapsibleBase.Trigger.Props;
 }
 
-/** The details. Put a `Collapsible.Guide` in it and the details inside the guide. */
+/** The details. Put the details in a `Collapsible.Guide`. */
 function CollapsibleContent({ render, ...props }: CollapsibleContent.Props): React.JSX.Element {
   return (
     <CollapsibleBase.Panel

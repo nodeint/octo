@@ -4,8 +4,9 @@ import { Collapsible as CollapsiblePrimitive } from '@base-ui/react/collapsible'
 import { useRender } from '@base-ui/react/use-render';
 import * as React from 'react';
 
-import { inlineCenterOffset, resolveTreeKey, type TreeKey, type TreeNavItem } from '../../lib/tree';
+import { resolveTreeKey, type TreeKey, type TreeNavItem } from '../../lib/tree';
 import { Collapsible } from '../collapsible';
+import { Guide as GuideBase } from '../guide';
 import { Icon as IconBase } from '../icon';
 import { List } from '../list';
 import { Stack } from '../stack';
@@ -184,7 +185,7 @@ function BranchElement({ render, state, ...props }: BranchElementProps): React.R
 /**
  * An item that opens onto a `Tree.Group`: a Base UI `Collapsible` rendered as a `li role="treeitem"`. `open`,
  * `defaultOpen` and `onOpenChange` are the Collapsible's, so each branch owns its state or the caller controls it.
- * It also holds `--tree-guide-x`, the place the guide of its group runs, which a `Tree.ItemIcon` in its row sets.
+ * It owns the guide of its group: `--guide-x` is the place the guide runs, which a `Tree.ItemIcon` in its row sets.
  */
 function Branch({ selected = false, render, ...props }: Branch.Props): React.JSX.Element {
   const level = React.useContext(TreeLevelContext);
@@ -193,6 +194,7 @@ function Branch({ selected = false, render, ...props }: Branch.Props): React.JSX
     <TreeItemContext value={context}>
       <CollapsiblePrimitive.Root
         data-tree="branch"
+        data-guide="owner"
         render={(rootProps, state) => (
           <BranchElement
             {...rootProps}
@@ -248,34 +250,12 @@ namespace Trigger {
 }
 
 /**
- * The leading icon of a row: an `Icon` with no wrapper, which reports where its center is, so the guide of the group
- * below runs through it whatever the icon size. A row without one gives its group a guide at the middle of the indent.
+ * The leading icon of a row: an `Icon` that reports where its center is (`Guide.useAnchor`), so the guide of the
+ * group below runs through it whatever the icon size. A row without one gives its group a guide at the inline-start
+ * edge of the branch.
  */
 function ItemIcon(props: ItemIcon.Props): React.JSX.Element {
-  const ref = React.useRef<SVGSVGElement>(null);
-
-  React.useLayoutEffect(() => {
-    const icon = ref.current;
-    const owner = icon?.closest('[data-tree="item"], [data-tree="branch"]');
-    // An icon of a leaf has no group to guide, and must not move the guide of the branch around it.
-    if (icon === null || !(owner instanceof HTMLElement) || owner.dataset.tree !== 'branch') {
-      return undefined;
-    }
-    const publish = (): void => {
-      const direction = getComputedStyle(owner).direction === 'rtl' ? 'rtl' : 'ltr';
-      const offset = inlineCenterOffset(owner.getBoundingClientRect(), icon.getBoundingClientRect(), direction);
-      owner.style.setProperty('--tree-guide-x', `${offset}px`);
-    };
-    publish();
-    const observer = new ResizeObserver(publish);
-    observer.observe(icon);
-    observer.observe(owner);
-    return () => {
-      observer.disconnect();
-      owner.style.removeProperty('--tree-guide-x');
-    };
-  }, []);
-
+  const ref = GuideBase.useAnchor<SVGSVGElement>();
   return <IconBase ref={ref} aria-hidden data-tree="item-icon" {...props} />;
 }
 
@@ -328,14 +308,14 @@ namespace Group {
   export type Props = CollapsiblePrimitive.Panel.Props;
 }
 
-/** The guide line of a `Tree.Group`, at `--tree-guide-x`. */
+/** The guide line of a `Tree.Group`, at `--guide-x`: a `Guide.Line`. */
 function Guide(props: Guide.Props): React.JSX.Element {
-  return <span aria-hidden data-tree="guide" {...props} />;
+  return <GuideBase.Line data-tree="guide" {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Tree.Guide.Props`
 namespace Guide {
-  export type Props = React.ComponentProps<'span'>;
+  export type Props = GuideBase.Line.Props;
 }
 
 /** The list of a `Tree.Group`: a `ul role="group"`. Put `Tree.Item` and `Tree.Branch` in it. */

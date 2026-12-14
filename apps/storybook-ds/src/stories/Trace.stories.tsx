@@ -143,7 +143,7 @@ export const Collapsible: Story = {
         <CollapsibleParts.Icon />
       </Trace.CollapsibleTrigger>
       <Trace.CollapsibleContent>
-        <CollapsibleParts.Guide py="xs">
+        <CollapsibleParts.Guide>
           <pre style={{ margin: 0, fontSize: '0.75rem', whiteSpace: 'pre-wrap' }}>
             {'$ node --version\nv24.18.0'}
           </pre>
@@ -171,7 +171,7 @@ export const OpenStateStory: Story = {
             <CollapsibleParts.Icon />
           </Trace.CollapsibleTrigger>
           <Trace.CollapsibleContent>
-            <CollapsibleParts.Guide py="xs">
+            <CollapsibleParts.Guide>
               <pre
                 style={{ margin: 0, fontSize: '0.75rem', whiteSpace: 'pre-wrap' }}
               >
@@ -191,7 +191,7 @@ export const OpenStateStory: Story = {
             <CollapsibleParts.Icon />
           </Trace.CollapsibleTrigger>
           <Trace.CollapsibleContent>
-            <CollapsibleParts.Guide py="xs">
+            <CollapsibleParts.Guide>
               <pre
                 style={{ margin: 0, fontSize: '0.75rem', whiteSpace: 'pre-wrap' }}
               >

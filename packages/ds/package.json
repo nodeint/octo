@@ -43,6 +43,7 @@
     "./flex": "./src/components/flex/index.ts",
     "./float": "./src/components/float/index.ts",
     "./grid": "./src/components/grid/index.ts",
+    "./guide": "./src/components/guide/index.ts",
     "./header": "./src/components/header/index.ts",
     "./icon": "./src/components/icon/index.ts",
     "./icons/lucide": "./src/components/icon/icons/lucide.ts",

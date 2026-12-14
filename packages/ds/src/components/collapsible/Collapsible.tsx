@@ -1,6 +1,7 @@
 import { Collapsible as CollapsiblePrimitive } from '@base-ui/react/collapsible';
 
 import { Box } from '../box';
+import { Guide as GuideBase } from '../guide';
 import { Icon as IconBase } from '../icon';
 import { Stack } from '../stack';
 
@@ -13,11 +14,12 @@ import { Stack } from '../stack';
  * The trigger has no default skin: pass `render` with the element you want, such as `Button` or `TextButton`.
  * Put a `Collapsible.Icon` in it to show the state: it turns while the panel is open.
  */
-function Root({ className, render, ...props }: Root.Props): React.JSX.Element {
+function Root({ render, ...props }: Root.Props): React.JSX.Element {
   return (
     <CollapsiblePrimitive.Root
       data-collapsible="root"
-      className={className}
+      data-guide="owner"
+    
       render={render ?? <Stack gap="0" />}
       {...props}
     />
@@ -33,11 +35,11 @@ namespace Root {
  * The toggle. It renders no skin of its own, a bare `<button>`:
  * pass `render` to wear one, such as `Button` or `List.ItemButton`.
  */
-function Trigger({ className, render, ...props }: Trigger.Props): React.JSX.Element {
+function Trigger({ render, ...props }: Trigger.Props): React.JSX.Element {
   return (
     <CollapsiblePrimitive.Trigger
       data-collapsible="trigger"
-      className={className}
+    
       render={render ?? <button />}
       {...props}
     />
@@ -53,12 +55,12 @@ namespace Trigger {
  * The panel. It animates its height down to 0, so padding or a border on the block axis would keep it open: put
  * block spacing on an element inside the panel. The default is a plain `Box`; pass `render` to change it.
  */
-function Panel({ className, render, ...props }: Panel.Props): React.JSX.Element {
+function Panel({ render, ...props }: Panel.Props): React.JSX.Element {
   return (
     <CollapsiblePrimitive.Panel
       data-collapsible="panel"
       data-disclosure="panel"
-      className={className}
+    
       render={render ?? <Box />}
       {...props}
     />
@@ -71,48 +73,36 @@ namespace Panel {
 }
 
 /**
- * A guide line along the inline start edge of the content, which it indents from the line. Put it inside a
- * `Collapsible.Panel` and the content inside it. It renders a `Box`: `bordered`, `borderWidth` and `ps` default to
- * `start`, `thick` and `md`, and any `Box` prop you pass wins. Block spacing goes on it, not on the panel.
+ * The content of a `Collapsible.Panel` with a guide line along its inline start edge: a `Guide.Content` with a
+ * `Guide.Line` in it, then your children, in from the line by `ps` (default `md`). The line runs through the center
+ * of a `Guide.Anchor` in the trigger, else along the inline-start edge of the content.
  */
-function Guide({
-  className,
-  bordered = 'start',
-  borderWidth = 'thick',
-  ps = 'md',
-  py = 'xs',
-  ...props
-}: Guide.Props): React.JSX.Element {
+function Guide({ children, ...props }: Guide.Props): React.JSX.Element {
   return (
-    <Box
-      data-collapsible="guide"
-      className={className}
-      bordered={bordered}
-      borderWidth={borderWidth}
-      ps={ps}
-      py={py}
-      {...props}
-    />
+    <GuideBase.Content data-collapsible="guide" {...props}>
+      <GuideBase.Line />
+      {children}
+    </GuideBase.Content>
   );
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Collapsible.Guide.Props`
 namespace Guide {
-  export type Props = Box.Props;
+  export type Props = GuideBase.Content.Props;
 }
 
 /**
  * The glyph of a `Collapsible.Trigger`. It is a `chevron-down` that turns half a turn while the panel is open; `name`
  * picks another glyph, and `--collapsible-icon-open-rotate` on it sets the turn (`90deg` for a `chevron-right`).
  */
-function Icon({ name = 'chevron-down', className, ...props }: Icon.Props): React.ReactNode {
+function Icon({ name = 'chevron-down', ...props }: Icon.Props): React.ReactNode {
   return (
     <IconBase
       name={name}
       aria-hidden
       data-collapsible="icon"
       data-disclosure="icon"
-      className={className}
+    
       {...props}
     />
   );

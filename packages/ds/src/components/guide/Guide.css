@@ -1,0 +1,31 @@
+/*
+ * Contract: [data-guide='owner'], [data-guide='line'], [data-guide='anchor'] (and [data-guide='content'], which has no rule).
+ * The guide line of a disclosure: a thin rule in the panel of a Tree, Collapsible or Accordion, running down the
+ * inline-start side of its content (Guide.Content). The owner is the element that holds both the row and its panel.
+ * --guide-x       where the line runs, from the inline-start edge of the owner. A Guide.Anchor or `Guide.useAnchor` in
+ *                 the owner's row sets it to the center of the mark; without one it is 0, the inline-start edge.
+ * --guide-width   the thickness of the line (default 1px)
+ * --guide-inset   the gap between the line and the rows above and below it (default control-gap-xs)
+ * The line runs in its containing block, which is a Guide.Content (a relative Box); the indent of the content is its
+ * padding, set with Box props.
+ */
+@layer components {
+  [data-guide='owner'] {
+    /* An owner without an anchor must not take the line position of the owner around it. */
+    --guide-x: initial;
+  }
+
+  [data-guide='anchor'] {
+    display: inline-flex;
+  }
+
+  [data-guide='line'] {
+    position: absolute;
+    inset-block: var(--guide-inset, var(--control-gap-xs));
+    inset-inline-start: var(--guide-x, 0px);
+    inline-size: var(--guide-width, 1px);
+    margin-inline-start: calc(var(--guide-width, 1px) / -2);
+    background: var(--base-border-subtle);
+    pointer-events: none;
+  }
+}

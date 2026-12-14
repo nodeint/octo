@@ -2,10 +2,8 @@
  * Contract: [data-tree='root'], [data-tree='branch'], [data-tree='item'], [data-tree='button'], [data-tree='trigger'],
  * [data-tree='group'], [data-tree='group-list'], [data-tree='guide'], [data-tree='chevron'].
  * --tree-indent        how far a group sits in from its branch (default control-height-md)
- * --tree-guide-x       where the guide of a group runs, from the inline-start edge of its branch. A Tree.ItemIcon in the
- *                      branch's row sets it to the center of the icon; without one it is half of --tree-indent.
- * --tree-guide-width   the thickness of the guide (default 1px)
- * --tree-guide-inset   the gap between the guide and the rows above and below it (default control-gap-xs)
+ * The guide of a group is a Guide.Line: --guide-x, --guide-width and --guide-inset (see Guide.css) set where it runs.
+ * A Tree.ItemIcon in a branch's row sets --guide-x to the center of the icon; without one it is the inline-start edge of the branch.
  * A group leaves --ring-focus-width of room around its rows, so its panel does not clip their focus ring.
  * The chevron turns a quarter while its branch is open (aria-expanded on the branch).
  */
@@ -21,11 +19,6 @@
     flex-direction: column;
   }
 
-  [data-tree='branch'] {
-    /* A branch without a Tree.ItemIcon must not take the guide of the branch around it. */
-    --tree-guide-x: initial;
-  }
-
   [data-tree='group'] {
     position: relative;
     padding-inline-start: var(--tree-indent);
@@ -36,16 +29,6 @@
     > [data-tree='group-list'] {
       padding-block: var(--ring-focus-width);
     }
-  }
-
-  [data-tree='guide'] {
-    position: absolute;
-    inset-block: var(--tree-guide-inset, var(--control-gap-xs));
-    inset-inline-start: var(--tree-guide-x, calc(var(--tree-indent) / 2));
-    inline-size: var(--tree-guide-width, 1px);
-    margin-inline-start: calc(var(--tree-guide-width, 1px) / -2);
-    background: var(--base-border-subtle);
-    pointer-events: none;
   }
 
   [data-tree='branch'][aria-expanded='true'] > [data-tree='button'] [data-tree='chevron'] {

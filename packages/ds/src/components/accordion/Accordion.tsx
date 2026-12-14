@@ -1,6 +1,6 @@
 import { Accordion as AccordionPrimitive } from '@base-ui/react/accordion';
 
-import { Box } from '../box';
+import { Guide as GuideBase } from '../guide';
 import { Icon as IconBase } from '../icon';
 import { Separator as SeparatorBase } from '../separator';
 import { Stack } from '../stack';
@@ -10,11 +10,11 @@ import { TextButton } from '../text-button';
  * A stack of items, each with a trigger that opens one panel. The root is a `Stack`; `multiple` lets several items
  * stay open. Use `Collapsible` for one standalone region.
  */
-function Root({ className, render, ...props }: Root.Props): React.JSX.Element {
+function Root({ render, ...props }: Root.Props): React.JSX.Element {
   return (
     <AccordionPrimitive.Root
       data-accordion="root"
-      className={className}
+    
       render={render ?? <Stack gap="sm" />}
       {...props}
     />
@@ -26,11 +26,12 @@ namespace Root {
   export type Props = AccordionPrimitive.Root.Props;
 }
 
-function Item({ className, render, ...props }: Item.Props): React.JSX.Element {
+function Item({ render, ...props }: Item.Props): React.JSX.Element {
   return (
     <AccordionPrimitive.Item
       data-accordion="item"
-      className={className}
+      data-guide="owner"
+    
       render={render ?? <Stack gap="0" />}
       {...props}
     />
@@ -43,11 +44,11 @@ namespace Item {
 }
 
 /** The item's heading. Wrap an `Accordion.Trigger` in it. */
-function Header({ className, ...props }: Header.Props): React.JSX.Element {
+function Header({ ...props }: Header.Props): React.JSX.Element {
   return (
     <AccordionPrimitive.Header
       data-accordion="header"
-      className={className}
+    
       {...props}
     />
   );
@@ -59,11 +60,11 @@ namespace Header {
 }
 
 /** The trigger. The default is a `TextButton` with the `ghost` variant. Put it inside an `Accordion.Header`. */
-function Trigger({ className, render, ...props }: Trigger.Props): React.JSX.Element {
+function Trigger({ render, ...props }: Trigger.Props): React.JSX.Element {
   return (
     <AccordionPrimitive.Trigger
       data-accordion="trigger"
-      className={className}
+    
       render={render ?? <TextButton variant="ghost" justify="space-between" width="full" />}
       {...props}
     />
@@ -76,8 +77,8 @@ namespace Trigger {
 }
 
 /** A line between two items. Items have no border of their own; place it between them in `Accordion.Root`. */
-function Separator({ className, ...props }: Separator.Props): React.JSX.Element {
-  return <SeparatorBase data-accordion="separator" className={className} {...props} />;
+function Separator({ ...props }: Separator.Props): React.JSX.Element {
+  return <SeparatorBase data-accordion="separator" {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Accordion.Separator.Props`
@@ -86,13 +87,11 @@ namespace Separator {
 }
 
 /** The panel. It animates its height to 0, so put block spacing on an element inside it. */
-function Panel({ className, children, render, ...props }: Panel.Props): React.JSX.Element {
+function Panel({ children, ...props }: Panel.Props): React.JSX.Element {
   return (
     <AccordionPrimitive.Panel
       data-accordion="content"
       data-disclosure="panel"
-      className={className}
-      render={render ?? <Box pt="xs" />}
       {...props}
     >
       {children}
@@ -106,45 +105,32 @@ namespace Panel {
 }
 
 /**
- * A guide line along the inline start edge of the content, which it indents from the line. Put it inside an
- * `Accordion.Panel` and the content inside it. It renders a `Box`: `bordered`, `borderWidth` and `ps` default to
- * `start`, `thick` and `lg`, and any `Box` prop you pass wins. Block spacing goes on it, not on the panel.
+ * The content of an `Accordion.Panel` with a guide line along its inline start edge: a `Guide.Content` with a
+ * `Guide.Line` in it, then your children, in from the line by `ps` (default `md`). The line runs through the center
+ * of a `Guide.Anchor` in the trigger, else along the inline-start edge of the content.
  */
-function Guide({
-  className,
-  bordered = 'start',
-  borderWidth = 'thick',
-  ps = 'md',
-  py = '0',
-  ...props
-}: Guide.Props): React.JSX.Element {
+function Guide({ children, ...props }: Guide.Props): React.JSX.Element {
   return (
-    <Box
-      data-accordion="guide"
-      className={className}
-      bordered={bordered}
-      borderWidth={borderWidth}
-      ps={ps}
-      py={py}
-      {...props}
-    />
+    <GuideBase.Content data-accordion="guide" {...props}>
+      <GuideBase.Line />
+      {children}
+    </GuideBase.Content>
   );
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Accordion.Guide.Props`
 namespace Guide {
-  export type Props = Box.Props;
+  export type Props = GuideBase.Content.Props;
 }
 
 /** The glyph of an `Accordion.Trigger`: a `chevron-down` that turns while the panel is open. */
-function Icon({ name = 'chevron-down', className, ...props }: Icon.Props): React.ReactNode {
+function Icon({ name = 'chevron-down', ...props }: Icon.Props): React.ReactNode {
   return (
     <IconBase
       name={name}
       aria-hidden
       data-accordion="icon"
       data-disclosure="icon"
-      className={className}
       {...props}
     />
   );
