@@ -1,8 +1,8 @@
 /*
  * Contract: [data-tree='root'], [data-tree='branch'], [data-tree='item'], [data-tree='button'], [data-tree='trigger'],
  * [data-tree='group'], [data-tree='group-list'], [data-tree='guide'], [data-tree='chevron'].
- * --tree-indent        how far a group sits in from its branch (default control-height-md)
- * The guide of a group is a Guide.Line: --guide-x, --guide-width and --guide-inset (see Guide.css) set where it runs.
+ * --tree-indent        how far a group sits in from its branch when its row has no Tree.ItemIcon and title to align with (default control-height-sm)
+ * The guide of a group is a Guide.Content holding a Guide.Line: --guide-x, --guide-width and --guide-inset (see Guide.css) set where it runs.
  * A Tree.ItemIcon in a branch's row sets --guide-x to the center of the icon; without one it is the inline-start edge of the branch.
  * A group leaves --ring-focus-width of room around its rows, so its panel does not clip their focus ring.
  * The chevron turns a quarter while its branch is open (aria-expanded on the branch).
@@ -21,14 +21,18 @@
 
   [data-tree='group'] {
     position: relative;
-    padding-inline-start: var(--tree-indent);
     /* The panel clips what overflows it, and the focus ring of a row is a shadow outside the row: leave room for it. */
     padding-inline-end: var(--ring-focus-width);
 
     /* Block room goes on the list inside the panel, since padding on the panel itself would keep it from closing. */
-    > [data-tree='group-list'] {
+    [data-tree='group-list'] {
       padding-block: var(--ring-focus-width);
     }
+  }
+
+  /* Without an anchored title to align with, the group sits in by --tree-indent. */
+  [data-tree='guide'][data-guide='content']:not([data-box-ps]) {
+    padding-inline-start: var(--guide-content-x, var(--tree-indent));
   }
 
   [data-tree='branch'][aria-expanded='true'] > [data-tree='button'] [data-tree='chevron'] {

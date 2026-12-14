@@ -77,8 +77,9 @@ export function SidebarScroll({ children }: { children: React.ReactNode }): Reac
 export function SidebarSubmenu({ children }: { children: React.ReactNode }): React.JSX.Element {
   return (
     <Sidebar.MenuGroup>
-      <Tree.Guide />
-      <Tree.GroupList>{children}</Tree.GroupList>
+      <Tree.Guide>
+        <Tree.GroupList>{children}</Tree.GroupList>
+      </Tree.Guide>
     </Sidebar.MenuGroup>
   );
 }

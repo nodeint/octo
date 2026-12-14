@@ -412,7 +412,7 @@ namespace MenuChevron {
 }
 
 /**
- * The children of a branch: a `Tree.Group`, folded away while the sidebar shows only icons. Put a `Tree.Guide` and a
+ * The children of a branch: a `Tree.Group`, folded away while the sidebar shows only icons. Put a `Tree.Guide` with a
  * `Tree.GroupList` in it. An open panel is as tall as `auto`, which cannot animate, so it publishes its content
  * height as `--sidebar-fold-size` for the fold to run on.
  */

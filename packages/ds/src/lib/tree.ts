@@ -17,6 +17,14 @@ function inlineCenterOffset(container: TreeRect, target: TreeRect, direction: Tr
     : target.left + halfWidth - container.left;
 }
 
+/**
+ * The distance from the inline-start edge of `container` to the inline-start edge of `target`. Content indented by
+ * this much starts where `target` starts, in either reading direction.
+ */
+function inlineStartOffset(container: TreeRect, target: TreeRect, direction: TreeDirection): number {
+  return direction === 'rtl' ? container.right - target.right : target.left - container.left;
+}
+
 /** A visible row a person can focus: its depth, and whether it is open (`undefined` for a leaf). */
 type TreeNavItem = Readonly<{ level: number, expanded: boolean | undefined }>;
 
@@ -86,5 +94,5 @@ function resolveTreeKey(items: readonly TreeNavItem[], current: number, key: Tre
   }
 }
 
-export { inlineCenterOffset, resolveTreeKey };
+export { inlineCenterOffset, inlineStartOffset, resolveTreeKey };
 export type { TreeKey, TreeNavItem };

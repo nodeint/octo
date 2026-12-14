@@ -291,8 +291,8 @@ namespace Chevron {
 }
 
 /**
- * The children of a `Tree.Branch`: a panel that animates its height, indented by `--tree-indent`. Put a `Tree.Guide`
- * and a `Tree.GroupList` in it. It adds no block padding, since the panel animates to zero height.
+ * The children of a `Tree.Branch`: a panel that animates its height, Put a `Tree.Guide` with a
+ * `Tree.GroupList` in it. It adds no block padding, since the panel animates to zero height.
  */
 function Group({ children, ...props }: Group.Props): React.JSX.Element {
   const level = React.useContext(TreeLevelContext);
@@ -308,14 +308,23 @@ namespace Group {
   export type Props = CollapsiblePrimitive.Panel.Props;
 }
 
-/** The guide line of a `Tree.Group`, at `--guide-x`: a `Guide.Line`. */
-function Guide(props: Guide.Props): React.JSX.Element {
-  return <GuideBase.Line data-tree="guide" {...props} />;
+/**
+ * The content of a `Tree.Group` with a guide line along its inline start edge: a `Guide.Content` with a `Guide.Line` in
+ * it, then your children, in from the line to the title of the branch's row, else by `--tree-indent`. The line runs
+ * through the center of a `Tree.ItemIcon` in the row, else along the inline-start edge of the content.
+ */
+function Guide({ children, ...props }: Guide.Props): React.JSX.Element {
+  return (
+    <GuideBase.Content data-tree="guide" {...props}>
+      <GuideBase.Line />
+      {children}
+    </GuideBase.Content>
+  );
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Tree.Guide.Props`
 namespace Guide {
-  export type Props = GuideBase.Line.Props;
+  export type Props = GuideBase.Content.Props;
 }
 
 /** The list of a `Tree.Group`: a `ul role="group"`. Put `Tree.Item` and `Tree.Branch` in it. */

@@ -55,8 +55,9 @@ function RowTrigger(props: Tree.Trigger.Props): React.JSX.Element {
 function Branches({ children }: { children: React.ReactNode }): React.JSX.Element {
   return (
     <Tree.Group>
-      <Tree.Guide />
-      <Tree.GroupList>{children}</Tree.GroupList>
+      <Tree.Guide>
+        <Tree.GroupList>{children}</Tree.GroupList>
+      </Tree.Guide>
     </Tree.Group>
   );
 }

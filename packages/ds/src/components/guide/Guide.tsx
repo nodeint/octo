@@ -3,7 +3,7 @@
 import { useRender } from '@base-ui/react/use-render';
 import * as React from 'react';
 
-import { inlineCenterOffset } from '../../lib/tree';
+import { inlineCenterOffset, inlineStartOffset } from '../../lib/tree';
 import { Box } from '../box';
 
 const PANEL_SELECTOR = '[data-disclosure="panel"]';
@@ -11,7 +11,8 @@ const OWNER_SELECTOR = '[data-guide="owner"]';
 
 /**
  * Reports where the center of the returned ref's element is, so the guide line of its owner runs through it. Put the
- * ref on the leading mark of a row, such as a status icon. The owner is the nearest element with
+ * ref on the leading mark of a row, such as a status icon. It also reports where the element right after the mark
+ * starts, the title of the row, so `Guide.Content` aligns with it. The owner is the nearest element with
  * `data-guide="owner"`. A mark inside the owner's own panel belongs to a row of the content, so it does not move
  * the line. A mark outside any owner does nothing.
  */
@@ -32,14 +33,25 @@ function useAnchor<Anchor extends Element>(): React.RefObject<Anchor | null> {
       const direction = getComputedStyle(owner).direction === 'rtl' ? 'rtl' : 'ltr';
       const offset = inlineCenterOffset(owner.getBoundingClientRect(), anchor.getBoundingClientRect(), direction);
       owner.style.setProperty('--guide-x', `${offset}px`);
+      const title = anchor.nextElementSibling;
+      if (title === null) {
+        owner.style.removeProperty('--guide-content-x');
+      } else {
+        const start = inlineStartOffset(owner.getBoundingClientRect(), title.getBoundingClientRect(), direction);
+        owner.style.setProperty('--guide-content-x', `${start}px`);
+      }
     };
     publish();
     const observer = new ResizeObserver(publish);
     observer.observe(anchor);
     observer.observe(owner);
+    if (anchor.nextElementSibling !== null) {
+      observer.observe(anchor.nextElementSibling);
+    }
     return () => {
       observer.disconnect();
       owner.style.removeProperty('--guide-x');
+      owner.style.removeProperty('--guide-content-x');
     };
   }, []);
 
@@ -48,7 +60,7 @@ function useAnchor<Anchor extends Element>(): React.RefObject<Anchor | null> {
 
 /**
  * The guide line, at `--guide-x` from the inline-start edge of its containing block. Put it in a `Guide.Content`, or in
- * a parent that is positioned and indents its content, such as `Tree.Group`.
+ * a parent that is positioned and indents its content.
  */
 function Line(props: Line.Props): React.JSX.Element {
   return <span aria-hidden data-guide="line" {...props} />;
@@ -84,7 +96,7 @@ namespace Anchor {
  * content with `Box` props such as `ps`. It does not add the line itself; `Collapsible.Guide` and `Accordion.Guide` do.
  */
 function Content(props: Content.Props): React.JSX.Element {
-  return <Box position="relative" data-guide="content" ps="lg" {...props} />;
+  return <Box position="relative" data-guide="content" {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Guide.Content.Props`

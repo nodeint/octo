@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { inlineCenterOffset, resolveTreeKey, type TreeNavItem } from './tree';
+import { inlineCenterOffset, inlineStartOffset, resolveTreeKey, type TreeNavItem } from './tree';
 
 describe('inlineCenterOffset', () => {
   const container = { left: 100, right: 400, width: 300 };
@@ -13,6 +13,18 @@ describe('inlineCenterOffset', () => {
   test('measures from the right edge when reading right to left', () => {
     const mirrored = { left: 360, right: 380, width: 20 };
     expect(inlineCenterOffset(container, mirrored, 'rtl')).toBe(30);
+  });
+});
+
+describe('inlineStartOffset', () => {
+  const container = { left: 100, right: 400, width: 300 };
+
+  test('measures from the left edge to the start of the target when reading left to right', () => {
+    expect(inlineStartOffset(container, { left: 150, right: 250, width: 100 }, 'ltr')).toBe(50);
+  });
+
+  test('measures from the right edge to the start of the target when reading right to left', () => {
+    expect(inlineStartOffset(container, { left: 250, right: 350, width: 100 }, 'rtl')).toBe(50);
   });
 });
 
