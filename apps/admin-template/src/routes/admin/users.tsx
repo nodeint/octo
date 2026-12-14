@@ -1,3 +1,4 @@
+import { DataTable } from '@workspace/ds/data-table';
 import { Stack } from '@workspace/ds/stack';
 import { useNavigation, useRevalidator } from 'react-router';
 
@@ -7,6 +8,7 @@ import { UsersStats } from '../../features/users/components/filters/users-stats'
 import { UsersToolbar } from '../../features/users/components/filters/users-toolbar';
 import { UsersContent } from '../../features/users/components/list/users-content';
 import { LoadFailed } from '../../features/users/components/list/users-empty';
+import { useUsersTable } from '../../features/users/components/list/users-table';
 import { useUserCommands } from '../../features/users/hooks/use-user-commands';
 import { useUserDialogs } from '../../features/users/hooks/use-user-dialogs';
 import { useUserMutations } from '../../features/users/hooks/use-user-mutations';
@@ -51,13 +53,14 @@ export default function UsersPage({ loaderData }: Route.ComponentProps): React.R
   });
   const { handleCommand, startForm, submitForm } = useUserCommands(dialogs, mutations);
   const { query, updateQuery } = list;
+  const table = useUsersTable({ list, page, now, onCommand: handleCommand });
   const isLoading = useNavigation().state === 'loading';
 
   return (
     <Stack gap="2xl">
       <UsersHeader onAdd={() => startForm(null)} />
       <UsersStats counts={counts} selected={query.status} onSelect={(status) => updateQuery({ status })} />
-      <Stack gap="md">
+      <DataTable.Root table={table}>
         <UsersToolbar
           query={query}
           counts={counts}
@@ -79,7 +82,7 @@ export default function UsersPage({ loaderData }: Route.ComponentProps): React.R
           onDisableSelected={(ids) => mutations.setStatuses(ids.map((id) => ({ id, status: 'disabled' })))}
           onDeleteSelected={dialogs.openRemoval}
         />
-      </Stack>
+      </DataTable.Root>
       <UsersDialogs dialogs={dialogs} mutations={mutations} onCommand={handleCommand} onSubmitForm={submitForm} />
     </Stack>
   );

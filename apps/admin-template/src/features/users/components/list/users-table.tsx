@@ -1,41 +1,34 @@
 import {
   functionalUpdate,
   type PaginationState,
-  type RowSelectionState,
+  type ReactTable,
   type SortingState,
   useTable,
 } from '@tanstack/react-table';
-import { DataTable,dataTableFeatures } from '@workspace/ds/data-table';
-import { Flex } from '@workspace/ds/flex';
-import { Text } from '@workspace/ds/text';
+import { DataTable, type DataTableFeatures, dataTableFeatures } from '@workspace/ds/data-table';
 
+import type { UsersList } from '../../hooks/use-users-list';
 import type { User } from '../../model/user';
-import { PAGE_SIZE_OPTIONS, type SortDirection, type UserQuery, type UserSortField } from '../../model/user-query';
+import { PAGE_SIZE_OPTIONS, type UserPage, type UserSortField } from '../../model/user-query';
 import type { UserCommand } from '../../shared/user-actions';
-import { COLUMN_LABELS, useUsersColumns } from './users-columns';
+import { useUsersColumns } from './users-columns';
 
 function isSortField(id: string): id is UserSortField {
   return id === 'name' || id === 'lastActive' || id === 'created';
 }
 
-type UsersTableProps = Readonly<{
-  rows: readonly User[]
-  /** Users matching the filters, across all pages. */
-  total: number
-  /** The page shown, 1-based. */
-  page: number
-  query: UserQuery
+type UsersTableOptions = Readonly<{
+  list: UsersList
+  page: UserPage
   now: number
-  selection: RowSelectionState
-  onSelectionChange: (selection: RowSelectionState) => void
-  onSortChange: (field: UserSortField, direction: SortDirection) => void
-  onPageChange: (page: number, pageSize: number) => void
   onCommand: (command: UserCommand, user: User) => void
 }>;
 
 /** A table whose rows, sorting and paging all come from outside, so each state of it is a URL. */
-function useUsersTable(props: UsersTableProps) {
-  const { rows, total, page, query, now, selection, onSelectionChange, onSortChange, onPageChange, onCommand } = props;
+export function useUsersTable(options: UsersTableOptions): ReactTable<DataTableFeatures, User> {
+  const { list, page: userPage, now, onCommand } = options;
+  const { query, selection, setSelection, updateQuery } = list;
+  const { rows, total, page } = userPage;
   const columns = useUsersColumns({ search: query.search, now, onCommand });
   const sorting: SortingState = [{ id: query.sort.field, desc: query.sort.direction === 'desc' }];
   const pagination: PaginationState = { pageIndex: page - 1, pageSize: query.pageSize };
@@ -53,29 +46,24 @@ function useUsersTable(props: UsersTableProps) {
     onSortingChange: (updater) => {
       const next = functionalUpdate(updater, sorting).at(0);
       if (next !== undefined && isSortField(next.id)) {
-        onSortChange(next.id, next.desc ? 'desc' : 'asc');
+        updateQuery({ sort: { field: next.id, direction: next.desc ? 'desc' : 'asc' } });
       }
     },
     onPaginationChange: (updater) => {
       const next = functionalUpdate(updater, pagination);
-      onPageChange(next.pageIndex + 1, next.pageSize);
+      const isSamePageSize = next.pageSize === query.pageSize;
+      updateQuery({ page: isSamePageSize ? next.pageIndex + 1 : 1, pageSize: next.pageSize });
     },
-    onRowSelectionChange: (updater) => onSelectionChange(functionalUpdate(updater, selection)),
+    onRowSelectionChange: (updater) => setSelection(functionalUpdate(updater, selection)),
   });
 }
 
-export function UsersTable(props: UsersTableProps): React.JSX.Element {
-  const table = useUsersTable(props);
+/** The table and its pager; the table comes from `useUsersTable` and the surrounding `DataTable.Root`. */
+export function UsersTable(): React.JSX.Element {
   return (
-    <DataTable.Root table={table}>
-      <Flex justify="space-between" align="center" gap="sm" wrap="wrap">
-        <Flex gap="sm" align="center">
-          <Text emphasis="subtle">{`${props.total} ${props.total === 1 ? 'user' : 'users'}`}</Text>
-        </Flex>
-        <DataTable.ViewOptions labels={COLUMN_LABELS} />
-      </Flex>
+    <>
       <DataTable.Content empty="No users on this page." />
       <DataTable.Pagination pageSizeOptions={PAGE_SIZE_OPTIONS} />
-    </DataTable.Root>
+    </>
   );
 }

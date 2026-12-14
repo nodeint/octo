@@ -57,25 +57,6 @@ function CardsView({ list, page, now, onCommand }: UsersContentProps): React.JSX
   );
 }
 
-function TableView(props: UsersContentProps): React.JSX.Element {
-  const { list, page, now, onCommand } = props;
-  const { query, selection, setSelection, updateQuery } = list;
-  return (
-    <UsersTable
-      rows={page.rows}
-      total={page.total}
-      page={page.page}
-      query={query}
-      now={now}
-      selection={selection}
-      onSelectionChange={setSelection}
-      onSortChange={(field, direction) => updateQuery({ sort: { field, direction } })}
-      onPageChange={(next, pageSize) => updateQuery({ page: pageSize === query.pageSize ? next : 1, pageSize })}
-      onCommand={onCommand}
-    />
-  );
-}
-
 /** The bar over the list, the same for the table and the cards. */
 function SelectionBar({ list, page, onDisableSelected, onDeleteSelected }: UsersContentProps): React.JSX.Element {
   const { selection, setSelection, clearSelection } = list;
@@ -107,7 +88,7 @@ export function UsersContent(props: UsersContentProps): React.JSX.Element {
   return (
     <>
       <FloatingToolbar.Anchor>
-        {props.list.view === 'table' ? <TableView {...props} /> : <CardsView {...props} />}
+        {props.list.view === 'table' ? <UsersTable /> : <CardsView {...props} />}
       </FloatingToolbar.Anchor>
       <SelectionBar {...props} />
     </>

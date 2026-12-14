@@ -1,5 +1,6 @@
 import { Badge } from '@workspace/ds/badge';
 import { Button } from '@workspace/ds/button';
+import { DataTable } from '@workspace/ds/data-table';
 import { Flex } from '@workspace/ds/flex';
 import { Icon } from '@workspace/ds/icon';
 import { Tabs } from '@workspace/ds/tabs';
@@ -9,6 +10,7 @@ import { ToggleGroup } from '@workspace/ds/toggle-group';
 import { ROLE_LABELS, STATUS_LABELS, USER_ROLES, USER_STATUSES, type UserRole, type UserStatus } from '../../model/user';
 import { hasActiveFilters, type UserCounts, type UserQuery } from '../../model/user-query';
 import { OptionSelect, type SelectOption } from '../../shared/option-select';
+import { COLUMN_LABELS } from '../list/users-columns';
 import { UsersSearch } from './users-search';
 
 export type UsersView = 'table' | 'cards';
@@ -95,7 +97,10 @@ type UsersToolbarProps = {
   onClear: () => void
 };
 
-/** Status tabs, then the search box, the role filter, a clear button and the view switch. */
+/**
+ * Status tabs; then the search box, role filter, clear button, view switch and column options.
+ * Needs a surrounding `DataTable.Root`.
+ */
 export function UsersToolbar(props: UsersToolbarProps): React.JSX.Element {
   const { query, counts, view, onViewChange, onSearchChange, onRoleChange, onStatusChange, onClear } = props;
   return (
@@ -115,7 +120,10 @@ export function UsersToolbar(props: UsersToolbarProps): React.JSX.Element {
             ? <Button variant="ghost" onClick={onClear}><Icon name="x" /> Clear</Button>
             : null}
         </Flex>
-        <ViewSwitch view={view} onChange={onViewChange} />
+        <Flex gap="sm" align="center">
+          {view === 'table' ? <DataTable.ViewOptions labels={COLUMN_LABELS} /> : null}
+          <ViewSwitch view={view} onChange={onViewChange} />
+        </Flex>
       </Flex>
     </Flex>
   );
