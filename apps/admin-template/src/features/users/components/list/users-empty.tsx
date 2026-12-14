@@ -5,7 +5,7 @@ import { Icon } from '@workspace/ds/icon';
 
 export function NoUsers({ onAdd }: { onAdd: () => void }): React.JSX.Element {
   return (
-    <Empty.Root bordered borderType="dashed" radius="lg">
+    <Empty.Root borderType="dashed" radius="lg" width="full">
       <Empty.Media size="md"><Icon name="users" /></Empty.Media>
       <Empty.Header>
         <Empty.Title>No users yet</Empty.Title>
@@ -20,7 +20,7 @@ export function NoUsers({ onAdd }: { onAdd: () => void }): React.JSX.Element {
 
 export function NoMatchingUsers({ onClear }: { onClear: () => void }): React.JSX.Element {
   return (
-    <Empty.Root bordered={false}>
+    <Empty.Root width="full" py="2xl">
       <Empty.Media size="md"><Icon name="search" /></Empty.Media>
       <Empty.Header>
         <Empty.Title>No users match</Empty.Title>
