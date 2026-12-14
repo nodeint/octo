@@ -456,7 +456,6 @@ function Trigger({ onClick, ...props }: Trigger.Props): React.JSX.Element {
   return (
     <ButtonBase
       data-sidebar="trigger"
-      size="sm"
       shape="icon"
       aria-label="Toggle sidebar"
       aria-expanded={mode === 'expanded'}

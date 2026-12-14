@@ -19,32 +19,34 @@ export default function AdminLayout(): React.ReactElement {
               <Sidebar.HeaderContent><Sidebar.HeaderTitle>Acme Inc.</Sidebar.HeaderTitle></Sidebar.HeaderContent>
             </Sidebar.Header>
             <Sidebar.Content>
-                <Stack gap="md">
-                  <Sidebar.Group aria-labelledby="admin-nav-platform">
-                    <Sidebar.GroupHeader>
-                      <Sidebar.GroupLabel id="admin-nav-platform">Platform</Sidebar.GroupLabel>
-                    </Sidebar.GroupHeader>
-                    <Sidebar.Menu aria-label="Platform">
-                      <Sidebar.MenuItem selected>
-                        <Sidebar.Button>
-                          <Sidebar.MenuIcon name="home" />
-                          <Sidebar.ButtonTrigger iconLabel="Dashboard" aria-current="page">
-                            <Sidebar.ButtonLabel>Dashboard</Sidebar.ButtonLabel>
-                          </Sidebar.ButtonTrigger>
-                        </Sidebar.Button>
-                      </Sidebar.MenuItem>
-                    </Sidebar.Menu>
-                  </Sidebar.Group>
-                </Stack>
+              <Stack gap="md">
+                <Sidebar.Group aria-labelledby="admin-nav-platform">
+                  <Sidebar.GroupHeader>
+                    <Sidebar.GroupLabel id="admin-nav-platform">Platform</Sidebar.GroupLabel>
+                  </Sidebar.GroupHeader>
+                  <Sidebar.Menu aria-label="Platform">
+                    <Sidebar.MenuItem selected>
+                      <Sidebar.Button>
+                        <Sidebar.MenuIcon name="home" />
+                        <Sidebar.ButtonTrigger iconLabel="Dashboard" aria-current="page">
+                          <Sidebar.ButtonLabel>Dashboard</Sidebar.ButtonLabel>
+                        </Sidebar.ButtonTrigger>
+                      </Sidebar.Button>
+                    </Sidebar.MenuItem>
+                  </Sidebar.Menu>
+                </Sidebar.Group>
+              </Stack>
             </Sidebar.Content>
             <Sidebar.Rail />
           </Sidebar.Root>
           <AppShell.Page>
-            <AppShell.Header>
+            <AppShell.Header ps="md" justify='space-between'>
               <Sidebar.Trigger>
                 <Icon name="panel-left" />
               </Sidebar.Trigger>
-              <LightModeMenu value={mode} onValueChange={setMode} />
+              <Stack alignSelf="end">
+                <LightModeMenu value={mode} onValueChange={setMode} />
+              </Stack>
             </AppShell.Header>
             <AppShell.Main padding="lg">
               <Outlet />
