@@ -265,9 +265,11 @@ export const PickingARangeAcrossCalendars: Story = {
     await expect(startMonth).toHaveTextContent('December');
     await userEvent.click(canvas.getByRole('button', { name: /December 20, 2026/ }));
     await userEvent.click(canvas.getByRole('button', { name: /March 9, 2027/ }));
-    const painted = (label: RegExp): HTMLElement | null => canvas.getByRole('button', { name: label }).querySelector('[data-range-start], [data-range-end]');
-    await expect(painted(/December 20, 2026/)).toHaveAttribute('data-range-start');
-    await expect(painted(/March 9, 2027/)).toHaveAttribute('data-range-end');
+    const dayOf = (label: RegExp): HTMLElement | null => canvas.getByRole('button', { name: label }).querySelector('[data-action="root"]');
+    await expect(dayOf(/December 20, 2026/)).toHaveAttribute('data-paint', 'primary-solid');
+    await expect(dayOf(/December 20, 2026/)).toHaveAttribute('data-box-radius-end', '0');
+    await expect(dayOf(/March 9, 2027/)).toHaveAttribute('data-paint', 'primary-solid');
+    await expect(dayOf(/March 9, 2027/)).toHaveAttribute('data-box-radius-start', '0');
   },
 };
 

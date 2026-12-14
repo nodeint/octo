@@ -230,7 +230,7 @@ export const GuideRunsThroughIcon: Story = {
   play: async ({ canvasElement }) => {
     const branch = canvasElement.querySelector('[data-tree="branch"]');
     const icon = branch?.querySelector('[data-tree="item-icon"]');
-    const guide = branch?.querySelector('[data-tree="guide"]');
+    const guide = branch?.querySelector('[data-tree="guide"] [data-guide="line"]');
     if (!icon || !guide) {
       throw new Error('The first branch has no icon or guide');
     }
