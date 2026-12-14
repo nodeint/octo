@@ -42,6 +42,7 @@
     "./field": "./src/components/field/index.ts",
     "./flex": "./src/components/flex/index.ts",
     "./float": "./src/components/float/index.ts",
+    "./floating-toolbar": "./src/components/floating-toolbar/index.ts",
     "./grid": "./src/components/grid/index.ts",
     "./guide": "./src/components/guide/index.ts",
     "./header": "./src/components/header/index.ts",

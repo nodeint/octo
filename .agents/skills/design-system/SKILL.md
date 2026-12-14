@@ -42,6 +42,7 @@ In the **Shape** column, `Single` is one component and `Compound` is a namespace
 | Box | `box` | Single | The base surface and spacing primitive |
 | Flex | `flex` | Compound | Full control of direction, alignment, justification, and wrapping |
 | Float | `float` | Single | An element anchored to an edge or corner of a container |
+| FloatingToolbar | `floating-toolbar` | Compound | A toolbar pinned to the bottom of the viewport and centered on an anchor region, for actions on a selection |
 | Grid | `grid` | Single | Equal columns for cards or tiles |
 | Header | `header` | Compound | A title and description with optional media and actions |
 | Resizer | `resizer` | Single | A drag and keyboard handle on an edge of a resizable element |

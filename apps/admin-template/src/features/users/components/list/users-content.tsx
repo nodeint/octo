@@ -1,3 +1,5 @@
+import type { RowSelectionState } from '@tanstack/react-table';
+import { FloatingToolbar } from '@workspace/ds/floating-toolbar';
 import { Pagination } from '@workspace/ds/pagination';
 import { Stack } from '@workspace/ds/stack';
 
@@ -6,9 +8,9 @@ import type { User } from '../../model/user';
 import { formatUserCount } from '../../model/user-count';
 import { PAGE_SIZE_OPTIONS, type UserCounts, type UserPage } from '../../model/user-query';
 import type { UserCommand } from '../../shared/user-actions';
-import { UsersBulkActions } from './users-bulk-actions';
 import { UsersCards } from './users-cards';
 import { NoMatchingUsers, NoUsers } from './users-empty';
+import { UsersSelectionBar } from './users-selection-bar';
 import { UsersSkeleton } from './users-skeleton';
 import { UsersTable } from './users-table';
 
@@ -56,9 +58,8 @@ function CardsView({ list, page, now, onCommand }: UsersContentProps): React.JSX
 }
 
 function TableView(props: UsersContentProps): React.JSX.Element {
-  const { list, page, now, onCommand, onDisableSelected, onDeleteSelected } = props;
-  const { query, selection, setSelection, clearSelection, updateQuery } = list;
-  const selectedIds = Object.keys(selection);
+  const { list, page, now, onCommand } = props;
+  const { query, selection, setSelection, updateQuery } = list;
   return (
     <UsersTable
       rows={page.rows}
@@ -71,13 +72,23 @@ function TableView(props: UsersContentProps): React.JSX.Element {
       onSortChange={(field, direction) => updateQuery({ sort: { field, direction } })}
       onPageChange={(next, pageSize) => updateQuery({ page: pageSize === query.pageSize ? next : 1, pageSize })}
       onCommand={onCommand}
-      bulkActions={(
-        <UsersBulkActions
-          onDisable={() => onDisableSelected(selectedIds)}
-          onDelete={() => onDeleteSelected(selectedIds, formatUserCount(selectedIds.length))}
-          onClear={clearSelection}
-        />
-      )}
+    />
+  );
+}
+
+/** The bar over the list, the same for the table and the cards. */
+function SelectionBar({ list, page, onDisableSelected, onDeleteSelected }: UsersContentProps): React.JSX.Element {
+  const { selection, setSelection, clearSelection } = list;
+  const selectedIds = Object.keys(selection);
+  const pageRows: RowSelectionState = Object.fromEntries(page.rows.map((user) => [user.id, true as const]));
+  const selectPage = () => setSelection({ ...selection, ...pageRows });
+  return (
+    <UsersSelectionBar
+      selectedCount={selectedIds.length}
+      onSelectAll={selectPage}
+      onDisable={() => onDisableSelected(selectedIds)}
+      onDelete={() => onDeleteSelected(selectedIds, formatUserCount(selectedIds.length))}
+      onClear={clearSelection}
     />
   );
 }
@@ -93,5 +104,12 @@ export function UsersContent(props: UsersContentProps): React.JSX.Element {
   if (props.page.total === 0) {
     return <NoMatchingUsers onClear={props.list.clearFilters} />;
   }
-  return props.list.view === 'table' ? <TableView {...props} /> : <CardsView {...props} />;
+  return (
+    <>
+      <FloatingToolbar.Anchor>
+        {props.list.view === 'table' ? <TableView {...props} /> : <CardsView {...props} />}
+      </FloatingToolbar.Anchor>
+      <SelectionBar {...props} />
+    </>
+  );
 }

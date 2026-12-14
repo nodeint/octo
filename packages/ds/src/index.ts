@@ -26,6 +26,7 @@ export * from './components/empty';
 export * from './components/field';
 export * from './components/flex';
 export * from './components/float';
+export * from './components/floating-toolbar';
 export * from './components/grid';
 export * from './components/guide';
 export * from './components/header';

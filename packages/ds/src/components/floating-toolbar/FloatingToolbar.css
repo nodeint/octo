@@ -1,0 +1,50 @@
+/*
+ * Pinned to the bottom of the viewport, one inset above the edge, and centered on the viewport. Where the browser
+ * supports CSS anchor positioning, it centers on the `anchor` part instead and never grows wider than it.
+ * It stays mounted: while closed it is faded out and below its place, so it can animate both ways, and `inert` takes
+ * it out of focus and the accessibility tree.
+ * The shift is physical (`left`, -50%) on purpose: `anchor(center)` is a physical point, so no right-to-left flip.
+ */
+@layer components {
+  [data-floating-toolbar='anchor'] {
+    anchor-name: --floating-toolbar-anchor;
+  }
+
+  [data-floating-toolbar='root'] {
+    --floating-toolbar-inset: var(--space-lg);
+    --floating-toolbar-center: 50%;
+    --floating-toolbar-max-width: calc(100vw - 2 * var(--floating-toolbar-inset));
+
+    inset-block-end: var(--floating-toolbar-inset);
+    left: var(--floating-toolbar-center);
+    max-width: var(--floating-toolbar-max-width);
+    opacity: 0;
+    visibility: hidden;
+    translate: -50% var(--floating-slide-distance);
+    transition: opacity 150ms ease-out, translate 150ms ease-out, visibility 150ms;
+
+    &[data-open] {
+      opacity: 1;
+      visibility: visible;
+      translate: -50% 0;
+
+      @starting-style {
+        opacity: 0;
+        translate: -50% var(--floating-slide-distance);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  @supports (anchor-name: --a) and (left: anchor(center)) {
+    [data-floating-toolbar='root'] {
+      --floating-toolbar-center: anchor(center);
+      --floating-toolbar-max-width: anchor-size(width);
+
+      position-anchor: --floating-toolbar-anchor;
+    }
+  }
+}

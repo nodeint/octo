@@ -31,8 +31,6 @@ type UsersTableProps = Readonly<{
   onSortChange: (field: UserSortField, direction: SortDirection) => void
   onPageChange: (page: number, pageSize: number) => void
   onCommand: (command: UserCommand, user: User) => void
-  /** Shown beside the count while rows are selected. */
-  bulkActions: React.ReactNode
 }>;
 
 /** A table whose rows, sorting and paging all come from outside, so each state of it is a URL. */
@@ -68,19 +66,11 @@ function useUsersTable(props: UsersTableProps) {
 
 export function UsersTable(props: UsersTableProps): React.JSX.Element {
   const table = useUsersTable(props);
-  const selectedCount = Object.keys(props.selection).length;
   return (
     <DataTable.Root table={table}>
       <Flex justify="space-between" align="center" gap="sm" wrap="wrap">
         <Flex gap="sm" align="center">
-          {selectedCount === 0
-            ? <Text emphasis="subtle">{`${props.total} ${props.total === 1 ? 'user' : 'users'}`}</Text>
-            : (
-                <>
-                  <Text variant="label">{`${selectedCount} selected`}</Text>
-                  {props.bulkActions}
-                </>
-              )}
+          <Text emphasis="subtle">{`${props.total} ${props.total === 1 ? 'user' : 'users'}`}</Text>
         </Flex>
         <DataTable.ViewOptions labels={COLUMN_LABELS} />
       </Flex>
