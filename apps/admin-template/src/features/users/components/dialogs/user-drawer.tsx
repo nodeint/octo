@@ -14,6 +14,7 @@ import { formatDateTime } from '../../model/user-time';
 import type { UserCommand } from '../../shared/user-actions';
 import { RoleBadge, StatusBadge } from '../../shared/user-badges';
 import { UserAvatar } from '../../shared/user-identity';
+import { Box } from '@workspace/ds/box';
 
 type UserDrawerProps = {
   /** The user shown. It stays set while the drawer closes so the content does not vanish mid-animation. */
@@ -57,12 +58,12 @@ function Activity({ user }: { user: User }): React.JSX.Element {
       {user.lastActiveAt === null
         ? <Trace.Line status="pending"><Trace.Icon><Icon name="history" /></Trace.Icon><Trace.Title>Has not signed in yet</Trace.Title></Trace.Line>
         : (
-            <Trace.Line>
-              <Trace.Icon><Icon name="log-in" /></Trace.Icon>
-              <Trace.Title>Last signed in</Trace.Title>
-              <Trace.Description>{formatDateTime(user.lastActiveAt)}</Trace.Description>
-            </Trace.Line>
-          )}
+          <Trace.Line>
+            <Trace.Icon><Icon name="log-in" /></Trace.Icon>
+            <Trace.Title>Last signed in</Trace.Title>
+            <Trace.Description>{formatDateTime(user.lastActiveAt)}</Trace.Description>
+          </Trace.Line>
+        )}
       <Trace.Line>
         <Trace.Icon><Icon name="user" /></Trace.Icon>
         <Trace.Title>Account created</Trace.Title>
@@ -103,13 +104,15 @@ function DrawerContent({ user, onCommand }: { user: User, onCommand: UserDrawerP
       </Drawer.Header>
       <Drawer.Body>
         <Tabs.Root defaultValue="overview">
-          <Tabs.List>
+          <Tabs.List variant="filled">
             <Tabs.Indicator />
             <Tabs.Tab value="overview">Overview</Tabs.Tab>
             <Tabs.Tab value="activity">Activity</Tabs.Tab>
           </Tabs.List>
-          <Tabs.Panel value="overview"><Overview user={user} /></Tabs.Panel>
-          <Tabs.Panel value="activity"><Activity user={user} /></Tabs.Panel>
+          <Box pt="md">
+            <Tabs.Panel value="overview"><Overview user={user} /></Tabs.Panel>
+            <Tabs.Panel value="activity"><Activity user={user} /></Tabs.Panel>
+          </Box>
         </Tabs.Root>
       </Drawer.Body>
       <DrawerActions user={user} onCommand={onCommand} />
@@ -125,7 +128,7 @@ export function UserDrawer({ user, isOpen, onOpenChange, onCommand }: UserDrawer
         <Drawer.Backdrop />
         <Drawer.Viewport>
           <Drawer.Popup>
-            <Drawer.Content>
+            <Drawer.Content width="xl">
               {user === null ? null : <DrawerContent user={user} onCommand={onCommand} />}
               <Float placement="top-end" inside offset="sm">
                 <Drawer.CloseButton><Icon name="x" /></Drawer.CloseButton>
