@@ -30,7 +30,7 @@
     },
     "apps/admin-template": {
       "entry": [
-        "src/routes/*.tsx"
+        "src/routes/**/*.tsx"
       ],
       "project": [
         "src/**/*.{ts,tsx}"

@@ -1,5 +1,8 @@
+import '@workspace/ds/styles.css';
 import './app.css';
 
+import { Icon } from '@workspace/ds/icon';
+import { lucideIconPack } from '@workspace/ds/icons/lucide';
 import {
   isRouteErrorResponse,
   Links,
@@ -46,7 +49,9 @@ export function Layout({ children }: { children: React.ReactNode }): React.React
 
 export default function App(): React.ReactElement {
   return (
-    <Outlet />
+    <Icon.Provider pack={lucideIconPack}>
+      <Outlet />
+    </Icon.Provider>
   );
 }
 
