@@ -11,6 +11,8 @@ import { formatRelative } from '../../model/user-time';
 import { UserActionsMenu, type UserCommand, UserContextMenu } from '../../shared/user-actions';
 import { RoleBadge, StatusBadge } from '../../shared/user-badges';
 import { Highlighted, UserAvatar } from '../../shared/user-identity';
+import { Stack } from '@workspace/ds/stack';
+import { Header } from '@workspace/ds/header';
 
 type UsersCardsProps = {
   rows: readonly User[]
@@ -28,40 +30,39 @@ export function UsersCards(props: UsersCardsProps): React.JSX.Element {
     <Grid columns={{ base: 1, sm: 2, lg: 3 }} gap="md">
       {rows.map((user) => (
         <UserContextMenu key={user.id} user={user} onCommand={onCommand}>
-          <Box>
-            <Card.Root>
-              <Card.Header>
-                <Flex gap="md" align="center">
-                  <Checkbox.Root
-                    aria-label={`Select ${user.name}`}
-                    checked={selectedIds.has(user.id)}
-                    onCheckedChange={(checked) => onToggleSelected(user.id, checked)}
-                  />
-                  <UserAvatar name={user.name} size="lg" />
-                </Flex>
-                <Card.HeaderContent>
+          <Card.Root>
+            <Card.Header>
+              <Box alignSelf='start'>
+                <UserAvatar name={user.name} size="lg" />
+              </Box>
+              <Card.HeaderContent gap="md">
+                <Stack gap="0">
                   <Card.Title>
                     <TextButton onClick={() => onCommand('view', user)}><Highlighted text={user.name} query={search} /></TextButton>
                   </Card.Title>
                   <Card.Description><Highlighted text={user.email} query={search} /></Card.Description>
-                </Card.HeaderContent>
-                <Card.HeaderAction>
-                  <UserActionsMenu user={user} onCommand={onCommand} />
-                </Card.HeaderAction>
-              </Card.Header>
-              <Card.Content>
+                </Stack>
                 <Flex gap="sm" align="center" wrap="wrap">
                   <RoleBadge role={user.role} />
                   <StatusBadge status={user.status} />
                 </Flex>
-              </Card.Content>
-              <Card.Footer>
-                <Text variant="body-sm" emphasis="subtle">
-                  {user.lastActiveAt === null ? 'Never signed in' : `Active ${formatRelative(user.lastActiveAt, now)}`}
-                </Text>
-              </Card.Footer>
-            </Card.Root>
-          </Box>
+              </Card.HeaderContent>
+              <Card.HeaderAction orientation="vertical" align='center'>
+                <Checkbox.Root
+                  aria-label={`Select ${user.name}`}
+                  checked={selectedIds.has(user.id)}
+                  onCheckedChange={(checked) => onToggleSelected(user.id, checked)}
+                />
+              </Card.HeaderAction>
+            </Card.Header>
+            <Card.Content>
+            </Card.Content>
+            <Card.Footer>
+              <Text variant="body-sm" emphasis="subtle">
+                {user.lastActiveAt === null ? 'Never signed in' : `Active ${formatRelative(user.lastActiveAt, now)}`}
+              </Text>
+            </Card.Footer>
+          </Card.Root>
         </UserContextMenu>
       ))}
     </Grid>
