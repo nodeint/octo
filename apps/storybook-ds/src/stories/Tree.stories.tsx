@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Badge } from '@workspace/ds/badge';
 import { Box } from '@workspace/ds/box';
 import { Collapsible } from '@workspace/ds/collapsible';
+import { Guide } from '@workspace/ds/guide';
 import { List } from '@workspace/ds/list';
 import { Tree } from '@workspace/ds/tree';
 import { expect, userEvent, waitFor } from 'storybook/test';
@@ -130,20 +131,20 @@ export const Demo: Story = {
 
 export const WithoutIcons: Story = {
   parameters: {
-    docs: { description: { story: 'Rows with no leading icon: the guide falls back to the inline-start edge of the branch.' } },
+    docs: { description: { story: 'Rows with no leading icon: a leading `Tree.Chevron` in a `Guide.Anchor` carries the guide through its center.' } },
   },
   render: () => (
     <Tree.Root aria-label="Sections">
       <Tree.Branch defaultOpen>
         <Tree.Button>
+          <Guide.Anchor><Tree.Chevron /></Guide.Anchor>
           <Collapsible.Trigger render={<RowTrigger>Compute</RowTrigger>} />
-          <Tree.Chevron />
         </Tree.Button>
         <Branches>
           <Tree.Branch defaultOpen>
             <Tree.Button>
+              <Guide.Anchor><Tree.Chevron /></Guide.Anchor>
               <Collapsible.Trigger render={<RowTrigger>Workers and Pages</RowTrigger>} />
-              <Tree.Chevron />
             </Tree.Button>
             <Branches>
               <File name="Overview" icon={false} />

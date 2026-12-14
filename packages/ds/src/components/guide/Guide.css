@@ -5,7 +5,7 @@
  * --guide-x       where the line runs, from the inline-start edge of the owner. A Guide.Anchor or `Guide.useAnchor` in
  *                 the owner's row sets it to the center of the mark; without one it is 0, the inline-start edge.
  * --guide-content-x  where the content starts, from the inline-start edge of the owner: the element after the Guide.Anchor
- *                 (the title of the row). Set with --guide-x; without it the content is indented by space-lg. A `ps` wins.
+ *                 (the title of the row), set by a Guide.Anchor or Guide.useTitle; without it the content is indented by space-lg. A `ps` wins.
  * --guide-width   the thickness of the line (default 1px)
  * --guide-inset   the gap between the line and the rows above and below it (default control-gap-xs)
  * The line runs in its containing block, which is a Guide.Content (a relative Box); the indent of the content is its

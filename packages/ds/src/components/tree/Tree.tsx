@@ -2,6 +2,7 @@
 
 import { Collapsible as CollapsiblePrimitive } from '@base-ui/react/collapsible';
 import { useRender } from '@base-ui/react/use-render';
+import { useMergedRefs } from '@base-ui/utils/useMergedRefs';
 import * as React from 'react';
 
 import { resolveTreeKey, type TreeKey, type TreeNavItem } from '../../lib/tree';
@@ -246,11 +247,14 @@ namespace Button {
 
 /**
  * The primary action of a row: a `List.ItemTrigger`, stretched over the whole row. It is the stop of the keyboard.
+ * It reports where the row's title starts, so the group below aligns with it.
  * Put it in a `List.ItemTitle` inside a `List.ItemContent`. To fold a branch with it, render it from a trigger:
  * `<Collapsible.Trigger render={<Tree.Trigger>Name</Tree.Trigger>} />`. To open a page, pass `render` a link.
  */
-function Trigger(props: Trigger.Props): React.JSX.Element {
-  return <List.ItemTrigger tabIndex={-1} data-tree="trigger" {...props} />;
+function Trigger({ ref, ...props }: Trigger.Props): React.JSX.Element {
+  const title = GuideBase.useTitle<HTMLElement>();
+  const mergedRef = useMergedRefs(title, ref);
+  return <List.ItemTrigger ref={mergedRef} tabIndex={-1} data-tree="trigger" {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Tree.Trigger.Props`
@@ -264,7 +268,7 @@ namespace Trigger {
  * edge of the branch.
  */
 function ItemIcon(props: ItemIcon.Props): React.JSX.Element {
-  const ref = GuideBase.useAnchor<SVGSVGElement>();
+  const ref = GuideBase.useAnchor<SVGSVGElement>({ alignContent: false });
   return <IconBase ref={ref} aria-hidden data-tree="item-icon" {...props} />;
 }
 
@@ -319,7 +323,7 @@ namespace Group {
 
 /**
  * The content of a `Tree.Group` with a guide line along its inline start edge: a `Guide.Content` with a `Guide.Line` in
- * it, then your children, in from the line to the title of the branch's row, else by `--tree-indent`. The line runs
+ * it, then your children, in from the line to the title of the branch's row (its `Tree.Trigger`). The line runs
  * through the center of a `Tree.ItemIcon` in the row, else along the inline-start edge of the content.
  */
 function Guide({ children, ...props }: Guide.Props): React.JSX.Element {
