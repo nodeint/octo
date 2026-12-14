@@ -28,7 +28,7 @@
         "src/**/*.ts"
       ]
     },
-    "apps/web": {
+    "apps/admin-template": {
       "entry": [
         "src/routes/*.tsx"
       ],

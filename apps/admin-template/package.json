@@ -1,5 +1,5 @@
 {
-  "name": "app",
+  "name": "admin-template",
   "private": true,
   "type": "module",
   "scripts": {
