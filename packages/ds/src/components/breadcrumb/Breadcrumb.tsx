@@ -1,3 +1,4 @@
+import { Icon } from '../icon';
 import { LinkButton } from '../link-button';
 import { Stack } from '../stack';
 import { TextButton } from '../text-button';
@@ -111,7 +112,7 @@ namespace Page {
 }
 
 /** The mark between two levels. Put an `Icon` such as `chevron-right` in it. */
-function Separator({ className, ...props }: Separator.Props): React.JSX.Element {
+function Separator({ className, children = <Icon name="chevron-right" />, ...props }: Separator.Props): React.JSX.Element {
   return (
     <li
       data-paint="base-ghost-subtle"
@@ -120,7 +121,9 @@ function Separator({ className, ...props }: Separator.Props): React.JSX.Element 
       data-breadcrumb="separator"
       className={className}
       {...props}
-    />
+    >
+      {children}
+    </li>
   );
 }
 

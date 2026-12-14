@@ -38,11 +38,11 @@ export const Demo: Story = {
         <Breadcrumb.Item>
           <Breadcrumb.Link href="#">Home</Breadcrumb.Link>
         </Breadcrumb.Item>
-        <Breadcrumb.Separator><Icon name="chevron-right" /></Breadcrumb.Separator>
+        <Breadcrumb.Separator/>
         <Breadcrumb.Item>
           <Breadcrumb.Link href="#">Components</Breadcrumb.Link>
         </Breadcrumb.Item>
-        <Breadcrumb.Separator><Icon name="chevron-right" /></Breadcrumb.Separator>
+        <Breadcrumb.Separator/>
         <Breadcrumb.Item>
           <Breadcrumb.Page>Breadcrumb</Breadcrumb.Page>
         </Breadcrumb.Item>
@@ -80,15 +80,15 @@ export const Collapsed: Story = {
         <Breadcrumb.Item>
           <Breadcrumb.Link href="#">Home</Breadcrumb.Link>
         </Breadcrumb.Item>
-        <Breadcrumb.Separator><Icon name="chevron-right" /></Breadcrumb.Separator>
+        <Breadcrumb.Separator/>
         <Breadcrumb.Item>
           <Breadcrumb.Ellipsis><Icon name="more-horizontal" /></Breadcrumb.Ellipsis>
         </Breadcrumb.Item>
-        <Breadcrumb.Separator><Icon name="chevron-right" /></Breadcrumb.Separator>
+        <Breadcrumb.Separator/>
         <Breadcrumb.Item>
           <Breadcrumb.Link href="#">Components</Breadcrumb.Link>
         </Breadcrumb.Item>
-        <Breadcrumb.Separator><Icon name="chevron-right" /></Breadcrumb.Separator>
+        <Breadcrumb.Separator/>
         <Breadcrumb.Item>
           <Breadcrumb.Page>Breadcrumb</Breadcrumb.Page>
         </Breadcrumb.Item>
@@ -105,7 +105,7 @@ export const WithDropdown: Story = {
         <Breadcrumb.Item>
           <Breadcrumb.Link href="#">Home</Breadcrumb.Link>
         </Breadcrumb.Item>
-        <Breadcrumb.Separator><Icon name="chevron-right" /></Breadcrumb.Separator>
+        <Breadcrumb.Separator/>
         <Breadcrumb.Item>
           <DropdownMenu.Root>
             <DropdownMenu.Trigger render={<Button size="sm" shape="icon" variant="muted" />}>
@@ -119,7 +119,7 @@ export const WithDropdown: Story = {
               </DropdownMenuSurface>
           </DropdownMenu.Root>
         </Breadcrumb.Item>
-        <Breadcrumb.Separator><Icon name="chevron-right" /></Breadcrumb.Separator>
+        <Breadcrumb.Separator/>
         <Breadcrumb.Item>
           <Breadcrumb.Page>Breadcrumb</Breadcrumb.Page>
         </Breadcrumb.Item>
@@ -136,7 +136,7 @@ export const Buttons: Story = {
         <Breadcrumb.Item>
           <Breadcrumb.Link href="#">Home</Breadcrumb.Link>
         </Breadcrumb.Item>
-        <Breadcrumb.Separator><Icon name="chevron-right" /></Breadcrumb.Separator>
+        <Breadcrumb.Separator/>
         <Breadcrumb.Item>
           <DropdownMenu.Root>
             <DropdownMenu.Trigger render={<Breadcrumb.Button />}>Components</DropdownMenu.Trigger>
@@ -147,7 +147,7 @@ export const Buttons: Story = {
               </DropdownMenuSurface>
           </DropdownMenu.Root>
         </Breadcrumb.Item>
-        <Breadcrumb.Separator><Icon name="chevron-right" /></Breadcrumb.Separator>
+        <Breadcrumb.Separator/>
         <Breadcrumb.Item>
           <Breadcrumb.Page>Breadcrumb</Breadcrumb.Page>
         </Breadcrumb.Item>
@@ -164,11 +164,11 @@ export const CustomLink: Story = {
         <Breadcrumb.Item>
           <Breadcrumb.Link render={<a href="#custom-link" />}>Home</Breadcrumb.Link>
         </Breadcrumb.Item>
-        <Breadcrumb.Separator><Icon name="chevron-right" /></Breadcrumb.Separator>
+        <Breadcrumb.Separator/>
         <Breadcrumb.Item>
           <Breadcrumb.Link render={<a href="#custom-link" />}>Components</Breadcrumb.Link>
         </Breadcrumb.Item>
-        <Breadcrumb.Separator><Icon name="chevron-right" /></Breadcrumb.Separator>
+        <Breadcrumb.Separator/>
         <Breadcrumb.Item>
           <Breadcrumb.Page>Breadcrumb</Breadcrumb.Page>
         </Breadcrumb.Item>
@@ -186,11 +186,11 @@ export const Rtl: Story = {
           <Breadcrumb.Item>
             <Breadcrumb.Link href="#">الرئيسية</Breadcrumb.Link>
           </Breadcrumb.Item>
-          <Breadcrumb.Separator><Icon name="chevron-right" /></Breadcrumb.Separator>
+          <Breadcrumb.Separator/>
           <Breadcrumb.Item>
             <Breadcrumb.Link href="#">المكونات</Breadcrumb.Link>
           </Breadcrumb.Item>
-          <Breadcrumb.Separator><Icon name="chevron-right" /></Breadcrumb.Separator>
+          <Breadcrumb.Separator/>
           <Breadcrumb.Item>
             <Breadcrumb.Page>مسار التنقل</Breadcrumb.Page>
           </Breadcrumb.Item>
