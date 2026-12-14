@@ -8,6 +8,13 @@ description: How to build UI with the `@workspace/ds` design system and which co
 Pick an existing `@workspace/ds` component before writing markup or styles for one.
 Package rules, such as colors and styling hooks, live in [`packages/ds/README.md`](../../../packages/ds/README.md).
 
+## Rules
+
+- Build UI only from existing `@workspace/ds` components. Do not write new components or one-off markup.
+- Do not use plain HTML elements such as `div`, `span`, `button`, or `input`. Use `Box`, `Flex`, `Stack`, `Grid`, `Text`, `Button`, `Input`, and the other components in the table below.
+- Do not use Tailwind classes or `className` utilities. Style through component props and variants.
+- If no component fits, stop and ask the user instead of working around the gap.
+
 ## Steps
 
 1. Find the component in the table below.
