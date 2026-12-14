@@ -68,6 +68,28 @@ export const Demo: Story = {
   ),
 };
 
+export const HeaderBesideSidebar: Story = {
+  parameters: { docs: { description: { story: 'An `AppShell.Page` holds the header and the main area beside the sidebar, so the sidebar runs the full height of the frame.' } } },
+  render: (args) => (
+    <Sidebar.Provider>
+      <div style={{ height: '34rem' }}>
+        <AppShell.Root {...args} fit="parent">
+          <AppShell.Body>
+            <AdminSidebar />
+            <AppShell.Page>
+              <AppShell.Header>
+                <SidebarToggle />
+                <Text variant="label">Dashboard</Text>
+              </AppShell.Header>
+              <AppShell.Main><Content /></AppShell.Main>
+            </AppShell.Page>
+          </AppShell.Body>
+        </AppShell.Root>
+      </div>
+    </Sidebar.Provider>
+  ),
+};
+
 export const TwoSidebars: Story = {
   parameters: { docs: { description: { story: 'A left and a right sidebar, each under its own provider, so each keeps its own state.' } } },
   render: () => (

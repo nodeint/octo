@@ -38,7 +38,7 @@ In the **Shape** column, `Single` is one component and `Compound` is a namespace
 
 | Component | Folder | Shape | Use for |
 | --- | --- | --- | --- |
-| AppShell | `app-shell` | Compound | A page frame: optional header and sidebars around a scrolling main area that can center its content |
+| AppShell | `app-shell` | Compound | A page frame: optional header and sidebars around a scrolling main area that can center its content; a page column keeps the header beside the sidebars |
 | Box | `box` | Single | The base surface and spacing primitive |
 | Flex | `flex` | Compound | Full control of direction, alignment, justification, and wrapping |
 | Float | `float` | Single | An element anchored to an edge or corner of a container |

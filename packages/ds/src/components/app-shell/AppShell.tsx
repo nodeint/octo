@@ -13,7 +13,8 @@ type Align = 'start' | 'center';
 /**
  * A page frame that fills the viewport. Its parts are all optional: an `AppShell.Header` on top, an `AppShell.Body`
  * that holds sidebars and the `AppShell.Main` area side by side, or just an `AppShell.Main` for a page with neither,
- * such as a sign-in page. It places nothing itself, so a sidebar works the same here as in any other layout.
+ * such as a sign-in page. To keep the header beside the sidebars instead of above them, wrap the header and the main
+ * area in an `AppShell.Page`. It places nothing itself, so a sidebar works the same here as in any other layout.
  */
 function Root({ fit = 'viewport', ...props }: Root.Props): React.JSX.Element {
   return (
@@ -69,6 +70,19 @@ function Body(props: Body.Props): React.JSX.Element {
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `AppShell.Body.Props`
 namespace Body {
+  export type Props = Flex.Props;
+}
+
+/**
+ * The column beside a sidebar that holds its own `AppShell.Header` above the `AppShell.Main` area, so the sidebar
+ * runs the full height of the body. It takes the free width of the body.
+ */
+function Page(props: Page.Props): React.JSX.Element {
+  return <Flex data-app-shell="page" direction="column" flex="1" overflow="hidden" {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `AppShell.Page.Props`
+namespace Page {
   export type Props = Flex.Props;
 }
 
@@ -129,4 +143,4 @@ namespace Main {
 }
 
 export type { Align, Fit };
-export { Body, Header, Main, Root };
+export { Body, Header, Main, Page, Root };

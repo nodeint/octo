@@ -1,9 +1,5 @@
-import type { Route } from './+types/home';
+import { redirect } from 'react-router';
 
-export function meta(): Route.MetaDescriptors {
-  return [{ title: 'Home' }];
-}
-
-export default function Home(): React.ReactElement {
-  return <h1>Home</h1>;
+export function loader(): Response {
+  return redirect('/admin');
 }
