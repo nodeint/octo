@@ -109,7 +109,7 @@ function DrawerContent({ user, onCommand }: { user: User, onCommand: UserDrawerP
             <Tabs.Tab value="overview">Overview</Tabs.Tab>
             <Tabs.Tab value="activity">Activity</Tabs.Tab>
           </Tabs.List>
-          <Box pt="md">
+          <Box pt="md" ps="sm">
             <Tabs.Panel value="overview"><Overview user={user} /></Tabs.Panel>
             <Tabs.Panel value="activity"><Activity user={user} /></Tabs.Panel>
           </Box>
