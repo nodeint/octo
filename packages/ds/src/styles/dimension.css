@@ -16,24 +16,24 @@
   --space-3xl: 4rem;
   --space-4xl: 6rem;
 
-  /* Box size: fixed and capped block sizes, one scale on each axis. Smaller than xs is a control size. */
+  /* Box size: fixed and capped block sizes, one scale on each axis. Each step is about a third wider than the one before. Smaller than xs is a control size. */
   --surface-w-xs: 8rem;
-  --surface-w-sm: 12rem;
-  --surface-w-md: 16rem;
-  --surface-w-lg: 20rem;
-  --surface-w-xl: 30rem;
-  --surface-w-2xl: 40rem;
-  --surface-w-3xl: 48rem;
+  --surface-w-sm: 10.5rem;
+  --surface-w-md: 14rem;
+  --surface-w-lg: 19rem;
+  --surface-w-xl: 25rem;
+  --surface-w-2xl: 33rem;
+  --surface-w-3xl: 45rem;
   --surface-w-4xl: 60rem;
+  --surface-w-5xl: 80rem;
 
+  /* Height stops at 2xl: a taller fixed block outgrows a laptop viewport. Use `full` or `available` beyond it. */
   --surface-h-xs: 8rem;
-  --surface-h-sm: 12rem;
-  --surface-h-md: 16rem;
-  --surface-h-lg: 20rem;
-  --surface-h-xl: 30rem;
-  --surface-h-2xl: 40rem;
-  --surface-h-3xl: 48rem;
-  --surface-h-4xl: 60rem;
+  --surface-h-sm: 10.5rem;
+  --surface-h-md: 14rem;
+  --surface-h-lg: 19rem;
+  --surface-h-xl: 25rem;
+  --surface-h-2xl: 33rem;
 
   /*
    * Control size: one step (xs … lg) owns height, inline padding, and gap.

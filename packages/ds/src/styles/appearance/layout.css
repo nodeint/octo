@@ -76,13 +76,14 @@
 
   /* Box width: a narrower scale, in step with the denser controls. */
   --surface-w-xs: 7rem;
-  --surface-w-sm: 10.5rem;
-  --surface-w-md: 14rem;
-  --surface-w-lg: 18rem;
-  --surface-w-xl: 26rem;
-  --surface-w-2xl: 36rem;
-  --surface-w-3xl: 44rem;
-  --surface-w-4xl: 54rem;
+  --surface-w-sm: 9.1875rem;
+  --surface-w-md: 12.25rem;
+  --surface-w-lg: 16.625rem;
+  --surface-w-xl: 21.875rem;
+  --surface-w-2xl: 28.875rem;
+  --surface-w-3xl: 39.375rem;
+  --surface-w-4xl: 52.5rem;
+  --surface-w-5xl: 70rem;
 }
 
 :root[data-appearance-layout='airy'] {
@@ -152,11 +153,12 @@
 
   /* Box width: a wider scale, in step with the larger controls and space. */
   --surface-w-xs: 9rem;
-  --surface-w-sm: 13.5rem;
-  --surface-w-md: 18rem;
-  --surface-w-lg: 24rem;
-  --surface-w-xl: 34rem;
-  --surface-w-2xl: 44rem;
-  --surface-w-3xl: 54rem;
-  --surface-w-4xl: 68rem;
+  --surface-w-sm: 11.8125rem;
+  --surface-w-md: 15.75rem;
+  --surface-w-lg: 21.375rem;
+  --surface-w-xl: 28.125rem;
+  --surface-w-2xl: 37.125rem;
+  --surface-w-3xl: 50.625rem;
+  --surface-w-4xl: 67.5rem;
+  --surface-w-5xl: 90rem;
 }

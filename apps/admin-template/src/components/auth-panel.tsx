@@ -13,7 +13,7 @@ type AuthPanelProps = {
 /** The frame every auth page shares: a bordered surface with a centered heading, the form and an optional footer. */
 export function AuthPanel({ title, description, children, footer }: AuthPanelProps): React.ReactElement {
   return (
-    <Box tone="base" emphasis="surface" bordered radius="lg" p="xl" width="full" maxWidth="xl">
+    <Box tone="base" emphasis="surface" bordered radius="lg" p="xl" shadow="resting" width="full" maxWidth="xl">
       <Stack gap="xl">
         <Stack gap="xs" align="center">
           <Text render={<h1 />} variant="title-md" align="center">{title}</Text>

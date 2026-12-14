@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Rescale the `--surface-w-*` box width to a steady ratio of about 1.33 between steps: 8, 10.5, 14, 19, 25, 33, 45 and
+  60rem, plus a new `5xl` (80rem) that caps a page container. The `compact` and `airy` layouts scale it by 0.875 and
+  1.125. Box `width`, `maxWidth` and the `Input`, `Select` and `Dialog` sizes follow.
+- Stop the `--surface-h-*` box height at `2xl` (8 to 33rem): `3xl` and `4xl` are removed from `Box` `height` and
+  `maxHeight`, since a fixed block that tall outgrows a laptop viewport. Use `full` or `available`.
 - Add the `maxWidth` prop to `Box`: cap the width at a step of the `--surface-w-*` scale, or at `full`.
 - Add the `alignSelf` prop to `Box`, `Action` and the components built on them: place one item on the cross axis of
   its flex or grid container.

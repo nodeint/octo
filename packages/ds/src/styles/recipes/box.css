@@ -49,8 +49,6 @@
   --box-h-lg: var(--surface-h-lg);
   --box-h-xl: var(--surface-h-xl);
   --box-h-2xl: var(--surface-h-2xl);
-  --box-h-3xl: var(--surface-h-3xl);
-  --box-h-4xl: var(--surface-h-4xl);
 
   --box-radius-xs: var(--surface-radius-xs);
   --box-radius-sm: var(--surface-radius-sm);
@@ -171,6 +169,10 @@
     width: var(--surface-w-4xl);
   }
 
+  &[data-box-width='5xl'] {
+    width: var(--surface-w-5xl);
+  }
+
   &[data-box-width='full'] {
     width: 100%;
   }
@@ -206,14 +208,6 @@
 
   &[data-box-height='2xl'] {
     height: var(--box-h-2xl);
-  }
-
-  &[data-box-height='3xl'] {
-    height: var(--box-h-3xl);
-  }
-
-  &[data-box-height='4xl'] {
-    height: var(--box-h-4xl);
   }
 
   &[data-box-height='full'] {
@@ -255,6 +249,10 @@
     max-width: var(--surface-w-4xl);
   }
 
+  &[data-box-max-width='5xl'] {
+    max-width: var(--surface-w-5xl);
+  }
+
   &[data-box-max-width='full'] {
     max-width: 100%;
   }
@@ -284,14 +282,6 @@
 
   &[data-box-max-height='2xl'] {
     max-height: var(--box-h-2xl);
-  }
-
-  &[data-box-max-height='3xl'] {
-    max-height: var(--box-h-3xl);
-  }
-
-  &[data-box-max-height='4xl'] {
-    max-height: var(--box-h-4xl);
   }
 
   &[data-box-max-height='full'] {

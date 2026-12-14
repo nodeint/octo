@@ -15,9 +15,9 @@ const POSITIONS = ['static', 'relative', 'absolute', 'fixed', 'sticky'] as const
 const OVERFLOWS = ['visible', 'hidden', 'clip', 'auto', 'scroll'] as const;
 const GAPS = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl'] as const;
 const TEXT_ALIGNMENTS = ['start', 'center', 'end'] as const satisfies readonly Box.TextAlign[];
-const SIZES = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl', 'full'] as const;
-const WIDTHS = SIZES;
-const HEIGHTS = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl'] as const;
+const WIDTHS = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl', '5xl', 'full'] as const;
+const SIZES = WIDTHS;
+const HEIGHTS = ['xs', 'sm', 'md', 'lg', 'xl', '2xl'] as const;
 const ALIGN_SELVES = ['start', 'center', 'end', 'stretch', 'baseline'] as const;
 const EMPHASES = ['solid', 'solid-subtle', 'ghost', 'ghost-subtle'] as const;
 const VARIANTS = [
@@ -54,7 +54,7 @@ const meta = {
     tone: { control: 'select', options: [undefined, ...SEMANTIC_TONES, ...SWATCH_TONES] , description: 'Which colors. Pass it with `emphasis`.' },
     emphasis: { control: 'select', options: [undefined, ...EMPHASES] , description: 'How the colors are painted. Pass it with `tone`.' },
     width: { control: 'select', options: [undefined, ...SIZES] , description: 'A step of the `--surface-w-*` scale, or `full`.' },
-    height: { control: 'select', options: [undefined, ...SIZES] , description: 'A step of the `--surface-h-*` scale, or `full`.' },
+    height: { control: 'select', options: [undefined, ...HEIGHTS, 'full'] , description: 'A step of the `--surface-h-*` scale, or `full`.' },
     radius: { control: 'select', options: [undefined, ...RADII] , description: 'Rounds every corner.' },
     radiusTop: { control: 'select', options: [undefined, ...RADII] , description: 'Rounds the top corners.' },
     radiusBottom: { control: 'select', options: [undefined, ...RADII] , description: 'Rounds the bottom corners.' },
@@ -375,7 +375,7 @@ export const Heights: Story = {
     docs: {
       description: {
         story:
-          '`height` takes a step of the `--surface-h-*` scale, shown at half size so `4xl` fits, or `full` for 100% of a parent with a set height.',
+          '`height` takes a step of the `--surface-h-*` scale, shown at half size so `2xl` fits, or `full` for 100% of a parent with a set height.',
       },
     },
   },
