@@ -7,7 +7,7 @@ import { Outlet } from 'react-router';
 export default function AuthLayout(): React.ReactElement {
   return (
     <AppShell.Root>
-      <AppShell.Main align="center" padding="lg" gap="xl">
+      <AppShell.Main align="center" padding="md" gap="xl" maxWidth="xl">
         <Flex align="center" gap="sm">
           <Icon name="box" />
           <Text variant="title-sm">Acme Inc.</Text>
