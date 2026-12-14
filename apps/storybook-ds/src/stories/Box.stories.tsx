@@ -65,6 +65,7 @@ const meta = {
     radiusBottomStart: { control: 'select', options: [undefined, ...RADII] , description: 'Rounds the bottom-start corner.' },
     radiusBottomEnd: { control: 'select', options: [undefined, ...RADII] , description: 'Rounds the bottom-end corner.' },
     bordered: { control: 'select', options: [undefined, true, 'top', 'right', 'bottom', 'left', 'start', 'end'] , description: 'Draws every edge, or one side. `start` and `end` follow the writing direction.' },
+    maxWidth: { control: 'select', options: [undefined, ...SIZES] , description: 'The widest the box grows: a step of the `--surface-w-*` scale, or `full`.' },
     borderWidth: { control: 'inline-radio', options: [undefined, '0', 'thin', 'thick'] , description: 'The border width; applies only to `bordered`.' },
     borderType: { control: 'inline-radio', options: [undefined, 'solid', 'dashed', 'dotted'] , description: 'The border line style; applies only to `bordered`.' },
     shadow: { control: 'inline-radio', options: [undefined, 'none', 'resting', 'raised', 'floating', 'overlay'] , description: 'The elevation role.' },
@@ -351,6 +352,19 @@ export const Widths: Story = {
     <Stack style={{ width: '60rem' }}>
       {WIDTHS.map((width) => (
         <Sample key={width} width={width} variant="secondary" radius="sm" label={`width="${width}"`} />
+      ))}
+    </Stack>
+  ),
+};
+
+export const MaxWidths: Story = {
+  parameters: {
+    docs: { description: { story: '`maxWidth` caps the width at a step of the `--surface-w-*` scale, or at `full` for 100%. A box narrower than its cap keeps its own width.' } },
+  },
+  render: () => (
+    <Stack style={{ width: '60rem' }}>
+      {WIDTHS.map((maxWidth) => (
+        <Sample key={maxWidth} width="full" maxWidth={maxWidth} variant="secondary" radius="sm" label={`maxWidth="${maxWidth}"`} />
       ))}
     </Stack>
   ),

@@ -7,6 +7,7 @@ type BoxStateInput = Omit<BoxStyleProps, 'bordered'> & BoxPaddingProps<string> &
   edge: BoxBordered | undefined;
   width?: string;
   height?: string;
+  maxWidth?: string;
   maxHeight?: string;
   gap?: string | number;
   textAlign?: TextAlignment;
@@ -26,6 +27,7 @@ function toBoxState(input: BoxStateInput): Record<string, string | number | unde
     'box-bleed': joinBleed(input.bleed),
     'box-width': input.width,
     'box-height': input.height,
+    'box-max-width': input.maxWidth,
     'box-max-height': input.maxHeight,
     'box-radius': input.radius,
     'box-radius-top': input.radiusTop,

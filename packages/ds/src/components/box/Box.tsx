@@ -13,6 +13,7 @@ import type {
   BoxGap,
   BoxHeight,
   BoxMaxHeight,
+  BoxMaxWidth,
   BoxOffset,
   BoxOverflow,
   BoxPadding,
@@ -50,6 +51,8 @@ type BoxBaseProps<Element extends React.ElementType = 'div'> = useRender.Compone
      * left in the viewport (`--available-height`). Pair with `overflowY` to scroll.
      */
     maxHeight?: BoxMaxHeight;
+    /** The widest the box grows: a step of the `--surface-w-*` scale, or `full` for 100%. */
+    maxWidth?: BoxMaxWidth;
     /** The space between children. Takes effect on a flex or grid box, such as Stack and Grid. */
     gap?: BoxGap;
     /** Aligns text within the box. Start and end follow the writing direction. */
@@ -80,9 +83,7 @@ function Box({
   tone,
   emphasis,
   bleed,
-  width,
-  height,
-  maxHeight,
+  width, height, maxWidth, maxHeight,
   radius,
   radiusTop,
   radiusBottom,
@@ -121,9 +122,7 @@ function Box({
     state: toBoxState({
       ...resolveBoxPaint({ variant, tone, emphasis }, bordered),
       bleed,
-      width,
-      height,
-      maxHeight,
+      width, height, maxWidth, maxHeight,
       radius,
       radiusTop,
       radiusBottom,
@@ -178,6 +177,7 @@ namespace Box {
   export type TextAlign = TextAlignment;
   export type Height = BoxHeight;
   export type MaxHeight = BoxMaxHeight;
+  export type MaxWidth = BoxMaxWidth;
   export type Width = BoxWidth;
   export type Z = BoxZ;
 }

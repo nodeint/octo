@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add the `maxWidth` prop to `Box`: cap the width at a step of the `--surface-w-*` scale, or at `full`.
 - Add the `alignSelf` prop to `Box`, `Action` and the components built on them: place one item on the cross axis of
   its flex or grid container.
 - `Action` paints `data-active` like a pressed state, and an `active` `List` row uses it, so the current row stands

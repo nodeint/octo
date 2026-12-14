@@ -57,6 +57,9 @@ type BoxBleed = 'x' | 'y' | 'all' | 'top' | 'bottom' | 'start' | 'end';
 /** A box width: a step of the `--surface-w-*` scale, or `full` for 100%. */
 type BoxWidth = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full';
 
+/** A box max width: a step of the `--surface-w-*` scale, or `full` for 100%. */
+type BoxMaxWidth = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | 'full';
+
 /**
  * A box height: a step of the `--surface-h-*` scale, `full` for 100%, or an `action-*` step for the height of an
  * action (`--control-height-*`).
@@ -165,6 +168,7 @@ export type {
   BoxGap,
   BoxHeight,
   BoxMaxHeight,
+  BoxMaxWidth,
   BoxOffset,
   BoxOverflow,
   BoxPadding,

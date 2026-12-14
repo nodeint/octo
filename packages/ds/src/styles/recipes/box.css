@@ -221,6 +221,45 @@
   }
 }
 
+/* maxWidth: a step of the box size scale on the inline axis, or `full` for 100%. */
+[data-box-max-width] {
+  &[data-box-max-width='xs'] {
+    max-width: var(--surface-w-xs);
+  }
+
+  &[data-box-max-width='sm'] {
+    max-width: var(--surface-w-sm);
+  }
+
+  &[data-box-max-width='md'] {
+    max-width: var(--surface-w-md);
+  }
+
+  &[data-box-max-width='lg'] {
+    max-width: var(--surface-w-lg);
+  }
+
+  &[data-box-max-width='xl'] {
+    max-width: var(--surface-w-xl);
+  }
+
+  &[data-box-max-width='2xl'] {
+    max-width: var(--surface-w-2xl);
+  }
+
+  &[data-box-max-width='3xl'] {
+    max-width: var(--surface-w-3xl);
+  }
+
+  &[data-box-max-width='4xl'] {
+    max-width: var(--surface-w-4xl);
+  }
+
+  &[data-box-max-width='full'] {
+    max-width: 100%;
+  }
+}
+
 /* maxHeight: a step of the box size scale on the block axis, `full` for 100%, or `available` for the space a popup has left. */
 [data-box-max-height] {
   &[data-box-max-height='xs'] {
