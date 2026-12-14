@@ -60,7 +60,7 @@ function StatusTabs({ status, counts, onChange }: StatusTabsProps): React.JSX.El
         <Tabs.Tab value="all">All <Badge variant="secondary">{counts.all}</Badge></Tabs.Tab>
         {USER_STATUSES.map((value) => (
           <Tabs.Tab key={value} value={value}>
-            {STATUS_LABELS[value]} <Badge variant="secondary">{counts[value]}</Badge>
+            {STATUS_LABELS[value]} <Badge variant="secondary" size="xs">{counts[value]}</Badge>
           </Tabs.Tab>
         ))}
       </Tabs.List>
