@@ -12,6 +12,7 @@ import type { User } from '../../model/user';
 import { PAGE_SIZE_OPTIONS, type UserPage, type UserSortField } from '../../model/user-query';
 import type { UserCommand } from '../../shared/user-actions';
 import { useUsersColumns } from './users-columns';
+import { Stack } from '@workspace/ds/stack';
 
 function isSortField(id: string): id is UserSortField {
   return id === 'name' || id === 'lastActive' || id === 'created';
@@ -61,9 +62,9 @@ export function useUsersTable(options: UsersTableOptions): ReactTable<DataTableF
 /** The table and its pager; the table comes from `useUsersTable` and the surrounding `DataTable.Root`. */
 export function UsersTable(): React.JSX.Element {
   return (
-    <>
+    <Stack gap="lg">
       <DataTable.Content empty="No users on this page." />
       <DataTable.Pagination pageSizeOptions={PAGE_SIZE_OPTIONS} />
-    </>
+    </Stack>
   );
 }
