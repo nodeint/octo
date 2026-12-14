@@ -227,7 +227,16 @@ namespace Branch {
  */
 function Button(props: Button.Props): React.JSX.Element {
   const { selected } = React.useContext(TreeItemContext);
-  return <List.Item active={selected} aria-current={undefined} data-tree="button" {...props} />;
+  const level = React.useContext(TreeLevelContext);
+  return (
+    <List.Item
+      active={selected}
+      aria-current={undefined}
+      flush={level > 1 ? 'start' : undefined}
+      data-tree="button"
+      {...props}
+    />
+  );
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Tree.Button.Props`
