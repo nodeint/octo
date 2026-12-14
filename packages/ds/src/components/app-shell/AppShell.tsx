@@ -24,8 +24,6 @@ function Root({ fit = 'viewport', ...props }: Root.Props): React.JSX.Element {
       width="full"
       height={fit === 'parent' ? 'full' : 'screen'}
       overflow="hidden"
-      tone="base"
-      emphasis="surface"
       {...props}
     />
   );

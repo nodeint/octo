@@ -1,8 +1,11 @@
-import { index, layout, prefix, type RouteConfigEntry } from '@react-router/dev/routes';
+import { index, layout, prefix, route, type RouteConfigEntry } from '@react-router/dev/routes';
 
 /** Pages for signed-in admins, framed by a sidebar layout. */
 export const adminRoutes = [
   ...prefix('admin', [
-    layout('routes/admin/layout.tsx', [index('routes/admin/dashboard.tsx')]),
+    layout('routes/admin/layout.tsx', [
+      index('routes/admin/dashboard.tsx'),
+      route('users', 'routes/admin/users.tsx'),
+    ]),
   ]),
 ] satisfies RouteConfigEntry[];

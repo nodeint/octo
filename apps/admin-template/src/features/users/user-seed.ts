@@ -1,0 +1,54 @@
+import type { User, UserRole, UserStatus } from './user';
+
+const FIRST_NAMES = [
+  'An', 'Binh', 'Chi', 'Dung', 'Giang', 'Hanh', 'Khoa', 'Lan', 'Minh', 'Nam',
+  'Oanh', 'Phuc', 'Quynh', 'Son', 'Thao', 'Uyen', 'Vy', 'Yen', 'Hieu', 'Linh',
+] as const;
+const LAST_NAMES = ['Nguyen', 'Tran', 'Le', 'Pham', 'Hoang', 'Vu', 'Dang', 'Bui', 'Do', 'Ngo'] as const;
+
+const ROLE_CYCLE: readonly UserRole[] = ['viewer', 'editor', 'viewer', 'viewer', 'editor', 'admin'];
+const STATUS_CYCLE: readonly UserStatus[] = [
+  'active', 'active', 'active', 'invited', 'active', 'disabled', 'active', 'active', 'invited', 'active',
+];
+
+export const SEED_USER_COUNT = 60;
+const MS_PER_HOUR = 3_600_000;
+const HOURS_PER_DAY = 24;
+const CREATED_SPACING_HOURS = 31;
+const ACTIVITY_SPACING_HOURS = 7;
+const ACTIVITY_SPREAD = 11;
+const ACTIVITY_STRIDE = 5;
+const ACTIVITY_BANDS = 4;
+const ID_DIGITS = 3;
+
+/** The id of the user with this 1-based number. */
+export function toUserId(number: number): string {
+  return `user-${String(number).padStart(ID_DIGITS, '0')}`;
+}
+
+/** How long ago the user at `index` was last active; it varies with `index`, so the list does not look uniform. */
+function toActivityHoursAgo(index: number): number {
+  const spread = ((index * ACTIVITY_STRIDE) % ACTIVITY_SPREAD + 1) * ACTIVITY_SPACING_HOURS;
+  return spread * (1 + (index % ACTIVITY_BANDS));
+}
+
+/** A fixed list, so every run of the demo shows the same users. `now` anchors the relative dates. */
+export function createSeedUsers(now: number): User[] {
+  return Array.from({ length: SEED_USER_COUNT }, (_, index) => {
+    const first = FIRST_NAMES[index % FIRST_NAMES.length];
+    const last = LAST_NAMES[Math.floor(index / FIRST_NAMES.length) % LAST_NAMES.length];
+    const isCurrentUser = index === 0;
+    const status = isCurrentUser ? 'active' : STATUS_CYCLE[index % STATUS_CYCLE.length];
+    const createdHoursAgo = (SEED_USER_COUNT - index) * CREATED_SPACING_HOURS + HOURS_PER_DAY;
+    const activeHoursAgo = toActivityHoursAgo(index);
+    return {
+      id: toUserId(index + 1),
+      name: `${first} ${last}`,
+      email: `${first}.${last}${index + 1}@acme.test`.toLowerCase(),
+      role: isCurrentUser ? 'admin' : ROLE_CYCLE[index % ROLE_CYCLE.length],
+      status,
+      lastActiveAt: status === 'invited' ? null : new Date(now - activeHoursAgo * MS_PER_HOUR).toISOString(),
+      createdAt: new Date(now - createdHoursAgo * MS_PER_HOUR).toISOString(),
+    };
+  });
+}

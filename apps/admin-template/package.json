@@ -11,6 +11,7 @@
   "dependencies": {
     "@react-router/node": "^8.5.3",
     "@react-router/serve": "^8.5.3",
+    "@tanstack/react-table": "^9.3.1",
     "@workspace/ds": "workspace:*",
     "isbot": "^5.2.5",
     "react": "^19.3.1",
