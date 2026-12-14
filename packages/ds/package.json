@@ -38,6 +38,7 @@
     "./dialog": "./src/components/dialog/index.ts",
     "./dropdown-menu": "./src/components/dropdown-menu/index.ts",
     "./drawer": "./src/components/drawer/index.ts",
+    "./dot": "./src/components/dot/index.ts",
     "./empty": "./src/components/empty/index.ts",
     "./field": "./src/components/field/index.ts",
     "./flex": "./src/components/flex/index.ts",

@@ -4,7 +4,7 @@ import { Box } from '../box';
 
 /** The scrolling frame around `Table.Root`, so a wide table scrolls inside its parent. */
 function Container({ ...props }: Container.Props): React.JSX.Element {
-  return <Box data-table="container" width="full" bordered radius="lg" overflowX="auto" {...props} />;
+  return <Box data-table="container" width="full" bordered radius="md" overflowX="auto" {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Table.Container.Props`

@@ -10,6 +10,7 @@ import { ToggleGroup } from '@workspace/ds/toggle-group';
 import { ROLE_LABELS, STATUS_LABELS, USER_ROLES, USER_STATUSES, type UserRole, type UserStatus } from '../../model/user';
 import { hasActiveFilters, type UserCounts, type UserQuery } from '../../model/user-query';
 import { OptionSelect, type SelectOption } from '../../shared/option-select';
+import { STATUS_TONES } from '../../shared/user-status';
 import { COLUMN_LABELS } from '../list/users-columns';
 import { UsersSearch } from './users-search';
 
@@ -57,10 +58,10 @@ function StatusTabs({ status, counts, onChange }: StatusTabsProps): React.JSX.El
     >
       <Tabs.List>
         <Tabs.Indicator />
-        <Tabs.Tab value="all">All <Badge variant="secondary">{counts.all}</Badge></Tabs.Tab>
+        <Tabs.Tab value="all">All <Badge tone={STATUS_TONES.all} emphasis="solid-subtle">{counts.all}</Badge></Tabs.Tab>
         {USER_STATUSES.map((value) => (
           <Tabs.Tab key={value} value={value}>
-            {STATUS_LABELS[value]} <Badge variant="secondary" size="xs">{counts[value]}</Badge>
+            {STATUS_LABELS[value]} <Badge tone={STATUS_TONES[value]} emphasis="solid-subtle" size="xs">{counts[value]}</Badge>
           </Tabs.Tab>
         ))}
       </Tabs.List>

@@ -1,0 +1,14 @@
+/*
+ * A dot is a filled circle painted by the shared --variant-bg color. Its diameter is half of an xs control,
+ * so it follows the layout axis with the control scale.
+ */
+@layer components {
+  [data-dot='root'] {
+    display: inline-block;
+    flex-shrink: 0;
+    width: calc(var(--control-height-xs) / 2);
+    height: calc(var(--control-height-xs) / 2);
+    border-radius: 50%;
+    background-color: var(--variant-bg);
+  }
+}

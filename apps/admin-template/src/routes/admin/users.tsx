@@ -59,7 +59,7 @@ export default function UsersPage({ loaderData }: Route.ComponentProps): React.R
   return (
     <Stack gap="2xl">
       <UsersHeader onAdd={() => startForm(null)} />
-      <UsersStats counts={counts} selected={query.status} onSelect={(status) => updateQuery({ status })} />
+      <UsersStats counts={counts} />
       <DataTable.Root table={table}>
         <UsersToolbar
           query={query}
