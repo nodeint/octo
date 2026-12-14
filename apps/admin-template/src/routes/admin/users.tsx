@@ -57,13 +57,12 @@ export default function UsersPage({ loaderData }: Route.ComponentProps): React.R
   const isLoading = useNavigation().state === 'loading';
 
   return (
-    <Stack gap="2xl">
+    <Stack gap="xl">
       <UsersHeader onAdd={() => startForm(null)} />
       <UsersStats counts={counts} />
       <DataTable.Root table={table}>
         <UsersToolbar
           query={query}
-          counts={counts}
           view={list.view}
           onViewChange={list.setView}
           onSearchChange={(search) => updateQuery({ search })}
