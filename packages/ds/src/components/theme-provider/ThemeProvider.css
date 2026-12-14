@@ -1,0 +1,16 @@
+@layer components {
+  /* The old and new page are plain stacked snapshots: the circle clip on the new one is the whole motion. */
+  [data-theme-reveal]::view-transition-old(root),
+  [data-theme-reveal]::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  [data-theme-reveal]::view-transition-old(root) {
+    z-index: 0;
+  }
+
+  [data-theme-reveal]::view-transition-new(root) {
+    z-index: 1;
+  }
+}

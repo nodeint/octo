@@ -1,10 +1,14 @@
 import { AppShell } from '@workspace/ds/app-shell';
 import { Icon } from '@workspace/ds/icon';
+import { LightModeMenu } from '@workspace/ds/light-mode-menu';
 import { Sidebar } from '@workspace/ds/sidebar';
 import { Stack } from '@workspace/ds/stack';
+import { useTheme } from '@workspace/ds/theme-provider';
 import { Outlet } from 'react-router';
 
 export default function AdminLayout(): React.ReactElement {
+  const { mode, setMode } = useTheme();
+
   return (
     <Sidebar.Provider>
       <AppShell.Root>
@@ -40,6 +44,7 @@ export default function AdminLayout(): React.ReactElement {
               <Sidebar.Trigger>
                 <Icon name="panel-left" />
               </Sidebar.Trigger>
+              <LightModeMenu value={mode} onValueChange={setMode} />
             </AppShell.Header>
             <AppShell.Main padding="lg">
               <Outlet />

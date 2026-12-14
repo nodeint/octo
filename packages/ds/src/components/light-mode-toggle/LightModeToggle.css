@@ -1,0 +1,7 @@
+@layer components {
+  /* The toggle holds both glyphs; the pressed state (dark) shows the moon, the unpressed state the sun. */
+  [data-light-mode-toggle='root'][aria-pressed='true'] [data-light-mode-toggle='light'],
+  [data-light-mode-toggle='root']:not([aria-pressed='true']) [data-light-mode-toggle='dark'] {
+    display: none;
+  }
+}

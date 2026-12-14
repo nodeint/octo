@@ -50,6 +50,7 @@ In the **Shape** column, `Single` is one component and `Compound` is a namespace
 | Separator | `separator` | Single | A divider line between groups |
 | Sidebar | `sidebar` | Compound | A navigation or tools column beside the main area |
 | Stack | `stack` | Single | A row or column of children with one gap |
+| ThemeProvider | `theme-provider` | Compound | Stores and applies the light mode (`useTheme`); `ThemeScript` in the head avoids a flash |
 
 ### Typography and media
 
@@ -71,7 +72,8 @@ In the **Shape** column, `Single` is one component and `Compound` is a namespace
 | Button | `button` | Single | A command |
 | ButtonGroup | `button-group` | Compound | Related actions joined edge to edge |
 | LinkButton | `link-button` | Single | Navigation with quiet button paint |
-| LightModeSwitch | `light-mode-switch` | Single | A toggle or select to pick light, dark or system mode; UI only, it stores nothing |
+| LightModeMenu | `light-mode-menu` | Single | A menu to pick light, dark or system mode; UI only, it stores nothing |
+| LightModeToggle | `light-mode-toggle` | Single | A button that flips between light and dark; UI only, it stores nothing |
 | List | `list` | Compound | A short list of pressable commands or links outside a menu |
 | TextButton | `text-button` | Single | A quiet command |
 | Toggle | `toggle` | Single | A two-state button |
