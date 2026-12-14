@@ -1,7 +1,7 @@
-import { isUserStatus } from './user';
-import { isUserIntent, type StatusEntry, type UserActionResult, type UserIntent } from './user-action';
-import { formatUserCount } from './user-count';
-import { isCompleteDraft, readText, readUserDraft } from './user-rules';
+import { isUserStatus } from '../model/user';
+import { isUserIntent, type StatusEntry, type UserActionResult, type UserIntent } from '../model/user-action';
+import { formatUserCount } from '../model/user-count';
+import { isCompleteDraft, readText, readUserDraft } from '../model/user-rules';
 import { createUser, deleteUsers, setUserStatuses, updateUser, UserRuleError } from './user-store.server';
 
 function isStatusEntry(value: unknown): value is StatusEntry {

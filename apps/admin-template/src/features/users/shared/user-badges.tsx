@@ -1,6 +1,6 @@
 import { Badge } from '@workspace/ds/badge';
 
-import { ROLE_LABELS, STATUS_LABELS, type UserRole, type UserStatus } from './user';
+import { ROLE_LABELS, STATUS_LABELS, type UserRole, type UserStatus } from '../model/user';
 
 const STATUS_VARIANTS: Readonly<Record<UserStatus, Badge.Variant>> = {
   active: 'success',

@@ -6,11 +6,11 @@ import { Grid } from '@workspace/ds/grid';
 import { Text } from '@workspace/ds/text';
 import { TextButton } from '@workspace/ds/text-button';
 
-import type { User } from './user';
-import { UserActionsMenu, type UserCommand, UserContextMenu } from './user-actions';
-import { RoleBadge, StatusBadge } from './user-badges';
-import { Highlighted, UserAvatar } from './user-identity';
-import { formatRelative } from './user-time';
+import type { User } from '../../model/user';
+import { formatRelative } from '../../model/user-time';
+import { UserActionsMenu, type UserCommand, UserContextMenu } from '../../shared/user-actions';
+import { RoleBadge, StatusBadge } from '../../shared/user-badges';
+import { Highlighted, UserAvatar } from '../../shared/user-identity';
 
 type UsersCardsProps = {
   rows: readonly User[]

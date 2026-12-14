@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-import type { User } from './user';
+import type { User } from '../model/user';
 
 type PanelState = Readonly<{ user: User | null, isOpen: boolean }>;
 type RemovalState = Readonly<{ ids: readonly string[], subject: string, isOpen: boolean }>;

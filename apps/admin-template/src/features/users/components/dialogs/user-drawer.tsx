@@ -9,11 +9,11 @@ import { Tabs } from '@workspace/ds/tabs';
 import { Text } from '@workspace/ds/text';
 import { Trace } from '@workspace/ds/trace';
 
-import { CURRENT_USER_ID, type User } from './user';
-import type { UserCommand } from './user-actions';
-import { RoleBadge, StatusBadge } from './user-badges';
-import { UserAvatar } from './user-identity';
-import { formatDateTime } from './user-time';
+import { CURRENT_USER_ID, type User } from '../../model/user';
+import { formatDateTime } from '../../model/user-time';
+import type { UserCommand } from '../../shared/user-actions';
+import { RoleBadge, StatusBadge } from '../../shared/user-badges';
+import { UserAvatar } from '../../shared/user-identity';
 
 type UserDrawerProps = {
   /** The user shown. It stays set while the drawer closes so the content does not vanish mid-animation. */

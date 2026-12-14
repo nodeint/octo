@@ -8,9 +8,9 @@ import { Spinner } from '@workspace/ds/spinner';
 import { Switch } from '@workspace/ds/switch';
 import * as React from 'react';
 
-import { OptionSelect } from './option-select';
-import { ROLE_LABELS, type User, USER_ROLES, type UserRole } from './user';
-import type { DraftErrors } from './user-rules';
+import { ROLE_LABELS, type User, USER_ROLES, type UserRole } from '../../model/user';
+import type { DraftErrors } from '../../model/user-rules';
+import { OptionSelect } from '../../shared/option-select';
 
 const EDIT_HINT = 'Change the name or role of this user.';
 const ADD_HINT = 'They get an invitation and can sign in once they accept it.';

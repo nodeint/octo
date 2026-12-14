@@ -2,8 +2,8 @@ import type { RowSelectionState } from '@tanstack/react-table';
 import * as React from 'react';
 import { useSearchParams } from 'react-router';
 
-import { parseUserQuery, serializeUserQuery, type UserQuery } from './user-query';
-import type { UsersView } from './users-toolbar';
+import type { UsersView } from '../components/filters/users-toolbar';
+import { parseUserQuery, serializeUserQuery, type UserQuery } from '../model/user-query';
 
 function toggleKey(selection: RowSelectionState, id: string, isSelected: boolean): RowSelectionState {
   const others = Object.entries(selection).filter(([key]) => key !== id);

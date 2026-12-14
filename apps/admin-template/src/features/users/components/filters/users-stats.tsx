@@ -3,8 +3,8 @@ import { Grid } from '@workspace/ds/grid';
 import { Text } from '@workspace/ds/text';
 import { TextButton } from '@workspace/ds/text-button';
 
-import { STATUS_LABELS, type UserStatus } from './user';
-import type { UserCounts } from './user-query';
+import { STATUS_LABELS, type UserStatus } from '../../model/user';
+import type { UserCounts } from '../../model/user-query';
 
 type StatKey = UserStatus | 'all';
 

@@ -1,7 +1,7 @@
-import { CURRENT_USER_ID, type User, type UserDraft } from './user';
-import type { StatusEntry } from './user-action';
-import { countUsers, queryUsers, type UserCounts, type UserPage, type UserQuery } from './user-query';
-import { type DraftErrors, explainBlockedRemoval, validateUserDraft } from './user-rules';
+import { CURRENT_USER_ID, type User, type UserDraft } from '../model/user';
+import type { StatusEntry } from '../model/user-action';
+import { countUsers, queryUsers, type UserCounts, type UserPage, type UserQuery } from '../model/user-query';
+import { type DraftErrors, explainBlockedRemoval, validateUserDraft } from '../model/user-rules';
 import { createSeedUsers, SEED_USER_COUNT, toUserId } from './user-seed';
 
 /** Delay that stands in for a network round trip, so the loading states are visible. */

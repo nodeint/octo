@@ -1,21 +1,20 @@
-import { Panel } from '@workspace/ds/panel';
 import { Stack } from '@workspace/ds/stack';
 import { useNavigation, useRevalidator } from 'react-router';
 
-import { useUserCommands } from '../../features/users/use-user-commands';
-import { useUserDialogs } from '../../features/users/use-user-dialogs';
-import { useUserMutations } from '../../features/users/use-user-mutations';
-import { useUsersList } from '../../features/users/use-users-list';
-import type { UserActionResult } from '../../features/users/user-action';
-import { handleUserAction } from '../../features/users/user-action.server';
-import { parseUserQuery, type UserCounts, type UserPage } from '../../features/users/user-query';
-import { listUsers } from '../../features/users/user-store.server';
-import { UsersContent } from '../../features/users/users-content';
-import { UsersDialogs } from '../../features/users/users-dialogs';
-import { LoadFailed } from '../../features/users/users-empty';
-import { UsersHeader } from '../../features/users/users-header';
-import { UsersStats } from '../../features/users/users-stats';
-import { UsersToolbar } from '../../features/users/users-toolbar';
+import { UsersDialogs } from '../../features/users/components/dialogs/users-dialogs';
+import { UsersHeader } from '../../features/users/components/filters/users-header';
+import { UsersStats } from '../../features/users/components/filters/users-stats';
+import { UsersToolbar } from '../../features/users/components/filters/users-toolbar';
+import { UsersContent } from '../../features/users/components/list/users-content';
+import { LoadFailed } from '../../features/users/components/list/users-empty';
+import { useUserCommands } from '../../features/users/hooks/use-user-commands';
+import { useUserDialogs } from '../../features/users/hooks/use-user-dialogs';
+import { useUserMutations } from '../../features/users/hooks/use-user-mutations';
+import { useUsersList } from '../../features/users/hooks/use-users-list';
+import type { UserActionResult } from '../../features/users/model/user-action';
+import { parseUserQuery, type UserCounts, type UserPage } from '../../features/users/model/user-query';
+import { handleUserAction } from '../../features/users/server/user-action.server';
+import { listUsers } from '../../features/users/server/user-store.server';
 import type { Route } from './+types/users';
 
 export function meta(): Route.MetaDescriptors {

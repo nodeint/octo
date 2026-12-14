@@ -1,11 +1,11 @@
 import * as React from 'react';
 
+import type { UserFormValues } from '../components/dialogs/user-form-dialog';
+import type { User } from '../model/user';
+import { validateUserDraft } from '../model/user-rules';
+import type { UserCommand } from '../shared/user-actions';
 import type { UserDialogs } from './use-user-dialogs';
 import type { UserMutations } from './use-user-mutations';
-import type { User } from './user';
-import type { UserCommand } from './user-actions';
-import type { UserFormValues } from './user-form-dialog';
-import { validateUserDraft } from './user-rules';
 
 export type UserCommands = Readonly<{
   startForm: (user: User | null) => void

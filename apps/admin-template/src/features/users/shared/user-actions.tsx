@@ -3,7 +3,7 @@ import { DropdownMenu } from '@workspace/ds/dropdown-menu';
 import { Icon } from '@workspace/ds/icon';
 import { List } from '@workspace/ds/list';
 
-import { CURRENT_USER_ID, type User } from './user';
+import { CURRENT_USER_ID, type User } from '../model/user';
 
 export type UserCommand = 'view' | 'edit' | 'toggle-status' | 'delete';
 

@@ -6,11 +6,11 @@ import { TextButton } from '@workspace/ds/text-button';
 import { Tooltip } from '@workspace/ds/tooltip';
 import * as React from 'react';
 
-import type { User } from './user';
-import { UserActionsMenu,type UserCommand } from './user-actions';
-import { RoleBadge, StatusBadge } from './user-badges';
-import { Highlighted, UserAvatar } from './user-identity';
-import { formatDateTime, formatDay, formatRelative } from './user-time';
+import type { User } from '../../model/user';
+import { formatDateTime, formatDay, formatRelative } from '../../model/user-time';
+import { UserActionsMenu,type UserCommand } from '../../shared/user-actions';
+import { RoleBadge, StatusBadge } from '../../shared/user-badges';
+import { Highlighted, UserAvatar } from '../../shared/user-identity';
 
 const columnHelper = createColumnHelper<DataTableFeatures, User>();
 

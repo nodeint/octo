@@ -1,11 +1,11 @@
 import { Pagination } from '@workspace/ds/pagination';
 import { Stack } from '@workspace/ds/stack';
 
-import type { UsersList } from './use-users-list';
-import type { User } from './user';
-import type { UserCommand } from './user-actions';
-import { formatUserCount } from './user-count';
-import { PAGE_SIZE_OPTIONS, type UserCounts, type UserPage } from './user-query';
+import type { UsersList } from '../../hooks/use-users-list';
+import type { User } from '../../model/user';
+import { formatUserCount } from '../../model/user-count';
+import { PAGE_SIZE_OPTIONS, type UserCounts, type UserPage } from '../../model/user-query';
+import type { UserCommand } from '../../shared/user-actions';
 import { UsersBulkActions } from './users-bulk-actions';
 import { UsersCards } from './users-cards';
 import { NoMatchingUsers, NoUsers } from './users-empty';

@@ -1,7 +1,7 @@
-import type { UserDialogs } from './use-user-dialogs';
-import type { UserMutations } from './use-user-mutations';
-import type { User } from './user';
-import type { UserCommand } from './user-actions';
+import type { UserDialogs } from '../../hooks/use-user-dialogs';
+import type { UserMutations } from '../../hooks/use-user-mutations';
+import type { User } from '../../model/user';
+import type { UserCommand } from '../../shared/user-actions';
 import { UserDeleteDialog } from './user-delete-dialog';
 import { UserDrawer } from './user-drawer';
 import { UserFormDialog,type UserFormValues } from './user-form-dialog';

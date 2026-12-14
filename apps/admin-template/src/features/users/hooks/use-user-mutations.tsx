@@ -3,8 +3,8 @@ import { Toast } from '@workspace/ds/toast';
 import * as React from 'react';
 import { useFetcher } from 'react-router';
 
-import type { StatusEntry, UserActionResult } from './user-action';
-import type { DraftErrors } from './user-rules';
+import type { StatusEntry, UserActionResult } from '../model/user-action';
+import type { DraftErrors } from '../model/user-rules';
 
 type ToastData = { readonly action?: React.ReactNode };
 

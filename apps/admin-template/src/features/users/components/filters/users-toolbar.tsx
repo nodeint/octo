@@ -6,9 +6,9 @@ import { Tabs } from '@workspace/ds/tabs';
 import { Toggle } from '@workspace/ds/toggle';
 import { ToggleGroup } from '@workspace/ds/toggle-group';
 
-import { OptionSelect, type SelectOption } from './option-select';
-import { ROLE_LABELS, STATUS_LABELS, USER_ROLES, USER_STATUSES, type UserRole, type UserStatus } from './user';
-import { hasActiveFilters, type UserCounts, type UserQuery } from './user-query';
+import { ROLE_LABELS, STATUS_LABELS, USER_ROLES, USER_STATUSES, type UserRole, type UserStatus } from '../../model/user';
+import { hasActiveFilters, type UserCounts, type UserQuery } from '../../model/user-query';
+import { OptionSelect, type SelectOption } from '../../shared/option-select';
 import { UsersSearch } from './users-search';
 
 export type UsersView = 'table' | 'cards';

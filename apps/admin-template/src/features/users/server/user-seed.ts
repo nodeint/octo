@@ -1,4 +1,4 @@
-import type { User, UserRole, UserStatus } from './user';
+import type { User, UserRole, UserStatus } from '../model/user';
 
 const FIRST_NAMES = [
   'An', 'Binh', 'Chi', 'Dung', 'Giang', 'Hanh', 'Khoa', 'Lan', 'Minh', 'Nam',

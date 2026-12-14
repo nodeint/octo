@@ -9,9 +9,9 @@ import { DataTable,dataTableFeatures } from '@workspace/ds/data-table';
 import { Flex } from '@workspace/ds/flex';
 import { Text } from '@workspace/ds/text';
 
-import type { User } from './user';
-import type { UserCommand } from './user-actions';
-import { PAGE_SIZE_OPTIONS, type SortDirection, type UserQuery, type UserSortField } from './user-query';
+import type { User } from '../../model/user';
+import { PAGE_SIZE_OPTIONS, type SortDirection, type UserQuery, type UserSortField } from '../../model/user-query';
+import type { UserCommand } from '../../shared/user-actions';
 import { COLUMN_LABELS, useUsersColumns } from './users-columns';
 
 function isSortField(id: string): id is UserSortField {
