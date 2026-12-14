@@ -6,7 +6,6 @@ import { Drawer } from '@workspace/ds/drawer';
 import { Icon } from '@workspace/ds/icon';
 import { List } from '@workspace/ds/list';
 import { Panel } from '@workspace/ds/panel';
-import { ScrollArea } from '@workspace/ds/scroll-area';
 import { Sidebar } from '@workspace/ds/sidebar';
 import { Stack } from '@workspace/ds/stack';
 import { Tooltip } from '@workspace/ds/tooltip';
@@ -62,13 +61,7 @@ export function SidebarRowTrigger(
 export function SidebarScroll({ children }: { children: React.ReactNode }): React.JSX.Element {
   return (
     <Sidebar.Content>
-      <ScrollArea.Viewport>
         <Stack gap="md">{children}</Stack>
-      </ScrollArea.Viewport>
-      <ScrollArea.Scrollbar>
-        <ScrollArea.Thumb />
-      </ScrollArea.Scrollbar>
-      <ScrollArea.Corner />
     </Sidebar.Content>
   );
 }

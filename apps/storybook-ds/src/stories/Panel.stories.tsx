@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '@workspace/ds/button';
 import { Panel } from '@workspace/ds/panel';
-import { ScrollArea } from '@workspace/ds/scroll-area';
 import { Stack } from '@workspace/ds/stack';
 import { Text } from '@workspace/ds/text';
 import * as React from 'react';
@@ -483,17 +482,11 @@ export const ScrollingBody: Story = {
         </Panel.HeaderContent>
       </Panel.Header>
       <Panel.ScrollArea>
-        <ScrollArea.Viewport>
           <Stack gap="md">
             {Array.from({ length: 20 }, (_, index) => (
               <Text key={index}>Deploy #{index + 1} finished</Text>
             ))}
           </Stack>
-        </ScrollArea.Viewport>
-        <ScrollArea.Scrollbar>
-          <ScrollArea.Thumb />
-        </ScrollArea.Scrollbar>
-        <ScrollArea.Corner />
       </Panel.ScrollArea>
       <Panel.Footer>
         <Button size="sm" variant="outline">Load more</Button>

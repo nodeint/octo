@@ -204,8 +204,8 @@ namespace Description {
 }
 
 /**
- * The content between header and footer. For `scroll="inside"` use a `Panel.ScrollArea` instead and put a
- * `ScrollArea.Viewport`, `ScrollArea.Scrollbar` and `ScrollArea.Corner` in it.
+ * The content between header and footer. For `scroll="inside"` use a `Panel.ScrollArea` instead: it brings its own
+ * viewport, scrollbar and corner.
  */
 function Body({ className, ...props }: Body.Props): React.JSX.Element {
   return <Panel.Body data-dialog="body" className={className} {...props} />;

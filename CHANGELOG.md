@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Breaking:** `Panel.ScrollArea`, and so `Sidebar.Content` and `Drawer.Body`, bring their own `ScrollArea.Viewport`,
+  scrollbar and corner: pass the content as `children` and drop those parts.
 - Add `screen` (the viewport) to the `Box` `width`, `height`, `maxWidth` and `maxHeight` props, and add the
   `minWidth` and `minHeight` props. All of them share one scale per axis: `Box.Width` and `Box.Height`. The
   `Box.MaxWidth` and `Box.MaxHeight` types are removed; `maxHeight` also keeps `available`.

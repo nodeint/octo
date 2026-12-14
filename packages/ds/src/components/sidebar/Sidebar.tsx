@@ -243,8 +243,8 @@ namespace HeaderAction {
 }
 
 /**
- * The part that scrolls: the header and footer stay put. A `Panel.ScrollArea`: put a `ScrollArea.Viewport`, a
- * `ScrollArea.Scrollbar` and a `ScrollArea.Corner` in it.
+ * The part that scrolls: the header and footer stay put. A `Panel.ScrollArea`: it brings its own viewport,
+ * scrollbar and corner, so pass the content as `children`.
  */
 function Content(props: Content.Props): React.JSX.Element {
   return <Panel.ScrollArea data-sidebar="content" {...props} />;

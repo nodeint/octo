@@ -5,7 +5,6 @@ import { Field } from '@workspace/ds/field';
 import { Float } from '@workspace/ds/float';
 import { Icon } from '@workspace/ds/icon';
 import { Input } from '@workspace/ds/input';
-import { ScrollArea } from '@workspace/ds/scroll-area';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 import { openDialog } from '../support/dialog';
@@ -54,7 +53,7 @@ function Profile({ side, showCloseButton = true, dir, closeRender }: {
                   Make changes to your profile here. Click save when you&apos;re done.
                 </Drawer.Description>
               </Drawer.HeaderContent></Drawer.Header>
-              <Drawer.Body><ScrollArea.Viewport><Field.Group>
+              <Drawer.Body><Field.Group>
                 <Field.Root>
                   <Field.Label htmlFor="drawer-name">Name</Field.Label>
                   <Input id="drawer-name" defaultValue="Pedro Duarte" />
@@ -63,9 +62,7 @@ function Profile({ side, showCloseButton = true, dir, closeRender }: {
                   <Field.Label htmlFor="drawer-username">Username</Field.Label>
                   <Input id="drawer-username" defaultValue="@peduarte" />
                 </Field.Root>
-              </Field.Group></ScrollArea.Viewport>
-                <ScrollArea.Scrollbar><ScrollArea.Thumb /></ScrollArea.Scrollbar>
-                <ScrollArea.Corner />
+              </Field.Group>
               </Drawer.Body>
               <Drawer.Footer>
                 <Drawer.Close render={<Button variant="outline" />}>Cancel</Drawer.Close>
@@ -155,14 +152,11 @@ function NestedProfile({ side }: { side: Drawer.Side }): React.JSX.Element {
                         <Drawer.Header><Drawer.HeaderContent><Drawer.Title>Change password</Drawer.Title>
                           <Drawer.Description>Enter a new password for your account.</Drawer.Description>
                         </Drawer.HeaderContent></Drawer.Header>
-                        <Drawer.Body><ScrollArea.Viewport>
+                        <Drawer.Body>
                           <Field.Root>
                             <Field.Label htmlFor="drawer-nested-password">New password</Field.Label>
                             <Input id="drawer-nested-password" type="password" />
                           </Field.Root>
-                        </ScrollArea.Viewport>
-                          <ScrollArea.Scrollbar><ScrollArea.Thumb /></ScrollArea.Scrollbar>
-                          <ScrollArea.Corner />
                         </Drawer.Body>
                         <Drawer.Footer>
                           <Drawer.Close render={<Button variant="outline" />}>Back</Drawer.Close>
@@ -247,7 +241,7 @@ function LongProfile(): React.JSX.Element {
                   <Drawer.Description>The header and footer stay in view while the body scrolls.</Drawer.Description>
                 </Drawer.HeaderContent>
               </Drawer.Header>
-              <Drawer.Body><ScrollArea.Viewport>
+              <Drawer.Body>
                 <Field.Group>
                   {LONG_FIELDS.map((label) => (
                     <Field.Root key={label}>
@@ -256,9 +250,6 @@ function LongProfile(): React.JSX.Element {
                     </Field.Root>
                   ))}
                 </Field.Group>
-              </ScrollArea.Viewport>
-                <ScrollArea.Scrollbar><ScrollArea.Thumb /></ScrollArea.Scrollbar>
-                <ScrollArea.Corner />
               </Drawer.Body>
               <Drawer.Footer>
                 <Drawer.Close render={<Button variant="outline" />}>Cancel</Drawer.Close>

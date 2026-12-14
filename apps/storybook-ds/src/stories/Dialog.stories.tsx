@@ -6,7 +6,6 @@ import { Float } from '@workspace/ds/float';
 import { Icon } from '@workspace/ds/icon';
 import { Input } from '@workspace/ds/input';
 import { Panel } from '@workspace/ds/panel';
-import { ScrollArea } from '@workspace/ds/scroll-area';
 import { Stack } from '@workspace/ds/stack';
 import * as React from 'react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
@@ -84,13 +83,7 @@ function scrollsInside(
 function Body({ scrolls, children }: { scrolls: boolean; children: React.ReactNode }): React.JSX.Element {
   if (!scrolls) return <Dialog.Body>{children}</Dialog.Body>;
   return (
-    <Panel.ScrollArea>
-      <ScrollArea.Viewport>{children}</ScrollArea.Viewport>
-      <ScrollArea.Scrollbar>
-        <ScrollArea.Thumb />
-      </ScrollArea.Scrollbar>
-      <ScrollArea.Corner />
-    </Panel.ScrollArea>
+    <Panel.ScrollArea>{children}</Panel.ScrollArea>
   );
 }
 

@@ -51,7 +51,7 @@ function Root({
         p={PANEL_PADDING[size]}
         radius={size}
         data-panel="root"
-      
+
         bordered={true}
         {...paint}
         {...props}
@@ -91,7 +91,7 @@ function Header({ bordered, filled, ...props }: Header.Props): React.JSX.Element
       bordered={bordered ? 'bottom' : undefined}
       {...(filled ? FILLED_PAINT : {})}
       data-panel="header"
-    
+
       {...props}
     />
   );
@@ -168,19 +168,25 @@ namespace Body {
 }
 
 /**
- * The frame of the region between header and footer that scrolls: a `ScrollArea.Root`. Put a `ScrollArea.Viewport`
- * in it, then a `ScrollArea.Scrollbar` with its `ScrollArea.Thumb`, and a `ScrollArea.Corner`.
+ * The region between header and footer that scrolls: a `ScrollArea.Root` that brings its own viewport, scrollbar
+ * and corner. Pass the content as `children`.
  * The panel needs a bounded height, or there is nothing to scroll.
  * It bleeds to the sides so the scrollbar sits on the panel edge, and pads its content with the inset again.
  */
-function ScrollAreaRoot({ ...props }: ScrollAreaRoot.Props): React.JSX.Element {
+function ScrollAreaRoot({ children, orientation = 'vertical', ...props }: ScrollAreaRoot.Props): React.JSX.Element {
   return (
     <ScrollArea.Root
       data-box-bleed="x"
       data-panel="scroll-area"
-    
+      orientation={orientation}
       {...props}
-    />
+    >
+      <ScrollArea.Viewport orientation={orientation}>{children}</ScrollArea.Viewport>
+      <ScrollArea.Scrollbar orientation={orientation}>
+        <ScrollArea.Thumb />
+      </ScrollArea.Scrollbar>
+      <ScrollArea.Corner />
+    </ScrollArea.Root>
   );
 }
 
@@ -200,7 +206,7 @@ function Figure({ placement, ...props }: Figure.Props): React.JSX.Element {
     <div
       data-panel-figure-placement={placement}
       data-panel="figure"
-    
+
       {...props}
     />
   );
@@ -222,7 +228,7 @@ function FigureAction({ ...props }: FigureAction.Props): React.JSX.Element {
   return (
     <div
       data-panel="figure-action"
-    
+
       {...props}
     />
   );
@@ -253,7 +259,7 @@ function Footer({ bordered = true, filled = true, ...props }: Footer.Props): Rea
       bordered={bordered ? 'top' : undefined}
       {...(filled ? FILLED_PAINT : {})}
       data-panel="footer"
-    
+
       gap="sm"
       {...props}
     />

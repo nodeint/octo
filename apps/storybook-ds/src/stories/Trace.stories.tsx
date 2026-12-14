@@ -5,7 +5,6 @@ import { Dialog } from '@workspace/ds/dialog';
 import { Drawer } from '@workspace/ds/drawer';
 import { Float } from '@workspace/ds/float';
 import { Icon } from '@workspace/ds/icon';
-import { ScrollArea } from '@workspace/ds/scroll-area';
 import { Spinner } from '@workspace/ds/spinner';
 import { Stack } from '@workspace/ds/stack';
 import { Trace } from '@workspace/ds/trace';
@@ -349,16 +348,13 @@ export const DrawerStory: Story = {
               </Drawer.Description>
             </Drawer.HeaderContent>
           </Drawer.Header>
-          <Drawer.Body><ScrollArea.Viewport>
+          <Drawer.Body>
             <ul style={{ fontFamily: 'monospace', fontSize: '0.75rem' }}>
               <li>apps/v4/lib/docs.ts</li>
               <li>apps/v4/lib/components.ts</li>
               <li>apps/v4/next.config.mjs</li>
               <li>apps/v4/package.json</li>
             </ul>
-          </ScrollArea.Viewport>
-            <ScrollArea.Scrollbar><ScrollArea.Thumb /></ScrollArea.Scrollbar>
-            <ScrollArea.Corner />
           </Drawer.Body>
         </Drawer.Content>
         <Float placement="top-end" inside offset="sm" data-modal="close-button">

@@ -1,6 +1,5 @@
 import { AppShell } from '@workspace/ds/app-shell';
 import { Icon } from '@workspace/ds/icon';
-import { ScrollArea } from '@workspace/ds/scroll-area';
 import { Sidebar } from '@workspace/ds/sidebar';
 import { Stack } from '@workspace/ds/stack';
 import { Outlet } from 'react-router';
@@ -16,7 +15,6 @@ export default function AdminLayout(): React.ReactElement {
               <Sidebar.HeaderContent><Sidebar.HeaderTitle>Acme Inc.</Sidebar.HeaderTitle></Sidebar.HeaderContent>
             </Sidebar.Header>
             <Sidebar.Content>
-              <ScrollArea.Viewport>
                 <Stack gap="md">
                   <Sidebar.Group aria-labelledby="admin-nav-platform">
                     <Sidebar.GroupHeader>
@@ -34,11 +32,6 @@ export default function AdminLayout(): React.ReactElement {
                     </Sidebar.Menu>
                   </Sidebar.Group>
                 </Stack>
-              </ScrollArea.Viewport>
-              <ScrollArea.Scrollbar>
-                <ScrollArea.Thumb />
-              </ScrollArea.Scrollbar>
-              <ScrollArea.Corner />
             </Sidebar.Content>
             <Sidebar.Rail />
           </Sidebar.Root>

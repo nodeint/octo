@@ -196,7 +196,7 @@ namespace HeaderContent {
 
 /**
  * The region between header and footer that takes the free height and scrolls when the content is taller: a
- * `Panel.ScrollArea`. Put a `ScrollArea.Viewport`, a `ScrollArea.Scrollbar` and a `ScrollArea.Corner` in it.
+ * `Panel.ScrollArea`, which brings its own viewport, scrollbar and corner: pass the content as `children`.
  */
 function Body({ className, orientation = 'vertical', ...props }: Body.Props): React.JSX.Element {
   return <Panel.ScrollArea data-drawer="body" orientation={orientation} className={className} {...props} />;
