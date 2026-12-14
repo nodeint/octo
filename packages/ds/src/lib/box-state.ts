@@ -9,6 +9,8 @@ type BoxStateInput = Omit<BoxStyleProps, 'bordered'> & BoxPaddingProps<string> &
   height?: string;
   maxWidth?: string;
   maxHeight?: string;
+  minWidth?: string;
+  minHeight?: string;
   gap?: string | number;
   textAlign?: TextAlignment;
 };
@@ -29,6 +31,8 @@ function toBoxState(input: BoxStateInput): Record<string, string | number | unde
     'box-height': input.height,
     'box-max-width': input.maxWidth,
     'box-max-height': input.maxHeight,
+    'box-min-width': input.minWidth,
+    'box-min-height': input.minHeight,
     'box-radius': input.radius,
     'box-radius-top': input.radiusTop,
     'box-radius-bottom': input.radiusBottom,

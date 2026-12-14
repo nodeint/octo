@@ -2,8 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { AppShell } from '@workspace/ds/app-shell';
 import { Card } from '@workspace/ds/card';
 import { Grid } from '@workspace/ds/grid';
-import { ScrollArea } from '@workspace/ds/scroll-area';
 import { Sidebar } from '@workspace/ds/sidebar';
+import { Stack } from '@workspace/ds/stack';
 import { Text } from '@workspace/ds/text';
 import { expect, waitFor } from 'storybook/test';
 
@@ -13,13 +13,22 @@ const meta = {
   title: 'Components/AppShell',
   component: AppShell.Root,
   tags: ['autodocs'],
+  argTypes: {
+    fit: {
+      control: 'inline-radio',
+      options: ['viewport', 'parent'],
+      description: 'What the frame fills: the viewport (default), or the height its parent gives it.',
+    },
+  },
   parameters: {
     storyWidth: 'lg',
     docs: {
       description: {
         component:
-          'A page frame: a header above a body that holds sidebars and the main area. It places nothing itself, so '
-          + 'any `Sidebar` works in it, on either side. Use `Sidebar` alone for a layout this frame does not fit.',
+          'A page frame that fills the viewport. Every part is optional: a header, a body with sidebars and the main '
+          + 'area, or the main area alone for a page such as sign-in. The main area brings its own scrolling and can '
+          + 'center its content. It places nothing itself, so any `Sidebar` works in it, on either side. Use '
+          + '`Sidebar` alone for a layout this frame does not fit.',
       },
     },
   },
@@ -39,32 +48,19 @@ function Content(): React.JSX.Element {
   );
 }
 
-/** The main area with its viewport and scrollbar. */
-function Main({ children }: { children: React.ReactNode }): React.JSX.Element {
-  return (
-    <AppShell.Main>
-      <ScrollArea.Viewport>{children}</ScrollArea.Viewport>
-      <ScrollArea.Scrollbar>
-        <ScrollArea.Thumb />
-      </ScrollArea.Scrollbar>
-      <ScrollArea.Corner />
-    </AppShell.Main>
-  );
-}
-
 export const Demo: Story = {
   parameters: { docs: { description: { story: 'A basic admin layout: a sidebar on the left, a header with its trigger, and a main area that scrolls on its own.' } } },
   render: (args) => (
     <Sidebar.Provider>
       <div style={{ height: '34rem' }}>
-        <AppShell.Root {...args}>
+        <AppShell.Root {...args} fit="parent">
           <AppShell.Header>
             <SidebarToggle />
             <Text variant="label">Dashboard</Text>
           </AppShell.Header>
           <AppShell.Body>
             <AdminSidebar />
-            <Main><Content /></Main>
+            <AppShell.Main><Content /></AppShell.Main>
           </AppShell.Body>
         </AppShell.Root>
       </div>
@@ -77,14 +73,14 @@ export const TwoSidebars: Story = {
   render: () => (
     <Sidebar.Provider>
       <div style={{ height: '34rem' }}>
-        <AppShell.Root>
+        <AppShell.Root fit="parent">
           <AppShell.Header>
             <SidebarToggle />
             <Text variant="label">Dashboard</Text>
           </AppShell.Header>
           <AppShell.Body>
             <AdminSidebar />
-            <Main><Content /></Main>
+            <AppShell.Main><Content /></AppShell.Main>
             <Sidebar.Provider defaultMode="icon">
               <AdminSidebar side="right" label="Details" />
             </Sidebar.Provider>
@@ -95,18 +91,52 @@ export const TwoSidebars: Story = {
   ),
 };
 
+export const Centered: Story = {
+  parameters: { docs: { description: { story: 'With no header or sidebar, `align="center"` puts one block in the middle of the area, as a sign-in page does.' } } },
+  render: (args) => (
+    <div style={{ height: '24rem' }}>
+      <AppShell.Root {...args} fit="parent" emphasis="surface-secondary">
+        <AppShell.Main align="center" padding="lg" gap="xl">
+          <Text variant="title-sm">Acme Inc.</Text>
+          <Card.Root><Text variant="label">Sign in</Text></Card.Root>
+        </AppShell.Main>
+      </AppShell.Root>
+    </div>
+  ),
+};
+
+export const ConstrainedContent: Story = {
+  parameters: { docs: { description: { story: '`maxWidth` caps the content and centers it in a wide area, with `padding` around it.' } } },
+  render: (args) => (
+    <div style={{ height: '24rem' }}>
+      <AppShell.Root {...args} fit="parent">
+        <AppShell.Header>
+          <Text variant="label">Settings</Text>
+        </AppShell.Header>
+        <AppShell.Main maxWidth="xl" padding="lg" gap="md">
+          <Stack gap="md">
+            {['Profile', 'Security', 'Billing'].map((title) => (
+              <Card.Root key={title}><Text variant="label">{title}</Text></Card.Root>
+            ))}
+          </Stack>
+        </AppShell.Main>
+      </AppShell.Root>
+    </div>
+  ),
+};
+
 export const ScrollingMain: Story = {
   parameters: { docs: { description: { story: 'Content taller than the frame scrolls inside the main area, and the header stays put.' } } },
   render: (args) => (
     <div style={{ height: '24rem' }}>
-      <AppShell.Root {...args}>
+      <AppShell.Root {...args} fit="parent">
         <AppShell.Header>
           <Text variant="label">Dashboard</Text>
         </AppShell.Header>
         <AppShell.Body>
-          <Main>
+          <AppShell.Main>
             {Array.from({ length: 6 }, (_, index) => <Content key={index} />)}
-          </Main>
+          </AppShell.Main>
         </AppShell.Body>
       </AppShell.Root>
     </div>
@@ -117,5 +147,22 @@ export const ScrollingMain: Story = {
     await expect(viewport.scrollTop).toBe(0);
     viewport.scrollTo({ top: viewport.scrollHeight, behavior: 'instant' });
     await waitFor(() => expect(viewport.scrollTop).toBeGreaterThan(0));
+  },
+};
+
+export const FillsViewport: Story = {
+  tags: ['!autodocs'],
+  parameters: { docs: { description: { story: 'Without `fit`, the frame is as tall as the viewport, with no parent height needed.' } } },
+  render: (args) => (
+    <AppShell.Root {...args}>
+      <AppShell.Main align="center">
+        <Text variant="label">Centered in the viewport</Text>
+      </AppShell.Main>
+    </AppShell.Root>
+  ),
+  play: async ({ canvasElement }) => {
+    const root = canvasElement.querySelector<HTMLElement>("[data-app-shell='root']");
+    if (!root) throw new Error('The frame did not render.');
+    await expect(Math.round(root.getBoundingClientRect().height)).toBe(window.innerHeight);
   },
 };

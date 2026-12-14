@@ -1,20 +1,27 @@
 import * as React from 'react';
 
+import type { Box } from '../box';
 import { Flex } from '../flex';
 import { ScrollArea } from '../scroll-area';
 
+/** What the frame measures itself against: the viewport, or the height its parent gives it. */
+type Fit = 'viewport' | 'parent';
+
+/** Where the content of the main area sits: from the start edge, or centered on both axes. */
+type Align = 'start' | 'center';
+
 /**
- * A page frame that fills the height its parent gives it: an `AppShell.Header` above an `AppShell.Body`. Put sidebars
- * and the `AppShell.Main` area side by side in the body, in any order, on either side. It places nothing itself, so
- * a sidebar works the same here as in any other layout.
+ * A page frame that fills the viewport. Its parts are all optional: an `AppShell.Header` on top, an `AppShell.Body`
+ * that holds sidebars and the `AppShell.Main` area side by side, or just an `AppShell.Main` for a page with neither,
+ * such as a sign-in page. It places nothing itself, so a sidebar works the same here as in any other layout.
  */
-function Root(props: Root.Props): React.JSX.Element {
+function Root({ fit = 'viewport', ...props }: Root.Props): React.JSX.Element {
   return (
     <Flex
       data-app-shell="root"
       direction="column"
-      height="full"
       width="full"
+      height={fit === 'parent' ? 'full' : 'screen'}
       overflow="hidden"
       tone="base"
       emphasis="surface"
@@ -25,7 +32,13 @@ function Root(props: Root.Props): React.JSX.Element {
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `AppShell.Root.Props`
 namespace Root {
-  export type Props = Flex.Props;
+  export type Props = Flex.Props & {
+    /**
+     * `viewport` (default) fills the height of the viewport. `parent` fills the height its parent gives it, for a
+     * frame inside another layout.
+     */
+    fit?: Fit;
+  };
 }
 
 /** The top bar. It keeps its height and draws a rule under itself. */
@@ -60,16 +73,60 @@ namespace Body {
 }
 
 /**
- * The main area: a `ScrollArea.Root` rendered as `main`. It takes the free width and scrolls on its own, so the
- * sidebars stay put. Put a `ScrollArea.Viewport`, a `ScrollArea.Scrollbar` and a `ScrollArea.Corner` in it.
+ * The main area, rendered as `main`. It takes the free space of the frame or of the body, and scrolls on its own so
+ * the sidebars stay put. It brings its own viewport and scrollbar: pass the page as `children`.
  */
-function Main({ render, ...props }: Main.Props): React.JSX.Element {
-  return <ScrollArea.Root data-app-shell="main" render={render ?? <main />} {...props} />;
+function Main({
+  render,
+  align = 'start',
+  padding,
+  maxWidth,
+  gap,
+  children,
+  ...props
+}: Main.Props): React.JSX.Element {
+  return (
+    <ScrollArea.Root data-app-shell="main" render={render ?? <main />} {...props}>
+      <ScrollArea.Viewport render={<Flex direction="column" />}>
+        <Flex
+          data-app-shell="content"
+          direction="column"
+          flex="1"
+          width="full"
+          alignSelf="center"
+          align={align === 'center' ? 'center' : undefined}
+          justify={align === 'center' ? 'center' : undefined}
+          p={padding}
+          maxWidth={maxWidth}
+          gap={gap}
+        >
+          {children}
+        </Flex>
+      </ScrollArea.Viewport>
+      <ScrollArea.Scrollbar>
+        <ScrollArea.Thumb />
+      </ScrollArea.Scrollbar>
+      <ScrollArea.Corner />
+    </ScrollArea.Root>
+  );
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `AppShell.Main.Props`
 namespace Main {
-  export type Props = ScrollArea.Root.Props;
+  export type Props = Omit<ScrollArea.Root.Props, 'orientation'> & {
+    /**
+     * `start` (default) lays the children out as a column from the start edge. `center` centers them on both axes
+     * of the area, for a page that holds one block, such as a sign-in form or a not-found message.
+     */
+    align?: Align;
+    /** The padding around the content. */
+    padding?: Box.Padding;
+    /** The widest the content grows. It is centered in the area when narrower. */
+    maxWidth?: Box.Width;
+    /** The space between the children. */
+    gap?: Box.Gap;
+  };
 }
 
+export type { Align, Fit };
 export { Body, Header, Main, Root };

@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Box } from '@workspace/ds/box';
 import { Stack } from '@workspace/ds/stack';
 import { Text } from '@workspace/ds/text';
+import { expect } from 'storybook/test';
 
 import { Captioned } from '../support/matrix';
 import { SEMANTIC_TONES, SWATCH_TONES } from '../support/tones';
@@ -16,7 +17,7 @@ const OVERFLOWS = ['visible', 'hidden', 'clip', 'auto', 'scroll'] as const;
 const GAPS = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl'] as const;
 const TEXT_ALIGNMENTS = ['start', 'center', 'end'] as const satisfies readonly Box.TextAlign[];
 const WIDTHS = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl', '5xl', 'full'] as const;
-const SIZES = WIDTHS;
+const SIZES = [...WIDTHS, 'screen'] as const;
 const HEIGHTS = ['xs', 'sm', 'md', 'lg', 'xl', '2xl'] as const;
 const ALIGN_SELVES = ['start', 'center', 'end', 'stretch', 'baseline'] as const;
 const EMPHASES = ['solid', 'solid-subtle', 'ghost', 'ghost-subtle'] as const;
@@ -53,8 +54,8 @@ const meta = {
     variant: { control: 'select', options: [undefined, ...VARIANTS] , description: 'A preset tone and emphasis pair.' },
     tone: { control: 'select', options: [undefined, ...SEMANTIC_TONES, ...SWATCH_TONES] , description: 'Which colors. Pass it with `emphasis`.' },
     emphasis: { control: 'select', options: [undefined, ...EMPHASES] , description: 'How the colors are painted. Pass it with `tone`.' },
-    width: { control: 'select', options: [undefined, ...SIZES] , description: 'A step of the `--surface-w-*` scale, or `full`.' },
-    height: { control: 'select', options: [undefined, ...HEIGHTS, 'full'] , description: 'A step of the `--surface-h-*` scale, or `full`.' },
+    width: { control: 'select', options: [undefined, ...SIZES] , description: 'A step of the `--surface-w-*` scale, `full`, or `screen` for the viewport width.' },
+    height: { control: 'select', options: [undefined, ...HEIGHTS, 'full', 'screen'] , description: 'A step of the `--surface-h-*` scale, `full`, or `screen` for the viewport height.' },
     radius: { control: 'select', options: [undefined, ...RADII] , description: 'Rounds every corner.' },
     radiusTop: { control: 'select', options: [undefined, ...RADII] , description: 'Rounds the top corners.' },
     radiusBottom: { control: 'select', options: [undefined, ...RADII] , description: 'Rounds the bottom corners.' },
@@ -65,7 +66,10 @@ const meta = {
     radiusBottomStart: { control: 'select', options: [undefined, ...RADII] , description: 'Rounds the bottom-start corner.' },
     radiusBottomEnd: { control: 'select', options: [undefined, ...RADII] , description: 'Rounds the bottom-end corner.' },
     bordered: { control: 'select', options: [undefined, true, 'top', 'right', 'bottom', 'left', 'start', 'end'] , description: 'Draws every edge, or one side. `start` and `end` follow the writing direction.' },
-    maxWidth: { control: 'select', options: [undefined, ...SIZES] , description: 'The widest the box grows: a step of the `--surface-w-*` scale, or `full`.' },
+    maxWidth: { control: 'select', options: [undefined, ...SIZES] , description: 'The widest the box grows: a step of the `--surface-w-*` scale, `full`, or `screen` for the viewport width.' },
+    maxHeight: { control: 'select', options: [undefined, ...HEIGHTS, 'full', 'screen', 'available'] , description: 'The tallest the box grows: a step of the `--surface-h-*` scale, `full`, `screen` for the viewport height, or `available` for the space a popup has left.' },
+    minWidth: { control: 'select', options: [undefined, ...SIZES] , description: 'The narrowest the box shrinks: a step of the `--surface-w-*` scale, `full`, or `screen` for the viewport width.' },
+    minHeight: { control: 'select', options: [undefined, ...HEIGHTS, 'full', 'screen'] , description: 'The shortest the box shrinks: a step of the `--surface-h-*` scale, `full`, or `screen` for the viewport height.' },
     borderWidth: { control: 'inline-radio', options: [undefined, '0', 'thin', 'thick'] , description: 'The border width; applies only to `bordered`.' },
     borderType: { control: 'inline-radio', options: [undefined, 'solid', 'dashed', 'dotted'] , description: 'The border line style; applies only to `bordered`.' },
     shadow: { control: 'inline-radio', options: [undefined, 'none', 'resting', 'raised', 'floating', 'overlay'] , description: 'The elevation role.' },
@@ -370,6 +374,19 @@ export const MaxWidths: Story = {
   ),
 };
 
+export const MinWidths: Story = {
+  parameters: {
+    docs: { description: { story: '`minWidth` keeps a box from shrinking below a step of the `--surface-w-*` scale, so short content still gets that width.' } },
+  },
+  render: () => (
+    <Stack style={{ width: '60rem' }}>
+      {WIDTHS.map((minWidth) => (
+        <Sample key={minWidth} alignSelf="start" minWidth={minWidth} variant="secondary" radius="sm" label={`minWidth="${minWidth}"`} />
+      ))}
+    </Stack>
+  ),
+};
+
 export const Heights: Story = {
   parameters: {
     docs: {
@@ -662,4 +679,30 @@ export const Composition: Story = {
       </Stack>
     </Box>
   ),
+};
+
+export const Screen: Story = {
+  tags: ['!autodocs'],
+  parameters: {
+    docs: { description: { story: '`screen` sizes a box to the viewport on each of `width`, `height`, their `max` and their `min`.' } },
+  },
+  render: () => (
+    <div style={{ height: '6rem', overflow: 'hidden' }}>
+      <Box data-testid="width" width="screen" variant="secondary">width</Box>
+      <Box data-testid="height" height="screen" variant="secondary">height</Box>
+      <Box data-testid="max-width" style={{ width: '300vw' }} maxWidth="screen" variant="secondary">maxWidth</Box>
+      <Box data-testid="max-height" style={{ height: '300dvh' }} maxHeight="screen" variant="secondary">maxHeight</Box>
+      <Box data-testid="min-width" minWidth="screen" variant="secondary">minWidth</Box>
+      <Box data-testid="min-height" minHeight="screen" variant="secondary">minHeight</Box>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const size = (id: string): DOMRect => canvas.getByTestId(id).getBoundingClientRect();
+    await expect(Math.round(size('width').width)).toBe(window.innerWidth);
+    await expect(Math.round(size('height').height)).toBe(window.innerHeight);
+    await expect(Math.round(size('max-width').width)).toBe(window.innerWidth);
+    await expect(Math.round(size('max-height').height)).toBe(window.innerHeight);
+    await expect(Math.round(size('min-width').width)).toBe(window.innerWidth);
+    await expect(Math.round(size('min-height').height)).toBe(window.innerHeight);
+  },
 };

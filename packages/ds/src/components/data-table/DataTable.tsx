@@ -342,7 +342,7 @@ namespace Content {
     /** Keeps the footer in view while the rows scroll. Needs `maxHeight`. */
     stickyFooter?: boolean
     /** The tallest the table frame grows before its rows scroll; see `Box` `maxHeight`. */
-    maxHeight?: Box.MaxHeight
+    maxHeight?: Box.Height | 'available'
   };
 }
 

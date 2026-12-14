@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Add `screen` (the viewport) to the `Box` `width`, `height`, `maxWidth` and `maxHeight` props, and add the
+  `minWidth` and `minHeight` props. All of them share one scale per axis: `Box.Width` and `Box.Height`. The
+  `Box.MaxWidth` and `Box.MaxHeight` types are removed; `maxHeight` also keeps `available`.
+- **Breaking:** `AppShell.Main` brings its own `ScrollArea.Viewport`, scrollbar and corner: pass the page as
+  `children` and drop those parts. `AppShell.Root` now fills the viewport instead of its parent; set `fit="parent"`
+  for the old behavior. `AppShell.Body` is optional, and `Main` takes `align="center"`, `padding`, `maxWidth` and
+  `gap` for a page such as sign-in.
 - Rescale the `--surface-w-*` box width to a steady ratio of about 1.33 between steps: 8, 10.5, 14, 19, 25, 33, 45 and
   60rem, plus a new `5xl` (80rem) that caps a page container. The `compact` and `airy` layouts scale it by 0.875 and
   1.125. Box `width`, `maxWidth` and the `Input`, `Select` and `Dialog` sizes follow.

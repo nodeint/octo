@@ -12,8 +12,6 @@ import type {
   BoxBorderWidth,
   BoxGap,
   BoxHeight,
-  BoxMaxHeight,
-  BoxMaxWidth,
   BoxOffset,
   BoxOverflow,
   BoxPadding,
@@ -40,19 +38,25 @@ type BoxBaseProps<Element extends React.ElementType = 'div'> = useRender.Compone
   & BoxPaddingProps
   & {
     /**
-     * The width, a step of the `--surface-w-*` scale, `full`, or `anchor` for the width of the anchor of a popup
-     * (`--anchor-width`, at least `--surface-w-sm`). Ignored while `bleed` covers the inline axis.
+     * The width, a step of the `--surface-w-*` scale, `full`, `screen` for the width of the viewport, or `anchor` for
+     * the width of the anchor of a popup (`--anchor-width`, at least `--surface-w-sm`). Ignored while `bleed` covers
+     * the inline axis.
      */
     width?: BoxWidth | 'anchor';
-    /** The height, a step of the `--surface-h-*` scale, `full`, or an `action-*` step for the height of an action. */
+    /** The height, a step of the `--surface-h-*` scale, `full`, or `screen` for the height of the viewport. */
     height?: BoxHeight;
     /**
-     * The tallest the box grows: a step of the `--surface-h-*` scale, `full`, or `available` for the space a popup has
-     * left in the viewport (`--available-height`). Pair with `overflowY` to scroll.
+     * The tallest the box grows: a step of the `--surface-h-*` scale, `full`, `screen` for the height of the viewport,
+     * or `available` for the space a popup has left in the viewport (`--available-height`). Pair with `overflowY` to
+     * scroll.
      */
-    maxHeight?: BoxMaxHeight;
-    /** The widest the box grows: a step of the `--surface-w-*` scale, or `full` for 100%. */
-    maxWidth?: BoxMaxWidth;
+    maxHeight?: BoxHeight | 'available';
+    /** The widest the box grows: a step of the `--surface-w-*` scale, `full`, or `screen` for the viewport width. */
+    maxWidth?: BoxWidth;
+    /** The narrowest the box shrinks: a `--surface-w-*` step, `full`, or `screen` for the viewport width. */
+    minWidth?: BoxWidth;
+    /** The shortest the box shrinks: a `--surface-h-*` step, `full`, or `screen` for the viewport height. */
+    minHeight?: BoxHeight;
     /** The space between children. Takes effect on a flex or grid box, such as Stack and Grid. */
     gap?: BoxGap;
     /** Aligns text within the box. Start and end follow the writing direction. */
@@ -83,7 +87,7 @@ function Box({
   tone,
   emphasis,
   bleed,
-  width, height, maxWidth, maxHeight,
+  width, height, maxWidth, maxHeight, minWidth, minHeight,
   radius,
   radiusTop,
   radiusBottom,
@@ -122,7 +126,7 @@ function Box({
     state: toBoxState({
       ...resolveBoxPaint({ variant, tone, emphasis }, bordered),
       bleed,
-      width, height, maxWidth, maxHeight,
+      width, height, maxWidth, maxHeight, minWidth, minHeight,
       radius,
       radiusTop,
       radiusBottom,
@@ -176,8 +180,6 @@ namespace Box {
   export type Shadow = BoxShadow;
   export type TextAlign = TextAlignment;
   export type Height = BoxHeight;
-  export type MaxHeight = BoxMaxHeight;
-  export type MaxWidth = BoxMaxWidth;
   export type Width = BoxWidth;
   export type Z = BoxZ;
 }
