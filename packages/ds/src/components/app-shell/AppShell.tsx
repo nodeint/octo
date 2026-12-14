@@ -10,7 +10,7 @@ import { ScrollArea } from '../scroll-area';
  */
 function Root(props: Root.Props): React.JSX.Element {
   return (
-    <Flex.Root
+    <Flex
       data-app-shell="root"
       direction="column"
       height="full"
@@ -25,13 +25,13 @@ function Root(props: Root.Props): React.JSX.Element {
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `AppShell.Root.Props`
 namespace Root {
-  export type Props = Flex.Root.Props;
+  export type Props = Flex.Props;
 }
 
 /** The top bar. It keeps its height and draws a rule under itself. */
 function Header({ render, ...props }: Header.Props): React.JSX.Element {
   return (
-    <Flex.Root
+    <Flex
       data-app-shell="header"
       render={render ?? <header />}
       align="center"
@@ -46,17 +46,17 @@ function Header({ render, ...props }: Header.Props): React.JSX.Element {
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `AppShell.Header.Props`
 namespace Header {
-  export type Props = Flex.Root.Props;
+  export type Props = Flex.Props;
 }
 
 /** The row under the header that holds the sidebars and the main area. It takes the free height. */
 function Body(props: Body.Props): React.JSX.Element {
-  return <Flex.Root data-app-shell="body" flex="1" overflow="hidden" {...props} />;
+  return <Flex data-app-shell="body" flex="1" overflow="hidden" {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `AppShell.Body.Props`
 namespace Body {
-  export type Props = Flex.Root.Props;
+  export type Props = Flex.Props;
 }
 
 /**

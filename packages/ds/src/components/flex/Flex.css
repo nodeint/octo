@@ -78,9 +78,4 @@
   [data-layout='flex'][data-flex-wrap='wrap-reverse'] {
     flex-wrap: wrap-reverse;
   }
-
-  [data-layout='spacer'] {
-    flex: 1 1 0%;
-    align-self: stretch;
-  }
 }

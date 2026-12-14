@@ -61,16 +61,16 @@ function Root({
 
   return (
     <PaginationContext.Provider value={state}>
-      <Flex.Root data-pagination="root" align={align} gap={gap} {...props}>
+      <Flex data-pagination="root" align={align} gap={gap} {...props}>
         {children}
-      </Flex.Root>
+      </Flex>
     </PaginationContext.Provider>
   );
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Pagination.Root.Props`
 namespace Root {
-  export type Props = Flex.Root.Props & {
+  export type Props = Flex.Props & {
     /** The current page, starting at 1. */
     page: number
     /** Called with the page the user asks for, always within `1` and the last page. */
@@ -117,7 +117,7 @@ function PageSize({
 }: PageSize.Props): React.JSX.Element {
   const items = options.map((size) => ({ label: String(size), value: size }));
   return (
-    <Flex.Root data-pagination="page-size" align="center" gap="sm" {...props}>
+    <Flex data-pagination="page-size" align="center" gap="sm" {...props}>
       <Text variant="body" emphasis="subtle" overflow="no-wrap">{label}</Text>
       <Select.Root
         items={items}
@@ -148,13 +148,13 @@ function PageSize({
           </Select.Positioner>
         </Select.Portal>
       </Select.Root>
-    </Flex.Root>
+    </Flex>
   );
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Pagination.PageSize.Props`
 namespace PageSize {
-  export type Props = Omit<Flex.Root.Props, 'children' | 'onChange'> & {
+  export type Props = Omit<Flex.Props, 'children' | 'onChange'> & {
     /** The chosen page size. */
     value: number
     /** Called with the size the user picks. Reset the page here: the old page may no longer exist. */
@@ -182,8 +182,7 @@ function Controls({ size, ...props }: Controls.Props): React.JSX.Element {
   };
   return (
     <>
-      <Flex.Spacer />
-      <Toolbar.Root data-pagination="controls" aria-label="Pagination" size={size} {...props}>
+      <Toolbar.Root data-pagination="controls" aria-label="Pagination" size={size} style={{ marginInlineStart: 'auto' }} {...props}>
         <Toolbar.Button aria-label="First page" disabled={isFirstPage} onClick={() => setPage(1)}>
           <Icon name="chevrons-left" />
         </Toolbar.Button>

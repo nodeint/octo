@@ -1,3 +1,3 @@
 import './Flex.css';
 
-export * as Flex from './Flex';
+export { Flex } from './Flex';

@@ -10,7 +10,7 @@ import { Text } from '../text';
 
 function Header({ className, ...props }: Header.Props): React.JSX.Element {
   return (
-    <Flex.Root<'header'>
+    <Flex<'header'>
       data-calendar="header"
       render={<header />}
       align="center"
@@ -24,7 +24,7 @@ function Header({ className, ...props }: Header.Props): React.JSX.Element {
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Calendar.Header.Props`
 namespace Header {
-  export type Props = Omit<Flex.Root.Props<'header'>, 'render'>;
+  export type Props = Omit<Flex.Props<'header'>, 'render'>;
 }
 
 /** The visible month and year. It also names the grid for assistive technology. */

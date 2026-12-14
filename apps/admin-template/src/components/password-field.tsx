@@ -25,10 +25,10 @@ export function PasswordField({
 }: PasswordFieldProps): React.ReactElement {
   return (
     <Field.Root>
-      <Flex.Root align="center" justify="space-between">
+      <Flex align="center" justify="space-between">
         <Field.Label htmlFor={id}>{label}</Field.Label>
         {labelAction}
-      </Flex.Root>
+      </Flex>
       <SensitiveInput.Root>
         <SensitiveInput.Input id={id} name={name} autoComplete={autoComplete} required />
         <InputGroup.Addon align="inline-end">

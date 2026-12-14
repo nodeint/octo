@@ -58,7 +58,7 @@ function createColumns(total?: () => React.JSX.Element) {
       size: 96,
       footer: total,
       header: ({ column }) => (
-        <Flex.Root justify="flex-end"><DataTable.ColumnHeader column={column} title="Amount" /></Flex.Root>
+        <Flex justify="flex-end"><DataTable.ColumnHeader column={column} title="Amount" /></Flex>
       ),
       cell: ({ getValue }) => <Text align="end" numeric render={<div />}>{`$${getValue().toFixed(2)}`}</Text>,
     }),
@@ -67,7 +67,7 @@ function createColumns(total?: () => React.JSX.Element) {
       size: 56,
       enableResizing: false,
       cell: ({ row }) => (
-        <Flex.Root justify="flex-end">
+        <Flex justify="flex-end">
           <DropdownMenu.Root>
             <DropdownMenu.Trigger aria-label={`Actions for ${row.original.id}`} variant="ghost" size="sm" shape="icon">
               <Icon name="more-horizontal" />
@@ -87,7 +87,7 @@ function createColumns(total?: () => React.JSX.Element) {
               </DropdownMenu.Positioner>
             </DropdownMenu.Portal>
           </DropdownMenu.Root>
-        </Flex.Root>
+        </Flex>
       ),
       enableHiding: false,
     }),
@@ -121,10 +121,10 @@ function Payments({ data = PAYMENTS, gap, content, columns = COLUMNS, pinning }:
   });
   return (
     <DataTable.Root table={table} gap={gap}>
-      <Flex.Root gap="sm" justify="space-between">
+      <Flex gap="sm" justify="space-between">
         <DataTable.Filter columnId="email" aria-label="Filter emails" placeholder="Filter emails..." width="md" />
         <DataTable.ViewOptions labels={COLUMN_LABELS} />
-      </Flex.Root>
+      </Flex>
       <DataTable.Content {...content} />
       <Text emphasis="subtle">
         {`${table.getFilteredSelectedRowModel().rows.length} of ${table.getFilteredRowModel().rows.length} row(s) selected.`}

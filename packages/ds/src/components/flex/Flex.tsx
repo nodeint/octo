@@ -2,26 +2,26 @@ import * as React from 'react';
 
 import { Box } from '../box';
 
-type Direction = 'row' | 'column' | 'row-reverse' | 'column-reverse'
-type Align = 'flex-start' | 'center' | 'flex-end' | 'stretch' | 'baseline'
-type Justify =
+type FlexDirection = 'row' | 'column' | 'row-reverse' | 'column-reverse'
+type FlexAlign = 'flex-start' | 'center' | 'flex-end' | 'stretch' | 'baseline'
+type FlexJustify =
   | 'flex-start'
   | 'center'
   | 'flex-end'
   | 'space-between'
   | 'space-around'
   | 'space-evenly'
-type Wrap = 'nowrap' | 'wrap' | 'wrap-reverse'
+type FlexWrap = 'nowrap' | 'wrap' | 'wrap-reverse'
 
-type RootProps<Element extends React.ElementType = 'div'> = Box.Props<Element> & {
+type FlexProps<Element extends React.ElementType = 'div'> = Box.Props<Element> & {
   /** The main axis. Defaults to `row`. */
-  direction?: Direction
+  direction?: FlexDirection
   /** Alignment of the children along the cross axis. */
-  align?: Align
+  align?: FlexAlign
   /** Alignment of the children along the main axis. */
-  justify?: Justify
+  justify?: FlexJustify
   /** Whether the children wrap when they overflow. */
-  wrap?: Wrap
+  wrap?: FlexWrap
   /** `flex-basis` of the container itself, as any CSS length. */
   basis?: React.CSSProperties['flexBasis']
   /** `flex-grow` of the container itself, when it is a flex item. */
@@ -32,9 +32,9 @@ type RootProps<Element extends React.ElementType = 'div'> = Box.Props<Element> &
   inline?: boolean
 }
 
-/** Like `Box`, `Flex` types its props from the tag it renders: `<Flex.Root<'ul'> render={<ul />}>`. */
-function Root<Element extends React.ElementType = 'div'>(props: Root.Props<Element>): React.JSX.Element;
-function Root({
+/** Like `Box`, `Flex` types its props from the tag it renders: `<Flex<'ul'> render={<ul />}>`. */
+function Flex<Element extends React.ElementType = 'div'>(props: Flex.Props<Element>): React.JSX.Element;
+function Flex({
   className,
   style,
   direction,
@@ -46,7 +46,7 @@ function Root({
   shrink,
   inline,
   ...props
-}: Root.Props): React.JSX.Element {
+}: Flex.Props): React.JSX.Element {
   return (
     <Box
       data-layout="flex"
@@ -62,27 +62,13 @@ function Root({
   );
 }
 
-// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Flex.Root.Props`
-namespace Root {
-  export type Props<Element extends React.ElementType = 'div'> = RootProps<Element>;
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Flex.Props` and the prop value types
+namespace Flex {
+  export type Props<Element extends React.ElementType = 'div'> = FlexProps<Element>;
+  export type Align = FlexAlign;
+  export type Direction = FlexDirection;
+  export type Justify = FlexJustify;
+  export type Wrap = FlexWrap;
 }
 
-/** Flexible space between flex items: it grows to fill what is left and pushes its siblings apart. */
-function Spacer({ className, ...props }: Spacer.Props): React.JSX.Element {
-  return (
-    <div
-      aria-hidden="true"
-      data-layout="spacer"
-      className={className}
-      {...props}
-    />
-  );
-}
-
-// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Flex.Spacer.Props`
-namespace Spacer {
-  export type Props = React.ComponentProps<'div'>;
-}
-
-export { Root, Spacer };
-export type { Align, Direction, Justify, Wrap };
+export { Flex };

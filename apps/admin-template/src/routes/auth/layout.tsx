@@ -7,13 +7,13 @@ import { Outlet } from 'react-router';
 export default function AuthLayout(): React.ReactElement {
   return (
     <Box tone="base" emphasis="surface-secondary" render={<main />} p="lg" style={{ minHeight: '100dvh' }}>
-      <Flex.Root direction="column" align="center" justify="center" gap="xl" style={{ minHeight: 'inherit' }}>
-        <Flex.Root align="center" gap="sm">
+      <Flex direction="column" align="center" justify="center" gap="xl" style={{ minHeight: 'inherit' }}>
+        <Flex align="center" gap="sm">
           <Icon name="box" />
           <Text variant="title-sm">Acme Inc.</Text>
-        </Flex.Root>
+        </Flex>
         <Outlet />
-      </Flex.Root>
+      </Flex>
     </Box>
   );
 }

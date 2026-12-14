@@ -132,10 +132,10 @@ export const Controlled: Story = {
 
     return (
       <Stack gap="md">
-        <Flex.Root justify="space-between" align="center" gap="md">
+        <Flex justify="space-between" align="center" gap="md">
           <Label htmlFor="slider-demo-temperature">Temperature</Label>
           <Text variant="description">{value}</Text>
-        </Flex.Root>
+        </Flex>
         <SliderDemo
           id="slider-demo-temperature"
           value={value}

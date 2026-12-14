@@ -242,7 +242,7 @@ function Footer({ bordered = true, filled = true, ...props }: Footer.Props): Rea
   const size = React.useContext(SizeContext);
   const isBand = bordered || filled;
   return (
-    <Flex.Root
+    <Flex
       direction="row"
       align="center"
       data-panel-footer-bordered={bordered ? '' : undefined}
@@ -262,7 +262,7 @@ function Footer({ bordered = true, filled = true, ...props }: Footer.Props): Rea
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Panel.Footer.Props`
 namespace Footer {
-  export type Props = OmitFromUnion<Flex.Root.Props, 'bordered' | 'bleed' | 'width' | 'variant' | 'tone' | 'emphasis'> & {
+  export type Props = OmitFromUnion<Flex.Props, 'bordered' | 'bleed' | 'width' | 'variant' | 'tone' | 'emphasis'> & {
     /** Draws the top rule. Defaults to `true`. */
     bordered?: boolean;
     /** Paints the muted fill. Defaults to `true`. */
