@@ -54,6 +54,7 @@
     "./item": "./src/components/item/index.ts",
     "./kbd": "./src/components/kbd/index.ts",
     "./label": "./src/components/label/index.ts",
+    "./light-mode-switch": "./src/components/light-mode-switch/index.ts",
     "./list": "./src/components/list/index.ts",
     "./media": "./src/components/media/index.ts",
     "./pagination": "./src/components/pagination/index.ts",

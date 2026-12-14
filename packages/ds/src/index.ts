@@ -36,6 +36,7 @@ export * from './components/item';
 export * from './components/kbd';
 export * from './components/label';
 export * from './components/link-button';
+export * from './components/light-mode-switch';
 export * from './components/list';
 export * from './components/media';
 export * from './components/pagination';

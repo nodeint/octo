@@ -71,6 +71,7 @@ In the **Shape** column, `Single` is one component and `Compound` is a namespace
 | Button | `button` | Single | A command |
 | ButtonGroup | `button-group` | Compound | Related actions joined edge to edge |
 | LinkButton | `link-button` | Single | Navigation with quiet button paint |
+| LightModeSwitch | `light-mode-switch` | Single | A toggle or select to pick light, dark or system mode; UI only, it stores nothing |
 | List | `list` | Compound | A short list of pressable commands or links outside a menu |
 | TextButton | `text-button` | Single | A quiet command |
 | Toggle | `toggle` | Single | A two-state button |

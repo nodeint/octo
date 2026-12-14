@@ -93,6 +93,7 @@ export const ICON_NAMES = [
     'square',
     'star',
     'sticky-note',
+    'sun',
     'tag',
     'target',
     'terminal',
