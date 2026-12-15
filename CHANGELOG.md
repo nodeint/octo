@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add `FloatingToolbar.Overflow` and `FloatingToolbar.Action`: the actions sit in the bar on a wide viewport and fold
+  into a `More actions` menu on one narrower than `40rem`, so the bar no longer runs off a phone screen.
+  `FloatingToolbar.Root` takes `compactQuery` to change the breakpoint.
 - `Sidebar.Root` opens as a `Drawer` over the page on a viewport narrower than `40rem`, closed until `Sidebar.Trigger`;
   choosing a link closes it. `Sidebar.Provider` takes `mobileQuery` to change the breakpoint, and `useSidebar` returns
   `isMobile`, `isOpen` and `setOpen`. Wide viewports are unchanged.

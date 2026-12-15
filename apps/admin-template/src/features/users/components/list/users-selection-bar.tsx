@@ -26,10 +26,14 @@ export function UsersSelectionBar(
     >
       <Box px="md"><Text variant="label" overflow="no-wrap">{`${selectedCount} selected`}</Text></Box>
       <Toolbar.Button onClick={onSelectAll}>Select all</Toolbar.Button>
-      <Toolbar.Separator />
-      <Toolbar.Button onClick={onDisable}>Disable</Toolbar.Button>
-      <Toolbar.Button variant="destructive" onClick={onDelete}><Icon name="trash-2" /> Delete</Toolbar.Button>
-      <Toolbar.Separator />
+      <Toolbar.Separator bleed />
+      <FloatingToolbar.Overflow>
+        <FloatingToolbar.Action onClick={onDisable}>Disable</FloatingToolbar.Action>
+        <FloatingToolbar.Action variant="destructive" icon={<Icon name="trash-2" />} onClick={onDelete}>
+          Delete
+        </FloatingToolbar.Action>
+      </FloatingToolbar.Overflow>
+      <Toolbar.Separator bleed/>
       <Toolbar.Button shape="icon" aria-label="Clear selection" onClick={onClear}><Icon name="x" /></Toolbar.Button>
     </FloatingToolbar.Root>
   );

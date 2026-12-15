@@ -44,3 +44,28 @@ export const Demo: Story = {
     </FloatingToolbar.Root>
   ),
 };
+
+export const Overflow: Story = {
+  args: { open: true, 'aria-label': 'Selected items' },
+  parameters: {
+    docs: {
+      description: {
+        story: 'Wrap the secondary actions in `FloatingToolbar.Overflow`. On a viewport narrower than `40rem` '
+          + '(`compactQuery`) they fold into a `More actions` menu; the count, Select all and Clear stay in the bar.',
+      },
+    },
+  },
+  render: (args) => (
+    <FloatingToolbar.Root {...args}>
+      <Box px="md"><Text variant="label" overflow="no-wrap">2 selected</Text></Box>
+      <Toolbar.Button>Select all</Toolbar.Button>
+      <Toolbar.Separator />
+      <FloatingToolbar.Overflow>
+        <FloatingToolbar.Action>Disable</FloatingToolbar.Action>
+        <FloatingToolbar.Action variant="destructive" icon={<Icon name="trash-2" />}>Delete</FloatingToolbar.Action>
+      </FloatingToolbar.Overflow>
+      <Toolbar.Separator />
+      <Toolbar.Button shape="icon" aria-label="Clear selection"><Icon name="x" /></Toolbar.Button>
+    </FloatingToolbar.Root>
+  ),
+};
