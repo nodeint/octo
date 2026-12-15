@@ -1,5 +1,5 @@
 import type { RowSelectionState } from '@tanstack/react-table';
-import { FloatingToolbar } from '@workspace/ds/floating-toolbar';
+import { Dock } from '@workspace/ds/dock';
 import { Pagination } from '@workspace/ds/pagination';
 import { Stack } from '@workspace/ds/stack';
 
@@ -87,9 +87,9 @@ export function UsersContent(props: UsersContentProps): React.JSX.Element {
   }
   return (
     <>
-      <FloatingToolbar.Anchor>
+      <Dock.Anchor>
         {props.list.view === 'table' ? <UsersTable /> : <CardsView {...props} />}
-      </FloatingToolbar.Anchor>
+      </Dock.Anchor>
       <SelectionBar {...props} />
     </>
   );

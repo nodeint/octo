@@ -1,4 +1,4 @@
-import { FloatingToolbar } from '@workspace/ds/floating-toolbar';
+import { Dock } from '@workspace/ds/dock';
 import { Icon } from '@workspace/ds/icon';
 import { Toolbar } from '@workspace/ds/toolbar';
 
@@ -15,33 +15,35 @@ export function UsersSelectionBar(
   { selectedCount, onSelectAll, onDisable, onDelete, onClear }: UsersSelectionBarProps,
 ): React.JSX.Element {
   return (
-    <FloatingToolbar.Root open={selectedCount > 0} aria-label="Selected users" size="lg" variant="contrast">
-      <Toolbar.Text>{`${selectedCount} selected`}</Toolbar.Text>
-      <Toolbar.Button onClick={onSelectAll}>Select all</Toolbar.Button>
-      <Toolbar.Separator bleed />
-      <Toolbar.Menu>
-        <Toolbar.Button value="disable" onClick={onDisable}>
-          <Icon name="octagon-x" />
-          Disable
-        </Toolbar.Button>
-        <Toolbar.Button value="delete" variant="destructive-ghost" onClick={onDelete}>
-          <Icon name="trash-2" />
-          Delete
-        </Toolbar.Button>
-        <Toolbar.MenuTrigger aria-label="More actions" />
-        <Toolbar.MenuContent side="top">
-          <Toolbar.MenuButton value="disable" onClick={onDisable}>
+    <Dock.Root open={selectedCount > 0}>
+      <Toolbar.Root aria-label="Selected users" size="lg" variant="contrast">
+        <Toolbar.Text>{`${selectedCount} selected`}</Toolbar.Text>
+        <Toolbar.Button onClick={onSelectAll}>Select all</Toolbar.Button>
+        <Toolbar.Separator bleed />
+        <Toolbar.Menu>
+          <Toolbar.Button value="disable" onClick={onDisable}>
             <Icon name="octagon-x" />
             Disable
-          </Toolbar.MenuButton>
-          <Toolbar.MenuButton value="delete" variant="destructive-ghost" onClick={onDelete}>
+          </Toolbar.Button>
+          <Toolbar.Button value="delete" variant="destructive-ghost" onClick={onDelete}>
             <Icon name="trash-2" />
             Delete
-          </Toolbar.MenuButton>
-        </Toolbar.MenuContent>
-      </Toolbar.Menu>
-      <Toolbar.Separator bleed />
-      <Toolbar.Button shape="icon" aria-label="Clear selection" onClick={onClear}><Icon name="x" /></Toolbar.Button>
-    </FloatingToolbar.Root>
+          </Toolbar.Button>
+          <Toolbar.MenuTrigger aria-label="More actions" />
+          <Toolbar.MenuContent side="top">
+            <Toolbar.MenuButton value="disable" onClick={onDisable}>
+              <Icon name="octagon-x" />
+              Disable
+            </Toolbar.MenuButton>
+            <Toolbar.MenuButton value="delete" variant="destructive-ghost" onClick={onDelete}>
+              <Icon name="trash-2" />
+              Delete
+            </Toolbar.MenuButton>
+          </Toolbar.MenuContent>
+        </Toolbar.Menu>
+        <Toolbar.Separator bleed />
+        <Toolbar.Button shape="icon" aria-label="Clear selection" onClick={onClear}><Icon name="x" /></Toolbar.Button>
+      </Toolbar.Root>
+    </Dock.Root>
   );
 }

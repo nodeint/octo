@@ -40,9 +40,9 @@ In the **Shape** column, `Single` is one component and `Compound` is a namespace
 | --- | --- | --- | --- |
 | AppShell | `app-shell` | Compound | A page frame: optional header and sidebars around a scrolling main area that can center its content; a page column keeps the header beside the sidebars |
 | Box | `box` | Single | The base surface and spacing primitive |
+| Dock | `dock` | Compound | A surface pinned to the bottom of the viewport and centered on an anchor region, for actions on a selection |
 | Flex | `flex` | Compound | Full control of direction, alignment, justification, and wrapping |
 | Float | `float` | Single | An element anchored to an edge or corner of a container |
-| FloatingToolbar | `floating-toolbar` | Compound | A toolbar pinned to the bottom of the viewport and centered on an anchor region, for actions on a selection |
 | Grid | `grid` | Single | Equal columns for cards or tiles |
 | Header | `header` | Compound | A title and description with optional media and actions |
 | Overflow | `overflow` | Compound | A row of actions that folds the ones that do not fit into a menu, inside any host such as `Toolbar` or `Header` |
