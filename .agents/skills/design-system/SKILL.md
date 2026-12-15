@@ -45,6 +45,7 @@ In the **Shape** column, `Single` is one component and `Compound` is a namespace
 | FloatingToolbar | `floating-toolbar` | Compound | A toolbar pinned to the bottom of the viewport and centered on an anchor region, for actions on a selection |
 | Grid | `grid` | Single | Equal columns for cards or tiles |
 | Header | `header` | Compound | A title and description with optional media and actions |
+| Overflow | `overflow` | Compound | A row of actions that folds the ones that do not fit into a menu, inside any host such as `Toolbar` or `Header` |
 | Resizer | `resizer` | Single | A drag and keyboard handle on an edge of a resizable element |
 | Scrollable | `scrollable` | Compound | An overflowing strip or list with faded ends and arrows |
 | ScrollArea | `scroll-area` | Compound | A scrollable region with an overlay scrollbar |

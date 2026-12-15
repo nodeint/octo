@@ -1,0 +1,32 @@
+/*
+ * A row of items that fold into a menu when the row is too narrow.
+ *   - The list takes the width of every item and the gaps between them (--overflow-content-size, published by Root),
+ *     so a max-content host asks for all of it, and a constrained host shrinks the list below it.
+ *   - The list never sizes from its children, so the menu trigger entering or leaving it moves no sibling.
+ *   - A hidden item leaves the flow: it is absolute, so it adds neither width nor a gap, and it keeps its natural
+ *     width (nowrap makes its content width its shrink-to-fit width, and an explicit width still applies), which Root
+ *     measures to decide when it fits again.
+ */
+@layer components {
+  [data-overflow='list'] {
+    position: relative;
+    display: flex;
+    flex-shrink: 1;
+    inline-size: var(--overflow-content-size, auto);
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  [data-overflow='item'],
+  [data-overflow='trigger'] {
+    flex-shrink: 0;
+  }
+
+  [data-overflow='item'][data-collapsed] {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    white-space: nowrap;
+    visibility: hidden;
+  }
+}
