@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- `Pagination.Root` wraps its parts onto another row when they do not fit, so the bar no longer runs off a phone
+  screen. Pass `wrap="nowrap"` for the old behavior.
+- Add the `@workspace/ds/media-query` entry point, which exports `useMediaQuery`.
 - Add `FloatingToolbar.Overflow` and `FloatingToolbar.Action`: the actions sit in the bar on a wide viewport and fold
   into a `More actions` menu on one narrower than `40rem`, so the bar no longer runs off a phone screen.
   `FloatingToolbar.Root` takes `compactQuery` to change the breakpoint.

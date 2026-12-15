@@ -1,9 +1,13 @@
 import type { RowSelectionState } from '@tanstack/react-table';
+import { useMediaQuery } from '@workspace/ds/media-query';
 import * as React from 'react';
 import { useSearchParams } from 'react-router';
 
 import type { UsersView } from '../components/filters/users-toolbar';
 import { parseUserQuery, serializeUserQuery, type UserQuery } from '../model/user-query';
+
+/** Below this width the table has no room for its columns, so the list is cards; the design system's mobile width. */
+const NARROW_QUERY = '(max-width: 39.999rem)';
 
 function toggleKey(selection: RowSelectionState, id: string, isSelected: boolean): RowSelectionState {
   const others = Object.entries(selection).filter(([key]) => key !== id);
@@ -20,7 +24,10 @@ function isPageOnlyChange(patch: Partial<UserQuery>): boolean {
 
 export type UsersList = Readonly<{
   query: UserQuery
+  /** The view on screen: `cards` on a narrow viewport whatever was chosen. */
   view: UsersView
+  /** Whether the viewport is too narrow for the table, so the view is not the user's to choose. */
+  isNarrow: boolean
   setView: (view: UsersView) => void
   selection: RowSelectionState
   setSelection: (selection: RowSelectionState) => void
@@ -34,7 +41,9 @@ export type UsersList = Readonly<{
 export function useUsersList(): UsersList {
   const [searchParams, setSearchParams] = useSearchParams();
   const query = React.useMemo(() => parseUserQuery(searchParams), [searchParams]);
-  const [view, setView] = React.useState<UsersView>('table');
+  const [chosenView, setView] = React.useState<UsersView>('table');
+  const isNarrow = useMediaQuery(NARROW_QUERY);
+  const view = isNarrow ? 'cards' : chosenView;
   const [selection, setSelection] = React.useState<RowSelectionState>({});
 
   const updateQuery = React.useCallback((patch: Partial<UserQuery>) => {
@@ -57,5 +66,7 @@ export function useUsersList(): UsersList {
     setSelection(toggler(id, isSelected));
   }, []);
 
-  return { query, view, setView, selection, setSelection, clearSelection, toggleSelected, updateQuery, clearFilters };
+  return {
+    query, view, isNarrow, setView, selection, setSelection, clearSelection, toggleSelected, updateQuery, clearFilters,
+  };
 }

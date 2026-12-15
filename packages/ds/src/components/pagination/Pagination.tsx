@@ -40,7 +40,7 @@ function usePagination(part: string): PaginationState {
 
 /**
  * The state holder and row layout of a pagination bar. Compose `Info`, `Separator`, `PageSize` and `Controls`
- * inside it; `Controls` sits at the end of the row.
+ * inside it; `Controls` sits at the end of the row. The parts wrap onto further rows when the row is too narrow.
  */
 function Root({
   page,
@@ -50,6 +50,7 @@ function Root({
   children,
   align = 'center',
   gap = 'md',
+  wrap = 'wrap',
   ...props
 }: Root.Props): React.JSX.Element {
   const state = React.useMemo<PaginationState>(() => {
@@ -61,7 +62,7 @@ function Root({
 
   return (
     <PaginationContext.Provider value={state}>
-      <Flex data-pagination="root" align={align} gap={gap} {...props}>
+      <Flex data-pagination="root" align={align} gap={gap} wrap={wrap} {...props}>
         {children}
       </Flex>
     </PaginationContext.Provider>

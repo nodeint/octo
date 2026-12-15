@@ -60,6 +60,7 @@
     "./light-mode-toggle": "./src/components/light-mode-toggle/index.ts",
     "./list": "./src/components/list/index.ts",
     "./media": "./src/components/media/index.ts",
+    "./media-query": "./src/lib/media-query.ts",
     "./pagination": "./src/components/pagination/index.ts",
     "./panel": "./src/components/panel/index.ts",
     "./popover": "./src/components/popover/index.ts",

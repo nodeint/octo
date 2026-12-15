@@ -67,6 +67,7 @@ export default function UsersPage({ loaderData }: Route.ComponentProps): React.R
         <UsersToolbar
           query={query}
           view={list.view}
+          isViewFixed={list.isNarrow}
           onViewChange={list.setView}
           onSearchChange={(search) => updateQuery({ search })}
           onRoleChange={(role) => updateQuery({ role })}

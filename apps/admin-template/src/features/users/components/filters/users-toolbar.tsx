@@ -51,6 +51,8 @@ function ViewSwitch({ view, onChange }: { view: UsersView, onChange: (view: User
 type UsersToolbarProps = {
   query: UserQuery
   view: UsersView
+  /** Whether the view is forced, as on a narrow viewport, so the switch and column options are hidden. */
+  isViewFixed: boolean
   onViewChange: (view: UsersView) => void
   onSearchChange: (search: string) => void
   onRoleChange: (role: UserRole | null) => void
@@ -63,7 +65,7 @@ type UsersToolbarProps = {
  * Needs a surrounding `DataTable.Root`.
  */
 export function UsersToolbar(props: UsersToolbarProps): React.JSX.Element {
-  const { query, view, onViewChange, onSearchChange, onRoleChange, onStatusChange, onClear } = props;
+  const { query, view, isViewFixed, onViewChange, onSearchChange, onRoleChange, onStatusChange, onClear } = props;
   return (
     <Flex direction="column">
       <Flex gap="sm" align="center" justify="space-between" wrap="wrap">
@@ -87,10 +89,12 @@ export function UsersToolbar(props: UsersToolbarProps): React.JSX.Element {
             ? <Button variant="ghost" onClick={onClear}><Icon name="x" /> Clear</Button>
             : null}
         </Flex>
-        <Flex gap="sm" align="center">
-          {view === 'table' ? <DataTable.ViewOptions labels={COLUMN_LABELS} /> : null}
-          <ViewSwitch view={view} onChange={onViewChange} />
-        </Flex>
+        {isViewFixed ? null : (
+          <Flex gap="sm" align="center">
+            {view === 'table' ? <DataTable.ViewOptions labels={COLUMN_LABELS} /> : null}
+            <ViewSwitch view={view} onChange={onViewChange} />
+          </Flex>
+        )}
       </Flex>
     </Flex>
   );
