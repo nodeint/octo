@@ -1,6 +1,6 @@
 import { flushSync } from 'react-dom';
 
-import { type OverflowCandidate, planCollapse, rowWidth } from '../../lib/overflow';
+import { type OverflowCandidate, planCollapse, rowWidth, shownRowWidth } from '../../lib/overflow';
 
 type HiddenValues = ReadonlySet<string>
 
@@ -107,8 +107,12 @@ class OverflowEngine {
   public registerList(element: HTMLElement): () => void {
     this.list = element;
     this.observer?.observe(element);
+    // The list is sized to what is shown, so a host that grows or shrinks around it is seen on the host.
+    const host = element.parentElement;
+    if (host !== null) this.observer?.observe(host);
     return () => {
       this.observer?.unobserve(element);
+      if (host !== null) this.observer?.unobserve(host);
       this.list = null;
     };
   }
@@ -152,6 +156,7 @@ class OverflowEngine {
   private observedElements(): HTMLElement[] {
     const elements = this.liveItems().map(({ element }) => element);
     if (this.list !== null) elements.push(this.list);
+    if (this.list?.parentElement) elements.push(this.list.parentElement);
     if (this.trigger !== null) elements.push(this.trigger);
     return elements;
   }
@@ -185,11 +190,13 @@ class OverflowEngine {
       priority: record.priority,
       collapsible: record.isCollapsible,
     }));
-    const contentSize = rowWidth(items.map(itemWidth), gap);
-    list.style.setProperty(CONTENT_SIZE_PROPERTY, `${contentSize}px`);
+    // The list asks its host for every item while it measures, so its width is the room the host gives, not the width
+    // of what is shown. It is then sized to what is shown, so no room is left empty behind the last item.
+    list.style.setProperty(CONTENT_SIZE_PROPERTY, `${rowWidth(items.map(itemWidth), gap)}px`);
     if (this.trigger !== null) this.triggerWidth = this.trigger.getBoundingClientRect().width;
 
     const next = planCollapse({ items, available: contentWidth(list), gap, triggerWidth: this.triggerWidth });
+    list.style.setProperty(CONTENT_SIZE_PROPERTY, `${shownRowWidth({ items, hidden: next, gap, triggerWidth: this.triggerWidth })}px`);
     return { next, live };
   }
 

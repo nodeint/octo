@@ -1,8 +1,10 @@
 /*
  * A row of items that fold into a menu when the row is too narrow.
- *   - The list takes the width of every item and the gaps between them (--overflow-content-size, published by Root),
- *     so a max-content host asks for all of it, and a constrained host shrinks the list below it.
- *   - The list never sizes from its children, so the menu trigger entering or leaving it moves no sibling.
+ *   - The list takes the width of what is shown and the gaps between them (--overflow-content-size, published by Root),
+ *     so a max-content host wraps it with no empty room behind the last item, and a constrained host shrinks it below.
+ *   - While it measures, Root sets that width to every item, so the list gets the room the host would give it and
+ *     Root can tell when a hidden item fits again. It is set back before paint.
+ *   - The list never sizes from its children: Root publishes its width.
  *   - A hidden item leaves the flow: it is absolute, so it adds neither width nor a gap, and it keeps its natural
  *     width (nowrap makes its content width its shrink-to-fit width, and an explicit width still applies), which Root
  *     measures to decide when it fits again.

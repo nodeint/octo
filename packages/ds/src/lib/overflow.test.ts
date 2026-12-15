@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { type OverflowCandidate, planCollapse } from './overflow';
+import { type OverflowCandidate, planCollapse, shownRowWidth } from './overflow';
 
 const GAP = 4;
 const TRIGGER = 30;
@@ -50,5 +50,20 @@ describe('planCollapse', () => {
   test('treats a sub-pixel overshoot as fitting', () => {
     expect(planCollapse({ items: THREE, available: 127.6, gap: GAP, triggerWidth: TRIGGER })).toEqual(new Set());
     expect(planCollapse({ items: THREE, available: 127.4, gap: GAP, triggerWidth: TRIGGER })).not.toEqual(new Set());
+  });
+});
+
+describe('shownRowWidth', () => {
+  test('is the whole row when nothing is hidden, with no trigger', () => {
+    expect(shownRowWidth({ items: THREE, hidden: new Set(), gap: GAP, triggerWidth: TRIGGER })).toBe(128);
+  });
+
+  test('drops the hidden items and adds the trigger and its gap', () => {
+    // "a" and "b" take 80, the trigger 30, two gaps 8.
+    expect(shownRowWidth({ items: THREE, hidden: new Set(['c']), gap: GAP, triggerWidth: TRIGGER })).toBe(118);
+  });
+
+  test('is only the trigger when every item is hidden', () => {
+    expect(shownRowWidth({ items: THREE, hidden: new Set(['a', 'b', 'c']), gap: GAP, triggerWidth: TRIGGER })).toBe(30);
   });
 });

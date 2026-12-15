@@ -547,8 +547,9 @@ export const WrapBoundary: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Where the list moves to its own line, the menu button stays on the line of the actions '
-          + 'and the hidden set does not change from frame to frame.',
+        story: 'Where the list moves to its own line, it fits whole and nothing is hidden; once actions fold, the list is '
+          + 'as wide as what it shows, sits beside the title again, and spaces its shown actions by the list gap alone; '
+          + 'the hidden set does not change from frame to frame.',
       },
     },
   },
@@ -576,18 +577,38 @@ export const WrapBoundary: Story = {
     await expect(hiddenLabels(canvasElement)).toEqual([]);
     await expectStable(canvasElement);
 
-    await expectWrappedWithMenu(canvasElement, total - 40);
+    await expectFoldedBesideTitle(canvasElement, total - 40);
   },
 };
 
-async function expectWrappedWithMenu(canvasElement: HTMLElement, width: number): Promise<void> {
-  // Narrower, still on its own line: the menu button is present and shares the line of the shown actions.
+async function expectFoldedBesideTitle(canvasElement: HTMLElement, width: number): Promise<void> {
+  // Narrower: the list is as wide as what it shows, so it fits beside the title again; the menu button is present and
+  // shares the line of the shown actions.
   setWidth(canvasElement, width);
   await waitFor(() => expect(queryTrigger(canvasElement)).not.toBeNull());
   await nextFrames(2);
-  await expect(isListWrapped(canvasElement)).toBe(true);
+  await expect(isListWrapped(canvasElement)).toBe(false);
   await expect(hiddenLabels(canvasElement).length).toBeGreaterThan(0);
   await expectStable(canvasElement);
+  await expectHiddenTakeNoSpace(canvasElement);
+}
+
+/** A hidden action adds neither width nor a gap: the shown actions and the menu button keep the list gap alone. */
+async function expectHiddenTakeNoSpace(canvasElement: HTMLElement): Promise<void> {
+  const gap = Number.parseFloat(getComputedStyle(listOf(canvasElement)).columnGap);
+  await expect(gap).toBeGreaterThan(0);
+
+  const hidden = itemsOf(canvasElement).filter((item) => item.hasAttribute('data-collapsed'));
+  for (const item of hidden) await expect(getComputedStyle(item).position).toBe('absolute');
+
+  const visible = [...shownItems(canvasElement), requireTrigger(canvasElement)]
+    .map((element) => element.getBoundingClientRect());
+  for (let index = 1; index < visible.length; index += 1) {
+    await expect(Math.abs(visible[index].left - visible[index - 1].right - gap)).toBeLessThan(HALF_PIXEL);
+  }
+  const span = (visible.at(-1)?.right ?? 0) - visible[0].left;
+  const occupied = visible.reduce((sum, box) => sum + box.width, 0) + gap * (visible.length - 1);
+  await expect(Math.abs(span - occupied)).toBeLessThan(HALF_PIXEL);
 }
 
 function isListWrapped(canvasElement: HTMLElement): boolean {
@@ -683,42 +704,6 @@ export const HiddenActionShrinks: Story = {
     await userEvent.click(canvas.getByRole('button', { name: 'Shrink the action' }));
     await waitFor(() => expect(hiddenLabels(canvasElement)).toEqual([]));
     await expectStable(canvasElement);
-  },
-};
-
-export const HiddenItemTakesNoSpace: Story = {
-  tags: ['!autodocs'],
-  parameters: {
-    docs: {
-      description: {
-        story: 'A hidden action adds neither width nor a gap: the shown actions and the menu button '
-          + 'are spaced by the list gap alone.',
-      },
-    },
-  },
-  render: () => <Host width={500}><HeaderRow /></Host>,
-  play: async ({ canvasElement }) => {
-    await untilMeasured(canvasElement);
-    const list = listOf(canvasElement);
-    const gap = Number.parseFloat(getComputedStyle(list).columnGap);
-    await expect(gap).toBeGreaterThan(0);
-
-    setWidth(canvasElement, contentSize(canvasElement) - 40);
-    await waitFor(() => expect(queryTrigger(canvasElement)).not.toBeNull());
-    await nextFrames(FRAMES);
-
-    const hidden = itemsOf(canvasElement).filter((item) => item.hasAttribute('data-collapsed'));
-    await expect(hidden.length).toBeGreaterThan(0);
-    for (const item of hidden) await expect(getComputedStyle(item).position).toBe('absolute');
-
-    const visible = [...shownItems(canvasElement), requireTrigger(canvasElement)]
-      .map((element) => element.getBoundingClientRect());
-    for (let index = 1; index < visible.length; index += 1) {
-      await expect(Math.abs(visible[index].left - visible[index - 1].right - gap)).toBeLessThan(HALF_PIXEL);
-    }
-    const span = (visible.at(-1)?.right ?? 0) - visible[0].left;
-    const occupied = visible.reduce((sum, box) => sum + box.width, 0) + gap * (visible.length - 1);
-    await expect(Math.abs(span - occupied)).toBeLessThan(HALF_PIXEL);
   },
 };
 

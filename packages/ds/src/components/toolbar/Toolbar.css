@@ -71,8 +71,9 @@
     border-end-start-radius: var(--group-radius);
   }
 
-  [data-toolbar='root'] > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-input-group='root']):last-child,
-  [data-toolbar='root'] > [data-toolbar='group']:last-child > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-input-group='root']):last-child {
+  /* The last item is the one with no item after it: a menu leaves hidden guard elements after its trigger, so `:last-child` would miss it. */
+  [data-toolbar='root'] > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-input-group='root']):not(:has(~ :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-input-group='root']))),
+  [data-toolbar='root'] > [data-toolbar='group']:last-child > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-input-group='root']):not(:has(~ :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-input-group='root']))) {
     border-start-end-radius: var(--group-radius);
     border-end-end-radius: var(--group-radius);
   }

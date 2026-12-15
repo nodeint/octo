@@ -51,5 +51,25 @@ function planCollapse({ items, available, gap, triggerWidth }: CollapseInput): R
   return hidden;
 }
 
-export { planCollapse, rowWidth };
+type ShownRowInput = Readonly<{
+  items: readonly OverflowCandidate[]
+  /** The values of the items that left the row. */
+  hidden: ReadonlySet<string>
+  /** `column-gap` of the list. */
+  gap: number
+  /** Border-box inline size of the menu trigger. */
+  triggerWidth: number
+}>
+
+/**
+ * The width of the row once `hidden` items have left it: the items that stay, then the menu trigger when anything is
+ * hidden, with the gaps between them.
+ */
+function shownRowWidth({ items, hidden, gap, triggerWidth }: ShownRowInput): number {
+  const widths = items.filter((item) => !hidden.has(item.value)).map((item) => item.width);
+  if (hidden.size > 0) widths.push(triggerWidth);
+  return rowWidth(widths, gap);
+}
+
+export { planCollapse, rowWidth, shownRowWidth };
 export type { OverflowCandidate };
