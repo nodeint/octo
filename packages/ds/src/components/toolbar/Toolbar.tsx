@@ -1,46 +1,93 @@
 import { Toolbar as ToolbarPrimitive } from '@base-ui/react/toolbar';
+import * as React from 'react';
 
-import { type ApprovedActionPaint, resolveToggleVariant, type TogglePaint, withDefaultVariant } from '../../lib/action';
+import {
+  type ActionVariant,
+  type ApprovedActionPaint,
+  resolveActionPaint,
+  resolveToggleVariant,
+  type TogglePaint,
+  withDefaultVariant,
+} from '../../lib/action';
 import { paintName, type SurfaceEmphasis, type SurfaceTone } from '../../lib/paint';
 import { Action } from '../action';
 import { Button as ButtonBase } from '../button';
 import { ButtonGroup } from '../button-group';
+import { DropdownMenu } from '../dropdown-menu';
+import { Icon } from '../icon';
+import { Overflow } from '../overflow';
 import { Stack } from '../stack';
 import { Text as TextBase } from '../text';
 import { Toggle as ToggleBase } from '../toggle';
 
-/** A horizontal strip; vertical is not supported. */
+/** What the strip hands down to its items: the preset they take by default, and how a popup of the strip is painted. */
+type ToolbarPaint = Readonly<{
+  variant: ActionVariant | undefined
+  /** `contrast` when the strip is, so a popup opened from it matches; otherwise the popup keeps its own surface. */
+  popupEmphasis: 'contrast' | undefined
+}>;
+
+const ToolbarPaintContext = React.createContext<ToolbarPaint>({ variant: undefined, popupEmphasis: undefined });
+
+/** Set inside `Menu`: a `Button` there takes part in the overflow. */
+const MenuContext = React.createContext(false);
+
+/**
+ * A horizontal strip; vertical is not supported.
+ * `variant` paints the strip as that action preset and is the default `variant` of the buttons and menu parts inside;
+ * an item that sets its own `variant` keeps it. Without `variant`, `tone` and `emphasis` paint the strip and the items
+ * keep their own paint.
+ */
 function Root({
   className,
+  variant,
   tone = 'base',
   emphasis = 'surface',
   size = 'md',
   render,
   ...props
 }: Root.Props): React.JSX.Element {
+  const paint = variant === undefined
+    ? { tone, emphasis }
+    : resolveActionPaint({ variant }, 'ghost');
+  const popupEmphasis = paint.emphasis === 'contrast' ? 'contrast' : undefined;
+  const value = React.useMemo<ToolbarPaint>(() => ({ variant, popupEmphasis }), [variant, popupEmphasis]);
+
   return (
-    <ToolbarPrimitive.Root
-      data-toolbar="root"
-      data-paint={paintName({ tone, emphasis })}
-      data-group-size={size}
-      data-group="root"
-      className={className}
-      render={render ?? <Stack orientation="horizontal" gap="0" />}
-      {...props}
-    />
+    <ToolbarPaintContext value={value}>
+      <ToolbarPrimitive.Root
+        data-toolbar="root"
+        data-paint={paintName(paint)}
+        data-group-size={size}
+        data-group="root"
+        className={className}
+        render={render ?? <Stack orientation="horizontal" gap="0" />}
+        {...props}
+      />
+    </ToolbarPaintContext>
   );
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Toolbar.Root.Props`
 namespace Root {
   export type Props = Omit<ToolbarPrimitive.Root.Props, 'orientation'> & {
-    /** Sets the identity colors of the buttons, toggles and inputs inside, over their own paint, like ButtonGroup. */
-    tone?: SurfaceTone;
-    /** How the rail is painted. */
-    emphasis?: SurfaceEmphasis;
     /** One step of the control scale. The items inside take it and cannot override it. */
     size?: ButtonGroup.Size;
-  };
+  } & (
+    | {
+      /** An action preset: paints the strip and is the default of the items inside. */
+      variant?: ActionVariant
+      tone?: never
+      emphasis?: never
+    }
+    | {
+      variant?: never
+      /** Sets the identity colors of the buttons, toggles and inputs inside, over their own paint, like ButtonGroup. */
+      tone?: SurfaceTone
+      /** How the rail is painted. */
+      emphasis?: SurfaceEmphasis
+    }
+  );
 }
 
 function Group({ className, render, ...props }: Group.Props): React.JSX.Element {
@@ -59,12 +106,7 @@ namespace Group {
   export type Props = ToolbarPrimitive.Group.Props;
 }
 
-/**
- * Toolbar item button. Compose popups via Base UI `render`:
- * `<Toolbar.Button render={<DropdownMenu.Trigger />} />`
- * Tooltip: `<Tooltip.Trigger render={<Toolbar.Button />} />`
- */
-function Button({
+function ButtonAction({
   className,
   style,
   size = 'md',
@@ -72,6 +114,8 @@ function Button({
   render,
   ...props
 }: Button.Props): React.JSX.Element {
+  const { variant: stripVariant = 'ghost' } = React.use(ToolbarPaintContext);
+
   return (
     <Action.Root<'button'>
       data-toolbar="button"
@@ -85,7 +129,32 @@ function Button({
           render={render ?? <button type="button" />}
         />
       )}
-      {...withDefaultVariant(props, 'ghost')}
+      {...withDefaultVariant(props, stripVariant)}
+    />
+  );
+}
+
+/**
+ * Toolbar item button. Compose popups via Base UI `render`:
+ * `<Toolbar.Button render={<DropdownMenu.Trigger />} />`
+ * Tooltip: `<Tooltip.Trigger render={<Toolbar.Button />} />`
+ * Its `variant` defaults to the strip's `variant`.
+ * Inside `Menu` it is a row item: with a `value` it folds into the matching `MenuButton` when it does not fit, and
+ * without one it always shows. There `value` is that pairing key and does not reach the DOM.
+ */
+function Button(props: Button.Props): React.JSX.Element {
+  const isInMenu = React.use(MenuContext);
+  const id = React.useId();
+
+  if (!isInMenu) return <ButtonAction {...props} />;
+
+  const { value, ...rest } = props;
+  const isPaired = typeof value === 'string';
+  return (
+    <Overflow.Item
+      value={isPaired ? value : id}
+      collapse={isPaired ? ['menu'] : undefined}
+      render={<ButtonAction {...rest} />}
     />
   );
 }
@@ -95,6 +164,103 @@ namespace Button {
   export type Props = ToolbarPrimitive.Button.Props & ApprovedActionPaint & {
     size?: ButtonBase.Size
     shape?: ButtonBase.Shape
+  };
+}
+
+/**
+ * A row of buttons that folds the ones that do not fit into a menu. Put `Button`s with a `value`, then `MenuTrigger`,
+ * then `MenuContent` with a `MenuButton` of the same `value` for each. The row is a `Toolbar.Group`; `render` replaces
+ * it. To compose the parts yourself, use `Overflow` directly.
+ */
+function Menu({ render, ...props }: Menu.Props): React.JSX.Element {
+  return (
+    <Overflow.Root>
+      <DropdownMenu.Root>
+        <MenuContext value>
+          <Overflow.List render={render ?? <Group />} {...props} />
+        </MenuContext>
+      </DropdownMenu.Root>
+    </Overflow.Root>
+  );
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Toolbar.Menu.Props`
+namespace Menu {
+  export type Props = Overflow.List.Props;
+}
+
+/**
+ * The button that opens the menu, shown only while a button is folded. Without children it shows the `more-horizontal`
+ * icon. Give it an `aria-label`.
+ */
+function MenuTrigger({ children, ...props }: MenuTrigger.Props): React.JSX.Element {
+  return (
+    <Overflow.Menu>
+      <MenuContext value={false}>
+        <Overflow.Trigger
+          render={<DropdownMenu.Trigger render={<ButtonAction shape="icon" {...props} />} />}
+        >
+          {children ?? <Icon name="more-horizontal" />}
+        </Overflow.Trigger>
+      </MenuContext>
+    </Overflow.Menu>
+  );
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Toolbar.MenuTrigger.Props`
+namespace MenuTrigger {
+  export type Props = Button.Props;
+}
+
+/**
+ * The popup of the menu: it opens above or below the trigger and holds the `MenuButton`s. It matches the strip when the
+ * strip is `contrast`. `side`, `align` and `sideOffset` place it; the rest goes to the surface of the rows.
+ */
+function MenuContent({
+  side = 'bottom',
+  align = 'end',
+  sideOffset,
+  ...props
+}: MenuContent.Props): React.JSX.Element {
+  const { popupEmphasis } = React.use(ToolbarPaintContext);
+
+  return (
+    <Overflow.Menu>
+      <DropdownMenu.Portal>
+        <DropdownMenu.Positioner side={side} align={align} sideOffset={sideOffset}>
+          <DropdownMenu.Popup>
+            <DropdownMenu.Content emphasis={popupEmphasis} {...props} />
+          </DropdownMenu.Popup>
+        </DropdownMenu.Positioner>
+      </DropdownMenu.Portal>
+    </Overflow.Menu>
+  );
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Toolbar.MenuContent.Props`
+namespace MenuContent {
+  export type Props = DropdownMenu.Content.Props & Pick<DropdownMenu.Positioner.Props, 'side' | 'align' | 'sideOffset'>;
+}
+
+/**
+ * The row for the `Button` of the same `value`, shown while that button is folded. Its `variant` defaults to the
+ * strip's `variant`. Put an icon and text in it, as in a button.
+ */
+function MenuButton({ value, variant, ...props }: MenuButton.Props): React.JSX.Element {
+  const { variant: stripVariant } = React.use(ToolbarPaintContext);
+
+  const item = <DropdownMenu.Item variant={variant ?? stripVariant} {...props} />;
+
+  return <Overflow.MenuItem value={value} render={item} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Toolbar.MenuButton.Props`
+namespace MenuButton {
+  export type Props = Omit<DropdownMenu.Item.Props, 'value' | 'render' | 'variant' | 'tone' | 'emphasis'> & {
+    /** The `value` of the `Button` this row stands for. */
+    value: string
+    /** An action preset. Default: the strip's `variant`. */
+    variant?: ActionVariant
   };
 }
 
@@ -214,4 +380,4 @@ namespace Separator {
   };
 }
 
-export { Button, Group, Input, Link, Root, Separator, Text, Toggle };
+export { Button, Group, Input, Link, Menu, MenuButton, MenuContent, MenuTrigger, Root, Separator, Text, Toggle };

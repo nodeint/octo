@@ -1,5 +1,6 @@
 import * as React from 'react';
 
+import type { OmitFromUnion } from '../../lib/paint';
 import { Box } from '../box';
 import { Toolbar } from '../toolbar';
 
@@ -49,7 +50,7 @@ function Root({
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `FloatingToolbar.Root.Props`
 namespace Root {
-  export type Props = Omit<Toolbar.Root.Props, 'className'> & {
+  export type Props = OmitFromUnion<Toolbar.Root.Props, 'className'> & {
     className?: string
     /** Whether the toolbar is shown. Default `true`. */
     open?: boolean

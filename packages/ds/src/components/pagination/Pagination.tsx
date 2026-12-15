@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 
+import type { OmitFromUnion } from '../../lib/paint';
 import { Flex } from '../flex';
 import { Icon } from '../icon';
 import { Select } from '../select';
@@ -220,7 +221,7 @@ function Controls({ size, ...props }: Controls.Props): React.JSX.Element {
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Pagination.Controls.Props`
 namespace Controls {
-  export type Props = Omit<Toolbar.Root.Props, 'children'>;
+  export type Props = OmitFromUnion<Toolbar.Root.Props, 'children'>;
 }
 
 export { Controls, Info, PageSize, Root, Separator };

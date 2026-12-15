@@ -4,7 +4,7 @@ import { Icon } from '@workspace/ds/icon';
 import { Select } from '@workspace/ds/select';
 import { Stack } from '@workspace/ds/stack';
 import { Toolbar } from '@workspace/ds/toolbar';
-import { expect, userEvent } from 'storybook/test';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 import { ComboboxField, ComboboxOption, ComboboxSurface } from '../support/combobox';
 import { Captioned } from '../support/matrix';
@@ -90,6 +90,35 @@ export const WithText: Story = {
       <Toolbar.Separator bleed />
       <Toolbar.Button>Select all</Toolbar.Button>
     </Toolbar.Root>
+  ),
+};
+
+export const WithMenu: Story = {
+  parameters: {
+    screenshot: 'popup',
+    docs: { description: { story: 'In `Toolbar.Menu`, buttons that do not fit fold into the menu; the strip `variant` paints all of its parts.' } },
+  },
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('button', { name: 'More actions' }));
+    const body = within(canvasElement.ownerDocument.body);
+    await waitFor(() => expect(body.getByRole('menuitem', { name: 'Disable' })).toBeVisible());
+    await expect(body.getByRole('menuitem', { name: 'Delete' })).toBeVisible();
+  },
+  render: () => (
+    <div style={{ width: 220 }}>
+      <Toolbar.Root variant="contrast" aria-label="Selection" style={{ maxWidth: '100%' }}>
+        <Toolbar.Text>3 selected</Toolbar.Text>
+        <Toolbar.Menu>
+          <Toolbar.Button value="disable"><Icon name="octagon-x" />Disable</Toolbar.Button>
+          <Toolbar.Button value="delete" variant="destructive-ghost"><Icon name="trash-2" />Delete</Toolbar.Button>
+          <Toolbar.MenuTrigger aria-label="More actions" />
+          <Toolbar.MenuContent>
+            <Toolbar.MenuButton value="disable"><Icon name="octagon-x" />Disable</Toolbar.MenuButton>
+            <Toolbar.MenuButton value="delete" variant="destructive-ghost"><Icon name="trash-2" />Delete</Toolbar.MenuButton>
+          </Toolbar.MenuContent>
+        </Toolbar.Menu>
+      </Toolbar.Root>
+    </div>
   ),
 };
 
