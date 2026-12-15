@@ -40,6 +40,7 @@ type SurfaceEmphasis = 'solid' | 'solid-subtle' | 'ghost' | 'ghost-subtle' | 'su
 
 type SurfaceVariant =
   | 'primary'
+  | 'contrast'
   | 'secondary'
   | 'destructive'
   | 'outline'
@@ -58,6 +59,7 @@ type SurfacePaint =
 
 const SURFACE_PRESETS: Record<SurfaceVariant, Preset<SurfaceTone, SurfaceEmphasis>> = {
   primary: { tone: 'primary', emphasis: 'solid' },
+  contrast: { tone: 'base', emphasis: 'contrast' },
   secondary: { tone: 'base', emphasis: 'surface-secondary' },
   destructive: { tone: 'destructive', emphasis: 'solid-subtle' },
   outline: { tone: 'base', emphasis: 'ghost', bordered: true },

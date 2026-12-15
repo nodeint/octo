@@ -1,7 +1,7 @@
 /*
  * A strip of toolbar items. The strip owns the paint and the one border; the items inside draw none.
- *   - data-paint on the root sets the fill and the border color (--variant-*), and the colors the items read
- *     (--group-action-* / --group-field-*, styles/recipes/group.css). data-group-size sets their height.
+ *   - data-paint on the root sets the fill and the border color (--variant-*), and the colors the fields read
+ *     (--group-field-*, styles/recipes/group.css). An item keeps its own paint. data-group-size sets their height.
  *   - An item has no border. Neighbors meet edge to edge; a `ToolbarSeparator` is the only line between two. Only the
  *     first and last item are rounded, with the strip's corner, so a ring drawn on them follows the strip's shape.
  *   - The strip's border is drawn over the items by ::after, so the strip is exactly the height of one control.
@@ -12,7 +12,18 @@
  */
 @layer components {
   [data-toolbar='root'] {
-    --group-action-fg-disabled: var(--variant-fg-disabled);
+    /* The strip paints itself only; an item keeps its own paint (ghost by default), the consumer passes a variant. */
+    --group-action-bg: initial;
+    --group-action-fg: initial;
+    --group-action-border: initial;
+    --group-action-bg-hover: initial;
+    --group-action-fg-hover: initial;
+    --group-action-border-hover: initial;
+    --group-action-fg-active: initial;
+    --group-action-border-active: initial;
+    --group-action-bg-active: initial;
+    --group-action-bg-disabled: initial;
+    --group-action-border-disabled: initial;
 
     position: relative;
     width: fit-content;

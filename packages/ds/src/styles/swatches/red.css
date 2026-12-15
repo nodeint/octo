@@ -17,12 +17,12 @@
   --red-strong-fg-subtle: color-mix(in oklab, var(--red-contrast) 80%, transparent);
   --red-strong-fg-muted: color-mix(in oklab, var(--red-contrast) 50%, transparent);
 
-  --red-subtle-bg: var(--red-3);
-  --red-subtle-bg-hover: var(--red-4);
-  --red-subtle-bg-active: var(--red-5);
+  --red-subtle-bg: var(--red-4);
+  --red-subtle-bg-hover: var(--red-5);
+  --red-subtle-bg-active: var(--red-6);
   --red-subtle-bg-disabled: color-mix(in oklab, var(--red-subtle-bg) 50%, transparent);
 
-  --red-fg: var(--red-11);
+  --red-fg: var(--red-10);
   --red-fg-subtle: color-mix(in oklab, var(--red-fg) 80%, transparent);
   --red-fg-muted: color-mix(in oklab, var(--red-fg) 60%, transparent);
   --red-bg: var(--red-1);

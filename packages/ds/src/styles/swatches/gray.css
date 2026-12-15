@@ -9,7 +9,15 @@
 :root,
 .dark {
   --gray-contrast-bg: var(--gray-12);
+  --gray-contrast-bg-hover: color-mix(in oklab, var(--gray-contrast-bg) 90%, var(--gray-contrast-fg));
+  --gray-contrast-bg-active: color-mix(in oklab, var(--gray-contrast-bg) 80%, var(--gray-contrast-fg));
+  --gray-contrast-bg-disabled: color-mix(in oklab, var(--gray-contrast-bg) 50%, transparent);
   --gray-contrast-fg: var(--gray-1);
+  --gray-contrast-fg-subtle: color-mix(in oklab, var(--gray-contrast-fg) 80%, transparent);
+  --gray-contrast-fg-muted: color-mix(in oklab, var(--gray-contrast-fg) 60%, transparent);
+  --gray-contrast-border: color-mix(in oklab, var(--gray-contrast-bg) 80%, var(--gray-contrast-fg));
+  --gray-contrast-border-subtle: color-mix(in oklab, var(--gray-contrast-bg) 90%, var(--gray-contrast-fg));
+  --gray-contrast-border-muted: color-mix(in oklab, var(--gray-contrast-border) 50%, transparent);
 
   --gray-strong-bg: var(--gray-9);
   --gray-strong-bg-hover: var(--gray-10);
@@ -55,8 +63,16 @@
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='gray-'] {
-  --tone-contrast: var(--gray-12);
-  --tone-contrast-fg: var(--gray-1);
+  --tone-contrast-bg: var(--gray-contrast-bg);
+  --tone-contrast-bg-hover: var(--gray-contrast-bg-hover);
+  --tone-contrast-bg-active: var(--gray-contrast-bg-active);
+  --tone-contrast-bg-disabled: var(--gray-contrast-bg-disabled);
+  --tone-contrast-fg: var(--gray-contrast-fg);
+  --tone-contrast-fg-subtle: var(--gray-contrast-fg-subtle);
+  --tone-contrast-fg-muted: var(--gray-contrast-fg-muted);
+  --tone-contrast-border: var(--gray-contrast-border);
+  --tone-contrast-border-subtle: var(--gray-contrast-border-subtle);
+  --tone-contrast-border-muted: var(--gray-contrast-border-muted);
 
   --tone-strong-bg: var(--gray-strong-bg);
   --tone-strong-bg-hover: var(--gray-strong-bg-hover);

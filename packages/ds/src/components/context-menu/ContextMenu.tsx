@@ -3,13 +3,11 @@
 import { ContextMenu as ContextMenuPrimitive } from '@base-ui/react/context-menu';
 import * as React from 'react';
 
-import type { MenuItemVariant } from '../../lib/menu-item';
+import type { MenuItemPaint } from '../../lib/menu-item';
 import { List } from '../list';
 import { Separator as SeparatorBase } from '../separator';
 
-type ItemOwnProps = {
-  /** `destructive` marks an action that removes something. Default `ghost`. */
-  variant?: MenuItemVariant
+type ItemOwnProps = MenuItemPaint & {
   size?: List.ItemSize
 }
 
@@ -105,12 +103,14 @@ namespace GroupLabel {
 }
 
 /** A row that runs an action: a `List.ItemButton`. Compose `List` parts inside it. */
-function Item({ variant = 'ghost', size, render, ...props }: Item.Props): React.JSX.Element {
+function Item({ variant, tone, emphasis, size, render, ...props }: Item.Props): React.JSX.Element {
+  const paint: MenuItemPaint = tone === undefined ? { variant } : { tone, emphasis };
+
   return (
     <ContextMenuPrimitive.Item
       data-context-menu="item"
       nativeButton
-      render={render ?? <List.ItemButton variant={variant} size={size} />}
+      render={render ?? <List.ItemButton {...paint} size={size} />}
       {...props}
     />
   );
@@ -122,12 +122,14 @@ namespace Item {
 }
 
 /** The row that opens a submenu. Compose its chevron inside it. */
-function SubmenuTrigger({ variant = 'ghost', size, render, ...props }: SubmenuTrigger.Props): React.JSX.Element {
+function SubmenuTrigger({ variant, tone, emphasis, size, render, ...props }: SubmenuTrigger.Props): React.JSX.Element {
+  const paint: MenuItemPaint = tone === undefined ? { variant } : { tone, emphasis };
+
   return (
     <ContextMenuPrimitive.SubmenuTrigger
       data-context-menu="submenu-trigger"
       nativeButton
-      render={render ?? <List.ItemButton variant={variant} size={size} />}
+      render={render ?? <List.ItemButton {...paint} size={size} />}
       {...props}
     />
   );
@@ -138,12 +140,14 @@ namespace SubmenuTrigger {
   export type Props = ContextMenuPrimitive.SubmenuTrigger.Props & ItemOwnProps;
 }
 
-function CheckboxItem({ variant = 'ghost', size, render, ...props }: CheckboxItem.Props): React.JSX.Element {
+function CheckboxItem({ variant, tone, emphasis, size, render, ...props }: CheckboxItem.Props): React.JSX.Element {
+  const paint: MenuItemPaint = tone === undefined ? { variant } : { tone, emphasis };
+
   return (
     <ContextMenuPrimitive.CheckboxItem
       data-context-menu="checkbox-item"
       nativeButton
-      render={render ?? <List.ItemButton variant={variant} size={size} />}
+      render={render ?? <List.ItemButton {...paint} size={size} />}
       {...props}
     />
   );
@@ -154,12 +158,14 @@ namespace CheckboxItem {
   export type Props = ContextMenuPrimitive.CheckboxItem.Props & ItemOwnProps;
 }
 
-function RadioItem({ variant = 'ghost', size, render, ...props }: RadioItem.Props): React.JSX.Element {
+function RadioItem({ variant, tone, emphasis, size, render, ...props }: RadioItem.Props): React.JSX.Element {
+  const paint: MenuItemPaint = tone === undefined ? { variant } : { tone, emphasis };
+
   return (
     <ContextMenuPrimitive.RadioItem
       data-context-menu="radio-item"
       nativeButton
-      render={render ?? <List.ItemButton variant={variant} size={size} />}
+      render={render ?? <List.ItemButton {...paint} size={size} />}
       {...props}
     />
   );

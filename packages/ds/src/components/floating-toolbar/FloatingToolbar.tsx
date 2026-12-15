@@ -1,5 +1,6 @@
 import * as React from 'react';
 
+import type { ApprovedActionPaint } from '../../lib/action';
 import { useMediaQuery } from '../../lib/media-query';
 import { Box } from '../box';
 import { DropdownMenu } from '../dropdown-menu';
@@ -74,10 +75,11 @@ namespace Root {
 
 /**
  * Actions that sit in the bar on a wide viewport and fold into one `More actions` menu on a narrow one, so the bar
- * never grows past the screen. Fill it with `Action`; keep the ones that must always show as `Toolbar.Button`
+ * never grows past the screen. `variant`, or `tone` with `emphasis`, paints the button that opens the menu, as for
+ * `Toolbar.Button`. Fill it with `Action`; keep the ones that must always show as `Toolbar.Button`
  * beside it.
  */
-function Overflow({ label = 'More actions', children }: Overflow.Props): React.JSX.Element {
+function Overflow({ label = 'More actions', children, ...paint }: Overflow.Props): React.JSX.Element {
   const placement = React.useContext(PlacementContext);
 
   if (placement !== 'compact') return <>{children}</>;
@@ -85,14 +87,14 @@ function Overflow({ label = 'More actions', children }: Overflow.Props): React.J
   return (
     <DropdownMenu.Root>
       <DropdownMenu.Trigger
-        render={<Toolbar.Button shape="icon" aria-label={label} />}
+        render={<Toolbar.Button shape="icon" aria-label={label} {...paint} />}
       >
         <Icon name="more-horizontal" />
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
         <DropdownMenu.Positioner side="top" align="end">
           <DropdownMenu.Popup>
-            <DropdownMenu.Content>
+            <DropdownMenu.Content emphasis='contrast'>
               <PlacementContext value="menu">{children}</PlacementContext>
             </DropdownMenu.Content>
           </DropdownMenu.Popup>
@@ -104,7 +106,7 @@ function Overflow({ label = 'More actions', children }: Overflow.Props): React.J
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `FloatingToolbar.Overflow.Props`
 namespace Overflow {
-  export type Props = {
+  export type Props = ApprovedActionPaint & {
     /** The accessible name of the button that opens the menu. Default `More actions`. */
     label?: string
     /** `Action` parts. */
@@ -114,14 +116,15 @@ namespace Overflow {
 
 /**
  * One action of an `Overflow`: a `Toolbar.Button` in the bar, a menu row in the menu. `icon` leads the label in both.
+ * `variant`, or `tone` with `emphasis`, paints the button and the row alike; default `ghost`.
  * Put it inside an `Overflow`.
  */
-function Action({ icon, children, variant = 'ghost', disabled, onClick }: Action.Props): React.JSX.Element {
+function Action({ icon, children, disabled, onClick, ...paint }: Action.Props): React.JSX.Element {
   const placement = React.useContext(PlacementContext);
 
   if (placement === 'menu') {
     return (
-      <DropdownMenu.Item variant={variant} disabled={disabled} onClick={onClick}>
+      <DropdownMenu.Item {...paint} disabled={disabled} onClick={onClick}>
         {icon !== undefined && <List.ItemAddon>{icon}</List.ItemAddon>}
         <List.ItemContent><List.ItemTitle>{children}</List.ItemTitle></List.ItemContent>
       </DropdownMenu.Item>
@@ -129,7 +132,7 @@ function Action({ icon, children, variant = 'ghost', disabled, onClick }: Action
   }
 
   return (
-    <Toolbar.Button variant={variant} disabled={disabled} onClick={onClick}>
+    <Toolbar.Button {...paint} disabled={disabled} onClick={onClick}>
       {icon}
       {children}
     </Toolbar.Button>
@@ -138,9 +141,7 @@ function Action({ icon, children, variant = 'ghost', disabled, onClick }: Action
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `FloatingToolbar.Action.Props`
 namespace Action {
-  export type Props = {
-    /** `destructive` marks an action that removes something. Default `ghost`. */
-    variant?: 'ghost' | 'destructive'
+  export type Props = ApprovedActionPaint & {
     /** A glyph before the label. */
     icon?: React.ReactNode
     disabled?: boolean

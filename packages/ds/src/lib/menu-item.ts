@@ -1,17 +1,9 @@
-import type { PaintName } from './paint';
+import type { ActionPaint, ActionVariant } from './action';
 
-/** A menu item is plain (`ghost`) or marks an action that removes something (`destructive`). */
-type MenuItemVariant = 'ghost' | 'destructive'
+/** A menu item takes every action variant: it is painted as the action of that variant. */
+type MenuItemVariant = ActionVariant
 
-const MENU_ITEM_PAINT: Record<MenuItemVariant, PaintName> = {
-  ghost: 'base-ghost',
-  destructive: 'destructive-ghost',
-};
+/** The paint of a menu item: an action variant, or any tone with any emphasis. Default `ghost`. */
+type MenuItemPaint = ActionPaint
 
-/** The `data-paint` value of a menu item. */
-function menuItemPaint(variant: MenuItemVariant): PaintName {
-  return MENU_ITEM_PAINT[variant];
-}
-
-export { menuItemPaint };
-export type { MenuItemVariant };
+export type { MenuItemPaint, MenuItemVariant };

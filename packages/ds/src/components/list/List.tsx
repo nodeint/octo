@@ -1,7 +1,8 @@
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 
-import type { MenuItemVariant } from '../../lib/menu-item';
+import { withDefaultVariant } from '../../lib/action';
+import type { MenuItemPaint, MenuItemVariant } from '../../lib/menu-item';
 import { Action } from '../action';
 import { Icon as IconBase } from '../icon';
 import { Stack } from '../stack';
@@ -92,19 +93,13 @@ namespace GroupLabel {
   export type Props = Text.Props;
 }
 
-type ItemOwnProps = {
-  /** `ghost` is a plain row; `destructive` marks one that removes something. Default `ghost`. */
-  variant?: ItemVariant;
+/** The paint of the row is an action variant, or any tone with any emphasis; default `ghost`. */
+type ItemOwnProps = MenuItemPaint & {
   /** Marks the row for the page the user is on: it sets `aria-current="page"`, and `data-active` for the paint. */
   active?: boolean;
   /** The preset of height, inset, gap and radius of the row. Default `md`. */
   size?: ItemSize;
 };
-
-/** The tone of a row's `ghost` paint. */
-function itemTone(variant: ItemVariant): 'base' | 'destructive' {
-  return variant === 'destructive' ? 'destructive' : 'base';
-}
 
 /**
  * A row of a list: an optional leading `List.ItemAddon`, a `List.ItemContent`, and an optional trailing addon.
@@ -112,11 +107,9 @@ function itemTone(variant: ItemVariant): 'base' | 'destructive' {
  * title to make the whole row act, and place trailing buttons beside the content; they act on their own.
  * For a row that is itself one button or link, use `List.ItemButton`.
  */
-function Item({ variant = 'ghost', active = false, size = 'md', className, ...props }: Item.Props): React.JSX.Element {
+function Item({ active = false, size = 'md', className, ...props }: Item.Props): React.JSX.Element {
   return (
     <Action.Root
-      tone={itemTone(variant)}
-      emphasis="ghost"
       size={size}
       width="full"
       justify="flex-start"
@@ -124,7 +117,7 @@ function Item({ variant = 'ghost', active = false, size = 'md', className, ...pr
       data-active={active ? '' : undefined}
       className={className}
       data-list="item"
-      {...props}
+      {...withDefaultVariant(props, 'ghost')}
     />
   );
 }
@@ -144,11 +137,9 @@ namespace Item {
  * - disable it with native `disabled`. `aria-disabled` only paints the disabled state and blocks the pointer;
  *   it does not stop Enter or Space from running `onClick`.
  */
-function ItemButton({ variant = 'ghost', active = false, size = 'md', render, className, ...props }: ItemButton.Props): React.JSX.Element {
+function ItemButton({ active = false, size = 'md', render, className, ...props }: ItemButton.Props): React.JSX.Element {
   return (
     <Action.Root<'button'>
-      tone={itemTone(variant)}
-      emphasis="ghost"
       size={size}
       width="full"
       justify="flex-start"
@@ -157,7 +148,7 @@ function ItemButton({ variant = 'ghost', active = false, size = 'md', render, cl
       render={render ?? <button type="button" />}
       className={className}
       data-list="item"
-      {...props}
+      {...withDefaultVariant(props, 'ghost')}
     />
   );
 }

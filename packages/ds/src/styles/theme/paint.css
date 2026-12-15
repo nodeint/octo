@@ -1,7 +1,7 @@
 /*
  * Shared paint emphasis. A theme (primary, destructive, ...) maps its roles onto the --tone-* slots for
  * [data-paint^='<theme>-'] in its own file; data-paint='<theme>-<emphasis>' then reads only --tone-* here.
- * Emphasis: solid, solid-subtle, ghost, ghost-subtle, surface, surface-elevate, surface-secondary. Slots a variant does not declare follow base.css.
+ * Emphasis: contrast, solid, solid-subtle, ghost, ghost-subtle, surface, surface-elevate, surface-secondary. Slots a variant does not declare follow base.css.
  */
 [data-paint*='-'] {
   --variant-border: var(--tone-border);
@@ -21,9 +21,23 @@
   --variant-shadow-invalid: var(--state-invalid-shadow);
 }
 
+/* contrast: the inverse of the page, a light fill in the dark theme and a dark fill in the light theme. */
 [data-paint$='-contrast'] {
   --variant-bg: var(--tone-contrast-bg);
+  --variant-bg-hover: var(--tone-contrast-bg-hover);
+  --variant-bg-active: var(--tone-contrast-bg-active);
+  --variant-bg-disabled: var(--tone-contrast-bg-disabled);
   --variant-fg: var(--tone-contrast-fg);
+  --variant-fg-subtle: var(--tone-contrast-fg-subtle);
+  --variant-fg-muted: var(--tone-contrast-fg-muted);
+  --variant-fg-hover: var(--tone-contrast-fg);
+  --variant-fg-active: var(--tone-contrast-fg);
+  --variant-fg-disabled: var(--tone-contrast-fg-muted);
+  --variant-border: var(--tone-contrast-border-subtle);
+  --variant-border-hover: var(--tone-contrast-border);
+  --variant-border-active: var(--tone-contrast-border);
+  --variant-border-disabled: var(--tone-contrast-border-muted);
+  --variant-ring: var(--tone-contrast-fg);
 }
 
 [data-paint$='-solid'] {

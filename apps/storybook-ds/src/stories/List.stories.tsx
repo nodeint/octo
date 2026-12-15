@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type { MenuItemVariant } from '@workspace/ds';
+import type { MenuItemVariant, OmitFromUnion } from '@workspace/ds';
 import { Badge } from '@workspace/ds/badge';
 import { Button } from '@workspace/ds/button';
 import { List } from '@workspace/ds/list';
@@ -30,7 +30,7 @@ const PAGES: readonly Entry[] = [
 const PAIR_OF_PAGES = PAGES.filter((page) => page.icon === 'home' || page.icon === 'inbox');
 
 /** One row per page, with a leading icon; `lg` rows also show the description. */
-function PageRows(props: Omit<List.ItemButton.Props, 'children'>): React.JSX.Element {
+function PageRows(props: OmitFromUnion<List.ItemButton.Props, 'children'>): React.JSX.Element {
   return (
     <>
       {PAGES.map((page) => (

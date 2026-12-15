@@ -18,7 +18,15 @@
   --base-11: var(--gray-11);
   --base-12: var(--gray-12);
   --base-contrast-bg: var(--gray-contrast-bg);
+  --base-contrast-bg-hover: var(--gray-contrast-bg-hover);
+  --base-contrast-bg-active: var(--gray-contrast-bg-active);
+  --base-contrast-bg-disabled: var(--gray-contrast-bg-disabled);
   --base-contrast-fg: var(--gray-contrast-fg);
+  --base-contrast-fg-subtle: var(--gray-contrast-fg-subtle);
+  --base-contrast-fg-muted: var(--gray-contrast-fg-muted);
+  --base-contrast-border: var(--gray-contrast-border);
+  --base-contrast-border-subtle: var(--gray-contrast-border-subtle);
+  --base-contrast-border-muted: var(--gray-contrast-border-muted);
 
   --base-strong-bg: var(--gray-strong-bg);
   --base-strong-bg-hover: var(--gray-strong-bg-hover);
