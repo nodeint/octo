@@ -40,6 +40,11 @@
     }
   }
 
+  /* The strip keeps to the bar's width (`fit-content` would not go below the width of its items), so an `Overflow` in it gets the room that is left and folds what does not fit. */
+  [data-floating-toolbar='root'] > [data-toolbar='root'] {
+    max-width: 100%;
+  }
+
   @supports (anchor-name: --a) and (left: anchor(center)) {
     [data-floating-toolbar='root'] {
       --floating-toolbar-center: anchor(center);
