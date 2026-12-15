@@ -22,7 +22,9 @@
   --base-10: var(--gray-10);
   --base-11: var(--gray-11);
   --base-12: var(--gray-12);
-  --base-contrast: var(--gray-contrast);
+
+  --base-contrast-bg: var(--gray-contrast-bg);
+  --base-contrast-fg: var(--gray-contrast-fg);
 
   --base-strong-bg: var(--gray-strong-bg);
   --base-strong-bg-hover: var(--gray-strong-bg-hover);
@@ -53,6 +55,9 @@
 
 /* Tone: the shared paint emphasis (paint.css) reads these slots, so a theme only maps its own roles onto them. */
 [data-paint^='base-'] {
+  --tone-contrast-bg: var(--base-contrast-bg);
+  --tone-contrast-fg: var(--base-contrast-fg);
+
   --tone-strong-bg: var(--base-strong-bg);
   --tone-strong-bg-hover: var(--base-strong-bg-hover);
   --tone-strong-bg-disabled: var(--base-strong-bg-disabled);

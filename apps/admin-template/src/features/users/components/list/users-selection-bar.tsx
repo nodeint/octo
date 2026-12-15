@@ -17,7 +17,13 @@ export function UsersSelectionBar(
   { selectedCount, onSelectAll, onDisable, onDelete, onClear }: UsersSelectionBarProps,
 ): React.JSX.Element {
   return (
-    <FloatingToolbar.Root open={selectedCount > 0} aria-label="Selected users" size="lg">
+    <FloatingToolbar.Root
+      open={selectedCount > 0}
+      aria-label="Selected users"
+      size="lg"
+      tone='base'
+      emphasis='contrast'
+    >
       <Box px="md"><Text variant="label">{`${selectedCount} selected`}</Text></Box>
       <Toolbar.Button onClick={onSelectAll}>Select all</Toolbar.Button>
       <Toolbar.Separator />

@@ -22,8 +22,8 @@
 }
 
 [data-paint$='-contrast'] {
-  --variant-bg: var(--tone-contrast);
-  --variant-fg: var(--tone-strong-bg);
+  --variant-bg: var(--tone-contrast-bg);
+  --variant-fg: var(--tone-contrast-fg);
 }
 
 [data-paint$='-solid'] {

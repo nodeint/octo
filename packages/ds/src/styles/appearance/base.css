@@ -17,7 +17,9 @@
   --base-10: var(--gray-10);
   --base-11: var(--gray-11);
   --base-12: var(--gray-12);
-  --base-contrast: var(--gray-contrast);
+  --base-contrast-bg: var(--gray-contrast-bg);
+  --base-contrast-fg: var(--gray-contrast-fg);
+
   --base-strong-bg: var(--gray-strong-bg);
   --base-strong-bg-hover: var(--gray-strong-bg-hover);
   --base-strong-bg-disabled: var(--gray-strong-bg-disabled);
@@ -55,7 +57,7 @@
   --base-10: var(--mauve-10);
   --base-11: var(--mauve-11);
   --base-12: var(--mauve-12);
-  --base-contrast: var(--mauve-contrast);
+  --base-contrast-bg: var(--mauve-contrast);
   --base-strong-bg: var(--mauve-strong-bg);
   --base-strong-bg-hover: var(--mauve-strong-bg-hover);
   --base-strong-bg-disabled: var(--mauve-strong-bg-disabled);
@@ -93,7 +95,7 @@
   --base-10: var(--slate-10);
   --base-11: var(--slate-11);
   --base-12: var(--slate-12);
-  --base-contrast: var(--slate-contrast);
+  --base-contrast-bg: var(--slate-contrast);
   --base-strong-bg: var(--slate-strong-bg);
   --base-strong-bg-hover: var(--slate-strong-bg-hover);
   --base-strong-bg-disabled: var(--slate-strong-bg-disabled);
@@ -131,7 +133,7 @@
   --base-10: var(--sage-10);
   --base-11: var(--sage-11);
   --base-12: var(--sage-12);
-  --base-contrast: var(--sage-contrast);
+  --base-contrast-bg: var(--sage-contrast);
   --base-strong-bg: var(--sage-strong-bg);
   --base-strong-bg-hover: var(--sage-strong-bg-hover);
   --base-strong-bg-disabled: var(--sage-strong-bg-disabled);
@@ -169,7 +171,7 @@
   --base-10: var(--olive-10);
   --base-11: var(--olive-11);
   --base-12: var(--olive-12);
-  --base-contrast: var(--olive-contrast);
+  --base-contrast-bg: var(--olive-contrast);
   --base-strong-bg: var(--olive-strong-bg);
   --base-strong-bg-hover: var(--olive-strong-bg-hover);
   --base-strong-bg-disabled: var(--olive-strong-bg-disabled);
@@ -207,7 +209,7 @@
   --base-10: var(--sand-10);
   --base-11: var(--sand-11);
   --base-12: var(--sand-12);
-  --base-contrast: var(--sand-contrast);
+  --base-contrast-bg: var(--sand-contrast);
   --base-strong-bg: var(--sand-strong-bg);
   --base-strong-bg-hover: var(--sand-strong-bg-hover);
   --base-strong-bg-disabled: var(--sand-strong-bg-disabled);
