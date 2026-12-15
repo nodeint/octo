@@ -6,6 +6,7 @@ import { Action } from '../action';
 import { Button as ButtonBase } from '../button';
 import { ButtonGroup } from '../button-group';
 import { Stack } from '../stack';
+import { Text as TextBase } from '../text';
 import { Toggle as ToggleBase } from '../toggle';
 
 /** A horizontal strip; vertical is not supported. */
@@ -149,6 +150,19 @@ namespace Toggle {
   };
 }
 
+/**
+ * Static text inside the strip, such as a selection count. It takes the inline padding of a button of the strip's
+ * size, so it lines up with the items beside it, and it does not wrap.
+ */
+function Text({ variant = 'label', overflow = 'no-wrap', ...props }: Text.Props): React.JSX.Element {
+  return <TextBase data-toolbar="text" variant={variant} overflow={overflow} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Toolbar.Text.Props`
+namespace Text {
+  export type Props = TextBase.Props<'span'>;
+}
+
 function Link({ className, ...props }: Link.Props): React.JSX.Element {
   return (
     <ToolbarPrimitive.Link
@@ -200,4 +214,4 @@ namespace Separator {
   };
 }
 
-export { Button, Group, Input, Link, Root, Separator, Toggle };
+export { Button, Group, Input, Link, Root, Separator, Text, Toggle };

@@ -1,11 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Box } from '@workspace/ds/box';
 import { DropdownMenu } from '@workspace/ds/dropdown-menu';
 import { FloatingToolbar } from '@workspace/ds/floating-toolbar';
 import { Icon } from '@workspace/ds/icon';
 import { List } from '@workspace/ds/list';
 import { Overflow } from '@workspace/ds/overflow';
-import { Text } from '@workspace/ds/text';
 import { Toolbar } from '@workspace/ds/toolbar';
 import * as React from 'react';
 import { expect, fn, screen, userEvent, waitFor } from 'storybook/test';
@@ -43,7 +41,7 @@ type Handlers = Readonly<{ onDisable?: () => void, onDelete?: () => void }>;
 function SelectionBar({ onDisable, onDelete, ...props }: FloatingToolbar.Root.Props & Handlers): React.JSX.Element {
   return (
     <FloatingToolbar.Root {...props}>
-      <Box px="md"><Text variant="label" overflow="no-wrap">2 selected</Text></Box>
+      <Toolbar.Text>2 selected</Toolbar.Text>
       <Toolbar.Button>Select all</Toolbar.Button>
       <Toolbar.Separator />
       <Overflow.Root>

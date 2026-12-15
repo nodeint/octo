@@ -1,10 +1,8 @@
-import { Box } from '@workspace/ds/box';
 import { DropdownMenu } from '@workspace/ds/dropdown-menu';
 import { FloatingToolbar } from '@workspace/ds/floating-toolbar';
 import { Icon } from '@workspace/ds/icon';
 import { List } from '@workspace/ds/list';
 import { Overflow } from '@workspace/ds/overflow';
-import { Text } from '@workspace/ds/text';
 import { Toolbar } from '@workspace/ds/toolbar';
 
 type UsersSelectionBarProps = Readonly<{
@@ -27,7 +25,7 @@ export function UsersSelectionBar(
       tone='base'
       emphasis='contrast'
     >
-      <Box px="md"><Text variant="label" overflow="no-wrap">{`${selectedCount} selected`}</Text></Box>
+      <Toolbar.Text>{`${selectedCount} selected`}</Toolbar.Text>
       <Toolbar.Button variant="contrast" onClick={onSelectAll}>Select all</Toolbar.Button>
       <Toolbar.Separator bleed />
       <Overflow.Root>

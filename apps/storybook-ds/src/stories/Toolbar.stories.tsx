@@ -82,6 +82,17 @@ export const WithToggle: Story = {
   ),
 };
 
+export const WithText: Story = {
+  parameters: { docs: { description: { story: '`Toolbar.Text` puts static text, such as a selection count, in the strip with the padding of a button.' } } },
+  render: (args) => (
+    <Toolbar.Root {...args}>
+      <Toolbar.Text>3 selected</Toolbar.Text>
+      <Toolbar.Separator bleed />
+      <Toolbar.Button>Select all</Toolbar.Button>
+    </Toolbar.Root>
+  ),
+};
+
 export const WithInput: Story = {
   render: (args) => (
     <Toolbar.Root {...args}>
