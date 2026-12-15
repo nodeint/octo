@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- `Sidebar.Root` opens as a `Drawer` over the page on a viewport narrower than `40rem`, closed until `Sidebar.Trigger`;
+  choosing a link closes it. `Sidebar.Provider` takes `mobileQuery` to change the breakpoint, and `useSidebar` returns
+  `isMobile`, `isOpen` and `setOpen`. Wide viewports are unchanged.
 - **Breaking:** `Panel.ScrollArea`, and so `Sidebar.Content` and `Drawer.Body`, bring their own `ScrollArea.Viewport`,
   scrollbar and corner: pass the content as `children` and drop those parts.
 - Add `screen` (the viewport) to the `Box` `width`, `height`, `maxWidth` and `maxHeight` props, and add the

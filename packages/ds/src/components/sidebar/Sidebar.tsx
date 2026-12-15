@@ -3,9 +3,11 @@
 import * as React from 'react';
 
 import { withDefaultVariant } from '../../lib/action';
+import { useMediaQuery } from '../../lib/media-query';
 import { clampWidth } from '../../lib/resize-width';
 import type { Action } from '../action';
 import { Button as ButtonBase } from '../button';
+import { Drawer } from '../drawer';
 import { List } from '../list';
 import { Panel } from '../panel';
 import { Resizer } from '../resizer';
@@ -14,7 +16,7 @@ import { Tree } from '../tree';
 
 /**
  * How much of the sidebar shows. `expanded` shows everything, `icon` keeps a narrow rail of icons, and `hidden`
- * takes no space. In `overlay` the sidebar is open only while `expanded`.
+ * takes no space. On a narrow viewport the sidebar is a drawer instead and ignores the mode: see `isOpen`.
  */
 type Mode = 'expanded' | 'icon' | 'hidden'
 
@@ -24,13 +26,24 @@ type CollapsedMode = Exclude<Mode, 'expanded'>
 const DEFAULT_WIDTH = 256;
 const DEFAULT_MIN_WIDTH = 200;
 const DEFAULT_MAX_WIDTH = 480;
+/** Below this width the sidebar leaves the layout and opens as a drawer over the page. Matches the modal breakpoint. */
+const DEFAULT_MOBILE_QUERY = '(max-width: 39.999rem)';
 
 type SidebarSide = 'left' | 'right'
 
 type ContextValue = {
+  /** The mode the parts render in. It is always `expanded` while `isMobile`, since the drawer shows everything. */
   mode: Mode
+  /** Whether the viewport is narrow, so the sidebar is a drawer. */
+  isMobile: boolean
+  /** Whether the sidebar shows its labels: `expanded` on a wide viewport, the drawer being open on a narrow one. */
+  isOpen: boolean
+  setOpen: (isOpen: boolean) => void
   setMode: (mode: Mode) => void
-  /** Collapses an expanded sidebar to `collapsedMode`, and expands any other. */
+  /**
+   * On a wide viewport collapses an expanded sidebar to `collapsedMode` and expands any other. On a narrow one opens
+   * or closes the drawer.
+   */
   toggle: () => void
   width: number
   setWidth: (width: number) => void
@@ -83,9 +96,22 @@ function Provider({
   onWidthChange,
   minWidth = DEFAULT_MIN_WIDTH,
   maxWidth = DEFAULT_MAX_WIDTH,
+  mobileQuery = DEFAULT_MOBILE_QUERY,
   children,
 }: Provider.Props): React.JSX.Element {
-  const [mode, setMode] = useControllableState(modeProp, defaultMode, onModeChange);
+  const [desktopMode, setMode] = useControllableState(modeProp, defaultMode, onModeChange);
+  const isMobile = useMediaQuery(mobileQuery);
+  // The drawer starts closed and is not the app's to store: a stored `expanded` means the desktop sidebar is open.
+  const [isDrawerOpen, setDrawerOpen] = React.useState(false);
+  const mode: Mode = isMobile ? 'expanded' : desktopMode;
+  const isOpen = isMobile ? isDrawerOpen : desktopMode === 'expanded';
+  const setOpen = React.useCallback(
+    (next: boolean) => {
+      if (isMobile) setDrawerOpen(next);
+      else setMode(next ? 'expanded' : collapsedMode);
+    },
+    [isMobile, setMode, collapsedMode]
+  );
   const [width, setStoredWidth] = useControllableState(widthProp, defaultWidth, onWidthChange);
   const [isResizing, setResizing] = React.useState(false);
 
@@ -93,14 +119,14 @@ function Provider({
     (next: number) => setStoredWidth(clampWidth(next, { min: minWidth, max: maxWidth })),
     [setStoredWidth, minWidth, maxWidth]
   );
-  const toggle = React.useCallback(
-    () => setMode(mode === 'expanded' ? collapsedMode : 'expanded'),
-    [setMode, mode, collapsedMode]
-  );
+  const toggle = React.useCallback(() => setOpen(!isOpen), [setOpen, isOpen]);
 
   const value = React.useMemo<ContextValue>(
     () => ({
       mode,
+      isMobile,
+      isOpen,
+      setOpen,
       setMode,
       toggle,
       width: clampWidth(width, { min: minWidth, max: maxWidth }),
@@ -110,7 +136,7 @@ function Provider({
       isResizing,
       setResizing,
     }),
-    [mode, setMode, toggle, width, setWidth, minWidth, maxWidth, isResizing]
+    [mode, isMobile, isOpen, setOpen, setMode, toggle, width, setWidth, minWidth, maxWidth, isResizing]
   );
 
   return <SidebarContext.Provider value={value}>{children}</SidebarContext.Provider>;
@@ -133,6 +159,8 @@ namespace Provider {
     minWidth?: number;
     /** The widest width the rail allows. */
     maxWidth?: number;
+    /** The media query below which the sidebar is a drawer. Defaults to a viewport narrower than `40rem`. */
+    mobileQuery?: string;
     children?: React.ReactNode;
   };
 }
@@ -140,7 +168,8 @@ namespace Provider {
 /**
  * A column of navigation or tools beside the main area: a `Panel.Root` rendered as `aside`. It fills the height its
  * parent gives it and sets no position, so any layout can hold it. Inside it use `Sidebar.Header`, `Sidebar.Content`
- * and `Sidebar.Footer`. To show the same parts over the page, assemble them in a `Drawer` instead.
+ * and `Sidebar.Footer`. On a narrow viewport (see `Sidebar.Provider`'s `mobileQuery`) it leaves the layout and its
+ * parts open in a `Drawer` over the page from `side`, closed until `Sidebar.Trigger`; choosing a link closes it.
  */
 function Root({
   side = 'left',
@@ -151,7 +180,34 @@ function Root({
   children,
   ...props
 }: Root.Props): React.JSX.Element {
-  const { mode, width, isResizing } = useSidebar();
+  const { mode, width, isResizing, isMobile, isOpen, setOpen } = useSidebar();
+
+  if (isMobile) {
+    return (
+      <SidebarSideContext.Provider value={side}>
+        <Drawer.Root side={side} open={isOpen} onOpenChange={setOpen}>
+          <Drawer.Portal>
+            <Drawer.Backdrop />
+            <Drawer.Viewport>
+              <Drawer.Popup aria-label={label}>
+                <Drawer.Content
+                  render={<Panel.Root size="sm" tone="base" emphasis="surface-elevate" shadow="overlay" />}
+                  data-sidebar="drawer"
+                  data-sidebar-mode={mode}
+                  data-sidebar-collapsed-size={collapsedSize}
+                  onClick={(event) => {
+                    if (event.target instanceof Element && event.target.closest('a[href]') !== null) setOpen(false);
+                  }}
+                >
+                  {children}
+                </Drawer.Content>
+              </Drawer.Popup>
+            </Drawer.Viewport>
+          </Drawer.Portal>
+        </Drawer.Root>
+      </SidebarSideContext.Provider>
+    );
+  }
 
   return (
     <SidebarSideContext.Provider value={side}>
@@ -448,17 +504,18 @@ namespace Separator {
 }
 
 /**
- * A button that collapses an expanded sidebar and expands any other. It holds the glyph you pass, such as
- * `<Icon name="panel-left" />`, and is named `Toggle sidebar`. Place it anywhere under the provider.
+ * A button that collapses an expanded sidebar and expands any other; on a narrow viewport it opens and closes the
+ * drawer. It holds the glyph you pass, such as `<Icon name="panel-left" />`, and is named `Toggle sidebar`. Place it
+ * anywhere under the provider.
  */
 function Trigger({ onClick, ...props }: Trigger.Props): React.JSX.Element {
-  const { toggle, mode } = useSidebar();
+  const { toggle, isOpen } = useSidebar();
   return (
     <ButtonBase
       data-sidebar="trigger"
       shape="icon"
       aria-label="Toggle sidebar"
-      aria-expanded={mode === 'expanded'}
+      aria-expanded={isOpen}
       onClick={(event) => {
         onClick?.(event);
         if (!event.defaultPrevented) toggle();
@@ -478,10 +535,10 @@ namespace Trigger {
  * focus, resizes the sidebar. It shows only while the sidebar is expanded.
  */
 function Rail(props: Rail.Props): React.JSX.Element {
-  const { width, setWidth, minWidth, maxWidth, setResizing, mode } = useSidebar();
+  const { width, setWidth, minWidth, maxWidth, setResizing, mode, isMobile } = useSidebar();
   const side = React.useContext(SidebarSideContext);
 
-  if (mode !== 'expanded') return <></>;
+  if (isMobile || mode !== 'expanded') return <></>;
 
   return (
     <Resizer
