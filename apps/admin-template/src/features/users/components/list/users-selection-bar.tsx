@@ -24,7 +24,7 @@ export function UsersSelectionBar(
       tone='base'
       emphasis='contrast'
     >
-      <Box px="md"><Text variant="label">{`${selectedCount} selected`}</Text></Box>
+      <Box px="md"><Text variant="label" overflow="no-wrap">{`${selectedCount} selected`}</Text></Box>
       <Toolbar.Button onClick={onSelectAll}>Select all</Toolbar.Button>
       <Toolbar.Separator />
       <Toolbar.Button onClick={onDisable}>Disable</Toolbar.Button>

@@ -17,6 +17,7 @@
 
     inset-block-end: var(--floating-toolbar-inset);
     left: var(--floating-toolbar-center);
+    width: max-content;
     max-width: var(--floating-toolbar-max-width);
     opacity: 0;
     visibility: hidden;

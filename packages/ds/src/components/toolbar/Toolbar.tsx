@@ -34,11 +34,11 @@ function Root({
 namespace Root {
   export type Props = Omit<ToolbarPrimitive.Root.Props, 'orientation'> & {
     /** Sets the identity colors of the buttons, toggles and inputs inside, over their own paint, like ButtonGroup. */
-    tone?: SurfaceTone
+    tone?: SurfaceTone;
     /** How the rail is painted. */
-    emphasis?: SurfaceEmphasis
+    emphasis?: SurfaceEmphasis;
     /** One step of the control scale. The items inside take it and cannot override it. */
-    size?: ButtonGroup.Size
+    size?: ButtonGroup.Size;
   };
 }
 
