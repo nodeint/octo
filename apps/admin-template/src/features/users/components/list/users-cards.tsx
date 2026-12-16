@@ -3,16 +3,15 @@ import { Card } from '@workspace/ds/card';
 import { Checkbox } from '@workspace/ds/checkbox';
 import { Flex } from '@workspace/ds/flex';
 import { Grid } from '@workspace/ds/grid';
+import { Stack } from '@workspace/ds/stack';
 import { Text } from '@workspace/ds/text';
 import { TextButton } from '@workspace/ds/text-button';
 
 import type { User } from '../../model/user';
 import { formatRelative } from '../../model/user-time';
-import { UserActionsMenu, type UserCommand, UserContextMenu } from '../../shared/user-actions';
+import { type UserCommand, UserContextMenu } from '../../shared/user-actions';
 import { RoleBadge, StatusBadge } from '../../shared/user-badges';
 import { Highlighted, UserAvatar } from '../../shared/user-identity';
-import { Stack } from '@workspace/ds/stack';
-import { Header } from '@workspace/ds/header';
 
 type UsersCardsProps = {
   rows: readonly User[]

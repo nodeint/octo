@@ -6,13 +6,13 @@ import {
   useTable,
 } from '@tanstack/react-table';
 import { DataTable, type DataTableFeatures, dataTableFeatures } from '@workspace/ds/data-table';
+import { Stack } from '@workspace/ds/stack';
 
 import type { UsersList } from '../../hooks/use-users-list';
 import type { User } from '../../model/user';
 import { PAGE_SIZE_OPTIONS, type UserPage, type UserSortField } from '../../model/user-query';
 import type { UserCommand } from '../../shared/user-actions';
 import { useUsersColumns } from './users-columns';
-import { Stack } from '@workspace/ds/stack';
 
 function isSortField(id: string): id is UserSortField {
   return id === 'name' || id === 'lastActive' || id === 'created';

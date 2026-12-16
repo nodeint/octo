@@ -172,7 +172,10 @@ function Content({ className, render, width, ...props }: Content.Props): React.J
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Drawer.Content.Props`
 namespace Content {
   export type Props = DrawerPrimitive.Content.Props & {
-    /** The width of the default `Panel.Root`: a step of the `--surface-w-*` scale, `full` or `screen`. Ignored when `render` is set. */
+    /**
+     * The width of the default `Panel.Root`: a step of the `--surface-w-*` scale, `full` or `screen`.
+     * Ignored when `render` is set.
+     */
     width?: Panel.Root.Props['width'];
   };
 }

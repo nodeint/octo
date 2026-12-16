@@ -1,3 +1,4 @@
+import { Box } from '@workspace/ds/box';
 import { Button } from '@workspace/ds/button';
 import { Drawer } from '@workspace/ds/drawer';
 import { Flex } from '@workspace/ds/flex';
@@ -14,7 +15,6 @@ import { formatDateTime } from '../../model/user-time';
 import type { UserCommand } from '../../shared/user-actions';
 import { RoleBadge, StatusBadge } from '../../shared/user-badges';
 import { UserAvatar } from '../../shared/user-identity';
-import { Box } from '@workspace/ds/box';
 
 type UserDrawerProps = {
   /** The user shown. It stays set while the drawer closes so the content does not vanish mid-animation. */
