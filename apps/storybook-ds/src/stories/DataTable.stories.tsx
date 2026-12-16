@@ -1,12 +1,18 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { createColumnHelper, useTable } from '@tanstack/react-table';
+import { Box } from '@workspace/ds/box';
+import { Button } from '@workspace/ds/button';
 import { DataTable, type DataTableFeatures, dataTableFeatures } from '@workspace/ds/data-table';
 import { DropdownMenu } from '@workspace/ds/dropdown-menu';
+import { Empty as EmptyState } from '@workspace/ds/empty';
 import { Flex } from '@workspace/ds/flex';
 import { Icon } from '@workspace/ds/icon';
 import { List } from '@workspace/ds/list';
+import { Skeleton } from '@workspace/ds/skeleton';
+import { Stack } from '@workspace/ds/stack';
 import { Text } from '@workspace/ds/text';
-import { expect, fireEvent, screen, userEvent, waitFor } from 'storybook/test';
+import * as React from 'react';
+import { expect, fireEvent, fn, screen, userEvent, waitFor } from 'storybook/test';
 
 /* eslint-disable no-magic-numbers -- story data: amounts and counts are the content */
 type Payment = {
@@ -136,6 +142,52 @@ function Payments(props: PaymentsProps): React.JSX.Element {
   );
 }
 
+const GRID_COLUMNS = { base: 1, sm: 2 } as const;
+
+function PaymentSkeleton(): React.JSX.Element {
+  return (
+    <Box bordered radius="md" p="md">
+      <Skeleton size="sm" />
+    </Box>
+  );
+}
+
+type PaymentViewsProps = Pick<DataTable.Root.Props<Payment>, 'loading' | 'view' | 'defaultView' | 'onViewChange'> & {
+  data?: Payment[]
+  empty?: React.ReactNode
+};
+
+/** The payments as a table or a grid, with the switch between the two. */
+function PaymentViews({ data = PAYMENTS, empty, ...props }: PaymentViewsProps): React.JSX.Element {
+  const table = useTable({
+    features: dataTableFeatures,
+    columns: COLUMNS,
+    data,
+    getRowId: (payment) => payment.id,
+    initialState: { pagination: { pageIndex: 0, pageSize: 10 } },
+  });
+  return (
+    <DataTable.Root table={table} {...props}>
+      <Flex gap="sm" justify="flex-end">
+        <DataTable.ViewOptions labels={COLUMN_LABELS} />
+        <DataTable.ViewSwitch />
+      </Flex>
+      <DataTable.Content />
+      <DataTable.Grid<Payment> columns={GRID_COLUMNS} gap="sm" skeleton={<PaymentSkeleton />} empty={empty}>
+        {(row) => (
+          <Box bordered radius="md" p="md" data-testid="payment-card">
+            <Flex gap="sm" align="center">
+              <DataTable.SelectRow row={row} />
+              <Text>{row.original.email}</Text>
+            </Flex>
+          </Box>
+        )}
+      </DataTable.Grid>
+      <DataTable.Pagination />
+    </DataTable.Root>
+  );
+}
+
 const meta = {
   title: 'Components/DataTable',
   component: DataTable.Root,
@@ -143,6 +195,9 @@ const meta = {
   argTypes: {
     table: { table: { disable: true } },
     loading: { control: 'boolean', description: 'Placeholder rows, or the last rows dimmed under a spinner.' },
+    view: { control: false, description: 'The view, when the parent controls it: `table` or `grid`.' },
+    defaultView: { control: false, description: 'The view to start in when the parent does not control it.' },
+    onViewChange: { control: false, description: 'Called with the view that `DataTable.ViewSwitch` asks for.' },
     gap: { control: 'inline-radio', options: ['sm', 'md', 'lg'], description: 'The space between the parts.' },
   },
   parameters: {
@@ -153,6 +208,7 @@ const meta = {
           'A `Table` driven by a TanStack Table instance, with sorting, row selection, filtering, column visibility, '
           + 'pagination, a sticky header and footer, pinned columns and column resizing. Call `useTable` with `dataTableFeatures`, then compose `DataTable.Filter`, '
           + '`DataTable.ViewOptions`, `DataTable.Content` and `DataTable.Pagination` inside `DataTable.Root`. '
+          + 'Add `DataTable.Grid` and `DataTable.ViewSwitch` to show the same rows as a grid of items. '
           + 'Use `Table` for rows that need none of this.',
       },
     },
@@ -200,6 +256,76 @@ export const Refreshing: Story = {
     await expect(canvas.getByRole('checkbox', { name: 'Select all rows on this page' })).toHaveAttribute('aria-disabled', 'true');
     await expect(canvas.getByRole('button', { name: 'Amount' })).toBeEnabled();
     await expect(canvas.getByRole('button', { name: 'Next page' })).toBeEnabled();
+  },
+};
+
+export const GridRefreshing: Story = {
+  parameters: { docs: { description: { story: 'In the grid view, `loading` with rows keeps the items, dimmed and inert under a spinner, while paging stays available.' } } },
+  render: () => <PaymentViews loading defaultView="grid" />,
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('status', { name: 'Loading' })).toBeVisible();
+    await expect(canvas.getByText('ken99@example.com').closest('[data-data-table="grid"]')).toHaveAttribute('inert');
+    await expect(canvas.getByRole('button', { name: 'Next page' })).toBeEnabled();
+  },
+};
+
+export const GridLoading: Story = {
+  parameters: { docs: { description: { story: 'In the grid view, `loading` without rows repeats the `skeleton` item in the columns of the grid.' } } },
+  render: () => <PaymentViews loading defaultView="grid" data={NO_PAYMENTS} />,
+  play: async ({ canvas, canvasElement }) => {
+    const placeholder = canvasElement.querySelector('[data-data-table="grid-placeholder"]');
+    await expect(placeholder?.children).toHaveLength(10);
+    await expect(placeholder).toHaveAttribute('aria-hidden', 'true');
+    await expect(canvas.queryByText('No results.')).toBeNull();
+    await expect(canvas.queryByRole('button', { name: 'Next page' })).toBeNull();
+  },
+};
+
+export const GridEmpty: Story = {
+  parameters: { docs: { description: { story: 'Without rows, `DataTable.Grid` shows its `empty` message in place of the grid.' } } },
+  render: () => <PaymentViews defaultView="grid" data={NO_PAYMENTS} />,
+  play: async ({ canvas, canvasElement }) => {
+    await expect(canvas.getByText('No results.')).toBeVisible();
+    await expect(canvasElement.querySelector('[data-data-table="grid"]')).toBeNull();
+    await expect(canvas.queryByRole('button', { name: 'Next page' })).toBeNull();
+  },
+};
+
+export const GridCustomEmpty: Story = {
+  parameters: { docs: { description: { story: 'Content passed as `empty` replaces the default message of `DataTable.Grid`, with no wrapper of its own.' } } },
+  render: () => (
+    <PaymentViews
+      defaultView="grid"
+      data={NO_PAYMENTS}
+      empty={(
+        <EmptyState.Root width="full" data-testid="custom-empty">
+          <EmptyState.Header>
+            <EmptyState.Title>No payments yet</EmptyState.Title>
+            <EmptyState.Description>Payments appear here once a customer pays.</EmptyState.Description>
+          </EmptyState.Header>
+        </EmptyState.Root>
+      )}
+    />
+  ),
+  play: async ({ canvas, canvasElement }) => {
+    const empty = canvas.getByTestId('custom-empty');
+    await expect(empty).toBeVisible();
+    await expect(empty).toHaveTextContent('No payments yet');
+    await expect(empty.parentElement).toHaveAttribute('data-data-table', 'root');
+    await expect(canvas.queryByText('No results.')).toBeNull();
+    await expect(canvasElement.querySelector('[data-data-table="grid"]')).toBeNull();
+  },
+};
+
+export const GridView: Story = {
+  parameters: { docs: { description: { story: '`DataTable.Grid` renders one item per row of the page, and `DataTable.ViewSwitch` changes between it and the table.' } } },
+  render: () => <PaymentViews defaultView="grid" />,
+  play: async ({ canvas }) => {
+    const items = canvas.getAllByTestId('payment-card');
+    await expect(items).toHaveLength(10);
+    await expect(items[0]).toHaveTextContent('ken99@example.com');
+    await expect(items[9]).toHaveTextContent('ivan@example.com');
+    await expect(canvas.queryByRole('table')).toBeNull();
   },
 };
 
@@ -361,5 +487,205 @@ export const PagesAndColumns: Story = {
     await userEvent.click(await screen.findByRole('menuitemcheckbox', { name: 'Status' }));
     await expect(canvas.queryByRole('columnheader', { name: 'Status' })).toBeNull();
     await userEvent.keyboard('{Escape}');
+  },
+};
+
+export const UncontrolledView: Story = {
+  tags: ['!autodocs'],
+  parameters: { docs: { description: { story: 'Without a `view` prop, the root starts in `defaultView` and the switch moves it to the other view and back.' } } },
+  render: () => <PaymentViews defaultView="grid" />,
+  play: async ({ canvas }) => {
+    await expect(canvas.getAllByTestId('payment-card')).toHaveLength(10);
+    await expect(canvas.queryByRole('table')).toBeNull();
+    await userEvent.click(canvas.getByRole('button', { name: 'Table view' }));
+    await expect(canvas.getByRole('table')).toBeVisible();
+    await expect(canvas.queryByTestId('payment-card')).toBeNull();
+    await userEvent.click(canvas.getByRole('button', { name: 'Grid view' }));
+    await expect(canvas.getAllByTestId('payment-card')).toHaveLength(10);
+    await expect(canvas.queryByRole('table')).toBeNull();
+  },
+};
+
+type ViewChangeArgs = {
+  onViewChange: (view: DataTable.View) => void
+};
+
+function ControlledPaymentViews({ onViewChange }: ViewChangeArgs): React.JSX.Element {
+  const [view, setView] = React.useState<DataTable.View>('table');
+  return (
+    <Stack gap="md">
+      <PaymentViews view={view} onViewChange={onViewChange} />
+      <Box>
+        <Button size="sm" variant="outline" onClick={() => setView('grid')}>Set the view prop to grid</Button>
+      </Box>
+    </Stack>
+  );
+}
+
+export const ControlledView: StoryObj<ViewChangeArgs> = {
+  tags: ['!autodocs'],
+  parameters: { docs: { description: { story: 'With a `view` prop, the switch only calls `onViewChange`, and the view changes when the parent changes the prop.' } } },
+  args: { onViewChange: fn() },
+  render: (args) => <ControlledPaymentViews {...args} />,
+  play: async ({ canvas, args }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Grid view' }));
+    await expect(args.onViewChange).toHaveBeenCalledWith('grid');
+    await expect(canvas.getByRole('table')).toBeVisible();
+    await expect(canvas.queryByTestId('payment-card')).toBeNull();
+    await userEvent.click(canvas.getByRole('button', { name: 'Set the view prop to grid' }));
+    await expect(canvas.getAllByTestId('payment-card')).toHaveLength(10);
+    await expect(canvas.queryByRole('table')).toBeNull();
+  },
+};
+
+export const ViewsShareState: Story = {
+  tags: ['!autodocs'],
+  parameters: { docs: { description: { story: 'Both views read one table: a selection made in one shows in the other, both page, and the column menu shows only with the table.' } } },
+  render: () => <PaymentViews />,
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('button', { name: 'View' })).toBeVisible();
+    await userEvent.click(canvas.getAllByRole('checkbox', { name: 'Select row' })[0]);
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Grid view' }));
+    await expect(canvas.queryByRole('table')).toBeNull();
+    await expect(canvas.queryByRole('button', { name: 'View' })).toBeNull();
+    const [first, second] = canvas.getAllByRole('checkbox', { name: 'Select row' });
+    await expect(first).toBeChecked();
+    await expect(second).not.toBeChecked();
+    await userEvent.click(second);
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Next page' }));
+    await expect(canvas.getAllByTestId('payment-card')).toHaveLength(2);
+    await userEvent.click(canvas.getByRole('button', { name: 'Table view' }));
+    await expect(canvas.getByText('Showing 11-12 of 12')).toBeVisible();
+    await expect(canvas.getByText('julia@example.com')).toBeVisible();
+    await userEvent.click(canvas.getByRole('button', { name: 'Previous page' }));
+    await expect(canvas.getAllByRole('checkbox', { name: 'Select row' })[1]).toBeChecked();
+  },
+};
+
+export const ActiveToggleControlled: StoryObj<ViewChangeArgs> = {
+  tags: ['!autodocs'],
+  parameters: { docs: { description: { story: 'Pressing the toggle of the controlled view keeps the view and calls no `onViewChange`.' } } },
+  args: { onViewChange: fn() },
+  render: (args) => <PaymentViews view="grid" onViewChange={args.onViewChange} />,
+  play: async ({ canvas, args }) => {
+    const toggle = canvas.getByRole('button', { name: 'Grid view' });
+    await userEvent.click(toggle);
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    await expect(canvas.getAllByTestId('payment-card')).toHaveLength(10);
+    await expect(args.onViewChange).toHaveBeenCalledTimes(0);
+  },
+};
+
+export const ActiveToggleUncontrolled: StoryObj<ViewChangeArgs> = {
+  tags: ['!autodocs'],
+  parameters: { docs: { description: { story: 'Pressing the toggle of the uncontrolled view keeps the view and calls no `onViewChange`.' } } },
+  args: { onViewChange: fn() },
+  render: (args) => <PaymentViews defaultView="grid" onViewChange={args.onViewChange} />,
+  play: async ({ canvas, args }) => {
+    const toggle = canvas.getByRole('button', { name: 'Grid view' });
+    await userEvent.click(toggle);
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    await expect(canvas.getAllByTestId('payment-card')).toHaveLength(10);
+    await expect(args.onViewChange).toHaveBeenCalledTimes(0);
+  },
+};
+
+/** The column template and gaps a grid element is laid out with. */
+function getGridLayout(grid: Element) {
+  const { gridTemplateColumns, columnGap, rowGap } = getComputedStyle(grid);
+  return { gridTemplateColumns, columnGap, rowGap };
+}
+
+export const GridLayoutParity: Story = {
+  tags: ['!autodocs'],
+  parameters: { docs: { description: { story: 'The placeholders and the items share their columns and gap on each side of a column breakpoint. The check resizes the viewport, so it runs only under Vitest.' } } },
+  render: () => (
+    <Stack gap="lg">
+      <PaymentViews loading defaultView="grid" data={NO_PAYMENTS} />
+      <PaymentViews defaultView="grid" />
+    </Stack>
+  ),
+  play: async ({ canvasElement }) => {
+    // `vitest/browser` throws outside Vitest.
+    if (import.meta.env.MODE !== 'test') return;
+    const { page } = await import('vitest/browser');
+    const placeholder = canvasElement.querySelector('[data-data-table="grid-placeholder"]');
+    const items = canvasElement.querySelector('[data-data-table="grid"]');
+    if (placeholder === null || items === null) {
+      throw new Error('The story needs a placeholder grid and an items grid');
+    }
+    const { innerWidth, innerHeight } = window;
+    try {
+      // The grid goes from one column to two at 40rem.
+      for (const { width: viewportWidth, columns } of [{ width: 390, columns: 1 }, { width: 900, columns: 2 }]) {
+        await page.viewport(viewportWidth, innerHeight);
+        await waitFor(() => expect(getGridLayout(items).gridTemplateColumns.split(' ')).toHaveLength(columns));
+        await expect(getGridLayout(placeholder)).toEqual(getGridLayout(items));
+      }
+    } finally {
+      await page.viewport(innerWidth, innerHeight);
+    }
+  },
+};
+
+// Row ids that equal the indexes of the placeholders, rendered with the same element as the placeholders.
+const INDEX_ID_PAYMENTS = PAYMENTS.slice(0, 2).map((payment, index) => ({ ...payment, id: String(index) }));
+
+function ReloadingPaymentGrid(): React.JSX.Element {
+  const [data, setData] = React.useState(NO_PAYMENTS);
+  const [isLoading, setLoading] = React.useState(true);
+  const table = useTable({
+    features: dataTableFeatures,
+    columns: COLUMNS,
+    data,
+    getRowId: (payment) => payment.id,
+    initialState: { pagination: { pageIndex: 0, pageSize: 2 } },
+  });
+  const loadRows = () => {
+    setData(INDEX_ID_PAYMENTS);
+    setLoading(false);
+  };
+  return (
+    <DataTable.Root table={table} loading={isLoading} defaultView="grid">
+      <Flex gap="sm">
+        <Button size="sm" variant="outline" onClick={loadRows}>Load the rows</Button>
+        <Button size="sm" variant="outline" onClick={() => setLoading(!isLoading)}>Toggle loading</Button>
+      </Flex>
+      <DataTable.Grid<Payment>
+        columns={GRID_COLUMNS}
+        gap="sm"
+        skeleton={<Box bordered radius="md" p="md" data-testid="grid-cell"><Skeleton size="sm" /></Box>}
+      >
+        {(row) => (
+          <Box bordered radius="md" p="md" data-testid="grid-cell"><Text>{row.original.email}</Text></Box>
+        )}
+      </DataTable.Grid>
+    </DataTable.Root>
+  );
+}
+
+export const GridRowsReplacePlaceholders: Story = {
+  tags: ['!autodocs'],
+  parameters: { docs: { description: { story: 'Loaded items mount fresh in place of the placeholders, even when a row id equals a placeholder index, and stay mounted through a refresh.' } } },
+  render: () => <ReloadingPaymentGrid />,
+  play: async ({ canvas }) => {
+    const placeholders = canvas.getAllByTestId('grid-cell');
+    await expect(placeholders).toHaveLength(2);
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Load the rows' }));
+    const items = canvas.getAllByTestId('grid-cell');
+    await expect(items[0]).toHaveTextContent('ken99@example.com');
+    await expect(placeholders.map((placeholder) => placeholder.isConnected)).toEqual([false, false]);
+    await expect(items.map((item) => placeholders.includes(item))).toEqual([false, false]);
+
+    const toggle = canvas.getByRole('button', { name: 'Toggle loading' });
+    await userEvent.click(toggle);
+    await expect(canvas.getByRole('status', { name: 'Loading' })).toBeVisible();
+    await expect(items.map((item) => item.isConnected)).toEqual([true, true]);
+    await userEvent.click(toggle);
+    await expect(canvas.queryByRole('status', { name: 'Loading' })).toBeNull();
+    await expect(items.map((item) => item.isConnected)).toEqual([true, true]);
   },
 };

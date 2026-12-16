@@ -7,15 +7,28 @@ import type { DataTableFeatures } from './features';
 
 type DataTableInstance<TData extends RowData> = ReactTable<DataTableFeatures, TData>;
 
-const DataTableContext = React.createContext<DataTableInstance<RowData> | null>(null);
-const LoadingContext = React.createContext(false);
+/** How `Root` shows the rows: as `Content` or as `Grid`. */
+type View = 'table' | 'grid';
 
-function useDataTable(part: string): DataTableInstance<RowData> {
-  const table = React.useContext(DataTableContext);
-  if (table === null) {
+type ContextValue = {
+  table: DataTableInstance<RowData>
+  loading: boolean
+  view: View
+  setView: (view: View) => void
+};
+
+const DataTableContext = React.createContext<ContextValue | null>(null);
+
+function useDataTableContext(part: string): ContextValue {
+  const context = React.useContext(DataTableContext);
+  if (context === null) {
     throw new Error(`[DataTable] ${part} must be rendered inside DataTable.Root`);
   }
-  return table;
+  return context;
+}
+
+function useDataTable(part: string): DataTableInstance<RowData> {
+  return useDataTableContext(part).table;
 }
 
 function getColumnOrThrow(table: DataTableInstance<RowData>, columnId: string): Column<DataTableFeatures, RowData> {
@@ -26,4 +39,4 @@ function getColumnOrThrow(table: DataTableInstance<RowData>, columnId: string): 
   return column;
 }
 
-export { DataTableContext, type DataTableInstance, getColumnOrThrow, LoadingContext, useDataTable };
+export { DataTableContext, type DataTableInstance, getColumnOrThrow, useDataTable, useDataTableContext, type View };

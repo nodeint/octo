@@ -5,11 +5,12 @@ import type * as React from 'react';
 import { DropdownMenu } from '../dropdown-menu';
 import { Icon } from '../icon';
 import { List } from '../list';
-import { useDataTable } from './DataTableContext';
+import { useDataTableContext } from './DataTableContext';
 
-/** A menu of check items that shows and hides the columns that can be hidden. */
-function ViewOptions({ labels, children = 'View', ...props }: ViewOptions.Props): React.JSX.Element {
-  const table = useDataTable('DataTable.ViewOptions');
+/** A menu of check items that shows and hides the columns that can be hidden. Hidden in the grid view. */
+function ViewOptions({ labels, children = 'View', ...props }: ViewOptions.Props): React.JSX.Element | null {
+  const { table, view } = useDataTableContext('DataTable.ViewOptions');
+  if (view !== 'table') return null;
   return (
     <DropdownMenu.Root>
       <DropdownMenu.Trigger data-data-table="view-options" {...props}>

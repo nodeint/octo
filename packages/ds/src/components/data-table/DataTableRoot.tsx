@@ -1,24 +1,31 @@
 'use client';
 
 import type { RowData } from '@tanstack/react-table';
-import type * as React from 'react';
+import * as React from 'react';
 
+import { useControllableState } from '../../lib/controllable-state';
 import { Stack } from '../stack';
-import { DataTableContext, type DataTableInstance, LoadingContext } from './DataTableContext';
+import { DataTableContext, type DataTableInstance, type View } from './DataTableContext';
 
-/** Holds the table for its parts and stacks them: toolbar, `Content`, then `Pagination`. */
+/** Holds the table for its parts and stacks them: toolbar, `Content` or `Grid`, then `Pagination`. */
 function Root<TData extends RowData>({
   table,
   loading = false,
+  view: viewProp,
+  defaultView = 'table',
+  onViewChange,
   gap = 'md',
   ...props
 }: Root.Props<TData>): React.JSX.Element {
-  return (
+  const [view, setView] = useControllableState(viewProp, defaultView, onViewChange);
+  const value = React.useMemo(
     // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- rows go back to their table
-    <DataTableContext.Provider value={table as unknown as DataTableInstance<RowData>}>
-      <LoadingContext.Provider value={loading}>
-        <Stack data-data-table="root" gap={gap} {...props} />
-      </LoadingContext.Provider>
+    () => ({ table: table as unknown as DataTableInstance<RowData>, loading, view, setView }),
+    [table, loading, view, setView]
+  );
+  return (
+    <DataTableContext.Provider value={value}>
+      <Stack data-data-table="root" gap={gap} {...props} />
     </DataTableContext.Provider>
   );
 }
@@ -33,6 +40,11 @@ namespace Root {
      * them, dimmed and inert under a spinner.
      */
     loading?: boolean
+    /** The view, when the parent controls it. */
+    view?: View
+    /** The view to start in. `table` shows `Content`, `grid` shows `Grid`. */
+    defaultView?: View
+    onViewChange?: (view: View) => void
   };
 }
 

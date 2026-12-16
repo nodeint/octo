@@ -3,6 +3,7 @@
 import * as React from 'react';
 
 import { withDefaultVariant } from '../../lib/action';
+import { useControllableState } from '../../lib/controllable-state';
 import { useMediaQuery } from '../../lib/media-query';
 import { clampWidth } from '../../lib/resize-width';
 import type { Action } from '../action';
@@ -64,21 +65,6 @@ function useSidebar(): ContextValue {
     throw new Error('useSidebar must be used inside a Sidebar.Provider.');
   }
   return context;
-}
-
-/** A value the parent controls when it passes one, and the component keeps itself otherwise. */
-function useControllableState<Value>(
-  controlled: Value | undefined,
-  defaultValue: Value,
-  onChange: ((value: Value) => void) | undefined
-): readonly [Value, (value: Value) => void] {
-  const [internal, setInternal] = React.useState(defaultValue);
-  const isControlled = controlled !== undefined;
-  const set = React.useCallback((next: Value) => {
-    if (!isControlled) setInternal(next);
-    onChange?.(next);
-  }, [isControlled, onChange]);
-  return [isControlled ? controlled : internal, set];
 }
 
 /**

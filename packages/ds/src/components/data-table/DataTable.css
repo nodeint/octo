@@ -1,4 +1,8 @@
 @layer components {
+  :is([data-data-table='body'], [data-data-table='grid'])[data-refreshing] {
+    opacity: var(--opacity-dim);
+  }
+
   /* Column widths come from the `colgroup` alone, so content never widens its column. */
   [data-data-table='table'] {
     table-layout: fixed;
@@ -6,10 +10,6 @@
     & :is([data-table='head'], [data-table='cell']) {
       overflow: hidden;
       text-overflow: ellipsis;
-    }
-
-    & [data-data-table='body'][data-refreshing] {
-      opacity: var(--opacity-dim);
     }
 
     /* The filler can be narrower than the padding of a cell. */

@@ -134,7 +134,7 @@ In the **Shape** column, `Single` is one component and `Compound` is a namespace
 | Badge | `badge` | Single | A pill for a status, count, or label |
 | Card | `card` | Compound | A bordered self-contained item |
 | Collapsible | `collapsible` | Compound | One region of secondary content that opens and closes |
-| DataTable | `data-table` | Compound | A `Table` driven by a TanStack Table instance: sorting, selection, filtering, paging |
+| DataTable | `data-table` | Compound | A TanStack Table instance shown as a `Table` or a grid of items: sorting, selection, filtering, paging, view switch |
 | Dot | `dot` | Single | A small status or unread mark, half the height of an `xs` control |
 | Item | `item` | Compound | A row for one entity with media, text, and actions |
 | Panel | `panel` | Compound | A dashboard tile or settings section with a scrolling body |

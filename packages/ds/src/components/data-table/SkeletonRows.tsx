@@ -6,9 +6,7 @@ import { Table } from '../table';
 import { CellDivider } from './CellDivider';
 import type { DataTableFeatures } from './features';
 import { getPinnedEdge, getPinnedProps } from './pinning';
-
-/** Enough to read as a table without a large page size making a very tall placeholder. */
-const MAX_ROWS = 10;
+import { getPlaceholderCount } from './rowsState';
 
 type RowProps = {
   table: ReactTable<DataTableFeatures, RowData>
@@ -34,7 +32,7 @@ function SkeletonRow({ table, paint, isLast }: RowProps & { isLast: boolean }): 
 
 /** Placeholder rows in the shape of the visible columns, as many as the page will hold up to a limit. */
 function SkeletonRows({ table, paint }: RowProps): React.JSX.Element[] {
-  const count = Math.min(table.state.pagination.pageSize, MAX_ROWS);
+  const count = getPlaceholderCount(table.state.pagination.pageSize);
   return Array.from({ length: count }, (_, index) => (
     <SkeletonRow key={index} table={table} paint={paint} isLast={index === count - 1} />
   ));

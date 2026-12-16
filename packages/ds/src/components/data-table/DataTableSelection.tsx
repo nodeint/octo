@@ -4,12 +4,13 @@ import type { Row as TableRow, RowData } from '@tanstack/react-table';
 import * as React from 'react';
 
 import { Checkbox } from '../checkbox';
-import { type DataTableInstance, LoadingContext } from './DataTableContext';
+import { DataTableContext, type DataTableInstance } from './DataTableContext';
 import type { DataTableFeatures } from './features';
 
 /** The header check box: selects or clears every row of the current page. */
 function SelectAll<TData extends RowData>({ table }: SelectAll.Props<TData>): React.JSX.Element {
-  const isLoading = React.useContext(LoadingContext);
+  // It takes its table as a prop, so it also works outside a `Root`, where nothing is loading.
+  const isLoading = React.useContext(DataTableContext)?.loading ?? false;
   const isAllSelected = table.getIsAllPageRowsSelected();
   return (
     <Checkbox.Root

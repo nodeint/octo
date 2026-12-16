@@ -1,13 +1,13 @@
 'use client';
 
 import type { RowData } from '@tanstack/react-table';
-import * as React from 'react';
+import type * as React from 'react';
 
-import { Box } from '../box';
-import { Float } from '../float';
-import { Spinner } from '../spinner';
+import type { Box } from '../box';
 import { Table } from '../table';
-import { type DataTableInstance, LoadingContext, useDataTable } from './DataTableContext';
+import { type DataTableInstance, useDataTableContext } from './DataTableContext';
+import { RowsFrame } from './RowsFrame';
+import { getRowsState, type RowsState } from './rowsState';
 import { SkeletonRows } from './SkeletonRows';
 import {
   BAND_PAINT,
@@ -22,16 +22,16 @@ import {
 
 type BodyProps = {
   table: DataTableInstance<RowData>
-  isLoading: boolean
+  state: RowsState
   empty: React.ReactNode
 };
 
-function Body({ table, isLoading, empty }: BodyProps): React.JSX.Element {
+function Body({ table, state, empty }: BodyProps): React.JSX.Element {
   const { rows } = table.getRowModel();
-  if (rows.length === 0) {
+  if (state === 'placeholder' || state === 'empty') {
     return (
       <Table.Body>
-        {isLoading
+        {state === 'placeholder'
           ? <SkeletonRows table={table} paint={SURFACE_PAINT} />
           : (
               <Table.Row>
@@ -44,7 +44,7 @@ function Body({ table, isLoading, empty }: BodyProps): React.JSX.Element {
     );
   }
   return (
-    <Table.Body data-data-table="body" data-refreshing={isLoading ? '' : undefined} inert={isLoading}>
+    <Table.Body data-data-table="body" data-refreshing={state === 'refreshing' ? '' : undefined} inert={state === 'refreshing'}>
       {rows.map((row, index) => (
         <BodyRow key={row.id} table={table} row={row} isLast={index === rows.length - 1} />
       ))}
@@ -71,16 +71,16 @@ function Content({
   children,
   style,
   ...props
-}: Content.Props): React.JSX.Element {
-  const table = useDataTable('DataTable.Content');
-  const isLoading = React.useContext(LoadingContext);
+}: Content.Props): React.JSX.Element | null {
+  const { table, loading, view } = useDataTableContext('DataTable.Content');
+  if (view !== 'table') return null;
+
   const { rows } = table.getRowModel();
-  const isRefreshing = isLoading && rows.length > 0;
+  const state = getRowsState(loading, rows.length);
   const headerRows = getHeaderRows(table);
   const footerRows = getFilledFooterRows(headerRows);
   return (
-    // The spinner sits outside the frame, so it does not scroll with the rows.
-    <Box data-data-table="content" position="relative" width="full" aria-busy={isLoading}>
+    <RowsFrame data-data-table="content" state={state}>
       <Table.Container
         data-data-table="container"
         maxHeight={maxHeight}
@@ -99,7 +99,7 @@ function Content({
               />
             ))}
           </Table.Header>
-          <Body table={table} isLoading={isLoading} empty={empty} />
+          <Body table={table} state={state} empty={empty} />
           {footerRows.length > 0 && rows.length > 0 && (
             <Table.Footer {...(stickyFooter ? STICKY_FOOTER : {})}>
               {footerRows.map(({ id, headers }) => (
@@ -109,12 +109,7 @@ function Content({
           )}
         </Table.Root>
       </Table.Container>
-      {isRefreshing && (
-        <Float placement="middle-center" z="chrome">
-          <Spinner size="lg" />
-        </Float>
-      )}
-    </Box>
+    </RowsFrame>
   );
 }
 
