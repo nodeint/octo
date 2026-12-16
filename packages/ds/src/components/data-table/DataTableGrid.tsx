@@ -3,6 +3,7 @@
 import type { Row, RowData } from '@tanstack/react-table';
 import * as React from 'react';
 
+import { getHiddenRanges } from '../../lib/responsive';
 import { Box } from '../box';
 import { Grid as GridBase } from '../grid';
 import { useDataTableContext } from './DataTableContext';
@@ -20,17 +21,21 @@ function Grid<TData extends RowData = RowData>({
   empty,
   ...props
 }: Grid.Props<TData>): React.JSX.Element | null {
-  const { table, loading, view } = useDataTableContext('DataTable.Grid');
-  if (view !== 'grid') return null;
+  const { table, loading, viewRuns } = useDataTableContext('DataTable.Grid');
+  if (!viewRuns.some((run) => run.value === 'grid')) return null;
+
+  const hiddenRanges = getHiddenRanges(viewRuns, (run) => run.value === 'grid');
 
   // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- rows of the table given to `Root`
   const rows = table.getRowModel().rows as unknown as Row<DataTableFeatures, TData>[];
   const state = getRowsState(loading, rows.length);
   if (state === 'empty') {
-    return <>{empty === undefined ? <Box textAlign="center" py="xl">No results.</Box> : empty}</>;
+    const message = empty === undefined ? <Box textAlign="center" py="xl">No results.</Box> : empty;
+    // `empty` can be any node, so only a box around it can take the attribute.
+    return hiddenRanges === undefined ? <>{message}</> : <Box data-data-table-hide={hiddenRanges}>{message}</Box>;
   }
   return (
-    <RowsFrame data-data-table="grid-frame" state={state}>
+    <RowsFrame data-data-table="grid-frame" data-data-table-hide={hiddenRanges} state={state}>
       {state === 'placeholder'
         ? (
             // The two grids have their own keys, so no item inherits a placeholder whose index equals its row id.

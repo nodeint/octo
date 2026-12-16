@@ -2,6 +2,7 @@
 
 import type * as React from 'react';
 
+import { getHiddenRanges } from '../../lib/responsive';
 import { DropdownMenu } from '../dropdown-menu';
 import { Icon } from '../icon';
 import { List } from '../list';
@@ -9,11 +10,15 @@ import { useDataTableContext } from './DataTableContext';
 
 /** A menu of check items that shows and hides the columns that can be hidden. Hidden in the grid view. */
 function ViewOptions({ labels, children = 'View', ...props }: ViewOptions.Props): React.JSX.Element | null {
-  const { table, view } = useDataTableContext('DataTable.ViewOptions');
-  if (view !== 'table') return null;
+  const { table, viewRuns } = useDataTableContext('DataTable.ViewOptions');
+  if (!viewRuns.some((run) => run.value === 'table')) return null;
   return (
     <DropdownMenu.Root>
-      <DropdownMenu.Trigger data-data-table="view-options" {...props}>
+      <DropdownMenu.Trigger
+        data-data-table="view-options"
+        data-data-table-hide={getHiddenRanges(viewRuns, (run) => run.value === 'table')}
+        {...props}
+      >
         <Icon name="settings2" />
         {children}
       </DropdownMenu.Trigger>

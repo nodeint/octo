@@ -18,3 +18,34 @@
     }
   }
 }
+
+/*
+ * A part of a view per breakpoint, until hydration ends: the attribute lists the ranges its view does not apply to. In
+ * this layer because the parts set their own `display` in the components layer, and important because a caller can set
+ * it inline. The widths are the breakpoints of lib/responsive.ts: change them together.
+ */
+@layer utilities {
+  @media (width < 40rem) {
+    [data-data-table-hide~='base'] {
+      display: none !important;
+    }
+  }
+
+  @media (40rem <= width < 48rem) {
+    [data-data-table-hide~='sm'] {
+      display: none !important;
+    }
+  }
+
+  @media (48rem <= width < 64rem) {
+    [data-data-table-hide~='md'] {
+      display: none !important;
+    }
+  }
+
+  @media (width >= 64rem) {
+    [data-data-table-hide~='lg'] {
+      display: none !important;
+    }
+  }
+}

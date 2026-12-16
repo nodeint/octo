@@ -7,11 +7,13 @@ import { DropdownMenu } from '@workspace/ds/dropdown-menu';
 import { Empty as EmptyState } from '@workspace/ds/empty';
 import { Flex } from '@workspace/ds/flex';
 import { Icon } from '@workspace/ds/icon';
+import { lucideIconPack } from '@workspace/ds/icons/lucide';
 import { List } from '@workspace/ds/list';
 import { Skeleton } from '@workspace/ds/skeleton';
 import { Stack } from '@workspace/ds/stack';
 import { Text } from '@workspace/ds/text';
 import * as React from 'react';
+import { renderToString } from 'react-dom/server';
 import { expect, fireEvent, fn, screen, userEvent, waitFor } from 'storybook/test';
 
 /* eslint-disable no-magic-numbers -- story data: amounts and counts are the content */
@@ -155,10 +157,11 @@ function PaymentSkeleton(): React.JSX.Element {
 type PaymentViewsProps = Pick<DataTable.Root.Props<Payment>, 'loading' | 'view' | 'defaultView' | 'onViewChange'> & {
   data?: Payment[]
   empty?: React.ReactNode
+  switchProps?: DataTable.ViewSwitch.Props
 };
 
 /** The payments as a table or a grid, with the switch between the two. */
-function PaymentViews({ data = PAYMENTS, empty, ...props }: PaymentViewsProps): React.JSX.Element {
+function PaymentViews({ data = PAYMENTS, empty, switchProps, ...props }: PaymentViewsProps): React.JSX.Element {
   const table = useTable({
     features: dataTableFeatures,
     columns: COLUMNS,
@@ -170,7 +173,7 @@ function PaymentViews({ data = PAYMENTS, empty, ...props }: PaymentViewsProps): 
     <DataTable.Root table={table} {...props}>
       <Flex gap="sm" justify="flex-end">
         <DataTable.ViewOptions labels={COLUMN_LABELS} />
-        <DataTable.ViewSwitch />
+        <DataTable.ViewSwitch {...switchProps} />
       </Flex>
       <DataTable.Content />
       <DataTable.Grid<Payment> columns={GRID_COLUMNS} gap="sm" skeleton={<PaymentSkeleton />} empty={empty}>
@@ -195,7 +198,7 @@ const meta = {
   argTypes: {
     table: { table: { disable: true } },
     loading: { control: 'boolean', description: 'Placeholder rows, or the last rows dimmed under a spinner.' },
-    view: { control: false, description: 'The view, when the parent controls it: `table` or `grid`.' },
+    view: { control: false, description: 'The view, when the parent controls it: `table` or `grid`, for every viewport or per breakpoint.' },
     defaultView: { control: false, description: 'The view to start in when the parent does not control it.' },
     onViewChange: { control: false, description: 'Called with the view that `DataTable.ViewSwitch` asks for.' },
     gap: { control: 'inline-radio', options: ['sm', 'md', 'lg'], description: 'The space between the parts.' },
@@ -326,6 +329,53 @@ export const GridView: Story = {
     await expect(items[0]).toHaveTextContent('ken99@example.com');
     await expect(items[9]).toHaveTextContent('ivan@example.com');
     await expect(canvas.queryByRole('table')).toBeNull();
+  },
+};
+
+function ResponsivePaymentViews(): React.JSX.Element {
+  const [view, setView] = React.useState<DataTable.View>('table');
+  return <PaymentViews view={{ base: 'grid', sm: view }} onViewChange={setView} />;
+}
+
+/** The view and the number of switches a client render shows. */
+function getRenderedViews(root: Element) {
+  return {
+    table: root.querySelector('[data-data-table="content"]') !== null,
+    grid: root.querySelector('[data-data-table="grid"]') !== null,
+    switches: root.querySelectorAll('[data-data-table="view-switch"]').length,
+  };
+}
+
+export const ResponsiveView: Story = {
+  parameters: { docs: { description: { story: 'A `view` per breakpoint, here the grid below 40rem and the chosen view from there up, with a viewport-resizing check that runs only under Vitest.' } } },
+  render: () => <ResponsivePaymentViews />,
+  play: async ({ canvas, canvasElement }) => {
+    // `vitest/browser` throws outside Vitest.
+    if (import.meta.env.MODE !== 'test') return;
+    const { page } = await import('vitest/browser');
+    const { innerWidth, innerHeight } = window;
+    try {
+      for (const { width: viewportWidth, view } of [
+        { width: 390, view: 'grid' },
+        { width: 800, view: 'table' },
+        { width: 1280, view: 'table' },
+        { width: 390, view: 'grid' },
+        // Ends wide: the presses below wait for the table, or they would land on the pressed grid toggle.
+        { width: 1280, view: 'table' },
+      ]) {
+        await page.viewport(viewportWidth, innerHeight);
+        await waitFor(() => expect(getRenderedViews(canvasElement))
+          .toEqual({ table: view === 'table', grid: view === 'grid', switches: 1 }));
+      }
+      // The switch reports a plain view, which the parent puts back under `sm`.
+      await userEvent.click(await canvas.findByRole('button', { name: 'Grid view' }));
+      await waitFor(() => expect(getRenderedViews(canvasElement)).toEqual({ table: false, grid: true, switches: 1 }));
+      await expect(canvas.getByRole('button', { name: 'Grid view' })).toHaveFocus();
+      await userEvent.click(canvas.getByRole('button', { name: 'Table view' }));
+      await waitFor(() => expect(getRenderedViews(canvasElement)).toEqual({ table: true, grid: false, switches: 1 }));
+    } finally {
+      await page.viewport(innerWidth, innerHeight);
+    }
   },
 };
 
@@ -687,5 +737,100 @@ export const GridRowsReplacePlaceholders: Story = {
     await userEvent.click(toggle);
     await expect(canvas.queryByRole('status', { name: 'Loading' })).toBeNull();
     await expect(items.map((item) => item.isConnected)).toEqual([true, true]);
+  },
+};
+
+const ALTERNATING_VIEW = { base: 'grid', sm: 'table', lg: 'grid' } as const;
+
+/** The markup a server sends for the element. It renders outside the story, so it brings its own icon pack. */
+function renderServerMarkup(element: React.ReactElement): string {
+  return renderToString(<Icon.Provider pack={lucideIconPack}>{element}</Icon.Provider>);
+}
+
+/** Switches whose caller sets an inline `display` and puts an `id` on the element, in each form of `render`. */
+const CUSTOM_SWITCHES: readonly DataTable.ViewSwitch.Props[] = [
+  { style: { display: 'grid' }, render: <Stack id="payment-view" orientation="horizontal" /> },
+  { style: { display: 'grid' }, render: (props) => <div {...props} id="payment-view" /> },
+];
+
+/** The ids and the computed `display` of the visible switches of server-rendered views. */
+function getPaintedSwitches(root: Element) {
+  return {
+    ids: Array.from(root.querySelectorAll('[id="payment-view"]')).length,
+    displays: Array.from(root.querySelectorAll('[data-data-table="view-switch"]'))
+      .filter((element) => element.checkVisibility())
+      .map((element) => getComputedStyle(element).display),
+  };
+}
+
+function renderViewsWithSwitch(switchProps: DataTable.ViewSwitch.Props = {}): HTMLElement {
+  const root = document.createElement('div');
+  root.innerHTML = renderServerMarkup(<PaymentViews view={ALTERNATING_VIEW} switchProps={switchProps} />);
+  return root;
+}
+
+/** What CSS leaves visible of server-rendered views, and what the visible switches report as pressed. */
+function getPaintedViews(root: Element) {
+  const isShown = (selector: string) =>
+    Array.from(root.querySelectorAll(selector)).some((element) => element.checkVisibility());
+  const switches = Array.from(root.querySelectorAll('[data-data-table="view-switch"]'))
+    .filter((element) => element.checkVisibility());
+  return {
+    table: isShown('[data-data-table="content"]'),
+    grid: isShown('[data-data-table="grid"]'),
+    empty: isShown('[data-testid="server-empty"]'),
+    columnMenu: isShown('[data-data-table="view-options"]'),
+    pressed: switches.map((element) => Array.from(
+      element.querySelectorAll('button[aria-pressed="true"][data-pressed]'),
+      (toggle) => toggle.getAttribute('aria-label')
+    )),
+  };
+}
+
+export const ResponsiveViewBeforeHydration: Story = {
+  tags: ['!autodocs'],
+  parameters: { docs: { description: { story: 'Unhydrated server markup shows the view of the viewport and one switch pressing it, with or without rows and with a caller-styled switch or custom `render`, in a viewport-resizing check that runs only under Vitest.' } } },
+  render: () => <PaymentViews view={ALTERNATING_VIEW} />,
+  play: async ({ canvasElement }) => {
+    // `vitest/browser` throws outside Vitest.
+    if (import.meta.env.MODE !== 'test') return;
+    const { page } = await import('vitest/browser');
+    const document = canvasElement.ownerDocument;
+    const withRows = renderViewsWithSwitch();
+    const withoutRows = document.createElement('div');
+    withoutRows.innerHTML = renderServerMarkup(
+      <PaymentViews view={ALTERNATING_VIEW} data={NO_PAYMENTS} empty={<Text data-testid="server-empty">No payments</Text>} />
+    );
+
+    const customized = CUSTOM_SWITCHES.map((switchProps) => renderViewsWithSwitch(switchProps));
+
+    const ids = Array.from(withRows.querySelectorAll('[id]'), (element) => element.id);
+    await expect(ids.filter((id, index) => ids.indexOf(id) !== index)).toEqual([]);
+
+    const { innerWidth, innerHeight } = window;
+    canvasElement.append(withRows, withoutRows, ...customized);
+    try {
+      for (const { width: viewportWidth, view, label } of [
+        { width: 390, view: 'grid', label: 'Grid view' },
+        { width: 800, view: 'table', label: 'Table view' },
+        { width: 1280, view: 'grid', label: 'Grid view' },
+      ]) {
+        const isTable = view === 'table';
+        await page.viewport(viewportWidth, innerHeight);
+        await waitFor(() => expect(getPaintedViews(withRows)).toEqual({
+          table: isTable, grid: !isTable, empty: false, columnMenu: isTable, pressed: [[label]],
+        }));
+        await expect(getPaintedViews(withoutRows)).toEqual({
+          table: isTable, grid: false, empty: !isTable, columnMenu: isTable, pressed: [[label]],
+        });
+        await expect(customized.map(getPaintedSwitches)).toEqual([
+          { ids: 1, displays: ['grid'] },
+          { ids: 1, displays: ['grid'] },
+        ]);
+      }
+    } finally {
+      for (const root of [withRows, withoutRows, ...customized]) root.remove();
+      await page.viewport(innerWidth, innerHeight);
+    }
   },
 };

@@ -4,6 +4,7 @@ import type { RowData } from '@tanstack/react-table';
 import * as React from 'react';
 
 import { useControllableState } from '../../lib/controllable-state';
+import { type Responsive, splitResponsive, useResponsive } from '../../lib/responsive';
 import { Stack } from '../stack';
 import { DataTableContext, type DataTableInstance, type View } from './DataTableContext';
 
@@ -17,11 +18,13 @@ function Root<TData extends RowData>({
   gap = 'md',
   ...props
 }: Root.Props<TData>): React.JSX.Element {
-  const [view, setView] = useControllableState(viewProp, defaultView, onViewChange);
+  const [view, setView] = useControllableState<Responsive<View>, View>(viewProp, defaultView, onViewChange);
+  const resolvedView = useResponsive(view);
+  const viewRuns = React.useMemo(() => splitResponsive(resolvedView ?? view), [resolvedView, view]);
   const value = React.useMemo(
     // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- rows go back to their table
-    () => ({ table: table as unknown as DataTableInstance<RowData>, loading, view, setView }),
-    [table, loading, view, setView]
+    () => ({ table: table as unknown as DataTableInstance<RowData>, loading, viewRuns, setView }),
+    [table, loading, viewRuns, setView]
   );
   return (
     <DataTableContext.Provider value={value}>
@@ -40,8 +43,11 @@ namespace Root {
      * them, dimmed and inert under a spinner.
      */
     loading?: boolean
-    /** The view, when the parent controls it. */
-    view?: View
+    /**
+     * The view, when the parent controls it: one for every viewport, or one per breakpoint. A view per breakpoint is
+     * chosen by CSS until hydration ends, so the server markup holds both views.
+     */
+    view?: Responsive<View>
     /** The view to start in. `table` shows `Content`, `grid` shows `Grid`. */
     defaultView?: View
     onViewChange?: (view: View) => void

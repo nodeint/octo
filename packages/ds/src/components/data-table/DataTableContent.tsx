@@ -3,6 +3,7 @@
 import type { RowData } from '@tanstack/react-table';
 import type * as React from 'react';
 
+import { getHiddenRanges } from '../../lib/responsive';
 import type { Box } from '../box';
 import { Table } from '../table';
 import { type DataTableInstance, useDataTableContext } from './DataTableContext';
@@ -72,15 +73,19 @@ function Content({
   style,
   ...props
 }: Content.Props): React.JSX.Element | null {
-  const { table, loading, view } = useDataTableContext('DataTable.Content');
-  if (view !== 'table') return null;
+  const { table, loading, viewRuns } = useDataTableContext('DataTable.Content');
+  if (!viewRuns.some((run) => run.value === 'table')) return null;
 
   const { rows } = table.getRowModel();
   const state = getRowsState(loading, rows.length);
   const headerRows = getHeaderRows(table);
   const footerRows = getFilledFooterRows(headerRows);
   return (
-    <RowsFrame data-data-table="content" state={state}>
+    <RowsFrame
+      data-data-table="content"
+      data-data-table-hide={getHiddenRanges(viewRuns, (run) => run.value === 'table')}
+      state={state}
+    >
       <Table.Container
         data-data-table="container"
         maxHeight={maxHeight}

@@ -3,6 +3,7 @@
 import type { Column, ReactTable, RowData } from '@tanstack/react-table';
 import * as React from 'react';
 
+import type { ResponsiveRun } from '../../lib/responsive';
 import type { DataTableFeatures } from './features';
 
 type DataTableInstance<TData extends RowData> = ReactTable<DataTableFeatures, TData>;
@@ -13,7 +14,8 @@ type View = 'table' | 'grid';
 type ContextValue = {
   table: DataTableInstance<RowData>
   loading: boolean
-  view: View
+  /** The view per range of viewports: one run once the viewport is known, and one per change of view before. */
+  viewRuns: readonly ResponsiveRun<View>[]
   setView: (view: View) => void
 };
 
