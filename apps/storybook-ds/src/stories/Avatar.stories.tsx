@@ -3,9 +3,16 @@ import { Avatar } from '@workspace/ds/avatar';
 import { Stack } from '@workspace/ds/stack';
 
 import { PlusIcon } from '../support/icons';
-import { Captioned } from '../support/matrix';
+import { Captioned, Matrix } from '../support/matrix';
+import { SEMANTIC_TONES, SWATCH_TONES } from '../support/tones';
 
 const SIZES = ['sm', 'md', 'lg'] as const satisfies readonly Avatar.Size[];
+
+const TONES = [...SEMANTIC_TONES, ...SWATCH_TONES];
+
+const EMPHASES = [
+  'solid', 'solid-subtle', 'ghost', 'ghost-subtle', 'surface', 'surface-elevate', 'surface-secondary', 'contrast',
+] as const satisfies readonly NonNullable<Avatar.Fallback.Props['emphasis']>[];
 
 function portrait(letter: string, color: string): string {
   const svg =
@@ -84,6 +91,32 @@ export const Sizes: Story = {
         </Captioned>
       ))}
     </Stack>
+  ),
+};
+
+export const Tones: Story = {
+  parameters: { docs: { description: { story: '`tone` colors the fallback, painted `solid-subtle` unless `emphasis` says otherwise.' } } },
+  render: () => (
+    <Matrix rows={TONES} columns={['fallback']} parts={4}>
+      {(tone) => (
+        <Avatar.Root>
+          <Avatar.Fallback tone={tone}>CN</Avatar.Fallback>
+        </Avatar.Root>
+      )}
+    </Matrix>
+  ),
+};
+
+export const Emphases: Story = {
+  parameters: { docs: { description: { story: '`emphasis` sets how the fallback paints in its `tone`.' } } },
+  render: () => (
+    <Matrix rows={EMPHASES} columns={['blue']}>
+      {(emphasis, tone) => (
+        <Avatar.Root>
+          <Avatar.Fallback tone={tone} emphasis={emphasis}>CN</Avatar.Fallback>
+        </Avatar.Root>
+      )}
+    </Matrix>
   ),
 };
 

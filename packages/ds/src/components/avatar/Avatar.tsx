@@ -3,6 +3,7 @@ import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 import { createContext, use } from 'react';
 
+import type { SurfaceEmphasis, SurfaceTone } from '../../lib/paint';
 import { Box } from '../box';
 
 type Size = 'md' | 'sm' | 'lg';
@@ -51,11 +52,14 @@ namespace Image {
 function Fallback({
   className,
   render,
+  tone,
+  emphasis = 'solid-subtle',
   ...props
 }: Fallback.Props): React.JSX.Element {
+  const paint = tone === undefined ? <Box variant="secondary" /> : <Box tone={tone} emphasis={emphasis} />;
   return (
     <AvatarPrimitive.Fallback
-      render={render ?? <Box variant="secondary" />}
+      render={render ?? paint}
       data-avatar="fallback"
       className={className}
       {...props}
@@ -65,7 +69,12 @@ function Fallback({
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Avatar.Fallback.Props`
 namespace Fallback {
-  export type Props = AvatarPrimitive.Fallback.Props;
+  export type Props = AvatarPrimitive.Fallback.Props & {
+    /** The color of the fallback; the neutral secondary paint without it. Ignored with `render`. */
+    tone?: SurfaceTone;
+    /** How the fallback paints in its `tone`; `solid-subtle` by default. Ignored without `tone`. */
+    emphasis?: SurfaceEmphasis;
+  };
 }
 
 function Badge({

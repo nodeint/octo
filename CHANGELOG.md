@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `Avatar.Fallback` takes `tone` and `emphasis` to paint its background; without `tone` it stays neutral.
 - `DataTable.Pagination` scrolls back to the start of `DataTable.Root` when the page or the page size changes and that
   start is above the viewport.
 - `DataTable` shows its rows as a grid of items: add `DataTable.Grid`, and `DataTable.ViewSwitch` to change between it
