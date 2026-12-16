@@ -51,7 +51,7 @@ function Root({
         p={PANEL_PADDING[size]}
         radius={size}
         data-panel="root"
-
+        shadow="raised"
         bordered={true}
         {...paint}
         {...props}
