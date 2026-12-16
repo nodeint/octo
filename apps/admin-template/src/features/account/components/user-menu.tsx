@@ -1,7 +1,8 @@
+import { Text } from '@workspace/ds';
 import { DropdownMenu } from '@workspace/ds/dropdown-menu';
 import { Icon } from '@workspace/ds/icon';
-import { List } from '@workspace/ds/list';
 import { Sidebar } from '@workspace/ds/sidebar';
+import { Stack } from '@workspace/ds/stack';
 import { useNavigate } from 'react-router';
 
 import type { User } from '../../users/model/user';
@@ -22,41 +23,39 @@ export function UserMenu({ user }: { user: User }): React.JSX.Element {
   }
 
   return (
-    <Sidebar.Menu aria-label="Account">
-      <Sidebar.MenuItem>
-        <DropdownMenu.Root>
+    <DropdownMenu.Root>
+      <DropdownMenu.Trigger
+        render={
           <Sidebar.Button size="lg">
-            <UserAvatar user={user} size="sm" />
-            <DropdownMenu.Trigger
-              render={<Sidebar.ButtonTrigger iconLabel={user.name} render={<button type="button" />} />}
-            >
+            <Sidebar.ButtonAddon>
+              <UserAvatar user={user} />
+            </Sidebar.ButtonAddon>
+            <Stack gap="0">
               <Sidebar.ButtonLabel>{user.name}</Sidebar.ButtonLabel>
-            </DropdownMenu.Trigger>
+              <Text variant="body-sm" emphasis='muted'>{user.email}</Text>
+            </Stack>
           </Sidebar.Button>
-          <DropdownMenu.Portal>
-            <DropdownMenu.Positioner side="top">
-              <DropdownMenu.Popup>
-                <DropdownMenu.Content>
-                  <DropdownMenu.Group>
-                    <DropdownMenu.GroupLabel>
-                      <List.GroupLabel>{user.email}</List.GroupLabel>
-                    </DropdownMenu.GroupLabel>
-                    <DropdownMenu.Item onClick={openSettings}>
-                      <List.ItemAddon align="start"><Icon name="settings" /></List.ItemAddon>
-                      Manage account
-                    </DropdownMenu.Item>
-                  </DropdownMenu.Group>
-                  <DropdownMenu.Separator />
-                  <DropdownMenu.Item onClick={() => void navigate('/login')}>
-                    <List.ItemAddon align="start"><Icon name="log-out" /></List.ItemAddon>
-                    Sign out
-                  </DropdownMenu.Item>
-                </DropdownMenu.Content>
-              </DropdownMenu.Popup>
-            </DropdownMenu.Positioner>
-          </DropdownMenu.Portal>
-        </DropdownMenu.Root>
-      </Sidebar.MenuItem>
-    </Sidebar.Menu>
+        }
+      />
+      <DropdownMenu.Portal>
+        <DropdownMenu.Positioner side={isMobile ? 'top' : 'left'} >
+          <DropdownMenu.Popup >
+            <DropdownMenu.Content width="anchor">
+              <DropdownMenu.Group>
+                <DropdownMenu.Item onClick={openSettings}>
+                  <Icon name="settings" />
+                  Manage account
+                </DropdownMenu.Item>
+              </DropdownMenu.Group>
+              <DropdownMenu.Separator />
+              <DropdownMenu.Item onClick={() => void navigate('/login')}>
+                <Icon name="log-out" />
+                Sign out
+              </DropdownMenu.Item>
+            </DropdownMenu.Content>
+          </DropdownMenu.Popup>
+        </DropdownMenu.Positioner>
+      </DropdownMenu.Portal>
+    </DropdownMenu.Root >
   );
 }

@@ -242,7 +242,7 @@ function Button(props: Button.Props): React.JSX.Element {
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Tree.Button.Props`
 namespace Button {
-  export type Props = Omit<List.Item.Props, 'active' | 'variant' | 'tone' | 'emphasis' | 'render'>;
+  export type Props = Omit<List.Item.Props, 'active' | 'variant' | 'tone' | 'emphasis' >;
 }
 
 /**
