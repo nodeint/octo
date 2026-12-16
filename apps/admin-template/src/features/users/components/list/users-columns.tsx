@@ -49,7 +49,7 @@ function userColumn({ search, onCommand }: ColumnContext) {
     header: ({ column }) => <DataTable.ColumnHeader column={column} title="User" />,
     cell: ({ row }) => (
       <Flex gap="md" align="center">
-        <UserAvatar name={row.original.name} />
+        <UserAvatar user={row.original} />
         <Flex direction="column">
           <TextButton onClick={() => onCommand('view', row.original)}>
             <Highlighted text={row.original.name} query={search} />

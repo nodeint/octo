@@ -1,3 +1,5 @@
+import type { SwatchTone } from '@workspace/ds';
+
 /** The signed-in admin of the demo; the rules stop this user from removing themselves. */
 export const CURRENT_USER_ID = 'user-001';
 
@@ -25,6 +27,8 @@ export type User = Readonly<{
   email: string
   role: UserRole
   status: UserStatus
+  /** The hue of the user's avatar. */
+  color: SwatchTone
   /** ISO timestamp of the last activity; `null` until the user first signs in. */
   lastActiveAt: string | null
   createdAt: string

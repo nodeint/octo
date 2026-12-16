@@ -96,7 +96,7 @@ function DrawerContent({ user, onCommand }: { user: User, onCommand: UserDrawerP
   return (
     <>
       <Drawer.Header>
-        <UserAvatar name={user.name} size="lg" />
+        <UserAvatar user={user} size="lg" />
         <Drawer.HeaderContent>
           <Drawer.Title>{user.name}</Drawer.Title>
           <Drawer.Description>{user.email}</Drawer.Description>

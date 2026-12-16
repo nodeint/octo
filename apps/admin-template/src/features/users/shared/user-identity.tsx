@@ -1,6 +1,8 @@
 import { Avatar } from '@workspace/ds/avatar';
 import { TextHighlight } from '@workspace/ds/text-highlight';
 
+import type { User } from '../model/user';
+
 const INITIALS_LENGTH = 2;
 
 function toInitials(name: string): string {
@@ -25,10 +27,10 @@ export function Highlighted({ text, query }: { text: string, query: string }): R
   );
 }
 
-export function UserAvatar({ name, size }: { name: string, size?: Avatar.Root.Props['size'] }): React.JSX.Element {
+export function UserAvatar({ user, size }: { user: User, size?: Avatar.Root.Props['size'] }): React.JSX.Element {
   return (
     <Avatar.Root size={size}>
-      <Avatar.Fallback>{toInitials(name)}</Avatar.Fallback>
+      <Avatar.Fallback tone={user.color}>{toInitials(user.name)}</Avatar.Fallback>
     </Avatar.Root>
   );
 }

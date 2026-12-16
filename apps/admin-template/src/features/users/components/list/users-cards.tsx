@@ -29,7 +29,7 @@ export function UserCard({ row, search, now, onCommand }: UserCardProps): React.
       <Card.Root>
         <Card.Header>
           <Box alignSelf='start'>
-            <UserAvatar name={user.name} size="lg" />
+            <UserAvatar user={user} size="lg" />
           </Box>
           <Card.HeaderContent gap="md">
             <Stack gap="0">

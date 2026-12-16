@@ -1,5 +1,10 @@
 import type { User, UserRole, UserStatus } from '../model/user';
 
+/** Leaves out the reds and yellows, which read as a status, and the grays, which read as no color. */
+const COLOR_CYCLE: readonly User['color'][] = [
+  'blue', 'plum', 'jade', 'violet', 'cyan', 'pink', 'indigo', 'grass', 'purple', 'iris',
+];
+
 const FIRST_NAMES = [
   'An', 'Binh', 'Chi', 'Dung', 'Giang', 'Hanh', 'Khoa', 'Lan', 'Minh', 'Nam',
   'Oanh', 'Phuc', 'Quynh', 'Son', 'Thao', 'Uyen', 'Vy', 'Yen', 'Hieu', 'Linh',
@@ -26,6 +31,11 @@ export function toUserId(number: number): string {
   return `user-${String(number).padStart(ID_DIGITS, '0')}`;
 }
 
+/** The avatar hue of the user with this 1-based number. */
+export function toUserColor(number: number): User['color'] {
+  return COLOR_CYCLE[(number - 1) % COLOR_CYCLE.length];
+}
+
 /** How long ago the user at `index` was last active; it varies with `index`, so the list does not look uniform. */
 function toActivityHoursAgo(index: number): number {
   const spread = ((index * ACTIVITY_STRIDE) % ACTIVITY_SPREAD + 1) * ACTIVITY_SPACING_HOURS;
@@ -47,6 +57,7 @@ export function createSeedUsers(now: number): User[] {
       email: `${first}.${last}${index + 1}@acme.test`.toLowerCase(),
       role: isCurrentUser ? 'admin' : ROLE_CYCLE[index % ROLE_CYCLE.length],
       status,
+      color: toUserColor(index + 1),
       lastActiveAt: status === 'invited' ? null : new Date(now - activeHoursAgo * MS_PER_HOUR).toISOString(),
       createdAt: new Date(now - createdHoursAgo * MS_PER_HOUR).toISOString(),
     };

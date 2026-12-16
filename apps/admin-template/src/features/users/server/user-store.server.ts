@@ -2,7 +2,7 @@ import { CURRENT_USER_ID, type User, type UserDraft } from '../model/user';
 import type { StatusEntry } from '../model/user-action';
 import { countUsers, queryUsers, type UserCounts, type UserPage, type UserQuery } from '../model/user-query';
 import { type DraftErrors, explainBlockedRemoval, validateUserDraft } from '../model/user-rules';
-import { createSeedUsers, SEED_USER_COUNT, toUserId } from './user-seed';
+import { createSeedUsers, SEED_USER_COUNT, toUserColor, toUserId } from './user-seed';
 
 /** Delay range standing in for a round trip to an ordinary server; it varies per call, as real responses do. */
 const MIN_LATENCY_MS = 600;
@@ -64,6 +64,7 @@ export async function createUser(draft: UserDraft): Promise<User> {
     id: toUserId(store.nextNumber),
     ...draft,
     status: 'invited',
+    color: toUserColor(store.nextNumber),
     lastActiveAt: null,
     createdAt: new Date().toISOString(),
   };
