@@ -1,32 +1,36 @@
 import type { RowSelectionState } from '@tanstack/react-table';
+import { Box } from '@workspace/ds/box';
 import { Dock } from '@workspace/ds/dock';
+import { Float } from '@workspace/ds/float';
 import { Pagination } from '@workspace/ds/pagination';
+import { Spinner } from '@workspace/ds/spinner';
 import { Stack } from '@workspace/ds/stack';
 
+import type { UsersData, UsersDataState } from '../../hooks/use-users-data';
 import type { UsersList } from '../../hooks/use-users-list';
 import type { User } from '../../model/user';
 import { formatUserCount } from '../../model/user-count';
-import { PAGE_SIZE_OPTIONS, type UserCounts, type UserPage } from '../../model/user-query';
+import { PAGE_SIZE_OPTIONS } from '../../model/user-query';
 import type { UserCommand } from '../../shared/user-actions';
 import { UsersCards } from './users-cards';
-import { NoMatchingUsers, NoUsers } from './users-empty';
+import { LoadFailed, NoMatchingUsers, NoUsers } from './users-empty';
 import { UsersSelectionBar } from './users-selection-bar';
 import { UsersSkeleton } from './users-skeleton';
 import { UsersTable } from './users-table';
 
 type UsersContentProps = Readonly<{
   list: UsersList
-  page: UserPage
-  counts: UserCounts
-  now: number
-  isLoading: boolean
+  result: UsersDataState
+  onRetry: () => void
   onCommand: (command: UserCommand, user: User) => void
   onAdd: () => void
   onDisableSelected: (ids: readonly string[]) => void
   onDeleteSelected: (ids: readonly string[], subject: string) => void
 }>;
 
-function CardsView({ list, page, now, onCommand }: UsersContentProps): React.JSX.Element {
+type LoadedProps = UsersContentProps & Readonly<{ data: UsersData }>;
+
+function CardsView({ list, data: { page, now }, onCommand }: LoadedProps): React.JSX.Element {
   const { query, selection, toggleSelected, updateQuery } = list;
   return (
     <Stack gap="md">
@@ -58,7 +62,7 @@ function CardsView({ list, page, now, onCommand }: UsersContentProps): React.JSX
 }
 
 /** The bar over the list, the same for the table and the cards. */
-function SelectionBar({ list, page, onDisableSelected, onDeleteSelected }: UsersContentProps): React.JSX.Element {
+function SelectionBar({ list, data: { page }, onDisableSelected, onDeleteSelected }: LoadedProps): React.JSX.Element {
   const { selection, setSelection, clearSelection } = list;
   const selectedIds = Object.keys(selection);
   const pageRows: RowSelectionState = Object.fromEntries(page.rows.map((user) => [user.id, true as const]));
@@ -74,15 +78,11 @@ function SelectionBar({ list, page, onDisableSelected, onDeleteSelected }: Users
   );
 }
 
-/** The list in whichever state it is in: loading, empty, nothing matching, a table, or cards. */
-export function UsersContent(props: UsersContentProps): React.JSX.Element {
-  if (props.isLoading) {
-    return <UsersSkeleton />;
-  }
-  if (props.counts.all === 0) {
+function LoadedUsers(props: LoadedProps): React.JSX.Element {
+  if (props.data.counts.all === 0) {
     return <NoUsers onAdd={props.onAdd} />;
   }
-  if (props.page.total === 0) {
+  if (props.data.page.total === 0) {
     return <NoMatchingUsers onClear={props.list.clearFilters} />;
   }
   return (
@@ -92,5 +92,34 @@ export function UsersContent(props: UsersContentProps): React.JSX.Element {
       </Dock.Anchor>
       <SelectionBar {...props} />
     </>
+  );
+}
+
+/**
+ * The list in whichever state it is in: loading for the first time, failed, or loaded. While the next result loads,
+ * the loaded list stays, dimmed under a spinner.
+ */
+export function UsersContent(props: UsersContentProps): React.JSX.Element {
+  const { result } = props;
+  if (result.status === 'loading') {
+    return <UsersSkeleton />;
+  }
+  if (result.status === 'failed') {
+    return <LoadFailed onRetry={props.onRetry} />;
+  }
+  const isRefreshing = result.status === 'refreshing';
+  return (
+    <Box position="relative" aria-busy={isRefreshing}>
+      <Box style={{ opacity: isRefreshing ? 'var(--opacity-dim)' : undefined }}>
+        <LoadedUsers {...props} data={result.data} />
+      </Box>
+      {isRefreshing
+        ? (
+            <Float placement="top-center" inside offsetY="lg">
+              <Spinner size="lg" aria-label="Loading users" />
+            </Float>
+          )
+        : null}
+    </Box>
   );
 }

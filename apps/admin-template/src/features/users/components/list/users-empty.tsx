@@ -33,13 +33,13 @@ export function NoMatchingUsers({ onClear }: { onClear: () => void }): React.JSX
   );
 }
 
-export function LoadFailed({ message, onRetry }: { message: string, onRetry: () => void }): React.JSX.Element {
+export function LoadFailed({ onRetry }: { onRetry: () => void }): React.JSX.Element {
   return (
     <Banner.Root variant="destructive">
       <Banner.Icon><Icon name="triangle-alert" /></Banner.Icon>
       <Banner.Content>
         <Banner.Title>Could not load users</Banner.Title>
-        <Banner.Description>{message}</Banner.Description>
+        <Banner.Description>The user service did not respond. Try again in a moment.</Banner.Description>
       </Banner.Content>
       <Banner.Action>
         <Button variant="outline" onClick={onRetry}><Icon name="refresh-cw" /> Retry</Button>

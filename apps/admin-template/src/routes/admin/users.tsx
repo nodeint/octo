@@ -1,6 +1,6 @@
 import { DataTable } from '@workspace/ds/data-table';
 import { Stack } from '@workspace/ds/stack';
-import { useNavigation, useRevalidator } from 'react-router';
+import { useRevalidator } from 'react-router';
 
 import type { BreadcrumbHandle } from '../../components/route-breadcrumb';
 import { UsersDialogs } from '../../features/users/components/dialogs/users-dialogs';
@@ -13,9 +13,10 @@ import { useUsersTable } from '../../features/users/components/list/users-table'
 import { useUserCommands } from '../../features/users/hooks/use-user-commands';
 import { useUserDialogs } from '../../features/users/hooks/use-user-dialogs';
 import { useUserMutations } from '../../features/users/hooks/use-user-mutations';
+import { type UsersData, useUsersData } from '../../features/users/hooks/use-users-data';
 import { useUsersList } from '../../features/users/hooks/use-users-list';
 import type { UserActionResult } from '../../features/users/model/user-action';
-import { parseUserQuery, type UserCounts, type UserPage } from '../../features/users/model/user-query';
+import { parseUserQuery, type UserPage } from '../../features/users/model/user-query';
 import { handleUserAction } from '../../features/users/server/user-action.server';
 import { listUsers } from '../../features/users/server/user-store.server';
 import type { Route } from './+types/users';
@@ -26,11 +27,10 @@ export function meta(): Route.MetaDescriptors {
   return [{ title: 'Users' }];
 }
 
-type UsersLoaderData = { page: UserPage, counts: UserCounts, now: number };
+const EMPTY_PAGE: UserPage = { rows: [], total: 0, page: 1, pageCount: 1 };
 
 /** `?demo=error` makes the list fail, so the error state can be seen. */
-export async function loader({ request }: Route.LoaderArgs): Promise<UsersLoaderData> {
-  const { searchParams } = new URL(request.url);
+async function loadUsers(searchParams: URLSearchParams): Promise<UsersData> {
   if (searchParams.get('demo') === 'error') {
     throw new Error('The user service did not respond.');
   }
@@ -38,12 +38,18 @@ export async function loader({ request }: Route.LoaderArgs): Promise<UsersLoader
   return { page, counts, now: Date.now() };
 }
 
+/** Returns the promise unawaited: the route renders at once and the users stream in behind it. */
+export function loader({ request }: Route.LoaderArgs): { users: Promise<UsersData> } {
+  return { users: loadUsers(new URL(request.url).searchParams) };
+}
+
 export async function action({ request }: Route.ActionArgs): Promise<UserActionResult> {
   return handleUserAction(await request.formData());
 }
 
 export default function UsersPage({ loaderData }: Route.ComponentProps): React.ReactElement {
-  const { page, counts, now } = loaderData;
+  const result = useUsersData(loaderData.users);
+  const { revalidate } = useRevalidator();
   const list = useUsersList();
   const dialogs = useUserDialogs();
   const { closeAfterChange } = dialogs;
@@ -56,13 +62,17 @@ export default function UsersPage({ loaderData }: Route.ComponentProps): React.R
   });
   const { handleCommand, startForm, submitForm } = useUserCommands(dialogs, mutations);
   const { query, updateQuery } = list;
-  const table = useUsersTable({ list, page, now, onCommand: handleCommand });
-  const isLoading = useNavigation().state === 'loading';
+  const table = useUsersTable({
+    list,
+    page: result.data?.page ?? EMPTY_PAGE,
+    now: result.data?.now ?? 0,
+    onCommand: handleCommand,
+  });
 
   return (
     <Stack gap="xl">
       <UsersHeader onAdd={() => startForm(null)} />
-      <UsersStats counts={counts} isNarrow={list.isNarrow} />
+      {result.status === 'failed' ? null : <UsersStats counts={result.data?.counts ?? null} isNarrow={list.isNarrow} />}
       <DataTable.Root table={table}>
         <UsersToolbar
           query={query}
@@ -76,10 +86,8 @@ export default function UsersPage({ loaderData }: Route.ComponentProps): React.R
         />
         <UsersContent
           list={list}
-          page={page}
-          counts={counts}
-          now={now}
-          isLoading={isLoading}
+          result={result}
+          onRetry={() => void revalidate()}
           onCommand={handleCommand}
           onAdd={() => startForm(null)}
           onDisableSelected={(ids) => mutations.setStatuses(ids.map((id) => ({ id, status: 'disabled' })))}
@@ -96,7 +104,7 @@ export function ErrorBoundary(): React.ReactElement {
   return (
     <Stack gap="lg">
       <UsersHeader />
-      <LoadFailed message="The user service did not respond. Try again in a moment." onRetry={() => void revalidate()} />
+      <LoadFailed onRetry={() => void revalidate()} />
     </Stack>
   );
 }
