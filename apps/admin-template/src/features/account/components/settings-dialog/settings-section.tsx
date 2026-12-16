@@ -1,3 +1,4 @@
+import { Box } from '@workspace/ds/box';
 import { Item } from '@workspace/ds/item';
 import { Stack } from '@workspace/ds/stack';
 import { Text } from '@workspace/ds/text';
@@ -13,7 +14,10 @@ type SettingsSectionProps = Readonly<{
 export function SettingsSection({ title, children }: SettingsSectionProps): React.JSX.Element {
   return (
     <Stack gap="md">
-      <Text variant="label">{title}</Text>
+      {/* From `sm` up the dialog header already shows the title. */}
+      <Box hideFrom="sm">
+        <Text variant="label">{title}</Text>
+      </Box>
       <Item.Group>
         {Children.toArray(children).map((row, index) => (
           <Fragment key={index}>
