@@ -54,12 +54,17 @@ export function createSeedUsers(now: number): User[] {
     return {
       id: toUserId(index + 1),
       name: `${first} ${last}`,
+      firstName: first,
+      lastName: last,
+      avatarUrl: null,
       email: `${first}.${last}${index + 1}@acme.test`.toLowerCase(),
       role: isCurrentUser ? 'admin' : ROLE_CYCLE[index % ROLE_CYCLE.length],
       status,
       color: toUserColor(index + 1),
       lastActiveAt: status === 'invited' ? null : new Date(now - activeHoursAgo * MS_PER_HOUR).toISOString(),
       createdAt: new Date(now - createdHoursAgo * MS_PER_HOUR).toISOString(),
+      phones: isCurrentUser ? ['+15551234567'] : [],
+      connectedAccounts: isCurrentUser ? [{ provider: 'google', email: 'an.nguyen1@acme.test' }] : [],
     };
   });
 }

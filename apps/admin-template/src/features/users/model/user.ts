@@ -21,9 +21,27 @@ export const STATUS_LABELS: Readonly<Record<UserStatus, string>> = {
   disabled: 'Disabled',
 };
 
+export const CONNECTION_PROVIDERS = ['google', 'github', 'microsoft'] as const;
+
+export type ConnectionProvider = (typeof CONNECTION_PROVIDERS)[number];
+
+export const PROVIDER_LABELS: Readonly<Record<ConnectionProvider, string>> = {
+  google: 'Google',
+  github: 'GitHub',
+  microsoft: 'Microsoft',
+};
+
+export type ConnectedAccount = Readonly<{ provider: ConnectionProvider, email: string }>;
+
 export type User = Readonly<{
   id: string
+  /** The display name: `firstName` and `lastName` together. */
   name: string
+  firstName: string
+  /** Empty for a user with a single name. */
+  lastName: string
+  /** A data URL of the user's picture; `null` shows their initials. */
+  avatarUrl: string | null
   email: string
   role: UserRole
   status: UserStatus
@@ -32,6 +50,9 @@ export type User = Readonly<{
   /** ISO timestamp of the last activity; `null` until the user first signs in. */
   lastActiveAt: string | null
   createdAt: string
+  /** Phone numbers in E.164; the first one is the primary number. */
+  phones: readonly string[]
+  connectedAccounts: readonly ConnectedAccount[]
 }>;
 
 /** What the create and edit forms collect. */
@@ -49,4 +70,10 @@ export function isUserRole(value: unknown): value is UserRole {
 
 export function isUserStatus(value: unknown): value is UserStatus {
   return USER_STATUSES.some((status) => status === value);
+}
+
+/** Splits a name typed as one field: the first word is the first name, the rest is the last name. */
+export function splitName(name: string): Pick<User, 'firstName' | 'lastName'> {
+  const [firstName = '', ...rest] = name.trim().split(/\s+/u);
+  return { firstName, lastName: rest.join(' ') };
 }

@@ -30,6 +30,7 @@ export function Highlighted({ text, query }: { text: string, query: string }): R
 export function UserAvatar({ user, size }: { user: User, size?: Avatar.Root.Props['size'] }): React.JSX.Element {
   return (
     <Avatar.Root size={size}>
+      {user.avatarUrl === null ? null : <Avatar.Image src={user.avatarUrl} alt="" />}
       <Avatar.Fallback tone={user.color}>{toInitials(user.name)}</Avatar.Fallback>
     </Avatar.Root>
   );

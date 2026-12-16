@@ -1,4 +1,4 @@
-import { CURRENT_USER_ID, type User, type UserDraft } from '../model/user';
+import { CURRENT_USER_ID, splitName, type User, type UserDraft } from '../model/user';
 import type { StatusEntry } from '../model/user-action';
 import { countUsers, queryUsers, type UserCounts, type UserPage, type UserQuery } from '../model/user-query';
 import { type DraftErrors, explainBlockedRemoval, validateUserDraft } from '../model/user-rules';
@@ -52,6 +52,15 @@ export function findCurrentUser(): User {
   return requireUser(CURRENT_USER_ID);
 }
 
+/** Replaces the signed-in user with what `change` makes of them. An error thrown by `change` leaves the store as is. */
+export async function updateCurrentUser(change: (user: User) => User): Promise<User> {
+  await simulateLatency();
+  const store = getStore();
+  const updated = change(findCurrentUser());
+  store.users = store.users.map((user) => (user.id === updated.id ? updated : user));
+  return updated;
+}
+
 export async function listUsers(query: UserQuery): Promise<{ page: UserPage, counts: UserCounts }> {
   await simulateLatency();
   const { users } = getStore();
@@ -68,10 +77,14 @@ export async function createUser(draft: UserDraft): Promise<User> {
   const user: User = {
     id: toUserId(store.nextNumber),
     ...draft,
+    ...splitName(draft.name),
+    avatarUrl: null,
     status: 'invited',
     color: toUserColor(store.nextNumber),
     lastActiveAt: null,
     createdAt: new Date().toISOString(),
+    phones: [],
+    connectedAccounts: [],
   };
   store.nextNumber += 1;
   store.users.unshift(user);
@@ -94,7 +107,9 @@ export async function updateUser(id: string, draft: UserDraft): Promise<User> {
       throw new UserRuleError(message, { role: message });
     }
   }
-  const updated: User = { ...current, name: draft.name, role: draft.role };
+  // An untouched name keeps the split the user chose on their own profile.
+  const nameParts = draft.name === current.name ? {} : splitName(draft.name);
+  const updated: User = { ...current, ...nameParts, name: draft.name, role: draft.role };
   store.users = store.users.map((user) => (user.id === id ? updated : user));
   return updated;
 }
