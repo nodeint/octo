@@ -170,8 +170,14 @@ export const Demo: Story = {
 };
 
 export const Empty: Story = {
-  parameters: { docs: { description: { story: 'Without rows the body shows the `empty` message of `DataTable.Content`.' } } },
-  render: () => <Payments data={NO_PAYMENTS} />,
+  parameters: { docs: { description: { story: 'Without rows the header stays, the body shows the `empty` message of `DataTable.Content`, and the footer and pagination are hidden.' } } },
+  render: () => <Payments data={NO_PAYMENTS} columns={COLUMNS_WITH_TOTAL} />,
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('columnheader', { name: 'Email' })).toBeVisible();
+    await expect(canvas.getByText('No results.')).toBeVisible();
+    await expect(canvas.queryByRole('cell', { name: '$5826.00' })).toBeNull();
+    await expect(canvas.queryByRole('button', { name: 'Next page' })).toBeNull();
+  },
 };
 
 export const Loading: Story = {

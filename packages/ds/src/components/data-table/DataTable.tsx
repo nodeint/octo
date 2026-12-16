@@ -78,8 +78,8 @@ namespace Root {
     /** The instance from `useTable`, built with `dataTableFeatures`. */
     table: DataTableInstance<TData>
     /**
-     * The rows are on their way. Without rows `Content` shows placeholder rows and `Pagination` is hidden; with rows it
-     * keeps them, dimmed and inert under a spinner.
+     * The rows are on their way. Without rows `Content` shows placeholder rows in place of `empty`; with rows it keeps
+     * them, dimmed and inert under a spinner.
      */
     loading?: boolean
   };
@@ -321,9 +321,9 @@ const STICKY_HEADER = { position: 'sticky', top: '0', z: 'chrome', ...BAND_PAINT
 const STICKY_FOOTER = { position: 'sticky', bottom: '0', z: 'chrome' } as const;
 
 /**
- * The table of the current page: a header from the column definitions, the rows, or `empty` without rows, and a
- * footer when a column defines `footer`. Each column is as wide as its `size` (150 by default) and is resized from its
- * header unless its definition sets `enableResizing: false`; a filler takes the width left free. Columns in the
+ * The table of the current page: a header from the column definitions, then the rows with a footer when a column
+ * defines `footer`, or `empty` without rows. Each column is as wide as its `size` (150 by default) and is resized from
+ * its header unless its definition sets `enableResizing: false`; a filler takes the width left free. Columns in the
  * table's `columnPinning` state stay in view while the others scroll.
  */
 function Content({
@@ -338,7 +338,6 @@ function Content({
   const table = useDataTable('DataTable.Content');
   const isLoading = React.useContext(LoadingContext);
   const { rows } = table.getRowModel();
-  const isFirstLoad = isLoading && rows.length === 0;
   const isRefreshing = isLoading && rows.length > 0;
   const headerRows = getHeaderRows(table);
   const footerRows = getFilledFooterRows(headerRows);
@@ -364,7 +363,7 @@ function Content({
             ))}
           </Table.Header>
           <Body table={table} isLoading={isLoading} empty={empty} />
-          {footerRows.length > 0 && !isFirstLoad && (
+          {footerRows.length > 0 && rows.length > 0 && (
             <Table.Footer {...(stickyFooter ? STICKY_FOOTER : {})}>
               {footerRows.map(({ id, headers }) => (
                 <FooterRow key={id} table={table} headers={headers} />
@@ -568,13 +567,13 @@ namespace ViewOptions {
 }
 
 /**
- * A `Pagination.Root` bound to the table. Without children it shows the range, the page size and the controls.
- * With server-side data, set `rowCount` on the table.
+ * A `Pagination.Root` bound to the table, hidden while there are no rows. Without children it shows the range, the
+ * page size and the controls. With server-side data, set `rowCount` on the table.
  */
 function Pagination({ pageSizeOptions, children, style, ...props }: Pagination.Props): React.JSX.Element {
   const table = useDataTable('DataTable.Pagination');
-  // Before the first rows there is no count to show; the bar keeps its space, so nothing moves when they arrive.
-  const isFirstLoad = React.useContext(LoadingContext) && table.getRowModel().rows.length === 0;
+  // Without rows there is nothing to page through; the bar keeps its space, so nothing moves when they arrive.
+  const isHidden = table.getRowModel().rows.length === 0;
   const { pageIndex, pageSize } = table.state.pagination;
   return (
     <PaginationBase.Root
@@ -582,7 +581,7 @@ function Pagination({ pageSizeOptions, children, style, ...props }: Pagination.P
       setPage={(page) => table.setPageIndex(page - 1)}
       perPage={pageSize}
       totalCount={table.getRowCount()}
-      style={isFirstLoad ? { ...style, visibility: 'hidden' } : style}
+      style={isHidden ? { ...style, visibility: 'hidden' } : style}
       {...props}
     >
       {children ?? (

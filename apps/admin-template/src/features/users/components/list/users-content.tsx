@@ -78,41 +78,32 @@ function SelectionBar({ list, data: { page }, onDisableSelected, onDeleteSelecte
   );
 }
 
-function LoadedUsers(props: LoadedProps): React.JSX.Element {
-  if (props.data.counts.all === 0) {
-    return <NoUsers onAdd={props.onAdd} />;
-  }
-  if (props.data.page.total === 0) {
-    return <NoMatchingUsers onClear={props.list.clearFilters} />;
-  }
+function UsersEmpty({ data, framed, ...props }: LoadedProps & { framed: boolean }): React.JSX.Element {
+  return data.counts.all === 0
+    ? <NoUsers framed={framed} onAdd={props.onAdd} />
+    : <NoMatchingUsers onClear={props.list.clearFilters} />;
+}
+
+/** The table stays mounted in every state: it picks between placeholder rows, `empty` and the rows itself. */
+function TableView(props: UsersContentProps): React.JSX.Element {
+  const { data } = props.result;
   return (
-    <>
+    <Box>
       <Dock.Anchor>
-        {props.list.view === 'table' ? <UsersTable /> : <CardsView {...props} />}
+        <UsersTable empty={data === null ? null : <UsersEmpty {...props} data={data} framed={false} />} />
       </Dock.Anchor>
-      <SelectionBar {...props} />
-    </>
+      {data !== null && data.page.total > 0 ? <SelectionBar {...props} data={data} /> : null}
+    </Box>
   );
 }
 
-/**
- * The list in whichever state it is in: loading for the first time, failed, or loaded. While the next result loads,
- * the loaded list stays, dimmed under a spinner.
- */
-export function UsersContent(props: UsersContentProps): React.JSX.Element {
-  const { result } = props;
-  if (result.status === 'loading') {
-    return <UsersSkeleton />;
-  }
-  if (result.status === 'failed') {
-    return <LoadFailed onRetry={props.onRetry} />;
-  }
-  const isRefreshing = result.status === 'refreshing';
+/** Dims the cards under a spinner while the next ones load, as a loading `DataTable` does with its rows. */
+function Refreshable(
+  { isRefreshing, children }: { isRefreshing: boolean, children: React.ReactNode },
+): React.JSX.Element {
   return (
     <Box position="relative" aria-busy={isRefreshing}>
-      <Box style={{ opacity: isRefreshing ? 'var(--opacity-dim)' : undefined }}>
-        <LoadedUsers {...props} data={result.data} />
-      </Box>
+      <Box style={{ opacity: isRefreshing ? 'var(--opacity-dim)' : undefined }}>{children}</Box>
       {isRefreshing
         ? (
             <Float placement="top-center" inside offsetY="lg">
@@ -122,4 +113,33 @@ export function UsersContent(props: UsersContentProps): React.JSX.Element {
         : null}
     </Box>
   );
+}
+
+/** The cards in the same four states as the table: placeholder, empty, loaded, or loaded and dimmed. */
+function CardsContent(props: UsersContentProps): React.JSX.Element {
+  const { result } = props;
+  if (result.data === null) {
+    return <UsersSkeleton />;
+  }
+  const { data } = result;
+  const isRefreshing = result.status === 'refreshing';
+  if (data.page.total === 0) {
+    return isRefreshing ? <UsersSkeleton /> : <UsersEmpty {...props} data={data} framed />;
+  }
+  return (
+    <Refreshable isRefreshing={isRefreshing}>
+      <Dock.Anchor>
+        <CardsView {...props} data={data} />
+      </Dock.Anchor>
+      <SelectionBar {...props} data={data} />
+    </Refreshable>
+  );
+}
+
+/** The list as a table or as cards, or the error if the first load failed. */
+export function UsersContent(props: UsersContentProps): React.JSX.Element {
+  if (props.result.status === 'failed') {
+    return <LoadFailed onRetry={props.onRetry} />;
+  }
+  return props.list.view === 'table' ? <TableView {...props} /> : <CardsContent {...props} />;
 }

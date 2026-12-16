@@ -60,10 +60,10 @@ export function useUsersTable(options: UsersTableOptions): ReactTable<DataTableF
 }
 
 /** The table and its pager; the table comes from `useUsersTable` and the surrounding `DataTable.Root`. */
-export function UsersTable(): React.JSX.Element {
+export function UsersTable({ empty }: { empty: React.ReactNode }): React.JSX.Element {
   return (
     <Stack gap="lg">
-      <DataTable.Content empty="No users on this page." />
+      <DataTable.Content empty={empty} />
       <DataTable.Pagination pageSizeOptions={PAGE_SIZE_OPTIONS} />
     </Stack>
   );

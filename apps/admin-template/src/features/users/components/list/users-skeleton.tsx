@@ -4,7 +4,7 @@ import { Stack } from '@workspace/ds/stack';
 
 const PLACEHOLDER_ROWS = Array.from({ length: 8 }, (_, index) => index);
 
-/** Stands in for the table while the next page of users loads. */
+/** Stands in for the cards while the first page of users loads; the table has its own placeholder rows. */
 export function UsersSkeleton(): React.JSX.Element {
   return (
     <Stack gap="md" aria-busy="true" aria-label="Loading users">

@@ -3,9 +3,10 @@ import { Button } from '@workspace/ds/button';
 import { Empty } from '@workspace/ds/empty';
 import { Icon } from '@workspace/ds/icon';
 
-export function NoUsers({ onAdd }: { onAdd: () => void }): React.JSX.Element {
+/** `framed` draws the dashed border; leave it out inside a container that has a border of its own. */
+export function NoUsers({ onAdd, framed }: { onAdd: () => void, framed: boolean }): React.JSX.Element {
   return (
-    <Empty.Root borderType="dashed" radius="lg" width="full">
+    <Empty.Root bordered={false} radius={framed ? 'lg' : '0'} width="full">
       <Empty.Media size="md"><Icon name="users" /></Empty.Media>
       <Empty.Header>
         <Empty.Title>No users yet</Empty.Title>
@@ -20,7 +21,7 @@ export function NoUsers({ onAdd }: { onAdd: () => void }): React.JSX.Element {
 
 export function NoMatchingUsers({ onClear }: { onClear: () => void }): React.JSX.Element {
   return (
-    <Empty.Root width="full" py="2xl">
+    <Empty.Root bordered={false} width="full" py="2xl">
       <Empty.Media size="md"><Icon name="search" /></Empty.Media>
       <Empty.Header>
         <Empty.Title>No users match</Empty.Title>
