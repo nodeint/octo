@@ -5,13 +5,28 @@ import { Sidebar } from '@workspace/ds/sidebar';
 import { Stack } from '@workspace/ds/stack';
 import { useTheme } from '@workspace/ds/theme-provider';
 import { Toast } from '@workspace/ds/toast';
-import { NavLink, Outlet, useLocation } from 'react-router';
+import { NavLink, Outlet, type ShouldRevalidateFunctionArgs, useLocation } from 'react-router';
 
 import { type BreadcrumbHandle, RouteBreadcrumb } from '../../components/route-breadcrumb';
+import { SettingsDialog } from '../../features/account/components/settings-dialog/settings-dialog';
+import { UserMenu } from '../../features/account/components/user-menu';
+import { isSettingsNavigation } from '../../features/account/model/settings-location';
+import type { User } from '../../features/users/model/user';
+import { findCurrentUser } from '../../features/users/server/user-store.server';
+import type { Route } from './+types/layout';
 
 export const handle = { breadcrumb: 'Admin' } satisfies BreadcrumbHandle;
 
-export default function AdminLayout(): React.ReactElement {
+export function loader(): { currentUser: User } {
+  return { currentUser: findCurrentUser() };
+}
+
+export function shouldRevalidate(args: ShouldRevalidateFunctionArgs): boolean {
+  const { currentUrl, nextUrl, defaultShouldRevalidate } = args;
+  return !isSettingsNavigation(currentUrl, nextUrl) && defaultShouldRevalidate;
+}
+
+export default function AdminLayout({ loaderData }: Route.ComponentProps): React.ReactElement {
   const { mode, setMode } = useTheme();
   const { pathname } = useLocation();
   const isUsersPage = pathname.startsWith('/admin/users');
@@ -61,6 +76,9 @@ export default function AdminLayout(): React.ReactElement {
                 </Sidebar.Group>
               </Stack>
             </Sidebar.Content>
+            <Sidebar.Footer>
+              <UserMenu user={loaderData.currentUser} />
+            </Sidebar.Footer>
             <Sidebar.Rail />
           </Sidebar.Root>
           <AppShell.Page>
@@ -82,6 +100,7 @@ export default function AdminLayout(): React.ReactElement {
         </AppShell.Body>
       </AppShell.Root>
     </Sidebar.Provider>
+    <SettingsDialog user={loaderData.currentUser} />
     <Toast.Toaster />
     </Toast.Provider>
   );

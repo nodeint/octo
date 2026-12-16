@@ -47,6 +47,11 @@ function requireUser(id: string): User {
   return found;
 }
 
+/** The signed-in admin. The rules keep this user from being deleted, so a missing one is a broken store. */
+export function findCurrentUser(): User {
+  return requireUser(CURRENT_USER_ID);
+}
+
 export async function listUsers(query: UserQuery): Promise<{ page: UserPage, counts: UserCounts }> {
   await simulateLatency();
   const { users } = getStore();

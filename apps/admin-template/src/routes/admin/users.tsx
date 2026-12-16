@@ -1,8 +1,9 @@
 import { DataTable } from '@workspace/ds/data-table';
 import { Stack } from '@workspace/ds/stack';
-import { useRevalidator } from 'react-router';
+import { type ShouldRevalidateFunctionArgs, useRevalidator } from 'react-router';
 
 import type { BreadcrumbHandle } from '../../components/route-breadcrumb';
+import { isSettingsNavigation } from '../../features/account/model/settings-location';
 import { UsersDialogs } from '../../features/users/components/dialogs/users-dialogs';
 import { UsersHeader } from '../../features/users/components/filters/users-header';
 import { UsersStats } from '../../features/users/components/filters/users-stats';
@@ -41,6 +42,11 @@ async function loadUsers(searchParams: URLSearchParams): Promise<UsersData> {
 /** Returns the promise unawaited: the route renders at once and the users stream in behind it. */
 export function loader({ request }: Route.LoaderArgs): { users: Promise<UsersData> } {
   return { users: loadUsers(new URL(request.url).searchParams) };
+}
+
+export function shouldRevalidate(args: ShouldRevalidateFunctionArgs): boolean {
+  const { currentUrl, nextUrl, defaultShouldRevalidate } = args;
+  return !isSettingsNavigation(currentUrl, nextUrl) && defaultShouldRevalidate;
 }
 
 export async function action({ request }: Route.ActionArgs): Promise<UserActionResult> {
