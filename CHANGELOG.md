@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `Skeleton` with `shape="text"` takes `chars` to stand in for a value inside a `Text`: it keeps the line height and
+  baseline of the text and paints a bar `0.85em` tall.
 - `DataTable.Root` takes `loading`. Without rows, `DataTable.Content` shows placeholder rows under the header and
   `DataTable.Pagination` is hidden in place; with rows, they stay, dimmed and inert under a spinner.
 - Add `Overflow`, a headless row of actions that folds the ones that do not fit into a menu, measured against the

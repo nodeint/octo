@@ -2,6 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Card } from '@workspace/ds/card';
 import { Skeleton } from '@workspace/ds/skeleton';
 import { Stack } from '@workspace/ds/stack';
+import { Text as TextRun } from '@workspace/ds/text';
+import { expect } from 'storybook/test';
 
 import { Captioned } from '../support/matrix';
 
@@ -23,6 +25,10 @@ const meta = {
       control: 'inline-radio',
       options: SHAPES,
       description: 'The silhouette: a `rect` block, a `text` line as tall as the font, or a `circle`.',
+    },
+    chars: {
+      control: 'number',
+      description: 'With `shape="text"`: stands in for about this many characters inside a `Text`, on its line height and baseline.',
     },
     variant: { table: { disable: true } },
     tone: { table: { disable: true } },
@@ -127,6 +133,41 @@ export const Text: Story = {
       <Captioned caption="lines 5"><Paragraph lines={5} /></Captioned>
     </Stack>
   ),
+};
+
+const INLINE_ROLES = ['title-lg', 'title-md', 'body'] as const satisfies readonly TextRun.Role[];
+
+export const InlineText: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story: 'With `chars`, a skeleton replaces a value inside a `Text` without changing its line height; the check runs only under Vitest.',
+      },
+    },
+  },
+  render: () => (
+    <Stack gap="lg">
+      {INLINE_ROLES.map((role) => (
+        <Captioned key={role} caption={role}>
+          <Stack orientation="horizontal" gap="xl">
+            <Stack data-testid={`${role}-loaded`}>
+              <TextRun variant={role} numeric>128</TextRun>
+            </Stack>
+            <Stack data-testid={`${role}-loading`}>
+              <TextRun variant={role} numeric><Skeleton shape="text" chars={3} /></TextRun>
+            </Stack>
+          </Stack>
+        </Captioned>
+      ))}
+    </Stack>
+  ),
+  play: async ({ canvas }) => {
+    for (const role of INLINE_ROLES) {
+      const loaded = canvas.getByTestId(`${role}-loaded`).getBoundingClientRect();
+      const loading = canvas.getByTestId(`${role}-loading`).getBoundingClientRect();
+      await expect(loading.height).toBeCloseTo(loaded.height, 1);
+    }
+  },
 };
 
 export const CardPlaceholder: Story = {

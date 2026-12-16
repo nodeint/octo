@@ -6,6 +6,18 @@
       height: 1em;
     }
 
+    /* The zero-width space gives the box the line height and baseline of the text around it; only the paint shrinks, to a bar
+       a little taller than a capital letter, since a pale bar of the same height looks smaller than the text. */
+    &[data-shape='text'][data-inline] {
+      display: inline-block;
+      height: auto;
+      clip-path: inset(calc(50% - 0.5em) 0 round var(--surface-radius-xs));
+
+      &::before {
+        content: '\200b';
+      }
+    }
+
     &[data-shape='circle'] {
       aspect-ratio: 1;
       flex-shrink: 0;

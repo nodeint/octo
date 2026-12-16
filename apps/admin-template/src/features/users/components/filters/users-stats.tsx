@@ -28,21 +28,16 @@ type UsersStatsProps = {
   isNarrow: boolean
 };
 
-/** As tall as a line of the text it stands in, so the tiles keep their height when the counts arrive. */
-function CountSkeleton(): React.JSX.Element {
-  return <Skeleton shape="text" render={<span />} style={{ display: 'inline-block', width: '2.5ch' }} />;
-}
-
 /** Every status in one row, so a narrow viewport keeps its height for the list. */
 function UsersStatsStrip({ counts }: Pick<UsersStatsProps, 'counts'>): React.JSX.Element {
   return (
     <Card.Root size="md" py="sm">
-      <Grid columns={4} gap={0} py="sm">
+      <Grid columns={4} gap={0} py="sm" aria-busy={counts === null}>
         {STATS.map((stat, index) => {
           return (
             <Stack key={stat.key} gap="xxs" align="center" px="xxs" bordered={index > 0 && 'start'}>
               <Text variant="title-md" numeric>
-                {counts === null ? <CountSkeleton /> : COMPACT_COUNT.format(counts[stat.key])}
+                {counts === null ? <Skeleton shape="text" chars={2} /> : COMPACT_COUNT.format(counts[stat.key])}
               </Text>
               <Flex align="center" gap="xs" maxWidth="full">
                 <Dot tone={STATUS_TONES[stat.key]} />
@@ -63,7 +58,7 @@ export function UsersStats({ counts, isNarrow }: UsersStatsProps): React.JSX.Ele
   }
 
   return (
-    <Grid columns={{ base: 2, lg: 4 }} gap="md">
+    <Grid columns={{ base: 2, lg: 4 }} gap="md" aria-busy={counts === null}>
       {STATS.map((stat) => {
         return (
           <Card.Root key={stat.key} size="md">
@@ -75,7 +70,7 @@ export function UsersStats({ counts, isNarrow }: UsersStatsProps): React.JSX.Ele
                 <Card.Title>{stat.label}</Card.Title>
                 <Card.Description>{stat.description}</Card.Description>
                 <Box>
-                  <Text variant="title-lg" numeric>{counts === null ? <CountSkeleton /> : counts[stat.key]}</Text>
+                  <Text variant="title-lg" numeric>{counts === null ? <Skeleton shape="text" chars={2} /> : counts[stat.key]}</Text>
                 </Box>
               </Card.HeaderContent>
             </Card.Header>
