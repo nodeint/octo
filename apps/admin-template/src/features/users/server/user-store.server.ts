@@ -4,8 +4,9 @@ import { countUsers, queryUsers, type UserCounts, type UserPage, type UserQuery 
 import { type DraftErrors, explainBlockedRemoval, validateUserDraft } from '../model/user-rules';
 import { createSeedUsers, SEED_USER_COUNT, toUserId } from './user-seed';
 
-/** Delay that stands in for a network round trip, so the loading states are visible. */
-const LATENCY_MS = 350;
+/** Delay range standing in for a round trip to an ordinary server; it varies per call, as real responses do. */
+const MIN_LATENCY_MS = 600;
+const MAX_LATENCY_MS = 1500;
 
 /** The rules rejected a change; `fieldErrors` names the form fields at fault. */
 export class UserRuleError extends Error {
@@ -32,8 +33,9 @@ function getStore(): Store {
 }
 
 async function simulateLatency(): Promise<void> {
+  const latencyMs = MIN_LATENCY_MS + Math.random() * (MAX_LATENCY_MS - MIN_LATENCY_MS);
   await new Promise<void>((resolve) => {
-    setTimeout(resolve, LATENCY_MS);
+    setTimeout(resolve, latencyMs);
   });
 }
 
