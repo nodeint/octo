@@ -6,7 +6,7 @@ import { Flex } from '@workspace/ds/flex';
 import { Icon } from '@workspace/ds/icon';
 import { List } from '@workspace/ds/list';
 import { Text } from '@workspace/ds/text';
-import { expect, fireEvent, screen, userEvent } from 'storybook/test';
+import { expect, fireEvent, screen, userEvent, waitFor } from 'storybook/test';
 
 /* eslint-disable no-magic-numbers -- story data: amounts and counts are the content */
 type Payment = {
@@ -301,6 +301,20 @@ export const FilterAndSelect: Story = {
     await userEvent.click(canvas.getByRole('checkbox', { name: 'Select all rows on this page' }));
     await expect(canvas.getByRole('checkbox', { name: 'Select row' })).toBeChecked();
     await expect(canvas.getByText('1 of 1 row(s) selected.')).toBeVisible();
+  },
+};
+
+export const NarrowPagination: Story = {
+  tags: ['!autodocs'],
+  parameters: {
+    storyWidth: 'md',
+    docs: { description: { story: 'In a narrow table the pagination drops the page size and shortens the range.' } },
+  },
+  render: () => <Payments />,
+  play: async ({ canvas }) => {
+    await waitFor(() => expect(canvas.getByText('1-10 of 12')).toBeVisible());
+    await expect(canvas.getByText('Showing 1-10 of 12')).not.toBeVisible();
+    await expect(canvas.queryByRole('button', { name: 'Items per page' })).toBeNull();
   },
 };
 

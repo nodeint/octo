@@ -7,8 +7,10 @@
   with `collapsed`, hide without a menu with `collapse={['hide']}`, or collapse together with another item with
   `follows`. `Overflow.List` takes `fill` to measure the full width of its host, and `Overflow.useItem()` reads
   whether the current item is shown and moves focus out of it.
-- `Pagination.Root` wraps its parts onto another row when they do not fit, so the bar no longer runs off a phone
-  screen. Pass `wrap="nowrap"` for the old behavior.
+- `Pagination.Root` stays on one row and collapses its parts when they do not fit: it first hides
+  `Pagination.PageSize` with its separator, then shortens `Pagination.Info` to `1-10 of 42`, then hides it.
+  It measures the width its host gives it, so it needs a host that sets its width. `Pagination.Info` takes
+  `collapsed` for the short form of custom content. `Pagination.Root` no longer takes `wrap`.
 - Add the `@workspace/ds/media-query` entry point, which exports `useMediaQuery`.
 - `Sidebar.Root` opens as a `Drawer` over the page on a viewport narrower than `40rem`, closed until `Sidebar.Trigger`;
   choosing a link closes it. `Sidebar.Provider` takes `mobileQuery` to change the breakpoint, and `useSidebar` returns
