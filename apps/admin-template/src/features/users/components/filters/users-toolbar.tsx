@@ -28,8 +28,6 @@ const ROLE_FILTER_OPTIONS: readonly SelectOption<RoleFilter>[] = [
 
 type UsersToolbarProps = {
   query: UserQuery
-  /** Whether the view is forced, as on a narrow viewport, so the view switch is hidden. */
-  isViewFixed: boolean
   onSearchChange: (search: string) => void
   onRoleChange: (role: UserRole | null) => void
   onStatusChange: (status: UserStatus | null) => void
@@ -85,7 +83,7 @@ function UsersFilters({ query, onRoleChange, onStatusChange, onClear }: UsersFil
  * Needs a surrounding `DataTable.Root`.
  */
 export function UsersToolbar(props: UsersToolbarProps): React.JSX.Element {
-  const { query, isViewFixed, onSearchChange, onRoleChange, onStatusChange, onClear } = props;
+  const { query, onSearchChange, onRoleChange, onStatusChange, onClear } = props;
   return (
     <Flex direction="column">
       <Flex gap="sm" align="center" justify="space-between" wrap="wrap">
@@ -98,7 +96,8 @@ export function UsersToolbar(props: UsersToolbarProps): React.JSX.Element {
         </Flex>
         <Flex gap="sm" align="center">
           <DataTable.ViewOptions labels={COLUMN_LABELS} />
-          {isViewFixed ? null : <DataTable.ViewSwitch />}
+          {/* Below `sm` the view is always the grid. */}
+          <Box hideBelow="sm"><DataTable.ViewSwitch /></Box>
         </Flex>
       </Flex>
     </Flex>

@@ -25,13 +25,12 @@ const COMPACT_COUNT = new Intl.NumberFormat('en', { notation: 'compact', maximum
 type UsersStatsProps = {
   /** `null` until the first load finishes. */
   counts: UserCounts | null
-  isNarrow: boolean
 };
 
 /** Every status in one row, so a narrow viewport keeps its height for the list. */
 function UsersStatsStrip({ counts }: Pick<UsersStatsProps, 'counts'>): React.JSX.Element {
   return (
-    <Card.Root size="md" py="sm">
+    <Card.Root size="md" py="sm" hideFrom="sm">
       <Grid columns={4} gap={0} py="sm" aria-busy={counts === null}>
         {STATS.map((stat, index) => {
           return (
@@ -51,14 +50,9 @@ function UsersStatsStrip({ counts }: Pick<UsersStatsProps, 'counts'>): React.JSX
   );
 }
 
-/** One tile per status, or one compact row on a narrow viewport. */
-export function UsersStats({ counts, isNarrow }: UsersStatsProps): React.JSX.Element {
-  if (isNarrow) {
-    return <UsersStatsStrip counts={counts} />;
-  }
-
+function UsersStatsTiles({ counts }: UsersStatsProps): React.JSX.Element {
   return (
-    <Grid columns={{ base: 2, lg: 4 }} gap="md" aria-busy={counts === null}>
+    <Grid columns={{ base: 2, lg: 4 }} gap="md" hideBelow="sm" aria-busy={counts === null}>
       {STATS.map((stat) => {
         return (
           <Card.Root key={stat.key} size="md">
@@ -78,5 +72,18 @@ export function UsersStats({ counts, isNarrow }: UsersStatsProps): React.JSX.Ele
         );
       })}
     </Grid>
+  );
+}
+
+/**
+ * One tile per status, or one compact row on a narrow viewport. Both are rendered and CSS shows one, so the server
+ * markup is right before the viewport is known.
+ */
+export function UsersStats({ counts }: UsersStatsProps): React.JSX.Element {
+  return (
+    <>
+      <UsersStatsStrip counts={counts} />
+      <UsersStatsTiles counts={counts} />
+    </>
   );
 }

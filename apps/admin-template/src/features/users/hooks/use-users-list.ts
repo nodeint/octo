@@ -1,13 +1,10 @@
 import type { RowSelectionState } from '@tanstack/react-table';
 import type { DataTable } from '@workspace/ds/data-table';
-import { useMediaQuery } from '@workspace/ds/media-query';
 import * as React from 'react';
 import { useSearchParams } from 'react-router';
 
+import type { User } from '../model/user';
 import { parseUserQuery, serializeUserQuery, type UserQuery } from '../model/user-query';
-
-/** The design system's mobile width. Below it the table has no room for its columns, so the list is a grid of cards. */
-const NARROW_QUERY = '(max-width: 39.999rem)';
 
 function isPageOnlyChange(patch: Partial<UserQuery>): boolean {
   return Object.keys(patch).every((key) => key === 'page' || key === 'pageSize');
@@ -15,10 +12,8 @@ function isPageOnlyChange(patch: Partial<UserQuery>): boolean {
 
 export type UsersList = Readonly<{
   query: UserQuery
-  /** The view on screen: `grid` on a narrow viewport whatever was chosen. */
-  view: DataTable.View
-  /** Whether the viewport is too narrow for the table, so the view is not the user's to choose. */
-  isNarrow: boolean
+  /** The view per viewport: below `sm` the table has no room for its columns, so it is `grid` whatever was chosen. */
+  view: DataTable.Root.Props<User>['view']
   setView: (view: DataTable.View) => void
   selection: RowSelectionState
   setSelection: (selection: RowSelectionState) => void
@@ -32,8 +27,7 @@ export function useUsersList(): UsersList {
   const [searchParams, setSearchParams] = useSearchParams();
   const query = React.useMemo(() => parseUserQuery(searchParams), [searchParams]);
   const [chosenView, setView] = React.useState<DataTable.View>('table');
-  const isNarrow = useMediaQuery(NARROW_QUERY);
-  const view = isNarrow ? 'grid' : chosenView;
+  const view = React.useMemo(() => ({ base: 'grid', sm: chosenView } as const), [chosenView]);
   const [selection, setSelection] = React.useState<RowSelectionState>({});
 
   const updateQuery = React.useCallback((patch: Partial<UserQuery>) => {
@@ -53,6 +47,6 @@ export function useUsersList(): UsersList {
   const clearSelection = React.useCallback(() => setSelection({}), []);
 
   return {
-    query, view, isNarrow, setView, selection, setSelection, clearSelection, updateQuery, clearFilters,
+    query, view, setView, selection, setSelection, clearSelection, updateQuery, clearFilters,
   };
 }
