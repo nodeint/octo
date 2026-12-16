@@ -3,6 +3,7 @@ import { useRender } from '@base-ui/react/use-render';
 
 import { toBoxState } from '../../lib/box-state';
 import { paintName, resolveSurfacePaint, type SurfacePaint } from '../../lib/paint';
+import type { Breakpoint } from '../../lib/responsive';
 import type {
   BoxAlignSelf,
   BoxBleed,
@@ -61,6 +62,10 @@ type BoxBaseProps<Element extends React.ElementType = 'div'> = useRender.Compone
     gap?: BoxGap;
     /** Aligns text within the box. Start and end follow the writing direction. */
     textAlign?: TextAlignment;
+    /** Hides the box on a viewport narrower than the breakpoint. CSS only, so it holds before hydration. */
+    hideBelow?: Breakpoint;
+    /** Hides the box on a viewport as wide as the breakpoint or wider. CSS only, so it holds before hydration. */
+    hideFrom?: Breakpoint;
   };
 
 /**
@@ -106,6 +111,8 @@ function Box({
   flex, alignSelf,
   gap,
   textAlign,
+  hideBelow,
+  hideFrom,
   p,
   px,
   py,
@@ -145,6 +152,8 @@ function Box({
       flex, alignSelf,
       gap,
       textAlign,
+      hideBelow,
+      hideFrom,
       p,
       px,
       py,

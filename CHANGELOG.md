@@ -20,8 +20,11 @@
   `collapsed` for the short form of custom content. `Pagination.Root` no longer takes `wrap`.
 - Add the `@workspace/ds/media-query` entry point, which exports `useMediaQuery`.
 - `Sidebar.Root` opens as a `Drawer` over the page on a viewport narrower than `40rem`, closed until `Sidebar.Trigger`;
-  choosing a link closes it. `Sidebar.Provider` takes `mobileQuery` to change the breakpoint, and `useSidebar` returns
-  `isMobile`, `isOpen` and `setOpen`. Wide viewports are unchanged.
+  choosing a link closes it. `Sidebar.Provider` takes `mobileBelow` (`sm` by default, `md` or `lg`) to change the
+  breakpoint, and `useSidebar` returns `isMobile`, `isOpen` and `setOpen`. Before hydration CSS hides the sidebar below
+  that breakpoint. Wide viewports are unchanged.
+- Add the `hideBelow` and `hideFrom` props to `Box` and the components built on it: hide the element below a
+  breakpoint (`sm` 40rem, `md` 48rem, `lg` 64rem), or from that breakpoint up, in CSS only.
 - **Breaking:** `Panel.ScrollArea`, and so `Sidebar.Content` and `Drawer.Body`, bring their own `ScrollArea.Viewport`,
   scrollbar and corner: pass the content as `children` and drop those parts.
 - Add `screen` (the viewport) to the `Box` `width`, `height`, `maxWidth` and `maxHeight` props, and add the

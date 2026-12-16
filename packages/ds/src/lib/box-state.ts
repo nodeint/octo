@@ -1,4 +1,5 @@
 import type { BoxBleed, BoxBordered, BoxPaddingProps, BoxStyleProps, TextAlignment } from '../types';
+import type { Breakpoint } from './responsive';
 
 type BoxStateInput = Omit<BoxStyleProps, 'bordered'> & BoxPaddingProps<string> & {
   /** The `data-paint` name, if the box is painted. */
@@ -13,6 +14,8 @@ type BoxStateInput = Omit<BoxStyleProps, 'bordered'> & BoxPaddingProps<string> &
   minHeight?: string;
   gap?: string | number;
   textAlign?: TextAlignment;
+  hideBelow?: Breakpoint;
+  hideFrom?: Breakpoint;
 };
 
 function joinBleed(bleed: BoxBleed | readonly BoxBleed[] | undefined): string | undefined {
@@ -54,6 +57,8 @@ function toBoxState(input: BoxStateInput): Record<string, string | number | unde
     'box-align-self': input.alignSelf,
     'box-gap': input.gap,
     'box-text-align': input.textAlign,
+    'box-hide-below': input.hideBelow,
+    'box-hide-from': input.hideFrom,
     'box-p': input.p,
     'box-px': input.px,
     'box-py': input.py,

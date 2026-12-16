@@ -146,3 +146,43 @@
   -webkit-text-fill-color: var(--shimmer-text-fill);
   animation: var(--shimmer-animation);
 }
+
+/*
+ * Box `hideBelow` and `hideFrom`. They live in this layer because the components built on Box set their own `display`
+ * in the components layer. The widths are the breakpoints of lib/responsive.ts: change them together.
+ */
+@media (width < 40rem) {
+  [data-box-hide-below='sm'] {
+    display: none;
+  }
+}
+
+@media (width < 48rem) {
+  [data-box-hide-below='md'] {
+    display: none;
+  }
+}
+
+@media (width < 64rem) {
+  [data-box-hide-below='lg'] {
+    display: none;
+  }
+}
+
+@media (width >= 40rem) {
+  [data-box-hide-from='sm'] {
+    display: none;
+  }
+}
+
+@media (width >= 48rem) {
+  [data-box-hide-from='md'] {
+    display: none;
+  }
+}
+
+@media (width >= 64rem) {
+  [data-box-hide-from='lg'] {
+    display: none;
+  }
+}

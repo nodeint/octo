@@ -7,7 +7,8 @@ import { Flex } from '@workspace/ds/flex';
 import { Icon } from '@workspace/ds/icon';
 import { Sidebar } from '@workspace/ds/sidebar';
 import { Text } from '@workspace/ds/text';
-import { expect, userEvent, within } from 'storybook/test';
+import { renderToString } from 'react-dom/server';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 import { openDialog } from '../support/dialog';
 import { DropdownMenuSurface, MenuItemIcon } from '../support/menu';
@@ -349,5 +350,77 @@ export const RailResizesByKeyboard: Story = {
     await expect(rail).toHaveAttribute('aria-valuenow', '272');
     await userEvent.keyboard('{End}');
     await expect(rail).toHaveAttribute('aria-valuenow', '480');
+  },
+};
+
+const LG_MIN_WIDTH = 1024;
+/** Wider than the default `mobileBelow` and narrower than `lg`. */
+const BETWEEN_SM_AND_LG = 800;
+
+/** Server markup is what the browser paints before hydration: it has to honor `hideBelow` and `mobileBelow` at once. */
+async function expectServerMarkupHiddenBelowLg(
+  document: Document,
+  resize: (width: number) => Promise<void>,
+  restoredWidth: number
+): Promise<void> {
+  const server = document.createElement('div');
+  server.innerHTML = renderToString(
+    <Sidebar.Provider>
+      <Sidebar.Root label="Server" hideBelow="lg"><Sidebar.Rail /></Sidebar.Root>
+    </Sidebar.Provider>
+  );
+  document.body.append(server);
+  try {
+    for (const [viewportWidth, display] of [[BETWEEN_SM_AND_LG, 'none'], [LG_MIN_WIDTH - 1, 'none'], [LG_MIN_WIDTH, 'flex']] as const) {
+      await resize(viewportWidth);
+      const aside = server.querySelector('aside[data-sidebar-hydrating]');
+      await waitFor(() => expect(aside && getComputedStyle(aside).display).toBe(display));
+    }
+  } finally {
+    server.remove();
+    await resize(restoredWidth);
+  }
+}
+
+export const MobileBelow: Story = {
+  tags: ['!autodocs'],
+  parameters: { docs: { description: { story: 'With `mobileBelow="lg"` the sidebar is a column from 64rem up and a drawer below it. The check also covers a `hideBelow` wider than `mobileBelow` in server-rendered markup. It resizes the viewport, so it runs only under Vitest.' } } },
+  render: () => (
+    <Sidebar.Provider mobileBelow="lg">
+      <Frame>
+        <AdminSidebar />
+        <Page />
+      </Frame>
+    </Sidebar.Provider>
+  ),
+  play: async ({ canvasElement }) => {
+    // `vitest/browser` throws outside Vitest.
+    if (import.meta.env.MODE !== 'test') return;
+    const { page } = await import('vitest/browser');
+    const body = within(canvasElement.ownerDocument.body);
+    const trigger = within(canvasElement).getByRole('button', { name: 'Toggle sidebar' });
+    const { innerWidth, innerHeight } = window;
+    await expectServerMarkupHiddenBelowLg(
+      canvasElement.ownerDocument,
+      (width) => page.viewport(width, innerHeight),
+      innerWidth
+    );
+    try {
+      await page.viewport(LG_MIN_WIDTH, innerHeight);
+      await waitFor(() => expect(canvasElement.querySelector('aside[data-sidebar="root"]')).toBeVisible());
+      // Wider than the default breakpoint, so only `mobileBelow` can make it a drawer here.
+      await page.viewport(LG_MIN_WIDTH - 1, innerHeight);
+      await waitFor(() => expect(canvasElement.querySelector('aside[data-sidebar="root"]')).toBeNull());
+      await userEvent.click(trigger);
+      const drawer = await body.findByRole('dialog');
+      await expect(drawer.querySelector('[data-sidebar="drawer"]') ?? drawer.closest('[data-sidebar="drawer"]')).not.toBeNull();
+      await userEvent.keyboard('{Escape}');
+      await waitFor(() => expect(body.queryByRole('dialog')).toBeNull());
+      await page.viewport(LG_MIN_WIDTH, innerHeight);
+      await waitFor(() => expect(canvasElement.querySelector('aside[data-sidebar="root"]')).toBeVisible());
+    } finally {
+      await page.viewport(innerWidth, innerHeight);
+    }
+    await waitFor(() => expect(canvasElement.querySelector('aside[data-sidebar="root"]') !== null).toBe(innerWidth >= LG_MIN_WIDTH));
   },
 };

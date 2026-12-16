@@ -27,6 +27,7 @@
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 
+  /* The widths below are the breakpoints of lib/responsive.ts: change them together. */
   @media (min-width: 40rem) {
     [data-grid='root'][data-columns-sm='1'] {
       grid-template-columns: repeat(1, minmax(0, 1fr));

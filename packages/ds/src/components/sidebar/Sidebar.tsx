@@ -4,8 +4,8 @@ import * as React from 'react';
 
 import { withDefaultVariant } from '../../lib/action';
 import { useControllableState } from '../../lib/controllable-state';
-import { useMediaQuery } from '../../lib/media-query';
 import { clampWidth } from '../../lib/resize-width';
+import { type Breakpoint, useResponsive, widerBreakpoint } from '../../lib/responsive';
 import type { Action } from '../action';
 import { Button as ButtonBase } from '../button';
 import { Drawer } from '../drawer';
@@ -27,8 +27,6 @@ type CollapsedMode = Exclude<Mode, 'expanded'>
 const DEFAULT_WIDTH = 256;
 const DEFAULT_MIN_WIDTH = 200;
 const DEFAULT_MAX_WIDTH = 480;
-/** Below this width the sidebar leaves the layout and opens as a drawer over the page. Matches the modal breakpoint. */
-const DEFAULT_MOBILE_QUERY = '(max-width: 39.999rem)';
 
 type SidebarSide = 'left' | 'right'
 
@@ -58,6 +56,12 @@ const SidebarContext = React.createContext<ContextValue | null>(null);
 
 const SidebarSideContext = React.createContext<SidebarSide>('left');
 
+/**
+ * The breakpoint below which CSS hides the sidebar while hydrating, when `isMobile` is not known yet. `undefined` once
+ * the viewport is known.
+ */
+const SidebarHydratingContext = React.createContext<Breakpoint | undefined>(undefined);
+
 /** The state of the sidebar it is inside. It throws outside a `Sidebar.Provider`, which owns that state. */
 function useSidebar(): ContextValue {
   const context = React.useContext(SidebarContext);
@@ -82,11 +86,14 @@ function Provider({
   onWidthChange,
   minWidth = DEFAULT_MIN_WIDTH,
   maxWidth = DEFAULT_MAX_WIDTH,
-  mobileQuery = DEFAULT_MOBILE_QUERY,
+  mobileBelow = 'sm',
   children,
 }: Provider.Props): React.JSX.Element {
   const [desktopMode, setMode] = useControllableState(modeProp, defaultMode, onModeChange);
-  const isMobile = useMediaQuery(mobileQuery);
+  // Unknown while hydrating. The parts render their desktop form then, and `Root` leaves the choice to CSS.
+  const resolvedMobile = useResponsive<boolean>({ base: true, [mobileBelow]: false });
+  const isMobile = resolvedMobile === true;
+  const hydratingBelow = resolvedMobile === undefined ? mobileBelow : undefined;
   // The drawer starts closed and is not the app's to store: a stored `expanded` means the desktop sidebar is open.
   const [isDrawerOpen, setDrawerOpen] = React.useState(false);
   const mode: Mode = isMobile ? 'expanded' : desktopMode;
@@ -125,7 +132,11 @@ function Provider({
     [mode, isMobile, isOpen, setOpen, setMode, toggle, width, setWidth, minWidth, maxWidth, isResizing]
   );
 
-  return <SidebarContext.Provider value={value}>{children}</SidebarContext.Provider>;
+  return (
+    <SidebarContext.Provider value={value}>
+      <SidebarHydratingContext.Provider value={hydratingBelow}>{children}</SidebarHydratingContext.Provider>
+    </SidebarContext.Provider>
+  );
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Sidebar.Provider.Props`
@@ -145,8 +156,8 @@ namespace Provider {
     minWidth?: number;
     /** The widest width the rail allows. */
     maxWidth?: number;
-    /** The media query below which the sidebar is a drawer. Defaults to a viewport narrower than `40rem`. */
-    mobileQuery?: string;
+    /** The breakpoint below which the sidebar is a drawer. Defaults to `sm`, a viewport narrower than `40rem`. */
+    mobileBelow?: Breakpoint;
     children?: React.ReactNode;
   };
 }
@@ -154,7 +165,7 @@ namespace Provider {
 /**
  * A column of navigation or tools beside the main area: a `Panel.Root` rendered as `aside`. It fills the height its
  * parent gives it and sets no position, so any layout can hold it. Inside it use `Sidebar.Header`, `Sidebar.Content`
- * and `Sidebar.Footer`. On a narrow viewport (see `Sidebar.Provider`'s `mobileQuery`) it leaves the layout and its
+ * and `Sidebar.Footer`. On a narrow viewport (see `Sidebar.Provider`'s `mobileBelow`) it leaves the layout and its
  * parts open in a `Drawer` over the page from `side`, closed until `Sidebar.Trigger`; choosing a link closes it.
  */
 function Root({
@@ -167,6 +178,7 @@ function Root({
   ...props
 }: Root.Props): React.JSX.Element {
   const { mode, width, isResizing, isMobile, isOpen, setOpen } = useSidebar();
+  const hydratingBelow = React.useContext(SidebarHydratingContext);
 
   if (isMobile) {
     return (
@@ -209,9 +221,11 @@ function Root({
         data-sidebar-mode={mode}
         data-sidebar-collapsed-size={collapsedSize}
         data-sidebar-resizing={isResizing ? '' : undefined}
+        data-sidebar-hydrating={hydratingBelow === undefined ? undefined : ''}
         data-sidebar="root"
         style={{ '--sidebar-width': `${width}px`, ...style } as React.CSSProperties}
         {...props}
+        hideBelow={hydratingBelow === undefined ? props.hideBelow : widerBreakpoint(hydratingBelow, props.hideBelow)}
       >
         {children}
       </Panel.Root>

@@ -1,8 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Box } from '@workspace/ds/box';
+import { Flex } from '@workspace/ds/flex';
 import { Stack } from '@workspace/ds/stack';
 import { Text } from '@workspace/ds/text';
-import { expect } from 'storybook/test';
+import { expect, waitFor } from 'storybook/test';
 
 import { Captioned } from '../support/matrix';
 import { SEMANTIC_TONES, SWATCH_TONES } from '../support/tones';
@@ -19,6 +20,8 @@ const TEXT_ALIGNMENTS = ['start', 'center', 'end'] as const satisfies readonly B
 const WIDTHS = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl', '5xl', 'full'] as const;
 const SIZES = [...WIDTHS, 'screen'] as const;
 const HEIGHTS = ['xs', 'sm', 'md', 'lg', 'xl', '2xl'] as const;
+const BREAKPOINTS = ['sm', 'md', 'lg'] as const;
+const VISIBILITY_PROPS = ['hideBelow', 'hideFrom'] as const;
 const ALIGN_SELVES = ['start', 'center', 'end', 'stretch', 'baseline'] as const;
 const EMPHASES = ['solid', 'solid-subtle', 'ghost', 'ghost-subtle'] as const;
 const VARIANTS = [
@@ -88,6 +91,8 @@ const meta = {
     alignSelf: { control: 'select', options: [undefined, ...ALIGN_SELVES], description: 'The cross axis placement in a flex or grid container. See the `AlignSelves` story.' },
     gap: { control: false, options: [undefined, ...GAPS] , description: 'The space between children of a flex or grid box. The Demo is a single child in a block box, so see the `Gaps` story.' },
     textAlign: { control: 'inline-radio', options: [undefined, ...TEXT_ALIGNMENTS], description: 'Aligns text within the box.' },
+    hideBelow: { control: 'inline-radio', options: [undefined, ...BREAKPOINTS], description: 'Hides the box on a viewport narrower than the breakpoint.' },
+    hideFrom: { control: 'inline-radio', options: [undefined, ...BREAKPOINTS], description: 'Hides the box on a viewport as wide as the breakpoint or wider.' },
     p: { control: 'select', options: [undefined, ...PADDINGS, 'inset'] , description: 'Padding on every side.' },
     px: { control: 'select', options: [undefined, ...PADDINGS, '0', 'inset'] , description: 'Inline padding.' },
     py: { control: 'select', options: [undefined, ...PADDINGS, '0', 'inset'] , description: 'Block padding.' },
@@ -506,6 +511,50 @@ export const TextAlignments: Story = {
       ))}
     </Stack>
   ),
+};
+
+export const Visibility: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story: '`hideBelow` hides a box under a breakpoint (`sm` 40rem, `md` 48rem, `lg` 64rem) and `hideFrom` hides it from that width up, also over the display of a `Flex`. The check resizes the viewport, so it runs only under Vitest.',
+      },
+    },
+  },
+  render: () => (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 11rem)', gap: '1.5rem' }}>
+      {BREAKPOINTS.flatMap((breakpoint) => VISIBILITY_PROPS.map((prop) => (
+        <Captioned key={`${prop}-${breakpoint}`} caption={`${prop}="${breakpoint}"`}>
+          <div style={{ minHeight: '3rem' }}>
+            <Flex {...{ [prop]: breakpoint }} data-testid={`${prop}-${breakpoint}`} variant="secondary" radius="sm" p="md">
+              Shown
+            </Flex>
+          </div>
+        </Captioned>
+      )))}
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    // `vitest/browser` throws outside Vitest.
+    if (import.meta.env.MODE !== 'test') return;
+    const { page } = await import('vitest/browser');
+    const minWidths = { sm: 640, md: 768, lg: 1024 };
+    const { innerWidth, innerHeight } = window;
+    try {
+      for (const breakpoint of BREAKPOINTS) {
+        for (const viewportWidth of [minWidths[breakpoint] - 1, minWidths[breakpoint]]) {
+          await page.viewport(viewportWidth, innerHeight);
+          const isWide = viewportWidth >= minWidths[breakpoint];
+          await waitFor(async () => {
+            await expect(getComputedStyle(canvas.getByTestId(`hideBelow-${breakpoint}`)).display).toBe(isWide ? 'flex' : 'none');
+            await expect(getComputedStyle(canvas.getByTestId(`hideFrom-${breakpoint}`)).display).toBe(isWide ? 'none' : 'flex');
+          });
+        }
+      }
+    } finally {
+      await page.viewport(innerWidth, innerHeight);
+    }
+  },
 };
 
 export const Gaps: Story = {

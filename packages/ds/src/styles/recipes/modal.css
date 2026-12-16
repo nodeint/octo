@@ -87,6 +87,7 @@
     margin-block: var(--space-md);
   }
 
+  /* 40rem is the `sm` breakpoint of lib/responsive.ts: change them together. */
   @media (min-width: 40rem) {
     &[data-size='sm'] {
       max-width: var(--surface-w-lg);
@@ -299,6 +300,7 @@
     opacity: 1;
   }
 
+  /* 40rem is the `sm` breakpoint of lib/responsive.ts: change them together. */
   @media (min-width: 40rem) {
     &[data-side='left'],
     &[data-side='right'] {
