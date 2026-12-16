@@ -1,9 +1,7 @@
 import type { RowSelectionState } from '@tanstack/react-table';
 import { Box } from '@workspace/ds/box';
+import { DataTable } from '@workspace/ds/data-table';
 import { Dock } from '@workspace/ds/dock';
-import { Float } from '@workspace/ds/float';
-import { Pagination } from '@workspace/ds/pagination';
-import { Spinner } from '@workspace/ds/spinner';
 import { Stack } from '@workspace/ds/stack';
 
 import type { UsersData, UsersDataState } from '../../hooks/use-users-data';
@@ -12,11 +10,10 @@ import type { User } from '../../model/user';
 import { formatUserCount } from '../../model/user-count';
 import { PAGE_SIZE_OPTIONS } from '../../model/user-query';
 import type { UserCommand } from '../../shared/user-actions';
-import { UsersCards } from './users-cards';
+import { UserCard } from './users-cards';
 import { LoadFailed, NoMatchingUsers, NoUsers } from './users-empty';
 import { UsersSelectionBar } from './users-selection-bar';
-import { UsersSkeleton } from './users-skeleton';
-import { UsersTable } from './users-table';
+import { UserCardSkeleton } from './users-skeleton';
 
 type UsersContentProps = Readonly<{
   list: UsersList
@@ -29,37 +26,6 @@ type UsersContentProps = Readonly<{
 }>;
 
 type LoadedProps = UsersContentProps & Readonly<{ data: UsersData }>;
-
-function CardsView({ list, data: { page, now }, onCommand }: LoadedProps): React.JSX.Element {
-  const { query, selection, toggleSelected, updateQuery } = list;
-  return (
-    <Stack gap="md">
-      <UsersCards
-        rows={page.rows}
-        search={query.search}
-        now={now}
-        selectedIds={new Set(Object.keys(selection))}
-        onToggleSelected={toggleSelected}
-        onCommand={onCommand}
-      />
-      <Pagination.Root
-        page={page.page}
-        setPage={(next) => updateQuery({ page: next })}
-        perPage={query.pageSize}
-        totalCount={page.total}
-      >
-        <Pagination.Info />
-        <Pagination.Separator />
-        <Pagination.PageSize
-          value={query.pageSize}
-          options={PAGE_SIZE_OPTIONS}
-          onChange={(pageSize) => updateQuery({ page: 1, pageSize })}
-        />
-        <Pagination.Controls />
-      </Pagination.Root>
-    </Stack>
-  );
-}
 
 /** The bar over the list, the same for the table and the cards. */
 function SelectionBar({ list, data: { page }, onDisableSelected, onDeleteSelected }: LoadedProps): React.JSX.Element {
@@ -84,62 +50,36 @@ function UsersEmpty({ data, framed, ...props }: LoadedProps & { framed: boolean 
     : <NoMatchingUsers onClear={props.list.clearFilters} />;
 }
 
-/** The table stays mounted in every state: it picks between placeholder rows, `empty` and the rows itself. */
-function TableView(props: UsersContentProps): React.JSX.Element {
-  const { data } = props.result;
-  return (
-    <Box>
-      <Dock.Anchor>
-        <UsersTable empty={data === null ? null : <UsersEmpty {...props} data={data} framed={false} />} />
-      </Dock.Anchor>
-      {data !== null && data.page.total > 0 ? <SelectionBar {...props} data={data} /> : null}
-    </Box>
-  );
-}
-
-/** Dims the cards under a spinner while the next ones load, as a loading `DataTable` does with its rows. */
-function Refreshable(
-  { isRefreshing, children }: { isRefreshing: boolean, children: React.ReactNode },
-): React.JSX.Element {
-  return (
-    <Box position="relative" aria-busy={isRefreshing}>
-      <Box style={{ opacity: isRefreshing ? 'var(--opacity-dim)' : undefined }}>{children}</Box>
-      {isRefreshing
-        ? (
-            <Float placement="top-center" inside offsetY="lg">
-              <Spinner size="lg" aria-label="Loading users" />
-            </Float>
-          )
-        : null}
-    </Box>
-  );
-}
-
-/** The cards in the same four states as the table: placeholder, empty, loaded, or loaded and dimmed. */
-function CardsContent(props: UsersContentProps): React.JSX.Element {
-  const { result } = props;
-  if (result.data === null) {
-    return <UsersSkeleton />;
-  }
-  const { data } = result;
-  const isRefreshing = result.status === 'refreshing';
-  if (data.page.total === 0) {
-    return isRefreshing ? <UsersSkeleton /> : <UsersEmpty {...props} data={data} framed />;
-  }
-  return (
-    <Refreshable isRefreshing={isRefreshing}>
-      <Dock.Anchor>
-        <CardsView {...props} data={data} />
-      </Dock.Anchor>
-      <SelectionBar {...props} data={data} />
-    </Refreshable>
-  );
-}
-
-/** The list as a table or as cards, or the error if the first load failed. */
+/**
+ * The list as a table or as cards, whichever the view of the surrounding `DataTable.Root` is, or the error if the first
+ * load failed. `Content` and `Grid` pick between placeholders, `empty` and the rows themselves.
+ */
 export function UsersContent(props: UsersContentProps): React.JSX.Element {
   if (props.result.status === 'failed') {
     return <LoadFailed onRetry={props.onRetry} />;
   }
-  return props.list.view === 'table' ? <TableView {...props} /> : <CardsContent {...props} />;
+  const { data } = props.result;
+  const renderEmpty = (isFramed: boolean): React.ReactNode =>
+    data === null ? null : <UsersEmpty {...props} data={data} framed={isFramed} />;
+  return (
+    <Box>
+      <Dock.Anchor>
+        <Stack gap="lg">
+          <DataTable.Content empty={renderEmpty(false)} />
+          <DataTable.Grid<User>
+            columns={{ base: 1, sm: 2, lg: 3 }}
+            gap="md"
+            skeleton={<UserCardSkeleton />}
+            empty={renderEmpty(true)}
+          >
+            {(row) => (
+              <UserCard row={row} search={props.list.query.search} now={data?.now ?? 0} onCommand={props.onCommand} />
+            )}
+          </DataTable.Grid>
+          <DataTable.Pagination pageSizeOptions={PAGE_SIZE_OPTIONS} />
+        </Stack>
+      </Dock.Anchor>
+      {data !== null && data.page.total > 0 ? <SelectionBar {...props} data={data} /> : null}
+    </Box>
+  );
 }

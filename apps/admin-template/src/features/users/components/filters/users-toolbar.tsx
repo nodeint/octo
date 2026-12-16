@@ -5,8 +5,6 @@ import { DropdownMenu } from '@workspace/ds/dropdown-menu';
 import { Flex } from '@workspace/ds/flex';
 import { Icon } from '@workspace/ds/icon';
 import { Overflow } from '@workspace/ds/overflow';
-import { Toggle } from '@workspace/ds/toggle';
-import { ToggleGroup } from '@workspace/ds/toggle-group';
 
 import { ROLE_LABELS, STATUS_LABELS, USER_ROLES, USER_STATUSES, type UserRole, type UserStatus } from '../../model/user';
 import { hasActiveFilters, type UserQuery } from '../../model/user-query';
@@ -14,8 +12,6 @@ import { OptionSelect, type SelectOption } from '../../shared/option-select';
 import { COLUMN_LABELS } from '../list/users-columns';
 import { UsersFilterSubmenu } from './users-filter-submenu';
 import { UsersSearch } from './users-search';
-
-export type UsersView = 'table' | 'cards';
 
 type RoleFilter = UserRole | 'all';
 type StatusFilter = UserStatus | 'all';
@@ -30,34 +26,10 @@ const ROLE_FILTER_OPTIONS: readonly SelectOption<RoleFilter>[] = [
   ...USER_ROLES.map((role) => ({ label: ROLE_LABELS[role], value: role })),
 ];
 
-function isUsersView(value: unknown): value is UsersView {
-  return value === 'table' || value === 'cards';
-}
-
-function ViewSwitch({ view, onChange }: { view: UsersView, onChange: (view: UsersView) => void }): React.JSX.Element {
-  return (
-    <ToggleGroup
-      aria-label="View"
-      value={[view]}
-      onValueChange={(next) => {
-        const [value] = next;
-        if (isUsersView(value)) {
-          onChange(value);
-        }
-      }}
-    >
-      <Toggle value="table" shape="icon" aria-label="Table view"><Icon name="list" /></Toggle>
-      <Toggle value="cards" shape="icon" aria-label="Card view"><Icon name="grid" /></Toggle>
-    </ToggleGroup>
-  );
-}
-
 type UsersToolbarProps = {
   query: UserQuery
-  view: UsersView
-  /** Whether the view is forced, as on a narrow viewport, so the switch and column options are hidden. */
+  /** Whether the view is forced, as on a narrow viewport, so the view switch is hidden. */
   isViewFixed: boolean
-  onViewChange: (view: UsersView) => void
   onSearchChange: (search: string) => void
   onRoleChange: (role: UserRole | null) => void
   onStatusChange: (status: UserStatus | null) => void
@@ -113,7 +85,7 @@ function UsersFilters({ query, onRoleChange, onStatusChange, onClear }: UsersFil
  * Needs a surrounding `DataTable.Root`.
  */
 export function UsersToolbar(props: UsersToolbarProps): React.JSX.Element {
-  const { query, view, isViewFixed, onViewChange, onSearchChange, onRoleChange, onStatusChange, onClear } = props;
+  const { query, isViewFixed, onSearchChange, onRoleChange, onStatusChange, onClear } = props;
   return (
     <Flex direction="column">
       <Flex gap="sm" align="center" justify="space-between" wrap="wrap">
@@ -124,12 +96,10 @@ export function UsersToolbar(props: UsersToolbarProps): React.JSX.Element {
           </Flex>
           <UsersFilters query={query} onRoleChange={onRoleChange} onStatusChange={onStatusChange} onClear={onClear} />
         </Flex>
-        {isViewFixed ? null : (
-          <Flex gap="sm" align="center">
-            {view === 'table' ? <DataTable.ViewOptions labels={COLUMN_LABELS} /> : null}
-            <ViewSwitch view={view} onChange={onViewChange} />
-          </Flex>
-        )}
+        <Flex gap="sm" align="center">
+          <DataTable.ViewOptions labels={COLUMN_LABELS} />
+          {isViewFixed ? null : <DataTable.ViewSwitch />}
+        </Flex>
       </Flex>
     </Flex>
   );

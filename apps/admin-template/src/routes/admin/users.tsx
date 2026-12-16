@@ -73,12 +73,15 @@ export default function UsersPage({ loaderData }: Route.ComponentProps): React.R
     <Stack gap="xl">
       <UsersHeader onAdd={() => startForm(null)} />
       {result.status === 'failed' ? null : <UsersStats counts={result.data?.counts ?? null} isNarrow={list.isNarrow} />}
-      <DataTable.Root table={table} loading={result.status === 'loading' || result.status === 'refreshing'}>
+      <DataTable.Root
+        table={table}
+        loading={result.status === 'loading' || result.status === 'refreshing'}
+        view={list.view}
+        onViewChange={list.setView}
+      >
         <UsersToolbar
           query={query}
-          view={list.view}
           isViewFixed={list.isNarrow}
-          onViewChange={list.setView}
           onSearchChange={(search) => updateQuery({ search })}
           onRoleChange={(role) => updateQuery({ role })}
           onStatusChange={(status) => updateQuery({ status })}

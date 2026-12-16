@@ -50,5 +50,5 @@ function themeInitScript(storageKey: string, defaultMode: ThemeMode): string {
   return `try{(${applyStoredTheme.toString()})(${args})}catch(e){}`;
 }
 
-export { applyStoredTheme, isThemeMode, parseThemeMode, resolveTheme, THEME_STORAGE_KEY, themeInitScript };
+export { applyStoredTheme, parseThemeMode, resolveTheme, THEME_STORAGE_KEY, themeInitScript };
 export type { ResolvedTheme, ThemeMode };

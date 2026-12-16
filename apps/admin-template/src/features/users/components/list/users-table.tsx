@@ -5,12 +5,11 @@ import {
   type SortingState,
   useTable,
 } from '@tanstack/react-table';
-import { DataTable, type DataTableFeatures, dataTableFeatures } from '@workspace/ds/data-table';
-import { Stack } from '@workspace/ds/stack';
+import { type DataTableFeatures, dataTableFeatures } from '@workspace/ds/data-table';
 
 import type { UsersList } from '../../hooks/use-users-list';
 import type { User } from '../../model/user';
-import { PAGE_SIZE_OPTIONS, type UserPage, type UserSortField } from '../../model/user-query';
+import { type UserPage, type UserSortField } from '../../model/user-query';
 import type { UserCommand } from '../../shared/user-actions';
 import { useUsersColumns } from './users-columns';
 
@@ -57,14 +56,4 @@ export function useUsersTable(options: UsersTableOptions): ReactTable<DataTableF
     },
     onRowSelectionChange: (updater) => setSelection(functionalUpdate(updater, selection)),
   });
-}
-
-/** The table and its pager; the table comes from `useUsersTable` and the surrounding `DataTable.Root`. */
-export function UsersTable({ empty }: { empty: React.ReactNode }): React.JSX.Element {
-  return (
-    <Stack gap="lg">
-      <DataTable.Content empty={empty} />
-      <DataTable.Pagination pageSizeOptions={PAGE_SIZE_OPTIONS} />
-    </Stack>
-  );
 }

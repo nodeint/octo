@@ -2,7 +2,7 @@ import { isUserRole, isUserStatus, type User, type UserRole, type UserStatus } f
 
 const USER_SORT_FIELDS = ['name', 'lastActive', 'created'] as const;
 export type UserSortField = (typeof USER_SORT_FIELDS)[number];
-export type SortDirection = 'asc' | 'desc';
+type SortDirection = 'asc' | 'desc';
 
 type UserSort = Readonly<{ field: UserSortField, direction: SortDirection }>;
 
