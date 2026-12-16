@@ -17,6 +17,8 @@ type ContextValue = {
   /** The view per range of viewports: one run once the viewport is known, and one per change of view before. */
   viewRuns: readonly ResponsiveRun<View>[]
   setView: (view: View) => void
+  /** Scrolls back to the start of `Root` when it is above the viewport. */
+  revealStart: () => void
 };
 
 const DataTableContext = React.createContext<ContextValue | null>(null);

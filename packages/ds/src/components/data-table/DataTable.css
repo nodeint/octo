@@ -1,4 +1,9 @@
 @layer components {
+  /* Room above the toolbar when pagination scrolls back to the start, or its controls touch the edge above. */
+  [data-data-table='root'] {
+    scroll-margin-block-start: var(--space-md);
+  }
+
   :is([data-data-table='body'], [data-data-table='grid'])[data-refreshing] {
     opacity: var(--opacity-dim);
   }

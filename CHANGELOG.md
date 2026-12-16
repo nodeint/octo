@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `DataTable.Pagination` scrolls back to the start of `DataTable.Root` when the page or the page size changes and that
+  start is above the viewport.
 - `DataTable` shows its rows as a grid of items: add `DataTable.Grid`, and `DataTable.ViewSwitch` to change between it
   and `DataTable.Content`. `DataTable.Root` takes `view`, `defaultView` (`table` by default) and `onViewChange`, and
   `DataTable.ViewOptions` is hidden in the grid view. `view` also takes a view per breakpoint, such as

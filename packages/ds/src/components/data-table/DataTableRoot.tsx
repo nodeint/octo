@@ -7,6 +7,7 @@ import { useControllableState } from '../../lib/controllable-state';
 import { type Responsive, splitResponsive, useResponsive } from '../../lib/responsive';
 import { Stack } from '../stack';
 import { DataTableContext, type DataTableInstance, type View } from './DataTableContext';
+import { findScrollportTop, scrollToStartIfAbove } from './scrollToStartIfAbove';
 
 /** Holds the table for its parts and stacks them: toolbar, `Content` or `Grid`, then `Pagination`. */
 function Root<TData extends RowData>({
@@ -16,19 +17,29 @@ function Root<TData extends RowData>({
   defaultView = 'table',
   onViewChange,
   gap = 'md',
+  ref,
   ...props
 }: Root.Props<TData>): React.JSX.Element {
   const [view, setView] = useControllableState<Responsive<View>, View>(viewProp, defaultView, onViewChange);
   const resolvedView = useResponsive(view);
   const viewRuns = React.useMemo(() => splitResponsive(resolvedView ?? view), [resolvedView, view]);
+  const rootRef = React.useRef<HTMLDivElement>(null);
+  // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- the handle is made after the root has mounted
+  React.useImperativeHandle(ref, () => rootRef.current!, []);
+  const revealStart = React.useCallback(() => {
+    if (rootRef.current === null) {
+      throw new Error('[DataTable] Root has no element to scroll to');
+    }
+    scrollToStartIfAbove(rootRef.current, findScrollportTop(rootRef.current));
+  }, []);
   const value = React.useMemo(
     // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- rows go back to their table
-    () => ({ table: table as unknown as DataTableInstance<RowData>, loading, viewRuns, setView }),
-    [table, loading, viewRuns, setView]
+    () => ({ table: table as unknown as DataTableInstance<RowData>, loading, viewRuns, setView, revealStart }),
+    [table, loading, viewRuns, setView, revealStart]
   );
   return (
     <DataTableContext.Provider value={value}>
-      <Stack data-data-table="root" gap={gap} {...props} />
+      <Stack ref={rootRef} data-data-table="root" gap={gap} {...props} />
     </DataTableContext.Provider>
   );
 }
