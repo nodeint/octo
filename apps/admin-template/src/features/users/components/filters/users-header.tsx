@@ -13,7 +13,7 @@ export function UsersHeader({ onAdd }: { onAdd?: () => void }): React.JSX.Elemen
         {onAdd === undefined
           ? null
           : (
-              <Header.Action>
+              <Header.Action position='sticky' top="0">
                 <Button onClick={onAdd}><Icon name="plus" /> Add user</Button>
               </Header.Action>
             )}
