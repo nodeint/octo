@@ -105,13 +105,15 @@ const COLUMN_LABELS = { status: 'Status', email: 'Email', amount: 'Amount' };
 
 type PaymentsProps = {
   data?: Payment[]
+  loading?: boolean
   gap?: DataTable.Root.Props<Payment>['gap']
   content?: DataTable.Content.Props
   columns?: typeof COLUMNS
   pinning?: { start: string[], end: string[] }
 };
 
-function Payments({ data = PAYMENTS, gap, content, columns = COLUMNS, pinning }: PaymentsProps): React.JSX.Element {
+function Payments(props: PaymentsProps): React.JSX.Element {
+  const { data = PAYMENTS, loading, gap, content, columns = COLUMNS, pinning } = props;
   const table = useTable({
     features: dataTableFeatures,
     columns,
@@ -120,7 +122,7 @@ function Payments({ data = PAYMENTS, gap, content, columns = COLUMNS, pinning }:
     initialState: { pagination: { pageIndex: 0, pageSize: 10 }, columnPinning: pinning },
   });
   return (
-    <DataTable.Root table={table} gap={gap}>
+    <DataTable.Root table={table} loading={loading} gap={gap}>
       <Flex gap="sm" justify="space-between">
         <DataTable.Filter columnId="email" aria-label="Filter emails" placeholder="Filter emails..." width="md" />
         <DataTable.ViewOptions labels={COLUMN_LABELS} />
@@ -140,6 +142,7 @@ const meta = {
   tags: ['autodocs'],
   argTypes: {
     table: { table: { disable: true } },
+    loading: { control: 'boolean', description: 'Placeholder rows, or the last rows dimmed under a spinner.' },
     gap: { control: 'inline-radio', options: ['sm', 'md', 'lg'], description: 'The space between the parts.' },
   },
   parameters: {
@@ -161,7 +164,7 @@ export default meta;
 type Story = StoryObj<PaymentsProps>;
 
 export const Demo: Story = {
-  args: { gap: 'md' },
+  args: { gap: 'md', loading: false },
   parameters: { docs: { description: { story: 'Payments with every part: filter, column menu, selection, row actions and pages.' } } },
   render: (args) => <Payments {...args} />,
 };
@@ -169,6 +172,29 @@ export const Demo: Story = {
 export const Empty: Story = {
   parameters: { docs: { description: { story: 'Without rows the body shows the `empty` message of `DataTable.Content`.' } } },
   render: () => <Payments data={NO_PAYMENTS} />,
+};
+
+export const Loading: Story = {
+  parameters: { docs: { description: { story: '`loading` without rows keeps the header, fills the body with placeholder rows and hides the pagination.' } } },
+  render: () => <Payments loading data={NO_PAYMENTS} />,
+  play: async ({ canvas, canvasElement }) => {
+    await expect(canvas.getByRole('columnheader', { name: 'Email' })).toBeVisible();
+    await expect(canvasElement.querySelectorAll('[data-data-table="skeleton-row"]')).toHaveLength(10);
+    await expect(canvas.queryByText('No results.')).toBeNull();
+    await expect(canvas.queryByRole('button', { name: 'Next page' })).toBeNull();
+  },
+};
+
+export const Refreshing: Story = {
+  parameters: { docs: { description: { story: '`loading` with rows keeps them, dimmed and inert under a spinner, while sorting and paging stay available.' } } },
+  render: () => <Payments loading />,
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('status', { name: 'Loading' })).toBeVisible();
+    await expect(canvas.getByText('ken99@example.com').closest('tbody')).toHaveAttribute('inert');
+    await expect(canvas.getByRole('checkbox', { name: 'Select all rows on this page' })).toHaveAttribute('aria-disabled', 'true');
+    await expect(canvas.getByRole('button', { name: 'Amount' })).toBeEnabled();
+    await expect(canvas.getByRole('button', { name: 'Next page' })).toBeEnabled();
+  },
 };
 
 export const StickyHeaderAndFooter: Story = {

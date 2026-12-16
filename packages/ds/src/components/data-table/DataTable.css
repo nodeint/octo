@@ -8,6 +8,10 @@
       text-overflow: ellipsis;
     }
 
+    & [data-data-table='body'][data-refreshing] {
+      opacity: var(--opacity-dim);
+    }
+
     /* The filler can be narrower than the padding of a cell. */
     & [data-data-table='filler'] {
       padding: 0;

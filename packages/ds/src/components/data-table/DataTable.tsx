@@ -3,14 +3,16 @@
 import type { Column, Header, ReactTable, Row as TableRow, RowData } from '@tanstack/react-table';
 import * as React from 'react';
 
-import type { Box } from '../box';
+import { Box } from '../box';
 import { Checkbox } from '../checkbox';
 import { DropdownMenu } from '../dropdown-menu';
+import { Float } from '../float';
 import { Icon } from '../icon';
 import { Input } from '../input';
 import { List } from '../list';
 import { Pagination as PaginationBase } from '../pagination';
 import { Resizer } from '../resizer';
+import { Spinner } from '../spinner';
 import { Stack } from '../stack';
 import { Table } from '../table';
 import { CellDivider } from './CellDivider';
@@ -22,6 +24,7 @@ import {
   getPinnedHeaderProps,
   getPinnedProps,
 } from './pinning';
+import { SkeletonRows } from './SkeletonRows';
 
 type DataTableInstance<TData extends RowData> = ReactTable<DataTableFeatures, TData>;
 
@@ -34,6 +37,7 @@ const SELECTED_PAINT = BAND_PAINT;
 const MIN_COLUMN_WIDTH = 48;
 
 const DataTableContext = React.createContext<DataTableInstance<RowData> | null>(null);
+const LoadingContext = React.createContext(false);
 
 function useDataTable(part: string): DataTableInstance<RowData> {
   const table = React.useContext(DataTableContext);
@@ -52,11 +56,18 @@ function getColumnOrThrow(table: DataTableInstance<RowData>, columnId: string): 
 }
 
 /** Holds the table for its parts and stacks them: toolbar, `Content`, then `Pagination`. */
-function Root<TData extends RowData>({ table, gap = 'md', ...props }: Root.Props<TData>): React.JSX.Element {
+function Root<TData extends RowData>({
+  table,
+  loading = false,
+  gap = 'md',
+  ...props
+}: Root.Props<TData>): React.JSX.Element {
   return (
     // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- rows go back to their table
     <DataTableContext.Provider value={table as unknown as DataTableInstance<RowData>}>
-      <Stack data-data-table="root" gap={gap} {...props} />
+      <LoadingContext.Provider value={loading}>
+        <Stack data-data-table="root" gap={gap} {...props} />
+      </LoadingContext.Provider>
     </DataTableContext.Provider>
   );
 }
@@ -66,6 +77,11 @@ namespace Root {
   export type Props<TData extends RowData> = Stack.Props & {
     /** The instance from `useTable`, built with `dataTableFeatures`. */
     table: DataTableInstance<TData>
+    /**
+     * The rows are on their way. Without rows `Content` shows placeholder rows and `Pagination` is hidden; with rows it
+     * keeps them, dimmed and inert under a spinner.
+     */
+    loading?: boolean
   };
 }
 
@@ -214,6 +230,38 @@ function BodyRow({ table, row, isLast }: BodyRowProps): React.JSX.Element {
   );
 }
 
+type BodyProps = {
+  table: DataTableInstance<RowData>
+  isLoading: boolean
+  empty: React.ReactNode
+};
+
+function Body({ table, isLoading, empty }: BodyProps): React.JSX.Element {
+  const { rows } = table.getRowModel();
+  if (rows.length === 0) {
+    return (
+      <Table.Body>
+        {isLoading
+          ? <SkeletonRows table={table} paint={SURFACE_PAINT} />
+          : (
+              <Table.Row>
+                <Table.Cell colSpan={table.getVisibleLeafColumns().length + 1} textAlign="center" py="xl">
+                  {empty}
+                </Table.Cell>
+              </Table.Row>
+            )}
+      </Table.Body>
+    );
+  }
+  return (
+    <Table.Body data-data-table="body" data-refreshing={isLoading ? '' : undefined} inert={isLoading}>
+      {rows.map((row, index) => (
+        <BodyRow key={row.id} table={table} row={row} isLast={index === rows.length - 1} />
+      ))}
+    </Table.Body>
+  );
+}
+
 type FooterRowProps = {
   table: DataTableInstance<RowData>
   headers: Regions<Header<DataTableFeatures, RowData>>
@@ -288,47 +336,49 @@ function Content({
   ...props
 }: Content.Props): React.JSX.Element {
   const table = useDataTable('DataTable.Content');
+  const isLoading = React.useContext(LoadingContext);
   const { rows } = table.getRowModel();
+  const isFirstLoad = isLoading && rows.length === 0;
+  const isRefreshing = isLoading && rows.length > 0;
   const headerRows = getHeaderRows(table);
   const footerRows = getFilledFooterRows(headerRows);
   return (
-    <Table.Container
-      data-data-table="container"
-      maxHeight={maxHeight}
-      {...(table.getIsSomeColumnsPinned() ? SURFACE_PAINT : {})}
-    >
-      <Table.Root data-data-table="table" style={{ minWidth: table.getTotalSize(), ...style }} {...props}>
-        {children}
-        <ColumnGroup table={table} />
-        <Table.Header {...(stickyHeader ? STICKY_HEADER : {})}>
-          {headerRows.map(({ id, headers }) => (
-            <HeaderRow
-              key={id}
-              table={table}
-              headers={headers}
-              paint={stickyHeader ? BAND_PAINT : SURFACE_PAINT}
-            />
-          ))}
-        </Table.Header>
-        <Table.Body>
-          {rows.map((row, index) => (
-            <BodyRow key={row.id} table={table} row={row} isLast={index === rows.length - 1} />
-          ))}
-          {rows.length === 0 && (
-            <Table.Row>
-              <Table.Cell colSpan={table.getVisibleLeafColumns().length + 1} textAlign="center" py="xl">{empty}</Table.Cell>
-            </Table.Row>
-          )}
-        </Table.Body>
-        {footerRows.length > 0 && (
-          <Table.Footer {...(stickyFooter ? STICKY_FOOTER : {})}>
-            {footerRows.map(({ id, headers }) => (
-              <FooterRow key={id} table={table} headers={headers} />
+    // The spinner sits outside the frame, so it does not scroll with the rows.
+    <Box data-data-table="content" position="relative" width="full" aria-busy={isLoading}>
+      <Table.Container
+        data-data-table="container"
+        maxHeight={maxHeight}
+        {...(table.getIsSomeColumnsPinned() ? SURFACE_PAINT : {})}
+      >
+        <Table.Root data-data-table="table" style={{ minWidth: table.getTotalSize(), ...style }} {...props}>
+          {children}
+          <ColumnGroup table={table} />
+          <Table.Header {...(stickyHeader ? STICKY_HEADER : {})}>
+            {headerRows.map(({ id, headers }) => (
+              <HeaderRow
+                key={id}
+                table={table}
+                headers={headers}
+                paint={stickyHeader ? BAND_PAINT : SURFACE_PAINT}
+              />
             ))}
-          </Table.Footer>
-        )}
-      </Table.Root>
-    </Table.Container>
+          </Table.Header>
+          <Body table={table} isLoading={isLoading} empty={empty} />
+          {footerRows.length > 0 && !isFirstLoad && (
+            <Table.Footer {...(stickyFooter ? STICKY_FOOTER : {})}>
+              {footerRows.map(({ id, headers }) => (
+                <FooterRow key={id} table={table} headers={headers} />
+              ))}
+            </Table.Footer>
+          )}
+        </Table.Root>
+      </Table.Container>
+      {isRefreshing && (
+        <Float placement="middle-center" z="chrome">
+          <Spinner size="lg" />
+        </Float>
+      )}
+    </Box>
   );
 }
 
@@ -410,10 +460,12 @@ namespace ColumnHeader {
 
 /** The header check box: selects or clears every row of the current page. */
 function SelectAll<TData extends RowData>({ table }: SelectAll.Props<TData>): React.JSX.Element {
+  const isLoading = React.useContext(LoadingContext);
   const isAllSelected = table.getIsAllPageRowsSelected();
   return (
     <Checkbox.Root
       aria-label="Select all rows on this page"
+      disabled={isLoading}
       checked={isAllSelected}
       indeterminate={!isAllSelected && table.getIsSomePageRowsSelected()}
       onCheckedChange={(checked) => table.toggleAllPageRowsSelected(checked)}
@@ -519,8 +571,10 @@ namespace ViewOptions {
  * A `Pagination.Root` bound to the table. Without children it shows the range, the page size and the controls.
  * With server-side data, set `rowCount` on the table.
  */
-function Pagination({ pageSizeOptions, children, ...props }: Pagination.Props): React.JSX.Element {
+function Pagination({ pageSizeOptions, children, style, ...props }: Pagination.Props): React.JSX.Element {
   const table = useDataTable('DataTable.Pagination');
+  // Before the first rows there is no count to show; the bar keeps its space, so nothing moves when they arrive.
+  const isFirstLoad = React.useContext(LoadingContext) && table.getRowModel().rows.length === 0;
   const { pageIndex, pageSize } = table.state.pagination;
   return (
     <PaginationBase.Root
@@ -528,6 +582,7 @@ function Pagination({ pageSizeOptions, children, ...props }: Pagination.Props): 
       setPage={(page) => table.setPageIndex(page - 1)}
       perPage={pageSize}
       totalCount={table.getRowCount()}
+      style={isFirstLoad ? { ...style, visibility: 'hidden' } : style}
       {...props}
     >
       {children ?? (

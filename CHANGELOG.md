@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `DataTable.Root` takes `loading`. Without rows, `DataTable.Content` shows placeholder rows under the header and
+  `DataTable.Pagination` is hidden in place; with rows, they stay, dimmed and inert under a spinner.
 - Add `Overflow`, a headless row of actions that folds the ones that do not fit into a menu, measured against the
   space its host gives it. Use it inside `Toolbar`, `Header`, or any flex row. An item can switch to a compact form
   with `collapsed`, hide without a menu with `collapse={['hide']}`, or collapse together with another item with
