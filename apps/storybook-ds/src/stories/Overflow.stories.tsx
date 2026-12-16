@@ -10,6 +10,46 @@ import { Toolbar } from '@workspace/ds/toolbar';
 import * as React from 'react';
 import { expect, screen, spyOn, userEvent, waitFor } from 'storybook/test';
 
+import {
+  CompactRow,
+  contentSize,
+  DisclosureRow,
+  expectContainedInHost,
+  expectFillingRestore,
+  expectFoldedBesideTitle,
+  expectOneWarning,
+  expectOutOfFlow,
+  expectStable,
+  FillingHosts,
+  fixedButton,
+  FRAMES,
+  GrowingTriggerRow,
+  hiddenLabels,
+  HidingRow,
+  Host,
+  hostOf,
+  isInsideList,
+  isListWrapped,
+  LateItem,
+  listOf,
+  MeasuredTriggerRow,
+  menuRows,
+  nextFrames,
+  queryTrigger,
+  requireElement,
+  requireItem,
+  requireTrigger,
+  resizeOnce,
+  ScrollableFillingRow,
+  setWidth,
+  shownLabels,
+  snapshot,
+  StatusRow,
+  SwitchableTrigger,
+  untilMeasured,
+  untilShown,
+  widthsOf,
+} from '../support/overflow';
 import { browserPointer } from '../support/pointer';
 
 /* eslint-disable no-magic-numbers -- story data: widths and frame counts are the content */
@@ -19,9 +59,7 @@ const ACTIONS = [
   { value: 'delete', label: 'Delete' },
 ] as const;
 
-const FRAMES = 5;
 const TRUNCATE = { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } as const;
-const HALF_PIXEL = 0.5;
 
 function MenuRow({ value, label }: { value: string, label: string }): React.JSX.Element {
   return (
@@ -61,11 +99,6 @@ function ActionsMenu({ children, trigger, rows = ACTIONS.map((action) => action.
 const TOOLBAR_TRIGGER = (
   <DropdownMenu.Trigger render={<Toolbar.Button shape="icon" aria-label="More actions" />} />
 );
-
-/** A strip whose width the `play` functions set. Anything wider than the host is the host's problem, not the list's. */
-function Host({ width, children, ...props }: { width: number, children: React.ReactNode } & React.ComponentProps<'div'>) {
-  return <div data-testid="host" style={{ width }} {...props}>{children}</div>;
-}
 
 /**
  * `Select all` is pinned; the three actions fold, last first. With `foldFirst`, there is no pinned item and
@@ -122,116 +155,6 @@ function HeaderRow({ isWrapping = true }: { isWrapping?: boolean }): React.JSX.E
       </Overflow.Root>
     </Header.Root>
   );
-}
-
-function nextFrames(count: number): Promise<void> {
-  return new Promise((resolve) => {
-    const step = (left: number): void => {
-      if (left === 0) resolve();
-      else requestAnimationFrame(() => { step(left - 1); });
-    };
-    step(count);
-  });
-}
-
-function hostOf(canvasElement: HTMLElement): HTMLElement {
-  const host = canvasElement.querySelector<HTMLElement>('[data-testid="host"]');
-  if (host === null) throw new Error('The story has no host.');
-  return host;
-}
-
-function setWidth(canvasElement: HTMLElement, width: number): void {
-  hostOf(canvasElement).style.width = `${width}px`;
-}
-
-function itemsOf(canvasElement: HTMLElement): HTMLElement[] {
-  return [...canvasElement.querySelectorAll<HTMLElement>('[data-overflow="item"]')];
-}
-
-function hiddenLabels(canvasElement: HTMLElement): string[] {
-  return itemsOf(canvasElement).filter((item) => item.hasAttribute('data-collapsed')).map((item) => item.textContent);
-}
-
-function shownLabels(canvasElement: HTMLElement): string[] {
-  return itemsOf(canvasElement).filter((item) => !item.hasAttribute('data-collapsed')).map((item) => item.textContent);
-}
-
-function widthsOf(canvasElement: HTMLElement): Record<string, number> {
-  return Object.fromEntries(
-    itemsOf(canvasElement).map((item) => [item.textContent, item.getBoundingClientRect().width]),
-  );
-}
-
-function requireItem(canvasElement: HTMLElement, label: string): HTMLElement {
-  const item = itemsOf(canvasElement).find((candidate) => candidate.textContent === label);
-  if (item === undefined) throw new Error(`No item labelled ${label}`);
-  return item;
-}
-
-function requireElement(canvasElement: HTMLElement, selector: string): HTMLElement {
-  const element = canvasElement.querySelector<HTMLElement>(selector);
-  if (element === null) throw new Error(`Nothing matches ${selector}`);
-  return element;
-}
-
-function shownItems(canvasElement: HTMLElement): HTMLElement[] {
-  return itemsOf(canvasElement).filter((item) => !item.hasAttribute('data-collapsed'));
-}
-
-function isInsideList(canvasElement: HTMLElement): boolean {
-  const list = listOf(canvasElement).getBoundingClientRect();
-  const trigger = queryTrigger(canvasElement);
-  const shown = trigger === null ? shownItems(canvasElement) : [...shownItems(canvasElement), trigger];
-  return shown.every((element) => {
-    const box = element.getBoundingClientRect();
-    return box.left >= list.left - HALF_PIXEL && box.right <= list.right + HALF_PIXEL;
-  });
-}
-
-async function expectOutOfFlow(canvasElement: HTMLElement, label: string, naturalWidth: number): Promise<void> {
-  const item = requireItem(canvasElement, label);
-  await expect(item).toHaveAttribute('aria-hidden', 'true');
-  await expect(item).toHaveAttribute('inert');
-  await expect(item).toBeDisabled();
-  await expect(getComputedStyle(item).position).toBe('absolute');
-  await expect(getComputedStyle(item).visibility).toBe('hidden');
-  // The hidden item still reports the width it has when shown, which is what decides when it fits again.
-  await expect(Math.abs(item.getBoundingClientRect().width - naturalWidth)).toBeLessThan(HALF_PIXEL);
-}
-
-function listOf(canvasElement: HTMLElement): HTMLElement {
-  const list = canvasElement.querySelector<HTMLElement>('[data-overflow="list"]');
-  if (list === null) throw new Error('The story has no list.');
-  return list;
-}
-
-/** The width of every item and the gaps between them, which the list publishes. */
-function contentSize(canvasElement: HTMLElement): number {
-  return Number.parseFloat(listOf(canvasElement).style.getPropertyValue('--overflow-content-size'));
-}
-
-function queryTrigger(canvasElement: HTMLElement): HTMLElement | null {
-  return canvasElement.querySelector<HTMLElement>('[data-overflow="trigger"]');
-}
-
-function requireTrigger(canvasElement: HTMLElement): HTMLElement {
-  const trigger = queryTrigger(canvasElement);
-  if (trigger === null) throw new Error('The menu trigger is not mounted.');
-  return trigger;
-}
-
-/** A hidden set and the trigger, as one comparable value. */
-function snapshot(canvasElement: HTMLElement): string {
-  return `${hiddenLabels(canvasElement).join()}|${queryTrigger(canvasElement) === null ? 'no trigger' : 'trigger'}`;
-}
-
-/** Waits until the list has measured its items. */
-async function untilMeasured(canvasElement: HTMLElement): Promise<void> {
-  await waitFor(() => expect(contentSize(canvasElement)).toBeGreaterThan(0));
-}
-
-function menuRows(): string[] {
-  return screen.queryAllByRole('menuitem').map((row) => row.textContent);
 }
 
 const meta = {
@@ -581,54 +504,6 @@ export const WrapBoundary: Story = {
   },
 };
 
-async function expectFoldedBesideTitle(canvasElement: HTMLElement, width: number): Promise<void> {
-  // Narrower: the list is as wide as what it shows, so it fits beside the title again; the menu button is present and
-  // shares the line of the shown actions.
-  setWidth(canvasElement, width);
-  await waitFor(() => expect(queryTrigger(canvasElement)).not.toBeNull());
-  await nextFrames(2);
-  await expect(isListWrapped(canvasElement)).toBe(false);
-  await expect(hiddenLabels(canvasElement).length).toBeGreaterThan(0);
-  await expectStable(canvasElement);
-  await expectHiddenTakeNoSpace(canvasElement);
-}
-
-/** A hidden action adds neither width nor a gap: the shown actions and the menu button keep the list gap alone. */
-async function expectHiddenTakeNoSpace(canvasElement: HTMLElement): Promise<void> {
-  const gap = Number.parseFloat(getComputedStyle(listOf(canvasElement)).columnGap);
-  await expect(gap).toBeGreaterThan(0);
-
-  const hidden = itemsOf(canvasElement).filter((item) => item.hasAttribute('data-collapsed'));
-  for (const item of hidden) await expect(getComputedStyle(item).position).toBe('absolute');
-
-  const visible = [...shownItems(canvasElement), requireTrigger(canvasElement)]
-    .map((element) => element.getBoundingClientRect());
-  for (let index = 1; index < visible.length; index += 1) {
-    await expect(Math.abs(visible[index].left - visible[index - 1].right - gap)).toBeLessThan(HALF_PIXEL);
-  }
-  const span = (visible.at(-1)?.right ?? 0) - visible[0].left;
-  const occupied = visible.reduce((sum, box) => sum + box.width, 0) + gap * (visible.length - 1);
-  await expect(Math.abs(span - occupied)).toBeLessThan(HALF_PIXEL);
-}
-
-function isListWrapped(canvasElement: HTMLElement): boolean {
-  const title = requireElement(canvasElement, '[data-header="content"]');
-  return listOf(canvasElement).getBoundingClientRect().top >= title.getBoundingClientRect().bottom - 1;
-}
-
-async function expectStable(canvasElement: HTMLElement): Promise<void> {
-  const settled = snapshot(canvasElement);
-  for (let frame = 0; frame < FRAMES; frame += 1) {
-    await nextFrames(1);
-    await expect(snapshot(canvasElement)).toBe(settled);
-    const trigger = queryTrigger(canvasElement);
-    if (trigger === null) continue;
-    const [firstShown] = shownItems(canvasElement);
-    const offset = Math.abs(trigger.getBoundingClientRect().top - firstShown.getBoundingClientRect().top);
-    await expect(offset).toBeLessThan(HALF_PIXEL * 4);
-  }
-}
-
 function sizedButton(width: number): React.JSX.Element {
   return <Button variant="outline" style={{ width }} />;
 }
@@ -841,6 +716,405 @@ export const DuplicateValueWarns: Story = {
     try {
       await userEvent.click(canvas.getByRole('button', { name: 'Add a duplicate' }));
       await waitFor(() => expect(warn).toHaveBeenCalledWith(expect.stringContaining('"activate"')));
+    } finally {
+      warn.mockRestore();
+    }
+  },
+};
+
+/** Fits `Keep`, the compact form and `Last`, and not the full `Filters`. */
+const COMPACT_WIDTH = 240;
+/** Fits `Keep` and `Last` alone. */
+const WITHOUT_FILTERS_WIDTH = 162;
+
+export const CompactForm: Story = {
+  tags: ['!autodocs'],
+  parameters: {
+    docs: {
+      description: { story: 'An action with `collapsed` shows that shorter content when its full content does not fit.' },
+    },
+  },
+  render: () => <CompactRow />,
+  play: async ({ canvasElement, canvas }) => {
+    await untilMeasured(canvasElement);
+    await untilShown(canvasElement, ['Keep', 'Filters', 'Last']);
+    await expect(canvas.getByText('F')).not.toBeVisible();
+
+    setWidth(canvasElement, COMPACT_WIDTH);
+    await untilShown(canvasElement, ['Keep', 'F', 'Last']);
+    await expect(canvas.getByText('F')).toBeVisible();
+    await expect(canvas.getByText('Filters')).not.toBeVisible();
+  },
+};
+
+export const HidesWithoutMenu: Story = {
+  tags: ['!autodocs'],
+  parameters: {
+    docs: {
+      description: { story: 'An action with `collapse={[\'hide\']}` leaves the row, and no menu button appears.' },
+    },
+  },
+  render: () => (
+    <Host width={400}>
+      <Overflow.Root>
+        <Overflow.List render={<Stack orientation="horizontal" gap="0" />}>
+          <Overflow.Item value="keep" render={fixedButton(100)}>Keep</Overflow.Item>
+          <Overflow.Item value="extra" collapse={['hide']} render={fixedButton(160)}>Extra</Overflow.Item>
+          <ActionsMenu trigger={HEADER_TRIGGER} rows={[]} />
+        </Overflow.List>
+      </Overflow.Root>
+    </Host>
+  ),
+  play: async ({ canvasElement }) => {
+    await untilMeasured(canvasElement);
+    setWidth(canvasElement, 200);
+    await untilShown(canvasElement, ['Keep']);
+    await expect(hiddenLabels(canvasElement)).toEqual(['Extra']);
+    await expect(queryTrigger(canvasElement)).toBeNull();
+  },
+};
+
+export const CompactWidenNarrowAgain: Story = {
+  tags: ['!autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        story: 'Narrowing through the compact form until the action leaves, widening, and narrowing again gives the same row '
+          + 'at each width, and each row holds from frame to frame.',
+      },
+    },
+  },
+  render: () => <CompactRow collapse={['hide']} />,
+  play: async ({ canvasElement }) => {
+    await untilMeasured(canvasElement);
+    const steps = [
+      { width: COMPACT_WIDTH, shown: ['Keep', 'F', 'Last'] },
+      { width: WITHOUT_FILTERS_WIDTH, shown: ['Keep', 'Last'] },
+      { width: COMPACT_WIDTH, shown: ['Keep', 'F', 'Last'] },
+      { width: 400, shown: ['Keep', 'Filters', 'Last'] },
+      { width: COMPACT_WIDTH, shown: ['Keep', 'F', 'Last'] },
+      { width: WITHOUT_FILTERS_WIDTH, shown: ['Keep', 'Last'] },
+    ];
+    for (const { width, shown } of steps) {
+      setWidth(canvasElement, width);
+      await untilShown(canvasElement, shown);
+      await expectStable(canvasElement);
+    }
+  },
+};
+
+export const InactiveFormIsInert: Story = {
+  tags: ['!autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        story: 'Only the form that is shown can be reached: the other one is inert, out of the accessibility tree and skipped '
+          + 'by Tab. The check runs only under Vitest, which presses a real Tab.',
+      },
+    },
+  },
+  render: () => <CompactRow />,
+  play: async ({ canvasElement, canvas }) => {
+    const keys = await browserPointer();
+    if (keys === undefined) return;
+    await untilMeasured(canvasElement);
+
+    for (const step of [
+      { width: COMPACT_WIDTH, shown: 'F', inactive: 'Filters' },
+      { width: 400, shown: 'Filters', inactive: 'F' },
+    ]) {
+      setWidth(canvasElement, step.width);
+      await untilShown(canvasElement, ['Keep', step.shown, 'Last']);
+      const inactive = requireItem(canvasElement, step.inactive);
+      await expect(inactive).toHaveAttribute('inert');
+      await expect(inactive).toHaveAttribute('aria-hidden', 'true');
+      await expect(requireItem(canvasElement, step.shown)).not.toHaveAttribute('inert');
+
+      canvas.getByRole('button', { name: 'Keep' }).focus();
+      await keys.tab();
+      await expect(requireItem(canvasElement, step.shown)).toHaveFocus();
+      await keys.tab();
+      await expect(canvas.getByRole('button', { name: 'Last' })).toHaveFocus();
+    }
+  },
+};
+
+export const FocusMovesToCompactForm: Story = {
+  tags: ['!autodocs'],
+  parameters: {
+    docs: { description: { story: 'When the focused action switches to its compact form, focus moves to that form.' } },
+  },
+  render: () => <CompactRow />,
+  play: async ({ canvasElement, canvas }) => {
+    await untilMeasured(canvasElement);
+    canvas.getByRole('button', { name: 'Filters' }).focus();
+
+    setWidth(canvasElement, COMPACT_WIDTH);
+    await untilShown(canvasElement, ['Keep', 'F', 'Last']);
+    await waitFor(() => expect(requireItem(canvasElement, 'F')).toHaveFocus());
+  },
+};
+
+export const FocusMovesToNextItem: Story = {
+  tags: ['!autodocs'],
+  parameters: {
+    docs: { description: { story: 'When the focused action hides without a menu, focus moves to the next action shown.' } },
+  },
+  render: () => <HidingRow hides="Middle" />,
+  play: async ({ canvasElement, canvas }) => {
+    await untilMeasured(canvasElement);
+    canvas.getByRole('button', { name: 'Middle' }).focus();
+
+    setWidth(canvasElement, 250);
+    await untilShown(canvasElement, ['First', 'Final']);
+    await waitFor(() => expect(canvas.getByRole('button', { name: 'Final' })).toHaveFocus());
+  },
+};
+
+export const FocusMovesToNativeDisclosure: Story = {
+  tags: ['!autodocs'],
+  parameters: {
+    docs: { description: { story: 'Focus that leaves a hidden action lands on a native `summary`, which needs no `tabindex`.' } },
+  },
+  render: () => <DisclosureRow />,
+  play: async ({ canvasElement, canvas }) => {
+    await untilMeasured(canvasElement);
+    canvas.getByRole('button', { name: 'Middle' }).focus();
+
+    setWidth(canvasElement, 250);
+    await waitFor(() => expect(requireItem(canvasElement, 'Middle')).toHaveAttribute('data-collapsed'));
+    await waitFor(() => expect(canvasElement.querySelector('summary')).toHaveFocus());
+  },
+};
+
+export const FocusMovesToPreviousItem: Story = {
+  tags: ['!autodocs'],
+  parameters: {
+    docs: { description: { story: 'When the last action is focused and hides without a menu, focus moves to the one before it.' } },
+  },
+  render: () => <HidingRow hides="Final" />,
+  play: async ({ canvasElement, canvas }) => {
+    await untilMeasured(canvasElement);
+    canvas.getByRole('button', { name: 'Final' }).focus();
+
+    setWidth(canvasElement, 250);
+    await untilShown(canvasElement, ['First', 'Middle']);
+    await waitFor(() => expect(canvas.getByRole('button', { name: 'Middle' })).toHaveFocus());
+  },
+};
+
+export const FocusMovesToList: Story = {
+  tags: ['!autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        story: 'When the only focusable action hides without a menu, focus moves to the list, which is focusable until '
+          + 'focus leaves it.',
+      },
+    },
+  },
+  render: () => <HidingRow hides="Middle" isPlain />,
+  play: async ({ canvasElement, canvas }) => {
+    await untilMeasured(canvasElement);
+    const list = listOf(canvasElement);
+    await expect(list).not.toHaveAttribute('tabindex');
+    canvas.getByRole('button', { name: 'Middle' }).focus();
+
+    setWidth(canvasElement, 250);
+    await untilShown(canvasElement, ['First', 'Final']);
+    await waitFor(() => expect(list).toHaveFocus());
+    await expect(list).toHaveAttribute('tabindex', '-1');
+
+    list.blur();
+    await expect(list).not.toHaveAttribute('tabindex');
+  },
+};
+
+export const FirstMenuTransition: Story = {
+  tags: ['!autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        story: 'The first time the menu appears its button has not been measured. The row is planned again with the real '
+          + 'width before paint, and focus goes to the button once, from the action that only the second plan folds.',
+      },
+    },
+  },
+  render: () => <Host width={400}><MeasuredTriggerRow width={100} triggerWidth={160} /></Host>,
+  play: async ({ canvasElement, canvas }) => {
+    await untilMeasured(canvasElement);
+    await nextFrames(FRAMES);
+    canvas.getByRole('button', { name: 'B' }).focus();
+
+    await resizeOnce(canvasElement, 270);
+    await expect(hiddenLabels(canvasElement)).toEqual(['B', 'C']);
+    await expect(requireTrigger(canvasElement)).toHaveFocus();
+  },
+};
+
+export const OverestimatedTrigger: Story = {
+  tags: ['!autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        story: 'The menu button got narrower while it was not rendered. The first plan would fold the focused action; the '
+          + 'plan with the real width keeps it, so the action stays shown and focused.',
+      },
+    },
+  },
+  render: () => <SwitchableTrigger />,
+  play: async ({ canvasElement, canvas }) => {
+    await untilMeasured(canvasElement);
+    setWidth(canvasElement, 130);
+    await waitFor(() => expect(hiddenLabels(canvasElement)).toEqual(['B', 'C']));
+    setWidth(canvasElement, 400);
+    await waitFor(() => expect(queryTrigger(canvasElement)).toBeNull());
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Shorten the menu button' }));
+    await nextFrames(2);
+    const kept = canvas.getByRole('button', { name: 'B' });
+    kept.focus();
+
+    await resizeOnce(canvasElement, 110);
+    await expect(hiddenLabels(canvasElement)).toEqual(['C']);
+    await expect(kept).not.toHaveAttribute('inert');
+    await expect(kept).toHaveFocus();
+  },
+};
+
+export const FillRestoresAtTheSameWidths: Story = {
+  tags: ['!autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        story: 'A `fill` list takes the width of its host, a block or a stretched flex column, so its last action sits at the '
+          + 'end, and widening brings each action back at the width where it left.',
+      },
+    },
+  },
+  render: () => <FillingHosts />,
+  play: async ({ canvasElement, canvas }) => {
+    await nextFrames(FRAMES);
+    await expectFillingRestore(canvasElement);
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Use a flex column' }));
+    await expect(getComputedStyle(hostOf(canvasElement)).display).toBe('flex');
+    setWidth(canvasElement, 360);
+    await nextFrames(FRAMES);
+    await expectFillingRestore(canvasElement);
+  },
+};
+
+export const FillContainsInactiveForms: Story = {
+  tags: ['!autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        story: 'A hidden action or inactive form wider than a `fill` list does not make its host scroll sideways, and is '
+          + 'still measured at its natural width.',
+      },
+    },
+  },
+  render: () => <ScrollableFillingRow />,
+  play: async ({ canvasElement }) => { await expectContainedInHost(canvasElement); },
+};
+
+export const UseItemMovesFocusToNextItem: Story = {
+  tags: ['!autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        story: '`useItem` tells a part that its item hid, and `moveFocusOut` takes focus that was lost, as when a popup closes, '
+          + 'to the next action shown.',
+      },
+    },
+  },
+  render: () => <StatusRow labels={['Before', 'Status', 'After']} />,
+  play: async ({ canvasElement, canvas }) => {
+    await untilMeasured(canvasElement);
+    const status = canvas.getByTestId('status');
+    await expect(status).toHaveTextContent('shown');
+    await expect(canvasElement.ownerDocument.body).toHaveFocus();
+
+    setWidth(canvasElement, 250);
+    await waitFor(() => expect(status).toHaveTextContent('not shown'));
+    await waitFor(() => expect(canvas.getByRole('button', { name: 'After' })).toHaveFocus());
+  },
+};
+
+export const UseItemMovesFocusToPreviousItem: Story = {
+  tags: ['!autodocs'],
+  parameters: {
+    docs: {
+      description: { story: 'With no focusable action after the item, `moveFocusOut` takes lost focus to the one before it.' },
+    },
+  },
+  render: () => <StatusRow labels={['Before', 'Status']} />,
+  play: async ({ canvasElement, canvas }) => {
+    await untilMeasured(canvasElement);
+    await expect(canvasElement.ownerDocument.body).toHaveFocus();
+
+    setWidth(canvasElement, 150);
+    await waitFor(() => expect(canvas.getByTestId('status')).toHaveTextContent('not shown'));
+    await waitFor(() => expect(canvas.getByRole('button', { name: 'Before' })).toHaveFocus());
+  },
+};
+
+/** Mounts the action, renders it again, and expects `message` to have been warned exactly once. */
+
+export const MenuAndHideWarns: Story = {
+  tags: ['!autodocs'],
+  parameters: {
+    docs: { description: { story: 'In development, an action with both `\'menu\'` and `\'hide\'` warns once that `\'hide\'` is ignored.' } },
+  },
+  render: () => (
+    <LateItem>
+      <Overflow.Item value="export" collapse={['menu', 'hide']} render={<Button variant="outline" />}>Export</Overflow.Item>
+    </LateItem>
+  ),
+  play: async ({ canvasElement }) => {
+    await expectOneWarning(canvasElement, '"export" has collapse \'menu\' and \'hide\'');
+  },
+};
+
+export const IdWithCollapsedWarns: Story = {
+  tags: ['!autodocs'],
+  parameters: {
+    docs: { description: { story: 'In development, an action with both `id` and `collapsed` warns once, because both forms render the id.' } },
+  },
+  render: () => (
+    <LateItem>
+      <Overflow.Item id="export-action" value="export" collapsed="E" render={<Button variant="outline" />}>Export</Overflow.Item>
+    </LateItem>
+  ),
+  play: async ({ canvasElement }) => {
+    await expectOneWarning(canvasElement, '"export" has an id and collapsed');
+  },
+};
+
+export const UnsettledPassesWarn: Story = {
+  tags: ['!autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        story: 'In development, a menu button whose width follows the number of folded actions warns once that a resize took '
+          + 'more than three measurement passes.',
+      },
+    },
+  },
+  render: () => <GrowingTriggerRow />,
+  play: async ({ canvasElement }) => {
+    await untilMeasured(canvasElement);
+    await nextFrames(FRAMES);
+    const warn = spyOn(console, 'warn').mockImplementation(() => undefined);
+    try {
+      setWidth(canvasElement, 220);
+      await waitFor(() => expect(warn).toHaveBeenCalledWith(expect.stringContaining('took more than 3 measurement passes')));
+      for (const width of [400, 220]) {
+        setWidth(canvasElement, width);
+        await nextFrames(FRAMES);
+      }
+      await expect(warn).toHaveBeenCalledTimes(1);
     } finally {
       warn.mockRestore();
     }

@@ -1,12 +1,25 @@
+/** Where an item goes when even its smallest form does not fit. */
+type CollapseTarget = 'menu' | 'hide'
+
+/** How an item is shown when it is not shown in full. */
+type ItemState = 'compact' | 'menu' | 'hidden'
+
+/** The state of every item that is not shown in full, by value. */
+type ItemStates = ReadonlyMap<string, ItemState>
+
 /** One item of an overflow list, in DOM order. */
 type OverflowCandidate = Readonly<{
   value: string
-  /** Border-box inline size when shown. */
+  /** Border-box inline size of the full form. */
   width: number
+  /** Border-box inline size of the compact form, or `null` when the item has none. */
+  compactWidth: number | null
   /** Higher priority stays visible longer. */
   priority: number
-  /** Whether the item may move into the menu. */
-  collapsible: boolean
+  /** Where the item goes when it does not fit, or `null` when it stays. */
+  collapse: CollapseTarget | null
+  /** The value of the item this one leaves the row with, or `null`. A follower takes no steps of its own. */
+  follows: string | null
 }>
 
 type CollapseInput = Readonly<{
@@ -19,6 +32,8 @@ type CollapseInput = Readonly<{
   triggerWidth: number
 }>
 
+type CollapseStep = Readonly<{ value: string, state: ItemState }>
+
 /** Absorbs sub-pixel rounding in measured sizes. */
 const TOLERANCE = 0.5;
 
@@ -28,33 +43,9 @@ function rowWidth(widths: readonly number[], gap: number): number {
   return widths.reduce((sum, width) => sum + width, 0) + gap * (widths.length - 1);
 }
 
-/**
- * The values of the items to hide so the rest, and the menu trigger when something is hidden, fit `available`.
- * Collapsible items hide in ascending `priority`, ties last-first in DOM order.
- */
-function planCollapse({ items, available, gap, triggerWidth }: CollapseInput): ReadonlySet<string> {
-  const limit = available + TOLERANCE;
-  if (rowWidth(items.map((item) => item.width), gap) <= limit) return new Set();
-
-  const budget = available - triggerWidth - gap + TOLERANCE;
-  const hideOrder = items
-    .map((item, index) => ({ item, index }))
-    .filter(({ item }) => item.collapsible)
-    .sort((first, second) => first.item.priority - second.item.priority || second.index - first.index);
-
-  const hidden = new Set<string>();
-  const shownWidths = (): number[] => items.filter((item) => !hidden.has(item.value)).map((item) => item.width);
-  for (const { item } of hideOrder) {
-    if (rowWidth(shownWidths(), gap) <= budget) break;
-    hidden.add(item.value);
-  }
-  return hidden;
-}
-
 type ShownRowInput = Readonly<{
   items: readonly OverflowCandidate[]
-  /** The values of the items that left the row. */
-  hidden: ReadonlySet<string>
+  states: ItemStates
   /** `column-gap` of the list. */
   gap: number
   /** Border-box inline size of the menu trigger. */
@@ -62,14 +53,56 @@ type ShownRowInput = Readonly<{
 }>
 
 /**
- * The width of the row once `hidden` items have left it: the items that stay, then the menu trigger when anything is
- * hidden, with the gaps between them.
+ * The width of the row in `states`: the active form of each item that stays, then the menu trigger when any item is
+ * in the menu, with the gaps between them.
  */
-function shownRowWidth({ items, hidden, gap, triggerWidth }: ShownRowInput): number {
-  const widths = items.filter((item) => !hidden.has(item.value)).map((item) => item.width);
-  if (hidden.size > 0) widths.push(triggerWidth);
+function shownRowWidth({ items, states, gap, triggerWidth }: ShownRowInput): number {
+  const widths: number[] = [];
+  let hasMenu = false;
+  for (const item of items) {
+    const state = states.get(item.value);
+    if (state === undefined) widths.push(item.width);
+    else if (state === 'compact') widths.push(item.compactWidth ?? item.width);
+    else hasMenu ||= state === 'menu';
+  }
+  if (hasMenu) widths.push(triggerWidth);
   return rowWidth(widths, gap);
 }
 
-export { planCollapse, rowWidth, shownRowWidth };
-export type { OverflowCandidate };
+/** The steps one item can take, smallest loss first. A compact form that is not narrower is no step. */
+function stepsOf({ value, width, compactWidth, collapse }: OverflowCandidate): CollapseStep[] {
+  const steps: CollapseStep[] = [];
+  if (compactWidth !== null && compactWidth < width) steps.push({ value, state: 'compact' });
+  if (collapse !== null) steps.push({ value, state: collapse === 'menu' ? 'menu' : 'hidden' });
+  return steps;
+}
+
+/** Every step of the row, in the order they are taken: items by ascending priority, ties last-first in DOM order. */
+function collapseSteps(items: readonly OverflowCandidate[]): CollapseStep[] {
+  return items
+    .map((item, index) => ({ item, index }))
+    .filter(({ item }) => item.follows === null)
+    .sort((first, second) => first.item.priority - second.item.priority || second.index - first.index)
+    .flatMap(({ item }) => stepsOf(item));
+}
+
+/**
+ * The states that make the row, and the menu trigger when an item is in the menu, fit `available`. Steps are taken
+ * until the row fits, or until none is left. A follower is hidden in the step that removes the item it follows.
+ */
+function planCollapse(input: CollapseInput): ItemStates {
+  const { items, available } = input;
+  const states = new Map<string, ItemState>();
+  for (const { value, state } of collapseSteps(items)) {
+    if (shownRowWidth({ ...input, states }) <= available + TOLERANCE) break;
+    states.set(value, state);
+    if (state === 'compact') continue;
+    for (const item of items) {
+      if (item.follows === value) states.set(item.value, 'hidden');
+    }
+  }
+  return states;
+}
+
+export { planCollapse, shownRowWidth };
+export type { CollapseTarget, ItemState, ItemStates, OverflowCandidate };

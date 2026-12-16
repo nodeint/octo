@@ -3,7 +3,10 @@
 ## Unreleased
 
 - Add `Overflow`, a headless row of actions that folds the ones that do not fit into a menu, measured against the
-  space its host gives it. Use it inside `Toolbar`, `Header`, or any flex row.
+  space its host gives it. Use it inside `Toolbar`, `Header`, or any flex row. An item can switch to a compact form
+  with `collapsed`, hide without a menu with `collapse={['hide']}`, or collapse together with another item with
+  `follows`. `Overflow.List` takes `fill` to measure the full width of its host, and `Overflow.useItem()` reads
+  whether the current item is shown and moves focus out of it.
 - `Pagination.Root` wraps its parts onto another row when they do not fit, so the bar no longer runs off a phone
   screen. Pass `wrap="nowrap"` for the old behavior.
 - Add the `@workspace/ds/media-query` entry point, which exports `useMediaQuery`.

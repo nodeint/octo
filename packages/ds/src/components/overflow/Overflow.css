@@ -4,7 +4,7 @@
  *     so a max-content host wraps it with no empty room behind the last item, and a constrained host shrinks it below.
  *   - While it measures, Root sets that width to every item, so the list gets the room the host would give it and
  *     Root can tell when a hidden item fits again. It is set back before paint.
- *   - The list never sizes from its children: Root publishes its width.
+ *   - The list never sizes from its children: Root publishes its width. A filling list takes its host's width instead.
  *   - A hidden item leaves the flow: it is absolute, so it adds neither width nor a gap, and it keeps its natural
  *     width (nowrap makes its content width its shrink-to-fit width, and an explicit width still applies), which Root
  *     measures to decide when it fits again.
@@ -19,6 +19,10 @@
     max-inline-size: 100%;
   }
 
+  [data-overflow='list'][data-overflow-fill] {
+    inline-size: 100%;
+  }
+
   [data-overflow='item'],
   [data-overflow='trigger'] {
     flex-shrink: 0;
@@ -30,5 +34,12 @@
     inset-inline-start: 0;
     white-space: nowrap;
     visibility: hidden;
+  }
+
+  /* A form wider than a filling list would make the host scroll. One that is capped here cannot fit anyway. */
+  [data-overflow='list'][data-overflow-fill]:not([data-overflow-measuring]) > [data-overflow='item'][data-collapsed] {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow: clip;
   }
 }
