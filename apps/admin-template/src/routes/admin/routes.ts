@@ -9,6 +9,7 @@ export const adminRoutes = [
     layout('routes/admin/layout.tsx', [
       index('routes/admin/dashboard.tsx'),
       route('users', 'routes/admin/users.tsx'),
+      route('plans', 'routes/admin/plans.tsx'),
     ]),
   ]),
 ] satisfies RouteConfigEntry[];

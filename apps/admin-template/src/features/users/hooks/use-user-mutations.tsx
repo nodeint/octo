@@ -3,22 +3,11 @@ import { Toast } from '@workspace/ds/toast';
 import * as React from 'react';
 import { useFetcher } from 'react-router';
 
+import { type FormFields, toFormData } from '../../../lib/form-data';
 import type { StatusEntry, UserActionResult } from '../model/user-action';
 import type { DraftErrors } from '../model/user-rules';
 
 type ToastData = { readonly action?: React.ReactNode };
-
-type Fields = Readonly<Record<string, string | readonly string[]>>;
-
-function toFormData(fields: Fields): FormData {
-  const body = new FormData();
-  for (const [key, value] of Object.entries(fields)) {
-    for (const item of typeof value === 'string' ? [value] : value) {
-      body.append(key, item);
-    }
-  }
-  return body;
-}
 
 type UserMutationsOptions = {
   /** Runs after a change went through, so the page can close what started it. */
@@ -26,7 +15,7 @@ type UserMutationsOptions = {
 };
 
 export type UserMutations = Readonly<{
-  submit: (fields: Fields) => void
+  submit: (fields: FormFields) => void
   setStatuses: (entries: readonly StatusEntry[]) => void
   removeUsers: (ids: readonly string[]) => void
   formErrors: DraftErrors
@@ -40,7 +29,7 @@ export function useUserMutations({ onSucceeded }: UserMutationsOptions): UserMut
   const toast = Toast.useToastManager<ToastData>();
   const [formErrors, setFormErrors] = React.useState<DraftErrors>({});
 
-  const submit = React.useCallback((fields: Fields) => {
+  const submit = React.useCallback((fields: FormFields) => {
     void fetcher.submit(toFormData(fields), { method: 'post' });
   }, [fetcher]);
 

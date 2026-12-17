@@ -1,13 +1,12 @@
 import { Button } from '@workspace/ds/button';
 import { Dialog } from '@workspace/ds/dialog';
 import { Field } from '@workspace/ds/field';
-import { Float } from '@workspace/ds/float';
-import { Icon } from '@workspace/ds/icon';
 import { Input } from '@workspace/ds/input';
 import { Spinner } from '@workspace/ds/spinner';
 import { Switch } from '@workspace/ds/switch';
 import * as React from 'react';
 
+import { FormDialogFrame } from '../../../../components/form-dialog-frame';
 import { ROLE_LABELS, type User, USER_ROLES, type UserRole } from '../../model/user';
 import type { DraftErrors } from '../../model/user-rules';
 import { OptionSelect } from '../../shared/option-select';
@@ -33,19 +32,9 @@ type UserFormDialogProps = {
 export function UserFormDialog(props: UserFormDialogProps): React.JSX.Element {
   const { user, isOpen, onOpenChange, errors, isSubmitting, onSubmit } = props;
   return (
-    <Dialog.Root open={isOpen} onOpenChange={onOpenChange}>
-      <Dialog.Portal>
-        <Dialog.Backdrop />
-        <Dialog.Popup>
-          <Dialog.Content width="md">
-            <UserFormBody user={user} errors={errors} isSubmitting={isSubmitting} onSubmit={onSubmit} />
-            <Float placement="top-end" inside offset="sm">
-              <Dialog.CloseButton><Icon name="x" /></Dialog.CloseButton>
-            </Float>
-          </Dialog.Content>
-        </Dialog.Popup>
-      </Dialog.Portal>
-    </Dialog.Root>
+    <FormDialogFrame isOpen={isOpen} onOpenChange={onOpenChange}>
+      <UserFormBody user={user} errors={errors} isSubmitting={isSubmitting} onSubmit={onSubmit} />
+    </FormDialogFrame>
   );
 }
 

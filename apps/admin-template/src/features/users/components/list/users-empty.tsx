@@ -1,7 +1,8 @@
-import { Banner } from '@workspace/ds/banner';
 import { Button } from '@workspace/ds/button';
 import { Empty } from '@workspace/ds/empty';
 import { Icon } from '@workspace/ds/icon';
+
+import { LoadFailed as LoadFailedBanner } from '../../../../components/load-failed';
 
 /** `framed` draws the dashed border; leave it out inside a container that has a border of its own. */
 export function NoUsers({ onAdd, framed }: { onAdd: () => void, framed: boolean }): React.JSX.Element {
@@ -36,15 +37,10 @@ export function NoMatchingUsers({ onClear }: { onClear: () => void }): React.JSX
 
 export function LoadFailed({ onRetry }: { onRetry: () => void }): React.JSX.Element {
   return (
-    <Banner.Root variant="destructive">
-      <Banner.Icon><Icon name="triangle-alert" /></Banner.Icon>
-      <Banner.Content>
-        <Banner.Title>Could not load users</Banner.Title>
-        <Banner.Description>The user service did not respond. Try again in a moment.</Banner.Description>
-      </Banner.Content>
-      <Banner.Action>
-        <Button variant="outline" onClick={onRetry}><Icon name="refresh-cw" /> Retry</Button>
-      </Banner.Action>
-    </Banner.Root>
+    <LoadFailedBanner
+      title="Could not load users"
+      description="The user service did not respond. Try again in a moment."
+      onRetry={onRetry}
+    />
   );
 }
