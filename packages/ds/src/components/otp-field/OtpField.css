@@ -1,0 +1,35 @@
+@layer components {
+  [data-otp-field='root'],
+  [data-otp-field='group'] {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--field-gap);
+  }
+
+  /* A narrow container makes the row overflow: a code split across lines would read wrongly. */
+  [data-otp-field='root'] {
+    flex: none;
+    flex-wrap: nowrap;
+  }
+
+  /*
+ * Beats the recipe's `width`, `min-width`, `flex` and padding, so a slot never shrinks below square.
+ * The side reads the same variable as the recipe's height, so a grouped size keeps it square.
+ */
+  [data-otp-field='input'] {
+    flex: none;
+    width: var(--group-field-height, var(--field-height));
+    min-width: var(--group-field-height, var(--field-height));
+    padding-inline: 0;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* A short dash between groups, drawn by the element itself. */
+  [data-otp-field='separator'] {
+    flex: none;
+    width: calc(var(--field-gap) * 1.5);
+    height: var(--field-border-width);
+    background: var(--base-border);
+  }
+}

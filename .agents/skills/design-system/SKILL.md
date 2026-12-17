@@ -93,6 +93,7 @@ In the **Shape** column, `Single` is one component and `Compound` is a namespace
 | Field | `field` | Compound | A form control with its label, description, and error |
 | Input | `input` | Single | A single-line text field |
 | InputGroup | `input-group` | Compound | A field with icon, text, or button addons |
+| OtpField | `otp-field` | Compound | A one-time code entered one character per box |
 | RadioGroup | `radio-group` | Compound | One choice among a few visible options |
 | Select | `select` | Compound | A single choice from a known list |
 | SensitiveInput | `sensitive-input` | Compound | A password or API key field with show/hide and copy |

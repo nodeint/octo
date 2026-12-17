@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add `OtpField` for one-time codes
 - **Breaking:** `Dialog.Popup` and `AlertDialog.Popup` no longer paint the surface. Put a `Dialog.Content` or
   `AlertDialog.Content` inside the popup around the header, body and footer; `Panel.Root` props that went in the
   popup's `render` go on the content.

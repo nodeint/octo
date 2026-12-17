@@ -42,6 +42,7 @@ export * from './components/light-mode-toggle';
 export * from './components/link-button';
 export * from './components/list';
 export * from './components/media';
+export * from './components/otp-field';
 export * from './components/overflow';
 export * from './components/pagination';
 export * from './components/panel';
