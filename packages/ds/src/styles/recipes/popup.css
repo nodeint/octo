@@ -1,0 +1,94 @@
+/*
+ * Anchored panels: popover, tooltip, dropdown menu, context menu, select and combobox. A component sets the parts it
+ * needs on data-popup beside its own data attribute.
+ *   positioner  the Base UI positioner: stacking and focus ring
+ *   popup       the Base UI popup: only the slide-in and zoom-out motion from the side it opens toward. Fill, edge,
+ *               corner, padding and gap belong to the component
+ *   content     the panel in the popup: reads data-popup-width (sm, md, lg, xl, anchor) for its width
+ * Not the popup of a modal: a dialog or drawer popup is data-modal='popup' (modal.css).
+ * Layer, shadow and slide tokens keep the name `floating` (--z-floating, --elevation-floating, --floating-slide-distance):
+ * they are the tier shared with modals, toasts and the dock, not only with these panels.
+ * Motion reads `data-open` / `data-closed` (Base UI) and slides by `--floating-slide-distance`.
+ * The `overlay-*` keyframes live in utilities.css.
+ */
+[data-popup='positioner'] {
+  isolation: isolate;
+  z-index: var(--z-floating);
+  outline: none;
+}
+
+[data-popup='popup'] {
+  /* Base UI focuses the popup itself when it opens; the rows and fields in it show the focus, not the surface. */
+  outline: none;
+  transform-origin: var(--transform-origin);
+  animation-duration: var(--motion-duration-fast);
+
+  &[data-side='bottom'] {
+    --overlay-y: calc(var(--floating-slide-distance) * -1);
+  }
+
+  &[data-side='top'] {
+    --overlay-y: var(--floating-slide-distance);
+  }
+
+  &[data-side='inline-end'],
+  &[data-side='right'] {
+    --overlay-x: calc(var(--floating-slide-distance) * -1);
+  }
+
+  &[data-side='inline-start'],
+  &[data-side='left'] {
+    --overlay-x: var(--floating-slide-distance);
+  }
+
+  &[data-open],
+  &[data-state='delayed-open'] {
+    animation-name: overlay-slide-in;
+    animation-timing-function: var(--ease-enter);
+  }
+
+  &[data-closed] {
+    animation-name: overlay-zoom-out;
+    animation-timing-function: var(--ease-exit);
+    animation-fill-mode: forwards;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    & {
+      animation-duration: 1ms;
+    }
+  }
+}
+
+[data-popup='content'] {
+  min-width: var(--popup-w-sm);
+}
+
+/*
+ * Width of the panel: a step of the --popup-w-* scale, capped by the room the popup has left. `anchor` is as wide as the
+ * anchor (--anchor-width, set by Base UI), never narrower than the `sm` step.
+ */
+[data-popup='content'][data-popup-width] {
+  &[data-popup-width='sm'] {
+    --popup-w: var(--popup-w-sm);
+  }
+
+  &[data-popup-width='md'] {
+    --popup-w: var(--popup-w-md);
+  }
+
+  &[data-popup-width='lg'] {
+    --popup-w: var(--popup-w-lg);
+  }
+
+  &[data-popup-width='xl'] {
+    --popup-w: var(--popup-w-xl);
+  }
+
+  &[data-popup-width='anchor'] {
+    --popup-w: var(--anchor-width);
+    min-width: var(--popup-w-sm);
+  }
+
+  width: min(var(--popup-w), var(--available-width, 100vw));
+}

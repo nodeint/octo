@@ -83,7 +83,7 @@ function Positioner({
   return (
     <MenuPrimitive.Positioner
       data-dropdown-menu="positioner"
-      data-floating="positioner"
+      data-popup="positioner"
       align={align}
       alignOffset={alignOffset}
       side={side}
@@ -99,7 +99,7 @@ namespace Positioner {
 }
 
 function Popup(props: Popup.Props): React.JSX.Element {
-  return <MenuPrimitive.Popup data-dropdown-menu="popup" data-floating="popup" {...props} />;
+  return <MenuPrimitive.Popup data-dropdown-menu="popup" data-popup="popup" {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `DropdownMenu.Popup.Props`

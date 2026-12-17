@@ -75,6 +75,7 @@ export * from './components/trace';
 export * from './components/tree';
 export * from './lib/action';
 export * from './lib/field-width';
+export * from './lib/popup-width';
 export * from './lib/flex';
 export * from './lib/group-paint';
 export * from './lib/menu-item';

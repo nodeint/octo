@@ -261,7 +261,7 @@ function Positioner({
       anchor={anchor}
       data-chips={!!anchor}
       data-combobox="positioner"
-      data-floating="positioner"
+      data-popup="positioner"
       {...props}
     />
   );
@@ -273,7 +273,7 @@ namespace Positioner {
 }
 
 function Popup(props: Popup.Props): React.JSX.Element {
-  return <ComboboxPrimitive.Popup data-combobox="popup" data-field-size="md" data-floating="popup" {...props} />;
+  return <ComboboxPrimitive.Popup data-combobox="popup" data-field-size="md" data-popup="popup" {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Combobox.Popup.Props`

@@ -39,11 +39,10 @@ type BoxBaseProps<Element extends React.ElementType = 'div'> = useRender.Compone
   & BoxPaddingProps
   & {
     /**
-     * The width, a step of the `--surface-w-*` scale, `full`, `screen` for the width of the viewport, or `anchor` for
-     * the width of the anchor of a popup (`--anchor-width`, at least `--surface-w-sm`). Ignored while `bleed` covers
-     * the inline axis.
+     * The width, a step of the `--surface-w-*` scale, `full`, or `screen` for the width of the viewport. Ignored while
+     * `bleed` covers the inline axis.
      */
-    width?: BoxWidth | 'anchor';
+    width?: BoxWidth;
     /** The height, a step of the `--surface-h-*` scale, `full`, or `screen` for the height of the viewport. */
     height?: BoxHeight;
     /**

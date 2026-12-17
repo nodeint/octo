@@ -90,7 +90,7 @@ function Positioner({
     <TooltipPrimitive.Positioner
       ref={mergedRef}
       data-tooltip="positioner"
-      data-floating="positioner"
+      data-popup="positioner"
       align={align}
       alignOffset={alignOffset}
       side={side}
@@ -111,7 +111,7 @@ function Popup({ className, ...props }: Popup.Props): React.JSX.Element {
   return (
     <TooltipPrimitive.Popup
       data-tooltip="popup"
-      data-floating="popup"
+      data-popup="popup"
       className={className}
       {...props}
     />

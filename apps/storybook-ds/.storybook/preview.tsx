@@ -125,7 +125,7 @@ async function settleLayout(doc: Document): Promise<void> {
 async function matchPopupScreenshot(canvas: HTMLElement, id: string): Promise<void> {
   const doc = canvas.ownerDocument;
   await settleLayout(doc);
-  const popup = doc.querySelector("[data-floating='popup']");
+  const popup = doc.querySelector("[data-popup='popup']");
   // The layout wrappers fill the canvas width; the first component root is the story's own content.
   const content = Array.from(canvas.querySelectorAll<HTMLElement>('*')).find((element) => Object.values(element.dataset).includes('root')) ?? null;
   if (popup === null) throw new Error('No open popup to screenshot.');
@@ -152,7 +152,7 @@ async function matchToastScreenshot(doc: Document, id: string): Promise<void> {
  * By default only the story canvas is captured. A story that leaves a portal popup open sets
  * `parameters.screenshot`: `'page'` captures the whole page (the popup and its scrim), `'dialog'` captures
  * the open `dialog` or `alertdialog` with its border, and `'popup'` captures the story content with its open
- * floating popup (`[data-floating='popup']`). `'toast'` captures only the shown toasts.
+ * floating popup (`[data-popup='popup']`). `'toast'` captures only the shown toasts.
  */
 const matchScreenshot: NonNullable<Preview['afterEach']> = async (context) => {
   if (import.meta.env.MODE !== 'test') return;

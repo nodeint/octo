@@ -45,6 +45,15 @@
   --modal-w-xl: 60rem;
 
   /*
+   * Popup width: one step per `width` of the content of a popover, menu, select or combobox.
+   * Own scale, so a popup can be tuned without moving fields or boxes.
+   */
+  --popup-w-sm: 10.5rem;
+  --popup-w-md: 14rem;
+  --popup-w-lg: 19rem;
+  --popup-w-xl: 25rem;
+
+  /*
    * Control size: one step (xs … lg) owns height, inline padding, and gap.
    * --control-target-min is the touch target: 44px for a coarse pointer, 16px for a fine one.
    */

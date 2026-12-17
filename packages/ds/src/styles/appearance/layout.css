@@ -90,6 +90,12 @@
   --modal-w-md: 28rem;
   --modal-w-lg: 38.5rem;
   --modal-w-xl: 52.5rem;
+
+  /* Popup width: in step with the box width above. */
+  --popup-w-sm: 9.1875rem;
+  --popup-w-md: 12.25rem;
+  --popup-w-lg: 16.625rem;
+  --popup-w-xl: 21.875rem;
 }
 
 :root[data-appearance-layout='airy'] {
@@ -173,4 +179,9 @@
   --modal-w-md: 36rem;
   --modal-w-lg: 49.5rem;
   --modal-w-xl: 67.5rem;
+
+  --popup-w-sm: 11.8125rem;
+  --popup-w-md: 15.75rem;
+  --popup-w-lg: 21.375rem;
+  --popup-w-xl: 28.125rem;
 }

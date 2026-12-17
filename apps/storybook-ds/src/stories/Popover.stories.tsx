@@ -32,10 +32,12 @@ export const Demo: Story = {
       <Popover.Trigger render={<Button variant="outline" />}>Open popover</Popover.Trigger>
       <Popover.Portal><Popover.Positioner><Popover.Popup><Popover.Content width="xl">
         <Popover.Header>
-          <Popover.Title>Dimensions</Popover.Title>
-          <Popover.Description>Set the dimensions for the layer.</Popover.Description>
+          <Popover.HeaderContent>
+            <Popover.Title>Dimensions</Popover.Title>
+            <Popover.Description>Set the dimensions for the layer.</Popover.Description>
+          </Popover.HeaderContent>
         </Popover.Header>
-        <Field.Group>
+        <Popover.Body><Field.Group>
           <Field.Root orientation="horizontal">
             <Field.Label htmlFor="popover-demo-width">Width</Field.Label>
             <Input id="popover-demo-width" width="md" defaultValue="100%" />
@@ -52,7 +54,7 @@ export const Demo: Story = {
             <Field.Label htmlFor="popover-demo-max-height">Max. height</Field.Label>
             <Input id="popover-demo-max-height" width="md" defaultValue="none" />
           </Field.Root>
-        </Field.Group>
+        </Field.Group></Popover.Body>
       </Popover.Content></Popover.Popup></Popover.Positioner></Popover.Portal>
     </Popover.Root>
   ),
@@ -64,8 +66,10 @@ export const Basic: Story = {
       <Popover.Trigger render={<Button variant="outline" />}>Open Popover</Popover.Trigger>
       <Popover.Portal><Popover.Positioner align="start"><Popover.Popup><Popover.Content>
         <Popover.Header>
-          <Popover.Title>Dimensions</Popover.Title>
-          <Popover.Description>Set the dimensions for the layer.</Popover.Description>
+          <Popover.HeaderContent>
+            <Popover.Title>Dimensions</Popover.Title>
+            <Popover.Description>Set the dimensions for the layer.</Popover.Description>
+          </Popover.HeaderContent>
         </Popover.Header>
       </Popover.Content></Popover.Popup></Popover.Positioner></Popover.Portal>
     </Popover.Root>
@@ -96,10 +100,12 @@ export const WithForm: Story = {
       <Popover.Trigger render={<Button variant="outline" />}>Open Popover</Popover.Trigger>
       <Popover.Portal><Popover.Positioner align="start"><Popover.Popup><Popover.Content width="lg">
         <Popover.Header>
-          <Popover.Title>Dimensions</Popover.Title>
-          <Popover.Description>Set the dimensions for the layer.</Popover.Description>
+          <Popover.HeaderContent>
+            <Popover.Title>Dimensions</Popover.Title>
+            <Popover.Description>Set the dimensions for the layer.</Popover.Description>
+          </Popover.HeaderContent>
         </Popover.Header>
-        <Field.Group>
+        <Popover.Body><Field.Group>
           <Field.Root orientation="horizontal">
             <Field.Label htmlFor="popover-width">Width</Field.Label>
             <Input id="popover-width" width="md" defaultValue="100%" />
@@ -108,7 +114,28 @@ export const WithForm: Story = {
             <Field.Label htmlFor="popover-height">Height</Field.Label>
             <Input id="popover-height" width="md" defaultValue="25px" />
           </Field.Root>
-        </Field.Group>
+        </Field.Group></Popover.Body>
+      </Popover.Content></Popover.Popup></Popover.Positioner></Popover.Portal>
+    </Popover.Root>
+  ),
+};
+
+export const WithFooter: Story = {
+  name: 'With Footer',
+  render: (args) => (
+    <Popover.Root {...args}>
+      <Popover.Trigger render={<Button variant="outline" />}>Open Popover</Popover.Trigger>
+      <Popover.Portal><Popover.Positioner align="start"><Popover.Popup><Popover.Content width="lg">
+        <Popover.Header>
+          <Popover.HeaderContent>
+            <Popover.Title>Discard changes</Popover.Title>
+            <Popover.Description>Unsaved changes to the layer are lost.</Popover.Description>
+          </Popover.HeaderContent>
+        </Popover.Header>
+        <Popover.Footer>
+          <Button variant="outline" size="sm">Cancel</Button>
+          <Button size="sm">Discard</Button>
+        </Popover.Footer>
       </Popover.Content></Popover.Popup></Popover.Positioner></Popover.Portal>
     </Popover.Root>
   ),
@@ -132,8 +159,10 @@ export const Rtl: Story = {
           <Popover.Trigger render={<Button variant="outline" />}>{label}</Popover.Trigger>
           <Popover.Portal><Popover.Positioner side={side}><Popover.Popup dir="rtl"><Popover.Content>
             <Popover.Header>
-              <Popover.Title>الأبعاد</Popover.Title>
-              <Popover.Description>تعيين الأبعاد للطبقة.</Popover.Description>
+              <Popover.HeaderContent>
+                <Popover.Title>الأبعاد</Popover.Title>
+                <Popover.Description>تعيين الأبعاد للطبقة.</Popover.Description>
+              </Popover.HeaderContent>
             </Popover.Header>
           </Popover.Content></Popover.Popup></Popover.Positioner></Popover.Portal>
         </Popover.Root>

@@ -3,6 +3,7 @@ import { useRender } from '@base-ui/react/use-render';
 
 import { withDefaultVariant } from '../../lib/action';
 import type { MenuItemPaint, MenuItemVariant } from '../../lib/menu-item';
+import type { PopupWidth } from '../../lib/popup-width';
 import { Action } from '../action';
 import { Icon as IconBase } from '../icon';
 import { Stack } from '../stack';
@@ -27,15 +28,16 @@ namespace Root {
  * The surface of a popup of rows: an elevated base column. It grows with its rows and scrolls only when the popup
  * runs out of room in the viewport; pass `maxHeight` to cap it sooner.
  * Put it inside the popup of a menu, select or combobox, around the `List` parts.
- * `width="anchor"` makes it as wide as the trigger.
+ * `width` is a step of the `--popup-w-*` scale; `anchor` makes it as wide as the trigger.
  */
 function PopupContent({ width = 'sm', ...props }: PopupContent.Props): React.JSX.Element {
   return (
     <Stack
       data-list="popup-content"
+      data-popup="content"
+      data-popup-width={width}
       tone="base"
       emphasis="surface-elevate"
-      width={width}
       p="xs"
       gap="xs"
       radius="sm"
@@ -50,7 +52,10 @@ function PopupContent({ width = 'sm', ...props }: PopupContent.Props): React.JSX
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `List.PopupContent.Props`
 namespace PopupContent {
-  export type Props = Stack.Props;
+  export type Props = Omit<Stack.Props, 'width'> & {
+    /** A step of the `--popup-w-*` scale, or `anchor` for the width of the trigger. Defaults to `sm`. */
+    width?: PopupWidth;
+  };
 }
 
 /** A set of rows. Put a `List.GroupHeader` first and name the group with `aria-labelledby` pointing at its `id`. */

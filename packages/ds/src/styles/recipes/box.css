@@ -135,7 +135,7 @@
   }
 }
 
-/* width: a step of the box size scale on that axis, `full` for 100%, `screen` for the viewport, or `anchor` for the width of a popup's anchor. */
+/* width: a step of the box size scale on that axis, `full` for 100% or `screen` for the viewport. */
 [data-box-width] {
   &[data-box-width='xs'] {
     width: var(--surface-w-xs);
@@ -179,12 +179,6 @@
 
   &[data-box-width='screen'] {
     width: 100vw;
-  }
-
-  /* --anchor-width is set by Base UI on a popup; the minimum keeps a narrow anchor from breaking the layout. */
-  &[data-box-width='anchor'] {
-    width: var(--anchor-width);
-    min-width: var(--surface-w-sm);
   }
 }
 

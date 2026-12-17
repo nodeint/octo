@@ -14,6 +14,21 @@
 - Add the `--modal-w-sm`, `--modal-w-md`, `--modal-w-lg` and `--modal-w-xl` tokens: the width scale of dialogs and
   drawers, apart from the box width scale. A dialog is now capped by the screen width less a gutter instead of
   switching at a breakpoint, so `sm` and `md` dialogs are narrower than the screen between 24rem and 40rem.
+- **Breaking:** the width of the panel of a popup is a step of the new `--popup-w-*` scale (`sm`, `md`, `lg`, `xl`) or
+  `anchor`, instead of `--surface-w-*`. `Popover.Content` takes `width="anchor"` in place of `anchorWidth`, and
+  `Popover.Content` and `List.PopupContent` (so the content of a menu, select and combobox) no longer take the other
+  box width steps. `Box` no longer takes `width="anchor"`.
+- **Breaking:** `Popover.Content` is a `Panel.Root` (size `sm`, painted as an elevated base surface), and its parts are
+  the `Panel` parts: `Popover.Header` is a `Panel.Header`, and `Popover.Title` and `Popover.Description` render the
+  panel header title and description. It no longer takes `inset`, and takes the `Panel.Root` props. Add
+  `Popover.HeaderContent`, `Popover.HeaderAction`, `Popover.HeaderMedia`, `Popover.Body` and `Popover.Footer`; put the
+  title and description in a `Popover.HeaderContent`, and the content between header and footer in a
+  `Popover.Body`.
+- **Breaking:** the `data-floating` attribute of anchored panels (popover, tooltip, menus, select, combobox) is now
+  `data-popup`, with the parts `positioner`, `popup` and `content`; the recipe file is `popup.css`. A selector such
+  as `[data-floating='popup']` becomes `[data-popup='popup']`. The `floating` tokens
+  (`--z-floating`, `--elevation-floating`, `--floating-slide-distance`) keep their names.
+- Add the `--popup-w-sm`, `--popup-w-md`, `--popup-w-lg` and `--popup-w-xl` tokens, apart from the box width scale.
 - `Avatar.Fallback` takes `tone` and `emphasis` to paint its background; without `tone` it stays neutral.
 - `DataTable.Pagination` scrolls back to the start of `DataTable.Root` when the page or the page size changes and that
   start is above the viewport.

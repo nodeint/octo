@@ -30,7 +30,7 @@ export function ProfilePopover({ edit, user, onClose, children }: ProfilePopover
         <Popover.Portal>
           <Popover.Positioner anchor={anchorRef} align="start" sideOffset={({ anchor }) => -anchor.height}>
             <Popover.Popup>
-              <Popover.Content anchorWidth>
+              <Popover.Content width="anchor">
                 {shownEdit === null ? null : <ProfileEditor edit={shownEdit} user={user} onClose={onClose} />}
               </Popover.Content>
             </Popover.Popup>

@@ -113,7 +113,7 @@ function Positioner({
       alignItemWithTrigger={alignItemWithTrigger}
       data-align-trigger={alignItemWithTrigger}
       data-select="positioner"
-      data-floating="positioner"
+      data-popup="positioner"
       {...props}
     />
   );
@@ -126,7 +126,7 @@ namespace Positioner {
 
 function Popup(props: Popup.Props): React.JSX.Element {
   const size = React.useContext(SizeContext);
-  return <SelectPrimitive.Popup data-select="popup" data-field-size={size} data-floating="popup" {...props} />;
+  return <SelectPrimitive.Popup data-select="popup" data-field-size={size} data-popup="popup" {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Select.Popup.Props`

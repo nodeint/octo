@@ -3,7 +3,8 @@
 import { Popover as PopoverPrimitive } from '@base-ui/react/popover';
 import * as React from 'react';
 
-import { Box } from '../box';
+import type { PopupWidth } from '../../lib/popup-width';
+import { Panel } from '../panel';
 
 /**
  * A popover: assemble `Popover.Root`, a `Popover.Trigger`, and in a `Popover.Portal` a `Popover.Positioner` that
@@ -48,7 +49,7 @@ function Positioner({
   return (
     <PopoverPrimitive.Positioner
       data-popover="positioner"
-      data-floating="positioner"
+      data-popup="positioner"
       align={align}
       alignOffset={alignOffset}
       side={side}
@@ -69,7 +70,7 @@ function Popup({ className, ...props }: Popup.Props): React.JSX.Element {
   return (
     <PopoverPrimitive.Popup
       data-popover="popup"
-      data-floating="popup"
+      data-popup="popup"
       className={className}
       {...props}
     />
@@ -81,22 +82,20 @@ namespace Popup {
   export type Props = PopoverPrimitive.Popup.Props;
 }
 
-/** The panel, painted as an elevated base surface. Put it inside a `Popover.Popup`, around the header and body. */
-function Content({ className, width, inset, anchorWidth, ...props }: Content.Props): React.JSX.Element {
+/**
+ * The popover's surface: a `Panel.Root` painted as an elevated base surface, so its parts are the `Panel` parts. Its
+ * `width` sizes the whole popover. Put it inside a `Popover.Popup`, around the header, body and footer.
+ */
+function Content({ className, width, size = 'sm', ...props }: Content.Props): React.JSX.Element {
   return (
-    <Box
+    <Panel.Root
       data-popover="content"
-      data-inset={inset}
-      data-width={anchorWidth ? 'anchor' : undefined}
+      data-popup="content"
+      data-popup-width={width}
+      size={size}
       tone="base"
       emphasis="surface-elevate"
-      width={width}
-      p="md"
-      {...(inset === 'none' && { px: '0', py: '0' })}
-      gap="sm"
-      radius="md"
       shadow="floating"
-      bordered={true}
       className={className}
       {...props}
     />
@@ -105,27 +104,60 @@ function Content({ className, width, inset, anchorWidth, ...props }: Content.Pro
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Popover.Content.Props`
 namespace Content {
-  export type Props = React.ComponentProps<'div'> & {
-    /** A step of the `--surface-w-*` scale or `full`. Omitted, the popover is as wide as its content. */
-    width?: Box.Width;
-    /** `none` drops the padding and caps the height to the viewport, for content that paints its own edges. */
-    inset?: 'none';
-    /** Match the width of the anchor, for a panel that opens over its own field. Use it without `width`. */
-    anchorWidth?: boolean;
+  export type Props = Omit<Panel.Root.Props, 'width'> & {
+    /**
+     * A step of the `--popup-w-*` scale, or `anchor` for the width of the anchor, for a panel that opens over its own
+     * field. Omitted, the popover is as wide as its content.
+     */
+    width?: PopupWidth;
   };
 }
 
 function Header({ className, ...props }: Header.Props): React.JSX.Element {
-  return <div data-popover="header" className={className} {...props} />;
+  return <Panel.Header data-popover="header" className={className} {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Popover.Header.Props`
 namespace Header {
-  export type Props = React.ComponentProps<'div'>;
+  export type Props = Panel.Header.Props;
 }
 
-function Title({ className, ...props }: Title.Props): React.JSX.Element {
-  return <PopoverPrimitive.Title data-popover="title" className={className} {...props} />;
+function HeaderMedia({ className, ...props }: HeaderMedia.Props): React.JSX.Element {
+  return <Panel.HeaderMedia data-popover="header-media" className={className} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Popover.HeaderMedia.Props`
+namespace HeaderMedia {
+  export type Props = Panel.HeaderMedia.Props;
+}
+
+function HeaderContent({ className, ...props }: HeaderContent.Props): React.JSX.Element {
+  return <Panel.HeaderContent data-popover="header-content" className={className} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Popover.HeaderContent.Props`
+namespace HeaderContent {
+  export type Props = Panel.HeaderContent.Props;
+}
+
+function HeaderAction({ className, ...props }: HeaderAction.Props): React.JSX.Element {
+  return <Panel.HeaderAction data-popover="header-action" className={className} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Popover.HeaderAction.Props`
+namespace HeaderAction {
+  export type Props = Panel.HeaderAction.Props;
+}
+
+function Title({ className, render, ...props }: Title.Props): React.JSX.Element {
+  return (
+    <PopoverPrimitive.Title
+      data-popover="title"
+      className={className}
+      render={render ?? <Panel.HeaderTitle />}
+      {...props}
+    />
+  );
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Popover.Title.Props`
@@ -133,13 +165,40 @@ namespace Title {
   export type Props = PopoverPrimitive.Title.Props;
 }
 
-function Description({ className, ...props }: Description.Props): React.JSX.Element {
-  return <PopoverPrimitive.Description data-popover="description" className={className} {...props} />;
+function Description({ className, render, ...props }: Description.Props): React.JSX.Element {
+  return (
+    <PopoverPrimitive.Description
+      data-popover="description"
+      className={className}
+      render={render ?? <Panel.HeaderDescription />}
+      {...props}
+    />
+  );
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Popover.Description.Props`
 namespace Description {
   export type Props = PopoverPrimitive.Description.Props;
+}
+
+/** The content between header and footer. For a tall popover use a `Panel.ScrollArea` instead. */
+function Body({ className, ...props }: Body.Props): React.JSX.Element {
+  return <Panel.Body data-popover="body" className={className} {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Popover.Body.Props`
+namespace Body {
+  export type Props = Panel.Body.Props;
+}
+
+/** The band of actions. They are right-aligned unless `justify` says otherwise. */
+function Footer({ className, ...props }: Footer.Props): React.JSX.Element {
+  return <Panel.Footer data-popover="footer" className={className} justify="flex-end" {...props} />;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Popover.Footer.Props`
+namespace Footer {
+  export type Props = Panel.Footer.Props;
 }
 
 /**
@@ -155,4 +214,20 @@ namespace Anchor {
   export type Props = PopoverPrimitive.Trigger.Props;
 }
 
-export { Anchor, Content, Description, Header, Popup, Portal, Positioner, Root, Title, Trigger };
+export {
+  Anchor,
+  Body,
+  Content,
+  Description,
+  Footer,
+  Header,
+  HeaderAction,
+  HeaderContent,
+  HeaderMedia,
+  Popup,
+  Portal,
+  Positioner,
+  Root,
+  Title,
+  Trigger,
+};
