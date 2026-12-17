@@ -1,7 +1,6 @@
 import { Badge } from '@workspace/ds/badge';
 import { Button } from '@workspace/ds/button';
 import { DropdownMenu } from '@workspace/ds/dropdown-menu';
-import { Icon } from '@workspace/ds/icon';
 import { Text } from '@workspace/ds/text';
 
 import type { ProfileEdit } from './profile-editor';

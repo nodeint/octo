@@ -1,5 +1,6 @@
 import { Badge } from '@workspace/ds/badge';
 import { Button } from '@workspace/ds/button';
+import { Icon } from '@workspace/ds/icon';
 import { useMediaQuery } from '@workspace/ds/media-query';
 import { Separator } from '@workspace/ds/separator';
 import { Stack } from '@workspace/ds/stack';
@@ -13,7 +14,6 @@ import { PhoneRow } from './profile/phone-row';
 import type { ProfileEdit } from './profile/profile-editor';
 import { ProfilePopover } from './profile/profile-popover';
 import { ProfileRow, ProfileValue } from './profile/profile-row';
-import { Icon } from '@workspace/ds/icon';
 
 /** The width below which the settings dialog is full screen. */
 const MOBILE_QUERY = '(width < 40rem)';

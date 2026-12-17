@@ -1,5 +1,4 @@
 import { DropdownMenu } from '@workspace/ds/dropdown-menu';
-import { Icon } from '@workspace/ds/icon';
 import { Media } from '@workspace/ds/media';
 import { Text } from '@workspace/ds/text';
 
