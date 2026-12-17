@@ -28,9 +28,9 @@ export function ProfilePopover({ edit, user, onClose, children }: ProfilePopover
       <Stack ref={anchorRef} gap="0">{children}</Stack>
       <Popover.Root open={edit !== null} onOpenChange={(isOpen) => (isOpen ? undefined : onClose())}>
         <Popover.Portal>
-          <Popover.Positioner anchor={anchorRef} align="start" sideOffset={({ anchor }) => -anchor.height}>
+          <Popover.Positioner anchor={anchorRef} align="end" sideOffset={({ anchor }) => -anchor.height + 10}>
             <Popover.Popup>
-              <Popover.Content width="anchor">
+              <Popover.Content width="xl" size='lg'>
                 {shownEdit === null ? null : <ProfileEditor edit={shownEdit} user={user} onClose={onClose} />}
               </Popover.Content>
             </Popover.Popup>

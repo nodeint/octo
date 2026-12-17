@@ -50,8 +50,8 @@
    */
   --popup-w-sm: 10.5rem;
   --popup-w-md: 14rem;
-  --popup-w-lg: 19rem;
-  --popup-w-xl: 25rem;
+  --popup-w-lg: 24rem;
+  --popup-w-xl: 33rem;
 
   /*
    * Control size: one step (xs … lg) owns height, inline padding, and gap.
