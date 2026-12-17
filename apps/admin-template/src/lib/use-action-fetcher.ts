@@ -7,9 +7,11 @@ import { type FormFields, toFormData } from './form-data';
 
 const NO_FIELD_ERRORS: FieldErrors<never> = {};
 
-type ActionFetcherOptions = {
+export type ActionFetcherOptions = {
   /** Runs after a change went through, so the page can close what started it. */
   onSucceeded: () => void
+  /** Sent with every submission, for a route action that serves more than one feature. */
+  baseFields?: FormFields
 };
 
 export type ActionFetcher<Field extends string> = Readonly<{
@@ -21,15 +23,15 @@ export type ActionFetcher<Field extends string> = Readonly<{
 
 /** Sends changes to the route action and reports each outcome as a toast, or as errors on the open form. */
 export function useActionFetcher<Intent extends string, Field extends string>(
-  { onSucceeded }: ActionFetcherOptions,
+  { onSucceeded, baseFields }: ActionFetcherOptions,
 ): ActionFetcher<Field> {
   const fetcher = useFetcher<ActionResult<Intent, Field>>();
   const toast = Toast.useToastManager();
   const [formErrors, setFormErrors] = React.useState<FieldErrors<Field>>(NO_FIELD_ERRORS);
 
   const submit = React.useCallback((fields: FormFields) => {
-    void fetcher.submit(toFormData(fields), { method: 'post' });
-  }, [fetcher]);
+    void fetcher.submit(toFormData({ ...baseFields, ...fields }), { method: 'post' });
+  }, [fetcher, baseFields]);
 
   const announce = React.useEffectEvent((result: ActionResult<Intent, Field>) => {
     if (!result.ok) {

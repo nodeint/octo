@@ -25,6 +25,7 @@ const NAV_GROUPS: readonly NavGroup[] = [
     label: 'Business',
     items: [
       { label: 'Organizations', icon: 'building', to: '/admin/organizations' },
+      { label: 'Subscriptions', icon: 'file-text', to: '/admin/billing' },
       { label: 'Plans', icon: 'tag', to: '/admin/plans' },
     ],
   },

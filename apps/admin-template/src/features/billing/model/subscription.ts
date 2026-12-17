@@ -1,4 +1,7 @@
-export type SubscriptionStatus = 'trialing' | 'active' | 'past_due' | 'canceled';
+import type { Plan } from '../../plans/model/plan';
+
+export const SUBSCRIPTION_STATUSES = ['trialing', 'active', 'past_due', 'canceled'] as const;
+export type SubscriptionStatus = (typeof SUBSCRIPTION_STATUSES)[number];
 
 export const SUBSCRIPTION_STATUS_LABELS: Readonly<Record<SubscriptionStatus, string>> = {
   trialing: 'Trialing',
@@ -21,6 +24,12 @@ export type Subscription = Readonly<{
   canceledAt: string | null
 }>;
 
+export function isBillingInterval(value: unknown): value is BillingInterval {
+  return value === 'month' || value === 'year';
+}
+
+export const BILLING_INTERVAL_LABELS: Readonly<Record<BillingInterval, string>> = { month: 'Monthly', year: 'Yearly' };
+
 /** D10: a subscriber has access, so a canceled subscription does not count. */
 function isSubscribed(subscription: Subscription): boolean {
   return subscription.status !== 'canceled';
@@ -35,4 +44,49 @@ export function countSubscribersByPlan(subscriptions: readonly Subscription[]): 
     }
   }
   return counts;
+}
+
+/** What `subscription` pays per billing period, in cents. */
+export function toAmount(subscription: Subscription, plan: Plan): number {
+  return subscription.interval === 'year' ? plan.yearlyPrice : plan.monthlyPrice;
+}
+
+const MONTHS_PER_YEAR = 12;
+
+/** D7: the monthly recurring revenue of the active and past-due subscriptions, rounded to whole cents. */
+function computeMrr(
+  subscriptions: readonly Subscription[],
+  findPlan: (planId: string) => Plan | undefined,
+): number {
+  let total = 0;
+  for (const subscription of subscriptions) {
+    const plan = findPlan(subscription.planId);
+    if (plan !== undefined && (subscription.status === 'active' || subscription.status === 'past_due')) {
+      total += subscription.interval === 'year' ? plan.yearlyPrice / MONTHS_PER_YEAR : plan.monthlyPrice;
+    }
+  }
+  return Math.round(total);
+}
+
+export type BillingStats = Readonly<{
+  /** Cents. */
+  mrr: number
+  active: number
+  trialing: number
+  pastDue: number
+}>;
+
+export function computeBillingStats(
+  subscriptions: readonly Subscription[],
+  findPlan: (planId: string) => Plan | undefined,
+): BillingStats {
+  const count = (status: SubscriptionStatus): number => (
+    subscriptions.filter((subscription) => subscription.status === status).length
+  );
+  return {
+    mrr: computeMrr(subscriptions, findPlan),
+    active: count('active'),
+    trialing: count('trialing'),
+    pastDue: count('past_due'),
+  };
 }

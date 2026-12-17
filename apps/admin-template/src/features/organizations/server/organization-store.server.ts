@@ -44,6 +44,16 @@ function checkInput(input: OrganizationInput, editingId?: string): { name: strin
   return draft;
 }
 
+/** The organization with this id, or `undefined`. Reads without waiting, for code that is already part of a request. */
+export function findOrganization(id: string): Organization | undefined {
+  return getStore().organizations.find((organization) => organization.id === id);
+}
+
+/** Every organization's name by id: the lookup billing's queries take instead of reading organizations (D6). */
+export function listOrganizationNames(): ReadonlyMap<string, string> {
+  return new Map(getStore().organizations.map((organization) => [organization.id, organization.name]));
+}
+
 export async function listOrganizations(
   query: OrganizationQuery,
 ): Promise<{ page: OrganizationPage, counts: OrganizationCounts }> {

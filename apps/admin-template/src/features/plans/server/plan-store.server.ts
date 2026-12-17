@@ -35,6 +35,11 @@ export function listActivePlans(): readonly Plan[] {
   return getStore().plans.filter((plan) => plan.status === 'active');
 }
 
+/** Every plan, archived ones included. Reads without waiting, like {@link findPlan}. */
+export function listAllPlans(): readonly Plan[] {
+  return getStore().plans;
+}
+
 export async function listPlans(query: PlanQuery): Promise<PlanList> {
   await simulateLatency();
   return queryPlans(getStore().plans, query);
