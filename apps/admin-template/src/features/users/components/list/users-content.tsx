@@ -4,11 +4,11 @@ import { DataTable } from '@workspace/ds/data-table';
 import { Dock } from '@workspace/ds/dock';
 import { Stack } from '@workspace/ds/stack';
 
+import { PAGE_SIZE_OPTIONS } from '../../../../lib/list-query';
 import type { UsersData, UsersDataState } from '../../hooks/use-users-data';
 import type { UsersList } from '../../hooks/use-users-list';
 import type { User } from '../../model/user';
 import { formatUserCount } from '../../model/user-count';
-import { PAGE_SIZE_OPTIONS } from '../../model/user-query';
 import type { UserCommand } from '../../shared/user-actions';
 import { UserCard } from './users-cards';
 import { LoadFailed, NoMatchingUsers, NoUsers } from './users-empty';

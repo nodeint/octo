@@ -1,5 +1,5 @@
-import type { UserStatus } from './user';
-import type { DraftErrors } from './user-rules';
+import type { ActionFailure, ActionSuccess } from '../../../lib/action';
+import type { UserDraftField, UserStatus } from './user';
 
 const USER_INTENTS = ['create', 'update', 'set-status', 'restore-status', 'delete'] as const;
 export type UserIntent = (typeof USER_INTENTS)[number];
@@ -12,16 +12,8 @@ export type StatusEntry = Readonly<{ id: string, status: UserStatus }>;
 
 /** What the route action returns to the page. */
 export type UserActionResult =
-  | Readonly<{
-    ok: true
-    intent: UserIntent
-    message: string
+  | (ActionSuccess<UserIntent> & Readonly<{
     /** Set after a status change: submit it as `restore-status` to undo. */
     undo?: readonly StatusEntry[]
-  }>
-  | Readonly<{
-    ok: false
-    intent: UserIntent
-    message: string
-    fieldErrors: DraftErrors
-  }>;
+  }>)
+  | ActionFailure<UserIntent, UserDraftField>;

@@ -1,65 +1,31 @@
+import { type ListPage, paginate, parsePaging, parseSort, serializePaging,type Sort } from '../../../lib/list-query';
 import { isUserRole, isUserStatus, type User, type UserRole, type UserStatus } from './user';
 
 const USER_SORT_FIELDS = ['name', 'lastActive', 'created'] as const;
 export type UserSortField = (typeof USER_SORT_FIELDS)[number];
-type SortDirection = 'asc' | 'desc';
-
-type UserSort = Readonly<{ field: UserSortField, direction: SortDirection }>;
+type UserSort = Sort<UserSortField>;
 
 export type UserQuery = Readonly<{
   search: string
   role: UserRole | null
   status: UserStatus | null
   sort: UserSort
-  /** 1-based. */
   page: number
   pageSize: number
 }>;
 
-const SMALL_PAGE_SIZE = 10;
-const MEDIUM_PAGE_SIZE = 25;
-const LARGE_PAGE_SIZE = 50;
-
-export const PAGE_SIZE_OPTIONS = [SMALL_PAGE_SIZE, MEDIUM_PAGE_SIZE, LARGE_PAGE_SIZE] as const;
 const DEFAULT_SORT: UserSort = { field: 'created', direction: 'desc' };
-
-const [DEFAULT_PAGE_SIZE] = PAGE_SIZE_OPTIONS;
-
-function isSortField(value: string): value is UserSortField {
-  return USER_SORT_FIELDS.some((field) => field === value);
-}
-
-function isPageSize(value: number): value is (typeof PAGE_SIZE_OPTIONS)[number] {
-  return PAGE_SIZE_OPTIONS.some((option) => option === value);
-}
-
-/** Reads `sort` as `field` (ascending) or `-field` (descending); anything else is the default sort. */
-function parseSort(value: string | null): UserSort {
-  if (value === null) {
-    return DEFAULT_SORT;
-  }
-  const direction: SortDirection = value.startsWith('-') ? 'desc' : 'asc';
-  const field = value.replace(/^-/u, '');
-  return isSortField(field) ? { field, direction } : DEFAULT_SORT;
-}
-
-function parsePositiveInteger(value: string | null, fallback: number): number {
-  const parsed = Number(value);
-  return Number.isInteger(parsed) && parsed > 0 ? parsed : fallback;
-}
 
 /** Turns URL search params into a query. Unknown or malformed values fall back to defaults. */
 export function parseUserQuery(params: URLSearchParams): UserQuery {
   const role = params.get('role');
   const status = params.get('status');
-  const pageSize = parsePositiveInteger(params.get('pageSize'), DEFAULT_PAGE_SIZE);
   return {
     search: params.get('q')?.trim() ?? '',
     role: isUserRole(role) ? role : null,
     status: isUserStatus(status) ? status : null,
-    sort: parseSort(params.get('sort')),
-    page: parsePositiveInteger(params.get('page'), 1),
-    pageSize: isPageSize(pageSize) ? pageSize : DEFAULT_PAGE_SIZE,
+    sort: parseSort(params.get('sort'), USER_SORT_FIELDS, DEFAULT_SORT),
+    ...parsePaging(params),
   };
 }
 
@@ -75,14 +41,8 @@ export function serializeUserQuery(query: UserQuery): URLSearchParams {
   if (query.status !== null) {
     params.set('status', query.status);
   }
-  if (query.sort.field !== DEFAULT_SORT.field || query.sort.direction !== DEFAULT_SORT.direction) {
-    params.set('sort', `${query.sort.direction === 'desc' ? '-' : ''}${query.sort.field}`);
-  }
-  if (query.page !== 1) {
-    params.set('page', String(query.page));
-  }
-  if (query.pageSize !== DEFAULT_PAGE_SIZE) {
-    params.set('pageSize', String(query.pageSize));
+  for (const [key, value] of serializePaging(query, DEFAULT_SORT)) {
+    params.set(key, value);
   }
   return params;
 }
@@ -122,14 +82,7 @@ function compareUsers(sort: UserSort): (left: User, right: User) => number {
   };
 }
 
-export type UserPage = Readonly<{
-  rows: readonly User[]
-  /** Users matching the filters, across all pages. */
-  total: number
-  /** The page actually shown: the requested page, clamped into range. */
-  page: number
-  pageCount: number
-}>;
+export type UserPage = ListPage<User>;
 
 /** Filters, sorts and slices `users` for one page. A page past the end shows the last page. */
 export function queryUsers(users: readonly User[], query: UserQuery): UserPage {
@@ -138,10 +91,7 @@ export function queryUsers(users: readonly User[], query: UserQuery): UserPage {
     .filter((user) => query.status === null || user.status === query.status)
     .filter((user) => query.search === '' || matchesSearch(user, query.search))
     .sort(compareUsers(query.sort));
-  const pageCount = Math.max(1, Math.ceil(matching.length / query.pageSize));
-  const page = Math.min(query.page, pageCount);
-  const start = (page - 1) * query.pageSize;
-  return { rows: matching.slice(start, start + query.pageSize), total: matching.length, page, pageCount };
+  return paginate(matching, query.page, query.pageSize);
 }
 
 export type UserCounts = Readonly<Record<UserStatus | 'all', number>>;

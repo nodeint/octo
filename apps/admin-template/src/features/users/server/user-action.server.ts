@@ -1,8 +1,9 @@
+import { readText, RuleError, runAction } from '../../../lib/action';
 import { isUserStatus } from '../model/user';
 import { isUserIntent, type StatusEntry, type UserActionResult, type UserIntent } from '../model/user-action';
 import { formatUserCount } from '../model/user-count';
-import { isCompleteDraft, readText, readUserDraft } from '../model/user-rules';
-import { createUser, deleteUsers, setUserStatuses, updateUser, UserRuleError } from './user-store.server';
+import { isCompleteDraft, readUserDraft } from '../model/user-rules';
+import { createUser, deleteUsers, setUserStatuses, updateUser } from './user-store.server';
 
 function isStatusEntry(value: unknown): value is StatusEntry {
   return typeof value === 'object'
@@ -16,7 +17,7 @@ function isStatusEntry(value: unknown): value is StatusEntry {
 function readStatusEntries(form: FormData): StatusEntry[] {
   const parsed: unknown = JSON.parse(readText(form, 'entries') || '[]');
   if (!Array.isArray(parsed) || !parsed.every(isStatusEntry)) {
-    throw new UserRuleError('The request is malformed.');
+    throw new RuleError('The request is malformed.');
   }
   return parsed;
 }
@@ -88,17 +89,10 @@ function runIntent(intent: UserIntent, form: FormData): Promise<UserActionResult
 }
 
 /** Runs the change a form asks for. A broken rule is a result the page shows; anything else is an error. */
-export async function handleUserAction(form: FormData): Promise<UserActionResult> {
-  const intent = form.get('intent');
-  if (!isUserIntent(intent)) {
-    throw new Error('The request names an unknown user action.');
-  }
-  try {
-    return await runIntent(intent, form);
-  } catch (error) {
-    if (error instanceof UserRuleError) {
-      return { ok: false, intent, message: error.message, fieldErrors: error.fieldErrors };
-    }
-    throw error;
-  }
+export function handleUserAction(form: FormData): Promise<UserActionResult> {
+  return runAction(form, {
+    isIntent: isUserIntent,
+    run: (intent) => runIntent(intent, form),
+    subject: 'user action',
+  });
 }

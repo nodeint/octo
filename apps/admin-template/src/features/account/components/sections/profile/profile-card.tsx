@@ -1,7 +1,5 @@
-import { ActionCard, toErrors } from '../shared/action-card';
+import { ActionCard } from '../shared/action-card';
 import { PROFILE_ACTION_PATH } from './use-profile-submit';
-
-export { toErrors };
 
 type ProfileCardProps = Omit<React.ComponentProps<typeof ActionCard>, 'actionPath'>;
 

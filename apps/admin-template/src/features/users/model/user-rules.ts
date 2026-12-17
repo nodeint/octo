@@ -1,15 +1,10 @@
+import { type FieldErrors, readText } from '../../../lib/action';
 import type { User, UserDraft, UserDraftField, UserRole } from './user';
 import { isUserRole } from './user';
 
-export type DraftErrors = Readonly<Partial<Record<UserDraftField, string>>>;
+export type DraftErrors = FieldErrors<UserDraftField>;
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/u;
-
-/** A text field of the form; a missing field or a file reads as empty. */
-export function readText(form: FormData, key: string): string {
-  const value = form.get(key);
-  return typeof value === 'string' ? value : '';
-}
 
 /** Reads a draft from form data. A missing or unknown role is left out so validation reports it. */
 export function readUserDraft(form: FormData): { name: string, email: string, role: UserRole | null } {
