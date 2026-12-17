@@ -5,7 +5,6 @@ import { Collapsible } from '@workspace/ds/collapsible';
 import { Drawer } from '@workspace/ds/drawer';
 import { Icon } from '@workspace/ds/icon';
 import { List } from '@workspace/ds/list';
-import { Panel } from '@workspace/ds/panel';
 import { Sidebar } from '@workspace/ds/sidebar';
 import { Stack } from '@workspace/ds/stack';
 import { Tooltip } from '@workspace/ds/tooltip';
@@ -96,7 +95,7 @@ function SidebarOverlay(
         <Drawer.Backdrop />
         <Drawer.Viewport>
           <Drawer.Popup aria-label={label}>
-            <Drawer.Content render={<Panel.Root size="sm" tone="base" emphasis="surface-elevate" shadow="overlay" />}>
+            <Drawer.Content size="sm">
               {children}
             </Drawer.Content>
           </Drawer.Popup>

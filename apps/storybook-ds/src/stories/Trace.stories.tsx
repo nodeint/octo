@@ -281,7 +281,7 @@ export const DialogStory: Story = {
               </Trace.Icon>
             </Trace.Line>
           </Dialog.Trigger>
-          <Dialog.Portal><Dialog.Backdrop /><Dialog.Popup>
+          <Dialog.Portal><Dialog.Backdrop /><Dialog.Popup><Dialog.Content>
             <Dialog.Header>
               <Dialog.HeaderContent>
                 <Dialog.Title>Searched the web for cache keys</Dialog.Title>
@@ -316,7 +316,7 @@ export const DialogStory: Story = {
               </Trace.Root>
             </Dialog.Body>
             <Float placement="top-end" inside offset="sm"><Dialog.CloseButton><Icon name="x" /></Dialog.CloseButton></Float>
-          </Dialog.Popup></Dialog.Portal>
+          </Dialog.Content></Dialog.Popup></Dialog.Portal>
         </Dialog.Root>
       </Trace.Root>
     );

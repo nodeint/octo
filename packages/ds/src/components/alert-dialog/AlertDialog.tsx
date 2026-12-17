@@ -11,7 +11,7 @@ type Size = 'md' | 'sm';
 
 /**
  * An alert dialog: assemble `AlertDialog.Root`, a `AlertDialog.Trigger`, and in a `AlertDialog.Portal` a
- * `AlertDialog.Backdrop` and the `AlertDialog.Popup`.
+ * `AlertDialog.Backdrop` and the `AlertDialog.Popup` that holds an `AlertDialog.Content`.
  */
 function Root(props: Root.Props): React.JSX.Element {
   return <AlertDialogPrimitive.Root {...props} />;
@@ -58,14 +58,13 @@ namespace Backdrop {
   export type Props = AlertDialogPrimitive.Backdrop.Props;
 }
 
-/** The dialog surface. It is a `Panel` by default, so its parts are the `Panel` parts. */
-function Popup({ className, render, size = 'md', ...props }: Popup.Props): React.JSX.Element {
+/** The dialog's popup: it places, sizes and animates the dialog. The surface is the `AlertDialog.Content` inside it. */
+function Popup({ className, size = 'md', ...props }: Popup.Props): React.JSX.Element {
   return (
     <AlertDialogPrimitive.Popup
       data-size={size}
-      render={render ?? <Panel.Root tone="base" emphasis="surface-elevate" />}
       data-alert-dialog="popup"
-      data-modal="content"
+      data-modal="popup"
       data-modal-placement="centered"
       className={className}
       {...props}
@@ -79,6 +78,28 @@ namespace Popup {
     /** The width of the dialog. Default `md`. */
     size?: Size;
   };
+}
+
+/**
+ * The dialog's surface: a `Panel.Root` painted as an elevated base surface, so its parts are the `Panel` parts. Place
+ * it inside `AlertDialog.Popup`.
+ */
+function Content({ className, ...props }: Content.Props): React.JSX.Element {
+  return (
+    <Panel.Root
+      data-alert-dialog="content"
+      data-modal="content"
+      tone="base"
+      emphasis="surface-elevate"
+      className={className}
+      {...props}
+    />
+  );
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `AlertDialog.Content.Props`
+namespace Content {
+  export type Props = Panel.Root.Props;
 }
 
 function Header({ className, ...props }: Header.Props): React.JSX.Element {
@@ -181,6 +202,7 @@ export {
   Action,
   Backdrop,
   Cancel,
+  Content,
   Description,
   Footer,
   Header,

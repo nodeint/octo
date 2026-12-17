@@ -189,7 +189,7 @@ function Root({
             <Drawer.Viewport>
               <Drawer.Popup aria-label={label}>
                 <Drawer.Content
-                  render={<Panel.Root size="sm" tone="base" emphasis="surface-elevate" shadow="overlay" />}
+                  size="sm"
                   data-sidebar="drawer"
                   data-sidebar-mode={mode}
                   data-sidebar-collapsed-size={collapsedSize}

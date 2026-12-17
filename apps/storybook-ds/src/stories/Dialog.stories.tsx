@@ -58,11 +58,15 @@ const openProfile: NonNullable<Story['play']> = async ({ canvasElement }) => {
 };
 
 /**
- * The dialog assembled from its parts: a portal holding the backdrop and the popup, which sits in a viewport when
- * the dialog scrolls outside.
+ * The dialog assembled from its parts: a portal holding the backdrop and the popup with its content. The popup sits
+ * in a viewport when the dialog scrolls outside.
  */
 function Shell({ size, scroll, children, ...props }: Dialog.Popup.Props): React.JSX.Element {
-  const popup = <Dialog.Popup size={size} scroll={scroll} {...props}>{children}</Dialog.Popup>;
+  const popup = (
+    <Dialog.Popup size={size} scroll={scroll} {...props}>
+      <Dialog.Content>{children}</Dialog.Content>
+    </Dialog.Popup>
+  );
   return (
     <Dialog.Portal>
       <Dialog.Backdrop />
@@ -396,8 +400,9 @@ function ReplaceablePopup(): React.JSX.Element {
         <Dialog.Backdrop />
         <Dialog.Popup
           ref={followedPopupRef}
-          render={<Panel.Root tone="base" emphasis="surface-elevate" render={replaced ? <section /> : <div />} />}
+          render={replaced ? <section /> : <div />}
         >
+          <Dialog.Content>
           <Dialog.Header>
             <Dialog.HeaderContent>
               <Dialog.Title>Edit profile</Dialog.Title>
@@ -406,6 +411,7 @@ function ReplaceablePopup(): React.JSX.Element {
           <Dialog.Body>
             <Button variant="outline" onClick={() => setReplaced(true)}>Replace element</Button>
           </Dialog.Body>
+          </Dialog.Content>
         </Dialog.Popup>
       </Dialog.Portal>
     </Dialog.Root>

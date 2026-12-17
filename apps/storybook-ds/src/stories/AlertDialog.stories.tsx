@@ -39,12 +39,14 @@ const openConfirm: NonNullable<Story['play']> = async ({ canvasElement }) => {
   await openDialog(canvasElement, 'Show dialog', 'alertdialog');
 };
 
-/** The dialog assembled from its parts: a portal holding the backdrop and the popup. */
-function Shell(props: AlertDialog.Popup.Props): React.JSX.Element {
+/** The dialog assembled from its parts: a portal holding the backdrop and the popup with its content. */
+function Shell({ children, ...props }: AlertDialog.Popup.Props): React.JSX.Element {
   return (
     <AlertDialog.Portal>
       <AlertDialog.Backdrop />
-      <AlertDialog.Popup {...props} />
+      <AlertDialog.Popup {...props}>
+        <AlertDialog.Content>{children}</AlertDialog.Content>
+      </AlertDialog.Popup>
     </AlertDialog.Portal>
   );
 }

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Breaking:** `Dialog.Popup` and `AlertDialog.Popup` no longer paint the surface. Put a `Dialog.Content` or
+  `AlertDialog.Content` inside the popup around the header, body and footer; `Panel.Root` props that went in the
+  popup's `render` go on the content.
+- **Breaking:** `Drawer.Content` takes `Panel.Root` props directly. Move props from `render={<Panel.Root … />}` onto
+  `Drawer.Content`; `render` now replaces the element of the panel.
 - `Avatar.Fallback` takes `tone` and `emphasis` to paint its background; without `tone` it stays neutral.
 - `DataTable.Pagination` scrolls back to the start of `DataTable.Root` when the page or the page size changes and that
   start is above the viewport.

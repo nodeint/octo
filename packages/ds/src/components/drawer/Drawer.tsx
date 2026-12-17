@@ -148,11 +148,10 @@ namespace CloseButton {
 }
 
 /**
- * The drawer's surface: a `Panel` by default, so its parts are the `Panel` parts. Pass `render` with a
- * `Panel.Root` to set its size or paint. Pass `width` to set the width of the default panel. Place it inside
- * `Drawer.Popup`.
+ * The drawer's surface: a `Panel.Root` painted as an elevated base surface, so its parts are the `Panel` parts. A
+ * `width` also sizes the popup around it. Place it inside `Drawer.Popup`.
  */
-function Content({ className, render, width, ...props }: Content.Props): React.JSX.Element {
+function Content({ className, children, width, ...props }: Content.Props): React.JSX.Element {
   const side = React.useContext(SideContext);
 
   return (
@@ -160,24 +159,27 @@ function Content({ className, render, width, ...props }: Content.Props): React.J
       data-drawer="content"
       data-side={side}
       data-drawer-width={width === undefined ? undefined : ''}
-      render={render ?? <Panel.Root tone="base" emphasis="surface-elevate" shadow="overlay" width={width} />}
       data-modal="content"
       data-modal-placement="side"
-      className={className}
-      {...props}
-    />
+      render={(
+        <Panel.Root
+          tone="base"
+          emphasis="surface-elevate"
+          shadow="overlay"
+          width={width}
+          className={className}
+          {...props}
+        />
+      )}
+    >
+      {children}
+    </DrawerPrimitive.Content>
   );
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Drawer.Content.Props`
 namespace Content {
-  export type Props = DrawerPrimitive.Content.Props & {
-    /**
-     * The width of the default `Panel.Root`: a step of the `--surface-w-*` scale, `full` or `screen`.
-     * Ignored when `render` is set.
-     */
-    width?: Panel.Root.Props['width'];
-  };
+  export type Props = Panel.Root.Props;
 }
 
 /**

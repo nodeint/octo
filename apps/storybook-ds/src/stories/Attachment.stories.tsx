@@ -274,7 +274,7 @@ export const Trigger: Story = {
           </Attachment.Action>
         </Attachment.Actions>
       </Attachment.Root>
-      <Dialog.Portal><Dialog.Backdrop /><Dialog.Popup size="sm">
+      <Dialog.Portal><Dialog.Backdrop /><Dialog.Popup size="sm"><Dialog.Content>
         <Dialog.Header>
           <Dialog.HeaderContent>
             <Dialog.Title>research-summary.pdf</Dialog.Title>
@@ -285,7 +285,7 @@ export const Trigger: Story = {
           </Dialog.HeaderContent>
         </Dialog.Header>
         <Float placement="top-end" inside offset="sm"><Dialog.CloseButton><Icon name="x" /></Dialog.CloseButton></Float>
-      </Dialog.Popup></Dialog.Portal>
+      </Dialog.Content></Dialog.Popup></Dialog.Portal>
     </Dialog.Root>
   ),
 };

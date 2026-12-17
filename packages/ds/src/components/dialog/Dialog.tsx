@@ -19,7 +19,7 @@ type Scroll = 'none' | 'inside' | 'outside';
 
 /**
  * A dialog: assemble `Dialog.Root`, a `Dialog.Trigger`, and in a `Dialog.Portal` a `Dialog.Backdrop` and the
- * `Dialog.Popup` (inside a `Dialog.Viewport` when `scroll="outside"`).
+ * `Dialog.Popup` (inside a `Dialog.Viewport` when `scroll="outside"`) that holds a `Dialog.Content`.
  */
 function Root(props: Root.Props): React.JSX.Element {
   return <DialogPrimitive.Root {...props} />;
@@ -91,10 +91,9 @@ namespace Viewport {
   };
 }
 
-/** The dialog surface. It is a `Panel` by default, so its parts are the `Panel` parts. */
+/** The dialog's popup: it places, sizes and animates the dialog. The surface is the `Dialog.Content` inside it. */
 function Popup({
   className,
-  render,
   ref,
   size = 'md',
   scroll: scrollProp = 'none',
@@ -111,9 +110,8 @@ function Popup({
       initialFocus={scroll === 'outside' ? popupRef : undefined}
       data-size={size}
       data-modal-scroll={scroll === 'none' ? undefined : scroll}
-      render={render ?? <Panel.Root tone="base" emphasis="surface-elevate" />}
       data-dialog="popup"
-      data-modal="content"
+      data-modal="popup"
       data-modal-placement="centered"
       className={className}
       {...props}
@@ -133,6 +131,28 @@ namespace Popup {
      */
     scroll?: Scroll;
   };
+}
+
+/**
+ * The dialog's surface: a `Panel.Root` painted as an elevated base surface, so its parts are the `Panel` parts. Place
+ * it inside `Dialog.Popup`.
+ */
+function Content({ className, ...props }: Content.Props): React.JSX.Element {
+  return (
+    <Panel.Root
+      data-dialog="content"
+      data-modal="content"
+      tone="base"
+      emphasis="surface-elevate"
+      className={className}
+      {...props}
+    />
+  );
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Dialog.Content.Props`
+namespace Content {
+  export type Props = Panel.Root.Props;
 }
 
 function Header({ className, ...props }: Header.Props): React.JSX.Element {
@@ -245,7 +265,7 @@ namespace Close {
 
 /**
  * The icon button that closes the dialog. It holds the glyph you pass, such as `<Icon name="x" />`. Place it inside
- * `Dialog.Popup`; it sets no position, so the consumer places it, for example in a `Float` with `inside` and
+ * `Dialog.Content`; it sets no position, so the consumer places it, for example in a `Float` with `inside` and
  * `top-end`.
  */
 function CloseButton({ className, render, ...props }: CloseButton.Props): React.JSX.Element {
@@ -269,6 +289,7 @@ export {
   Body,
   Close,
   CloseButton,
+  Content,
   Description,
   Footer,
   Header,

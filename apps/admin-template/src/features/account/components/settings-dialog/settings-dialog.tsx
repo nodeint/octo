@@ -31,18 +31,16 @@ export function SettingsDialog({ user }: { user: User }): React.JSX.Element {
     <Dialog.Root open={section !== null} onOpenChange={(isOpen) => (isOpen ? undefined : close())}>
       <Dialog.Portal>
         <Dialog.Backdrop />
-        <Dialog.Popup
-          size={isMobile ? 'full' : 'xl'}
-          scroll="inside"
-          // The sidebar reaches the edges of the popup, so on desktop each column pads itself.
-          render={isMobile ? undefined : <Panel.Root tone="base" emphasis="surface-elevate" px="0" py="0" />}
-        >
-          {isMobile
-            ? <MobileSettings user={user} section={shownSection} onSelect={select} />
-            : <DesktopSettings user={user} section={shownSection} onSelect={select} />}
-          <Float placement="top-end" inside offset="sm">
-            <Dialog.CloseButton><Icon name="x" /></Dialog.CloseButton>
-          </Float>
+        <Dialog.Popup size={isMobile ? 'full' : 'xl'} scroll="inside">
+          {/* The sidebar reaches the edges of the surface, so on desktop each column pads itself. */}
+          <Dialog.Content {...(!isMobile && { px: '0', py: '0' })}>
+            {isMobile
+              ? <MobileSettings user={user} section={shownSection} onSelect={select} />
+              : <DesktopSettings user={user} section={shownSection} onSelect={select} />}
+            <Float placement="top-end" inside offset="sm">
+              <Dialog.CloseButton><Icon name="x" /></Dialog.CloseButton>
+            </Float>
+          </Dialog.Content>
         </Dialog.Popup>
       </Dialog.Portal>
     </Dialog.Root>

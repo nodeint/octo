@@ -197,8 +197,10 @@ export const OverDialog: Story = {
         <Dialog.Portal>
           <Dialog.Backdrop />
           <Dialog.Popup>
-            <Dialog.Title>Settings</Dialog.Title>
-            <Trigger label="Notify" options={{ title: 'Saved' }} />
+            <Dialog.Content>
+              <Dialog.Title>Settings</Dialog.Title>
+              <Trigger label="Notify" options={{ title: 'Saved' }} />
+            </Dialog.Content>
           </Dialog.Popup>
         </Dialog.Portal>
       </Dialog.Root>

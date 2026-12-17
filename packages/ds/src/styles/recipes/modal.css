@@ -9,6 +9,8 @@
  * panel on a screen edge (a 'popup', with a 'viewport' around it and an 'overlay' on the scrim). The side popup reads
  * data-side (top, right, bottom, left).
  *
+ * A centered modal is a centered 'popup' that places and sizes it, with the 'content' surface inside.
+ *
  * Scroll: data-modal-scroll='inside' fixes the height so a scroll area inside scrolls; data-modal-scroll='outside'
  * puts the panel in a centered 'viewport' that scrolls instead.
  *
@@ -55,7 +57,7 @@
 }
 
 /* Centered panels zoom and fade in place. */
-[data-modal='content']:where([data-modal-placement='centered']) {
+[data-modal='popup']:where([data-modal-placement='centered']) {
   position: fixed;
   z-index: var(--z-floating);
   top: 50%;
@@ -129,6 +131,23 @@
   }
 }
 
+/* The popup takes focus on open but the surface is what the eye sees. The surface fills the popup's height. */
+[data-modal='popup']:where([data-modal-placement='centered']) {
+  outline: none;
+
+  &:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Relative, so a `Float` in the surface is placed against it and stays inside its clip. */
+  & > [data-modal='content'] {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+}
+
 /* Scrolls a tall centered modal on the page edge, above the scrim. The panel inside sets its own width and block margin. */
 [data-modal='viewport']:where([data-modal-placement='centered']) {
   position: fixed;
@@ -152,7 +171,7 @@
 /* One list covers two subjects, so it stays a flat top-level rule (convention rule 6). */
 @media (prefers-reduced-motion: reduce) {
   [data-modal='overlay']:where([data-modal-placement='centered']),
-  [data-modal='content']:where([data-modal-placement='centered']) {
+  [data-modal='popup']:where([data-modal-placement='centered']) {
     animation-duration: 1ms;
   }
 }
@@ -344,10 +363,10 @@
 }
 
 /* An inside-scroll modal has a fixed height: the header and footer stay put, and the scroll area between them takes the rest. */
-[data-modal='content'][data-modal-scroll='inside'] {
+[data-modal='popup'][data-modal-scroll='inside'] {
   height: 85vh;
   max-height: 85vh;
   min-height: 0;
-  overflow: hidden;
 }
+
 
