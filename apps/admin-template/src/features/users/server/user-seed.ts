@@ -1,4 +1,4 @@
-import type { User, UserRole, UserStatus } from '../model/user';
+import { EMPTY_SECURITY, type User, type UserRole, type UserSecurity, type UserStatus } from '../model/user';
 
 /** Leaves out the reds and yellows, which read as a status, and the grays, which read as no color. */
 const COLOR_CYCLE: readonly User['color'][] = [
@@ -25,6 +25,9 @@ const ACTIVITY_SPREAD = 11;
 const ACTIVITY_STRIDE = 5;
 const ACTIVITY_BANDS = 4;
 const ID_DIGITS = 3;
+const PASSWORD_AGE_DAYS = 30;
+const PASSKEY_AGE_HOURS = 5;
+const PHONE_IDLE_HOURS = 2;
 
 /** The id of the user with this 1-based number. */
 export function toUserId(number: number): string {
@@ -40,6 +43,34 @@ export function toUserColor(number: number): User['color'] {
 function toActivityHoursAgo(index: number): number {
   const spread = ((index * ACTIVITY_STRIDE) % ACTIVITY_SPREAD + 1) * ACTIVITY_SPACING_HOURS;
   return spread * (1 + (index % ACTIVITY_BANDS));
+}
+
+/** The signed-in admin's sign-in methods and sessions. */
+function createCurrentUserSecurity(now: number): UserSecurity {
+  const ago = (hours: number): string => new Date(now - hours * MS_PER_HOUR).toISOString();
+  return {
+    passwordUpdatedAt: ago(HOURS_PER_DAY * PASSWORD_AGE_DAYS),
+    passkeys: [{ id: 'passkey-1', name: 'Chrome on Mac', createdAt: ago(PASSKEY_AGE_HOURS), lastUsedAt: ago(1) }],
+    isTwoStepEnabled: false,
+    devices: [
+      {
+        id: 'device-1',
+        name: 'Macintosh',
+        client: 'Chrome 119.0.0.0',
+        location: '196.172.122.88 (Detroit, US)',
+        lastActiveAt: ago(0),
+        isCurrent: true,
+      },
+      {
+        id: 'device-2',
+        name: 'iPhone',
+        client: 'Safari 17.1.1',
+        location: '196.172.122.88 (Detroit, US)',
+        lastActiveAt: ago(PHONE_IDLE_HOURS),
+        isCurrent: false,
+      },
+    ],
+  };
 }
 
 /** A fixed list, so every run of the demo shows the same users. `now` anchors the relative dates. */
@@ -65,6 +96,7 @@ export function createSeedUsers(now: number): User[] {
       createdAt: new Date(now - createdHoursAgo * MS_PER_HOUR).toISOString(),
       phones: isCurrentUser ? [{ number: '+15551234567', isVerified: true }] : [],
       connectedAccounts: isCurrentUser ? [{ provider: 'google', email: 'an.nguyen1@acme.test' }] : [],
+      security: isCurrentUser ? createCurrentUserSecurity(now) : EMPTY_SECURITY,
     };
   });
 }

@@ -53,7 +53,48 @@ export type User = Readonly<{
   /** The first phone number is the primary one. */
   phones: readonly Phone[]
   connectedAccounts: readonly ConnectedAccount[]
+  security: UserSecurity
 }>;
+
+/** A passkey registered to sign in without a password. */
+export type Passkey = Readonly<{
+  id: string
+  name: string
+  /** ISO timestamp. */
+  createdAt: string
+  /** ISO timestamp; `null` until the passkey first signs in. */
+  lastUsedAt: string | null
+}>;
+
+/** A browser or app the account is signed in on. */
+export type ActiveDevice = Readonly<{
+  id: string
+  /** The device, such as `Macintosh`. */
+  name: string
+  /** The browser or app with its version. */
+  client: string
+  /** The address and place the session was last seen from. */
+  location: string
+  /** ISO timestamp. */
+  lastActiveAt: string
+  /** The session of the browser that is asking; it cannot be signed out from itself. */
+  isCurrent: boolean
+}>;
+
+export type UserSecurity = Readonly<{
+  /** ISO timestamp; `null` for an account that never set a password. */
+  passwordUpdatedAt: string | null
+  passkeys: readonly Passkey[]
+  isTwoStepEnabled: boolean
+  devices: readonly ActiveDevice[]
+}>;
+
+export const EMPTY_SECURITY: UserSecurity = {
+  passwordUpdatedAt: null,
+  passkeys: [],
+  isTwoStepEnabled: false,
+  devices: [],
+};
 
 /** A phone number in E.164; it stays unverified until its owner enters the code sent to it. */
 export type Phone = Readonly<{

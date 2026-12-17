@@ -1,22 +1,13 @@
 import type { ConnectionProvider, Phone, User } from '../../users/model/user';
+import { type AccountActionResult, AccountRuleError, readText } from './account-action';
 
 type ProfileField = 'firstName' | 'avatar' | 'phone' | 'code';
 
 /** What the profile action returns to the page. */
-export type ProfileActionResult =
-  | Readonly<{ ok: true, message: string }>
-  | Readonly<{ ok: false, message: string, fieldErrors: Readonly<Partial<Record<ProfileField, string>>> }>;
+export type ProfileActionResult = AccountActionResult<ProfileField>;
 
 /** A change the user asked for that the rules reject; `field` names the input at fault, if one is. */
-export class ProfileRuleError extends Error {
-  public readonly field: ProfileField | null;
-
-  constructor(message: string, field: ProfileField | null = null) {
-    super(message);
-    this.name = 'ProfileRuleError';
-    this.field = field;
-  }
-}
+export class ProfileRuleError extends AccountRuleError<ProfileField> {}
 
 type ProfileOutcome = Readonly<{ user: User, message: string }>;
 
@@ -25,11 +16,6 @@ const MAX_AVATAR_LENGTH = 512_000;
 const PHONE_SEPARATORS = /[\s().-]/gu;
 const E164_PATTERN = /^\+[1-9]\d{6,14}$/u;
 const CODE_PATTERN = /^\d{6}$/u;
-
-function readText(form: FormData, key: string): string {
-  const value = form.get(key);
-  return typeof value === 'string' ? value.trim() : '';
-}
 
 function readAvatar(form: FormData): string | null {
   const avatar = readText(form, 'avatar');

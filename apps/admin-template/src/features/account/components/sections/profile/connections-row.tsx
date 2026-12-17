@@ -4,9 +4,9 @@ import { Media } from '@workspace/ds/media';
 import { Text } from '@workspace/ds/text';
 
 import { type ConnectedAccount, CONNECTION_PROVIDERS, PROVIDER_LABELS } from '../../../../users/model/user';
+import { RowMenu } from '../shared/row-menu';
+import { SectionRow, SectionValue } from '../shared/section-row';
 import type { ProfileEdit } from './profile-editor';
-import { ProfileRow, ProfileValue } from './profile-row';
-import { RowMenu } from './row-menu';
 
 type ConnectionsRowProps = Readonly<{
   accounts: readonly ConnectedAccount[]
@@ -19,9 +19,9 @@ export function ConnectionsRow({ accounts, isMobile, onEdit }: ConnectionsRowPro
   const available = CONNECTION_PROVIDERS.filter((provider) => !connected.has(provider));
 
   return (
-    <ProfileRow label="Connected accounts" isMobile={isMobile}>
+    <SectionRow label="Connected accounts" isMobile={isMobile}>
       {accounts.map(({ provider, email }) => (
-        <ProfileValue
+        <SectionValue
           key={provider}
           action={(
             <RowMenu label={`Actions for ${PROVIDER_LABELS[provider]}`}>
@@ -36,10 +36,10 @@ export function ConnectionsRow({ accounts, isMobile, onEdit }: ConnectionsRowPro
           </Media>
           <Text variant="body">{PROVIDER_LABELS[provider]}</Text>
           <Text variant="body" emphasis="muted" overflow="break">{email}</Text>
-        </ProfileValue>
+        </SectionValue>
       ))}
       {available.length > 0 && (
-        <ProfileValue>
+        <SectionValue>
           <DropdownMenu.Root>
             <DropdownMenu.Trigger
               render={<TextButton variant="muted" />}
@@ -60,8 +60,8 @@ export function ConnectionsRow({ accounts, isMobile, onEdit }: ConnectionsRowPro
               </DropdownMenu.Positioner>
             </DropdownMenu.Portal>
           </DropdownMenu.Root>
-        </ProfileValue>
+        </SectionValue>
       )}
-    </ProfileRow>
+    </SectionRow>
   );
 }

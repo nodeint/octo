@@ -2,7 +2,6 @@ import { Dialog } from '@workspace/ds/dialog';
 import { Flex } from '@workspace/ds/flex';
 import { Float } from '@workspace/ds/float';
 import { Icon } from '@workspace/ds/icon';
-import { useMediaQuery } from '@workspace/ds/media-query';
 import { Panel } from '@workspace/ds/panel';
 import { Sidebar } from '@workspace/ds/sidebar';
 import { Stack } from '@workspace/ds/stack';
@@ -13,14 +12,13 @@ import * as React from 'react';
 import type { User } from '../../../users/model/user';
 import { useSettingsDialog } from '../../hooks/use-settings-dialog';
 import { SETTINGS_SECTION_IDS, type SettingsSectionId } from '../../model/settings-location';
+import { useIsMobile } from '../sections/shared/use-is-mobile';
 import { SETTINGS_SECTIONS } from './settings-sections';
-
-const MOBILE_QUERY = '(width < 40rem)';
 
 /** The account settings of the signed-in user, open whenever the URL hash names one of its sections. */
 export function SettingsDialog({ user }: { user: User }): React.JSX.Element {
   const { section, select, close } = useSettingsDialog();
-  const isMobile = useMediaQuery(MOBILE_QUERY);
+  const isMobile = useIsMobile();
   // A closed dialog keeps its last section, so the content does not change while it animates out.
   const [shownSection, setShownSection] = React.useState<SettingsSectionId>('profile');
   if (section !== null && section !== shownSection) {

@@ -6,10 +6,10 @@ import { TextButton } from '@workspace/ds/text-button';
 import * as React from 'react';
 
 import type { Phone } from '../../../../users/model/user';
+import { RowMenu } from '../shared/row-menu';
+import { SectionRow, SectionValue } from '../shared/section-row';
 import { AddPhoneForm } from './add-phone-form';
 import type { ProfileEdit } from './profile-editor';
-import { ProfileRow, ProfileValue } from './profile-row';
-import { RowMenu } from './row-menu';
 import { PROFILE_ACTION_PATH, useProfileSubmit } from './use-profile-submit';
 import { VerifyPhoneForm } from './verify-phone-form';
 
@@ -29,14 +29,14 @@ export function PhoneRow({ phones, isMobile, onEdit }: PhoneRowProps): React.JSX
   }
 
   return (
-    <ProfileRow label="Phone numbers" isMobile={isMobile}>
+    <SectionRow label="Phone numbers" isMobile={isMobile}>
       {phones.map(({ number, isVerified }, index) => (
         <Collapsible.Root
           key={number}
           open={verifying === number}
           onOpenChange={(isOpen) => setVerifying(isOpen ? number : null)}
         >
-          <ProfileValue
+          <SectionValue
             action={(
               <RowMenu label={`Actions for ${number}`}>
                 {isVerified && index > 0 && (
@@ -59,7 +59,7 @@ export function PhoneRow({ phones, isMobile, onEdit }: PhoneRowProps): React.JSX
               )}
             {index === 0 && <Badge variant="primary">Primary</Badge>}
             {!isVerified && <Badge variant="outline">Unverified</Badge>}
-          </ProfileValue>
+          </SectionValue>
           {!isVerified && (
             <Collapsible.Panel>
               <VerifyPhoneForm phone={number} onClose={() => setVerifying(null)} />
@@ -68,15 +68,15 @@ export function PhoneRow({ phones, isMobile, onEdit }: PhoneRowProps): React.JSX
         </Collapsible.Root>
       ))}
       <Collapsible.Root open={isAdding} onOpenChange={setIsAdding}>
-        <ProfileValue>
+        <SectionValue>
           <Collapsible.Trigger render={<TextButton variant="muted"/>}>
             + Add phone number
           </Collapsible.Trigger>
-        </ProfileValue>
+        </SectionValue>
         <Collapsible.Panel>
           <AddPhoneForm onClose={() => setIsAdding(false)} />
         </Collapsible.Panel>
       </Collapsible.Root>
-    </ProfileRow>
+    </SectionRow>
   );
 }

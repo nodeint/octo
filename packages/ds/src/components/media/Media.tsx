@@ -24,6 +24,8 @@ type MediaProps = React.ComponentProps<'div'> & SurfacePaint & {
   bordered?: boolean
   radius?: MediaRadius
   opacity?: MediaOpacity
+  /** Aligns the frame on the cross axis of a flex parent, overriding the parent's `align-items`. */
+  alignSelf?: Box.AlignSelf
 }
 
 function Media({
@@ -34,6 +36,7 @@ function Media({
   bordered = false,
   radius,
   opacity,
+  alignSelf,
   variant,
   tone,
   emphasis,
@@ -51,6 +54,7 @@ function Media({
       tone={paint.tone}
       emphasis={paint.emphasis}
       bordered={bordered}
+      alignSelf={alignSelf}
       className={className}
       {...props}
     />

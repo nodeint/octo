@@ -4,6 +4,7 @@ import { index, layout, prefix, route, type RouteConfigEntry } from '@react-rout
 export const adminRoutes = [
   ...prefix('admin', [
     route('account/profile', 'routes/admin/account-profile.ts'),
+    route('account/security', 'routes/admin/account-security.ts'),
     layout('routes/admin/layout.tsx', [
       index('routes/admin/dashboard.tsx'),
       route('users', 'routes/admin/users.tsx'),

@@ -1,4 +1,4 @@
-import { CURRENT_USER_ID, splitName, type User, type UserDraft } from '../model/user';
+import { CURRENT_USER_ID, EMPTY_SECURITY, splitName, type User, type UserDraft } from '../model/user';
 import type { StatusEntry } from '../model/user-action';
 import { countUsers, queryUsers, type UserCounts, type UserPage, type UserQuery } from '../model/user-query';
 import { type DraftErrors, explainBlockedRemoval, validateUserDraft } from '../model/user-rules';
@@ -85,6 +85,7 @@ export async function createUser(draft: UserDraft): Promise<User> {
     createdAt: new Date().toISOString(),
     phones: [],
     connectedAccounts: [],
+    security: EMPTY_SECURITY,
   };
   store.nextNumber += 1;
   store.users.unshift(user);
