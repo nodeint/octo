@@ -181,7 +181,7 @@ namespace InputTrigger {
 }
 
 function Clear({ render, ...props }: Clear.Props): React.JSX.Element {
-  return <ComboboxPrimitive.Clear data-combobox="clear" render={render ?? <InputGroupParts.Button variant="muted" size="xs" shape="icon" />} {...props} />;
+  return <ComboboxPrimitive.Clear data-combobox="clear" render={render ?? <InputGroupParts.Button variant="subtle" size="xs" shape="icon" />} {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Combobox.Clear.Props`
@@ -217,7 +217,7 @@ namespace Chip {
 }
 
 function ChipRemove({ render, ...props }: ChipRemove.Props): React.JSX.Element {
-  return <ComboboxPrimitive.ChipRemove data-combobox="chip-remove" render={render ?? <Button variant="muted" size="xs" shape="icon" />} {...props} />;
+  return <ComboboxPrimitive.ChipRemove data-combobox="chip-remove" render={render ?? <Button variant="subtle" size="xs" shape="icon" />} {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Combobox.ChipRemove.Props`

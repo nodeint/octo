@@ -175,7 +175,7 @@ export function AdminSidebar(
         <Sidebar.GroupHeader justify='space-between'>
           <Sidebar.GroupLabel id="sidebar-workspace">Workspace</Sidebar.GroupLabel>
           <Sidebar.GroupHeaderActions>
-            <Button variant="muted" shape='icon' size="sm">
+            <Button variant="subtle" shape='icon' size="sm">
               <Icon name="plus" />
             </Button>
           </Sidebar.GroupHeaderActions>

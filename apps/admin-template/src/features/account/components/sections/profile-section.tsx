@@ -13,6 +13,7 @@ import { PhoneRow } from './profile/phone-row';
 import type { ProfileEdit } from './profile/profile-editor';
 import { ProfilePopover } from './profile/profile-popover';
 import { ProfileRow, ProfileValue } from './profile/profile-row';
+import { Icon } from '@workspace/ds/icon';
 
 /** The width below which the settings dialog is full screen. */
 const MOBILE_QUERY = '(width < 40rem)';
@@ -59,7 +60,7 @@ export function ProfileSection({ user }: { user: User }): React.JSX.Element {
       <ProfileRow label="Email address" isMobile={isMobile}>
         <ProfileValue>
           <Text variant="body" overflow="break">{user.email}</Text>
-          <Badge>Primary</Badge>
+          <Badge variant="primary">Primary</Badge>
         </ProfileValue>
       </ProfileRow>
       <Separator orientation="horizontal" />
@@ -74,8 +75,9 @@ export function ProfileSection({ user }: { user: User }): React.JSX.Element {
 
 function UpdateButton({ isFlush = false, onClick }: { isFlush?: boolean, onClick: () => void }): React.JSX.Element {
   return (
-    <Button variant="ghost" flush={isFlush ? 'start' : undefined} onClick={onClick}>
+    <Button variant="subtle" flush={isFlush ? 'start' : undefined} onClick={onClick}>
       Update profile
+      <Icon name="edit" />
     </Button>
   );
 }

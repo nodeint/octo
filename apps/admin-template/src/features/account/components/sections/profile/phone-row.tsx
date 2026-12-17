@@ -41,13 +41,12 @@ export function PhoneRow({ phones, isMobile, onEdit }: PhoneRowProps): React.JSX
           )}
         >
           <Text variant="body" numeric>{phone}</Text>
-          {index === 0 && <Badge>Primary</Badge>}
+          {index === 0 && <Badge variant="primary">Primary</Badge>}
         </ProfileValue>
       ))}
       <ProfileValue>
-        <Button variant="ghost" size="sm" flush="start" onClick={() => onEdit({ kind: 'add-phone' })}>
-          <Icon name="plus" />
-          Add phone number
+        <Button variant="subtle" flush="start" onClick={() => onEdit({ kind: 'add-phone' })}>
+          + Add phone number
         </Button>
       </ProfileValue>
     </ProfileRow>

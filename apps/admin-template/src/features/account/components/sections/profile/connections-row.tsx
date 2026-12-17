@@ -41,9 +41,8 @@ export function ConnectionsRow({ accounts, isMobile, onEdit }: ConnectionsRowPro
       {available.length > 0 && (
         <ProfileValue>
           <DropdownMenu.Root>
-            <DropdownMenu.Trigger variant="ghost" size="sm" flush="start">
-              <Icon name="plus" />
-              Connect account
+            <DropdownMenu.Trigger variant="subtle" flush="start">
+              + Connect account
             </DropdownMenu.Trigger>
             <DropdownMenu.Portal>
               <DropdownMenu.Positioner>

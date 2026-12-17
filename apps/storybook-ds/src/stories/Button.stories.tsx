@@ -7,7 +7,7 @@ import { PlusIcon } from '../support/icons';
 import { Captioned, Matrix } from '../support/matrix';
 import { browserPointer } from '../support/pointer';
 
-const VARIANTS = ['default', 'secondary', 'outline', 'ghost', 'muted', 'destructive'] as const;
+const VARIANTS = ['default', 'secondary', 'outline', 'ghost', 'subtle', 'destructive'] as const;
 const TONES = ['base', 'primary', 'destructive'] as const;
 const EMPHASES = ['solid', 'solid-subtle', 'ghost', 'ghost-subtle'] as const;
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
@@ -19,7 +19,7 @@ const PRESET_AXES = {
   secondary: 'base / solid-subtle',
   outline: 'base / ghost + bordered',
   ghost: 'base / ghost',
-  muted: 'base / ghost-subtle',
+  subtle: 'base / ghost-subtle',
   destructive: 'destructive / solid-subtle',
 } as const satisfies Record<(typeof VARIANTS)[number], string>;
 

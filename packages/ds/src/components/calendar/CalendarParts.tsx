@@ -154,7 +154,7 @@ const DAY_PAINT = {
   selected: { variant: 'default' },
   band: { tone: 'primary', emphasis: 'solid-subtle' },
   today: { variant: 'secondary' },
-  muted: { variant: 'muted' },
+  muted: { variant: 'subtle' },
   plain: { variant: 'ghost' },
 } as const;
 

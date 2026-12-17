@@ -11,7 +11,7 @@ type RowMenuProps = Readonly<{
 export function RowMenu({ label, children }: RowMenuProps): React.JSX.Element {
   return (
     <DropdownMenu.Root>
-      <DropdownMenu.Trigger variant="ghost" shape="icon" aria-label={label}>
+      <DropdownMenu.Trigger variant="subtle" shape="icon" aria-label={label}>
         <Icon name="more-horizontal" />
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>

@@ -108,7 +108,7 @@ export const WithDropdown: Story = {
         <Breadcrumb.Separator/>
         <Breadcrumb.Item>
           <DropdownMenu.Root>
-            <DropdownMenu.Trigger render={<Button size="sm" shape="icon" variant="muted" />}>
+            <DropdownMenu.Trigger render={<Button size="sm" shape="icon" variant="subtle" />}>
               <Breadcrumb.Ellipsis><Icon name="more-horizontal" /></Breadcrumb.Ellipsis>
               <span className="sr-only">Toggle menu</span>
             </DropdownMenu.Trigger>

@@ -14,7 +14,7 @@ type ActionVariant =
   | 'outline'
   | 'secondary'
   | 'ghost'
-  | 'muted'
+  | 'subtle'
   | 'destructive'
   | 'destructive-ghost'
 type ToggleVariant = 'ghost' | 'outline'
@@ -46,7 +46,7 @@ const ACTION_PRESETS: Record<ActionVariant, Preset<ActionTone, ActionEmphasis>> 
   secondary: { tone: 'base', emphasis: 'solid-subtle' },
   outline: { tone: 'base', emphasis: 'ghost', bordered: true },
   ghost: { tone: 'base', emphasis: 'ghost' },
-  muted: { tone: 'base', emphasis: 'ghost-subtle' },
+  subtle: { tone: 'base', emphasis: 'ghost-subtle' },
   destructive: { tone: 'destructive', emphasis: 'solid-subtle' },
   'destructive-ghost': { tone: 'destructive', emphasis: 'ghost' },
 };

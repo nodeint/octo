@@ -3,7 +3,7 @@ import { Action } from '@workspace/ds/action';
 
 import { Captioned, Framed, Matrix } from '../support/matrix';
 
-const VARIANTS = ['default', 'secondary', 'outline', 'ghost', 'muted', 'destructive'] as const;
+const VARIANTS = ['default', 'secondary', 'outline', 'ghost', 'subtle', 'destructive'] as const;
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
 const PADDINGS = ['xs', 'sm', 'md', 'lg'] as const;
 const GAPS = ['0', ...SIZES] as const;
