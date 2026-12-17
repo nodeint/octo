@@ -56,14 +56,18 @@ export function PlansContent(props: PlansContentProps): React.JSX.Element {
       </Grid>
     );
   }
-  const { plans, counts } = result.data;
+  const { plans, counts, subscriberCounts } = result.data;
   if (plans.length === 0) {
     return counts.all === 0 ? <NoPlans onAdd={onAdd} isBusy={isBusy} /> : <NoMatchingPlans onShowAll={onShowAll} />;
   }
   return (
     <Grid columns={PLAN_COLUMNS} gap="md" aria-busy={result.status === 'refreshing'}>
       {plans.map((plan) => (
-        <PlanCard key={plan.id} plan={plan} isBusy={isBusy} onEdit={onEdit} onSetArchived={onSetArchived} />
+        <PlanCard
+          key={plan.id}
+          plan={plan}
+          subscriberCount={subscriberCounts.get(plan.id) ?? 0}
+          isBusy={isBusy} onEdit={onEdit} onSetArchived={onSetArchived} />
       ))}
     </Grid>
   );

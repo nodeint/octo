@@ -18,11 +18,21 @@ function getStore(): Store {
 }
 
 function requirePlan(id: string): Plan {
-  const found = getStore().plans.find((plan) => plan.id === id);
+  const found = findPlan(id);
   if (found === undefined) {
     throw new RuleError(`Plan ${id} no longer exists.`);
   }
   return found;
+}
+
+/** The plan with this id, or `undefined`. Reads without waiting, for code that is already part of a request. */
+export function findPlan(id: string): Plan | undefined {
+  return getStore().plans.find((plan) => plan.id === id);
+}
+
+/** The plans an organization can be put on. Reads without waiting, like {@link findPlan}. */
+export function listActivePlans(): readonly Plan[] {
+  return getStore().plans.filter((plan) => plan.status === 'active');
 }
 
 export async function listPlans(query: PlanQuery): Promise<PlanList> {

@@ -9,6 +9,9 @@ export const adminRoutes = [
     layout('routes/admin/layout.tsx', [
       index('routes/admin/dashboard.tsx'),
       route('users', 'routes/admin/users.tsx'),
+      route('organizations', 'routes/admin/organizations/layout.tsx', [
+        index('routes/admin/organizations/list.tsx'),
+      ]),
       route('plans', 'routes/admin/plans.tsx'),
     ]),
   ]),

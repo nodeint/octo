@@ -3,13 +3,13 @@ import { type ShouldRevalidateFunctionArgs, useRevalidator } from 'react-router'
 
 import type { BreadcrumbHandle } from '../../components/route-breadcrumb';
 import { isSettingsNavigation } from '../../features/account/model/settings-location';
+import { getSubscriberCounts } from '../../features/billing/server/subscription-store.server';
 import { PlanFormDialog } from '../../features/plans/components/plan-form-dialog';
 import { PlansContent } from '../../features/plans/components/plans-content';
 import { LoadFailed } from '../../features/plans/components/plans-empty';
 import { PlansFilter } from '../../features/plans/components/plans-filter';
 import { PlansHeader } from '../../features/plans/components/plans-header';
 import { usePlanFilter } from '../../features/plans/hooks/use-plan-filter';
-import { usePlanForm } from '../../features/plans/hooks/use-plan-form';
 import { usePlanMutations } from '../../features/plans/hooks/use-plan-mutations';
 import { type PlansData, usePlansData } from '../../features/plans/hooks/use-plans-data';
 import type { Plan } from '../../features/plans/model/plan';
@@ -18,6 +18,7 @@ import { parsePlanQuery } from '../../features/plans/model/plan-query';
 import { normalizePlanInput, type PlanInput, validatePlanInput } from '../../features/plans/model/plan-rules';
 import { handlePlanAction } from '../../features/plans/server/plan-action.server';
 import { listPlans } from '../../features/plans/server/plan-store.server';
+import { useFormTarget } from '../../lib/use-form-target';
 import type { Route } from './+types/plans';
 
 export const handle = { breadcrumb: 'Plans' } satisfies BreadcrumbHandle;
@@ -31,7 +32,8 @@ async function loadPlans(searchParams: URLSearchParams): Promise<PlansData> {
   if (searchParams.get('demo') === 'error') {
     throw new Error('The plan service did not respond.');
   }
-  return listPlans(parsePlanQuery(searchParams));
+  const list = await listPlans(parsePlanQuery(searchParams));
+  return { ...list, subscriberCounts: getSubscriberCounts() };
 }
 
 /** Returns the promise unawaited: the route renders at once and the plans stream in behind it. */
@@ -52,7 +54,7 @@ export default function PlansPage({ loaderData }: Route.ComponentProps): React.R
   const result = usePlansData(loaderData.plans);
   const { revalidate } = useRevalidator();
   const { query, setFilter } = usePlanFilter();
-  const form = usePlanForm();
+  const form = useFormTarget<Plan>();
   const { open, close } = form;
   const mutations = usePlanMutations({ onSucceeded: close });
   const { submit, setArchived, setFormErrors } = mutations;
@@ -81,8 +83,8 @@ export default function PlansPage({ loaderData }: Route.ComponentProps): React.R
     if (errors === null) {
       submit({
         ...input,
-        intent: form.plan === null ? 'create' : 'update',
-        ...(form.plan === null ? {} : { id: form.plan.id }),
+        intent: form.target === null ? 'create' : 'update',
+        ...(form.target === null ? {} : { id: form.target.id }),
       });
     }
   };
@@ -101,7 +103,7 @@ export default function PlansPage({ loaderData }: Route.ComponentProps): React.R
         isBusy={isSubmitting}
       />
       <PlanFormDialog
-        plan={form.plan}
+        plan={form.target}
         isOpen={form.isOpen}
         onOpenChange={(isOpen) => (isOpen ? undefined : close())}
         errors={mutations.formErrors}

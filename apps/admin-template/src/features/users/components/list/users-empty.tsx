@@ -3,6 +3,7 @@ import { Empty } from '@workspace/ds/empty';
 import { Icon } from '@workspace/ds/icon';
 
 import { LoadFailed as LoadFailedBanner } from '../../../../components/load-failed';
+import { NoMatchingRows } from '../../../../components/no-matching-rows';
 
 /** `framed` draws the dashed border; leave it out inside a container that has a border of its own. */
 export function NoUsers({ onAdd, framed }: { onAdd: () => void, framed: boolean }): React.JSX.Element {
@@ -21,18 +22,7 @@ export function NoUsers({ onAdd, framed }: { onAdd: () => void, framed: boolean 
 }
 
 export function NoMatchingUsers({ onClear }: { onClear: () => void }): React.JSX.Element {
-  return (
-    <Empty.Root bordered={false} width="full" py="2xl">
-      <Empty.Media size="md"><Icon name="search" /></Empty.Media>
-      <Empty.Header>
-        <Empty.Title>No users match</Empty.Title>
-        <Empty.Description>Try a different search, or remove a filter.</Empty.Description>
-      </Empty.Header>
-      <Empty.Content>
-        <Button variant="outline" onClick={onClear}>Clear filters</Button>
-      </Empty.Content>
-    </Empty.Root>
-  );
+  return <NoMatchingRows title="No users match" onClear={onClear} />;
 }
 
 export function LoadFailed({ onRetry }: { onRetry: () => void }): React.JSX.Element {

@@ -12,14 +12,17 @@ function isTypingTarget(target: EventTarget | null): boolean {
   return target instanceof HTMLElement && (target.isContentEditable || TYPING_TAGS.has(target.tagName));
 }
 
-type UsersSearchProps = {
+type SearchBoxProps = {
   /** The search in the URL, which is the source of truth. */
   value: string
   onChange: (search: string) => void
+  placeholder: string
+  /** What the box searches, for assistive technology: "Search users". */
+  label: string
 };
 
 /** The search box. It waits for a pause in typing before it changes the URL; `/` focuses it. */
-export function UsersSearch({ value, onChange }: UsersSearchProps): React.JSX.Element {
+export function SearchBox({ value, onChange, placeholder, label }: SearchBoxProps): React.JSX.Element {
   const [text, setText] = React.useState(value);
   const inputRef = React.useRef<HTMLInputElement>(null);
 
@@ -59,8 +62,8 @@ export function UsersSearch({ value, onChange }: UsersSearchProps): React.JSX.El
         ref={inputRef}
         value={text}
         onValueChange={setText}
-        placeholder="Search name or email"
-        aria-label="Search users"
+        placeholder={placeholder}
+        aria-label={label}
       />
       <InputGroup.Addon align="inline-end"><Kbd.Root>{SEARCH_SHORTCUT}</Kbd.Root></InputGroup.Addon>
     </InputGroup.Root>

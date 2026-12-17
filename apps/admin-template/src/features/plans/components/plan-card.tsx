@@ -1,17 +1,17 @@
 import { Badge } from '@workspace/ds/badge';
 import { Card } from '@workspace/ds/card';
-import { DropdownMenu } from '@workspace/ds/dropdown-menu';
 import { Flex } from '@workspace/ds/flex';
 import { Icon } from '@workspace/ds/icon';
-import { List } from '@workspace/ds/list';
 import { Stack } from '@workspace/ds/stack';
 import { Text } from '@workspace/ds/text';
 
+import { RowActionsMenu } from '../../../components/row-actions-menu';
 import { type Plan, PLAN_STATUS_LABELS } from '../model/plan';
 import { formatMoney } from '../model/plan-money';
 
 type PlanCardProps = Readonly<{
   plan: Plan
+  subscriberCount: number
   isBusy: boolean
   onEdit: (plan: Plan) => void
   onSetArchived: (plan: Plan, isArchived: boolean) => void
@@ -20,28 +20,19 @@ type PlanCardProps = Readonly<{
 function PlanActionsMenu({ plan, isBusy, onEdit, onSetArchived }: PlanCardProps): React.JSX.Element {
   const isArchived = plan.status === 'archived';
   return (
-    <DropdownMenu.Root>
-      <DropdownMenu.Trigger aria-label={`Actions for ${plan.name}`} variant="ghost" size="sm" shape="icon" disabled={isBusy}>
-        <Icon name="more-horizontal" />
-      </DropdownMenu.Trigger>
-      <DropdownMenu.Portal>
-        <DropdownMenu.Positioner align="end">
-          <DropdownMenu.Popup>
-            <DropdownMenu.Content>
-              <DropdownMenu.Item onClick={() => onEdit(plan)}>
-                <List.ItemContent><List.ItemTitle>Edit plan</List.ItemTitle></List.ItemContent>
-              </DropdownMenu.Item>
-              <DropdownMenu.Item onClick={() => onSetArchived(plan, !isArchived)}>
-                <List.ItemContent>
-                  <List.ItemTitle>{isArchived ? 'Unarchive plan' : 'Archive plan'}</List.ItemTitle>
-                </List.ItemContent>
-              </DropdownMenu.Item>
-            </DropdownMenu.Content>
-          </DropdownMenu.Popup>
-        </DropdownMenu.Positioner>
-      </DropdownMenu.Portal>
-    </DropdownMenu.Root>
+    <RowActionsMenu
+      subject={plan.name}
+      disabled={isBusy}
+      actions={[
+        { label: 'Edit plan', onSelect: () => onEdit(plan) },
+        { label: isArchived ? 'Unarchive plan' : 'Archive plan', onSelect: () => onSetArchived(plan, !isArchived) },
+      ]}
+    />
   );
+}
+
+function formatSubscribers(count: number): string {
+  return count === 1 ? '1 subscriber' : `${count} subscribers`;
 }
 
 function Price({ cents, unit }: { cents: number, unit: string }): React.JSX.Element {
@@ -55,7 +46,7 @@ function Price({ cents, unit }: { cents: number, unit: string }): React.JSX.Elem
 
 /** One plan: its prices, seat limit, features and status, with a menu to edit or archive it. */
 export function PlanCard(props: PlanCardProps): React.JSX.Element {
-  const { plan } = props;
+  const { plan, subscriberCount } = props;
   return (
     <Card.Root>
       <Card.Header>
@@ -79,6 +70,7 @@ export function PlanCard(props: PlanCardProps): React.JSX.Element {
           <Text variant="body-sm">
             {plan.seatLimit === null ? 'Unlimited seats' : `Up to ${plan.seatLimit} seats`}
           </Text>
+          <Text variant="body-sm" emphasis="subtle">{formatSubscribers(subscriberCount)}</Text>
           <Stack gap="xs">
             {plan.features.map((feature) => (
               <Flex key={feature} gap="sm" align="center">

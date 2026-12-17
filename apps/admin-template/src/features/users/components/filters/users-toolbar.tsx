@@ -6,12 +6,12 @@ import { Flex } from '@workspace/ds/flex';
 import { Icon } from '@workspace/ds/icon';
 import { Overflow } from '@workspace/ds/overflow';
 
+import { SearchBox } from '../../../../components/search-box';
 import { ROLE_LABELS, STATUS_LABELS, USER_ROLES, USER_STATUSES, type UserRole, type UserStatus } from '../../model/user';
 import { hasActiveFilters, type UserQuery } from '../../model/user-query';
 import { OptionSelect, type SelectOption } from '../../shared/option-select';
 import { COLUMN_LABELS } from '../list/users-columns';
 import { UsersFilterSubmenu } from './users-filter-submenu';
-import { UsersSearch } from './users-search';
 
 type RoleFilter = UserRole | 'all';
 type StatusFilter = UserStatus | 'all';
@@ -90,7 +90,12 @@ export function UsersToolbar(props: UsersToolbarProps): React.JSX.Element {
         {/* `minWidth` lets the group get narrower than its filters; without it they never fold. */}
         <Flex gap="sm" align="center" grow={1} minWidth="xs">
           <Flex direction="column" grow={1} basis={0} minWidth="xs" maxWidth="md">
-            <UsersSearch value={query.search} onChange={onSearchChange} />
+            <SearchBox
+              value={query.search}
+              onChange={onSearchChange}
+              placeholder="Search name or email"
+              label="Search users"
+            />
           </Flex>
           <UsersFilters query={query} onRoleChange={onRoleChange} onStatusChange={onStatusChange} onClear={onClear} />
         </Flex>
