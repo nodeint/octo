@@ -16,8 +16,8 @@ export function UserDeleteDialog(props: UserDeleteDialogProps): React.JSX.Elemen
     <AlertDialog.Root open={isOpen} onOpenChange={onOpenChange}>
       <AlertDialog.Portal>
         <AlertDialog.Backdrop />
-        <AlertDialog.Popup size="sm">
-          <AlertDialog.Content>
+        <AlertDialog.Popup>
+          <AlertDialog.Content width="sm">
             <AlertDialog.Header>
               <AlertDialog.HeaderMedia size="lg"><Icon name="trash-2" /></AlertDialog.HeaderMedia>
               <AlertDialog.HeaderContent>

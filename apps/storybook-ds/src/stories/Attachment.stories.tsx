@@ -274,7 +274,7 @@ export const Trigger: Story = {
           </Attachment.Action>
         </Attachment.Actions>
       </Attachment.Root>
-      <Dialog.Portal><Dialog.Backdrop /><Dialog.Popup size="sm"><Dialog.Content>
+      <Dialog.Portal><Dialog.Backdrop /><Dialog.Popup><Dialog.Content width="sm">
         <Dialog.Header>
           <Dialog.HeaderContent>
             <Dialog.Title>research-summary.pdf</Dialog.Title>

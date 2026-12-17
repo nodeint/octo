@@ -8,12 +8,6 @@
     background-clip: padding-box;
   }
 
-  /* A content with its own width sizes the popup: it no longer takes the popup's share of the screen, so it cannot overflow it. */
-  [data-drawer='popup']:where([data-side='left'], [data-side='right']):has(> [data-drawer-width]) {
-    width: fit-content;
-    max-width: 100%;
-  }
-
   [data-drawer='footer'] {
     margin-block-start: auto;
   }

@@ -36,6 +36,15 @@
   --surface-h-2xl: 33rem;
 
   /*
+   * Modal width: one step per `size` of a dialog or alert dialog, and `sm` is also the width of a side drawer.
+   * Own scale, so a modal can be tuned without moving tooltips, toasts or fields.
+   */
+  --modal-w-sm: 24rem;
+  --modal-w-md: 32rem;
+  --modal-w-lg: 44rem;
+  --modal-w-xl: 60rem;
+
+  /*
    * Control size: one step (xs … lg) owns height, inline padding, and gap.
    * --control-target-min is the touch target: 44px for a coarse pointer, 16px for a fine one.
    */

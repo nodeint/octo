@@ -6,8 +6,8 @@ import * as React from 'react';
 import { Button } from '../button';
 import { Panel } from '../panel';
 
-/** The width step of the dialog, from the `--surface-w-*` scale (`modal.css`). */
-type Size = 'md' | 'sm';
+/** The width step of the dialog, from the `--modal-w-*` scale (`modal.css`). */
+type Width = 'md' | 'sm';
 
 /**
  * An alert dialog: assemble `AlertDialog.Root`, a `AlertDialog.Trigger`, and in a `AlertDialog.Portal` a
@@ -58,11 +58,10 @@ namespace Backdrop {
   export type Props = AlertDialogPrimitive.Backdrop.Props;
 }
 
-/** The dialog's popup: it places, sizes and animates the dialog. The surface is the `AlertDialog.Content` inside it. */
-function Popup({ className, size = 'md', ...props }: Popup.Props): React.JSX.Element {
+/** The dialog's popup: it places and animates the dialog. The surface is the `AlertDialog.Content` inside it. */
+function Popup({ className, ...props }: Popup.Props): React.JSX.Element {
   return (
     <AlertDialogPrimitive.Popup
-      data-size={size}
       data-alert-dialog="popup"
       data-modal="popup"
       data-modal-placement="centered"
@@ -74,21 +73,20 @@ function Popup({ className, size = 'md', ...props }: Popup.Props): React.JSX.Ele
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `AlertDialog.Popup.Props`
 namespace Popup {
-  export type Props = AlertDialogPrimitive.Popup.Props & {
-    /** The width of the dialog. Default `md`. */
-    size?: Size;
-  };
+  export type Props = AlertDialogPrimitive.Popup.Props;
 }
 
 /**
- * The dialog's surface: a `Panel.Root` painted as an elevated base surface, so its parts are the `Panel` parts. Place
- * it inside `AlertDialog.Popup`.
+ * The dialog's surface: a `Panel.Root` painted as an elevated base surface, so its parts are the `Panel` parts. Its
+ * `width` sizes the whole dialog. Place it inside `AlertDialog.Popup`.
  */
-function Content({ className, ...props }: Content.Props): React.JSX.Element {
+function Content({ className, width = 'md', ...props }: Content.Props): React.JSX.Element {
   return (
     <Panel.Root
       data-alert-dialog="content"
       data-modal="content"
+      data-modal-width={width}
+      data-modal-placement="centered"
       tone="base"
       emphasis="surface-elevate"
       className={className}
@@ -99,7 +97,10 @@ function Content({ className, ...props }: Content.Props): React.JSX.Element {
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `AlertDialog.Content.Props`
 namespace Content {
-  export type Props = Panel.Root.Props;
+  export type Props = Omit<Panel.Root.Props, 'width'> & {
+    /** The width of the dialog. Default `md`. */
+    width?: Width;
+  };
 }
 
 function Header({ className, ...props }: Header.Props): React.JSX.Element {
@@ -214,4 +215,4 @@ export {
   Title,
   Trigger,
 };
-export type { Size };
+export type { Width };

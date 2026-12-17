@@ -128,7 +128,7 @@ export function UserDrawer({ user, isOpen, onOpenChange, onCommand }: UserDrawer
         <Drawer.Backdrop />
         <Drawer.Viewport>
           <Drawer.Popup>
-            <Drawer.Content width="xl">
+            <Drawer.Content>
               {user === null ? null : <DrawerContent user={user} onCommand={onCommand} />}
               <Float placement="top-end" inside offset="sm">
                 <Drawer.CloseButton><Icon name="x" /></Drawer.CloseButton>

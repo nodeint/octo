@@ -8,14 +8,14 @@ import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 import { openDialog } from '../support/dialog';
 
-const SIZES = ['md', 'sm'] as const;
+const WIDTHS = ['md', 'sm'] as const;
 
 const meta = {
   title: 'Components/AlertDialog',
-  component: AlertDialog.Popup,
+  component: AlertDialog.Content,
   tags: ['autodocs'],
   argTypes: {
-    size: { control: 'inline-radio', options: SIZES, description: 'The width of the dialog. Default `md`.' },
+    width: { control: 'inline-radio', options: WIDTHS, description: 'The width of the dialog. Default `md`.' },
     className: { table: { disable: true } },
     render: { table: { disable: true } },
   },
@@ -29,7 +29,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof AlertDialog.Popup>;
+} satisfies Meta<typeof AlertDialog.Content>;
 
 export default meta;
 
@@ -40,22 +40,24 @@ const openConfirm: NonNullable<Story['play']> = async ({ canvasElement }) => {
 };
 
 /** The dialog assembled from its parts: a portal holding the backdrop and the popup with its content. */
-function Shell({ children, ...props }: AlertDialog.Popup.Props): React.JSX.Element {
+type ShellProps = AlertDialog.Popup.Props & { width?: AlertDialog.Width };
+
+function Shell({ width, children, ...props }: ShellProps): React.JSX.Element {
   return (
     <AlertDialog.Portal>
       <AlertDialog.Backdrop />
       <AlertDialog.Popup {...props}>
-        <AlertDialog.Content>{children}</AlertDialog.Content>
+        <AlertDialog.Content width={width}>{children}</AlertDialog.Content>
       </AlertDialog.Popup>
     </AlertDialog.Portal>
   );
 }
 
-function Confirm({ size, media }: { size?: 'md' | 'sm'; media?: string }): React.JSX.Element {
+function Confirm({ width, media }: { width?: 'md' | 'sm'; media?: string }): React.JSX.Element {
   return (
     <AlertDialog.Root>
       <AlertDialog.Trigger render={<Button variant="outline">Show dialog</Button>} />
-      <Shell size={size}>
+      <Shell width={width}>
         <AlertDialog.Header>
           {media === undefined ? null : <AlertDialog.HeaderMedia size="lg">{media}</AlertDialog.HeaderMedia>}
           <AlertDialog.HeaderContent>
@@ -76,9 +78,9 @@ function Confirm({ size, media }: { size?: 'md' | 'sm'; media?: string }): React
 }
 
 export const Demo: Story = {
-  args: { size: 'md' },
+  args: { width: 'md' },
   parameters: { docs: { description: { story: 'A confirmation with a cancel and a confirm action. Use the control to change its width.' } } },
-  render: (args) => <Confirm size={args.size} />,
+  render: (args) => <Confirm width={args.width} />,
 };
 
 export const SizeMd: Story = {
@@ -86,7 +88,7 @@ export const SizeMd: Story = {
     screenshot: 'dialog',
     docs: { description: { story: 'The default `md` width, opened.' } },
   },
-  render: () => <Confirm size="md" />,
+  render: () => <Confirm width="md" />,
   play: openConfirm,
 };
 
@@ -95,7 +97,7 @@ export const SizeSm: Story = {
     screenshot: 'dialog',
     docs: { description: { story: 'The `sm` width, for a short question, opened.' } },
   },
-  render: () => <Confirm size="sm" />,
+  render: () => <Confirm width="sm" />,
   play: openConfirm,
 };
 
@@ -104,7 +106,7 @@ export const WithMediaMd: Story = {
     screenshot: 'dialog',
     docs: { description: { story: 'A header media beside the title and description at `md`, opened.' } },
   },
-  render: () => <Confirm size="md" media="!" />,
+  render: () => <Confirm width="md" media="!" />,
   play: openConfirm,
 };
 
@@ -113,7 +115,7 @@ export const WithMediaSm: Story = {
     screenshot: 'dialog',
     docs: { description: { story: 'A header media beside the title and description at `sm`, opened.' } },
   },
-  render: () => <Confirm size="sm" media="!" />,
+  render: () => <Confirm width="sm" media="!" />,
   play: openConfirm,
 };
 
@@ -128,7 +130,7 @@ export const Destructive: Story = {
   render: () => (
     <AlertDialog.Root>
       <AlertDialog.Trigger render={<Button variant="destructive">Delete chat</Button>} />
-      <Shell size="sm">
+      <Shell width="sm">
         <AlertDialog.Header>
           <AlertDialog.HeaderContent>
             <AlertDialog.Title>Delete chat?</AlertDialog.Title>

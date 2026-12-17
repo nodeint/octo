@@ -8,12 +8,12 @@ import { Box } from '../box';
 import { Button } from '../button';
 import { Panel } from '../panel';
 
-/** The width step of the dialog, from the `--surface-w-*` scale (`modal.css`). `full` covers the whole screen. */
-type Size = 'sm' | 'md' | 'lg' | 'xl' | 'full';
+/** The width step of the dialog, from the `--modal-w-*` scale (`modal.css`). `full` covers the whole screen. */
+type Width = 'sm' | 'md' | 'lg' | 'xl' | 'full';
 
 /**
- * Where a tall dialog scrolls. `none` grows with its content; `inside` fixes the height and scrolls a
- * `Panel.ScrollArea` in the dialog; `outside` scrolls the `Dialog.Viewport`.
+ * Where a tall dialog scrolls. `none` grows with its content, except a `full` one, which fills the screen; `inside`
+ * fixes the height and scrolls a `Panel.ScrollArea` in the dialog; `outside` scrolls the `Dialog.Viewport`.
  */
 type Scroll = 'none' | 'inside' | 'outside';
 
@@ -67,14 +67,12 @@ namespace Backdrop {
 }
 
 /**
- * Scrolls a tall dialog on the page edge, above the scrim. Wrap the `Dialog.Popup` in it for `scroll="outside"`,
- * with the same `size`.
+ * Scrolls a tall dialog on the page edge, above the scrim. Wrap the `Dialog.Popup` in it for `scroll="outside"`.
  */
-function Viewport({ className, size = 'md', ...props }: Viewport.Props): React.JSX.Element {
+function Viewport({ className, ...props }: Viewport.Props): React.JSX.Element {
   return (
     <DialogPrimitive.Viewport
       data-dialog="viewport"
-      data-size={size}
       data-modal="viewport"
       data-modal-placement="centered"
       className={className}
@@ -85,21 +83,11 @@ function Viewport({ className, size = 'md', ...props }: Viewport.Props): React.J
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Dialog.Viewport.Props`
 namespace Viewport {
-  export type Props = DialogPrimitive.Viewport.Props & {
-    /** The width of the dialog inside; `full` drops the side padding. Default `md`. */
-    size?: Size;
-  };
+  export type Props = DialogPrimitive.Viewport.Props;
 }
 
-/** The dialog's popup: it places, sizes and animates the dialog. The surface is the `Dialog.Content` inside it. */
-function Popup({
-  className,
-  ref,
-  size = 'md',
-  scroll: scrollProp = 'none',
-  ...props
-}: Popup.Props): React.JSX.Element {
-  const scroll = size === 'full' && scrollProp === 'none' ? 'inside' : scrollProp;
+/** The dialog's popup: it places and animates the dialog. The surface is the `Dialog.Content` inside it. */
+function Popup({ className, ref, scroll = 'none', ...props }: Popup.Props): React.JSX.Element {
   const popupRef = React.useRef<HTMLDivElement>(null);
   // A caller's `ref` must not replace ours, which holds the initial focus.
   const mergedRef = useMergedRefs(popupRef, ref);
@@ -108,7 +96,6 @@ function Popup({
       ref={mergedRef}
       // Focusing the first tabbable control would scroll the viewport to a footer action; focus the dialog instead.
       initialFocus={scroll === 'outside' ? popupRef : undefined}
-      data-size={size}
       data-modal-scroll={scroll === 'none' ? undefined : scroll}
       data-dialog="popup"
       data-modal="popup"
@@ -122,8 +109,6 @@ function Popup({
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Dialog.Popup.Props`
 namespace Popup {
   export type Props = DialogPrimitive.Popup.Props & {
-    /** The width of the dialog; `full` covers the whole screen. Default `md`. */
-    size?: Size;
     /**
      * Where a tall dialog scrolls. `inside` fixes the height to the viewport so a `Panel.ScrollArea` in it scrolls;
      * `outside` lets the dialog grow and scrolls the `Dialog.Viewport` around it. Default `none`, which a `full`
@@ -134,14 +119,16 @@ namespace Popup {
 }
 
 /**
- * The dialog's surface: a `Panel.Root` painted as an elevated base surface, so its parts are the `Panel` parts. Place
- * it inside `Dialog.Popup`.
+ * The dialog's surface: a `Panel.Root` painted as an elevated base surface, so its parts are the `Panel` parts. Its
+ * `width` sizes the whole dialog. Place it inside `Dialog.Popup`.
  */
-function Content({ className, ...props }: Content.Props): React.JSX.Element {
+function Content({ className, width = 'md', ...props }: Content.Props): React.JSX.Element {
   return (
     <Panel.Root
       data-dialog="content"
       data-modal="content"
+      data-modal-width={width}
+      data-modal-placement="centered"
       tone="base"
       emphasis="surface-elevate"
       className={className}
@@ -152,7 +139,10 @@ function Content({ className, ...props }: Content.Props): React.JSX.Element {
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Dialog.Content.Props`
 namespace Content {
-  export type Props = Panel.Root.Props;
+  export type Props = Omit<Panel.Root.Props, 'width'> & {
+    /** The width of the dialog; `full` covers the whole screen. Default `md`. */
+    width?: Width;
+  };
 }
 
 function Header({ className, ...props }: Header.Props): React.JSX.Element {
@@ -303,4 +293,4 @@ export {
   Trigger,
   Viewport,
 };
-export type { Scroll, Size };
+export type { Scroll, Width };

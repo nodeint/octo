@@ -84,6 +84,12 @@
   --surface-w-3xl: 39.375rem;
   --surface-w-4xl: 52.5rem;
   --surface-w-5xl: 70rem;
+
+  /* Modal width: in step with the box width above. */
+  --modal-w-sm: 21rem;
+  --modal-w-md: 28rem;
+  --modal-w-lg: 38.5rem;
+  --modal-w-xl: 52.5rem;
 }
 
 :root[data-appearance-layout='airy'] {
@@ -161,4 +167,10 @@
   --surface-w-3xl: 50.625rem;
   --surface-w-4xl: 67.5rem;
   --surface-w-5xl: 90rem;
+
+  /* Modal width: in step with the box width above. */
+  --modal-w-sm: 27rem;
+  --modal-w-md: 36rem;
+  --modal-w-lg: 49.5rem;
+  --modal-w-xl: 67.5rem;
 }

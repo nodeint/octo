@@ -36,8 +36,8 @@ export function UserFormDialog(props: UserFormDialogProps): React.JSX.Element {
     <Dialog.Root open={isOpen} onOpenChange={onOpenChange}>
       <Dialog.Portal>
         <Dialog.Backdrop />
-        <Dialog.Popup size="md">
-          <Dialog.Content>
+        <Dialog.Popup>
+          <Dialog.Content width="md">
             <UserFormBody user={user} errors={errors} isSubmitting={isSubmitting} onSubmit={onSubmit} />
             <Float placement="top-end" inside offset="sm">
               <Dialog.CloseButton><Icon name="x" /></Dialog.CloseButton>

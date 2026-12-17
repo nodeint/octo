@@ -12,7 +12,7 @@ import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 import { openDialog } from '../support/dialog';
 
-const SIZES = ['sm', 'md', 'lg', 'xl', 'full'] as const;
+const WIDTHS = ['sm', 'md', 'lg', 'xl', 'full'] as const;
 /** The least gap, in px, between a dialog scrolled to the end and the screen edge. */
 const MIN_EDGE_GAP = 8;
 const SCROLLS = ['none', 'inside', 'outside'] as const;
@@ -22,12 +22,15 @@ const LOREM = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do e
   + 'commodo consequat.';
 const PARAGRAPHS = Array.from({ length: 40 }, (_, index) => ({ id: index, text: LOREM }));
 
+/** What the controls set: the width of the content and the scroll of the popup around it. */
+type DialogArgs = Dialog.Content.Props & Pick<Dialog.Popup.Props, 'scroll'>;
+
 const meta = {
   title: 'Components/Dialog',
-  component: Dialog.Popup,
+  component: Dialog.Content,
   tags: ['autodocs'],
   argTypes: {
-    size: { control: 'inline-radio', options: SIZES, description: 'The width of the dialog. Default `md`.' },
+    width: { control: 'inline-radio', options: WIDTHS, description: 'The width of the dialog. Default `md`.' },
     scroll: {
       control: 'inline-radio',
       options: SCROLLS,
@@ -47,11 +50,11 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof Dialog.Popup>;
+} satisfies Meta<DialogArgs>;
 
 export default meta;
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<DialogArgs>;
 
 const openProfile: NonNullable<Story['play']> = async ({ canvasElement }) => {
   await openDialog(canvasElement, 'Open dialog');
@@ -61,26 +64,28 @@ const openProfile: NonNullable<Story['play']> = async ({ canvasElement }) => {
  * The dialog assembled from its parts: a portal holding the backdrop and the popup with its content. The popup sits
  * in a viewport when the dialog scrolls outside.
  */
-function Shell({ size, scroll, children, ...props }: Dialog.Popup.Props): React.JSX.Element {
+type ShellProps = Dialog.Popup.Props & { width?: Dialog.Width };
+
+function Shell({ width, scroll, children, ...props }: ShellProps): React.JSX.Element {
   const popup = (
-    <Dialog.Popup size={size} scroll={scroll} {...props}>
-      <Dialog.Content>{children}</Dialog.Content>
+    <Dialog.Popup scroll={scroll} {...props}>
+      <Dialog.Content width={width}>{children}</Dialog.Content>
     </Dialog.Popup>
   );
   return (
     <Dialog.Portal>
       <Dialog.Backdrop />
-      {scroll === 'outside' ? <Dialog.Viewport size={size}>{popup}</Dialog.Viewport> : popup}
+      {scroll === 'outside' ? <Dialog.Viewport>{popup}</Dialog.Viewport> : popup}
     </Dialog.Portal>
   );
 }
 
 /** A `full` dialog reads `scroll="none"` as `inside`. */
 function scrollsInside(
-  size: (typeof SIZES)[number] | undefined,
+  width: (typeof WIDTHS)[number] | undefined,
   scroll: (typeof SCROLLS)[number] | undefined,
 ): boolean {
-  return scroll === 'inside' || (size === 'full' && (scroll === undefined || scroll === 'none'));
+  return scroll === 'inside' || (width === 'full' && (scroll === undefined || scroll === 'none'));
 }
 
 /** The content between header and footer: a `Panel.ScrollArea` when the dialog scrolls inside, else a `Dialog.Body`. */
@@ -91,15 +96,15 @@ function Body({ scrolls, children }: { scrolls: boolean; children: React.ReactNo
   );
 }
 
-function Profile({ size, showCloseButton = true, scroll }: {
-  size?: (typeof SIZES)[number];
+function Profile({ width, showCloseButton = true, scroll }: {
+  width?: (typeof WIDTHS)[number];
   showCloseButton?: boolean;
   scroll?: (typeof SCROLLS)[number];
 }): React.JSX.Element {
   return (
     <Dialog.Root>
       <Dialog.Trigger render={<Button variant="outline">Open dialog</Button>} />
-      <Shell size={size} scroll={scroll}>
+      <Shell width={width} scroll={scroll}>
         <Dialog.Header>
           <Dialog.HeaderContent>
             <Dialog.Title>Edit profile</Dialog.Title>
@@ -108,7 +113,7 @@ function Profile({ size, showCloseButton = true, scroll }: {
             </Dialog.Description>
           </Dialog.HeaderContent>
         </Dialog.Header>
-        <Body scrolls={scrollsInside(size, scroll)}>
+        <Body scrolls={scrollsInside(width, scroll)}>
           <Field.Group>
             <Field.Root>
               <Field.Label htmlFor="profile-name">Name</Field.Label>
@@ -131,9 +136,9 @@ function Profile({ size, showCloseButton = true, scroll }: {
 }
 
 export const Demo: Story = {
-  args: { size: 'md', scroll: 'none' },
+  args: { width: 'md', scroll: 'none' },
   parameters: { docs: { description: { story: 'A form dialog with a header, body and footer. Use the controls to change it.' } } },
-  render: (args) => <Profile size={args.size} scroll={args.scroll} />,
+  render: (args) => <Profile width={args.width} scroll={args.scroll} />,
 };
 
 export const SizeSm: Story = {
@@ -141,7 +146,7 @@ export const SizeSm: Story = {
     screenshot: 'dialog',
     docs: { description: { story: 'The `sm` width, opened.' } },
   },
-  render: () => <Profile size="sm" />,
+  render: () => <Profile width="sm" />,
   play: openProfile,
 };
 
@@ -150,7 +155,7 @@ export const SizeMd: Story = {
     screenshot: 'dialog',
     docs: { description: { story: 'The default `md` width, opened.' } },
   },
-  render: () => <Profile size="md" />,
+  render: () => <Profile width="md" />,
   play: openProfile,
 };
 
@@ -159,7 +164,7 @@ export const SizeLg: Story = {
     screenshot: 'dialog',
     docs: { description: { story: 'The `lg` width, opened.' } },
   },
-  render: () => <Profile size="lg" />,
+  render: () => <Profile width="lg" />,
   play: openProfile,
 };
 
@@ -168,7 +173,7 @@ export const SizeXl: Story = {
     screenshot: 'dialog',
     docs: { description: { story: 'The `xl` width, opened.' } },
   },
-  render: () => <Profile size="xl" />,
+  render: () => <Profile width="xl" />,
   play: openProfile,
 };
 
@@ -177,7 +182,7 @@ export const SizeFull: Story = {
     screenshot: 'dialog',
     docs: { description: { story: 'The `full` width, which covers the screen, opened.' } },
   },
-  render: () => <Profile size="full" />,
+  render: () => <Profile width="full" />,
   play: openProfile,
 };
 
@@ -205,7 +210,7 @@ function Share({ layout }: { layout: 'end' | 'stack' }): React.JSX.Element {
   return (
     <Dialog.Root>
       <Dialog.Trigger render={<Button variant="outline">Open dialog</Button>} />
-      <Shell size="sm">
+      <Shell width="sm">
         <Dialog.Header>
           <Dialog.HeaderMedia size="lg">!</Dialog.HeaderMedia>
           <Dialog.HeaderContent>
@@ -241,23 +246,23 @@ export const FooterLayoutStack: Story = {
   play: openProfile,
 };
 
-function LongDialog({ scroll, size, popupRef }: {
+function LongDialog({ scroll, width, popupRef }: {
   scroll?: 'inside' | 'outside';
-  size?: (typeof SIZES)[number];
+  width?: (typeof WIDTHS)[number];
   popupRef?: React.Ref<HTMLDivElement>;
 }): React.JSX.Element {
   const paragraphs = PARAGRAPHS.map((paragraph) => <p key={paragraph.id}>{paragraph.text}</p>);
   return (
     <Dialog.Root>
       <Dialog.Trigger render={<Button variant="outline">Open dialog</Button>} />
-      <Shell ref={popupRef} scroll={scroll} size={size}>
+      <Shell ref={popupRef} scroll={scroll} width={width}>
         <Dialog.Header>
           <Dialog.HeaderContent>
             <Dialog.Title>Terms of service</Dialog.Title>
             <Dialog.Description>The footer stays visible while the content scrolls.</Dialog.Description>
           </Dialog.HeaderContent>
         </Dialog.Header>
-        <Body scrolls={scrollsInside(size, scroll)}>{paragraphs}</Body>
+        <Body scrolls={scrollsInside(width, scroll)}>{paragraphs}</Body>
         <Dialog.Footer>
           <Dialog.Close>Close</Dialog.Close>
         </Dialog.Footer>
@@ -288,7 +293,7 @@ export const Rtl: Story = {
     <Stack dir="rtl">
       <Dialog.Root>
         <Dialog.Trigger render={<Button variant="outline">فتح الحوار</Button>} />
-        <Shell size="sm" dir="rtl">
+        <Shell width="sm" dir="rtl">
           <Dialog.Header>
             <Dialog.HeaderContent>
               <Dialog.Title>تعديل الملف الشخصي</Dialog.Title>
@@ -345,7 +350,10 @@ export const OutsideScrollsViewport: Story = {
     await waitFor(() => expect(dialog).toHaveFocus());
     await expect(viewport.scrollTop).toBe(0);
     viewport.scrollTop = viewport.scrollHeight;
-    const gap = viewport.getBoundingClientRect().bottom - dialog.getBoundingClientRect().bottom;
+    // The gap is a margin of the surface inside the popup, so measure the surface, not the popup.
+    const surface = dialog.querySelector<HTMLElement>('[data-modal="content"]');
+    if (surface === null) throw new Error('The dialog has no surface.');
+    const gap = viewport.getBoundingClientRect().bottom - surface.getBoundingClientRect().bottom;
     await expect(gap).toBeGreaterThanOrEqual(MIN_EDGE_GAP);
   },
 };
@@ -355,7 +363,7 @@ export const FullScreenCoversScreen: Story = {
   parameters: {
     screenshot: 'page',
     docs: { description: { story: 'A full-screen dialog fills the screen and keeps its footer in view while the body scrolls.' } } },
-  render: () => <LongDialog size="full" />,
+  render: () => <LongDialog width="full" />,
   play: async ({ canvasElement, canvas }) => {
     const body = within(canvasElement.ownerDocument.body);
     await userEvent.click(canvas.getByRole('button', { name: 'Open dialog' }));
@@ -376,7 +384,7 @@ export const FullScreenOutsideScrolls: Story = {
   parameters: {
     screenshot: 'page',
     docs: { description: { story: 'A full-screen dialog with outside scroll grows with its content, and the viewport scrolls to its end.' } } },
-  render: () => <LongDialog size="full" scroll="outside" />,
+  render: () => <LongDialog width="full" scroll="outside" />,
   play: async ({ canvasElement, canvas }) => {
     const body = within(canvasElement.ownerDocument.body);
     await userEvent.click(canvas.getByRole('button', { name: 'Open dialog' }));

@@ -5,8 +5,15 @@
 - **Breaking:** `Dialog.Popup` and `AlertDialog.Popup` no longer paint the surface. Put a `Dialog.Content` or
   `AlertDialog.Content` inside the popup around the header, body and footer; `Panel.Root` props that went in the
   popup's `render` go on the content.
+- **Breaking:** the width of a dialog moves from `size` on `Dialog.Popup` and `AlertDialog.Popup` to `width` on
+  `Dialog.Content` and `AlertDialog.Content`, and `Dialog.Viewport` no longer takes `size`. A `full` dialog fills the
+  screen height unless it scrolls `outside`.
 - **Breaking:** `Drawer.Content` takes `Panel.Root` props directly. Move props from `render={<Panel.Root … />}` onto
-  `Drawer.Content`; `render` now replaces the element of the panel.
+  `Drawer.Content`; `render` now replaces the element of the panel. Its `width` is a step of the new `--modal-w-*`
+  scale (`sm`, `md`, `lg`, `xl`; default `sm`) instead of `--surface-w-*`.
+- Add the `--modal-w-sm`, `--modal-w-md`, `--modal-w-lg` and `--modal-w-xl` tokens: the width scale of dialogs and
+  drawers, apart from the box width scale. A dialog is now capped by the screen width less a gutter instead of
+  switching at a breakpoint, so `sm` and `md` dialogs are narrower than the screen between 24rem and 40rem.
 - `Avatar.Fallback` takes `tone` and `emphasis` to paint its background; without `tone` it stays neutral.
 - `DataTable.Pagination` scrolls back to the start of `DataTable.Root` when the page or the page size changes and that
   start is above the viewport.

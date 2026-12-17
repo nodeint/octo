@@ -8,6 +8,9 @@ import { Panel } from '../panel';
 
 type Side = 'top' | 'right' | 'bottom' | 'left';
 
+/** The width step of a left or right drawer, from the `--modal-w-*` scale (`modal.css`). */
+type Width = 'sm' | 'md' | 'lg' | 'xl';
+
 /** The side a drawer opens from is the direction it is swiped back toward. */
 const SWIPE_DIRECTION_BY_SIDE = {
   top: 'up',
@@ -148,17 +151,17 @@ namespace CloseButton {
 }
 
 /**
- * The drawer's surface: a `Panel.Root` painted as an elevated base surface, so its parts are the `Panel` parts. A
- * `width` also sizes the popup around it. Place it inside `Drawer.Popup`.
+ * The drawer's surface: a `Panel.Root` painted as an elevated base surface, so its parts are the `Panel` parts. On a
+ * left or right drawer its `width` sizes the drawer. Place it inside `Drawer.Popup`.
  */
-function Content({ className, children, width, ...props }: Content.Props): React.JSX.Element {
+function Content({ className, children, width = 'sm', ...props }: Content.Props): React.JSX.Element {
   const side = React.useContext(SideContext);
 
   return (
     <DrawerPrimitive.Content
       data-drawer="content"
       data-side={side}
-      data-drawer-width={width === undefined ? undefined : ''}
+      data-modal-width={width}
       data-modal="content"
       data-modal-placement="side"
       render={(
@@ -166,7 +169,6 @@ function Content({ className, children, width, ...props }: Content.Props): React
           tone="base"
           emphasis="surface-elevate"
           shadow="overlay"
-          width={width}
           className={className}
           {...props}
         />
@@ -179,7 +181,10 @@ function Content({ className, children, width, ...props }: Content.Props): React
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Drawer.Content.Props`
 namespace Content {
-  export type Props = Panel.Root.Props;
+  export type Props = Omit<Panel.Root.Props, 'width'> & {
+    /** The width of a left or right drawer. Default `sm`. */
+    width?: Width;
+  };
 }
 
 /**
@@ -275,4 +280,4 @@ export {
   Trigger,
   Viewport,
 };
-export type { Side };
+export type { Side, Width };
