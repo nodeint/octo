@@ -1,4 +1,3 @@
-import { Field } from '@workspace/ds/field';
 import { Input } from '@workspace/ds/input';
 import { Text } from '@workspace/ds/text';
 
@@ -9,7 +8,6 @@ import { UpdateProfileCard } from './update-profile-card';
 /** What is being changed. One card is open at a time. */
 export type ProfileEdit =
   | Readonly<{ kind: 'update-profile' }>
-  | Readonly<{ kind: 'add-phone' }>
   | Readonly<{ kind: 'remove-phone', phone: string }>
   | Readonly<{ kind: 'connect', provider: ConnectionProvider }>
   | Readonly<{ kind: 'disconnect', provider: ConnectionProvider }>;
@@ -25,22 +23,6 @@ export function ProfileEditor({ edit, user, onClose }: ProfileEditorProps): Reac
   switch (edit.kind) {
     case 'update-profile': {
       return <UpdateProfileCard user={user} onClose={onClose} />;
-    }
-    case 'add-phone': {
-      return (
-        <ProfileCard title="Add phone number" submitLabel="Add" onClose={onClose}>
-          {(errors) => (
-            <>
-              <Input type="hidden" name="intent" value="add-phone" />
-              <Field.Root invalid={errors.phone !== undefined}>
-                <Field.Label>Phone number</Field.Label>
-                <Input name="phone" type="tel" placeholder="+84 912 345 678" autoComplete="tel" autoFocus />
-                <Field.Error>{errors.phone}</Field.Error>
-              </Field.Root>
-            </>
-          )}
-        </ProfileCard>
-      );
     }
     case 'remove-phone': {
       return (

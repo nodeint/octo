@@ -1,3 +1,4 @@
+import { TextButton } from '@workspace/ds';
 import { DropdownMenu } from '@workspace/ds/dropdown-menu';
 import { Media } from '@workspace/ds/media';
 import { Text } from '@workspace/ds/text';
@@ -40,7 +41,9 @@ export function ConnectionsRow({ accounts, isMobile, onEdit }: ConnectionsRowPro
       {available.length > 0 && (
         <ProfileValue>
           <DropdownMenu.Root>
-            <DropdownMenu.Trigger variant="subtle" flush="start">
+            <DropdownMenu.Trigger
+              render={<TextButton variant="muted" />}
+            >
               + Connect account
             </DropdownMenu.Trigger>
             <DropdownMenu.Portal>

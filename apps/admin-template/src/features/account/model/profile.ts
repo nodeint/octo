@@ -1,6 +1,6 @@
-import type { ConnectionProvider, User } from '../../users/model/user';
+import type { ConnectionProvider, Phone, User } from '../../users/model/user';
 
-type ProfileField = 'firstName' | 'avatar' | 'phone';
+type ProfileField = 'firstName' | 'avatar' | 'phone' | 'code';
 
 /** What the profile action returns to the page. */
 export type ProfileActionResult =
@@ -24,6 +24,7 @@ const AVATAR_PATTERN = /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+=*$/
 const MAX_AVATAR_LENGTH = 512_000;
 const PHONE_SEPARATORS = /[\s().-]/gu;
 const E164_PATTERN = /^\+[1-9]\d{6,14}$/u;
+const CODE_PATTERN = /^\d{6}$/u;
 
 function readText(form: FormData, key: string): string {
   const value = form.get(key);
@@ -52,20 +53,32 @@ function updateProfile(user: User, form: FormData): ProfileOutcome {
 }
 
 function addPhone(user: User, form: FormData): ProfileOutcome {
-  const phone = readText(form, 'phone').replace(PHONE_SEPARATORS, '');
-  if (!E164_PATTERN.test(phone)) {
+  const number = readText(form, 'phone').replace(PHONE_SEPARATORS, '');
+  if (!E164_PATTERN.test(number)) {
     throw new ProfileRuleError('Enter a phone number with its country code, such as +84 912 345 678.', 'phone');
   }
-  if (user.phones.includes(phone)) {
+  if (user.phones.some((phone) => phone.number === number)) {
     throw new ProfileRuleError('You already added this phone number.', 'phone');
   }
-  return { user: { ...user, phones: [...user.phones, phone] }, message: 'Phone number added.' };
+  return {
+    user: { ...user, phones: [...user.phones, { number, isVerified: false }] },
+    message: 'Phone number added. Enter the code we sent to verify it.',
+  };
 }
 
-function requirePhone(user: User, form: FormData): string {
-  const phone = readText(form, 'phone');
-  if (!user.phones.includes(phone)) {
-    throw new ProfileRuleError(`Phone number ${phone} is not on your account.`);
+function requirePhone(user: User, form: FormData): Phone {
+  const number = readText(form, 'phone');
+  const phone = user.phones.find((other) => other.number === number);
+  if (phone === undefined) {
+    throw new ProfileRuleError(`Phone number ${number} is not on your account.`);
+  }
+  return phone;
+}
+
+function requireUnverifiedPhone(user: User, form: FormData): Phone {
+  const phone = requirePhone(user, form);
+  if (phone.isVerified) {
+    throw new ProfileRuleError('This phone number is already verified.');
   }
   return phone;
 }
@@ -79,6 +92,21 @@ function setPrimaryPhone(user: User, form: FormData): ProfileOutcome {
 function removePhone(user: User, form: FormData): ProfileOutcome {
   const phone = requirePhone(user, form);
   return { user: { ...user, phones: user.phones.filter((other) => other !== phone) }, message: 'Phone number removed.' };
+}
+
+function verifyPhone(user: User, form: FormData): ProfileOutcome {
+  const phone = requireUnverifiedPhone(user, form);
+  // The template sends no text message, so any complete code verifies the number.
+  if (!CODE_PATTERN.test(readText(form, 'code'))) {
+    throw new ProfileRuleError('Enter the 6-digit code.', 'code');
+  }
+  const phones = user.phones.map((other) => (other === phone ? { ...other, isVerified: true } : other));
+  return { user: { ...user, phones }, message: 'Phone number verified.' };
+}
+
+function resendPhoneCode(user: User, form: FormData): ProfileOutcome {
+  requireUnverifiedPhone(user, form);
+  return { user, message: 'Verification code sent.' };
 }
 
 function connect(user: User, provider: ConnectionProvider): ProfileOutcome {
@@ -120,6 +148,12 @@ export function applyProfileForm(
     }
     case 'remove-phone': {
       return removePhone(user, form);
+    }
+    case 'verify-phone': {
+      return verifyPhone(user, form);
+    }
+    case 'resend-phone-code': {
+      return resendPhoneCode(user, form);
     }
     case 'connect': {
       return connect(user, readProvider(readText(form, 'provider')));

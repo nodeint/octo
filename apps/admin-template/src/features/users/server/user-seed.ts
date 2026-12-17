@@ -63,7 +63,7 @@ export function createSeedUsers(now: number): User[] {
       color: toUserColor(index + 1),
       lastActiveAt: status === 'invited' ? null : new Date(now - activeHoursAgo * MS_PER_HOUR).toISOString(),
       createdAt: new Date(now - createdHoursAgo * MS_PER_HOUR).toISOString(),
-      phones: isCurrentUser ? ['+15551234567'] : [],
+      phones: isCurrentUser ? [{ number: '+15551234567', isVerified: true }] : [],
       connectedAccounts: isCurrentUser ? [{ provider: 'google', email: 'an.nguyen1@acme.test' }] : [],
     };
   });

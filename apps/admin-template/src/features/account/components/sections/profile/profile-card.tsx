@@ -20,7 +20,7 @@ type ProfileCardProps = Readonly<{
 
 type ProfileErrors = Extract<ProfileActionResult, { ok: false }>['fieldErrors'];
 
-function toErrors(result: ProfileActionResult | undefined): ProfileErrors {
+export function toErrors(result: ProfileActionResult | undefined): ProfileErrors {
   return result?.ok === false ? result.fieldErrors : {};
 }
 

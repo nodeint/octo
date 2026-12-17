@@ -23,7 +23,6 @@ type ProfileGroup = 'profile' | 'phones' | 'connections';
 /** The row that a change belongs to, which is the row its popover opens over. */
 const EDIT_GROUP = {
   'update-profile': 'profile',
-  'add-phone': 'phones',
   'remove-phone': 'phones',
   'connect': 'connections',
   'disconnect': 'connections',

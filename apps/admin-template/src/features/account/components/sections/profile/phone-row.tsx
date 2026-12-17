@@ -1,21 +1,28 @@
 import { Badge } from '@workspace/ds/badge';
-import { Button } from '@workspace/ds/button';
+import { Collapsible } from '@workspace/ds/collapsible';
 import { DropdownMenu } from '@workspace/ds/dropdown-menu';
 import { Text } from '@workspace/ds/text';
+import { TextButton } from '@workspace/ds/text-button';
+import * as React from 'react';
 
+import type { Phone } from '../../../../users/model/user';
+import { AddPhoneForm } from './add-phone-form';
 import type { ProfileEdit } from './profile-editor';
 import { ProfileRow, ProfileValue } from './profile-row';
 import { RowMenu } from './row-menu';
 import { PROFILE_ACTION_PATH, useProfileSubmit } from './use-profile-submit';
+import { VerifyPhoneForm } from './verify-phone-form';
 
 type PhoneRowProps = Readonly<{
-  phones: readonly string[]
+  phones: readonly Phone[]
   isMobile: boolean
   onEdit: (edit: ProfileEdit) => void
 }>;
 
 export function PhoneRow({ phones, isMobile, onEdit }: PhoneRowProps): React.JSX.Element {
   const fetcher = useProfileSubmit();
+  const [isAdding, setIsAdding] = React.useState(false);
+  const [verifying, setVerifying] = React.useState<string | null>(null);
 
   function setPrimary(phone: string): void {
     void fetcher.submit({ intent: 'set-primary-phone', phone }, { method: 'post', action: PROFILE_ACTION_PATH });
@@ -23,31 +30,53 @@ export function PhoneRow({ phones, isMobile, onEdit }: PhoneRowProps): React.JSX
 
   return (
     <ProfileRow label="Phone numbers" isMobile={isMobile}>
-      {phones.map((phone, index) => (
-        <ProfileValue
-          key={phone}
-          action={(
-            <RowMenu label={`Actions for ${phone}`}>
-              {index > 0 && (
-                <DropdownMenu.Item disabled={fetcher.state !== 'idle'} onClick={() => setPrimary(phone)}>
-                  Set as primary
-                </DropdownMenu.Item>
-              )}
-              <DropdownMenu.Item variant="destructive" onClick={() => onEdit({ kind: 'remove-phone', phone })}>
-                Remove phone number
-              </DropdownMenu.Item>
-            </RowMenu>
-          )}
+      {phones.map(({ number, isVerified }, index) => (
+        <Collapsible.Root
+          key={number}
+          open={verifying === number}
+          onOpenChange={(isOpen) => setVerifying(isOpen ? number : null)}
         >
-          <Text variant="body" numeric>{phone}</Text>
-          {index === 0 && <Badge variant="primary">Primary</Badge>}
-        </ProfileValue>
+          <ProfileValue
+            action={(
+              <RowMenu label={`Actions for ${number}`}>
+                {isVerified && index > 0 && (
+                  <DropdownMenu.Item disabled={fetcher.state !== 'idle'} onClick={() => setPrimary(number)}>
+                    Set as primary
+                  </DropdownMenu.Item>
+                )}
+                <DropdownMenu.Item variant="destructive" onClick={() => onEdit({ kind: 'remove-phone', phone: number })}>
+                  Remove phone number
+                </DropdownMenu.Item>
+              </RowMenu>
+            )}
+          >
+            {isVerified
+              ? <Text variant="body" numeric>{number}</Text>
+              : (
+                <Collapsible.Trigger render={<TextButton variant="ghost" />}>
+                  <Text variant="body" numeric>{number}</Text>
+                </Collapsible.Trigger>
+              )}
+            {index === 0 && <Badge variant="primary">Primary</Badge>}
+            {!isVerified && <Badge variant="outline">Unverified</Badge>}
+          </ProfileValue>
+          {!isVerified && (
+            <Collapsible.Panel>
+              <VerifyPhoneForm phone={number} onClose={() => setVerifying(null)} />
+            </Collapsible.Panel>
+          )}
+        </Collapsible.Root>
       ))}
-      <ProfileValue>
-        <Button variant="subtle" flush="start" onClick={() => onEdit({ kind: 'add-phone' })}>
-          + Add phone number
-        </Button>
-      </ProfileValue>
+      <Collapsible.Root open={isAdding} onOpenChange={setIsAdding}>
+        <ProfileValue>
+          <Collapsible.Trigger render={<TextButton variant="muted"/>}>
+            + Add phone number
+          </Collapsible.Trigger>
+        </ProfileValue>
+        <Collapsible.Panel>
+          <AddPhoneForm onClose={() => setIsAdding(false)} />
+        </Collapsible.Panel>
+      </Collapsible.Root>
     </ProfileRow>
   );
 }

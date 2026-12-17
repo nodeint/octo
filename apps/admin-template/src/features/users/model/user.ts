@@ -50,9 +50,15 @@ export type User = Readonly<{
   /** ISO timestamp of the last activity; `null` until the user first signs in. */
   lastActiveAt: string | null
   createdAt: string
-  /** Phone numbers in E.164; the first one is the primary number. */
-  phones: readonly string[]
+  /** The first phone number is the primary one. */
+  phones: readonly Phone[]
   connectedAccounts: readonly ConnectedAccount[]
+}>;
+
+/** A phone number in E.164; it stays unverified until its owner enters the code sent to it. */
+export type Phone = Readonly<{
+  number: string
+  isVerified: boolean
 }>;
 
 /** What the create and edit forms collect. */
