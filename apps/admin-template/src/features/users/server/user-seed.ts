@@ -1,4 +1,4 @@
-import { EMPTY_SECURITY, type User, type UserRole, type UserSecurity, type UserStatus } from '../model/user';
+import { DEFAULT_PREFERENCES, EMPTY_SECURITY, type User, type UserRole, type UserSecurity, type UserStatus } from '../model/user';
 
 /** Leaves out the reds and yellows, which read as a status, and the grays, which read as no color. */
 const COLOR_CYCLE: readonly User['color'][] = [
@@ -97,6 +97,7 @@ export function createSeedUsers(now: number): User[] {
       phones: isCurrentUser ? [{ number: '+15551234567', isVerified: true }] : [],
       connectedAccounts: isCurrentUser ? [{ provider: 'google', email: 'an.nguyen1@acme.test' }] : [],
       security: isCurrentUser ? createCurrentUserSecurity(now) : EMPTY_SECURITY,
+      preferences: DEFAULT_PREFERENCES,
     };
   });
 }

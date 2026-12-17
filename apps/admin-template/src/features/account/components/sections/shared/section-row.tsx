@@ -12,8 +12,8 @@ type SectionRowProps = Readonly<{
 export function SectionRow({ label, isMobile, children }: SectionRowProps): React.JSX.Element {
   return (
     <Stack orientation={isMobile ? 'vertical' : 'horizontal'} align={isMobile ? undefined : 'start'} gap="md" py="lg">
-      <Flex width="sm" height='control-md' align='center'>
-        <Text variant="label">{label}</Text>
+      <Flex width="md" height='control-md' align='center'>
+        <Text variant='label'>{label}</Text>
       </Flex>
       <Stack gap="sm" flex={isMobile ? undefined : '1'} minWidth='0'>
         {children}

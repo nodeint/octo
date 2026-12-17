@@ -5,6 +5,7 @@ export const adminRoutes = [
   ...prefix('admin', [
     route('account/profile', 'routes/admin/account-profile.ts'),
     route('account/security', 'routes/admin/account-security.ts'),
+    route('account/preferences', 'routes/admin/account-preferences.ts'),
     layout('routes/admin/layout.tsx', [
       index('routes/admin/dashboard.tsx'),
       route('users', 'routes/admin/users.tsx'),

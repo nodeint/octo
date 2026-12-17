@@ -31,6 +31,54 @@ export const PROVIDER_LABELS: Readonly<Record<ConnectionProvider, string>> = {
   microsoft: 'Microsoft',
 };
 
+export const LANGUAGES = [
+  { value: 'en', label: 'English' },
+  { value: 'vi', label: 'Tiếng Việt' },
+  { value: 'fr', label: 'Français' },
+  { value: 'de', label: 'Deutsch' },
+  { value: 'ja', label: '日本語' },
+] as const;
+
+export const TIME_ZONES = [
+  { value: 'Pacific/Honolulu', label: '(GMT-10:00) Honolulu' },
+  { value: 'America/Los_Angeles', label: '(GMT-08:00) Los Angeles' },
+  { value: 'America/Denver', label: '(GMT-07:00) Denver' },
+  { value: 'America/Chicago', label: '(GMT-06:00) Chicago' },
+  { value: 'America/New_York', label: '(GMT-05:00) New York' },
+  { value: 'America/Sao_Paulo', label: '(GMT-03:00) São Paulo' },
+  { value: 'UTC', label: '(GMT+00:00) UTC' },
+  { value: 'Europe/London', label: '(GMT+00:00) London' },
+  { value: 'Europe/Paris', label: '(GMT+01:00) Paris' },
+  { value: 'Europe/Berlin', label: '(GMT+01:00) Berlin' },
+  { value: 'Asia/Dubai', label: '(GMT+04:00) Dubai' },
+  { value: 'Asia/Kolkata', label: '(GMT+05:30) Kolkata' },
+  { value: 'Asia/Bangkok', label: '(GMT+07:00) Bangkok' },
+  { value: 'Asia/Ho_Chi_Minh', label: '(GMT+07:00) Ho Chi Minh City' },
+  { value: 'Asia/Singapore', label: '(GMT+08:00) Singapore' },
+  { value: 'Asia/Tokyo', label: '(GMT+09:00) Tokyo' },
+  { value: 'Australia/Sydney', label: '(GMT+10:00) Sydney' },
+  { value: 'Pacific/Auckland', label: '(GMT+12:00) Auckland' },
+] as const;
+
+export type Language = (typeof LANGUAGES)[number]['value'];
+export type TimeZone = (typeof TIME_ZONES)[number]['value'];
+
+/** How the user wants the app to speak and show times. The theme is a per-browser setting, so it is not here. */
+export type UserPreferences = Readonly<{
+  language: Language
+  timeZone: TimeZone
+}>;
+
+export const DEFAULT_PREFERENCES: UserPreferences = { language: 'en', timeZone: 'UTC' };
+
+export function isLanguage(value: unknown): value is Language {
+  return LANGUAGES.some((language) => language.value === value);
+}
+
+export function isTimeZone(value: unknown): value is TimeZone {
+  return TIME_ZONES.some((timeZone) => timeZone.value === value);
+}
+
 export type ConnectedAccount = Readonly<{ provider: ConnectionProvider, email: string }>;
 
 export type User = Readonly<{
@@ -54,6 +102,7 @@ export type User = Readonly<{
   phones: readonly Phone[]
   connectedAccounts: readonly ConnectedAccount[]
   security: UserSecurity
+  preferences: UserPreferences
 }>;
 
 /** A passkey registered to sign in without a password. */
