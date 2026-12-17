@@ -74,7 +74,7 @@ export function ProfileSection({ user }: { user: User }): React.JSX.Element {
 
 function UpdateButton({ isFlush = false, onClick }: { isFlush?: boolean, onClick: () => void }): React.JSX.Element {
   return (
-    <Button variant="ghost" size="sm" flush={isFlush ? 'start' : undefined} onClick={onClick}>
+    <Button variant="ghost" flush={isFlush ? 'start' : undefined} onClick={onClick}>
       Update profile
     </Button>
   );
