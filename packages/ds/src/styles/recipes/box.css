@@ -49,6 +49,10 @@
   --box-h-lg: var(--surface-h-lg);
   --box-h-xl: var(--surface-h-xl);
   --box-h-2xl: var(--surface-h-2xl);
+  --box-h-control-xs: var(--control-h-xs);
+  --box-h-control-sm: var(--control-h-sm);
+  --box-h-control-md: var(--control-h-md);
+  --box-h-control-lg: var(--control-h-lg);
 
   --box-radius-xs: var(--surface-radius-xs);
   --box-radius-sm: var(--surface-radius-sm);
@@ -69,10 +73,10 @@
     --box-gap-md: var(--control-gap-md);
     --box-gap-lg: var(--control-gap-lg);
 
-    --box-h-xs: var(--control-height-xs);
-    --box-h-sm: var(--control-height-sm);
-    --box-h-md: var(--control-height-md);
-    --box-h-lg: var(--control-height-lg);
+    --box-h-xs: var(--control-h-xs);
+    --box-h-sm: var(--control-h-sm);
+    --box-h-md: var(--control-h-md);
+    --box-h-lg: var(--control-h-lg);
 
     --box-radius-xs: var(--action-radius-xs);
     --box-radius-sm: var(--action-radius-sm);
@@ -208,6 +212,22 @@
     height: var(--box-h-2xl);
   }
 
+  &[data-box-height='control-xs'] {
+    height: var(--box-h-control-xs);
+  }
+
+  &[data-box-height='control-sm'] {
+    height: var(--box-h-control-sm);
+  }
+
+  &[data-box-height='control-md'] {
+    height: var(--box-h-control-md);
+  }
+
+  &[data-box-height='control-lg'] {
+    height: var(--box-h-control-lg);
+  }
+
   &[data-box-height='full'] {
     height: 100%;
   }
@@ -290,6 +310,22 @@
     max-height: var(--box-h-2xl);
   }
 
+  &[data-box-max-height='control-xs'] {
+    max-height: var(--box-h-control-xs);
+  }
+
+  &[data-box-max-height='control-sm'] {
+    max-height: var(--box-h-control-sm);
+  }
+
+  &[data-box-max-height='control-md'] {
+    max-height: var(--box-h-control-md);
+  }
+
+  &[data-box-max-height='control-lg'] {
+    max-height: var(--box-h-control-lg);
+  }
+
   &[data-box-max-height='full'] {
     max-height: 100%;
   }
@@ -304,8 +340,12 @@
   }
 }
 
-/* minWidth: a step of the box size scale on the inline axis, `full` for 100%, or `screen` for the viewport. */
+/* minWidth: a step of the box size scale on the inline axis, `full` for 100%, `screen` for the viewport, or `0`. */
 [data-box-min-width] {
+  &[data-box-min-width='0'] {
+    min-width: 0;
+  }
+
   &[data-box-min-width='xs'] {
     min-width: var(--surface-w-xs);
   }
@@ -375,6 +415,22 @@
 
   &[data-box-min-height='2xl'] {
     min-height: var(--box-h-2xl);
+  }
+
+  &[data-box-min-height='control-xs'] {
+    min-height: var(--box-h-control-xs);
+  }
+
+  &[data-box-min-height='control-sm'] {
+    min-height: var(--box-h-control-sm);
+  }
+
+  &[data-box-min-height='control-md'] {
+    min-height: var(--box-h-control-md);
+  }
+
+  &[data-box-min-height='control-lg'] {
+    min-height: var(--box-h-control-lg);
   }
 
   &[data-box-min-height='full'] {

@@ -26,7 +26,7 @@ const meta = {
     size: { control: 'inline-radio', options: SIZES, description: 'A preset of height, inset, gap, radius and text step. A box prop wins over its part.' },
     p: { control: 'select', options: PADDINGS, description: 'Padding on every side, a step of `--action-inset-*`.' },
     gap: { control: 'select', options: GAPS, description: 'Space between children, a step of `--control-gap-*`.' },
-    height: { control: 'select', options: SIZES, description: 'Height, a step of `--control-height-*`, or `full`.' },
+    height: { control: 'select', options: SIZES, description: 'Height, a step of `--control-h-*`, or `full`.' },
     radius: { control: 'select', options: RADII, description: 'Corner radius, a step of `--action-radius-*`.' },
     bordered: { control: 'boolean', description: 'Draws the border in the paint\'s border color.' },
     flush: { control: 'select', options: FLUSHES, description: 'Pulls the action out by its inline padding on one side, or both with `x`.' },
@@ -125,7 +125,7 @@ export const Gaps: Story = {
 };
 
 export const Heights: Story = {
-  parameters: { docs: { description: { story: 'Every height step, read from `--control-height-*`.' } } },
+  parameters: { docs: { description: { story: 'Every height step, read from `--control-h-*`.' } } },
   render: () => (
     <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'flex-end' }}>
       {SIZES.map((height) => (

@@ -48,7 +48,7 @@
 
   /* Size steps. The control scale has no lg glyph step; lg keeps the md glyph, as a large button does. */
   [data-badge='root'][data-size='xs'] {
-    --badge-height: var(--control-height-xs);
+    --badge-height: var(--control-h-xs);
     --badge-px: var(--action-inset-xs);
     --badge-gap: var(--control-gap-xs);
     --badge-radius: var(--control-radius-pill-xs);
@@ -60,7 +60,7 @@
   }
 
   [data-badge='root'][data-size='sm'] {
-    --badge-height: var(--control-height-sm);
+    --badge-height: var(--control-h-sm);
     --badge-px: var(--action-inset-sm);
     --badge-gap: var(--control-gap-sm);
     --badge-radius: var(--control-radius-pill-sm);
@@ -68,7 +68,7 @@
   }
 
   [data-badge='root'][data-size='md'] {
-    --badge-height: var(--control-height-md);
+    --badge-height: var(--control-h-md);
     --badge-px: var(--action-inset-md);
     --badge-gap: var(--control-gap-md);
     --badge-radius: var(--control-radius-pill-md);
@@ -76,7 +76,7 @@
   }
 
   [data-badge='root'][data-size='lg'] {
-    --badge-height: var(--control-height-lg);
+    --badge-height: var(--control-h-lg);
     --badge-px: var(--action-inset-lg);
     --badge-gap: var(--control-gap-lg);
     --badge-radius: var(--control-radius-pill-lg);

@@ -11,10 +11,10 @@
  */
 
 :root[data-appearance-layout='compact'] {
-  --control-height-xs: 1.125rem;
-  --control-height-sm: 1.5rem;
-  --control-height-md: 1.875rem;
-  --control-height-lg: 2.5rem;
+  --control-h-xs: 1.125rem;
+  --control-h-sm: 1.5rem;
+  --control-h-md: 1.875rem;
+  --control-h-lg: 2.5rem;
 
   --action-inset-xs: 0.375rem;
   --action-inset-sm: 0.5rem;
@@ -99,10 +99,10 @@
 }
 
 :root[data-appearance-layout='airy'] {
-  --control-height-xs: 1.5rem;
-  --control-height-sm: 2rem;
-  --control-height-md: 2.75rem;
-  --control-height-lg: 3.5rem;
+  --control-h-xs: 1.5rem;
+  --control-h-sm: 2rem;
+  --control-h-md: 2.75rem;
+  --control-h-lg: 3.5rem;
 
   --action-inset-xs: 0.75rem;
   --action-inset-sm: 1rem;

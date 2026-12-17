@@ -21,7 +21,7 @@ type ActionPadding = 'xxs' | 'xs' | 'sm' | 'md' | 'lg';
 type ActionGap = ActionSize | 0 | '0';
 
 /**
- * A step of the control height scale (`--control-height-*`), `full` for 100%,
+ * A step of the control height scale (`--control-h-*`), `full` for 100%,
  * or `auto` for the height of the content.
  */
 type ActionHeight = ActionSize | 'full' | 'auto';
@@ -61,7 +61,7 @@ type ActionBoxBaseProps<Element extends React.ElementType = 'div'> = useRender.C
     radius?: ActionRadius;
     /** The width, a step of the `--surface-w-*` scale or `full`. */
     width?: BoxStyles.Width;
-    /** The height, a step of the `--control-height-*` scale or `full`. */
+    /** The height, a step of the `--control-h-*` scale or `full`. */
     height?: ActionHeight;
     /** The space between children, a step of the `--control-gap-*` scale. */
     gap?: ActionGap;
@@ -188,7 +188,7 @@ function renderAction({
 
 /**
  * A `div` laid out like a `Box` but sized from the control and action scales: padding reads `--action-inset-*`,
- * gap `--control-gap-*`, height `--control-height-*`, radius and border width `--action-*`. It paints like an
+ * gap `--control-gap-*`, height `--control-h-*`, radius and border width `--action-*`. It paints like an
  * `Action` but is not pressable: no pointer, touch target, hover, pressed, focus or disabled paint. Use it for a
  * label, a chip or a status that must match the controls beside it. Without `variant` or `tone` it is `ghost`.
  */

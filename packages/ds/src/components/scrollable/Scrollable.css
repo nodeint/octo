@@ -9,7 +9,7 @@
 @layer components {
   /* The default sits in :where() so a consumer's own token on the frame wins whatever the load order. */
   :where([data-scrollable='root']) {
-    --scroll-button-size: var(--control-height-sm);
+    --scroll-button-size: var(--control-h-sm);
   }
 
   [data-scrollable='root'] {

@@ -61,10 +61,13 @@ type BoxBleed = 'x' | 'y' | 'all' | 'top' | 'bottom' | 'start' | 'end';
 type BoxWidth = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | '5xl' | 'full' | 'screen';
 
 /**
- * A box height, shared by `height`, `maxHeight` and `minHeight`: a step of the `--surface-h-*` scale, `full` for 100%,
- * or `screen` for the height of the viewport.
+ * A box height, shared by `height`, `maxHeight` and `minHeight`: a step of the `--surface-h-*` scale, a `control-*`
+ * step of the `--control-h-*` scale, `full` for 100%, or `screen` for the height of the viewport.
  */
-type BoxHeight = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full' | 'screen';
+type BoxHeight =
+  | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'
+  | 'control-xs' | 'control-sm' | 'control-md' | 'control-lg'
+  | 'full' | 'screen';
 
 /**
  * The props every box-like component takes whatever its scales: the box model, the position and the border.

@@ -6,8 +6,8 @@
   [data-dot='root'] {
     display: inline-block;
     flex-shrink: 0;
-    width: calc(var(--control-height-xs) / 2);
-    height: calc(var(--control-height-xs) / 2);
+    width: calc(var(--control-h-xs) / 2);
+    height: calc(var(--control-h-xs) / 2);
     border-radius: 50%;
     background-color: var(--variant-bg);
   }

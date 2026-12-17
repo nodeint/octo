@@ -240,7 +240,7 @@
    */
   [data-action-size] {
     &[data-action-size='xs'] {
-      --action-height: var(--control-height-xs);
+      --action-height: var(--control-h-xs);
       --action-inset-start: var(--action-inset-xs);
       --action-inset-end: var(--action-inset-xs);
       --action-gap: var(--control-gap-xs);
@@ -253,7 +253,7 @@
     }
 
     &[data-action-size='sm'] {
-      --action-height: var(--control-height-sm);
+      --action-height: var(--control-h-sm);
       --action-inset-start: var(--action-inset-sm);
       --action-inset-end: var(--action-inset-sm);
       --action-gap: var(--control-gap-sm);
@@ -266,7 +266,7 @@
     }
 
     &[data-action-size='md'] {
-      --action-height: var(--control-height-md);
+      --action-height: var(--control-h-md);
       --action-inset-start: var(--action-inset-md);
       --action-inset-end: var(--action-inset-md);
       --action-gap: var(--control-gap-md);
@@ -279,7 +279,7 @@
     }
 
     &[data-action-size='lg'] {
-      --action-height: var(--control-height-lg);
+      --action-height: var(--control-h-lg);
       --action-inset-start: var(--action-inset-lg);
       --action-inset-end: var(--action-inset-lg);
       --action-gap: var(--control-gap-lg);
@@ -437,19 +437,19 @@
 
   :is([data-action='root'], [data-action='box'])[data-box-height] {
     &[data-box-height='xs'] {
-      --action-height: var(--control-height-xs);
+      --action-height: var(--control-h-xs);
     }
 
     &[data-box-height='sm'] {
-      --action-height: var(--control-height-sm);
+      --action-height: var(--control-h-sm);
     }
 
     &[data-box-height='md'] {
-      --action-height: var(--control-height-md);
+      --action-height: var(--control-h-md);
     }
 
     &[data-box-height='lg'] {
-      --action-height: var(--control-height-lg);
+      --action-height: var(--control-h-lg);
     }
   }
 

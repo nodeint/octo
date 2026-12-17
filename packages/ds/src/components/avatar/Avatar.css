@@ -15,17 +15,17 @@
   /* The size scale lives on the avatar and on the group, so the count and the overlap read one value. */
   [data-avatar='root'],
   [data-avatar='group'] {
-    --avatar-size: var(--control-height-md);
+    --avatar-size: var(--control-h-md);
   }
 
   [data-avatar='root'][data-size='sm'],
   [data-avatar='group'][data-size='sm'] {
-    --avatar-size: var(--control-height-sm);
+    --avatar-size: var(--control-h-sm);
   }
 
   [data-avatar='root'][data-size='lg'],
   [data-avatar='group'][data-size='lg'] {
-    --avatar-size: var(--control-height-lg);
+    --avatar-size: var(--control-h-lg);
   }
 
   [data-avatar='root']::after {

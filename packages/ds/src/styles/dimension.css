@@ -59,10 +59,10 @@
    */
   --control-target-min: 1rem;
 
-  --control-height-xs: 1.25rem;
-  --control-height-sm: 1.75rem;
-  --control-height-md: 2.25rem;
-  --control-height-lg: 3rem;
+  --control-h-xs: 1.25rem;
+  --control-h-sm: 1.75rem;
+  --control-h-md: 2.25rem;
+  --control-h-lg: 3rem;
 
   --action-inset-xxs: var(--space-xxs);
   --action-inset-xs: var(--space-sm);
@@ -105,10 +105,10 @@
   --radius-lg: 1rem;
   --radius-xl: 1.5rem;
 
-  --control-radius-pill-xs: calc(var(--control-height-xs) / 2);
-  --control-radius-pill-sm: calc(var(--control-height-sm) / 2);
-  --control-radius-pill-md: calc(var(--control-height-md) / 2);
-  --control-radius-pill-lg: calc(var(--control-height-lg) / 2);
+  --control-radius-pill-xs: calc(var(--control-h-xs) / 2);
+  --control-radius-pill-sm: calc(var(--control-h-sm) / 2);
+  --control-radius-pill-md: calc(var(--control-h-md) / 2);
+  --control-radius-pill-lg: calc(var(--control-h-lg) / 2);
 
   --surface-radius-xs: var(--radius-xs);
   --surface-radius-sm: var(--radius-sm);

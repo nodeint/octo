@@ -63,7 +63,7 @@
     justify-content: center;
     gap: var(--group-item-gap, var(--control-gap-xs));
     width: fit-content;
-    height: var(--group-item-height, var(--control-height-xs));
+    height: var(--group-item-height, var(--control-h-xs));
     padding-inline: var(--group-item-px, var(--action-inset-xs));
     border-radius: var(--group-item-radius, var(--action-radius-xs));
     background-color: var(--base-bg-secondary);

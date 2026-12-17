@@ -17,19 +17,19 @@
     --sidebar-motion: var(--sidebar-duration) var(--default-transition-timing-function);
 
     /* The icon rail is one control of the sidebar's size wide, plus the panel inset on both sides and the border. */
-    --sidebar-control: var(--control-height-md);
+    --sidebar-control: var(--control-h-md);
     --sidebar-width-icon: calc(var(--sidebar-control) + 2 * var(--space-sm) + 1px);
 
     &[data-sidebar-collapsed-size='xs'] {
-      --sidebar-control: var(--control-height-xs);
+      --sidebar-control: var(--control-h-xs);
     }
 
     &[data-sidebar-collapsed-size='sm'] {
-      --sidebar-control: var(--control-height-sm);
+      --sidebar-control: var(--control-h-sm);
     }
 
     &[data-sidebar-collapsed-size='lg'] {
-      --sidebar-control: var(--control-height-lg);
+      --sidebar-control: var(--control-h-lg);
     }
 
     flex: none;

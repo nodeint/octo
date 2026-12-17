@@ -127,12 +127,12 @@
 
   [data-button-group='separator'][data-separator='root'][data-orientation='horizontal'] {
     width: auto;
-    margin-inline: calc(var(--group-height, var(--control-height-md)) / 4);
+    margin-inline: calc(var(--group-height, var(--control-h-md)) / 4);
   }
 
   [data-button-group='separator'][data-separator='root'][data-orientation='vertical'] {
     height: auto;
-    margin-block: calc(var(--group-height, var(--control-height-md)) / 4);
+    margin-block: calc(var(--group-height, var(--control-h-md)) / 4);
   }
 
   /* `bleed` runs the line the full length of the group. */

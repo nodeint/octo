@@ -32,80 +32,80 @@
   --group-item-radius: max(0px, calc(var(--group-radius) - var(--group-px)));
 
   &[data-group-size='xs'] {
-    --group-height: var(--control-height-xs);
+    --group-height: var(--control-h-xs);
     --group-radius: var(--field-radius-xs);
 
-    --group-field-height: var(--control-height-xs);
+    --group-field-height: var(--control-h-xs);
     --group-field-px: var(--field-inset-xs);
     --group-field-gap: var(--control-gap-xs);
     --group-field-radius: var(--field-radius-xs);
-    --group-action-height: var(--control-height-xs);
+    --group-action-height: var(--control-h-xs);
     --group-action-px: var(--action-inset-xs);
     --group-action-gap: var(--control-gap-xs);
     --group-action-icon: var(--icon-xs);
     --group-action-radius: var(--action-radius-xs);
-    --group-item-height: var(--control-height-xs);
+    --group-item-height: var(--control-h-xs);
     --group-item-px: var(--action-inset-xs);
     --group-item-gap: var(--control-gap-xs);
     --group-item-icon: var(--icon-xs);
   }
 
   &[data-group-size='sm'] {
-    --group-height: var(--control-height-sm);
+    --group-height: var(--control-h-sm);
     --group-radius: var(--field-radius-sm);
 
-    --group-field-height: var(--control-height-sm);
+    --group-field-height: var(--control-h-sm);
     --group-field-px: var(--field-inset-sm);
     --group-field-gap: var(--control-gap-sm);
     --group-field-radius: var(--field-radius-sm);
-    --group-action-height: var(--control-height-sm);
+    --group-action-height: var(--control-h-sm);
     --group-action-px: var(--action-inset-sm);
     --group-action-gap: var(--control-gap-sm);
     --group-action-icon: var(--icon-sm);
     --group-action-radius: var(--action-radius-sm);
-    --group-item-height: var(--control-height-xs);
+    --group-item-height: var(--control-h-xs);
     --group-item-px: var(--action-inset-xs);
     --group-item-gap: var(--control-gap-xs);
     --group-item-icon: var(--icon-xs);
   }
 
   &[data-group-size='md'] {
-    --group-height: var(--control-height-md);
+    --group-height: var(--control-h-md);
     --group-radius: var(--field-radius-md);
 
-    --group-field-height: var(--control-height-md);
+    --group-field-height: var(--control-h-md);
     --group-field-px: var(--field-inset-md);
     --group-field-gap: var(--control-gap-md);
     --group-field-radius: var(--field-radius-md);
 
-    --group-action-height: var(--control-height-md);
+    --group-action-height: var(--control-h-md);
     --group-action-px: var(--action-inset-md);
     --group-action-gap: var(--control-gap-md);
     --group-action-icon: var(--icon-md);
     --group-action-radius: var(--action-radius-md);
     
-    --group-item-height: var(--control-height-sm);
+    --group-item-height: var(--control-h-sm);
     --group-item-px: var(--action-inset-xs);
     --group-item-gap: var(--control-gap-xs);
     --group-item-icon: var(--icon-sm);
   }
 
   &[data-group-size='lg'] {
-    --group-height: var(--control-height-lg);
+    --group-height: var(--control-h-lg);
     --group-radius: var(--field-radius-lg);
 
-    --group-field-height: var(--control-height-lg);
+    --group-field-height: var(--control-h-lg);
     --group-field-px: var(--field-inset-lg);
     --group-field-gap: var(--control-gap-lg);
     --group-field-radius: var(--field-radius-lg);
 
-    --group-action-height: var(--control-height-lg);
+    --group-action-height: var(--control-h-lg);
     --group-action-px: var(--action-inset-lg);
     --group-action-gap: var(--control-gap-lg);
     --group-action-icon: var(--icon-md);
     --group-action-radius: var(--action-radius-lg);
 
-    --group-item-height: var(--control-height-md);
+    --group-item-height: var(--control-h-md);
     --group-item-px: var(--action-inset-sm);
     --group-item-gap: var(--control-gap-sm);
     --group-item-icon: var(--icon-md);

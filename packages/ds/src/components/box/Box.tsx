@@ -43,7 +43,10 @@ type BoxBaseProps<Element extends React.ElementType = 'div'> = useRender.Compone
      * `bleed` covers the inline axis.
      */
     width?: BoxWidth;
-    /** The height, a step of the `--surface-h-*` scale, `full`, or `screen` for the height of the viewport. */
+    /**
+     * The height, a step of the `--surface-h-*` scale, a `control-*` step of the `--control-h-*` scale, `full`, or
+     * `screen` for the height of the viewport.
+     */
     height?: BoxHeight;
     /**
      * The tallest the box grows: a step of the `--surface-h-*` scale, `full`, `screen` for the height of the viewport,
@@ -53,8 +56,11 @@ type BoxBaseProps<Element extends React.ElementType = 'div'> = useRender.Compone
     maxHeight?: BoxHeight | 'available';
     /** The widest the box grows: a step of the `--surface-w-*` scale, `full`, or `screen` for the viewport width. */
     maxWidth?: BoxWidth;
-    /** The narrowest the box shrinks: a `--surface-w-*` step, `full`, or `screen` for the viewport width. */
-    minWidth?: BoxWidth;
+    /**
+     * The narrowest the box shrinks: a `--surface-w-*` step, `full`, `screen` for the viewport width, or `0` to let a
+     * flex or grid child shrink below its content.
+     */
+    minWidth?: BoxWidth | '0';
     /** The shortest the box shrinks: a `--surface-h-*` step, `full`, or `screen` for the viewport height. */
     minHeight?: BoxHeight;
     /** The space between children. Takes effect on a flex or grid box, such as Stack and Grid. */
