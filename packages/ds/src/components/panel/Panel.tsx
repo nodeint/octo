@@ -16,9 +16,6 @@ const DEFAULT_PAINT = { tone: 'base', emphasis: 'surface' } as const satisfies S
 /** The secondary surface of a filled band. */
 const FILLED_PAINT: SurfacePaint = { tone: 'base', emphasis: 'surface-secondary' };
 
-/** The padding step of each panel size; the radius takes the size itself. */
-const PANEL_PADDING = { xs: 'xs', sm: 'sm', md: 'md', lg: 'lg' } as const satisfies Record<Size, Box.Padding>;
-
 const SizeContext = React.createContext<Size>('md');
 
 /**
@@ -43,14 +40,13 @@ function Root({
   return (
     <SizeContext.Provider value={size}>
       <Stack
-        data-panel-size={size}
         data-panel-transition={transition ? '' : undefined}
         data-panel-figure-bleed={figureBleed ? '' : undefined}
         data-panel-reveal-scope={revealScope ? '' : undefined}
-        gap="0"
-        p={PANEL_PADDING[size]}
-        radius={size}
         data-panel="root"
+        gap="0"
+        p={size}
+        radius={size}
         shadow="raised"
         bordered={true}
         {...paint}
@@ -86,12 +82,11 @@ function Header({ bordered, filled, ...props }: Header.Props): React.JSX.Element
       size={size === 'md' || size === 'lg' ? 'md' : 'sm'}
       data-panel-header-bordered={bordered ? '' : undefined}
       data-panel-header-filled={filled ? '' : undefined}
+      data-panel="header"
       bleed={isBand ? ['x', 'top'] : undefined}
-      p={isBand ? PANEL_PADDING[size] : undefined}
+      p={isBand ? size : undefined}
       bordered={bordered ? 'bottom' : undefined}
       {...(filled ? FILLED_PAINT : {})}
-      data-panel="header"
-
       {...props}
     />
   );
@@ -254,12 +249,11 @@ function Footer({ bordered = true, filled = true, ...props }: Footer.Props): Rea
       data-panel-footer-bordered={bordered ? '' : undefined}
       data-panel-footer-filled={filled ? '' : undefined}
       bleed={isBand ? ['x', 'bottom'] : undefined}
-      p={isBand ? PANEL_PADDING[size] : undefined}
+      p={isBand ? size : undefined}
       radiusBottom={isBand ? size : undefined}
       bordered={bordered ? 'top' : undefined}
       {...(filled ? FILLED_PAINT : {})}
       data-panel="footer"
-
       gap="sm"
       {...props}
     />

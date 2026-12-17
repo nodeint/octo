@@ -27,14 +27,6 @@
     transition-duration: var(--default-transition-duration);
     transition-timing-function: var(--default-transition-timing-function);
   }
-
-  &[data-panel-size='xs'] {
-    --panel-gap: var(--space-sm);
-  }
-
-  &[data-panel-size='lg'] {
-    --panel-gap: var(--space-md);
-  }
 }
 
 [data-panel='figure'] {
