@@ -1,0 +1,36 @@
+/*
+ * `Affix`: the root is the placeholder that holds the place in the flow, the content is the element that pins.
+ * While pinned (`data-affixed`) the content is `position: fixed` at the geometry the component writes to
+ * `--affix-top`, `--affix-left` and `--affix-width`, and the placeholder keeps the content's size through
+ * `--affix-placeholder-width` and `--affix-placeholder-height`, as minimums, so the layout around it does not move.
+ * The offset is typed, so its computed value is in pixels and the component reads it without parsing a CSS length.
+ * The layer is `--z-chrome`, below `--z-floating`, so dialogs, menus and popovers cover a pinned element.
+ */
+@property --affix-offset-top {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@layer components {
+  [data-affix='content'] {
+    display: flow-root;
+  }
+
+  [data-affix='root'][data-affixed] {
+    min-width: var(--affix-placeholder-width);
+    min-height: var(--affix-placeholder-height);
+  }
+
+  /* A drop shadow follows the rounded shape of the content, where a box shadow would draw a rectangle. It reads the strengths of `--elevation-floating`. */
+  [data-affix='content'][data-affixed] {
+    position: fixed;
+    inset-block-start: var(--affix-top);
+    left: var(--affix-left);
+    width: var(--affix-width);
+    z-index: var(--z-chrome);
+    filter:
+      drop-shadow(0 6px 6px color-mix(in oklab, var(--shadow-color) var(--elevation-floating-a1), transparent))
+      drop-shadow(0 6px 9px color-mix(in oklab, var(--shadow-color) var(--elevation-floating-a2), transparent));
+  }
+}

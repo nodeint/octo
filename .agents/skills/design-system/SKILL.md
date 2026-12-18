@@ -38,6 +38,7 @@ In the **Shape** column, `Single` is one component and `Compound` is a namespace
 
 | Component | Folder | Shape | Use for |
 | --- | --- | --- | --- |
+| Affix | `affix` | Single | An element that stays in view of its scroll container, pinned to the top edge once it would scroll away |
 | AppShell | `app-shell` | Compound | A page frame: optional header and sidebars around a scrolling main area that can center its content; a page column keeps the header beside the sidebars |
 | Box | `box` | Single | The base surface and spacing primitive |
 | Dock | `dock` | Compound | A surface pinned to the bottom of the viewport and centered on an anchor region, for actions on a selection |
