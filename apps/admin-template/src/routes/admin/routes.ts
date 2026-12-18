@@ -8,6 +8,7 @@ export const adminRoutes = [
     route('account/preferences', 'routes/admin/account-preferences.ts'),
     layout('routes/admin/layout.tsx', [
       index('routes/admin/dashboard.tsx'),
+      route('operations', 'routes/admin/dashboard-operations.tsx'),
       route('users', 'routes/admin/users.tsx'),
       route('organizations', 'routes/admin/organizations/layout.tsx', [
         index('routes/admin/organizations/list.tsx'),

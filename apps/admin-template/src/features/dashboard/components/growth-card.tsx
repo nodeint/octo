@@ -4,13 +4,13 @@ import { Grid } from '@workspace/ds/grid';
 import * as React from 'react';
 import { Bar, BarChart, CartesianGrid, Legend, Tooltip, XAxis, YAxis } from 'recharts';
 
-import type { DashboardData } from '../model/dashboard';
+import type { OverviewData } from '../model/dashboard';
 import type { GrowthBucket, GrowthUnit } from '../model/growth';
 import { describeRange, formatUtcDay, formatUtcDayShort } from '../model/range-label';
 import { ChartCardSkeleton } from './chart-card-skeleton';
 
 const TITLE = 'Subscription growth';
-const SPAN = { base: 1, lg: 2 } as const;
+const SPAN = 'full';
 const DESCRIPTION = 'New subscriptions include trials. The tooltip shows the net change.';
 const BAR_RADIUS = 4;
 const Y_AXIS_WIDTH = 32;
@@ -48,7 +48,7 @@ function toRow(bucket: GrowthBucket, unit: GrowthUnit): Readonly<Record<string, 
   };
 }
 
-function toRows(data: DashboardData | null): readonly Readonly<Record<string, string | number>>[] {
+function toRows(data: OverviewData | null): readonly Readonly<Record<string, string | number>>[] {
   const rows: Readonly<Record<string, string | number>>[] = [];
   for (const bucket of data?.growth.buckets ?? []) {
     rows.push(toRow(bucket, data?.growth.unit ?? 'day'));
@@ -57,7 +57,7 @@ function toRows(data: DashboardData | null): readonly Readonly<Record<string, st
 }
 
 /** New and canceled subscriptions over the span. Trials count as new subscriptions. */
-export function GrowthCard({ data }: { data: DashboardData | null }): React.JSX.Element {
+export function GrowthCard({ data }: { data: OverviewData | null }): React.JSX.Element {
   const rows = React.useMemo(() => toRows(data), [data]);
   if (data === null) {
     return <ChartCardSkeleton title={TITLE} description={DESCRIPTION} height="md" span={SPAN} />;

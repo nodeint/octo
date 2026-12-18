@@ -1,3 +1,5 @@
+import type { SwatchTone } from '@workspace/ds';
+
 import type { Subscription } from '../../billing/model/subscription';
 import type { Organization } from '../../organizations/model/organization';
 
@@ -20,7 +22,7 @@ export type ActivityEvent = Readonly<{
   occurredAt: string
 }>;
 
-export type ActivityItem = ActivityEvent & Readonly<{ orgName: string }>;
+export type ActivityItem = ActivityEvent & Readonly<{ orgName: string, orgColor: SwatchTone }>;
 
 /** Whether an event of this kind is believable in this state, such as a failed payment only when past due. */
 export function fitsKind(
@@ -48,15 +50,24 @@ export function fitsKind(
   }
 }
 
-/** The newest events first, each with the organization's current name. */
+const UNKNOWN_ORGANIZATION: Readonly<Pick<Organization, 'name' | 'color'>> = {
+  name: 'Unknown organization',
+  color: 'gray',
+};
+
+/** The newest events first, each with the organization's current name and color. */
 export function toActivityItems(
   events: readonly ActivityEvent[],
-  names: ReadonlyMap<string, string>,
+  organizations: readonly Organization[],
   limit: number = ACTIVITY_LIMIT,
 ): readonly ActivityItem[] {
+  const byId = new Map(organizations.map((organization) => [organization.id, organization]));
   return events
     .slice()
     .sort((a, b) => Date.parse(b.occurredAt) - Date.parse(a.occurredAt) || a.id.localeCompare(b.id))
     .slice(0, limit)
-    .map((event) => ({ ...event, orgName: names.get(event.orgId) ?? 'Unknown organization' }));
+    .map((event) => {
+      const { name: orgName, color: orgColor } = byId.get(event.orgId) ?? UNKNOWN_ORGANIZATION;
+      return { ...event, orgName, orgColor };
+    });
 }

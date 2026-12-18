@@ -1,9 +1,8 @@
 import { type StreamedState, useStreamedData } from '../../../lib/streamed-data';
-import type { DashboardData } from '../model/dashboard';
 
-export type DashboardDataState = StreamedState<DashboardData>;
+export type DashboardDataState<Data> = StreamedState<Data>;
 
-/** Follows the promise the loader streams; see {@link useStreamedData}. */
-export function useDashboardData(promise: Promise<DashboardData>): DashboardDataState {
+/** Follows the promise a dashboard loader streams; see {@link useStreamedData}. */
+export function useDashboardData<Data>(promise: Promise<Data>): DashboardDataState<Data> {
   return useStreamedData(promise);
 }

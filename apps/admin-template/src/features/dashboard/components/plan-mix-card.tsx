@@ -9,7 +9,7 @@ import * as React from 'react';
 import { Pie, PieChart, Tooltip } from 'recharts';
 
 import { formatMoney } from '../../plans/model/plan-money';
-import type { DashboardData } from '../model/dashboard';
+import type { OverviewData } from '../model/dashboard';
 import { MAX_SLICES, type PlanMix } from '../model/plan-mix';
 import { ChartCardSkeleton } from './chart-card-skeleton';
 
@@ -53,7 +53,7 @@ function PlanMixChart({ mix }: { mix: PlanMix }): React.JSX.Element {
 }
 
 /** Subscribers per plan right now, and each plan's MRR. It ignores the range. */
-export function PlanMixCard({ data }: { data: DashboardData | null }): React.JSX.Element {
+export function PlanMixCard({ data }: { data: OverviewData | null }): React.JSX.Element {
   if (data === null) {
     return <ChartCardSkeleton title={TITLE} description={DESCRIPTION} height="sm" span={SPAN} listRows={LIST_ROWS} />;
   }

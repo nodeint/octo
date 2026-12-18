@@ -7,6 +7,8 @@ type NavItem = Readonly<{
   to: string
   /** Selected only on this exact path, not on the paths below it. */
   end?: boolean
+  /** Other exact paths that also select it, such as the tabs of a page. */
+  alsoOn?: readonly string[]
 }>;
 
 type NavGroup = Readonly<{ id: string, label: string, items: readonly NavItem[] }>;
@@ -16,7 +18,7 @@ const NAV_GROUPS: readonly NavGroup[] = [
     id: 'platform',
     label: 'Platform',
     items: [
-      { label: 'Dashboard', icon: 'home', to: '/admin', end: true },
+      { label: 'Dashboard', icon: 'home', to: '/admin', end: true, alsoOn: ['/admin/operations'] },
       { label: 'Users', icon: 'users', to: '/admin/users' },
     ],
   },
@@ -33,6 +35,9 @@ const NAV_GROUPS: readonly NavGroup[] = [
 ];
 
 function isSelected(item: NavItem, pathname: string): boolean {
+  if (item.alsoOn?.includes(pathname) === true) {
+    return true;
+  }
   return item.end === true ? pathname === item.to : pathname === item.to || pathname.startsWith(`${item.to}/`);
 }
 

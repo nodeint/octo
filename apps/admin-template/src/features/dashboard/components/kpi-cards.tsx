@@ -4,7 +4,7 @@ import { Skeleton } from '@workspace/ds/skeleton';
 import { Text } from '@workspace/ds/text';
 
 import { formatMoney } from '../../plans/model/plan-money';
-import type { DashboardData } from '../model/dashboard';
+import type { OverviewData } from '../model/dashboard';
 import type { Kpi, KpiSet } from '../model/kpi';
 import { KpiChangeText } from './kpi-change';
 import { KpiTrend } from './kpi-trend';
@@ -30,7 +30,7 @@ const CARDS: readonly CardSpec[] = [
   { key: 'churn', title: 'Churn', note: 'Canceled ÷ opening subscribers', format: (value) => `${value.toFixed(CHURN_DECIMALS)}%`, isRiseGood: false },
 ];
 
-type KpiCardProps = Readonly<{ spec: CardSpec, kpi: Kpi, data: DashboardData }>;
+type KpiCardProps = Readonly<{ spec: CardSpec, kpi: Kpi, data: OverviewData }>;
 
 function KpiCard({ spec, kpi, data }: KpiCardProps): React.JSX.Element {
   return (
@@ -74,7 +74,7 @@ function KpiCardSkeleton({ title, note }: { title: string, note: string }): Reac
 
 type KpiCardsProps = Readonly<{
   /** `null` until the first load finishes. */
-  data: DashboardData | null
+  data: OverviewData | null
 }>;
 
 /** MRR, active subscriptions, new customers and churn, each against the span before. */

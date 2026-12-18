@@ -7,7 +7,7 @@ import { InvoiceStatusBadge } from '../../billing/components/invoice-status-badg
 import type { InvoiceRow } from '../../billing/model/invoice-query';
 import { formatMoney } from '../../plans/model/plan-money';
 import { formatDay } from '../../users/model/user-time';
-import type { DashboardData } from '../model/dashboard';
+import type { OperationsData } from '../model/dashboard';
 import { ListCard, ListCardSkeleton, ListEmptyText, ListRows } from './list-card';
 
 /**
@@ -17,7 +17,7 @@ import { ListCard, ListCardSkeleton, ListEmptyText, ListRows } from './list-card
 const ROW_REM = 3.75;
 const TITLE = 'Recent invoices';
 const DESCRIPTION = 'The five newest, whatever the range.';
-const SPAN = 'full';
+const SPAN = 1;
 const INVOICE_ROWS = 5;
 
 function InvoiceRowItem({ invoice }: { invoice: InvoiceRow }): React.JSX.Element {
@@ -37,7 +37,7 @@ function InvoiceRowItem({ invoice }: { invoice: InvoiceRow }): React.JSX.Element
 }
 
 /** The five newest invoices, with a link to the full list. */
-export function RecentInvoicesCard({ data }: { data: DashboardData | null }): React.JSX.Element {
+export function RecentInvoicesCard({ data }: { data: OperationsData | null }): React.JSX.Element {
   if (data === null) {
     return (
       <ListCardSkeleton

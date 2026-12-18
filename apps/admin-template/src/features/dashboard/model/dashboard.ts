@@ -8,8 +8,8 @@ import type { DashboardRange } from './range';
 import type { SeriesRow } from './series';
 import type { TopOrganization } from './top-organizations';
 
-/** What one response of the dashboard loader carries. */
-export type DashboardData = Readonly<{
+/** What one response of the Overview loader carries. */
+export type OverviewData = Readonly<{
   /** The span the data describes. Cards label themselves from it, so a label never runs ahead of its data. */
   range: DashboardRange
   /** When the response was made, as an ISO time. */
@@ -20,7 +20,12 @@ export type DashboardData = Readonly<{
   growth: Growth
   /** The plan mix right now; it ignores the range. */
   planMix: PlanMix
-  /** The blocks below show the state at `generatedAt` and ignore the range. */
+}>;
+
+/** What one response of the Operations loader carries: the state at `generatedAt`, whatever the range. */
+export type OperationsData = Readonly<{
+  /** When the response was made, as an ISO time. */
+  generatedAt: string
   attention: Attention
   activity: readonly ActivityItem[]
   topOrganizations: readonly TopOrganization[]

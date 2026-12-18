@@ -1,7 +1,8 @@
 import type { SwatchTone } from '@workspace/ds';
 
-import type { Subscription } from '../../billing/model/subscription';
+import { computeMrr, type Subscription } from '../../billing/model/subscription';
 import type { Organization } from '../../organizations/model/organization';
+import type { Plan } from '../../plans/model/plan';
 
 /** Rows shown; the footer counts cover every match. */
 export const MAX_ATTENTION_ROWS = 6;
@@ -17,6 +18,12 @@ type AttentionRow = Readonly<{
   orgId: string
   name: string
   color: SwatchTone
+  /** `null` for an organization without a subscription. */
+  planName: string | null
+  /** Cents a month. Zero for a trial or a canceled subscription, which pay nothing yet. */
+  mrr: number
+  /** When the current billing period or trial ends, an ISO time; `null` without a subscription. */
+  periodEnd: string | null
   reasons: readonly AttentionReason[]
 }>;
 
@@ -61,15 +68,20 @@ function compareRows(
     || left.name.localeCompare(right.name);
 }
 
+type AttentionInput = Readonly<{
+  organizations: readonly Organization[]
+  subscriptions: readonly Subscription[]
+  plans: readonly Plan[]
+  now: number
+}>;
+
 /**
  * The organizations that need an operator: past due, a trial that ends within 7 days or has ended, or suspended.
  * An organization with several reasons is one row. A canceled subscription is not a reason.
  */
-export function computeAttention(
-  organizations: readonly Organization[],
-  subscriptions: readonly Subscription[],
-  now: number,
-): Attention {
+export function computeAttention(input: AttentionInput): Attention {
+  const { organizations, subscriptions, plans, now } = input;
+  const findPlan = (planId: string): Plan | undefined => plans.find((plan) => plan.id === planId);
   const byOrg = new Map(subscriptions.map((subscription) => [subscription.orgId, subscription]));
   const counts = {
     pastDue: subscriptions.filter((subscription) => subscription.status === 'past_due').length,
@@ -84,6 +96,9 @@ export function computeAttention(
         orgId,
         name,
         color,
+        planName: subscription === undefined ? null : (findPlan(subscription.planId)?.name ?? null),
+        mrr: subscription === undefined ? 0 : computeMrr([subscription], findPlan),
+        periodEnd: subscription?.currentPeriodEnd ?? null,
         reasons: toReasons(organization, subscription, now),
         trialEnd: subscription?.status === 'trialing' ? Date.parse(subscription.currentPeriodEnd) : 0,
       };

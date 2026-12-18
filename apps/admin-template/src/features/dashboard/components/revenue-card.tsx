@@ -8,7 +8,7 @@ import { Area, CartesianGrid, ComposedChart, Legend, Line, Tooltip, XAxis, YAxis
 
 import { formatMoney } from '../../plans/model/plan-money';
 import { useDashboardMetric } from '../hooks/use-dashboard-metric';
-import type { DashboardData } from '../model/dashboard';
+import type { OverviewData } from '../model/dashboard';
 import { isMetric, type Metric,METRIC_LABELS, METRICS } from '../model/metric';
 import { describeRange, formatUtcDay, formatUtcDayShort } from '../model/range-label';
 import { readMetric, type SeriesRow } from '../model/series';
@@ -60,7 +60,7 @@ function MetricToggle({ metric, onSelect }: MetricToggleProps): React.JSX.Elemen
   );
 }
 
-type RevenueChartProps = Readonly<{ data: DashboardData, metric: Metric }>;
+type RevenueChartProps = Readonly<{ data: OverviewData, metric: Metric }>;
 
 function RevenueChart({ data, metric }: RevenueChartProps): React.JSX.Element {
   const { range, series } = data;
@@ -132,7 +132,7 @@ function RevenueChart({ data, metric }: RevenueChartProps): React.JSX.Element {
 }
 
 /** The main chart: the chosen metric over the span, and the span before it. The metric comes from the URL. */
-export function RevenueCard({ data }: { data: DashboardData | null }): React.JSX.Element {
+export function RevenueCard({ data }: { data: OverviewData | null }): React.JSX.Element {
   const [metric, selectMetric] = useDashboardMetric();
   if (data === null) {
     return (

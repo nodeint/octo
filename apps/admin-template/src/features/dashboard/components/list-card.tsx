@@ -10,19 +10,23 @@ type ListCardProps = Readonly<{
   title: string
   description: string
   span: Grid.Span | Grid.ResponsiveSpan
-  /** The most rows the list shows. */
-  rows: number
-  /** The height, in rem, of the tallest row. The list keeps room for `rows` of them in every state. */
-  rowRem: number
+  /** The most rows the list shows. Used with `rowRem` to hold the list's height. */
+  rows?: number
+  /**
+   * The height, in rem, of the tallest row. When set with `rows`, the list keeps room for that many in every state.
+   * Leave it out to let the card be as tall as its content.
+   */
+  rowRem?: number
   /** The rows. Put them in {@link ListRows}. */
   children: React.ReactNode
   /** Links under the list. */
   footer?: React.ReactNode
 }>;
 
-/** A card around a list of rows, in the grid. It holds the height of a full list of tall rows. */
+/** A card around a list of rows, in the grid. With `rows` and `rowRem` it holds the height of a full list. */
 export function ListCard(props: ListCardProps): React.JSX.Element {
   const { title, description, span, rows, rowRem, children, footer } = props;
+  const minHeight = rows === undefined || rowRem === undefined ? undefined : `${rows * rowRem}rem`;
   return (
     <Grid.Item span={span} render={<Card.Root size="md" />}>
       <Card.Header>
@@ -31,7 +35,7 @@ export function ListCard(props: ListCardProps): React.JSX.Element {
           <Card.Description>{description}</Card.Description>
         </Card.HeaderContent>
       </Card.Header>
-      <Card.Content style={{ minHeight: `${rows * rowRem}rem` }}>{children}</Card.Content>
+      <Card.Content flex="1" style={{ minHeight }}>{children}</Card.Content>
       {footer === undefined ? null : <Card.Footer>{footer}</Card.Footer>}
     </Grid.Item>
   );
@@ -89,7 +93,7 @@ type ListCardSkeletonProps = Readonly<{
   description: string
   span: Grid.Span | Grid.ResponsiveSpan
   rows: number
-  rowRem: number
+  rowRem?: number
   /** Lines of links under the list, so the card is as tall as it will be. */
   footerLines?: number
 }>;

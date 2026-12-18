@@ -5,7 +5,7 @@ import { Link } from 'react-router';
 
 import { toInitials } from '../../organizations/model/organization';
 import { formatMoney } from '../../plans/model/plan-money';
-import type { DashboardData } from '../model/dashboard';
+import type { OperationsData } from '../model/dashboard';
 import { TOP_ORGANIZATION_LIMIT, type TopOrganization } from '../model/top-organizations';
 import { ListCard, ListCardSkeleton, ListEmptyText, ListRows } from './list-card';
 
@@ -38,7 +38,7 @@ function TopRow({ row }: { row: TopOrganization }): React.JSX.Element {
 }
 
 /** The five organizations with the most MRR. One without MRR is left out. */
-export function TopOrganizationsCard({ data }: { data: DashboardData | null }): React.JSX.Element {
+export function TopOrganizationsCard({ data }: { data: OperationsData | null }): React.JSX.Element {
   if (data === null) {
     return (
       <ListCardSkeleton
