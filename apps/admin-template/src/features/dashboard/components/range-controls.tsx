@@ -18,7 +18,7 @@ export function RangeControls({ range, today, onSelect }: RangeControlsProps): R
   // A navigation replaces the draft even when it lands on the same dates (a custom span equal to a preset).
   const { key: navigationKey } = useLocation();
   return (
-    <Stack orientation="horizontal" gap="sm" wrap align="start">
+    <Stack orientation="horizontal" gap="sm" wrap align="center">
       <ToggleGroup<PresetKey>
         aria-label="Range"
         variant="outline"
