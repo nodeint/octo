@@ -1,9 +1,12 @@
 import { RuleError } from '../../../lib/action';
 import type { ListPage } from '../../../lib/list-query';
 import { getMockStore, simulateLatency } from '../../../lib/mock-store.server';
+import { toUtcDay } from '../../../lib/utc-day';
 import type { Plan } from '../../plans/model/plan';
+import { createSeedPlans } from '../../plans/server/plan-seed';
 import { findPlan } from '../../plans/server/plan-store.server';
 import { type BillingQuery, querySubscriptions, type SubscriptionRow } from '../model/billing-query';
+import { computeTotals, type LedgerFlows, recordEntry, type SubscriptionLedger, type SubscriptionTotals } from '../model/ledger';
 import {
   type BillingStats,
   computeBillingStats,
@@ -13,7 +16,7 @@ import {
 } from '../model/subscription';
 import { createSeedSubscriptions, toSubscriptionId } from './subscription-seed';
 
-type Store = { subscriptions: Subscription[] };
+type Store = { subscriptions: Subscription[], ledger: SubscriptionLedger };
 
 declare module '../../../lib/mock-store.server' {
   interface MockStores {
@@ -24,8 +27,41 @@ declare module '../../../lib/mock-store.server' {
 const TRIAL_DAYS = 14;
 const MS_PER_DAY = 86_400_000;
 
+function computeSeedTotals(subscriptions: readonly Subscription[], now: number): SubscriptionTotals {
+  const seedPlans = createSeedPlans(now);
+  const findSeedPlan = (id: string): Plan | undefined => seedPlans.find((plan) => plan.id === id);
+  return computeTotals(subscriptions, findSeedPlan);
+}
+
+function seedStore(): Store {
+  const now = Date.now();
+  const subscriptions = createSeedSubscriptions(now);
+  // The sample history comes from the seed records and the seed prices, so a price changed before the first read
+  // cannot move it. The first live entry uses the prices as they are now.
+  const seed = computeSeedTotals(subscriptions, now);
+  const live = computeTotals(subscriptions, findPlan);
+  const firstDay = toUtcDay(now);
+  return {
+    subscriptions,
+    ledger: { firstDay, seed, entries: recordEntry([], firstDay, { ...live, created: 0, canceled: 0 }) },
+  };
+}
+
 function getStore(): Store {
-  return getMockStore('subscriptions', () => ({ subscriptions: createSeedSubscriptions(Date.now()) }));
+  return getMockStore('subscriptions', seedStore);
+}
+
+/**
+ * D7: writes today's ledger entry from the records as they are now, with the flows of the write that calls it. Every
+ * write that changes a subscription calls it in the same synchronous step as the change.
+ */
+function record(now: number, flows: LedgerFlows): void {
+  const store = getStore();
+  const totals = computeTotals(store.subscriptions, findPlan);
+  store.ledger = {
+    ...store.ledger,
+    entries: recordEntry(store.ledger.entries, toUtcDay(now), { ...totals, ...flows }),
+  };
 }
 
 /** The plan `planId` names, if it can be chosen: it exists and is not archived (D8). */
@@ -59,7 +95,9 @@ export function prepareSubscription(orgId: string, planId: string, interval: Sub
 
 /** Stores a subscription made by {@link prepareSubscription}. A plain insert, so it cannot fail. */
 export function commitSubscription(subscription: Subscription): void {
-  getStore().subscriptions.push(subscription);
+  const store = getStore();
+  store.subscriptions.push(subscription);
+  record(Date.now(), { created: 1, canceled: 0 });
 }
 
 /** The subscription of each organization in `orgIds`, by organization id. */
@@ -88,11 +126,12 @@ function requireSubscription(id: string): Subscription {
   return found;
 }
 
-function replaceSubscription(updated: Subscription): void {
+function replaceSubscription(updated: Subscription, now: number, flows: LedgerFlows): void {
   const store = getStore();
   store.subscriptions = store.subscriptions.map(
     (subscription) => (subscription.id === updated.id ? updated : subscription),
   );
+  record(now, flows);
 }
 
 /** Moves a subscription to another plan or billing interval. A canceled subscription cannot be changed (AC6). */
@@ -108,7 +147,7 @@ export async function changeSubscription(
   }
   requireChoosablePlan(planId);
   const updated: Subscription = { ...current, planId, interval };
-  replaceSubscription(updated);
+  replaceSubscription(updated, Date.now(), { created: 0, canceled: 0 });
   return updated;
 }
 
@@ -118,8 +157,9 @@ export async function cancelSubscription(id: string): Promise<Subscription> {
   if (current.status === 'canceled') {
     throw new RuleError('This subscription is already canceled.');
   }
-  const updated: Subscription = { ...current, status: 'canceled', canceledAt: new Date().toISOString() };
-  replaceSubscription(updated);
+  const now = Date.now();
+  const updated: Subscription = { ...current, status: 'canceled', canceledAt: new Date(now).toISOString() };
+  replaceSubscription(updated, now, { created: 0, canceled: 1 });
   return updated;
 }
 
@@ -149,4 +189,22 @@ export async function listSubscriptions(
 
 export function getBillingStats(): BillingStats {
   return computeBillingStats(getStore().subscriptions, findPlan);
+}
+
+/** Every subscription. Reads without waiting, like `listAllPlans`. */
+export function listAllSubscriptions(): readonly Subscription[] {
+  return getStore().subscriptions;
+}
+
+/** The daily record of the totals and flows, from the day the store was seeded. */
+export function getSubscriptionLedger(): SubscriptionLedger {
+  return getStore().ledger;
+}
+
+/**
+ * Records today's totals after a change billing does not own but that moves them, such as a plan price. Plans must
+ * not import billing, so the route that runs the plan action calls it.
+ */
+export function recordBillingTotals(): void {
+  record(Date.now(), { created: 0, canceled: 0 });
 }

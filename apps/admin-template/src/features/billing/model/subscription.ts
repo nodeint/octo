@@ -35,6 +35,11 @@ function isSubscribed(subscription: Subscription): boolean {
   return subscription.status !== 'canceled';
 }
 
+/** How many subscribers there are in all (D10). */
+export function countSubscribers(subscriptions: readonly Subscription[]): number {
+  return subscriptions.filter(isSubscribed).length;
+}
+
 /** How many subscribers each plan has; a plan without any is absent. */
 export function countSubscribersByPlan(subscriptions: readonly Subscription[]): ReadonlyMap<string, number> {
   const counts = new Map<string, number>();

@@ -3,7 +3,7 @@ import { type ShouldRevalidateFunctionArgs, useRevalidator } from 'react-router'
 
 import type { BreadcrumbHandle } from '../../components/route-breadcrumb';
 import { isSettingsNavigation } from '../../features/account/model/settings-location';
-import { getSubscriberCounts } from '../../features/billing/server/subscription-store.server';
+import { getSubscriberCounts, recordBillingTotals } from '../../features/billing/server/subscription-store.server';
 import { PlanFormDialog } from '../../features/plans/components/plan-form-dialog';
 import { PlansContent } from '../../features/plans/components/plans-content';
 import { LoadFailed } from '../../features/plans/components/plans-empty';
@@ -47,7 +47,12 @@ export function shouldRevalidate(args: ShouldRevalidateFunctionArgs): boolean {
 }
 
 export async function action({ request }: Route.ActionArgs): Promise<PlanActionResult> {
-  return handlePlanAction(await request.formData());
+  const result = await handlePlanAction(await request.formData());
+  if (result.ok) {
+    // A price change moves MRR, which the daily ledger of subscriptions must follow.
+    recordBillingTotals();
+  }
+  return result;
 }
 
 export default function PlansPage({ loaderData }: Route.ComponentProps): React.ReactElement {
