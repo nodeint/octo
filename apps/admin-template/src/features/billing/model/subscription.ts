@@ -59,7 +59,7 @@ export function toAmount(subscription: Subscription, plan: Plan): number {
 const MONTHS_PER_YEAR = 12;
 
 /** D7: the monthly recurring revenue of the active and past-due subscriptions, rounded to whole cents. */
-function computeMrr(
+export function computeMrr(
   subscriptions: readonly Subscription[],
   findPlan: (planId: string) => Plan | undefined,
 ): number {

@@ -12,6 +12,7 @@ import { type BreadcrumbHandle, RouteBreadcrumb } from '../../components/route-b
 import { SettingsDialog } from '../../features/account/components/settings-dialog/settings-dialog';
 import { UserMenu } from '../../features/account/components/user-menu';
 import { isSettingsNavigation } from '../../features/account/model/settings-location';
+import { isMetricOnlyChange } from '../../features/dashboard/model/metric';
 import { isOrganizationTabChange } from '../../features/organizations/model/organization-location';
 import type { User } from '../../features/users/model/user';
 import { findCurrentUser } from '../../features/users/server/user-store.server';
@@ -25,7 +26,9 @@ export function loader(): { currentUser: User } {
 
 export function shouldRevalidate(args: ShouldRevalidateFunctionArgs): boolean {
   const { currentUrl, nextUrl, defaultShouldRevalidate } = args;
-  const isFree = isSettingsNavigation(currentUrl, nextUrl) || isOrganizationTabChange(currentUrl, nextUrl);
+  const isFree = isSettingsNavigation(currentUrl, nextUrl)
+    || isOrganizationTabChange(currentUrl, nextUrl)
+    || isMetricOnlyChange(currentUrl, nextUrl);
   return !isFree && defaultShouldRevalidate;
 }
 

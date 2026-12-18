@@ -2,12 +2,14 @@ import { Stack } from '@workspace/ds/stack';
 import { type ShouldRevalidateFunctionArgs, useRevalidator } from 'react-router';
 
 import { isSettingsNavigation } from '../../features/account/model/settings-location';
+import { DashboardCharts } from '../../features/dashboard/components/dashboard-charts';
 import { LoadFailed } from '../../features/dashboard/components/dashboard-empty';
 import { DashboardHeader } from '../../features/dashboard/components/dashboard-header';
 import { KpiCards } from '../../features/dashboard/components/kpi-cards';
 import { useDashboardData } from '../../features/dashboard/hooks/use-dashboard-data';
 import { useSelectRange } from '../../features/dashboard/hooks/use-dashboard-range';
 import type { DashboardData } from '../../features/dashboard/model/dashboard';
+import { isMetricOnlyChange } from '../../features/dashboard/model/metric';
 import { type DashboardRange, parseDashboardRange } from '../../features/dashboard/model/range';
 import { loadDashboard } from '../../features/dashboard/server/dashboard.server';
 import { toUtcDay, type UtcDay } from '../../lib/utc-day';
@@ -46,7 +48,9 @@ export function loader({ request }: Route.LoaderArgs): DashboardLoaderData {
 
 export function shouldRevalidate(args: ShouldRevalidateFunctionArgs): boolean {
   const { currentUrl, nextUrl, defaultShouldRevalidate } = args;
-  return !isSettingsNavigation(currentUrl, nextUrl) && defaultShouldRevalidate;
+  // A metric change only picks another series of the data on screen, so it loads nothing.
+  const isSkipped = isSettingsNavigation(currentUrl, nextUrl) || isMetricOnlyChange(currentUrl, nextUrl);
+  return !isSkipped && defaultShouldRevalidate;
 }
 
 export default function DashboardPage({ loaderData }: Route.ComponentProps): React.ReactElement {
@@ -70,7 +74,14 @@ export default function DashboardPage({ loaderData }: Route.ComponentProps): Rea
         }}
       />
       <Stack gap="lg" aria-busy={isBusy}>
-        {result.status === 'failed' ? <LoadFailed onRetry={refresh} /> : <KpiCards data={result.data} />}
+        {result.status === 'failed'
+          ? <LoadFailed onRetry={refresh} />
+          : (
+              <>
+                <KpiCards data={result.data} />
+                <DashboardCharts data={result.data} />
+              </>
+            )}
       </Stack>
     </Stack>
   );

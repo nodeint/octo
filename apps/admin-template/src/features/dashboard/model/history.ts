@@ -5,7 +5,7 @@ import type { LedgerEntry, SubscriptionLedger } from '../../billing/model/ledger
 export type HistoryPoint = LedgerEntry;
 
 /** The longest span plus the span before it. */
-export const HISTORY_DAYS = 730;
+const HISTORY_DAYS = 730;
 
 const START_EVERY = 13;
 const START_OFFSET = 5;
@@ -81,4 +81,13 @@ export function buildHistory(ledger: SubscriptionLedger, today: UtcDay): readonl
     points.push(latest.date === date ? latest : { ...latest, date, created: 0, canceled: 0 });
   }
   return points;
+}
+
+/** The points of the history from one day to another, both included. */
+export type SpanReader = (from: UtcDay, to: UtcDay) => readonly HistoryPoint[];
+
+/** Reads spans of `history`, which ends on `today`. */
+export function createSpanReader(history: readonly HistoryPoint[], today: UtcDay): SpanReader {
+  const indexOf = (day: UtcDay): number => HISTORY_DAYS - 1 - daysBetween(day, today);
+  return (from, to) => history.slice(indexOf(from), indexOf(to) + 1);
 }

@@ -1,5 +1,5 @@
-import { daysBetween, shiftUtcDay, type UtcDay } from '../../../lib/utc-day';
-import { HISTORY_DAYS, type HistoryPoint } from './history';
+import { shiftUtcDay, type UtcDay } from '../../../lib/utc-day';
+import { createSpanReader, type HistoryPoint, type SpanReader } from './history';
 import type { DashboardRange } from './range';
 import { precedingRange } from './range';
 
@@ -47,15 +47,6 @@ export function getChangeDirection(change: KpiChange): 'up' | 'down' | 'flat' | 
     return 'flat';
   }
   return rounded > 0 ? 'up' : 'down';
-}
-
-/** The points of the history from one day to another, both included. */
-type SpanReader = (from: UtcDay, to: UtcDay) => readonly HistoryPoint[];
-
-/** Reads spans of `history`, which ends on `today`. */
-function createSpanReader(history: readonly HistoryPoint[], today: UtcDay): SpanReader {
-  const indexOf = (day: UtcDay): number => HISTORY_DAYS - 1 - daysBetween(day, today);
-  return (from, to) => history.slice(indexOf(from), indexOf(to) + 1);
 }
 
 function lastOf(points: readonly HistoryPoint[]): HistoryPoint {
