@@ -33,8 +33,9 @@
 - `Avatar.Fallback` takes `tone` and `emphasis` to paint its background; without `tone` it stays neutral.
 - `DataTable.Pagination` scrolls back to the start of `DataTable.Root` when the page or the page size changes and that
   start is above the viewport.
-- `DataTable` shows its rows as a grid of items: add `DataTable.Grid`, which a page renders in place of
-  `DataTable.Content`. `DataTable` keeps no view: the page chooses between the two, and renders the switch and the
+- Add `DataGrid`, which shows the rows of a `DataTable` as a grid of items: a page renders `DataGrid.Content` in place
+  of `DataTable.Content`, inside `DataTable.Root` or `DataGrid.Root`, which are the same part, as are the `Filter` and
+  `Pagination` of the two. `DataTable` keeps no view: the page chooses between the two, and renders the switch and the
   column menu itself.
 - `Skeleton` with `shape="text"` takes `chars` to stand in for a value inside a `Text`: it keeps the line height and
   baseline of the text and paints a bar `0.85em` tall.

@@ -4,23 +4,23 @@ import type { Row, RowData } from '@tanstack/react-table';
 import * as React from 'react';
 
 import { Box } from '../box';
+import { useDataTableContext } from '../data-table/DataTableContext';
+import type { DataTableFeatures } from '../data-table/features';
+import { RowsFrame } from '../data-table/RowsFrame';
+import { getPlaceholderCount, getRowsState } from '../data-table/rowsState';
 import { Grid as GridBase } from '../grid';
-import { useDataTableContext } from './DataTableContext';
-import type { DataTableFeatures } from './features';
-import { RowsFrame } from './RowsFrame';
-import { getPlaceholderCount, getRowsState } from './rowsState';
 
 /**
- * The rows of the current page as a grid of items, in place of `Content`. Name the row type of the
- * `Root` table as the type argument, `<DataTable.Grid<User>>`: it is not checked against that table.
+ * The rows of the current page as a grid of items, in place of `DataTable.Content`. Name the row type of the
+ * `Root` table as the type argument, `<DataGrid.Content<User>>`: it is not checked against that table.
  */
-function Grid<TData extends RowData = RowData>({
+function Content<TData extends RowData = RowData>({
   children,
   skeleton,
   empty,
   ...props
-}: Grid.Props<TData>): React.JSX.Element {
-  const { table, loading } = useDataTableContext('DataTable.Grid');
+}: Content.Props<TData>): React.JSX.Element {
+  const { table, loading } = useDataTableContext('DataGrid.Content');
   // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- rows of the table given to `Root`
   const rows = table.getRowModel().rows as unknown as Row<DataTableFeatures, TData>[];
   const state = getRowsState(loading, rows.length);
@@ -28,11 +28,11 @@ function Grid<TData extends RowData = RowData>({
     return <>{empty === undefined ? <Box textAlign="center" py="xl">No results.</Box> : empty}</>;
   }
   return (
-    <RowsFrame data-data-table="grid-frame" state={state}>
+    <RowsFrame data-data-grid="frame" state={state}>
       {state === 'placeholder'
         ? (
             // The two grids have their own keys, so no item inherits a placeholder whose index equals its row id.
-            <GridBase key="placeholder" {...props} data-data-table="grid-placeholder" aria-hidden>
+            <GridBase key="placeholder" {...props} data-data-grid="placeholder" aria-hidden>
               {Array.from({ length: getPlaceholderCount(table.state.pagination.pageSize) }, (_, index) => (
                 <React.Fragment key={index}>{skeleton}</React.Fragment>
               ))}
@@ -42,7 +42,7 @@ function Grid<TData extends RowData = RowData>({
             <GridBase
               key="rows"
               {...props}
-              data-data-table="grid"
+              data-data-grid="content"
               data-refreshing={state === 'refreshing' ? '' : undefined}
               inert={state === 'refreshing'}
             >
@@ -53,8 +53,8 @@ function Grid<TData extends RowData = RowData>({
   );
 }
 
-// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `DataTable.Grid.Props`
-namespace Grid {
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `DataGrid.Content.Props`
+namespace Content {
   export type Props<TData extends RowData = RowData> = Omit<GridBase.Props, 'children'> & {
     /** Renders the item of one row. */
     children: (row: Row<DataTableFeatures, TData>) => React.ReactNode
@@ -65,4 +65,4 @@ namespace Grid {
   };
 }
 
-export { Grid };
+export { Content };

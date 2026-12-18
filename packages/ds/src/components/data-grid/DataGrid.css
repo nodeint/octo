@@ -1,0 +1,5 @@
+@layer components {
+  [data-data-grid='content'][data-refreshing] {
+    opacity: var(--opacity-dim);
+  }
+}

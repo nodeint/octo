@@ -7,7 +7,9 @@ import { Stack } from '../stack';
 import { DataTableContext, type DataTableInstance } from './DataTableContext';
 import { findScrollportTop, scrollToStartIfAbove } from './scrollToStartIfAbove';
 
-/** Holds the table for its parts and stacks them: toolbar, `Content` or `Grid`, then `Pagination`. */
+/**
+ * Holds the table for its parts and stacks them: toolbar, `DataTable.Content` or `DataGrid.Content`, then `Pagination`.
+ */
 function Root<TData extends RowData>({
   table,
   loading = false,

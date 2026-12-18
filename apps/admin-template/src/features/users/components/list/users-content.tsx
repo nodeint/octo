@@ -1,5 +1,6 @@
 import type { RowSelectionState } from '@tanstack/react-table';
 import { Box } from '@workspace/ds/box';
+import { DataGrid } from '@workspace/ds/data-grid';
 import { DataTable } from '@workspace/ds/data-table';
 import { Dock } from '@workspace/ds/dock';
 import { Stack } from '@workspace/ds/stack';
@@ -51,8 +52,8 @@ function UsersEmpty({ data, framed, ...props }: LoadedProps & { framed: boolean 
 }
 
 /**
- * The list as a table or as cards, whichever `list.view` is, or the error if the first load failed. `Content` and
- * `Grid` pick between placeholders, `empty` and the rows themselves.
+ * The list as a table or as cards, whichever `list.view` is, or the error if the first load failed.
+ * `DataTable.Content` and `DataGrid.Content` pick between placeholders, `empty` and the rows themselves.
  */
 export function UsersContent(props: UsersContentProps): React.JSX.Element {
   if (props.result.status === 'failed') {
@@ -68,7 +69,7 @@ export function UsersContent(props: UsersContentProps): React.JSX.Element {
           {props.list.view === 'table'
             ? <DataTable.Content empty={renderEmpty(false)} />
             : (
-                <DataTable.Grid<User>
+                <DataGrid.Content<User>
                   columns={{ base: 1, sm: 2, lg: 3 }}
                   gap="md"
                   skeleton={<UserCardSkeleton />}
@@ -82,7 +83,7 @@ export function UsersContent(props: UsersContentProps): React.JSX.Element {
                       onCommand={props.onCommand}
                     />
                   )}
-                </DataTable.Grid>
+                </DataGrid.Content>
               )}
           <DataTable.Pagination pageSizeOptions={PAGE_SIZE_OPTIONS} />
         </Stack>

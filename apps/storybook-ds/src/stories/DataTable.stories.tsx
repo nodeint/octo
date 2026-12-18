@@ -1,14 +1,14 @@
+/* eslint-disable no-magic-numbers -- story data: amounts and counts are the content */
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { createColumnHelper, useTable } from '@tanstack/react-table';
+import { useTable } from '@tanstack/react-table';
 import { Box } from '@workspace/ds/box';
 import { Button } from '@workspace/ds/button';
+import { DataGrid } from '@workspace/ds/data-grid';
 import { DataTable, type DataTableFeatures, dataTableFeatures } from '@workspace/ds/data-table';
 import { DropdownMenu } from '@workspace/ds/dropdown-menu';
-import { Empty as EmptyState } from '@workspace/ds/empty';
 import { Flex } from '@workspace/ds/flex';
 import { Icon } from '@workspace/ds/icon';
 import { List } from '@workspace/ds/list';
-import { Skeleton } from '@workspace/ds/skeleton';
 import { Stack } from '@workspace/ds/stack';
 import { Text } from '@workspace/ds/text';
 import { Toggle } from '@workspace/ds/toggle';
@@ -16,98 +16,8 @@ import { ToggleGroup } from '@workspace/ds/toggle-group';
 import * as React from 'react';
 import { expect, fireEvent, screen, userEvent, waitFor } from 'storybook/test';
 
-/* eslint-disable no-magic-numbers -- story data: amounts and counts are the content */
-type Payment = {
-  id: string
-  email: string
-  status: 'Pending' | 'Processing' | 'Success' | 'Failed'
-  amount: number
-};
-
-const PAYMENTS: Payment[] = [
-  { id: 'PAY001', email: 'ken99@example.com', status: 'Success', amount: 316 },
-  { id: 'PAY002', email: 'abe45@example.com', status: 'Success', amount: 242 },
-  { id: 'PAY003', email: 'monserrat44@example.com', status: 'Processing', amount: 837 },
-  { id: 'PAY004', email: 'silas22@example.com', status: 'Pending', amount: 874 },
-  { id: 'PAY005', email: 'carmella@example.com', status: 'Failed', amount: 721 },
-  { id: 'PAY006', email: 'derek@example.com', status: 'Pending', amount: 129 },
-  { id: 'PAY007', email: 'fiona@example.com', status: 'Success', amount: 465 },
-  { id: 'PAY008', email: 'gustavo@example.com', status: 'Processing', amount: 58 },
-  { id: 'PAY009', email: 'hana@example.com', status: 'Success', amount: 990 },
-  { id: 'PAY010', email: 'ivan@example.com', status: 'Failed', amount: 204 },
-  { id: 'PAY011', email: 'julia@example.com', status: 'Pending', amount: 613 },
-  { id: 'PAY012', email: 'kofi@example.com', status: 'Success', amount: 377 },
-];
-
-const NO_PAYMENTS: Payment[] = [];
-
-const columnHelper = createColumnHelper<DataTableFeatures, Payment>();
-
-/** The columns of the payments table; `total` adds a footer under the amounts. */
-function createColumns(total?: () => React.JSX.Element) {
-  return columnHelper.columns([
-    columnHelper.display({
-      id: 'select',
-      size: 48,
-      enableResizing: false,
-      header: ({ table }) => <DataTable.SelectAll table={table} />,
-      cell: ({ row }) => <DataTable.SelectRow row={row} />,
-      enableHiding: false,
-    }),
-    columnHelper.accessor('status', {
-      size: 112,
-      header: ({ column }) => <DataTable.ColumnHeader column={column} title="Status" />,
-    }),
-    columnHelper.accessor('email', {
-      size: 196,
-      header: ({ column }) => <DataTable.ColumnHeader column={column} title="Email" />,
-    }),
-    columnHelper.accessor('amount', {
-      size: 96,
-      footer: total,
-      header: ({ column }) => (
-        <Flex justify="flex-end"><DataTable.ColumnHeader column={column} title="Amount" /></Flex>
-      ),
-      cell: ({ getValue }) => <Text align="end" numeric render={<div />}>{`$${getValue().toFixed(2)}`}</Text>,
-    }),
-    columnHelper.display({
-      id: 'actions',
-      size: 56,
-      enableResizing: false,
-      cell: ({ row }) => (
-        <Flex justify="flex-end">
-          <DropdownMenu.Root>
-            <DropdownMenu.Trigger aria-label={`Actions for ${row.original.id}`} variant="ghost" size="sm" shape="icon">
-              <Icon name="more-horizontal" />
-            </DropdownMenu.Trigger>
-            <DropdownMenu.Portal>
-              <DropdownMenu.Positioner align="end">
-                <DropdownMenu.Popup>
-                  <DropdownMenu.Content>
-                    <DropdownMenu.Item onClick={() => void navigator.clipboard.writeText(row.original.id)}>
-                      <List.ItemTitle>Copy payment ID</List.ItemTitle>
-                    </DropdownMenu.Item>
-                    <DropdownMenu.Item variant="destructive">
-                      <List.ItemTitle>Delete</List.ItemTitle>
-                    </DropdownMenu.Item>
-                  </DropdownMenu.Content>
-                </DropdownMenu.Popup>
-              </DropdownMenu.Positioner>
-            </DropdownMenu.Portal>
-          </DropdownMenu.Root>
-        </Flex>
-      ),
-      enableHiding: false,
-    }),
-  ]);
-}
-
-const COLUMNS = createColumns();
-
-const COLUMNS_WITH_TOTAL = createColumns(() => {
-  const total = PAYMENTS.reduce((sum, payment) => sum + payment.amount, 0);
-  return <Text align="end" numeric render={<div />}>{`$${total.toFixed(2)}`}</Text>;
-});
+import { COLUMNS, COLUMNS_WITH_TOTAL, GRID_COLUMNS, NO_PAYMENTS, type Payment, PAYMENTS, PaymentSkeleton } from '../support/payments';
+import { expectSpinnerFollowsRows, getScrollingParts, ScrollingFrame } from '../support/scrolling-frame';
 
 const COLUMN_LABELS: Readonly<Record<string, string>> = { status: 'Status', email: 'Email', amount: 'Amount' };
 
@@ -178,16 +88,6 @@ function Payments(props: PaymentsProps): React.JSX.Element {
   );
 }
 
-const GRID_COLUMNS = { base: 1, sm: 2 } as const;
-
-function PaymentSkeleton(): React.JSX.Element {
-  return (
-    <Box bordered radius="md" p="md">
-      <Skeleton size="sm" />
-    </Box>
-  );
-}
-
 type PaymentViewsProps = {
   data?: Payment[]
   empty?: React.ReactNode
@@ -223,7 +123,7 @@ function PaymentViews({ data = PAYMENTS, empty, loading, defaultView = 'table' }
       {view === 'table'
         ? <DataTable.Content />
         : (
-            <DataTable.Grid<Payment> columns={GRID_COLUMNS} gap="sm" skeleton={<PaymentSkeleton />} empty={empty}>
+            <DataGrid.Content<Payment> columns={GRID_COLUMNS} gap="sm" skeleton={<PaymentSkeleton />} empty={empty}>
               {(row) => (
                 <Box bordered radius="md" p="md" data-testid="payment-card">
                   <Flex gap="sm" align="center">
@@ -232,7 +132,7 @@ function PaymentViews({ data = PAYMENTS, empty, loading, defaultView = 'table' }
                   </Flex>
                 </Box>
               )}
-            </DataTable.Grid>
+            </DataGrid.Content>
           )}
       <DataTable.Pagination />
     </DataTable.Root>
@@ -256,7 +156,7 @@ const meta = {
           'A `Table` driven by a TanStack Table instance, with sorting, row selection, filtering, column visibility, '
           + 'pagination, a sticky header and footer, pinned columns and column resizing. Call `useTable` with `dataTableFeatures`, then compose `DataTable.Filter`, '
           + '`DataTable.Content` and `DataTable.Pagination` inside `DataTable.Root`. '
-          + 'Render `DataTable.Grid` in place of `DataTable.Content` to show the same rows as a grid of items; the page '
+          + 'Render `DataGrid.Content` in place of `DataTable.Content` to show the same rows as a grid of items; the page '
           + 'owns which of the two, and the switch between them. '
           + 'Use `Table` for rows that need none of this.',
       },
@@ -308,164 +208,19 @@ export const Refreshing: Story = {
   },
 };
 
-const SPACER_STYLE = { height: '20rem' } as const;
-const SLIVER_PX = 10;
-
 type ScrollingPaymentsProps = {
-  defaultView: 'table' | 'grid'
   loading: boolean
 };
 
-/** The payments in a short scroll frame, with room before and after them so that only a sliver can be in view. */
-function ScrollingPayments({ defaultView, loading }: ScrollingPaymentsProps): React.JSX.Element {
-  return (
-    <div
-      role="region"
-      aria-label="Scrolling frame"
-      tabIndex={0}
-      style={{ height: '16rem', overflow: 'auto', border: '1px solid var(--base-border)' }}
-    >
-      <div style={SPACER_STYLE} />
-      <PaymentViews loading={loading} defaultView={defaultView} />
-      <div style={SPACER_STYLE} />
-    </div>
-  );
-}
-
-function getScrollingParts(spinner: HTMLElement, root: HTMLElement) {
-  const scroller = root.querySelector('[aria-label="Scrolling frame"]');
-  const rows = spinner.closest('[aria-busy]');
-  if (!scroller || !rows) {
-    throw new Error('The scrolling frame or the rows are missing');
-  }
-  return { scroller, spinner, rows };
-}
-
-/** The spinner stays inside the rows, and inside the frame too while enough of the rows is in view. */
-async function expectSpinnerFollowsRows(
-  { scroller, spinner, rows }: ReturnType<typeof getScrollingParts>
-): Promise<void> {
-  const rowsRect = (): DOMRect => rows.getBoundingClientRect();
-  const isWithin = async (inner: DOMRect, outer: { top: number, bottom: number }) => {
-    await expect(inner.top).toBeGreaterThanOrEqual(outer.top - 1);
-    await expect(inner.bottom).toBeLessThanOrEqual(outer.bottom + 1);
-  };
-
-  scroller.scrollTo({ top: scroller.scrollHeight / 2 });
-  await waitFor(async () => {
-    const frame = scroller.getBoundingClientRect();
-    const { top, bottom } = rowsRect();
-    const visible = { top: Math.max(frame.top, top), bottom: Math.min(frame.bottom, bottom) };
-    await isWithin(spinner.getBoundingClientRect(), visible);
-  });
-
-  // Only a sliver of the rows at the bottom of the frame: the spinner stays in the rows, so the frame clips it.
-  scroller.scrollBy({ top: rowsRect().top - (scroller.getBoundingClientRect().bottom - SLIVER_PX) });
-  await waitFor(async () => {
-    await isWithin(spinner.getBoundingClientRect(), rowsRect());
-    await expect(spinner.closest('[data-affix="content"]')).not.toHaveAttribute('data-affixed');
-  });
-
-  // Only a sliver at the top of the frame.
-  scroller.scrollBy({ top: rowsRect().bottom - (scroller.getBoundingClientRect().top + SLIVER_PX) });
-  await waitFor(async () => {
-    await isWithin(spinner.getBoundingClientRect(), rowsRect());
-    await expect(spinner.closest('[data-affix="content"]')).not.toHaveAttribute('data-affixed');
-  });
-
-  // Back in the middle, the state a reader sees in the screenshot.
-  scroller.scrollTo({ top: scroller.scrollHeight / 2 });
-  await waitFor(async () => {
-    const frame = scroller.getBoundingClientRect();
-    const box = spinner.getBoundingClientRect();
-    await expect(box.top).toBeGreaterThanOrEqual(frame.top);
-    await expect(box.bottom).toBeLessThanOrEqual(frame.bottom);
-  });
+function ScrollingPayments({ loading }: ScrollingPaymentsProps): React.JSX.Element {
+  return <ScrollingFrame><PaymentViews loading={loading} /></ScrollingFrame>;
 }
 
 export const RefreshingLongTable: Story = {
   parameters: { docs: { description: { story: 'On a table taller than its scroll area, the refreshing spinner stays in the visible part of the rows, and never leaves them.' } } },
-  render: () => <ScrollingPayments defaultView="table" loading />,
+  render: () => <ScrollingPayments loading />,
   play: async ({ canvas, canvasElement }) => {
     await expectSpinnerFollowsRows(getScrollingParts(canvas.getByRole('status', { name: 'Loading' }), canvasElement));
-  },
-};
-
-export const RefreshingLongGrid: Story = {
-  parameters: { docs: { description: { story: 'In the grid view, the refreshing spinner also stays in the visible part of the items, and never leaves them.' } } },
-  render: () => <ScrollingPayments defaultView="grid" loading />,
-  play: async ({ canvas, canvasElement }) => {
-    await expectSpinnerFollowsRows(getScrollingParts(canvas.getByRole('status', { name: 'Loading' }), canvasElement));
-  },
-};
-
-export const GridRefreshing: Story = {
-  parameters: { docs: { description: { story: 'In the grid view, `loading` with rows keeps the items, dimmed and inert under a spinner, while paging stays available.' } } },
-  render: () => <PaymentViews loading defaultView="grid" />,
-  play: async ({ canvas }) => {
-    await expect(canvas.getByRole('status', { name: 'Loading' })).toBeVisible();
-    await expect(canvas.getByText('ken99@example.com').closest('[data-data-table="grid"]')).toHaveAttribute('inert');
-    await expect(canvas.getByRole('button', { name: 'Next page' })).toBeEnabled();
-  },
-};
-
-export const GridLoading: Story = {
-  parameters: { docs: { description: { story: 'In the grid view, `loading` without rows repeats the `skeleton` item in the columns of the grid.' } } },
-  render: () => <PaymentViews loading defaultView="grid" data={NO_PAYMENTS} />,
-  play: async ({ canvas, canvasElement }) => {
-    const placeholder = canvasElement.querySelector('[data-data-table="grid-placeholder"]');
-    await expect(placeholder?.children).toHaveLength(10);
-    await expect(placeholder).toHaveAttribute('aria-hidden', 'true');
-    await expect(canvas.queryByText('No results.')).toBeNull();
-    await expect(canvas.queryByRole('button', { name: 'Next page' })).toBeNull();
-  },
-};
-
-export const GridEmpty: Story = {
-  parameters: { docs: { description: { story: 'Without rows, `DataTable.Grid` shows its `empty` message in place of the grid.' } } },
-  render: () => <PaymentViews defaultView="grid" data={NO_PAYMENTS} />,
-  play: async ({ canvas, canvasElement }) => {
-    await expect(canvas.getByText('No results.')).toBeVisible();
-    await expect(canvasElement.querySelector('[data-data-table="grid"]')).toBeNull();
-    await expect(canvas.queryByRole('button', { name: 'Next page' })).toBeNull();
-  },
-};
-
-export const GridCustomEmpty: Story = {
-  parameters: { docs: { description: { story: 'Content passed as `empty` replaces the default message of `DataTable.Grid`, with no wrapper of its own.' } } },
-  render: () => (
-    <PaymentViews
-      defaultView="grid"
-      data={NO_PAYMENTS}
-      empty={(
-        <EmptyState.Root width="full" data-testid="custom-empty">
-          <EmptyState.Header>
-            <EmptyState.Title>No payments yet</EmptyState.Title>
-            <EmptyState.Description>Payments appear here once a customer pays.</EmptyState.Description>
-          </EmptyState.Header>
-        </EmptyState.Root>
-      )}
-    />
-  ),
-  play: async ({ canvas, canvasElement }) => {
-    const empty = canvas.getByTestId('custom-empty');
-    await expect(empty).toBeVisible();
-    await expect(empty).toHaveTextContent('No payments yet');
-    await expect(empty.parentElement).toHaveAttribute('data-data-table', 'root');
-    await expect(canvas.queryByText('No results.')).toBeNull();
-    await expect(canvasElement.querySelector('[data-data-table="grid"]')).toBeNull();
-  },
-};
-
-export const GridView: Story = {
-  parameters: { docs: { description: { story: '`DataTable.Grid` renders one item per row of the page, in place of the table.' } } },
-  render: () => <PaymentViews defaultView="grid" />,
-  play: async ({ canvas }) => {
-    const items = canvas.getAllByTestId('payment-card');
-    await expect(items).toHaveLength(10);
-    await expect(items[0]).toHaveTextContent('ken99@example.com');
-    await expect(items[9]).toHaveTextContent('ivan@example.com');
-    await expect(canvas.queryByRole('table')).toBeNull();
   },
 };
 
@@ -632,7 +387,7 @@ export const PagesAndColumns: Story = {
 
 export const SwitchingViews: Story = {
   tags: ['!autodocs'],
-  parameters: { docs: { description: { story: 'The page, here the story, switches between `DataTable.Content` and `DataTable.Grid` over one table.' } } },
+  parameters: { docs: { description: { story: 'The page, here the story, switches between `DataTable.Content` and `DataGrid.Content` over one table.' } } },
   render: () => <PaymentViews defaultView="grid" />,
   play: async ({ canvas }) => {
     await expect(canvas.getAllByTestId('payment-card')).toHaveLength(10);
@@ -672,110 +427,12 @@ export const ViewsShareState: Story = {
   },
 };
 
-/** The column template and gaps a grid element is laid out with. */
-function getGridLayout(grid: Element) {
-  const { gridTemplateColumns, columnGap, rowGap } = getComputedStyle(grid);
-  return { gridTemplateColumns, columnGap, rowGap };
-}
-
-export const GridLayoutParity: Story = {
-  tags: ['!autodocs'],
-  parameters: { docs: { description: { story: 'The placeholders and the items share their columns and gap on each side of a column breakpoint. The check resizes the viewport, so it runs only under Vitest.' } } },
-  render: () => (
-    <Stack gap="lg">
-      <PaymentViews loading defaultView="grid" data={NO_PAYMENTS} />
-      <PaymentViews defaultView="grid" />
-    </Stack>
-  ),
-  play: async ({ canvasElement }) => {
-    // `vitest/browser` throws outside Vitest.
-    if (import.meta.env.MODE !== 'test') return;
-    const { page } = await import('vitest/browser');
-    const placeholder = canvasElement.querySelector('[data-data-table="grid-placeholder"]');
-    const items = canvasElement.querySelector('[data-data-table="grid"]');
-    if (placeholder === null || items === null) {
-      throw new Error('The story needs a placeholder grid and an items grid');
-    }
-    const { innerWidth, innerHeight } = window;
-    try {
-      // The grid goes from one column to two at 40rem.
-      for (const { width: viewportWidth, columns } of [{ width: 390, columns: 1 }, { width: 900, columns: 2 }]) {
-        await page.viewport(viewportWidth, innerHeight);
-        await waitFor(() => expect(getGridLayout(items).gridTemplateColumns.split(' ')).toHaveLength(columns));
-        await expect(getGridLayout(placeholder)).toEqual(getGridLayout(items));
-      }
-    } finally {
-      await page.viewport(innerWidth, innerHeight);
-    }
-  },
-};
-
-// Row ids that equal the indexes of the placeholders, rendered with the same element as the placeholders.
-const INDEX_ID_PAYMENTS = PAYMENTS.slice(0, 2).map((payment, index) => ({ ...payment, id: String(index) }));
-
-function ReloadingPaymentGrid(): React.JSX.Element {
-  const [data, setData] = React.useState(NO_PAYMENTS);
-  const [isLoading, setLoading] = React.useState(true);
-  const table = useTable({
-    features: dataTableFeatures,
-    columns: COLUMNS,
-    data,
-    getRowId: (payment) => payment.id,
-    initialState: { pagination: { pageIndex: 0, pageSize: 2 } },
-  });
-  const loadRows = () => {
-    setData(INDEX_ID_PAYMENTS);
-    setLoading(false);
-  };
-  return (
-    <DataTable.Root table={table} loading={isLoading}>
-      <Flex gap="sm">
-        <Button size="sm" variant="outline" onClick={loadRows}>Load the rows</Button>
-        <Button size="sm" variant="outline" onClick={() => setLoading(!isLoading)}>Toggle loading</Button>
-      </Flex>
-      <DataTable.Grid<Payment>
-        columns={GRID_COLUMNS}
-        gap="sm"
-        skeleton={<Box bordered radius="md" p="md" data-testid="grid-cell"><Skeleton size="sm" /></Box>}
-      >
-        {(row) => (
-          <Box bordered radius="md" p="md" data-testid="grid-cell"><Text>{row.original.email}</Text></Box>
-        )}
-      </DataTable.Grid>
-    </DataTable.Root>
-  );
-}
-
-export const GridRowsReplacePlaceholders: Story = {
-  tags: ['!autodocs'],
-  parameters: { docs: { description: { story: 'Loaded items mount fresh in place of the placeholders, even when a row id equals a placeholder index, and stay mounted through a refresh.' } } },
-  render: () => <ReloadingPaymentGrid />,
-  play: async ({ canvas }) => {
-    const placeholders = canvas.getAllByTestId('grid-cell');
-    await expect(placeholders).toHaveLength(2);
-
-    await userEvent.click(canvas.getByRole('button', { name: 'Load the rows' }));
-    const items = canvas.getAllByTestId('grid-cell');
-    await expect(items[0]).toHaveTextContent('ken99@example.com');
-    await expect(placeholders.map((placeholder) => placeholder.isConnected)).toEqual([false, false]);
-    await expect(items.map((item) => placeholders.includes(item))).toEqual([false, false]);
-
-    const toggle = canvas.getByRole('button', { name: 'Toggle loading' });
-    await userEvent.click(toggle);
-    await expect(canvas.getByRole('status', { name: 'Loading' })).toBeVisible();
-    await expect(items.map((item) => item.isConnected)).toEqual([true, true]);
-    await userEvent.click(toggle);
-    await expect(canvas.queryByRole('status', { name: 'Loading' })).toBeNull();
-    await expect(items.map((item) => item.isConnected)).toEqual([true, true]);
-  },
-};
-
 function EndingRefresh(): React.JSX.Element {
   const [isLoading, setLoading] = React.useState(true);
   return (
     <Stack gap="sm">
       <Button size="sm" variant="outline" onClick={() => setLoading(false)}>Finish refresh</Button>
-      <ScrollingPayments defaultView="table" loading={isLoading} />
+      <ScrollingPayments loading={isLoading} />
     </Stack>
   );
 }
