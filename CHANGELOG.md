@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add `Chart`, a themed wrapper around one Recharts chart, with `Chart.TooltipContent` and `Chart.LegendContent`,
+  and the fixed-hue `--chart-1` to `--chart-5` palette tokens. Apps that build a chart declare `recharts` (3.11 or
+  later) themselves.
 - Add `OtpField` for one-time codes
 - **Breaking:** `Dialog.Popup` and `AlertDialog.Popup` no longer paint the surface. Put a `Dialog.Content` or
   `AlertDialog.Content` inside the popup around the header, body and footer; `Panel.Root` props that went in the

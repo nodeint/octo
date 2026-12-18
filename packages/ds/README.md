@@ -23,6 +23,14 @@ the role's steps.
 - Radix ships no contrast color, so `--<role>-contrast` is declared per hue in `appearance/primary.css` and
   `variants/tone.css`.
 
+### Chart palette
+
+`theme/chart.css` declares `--chart-1` to `--chart-5` for the series of a chart: blue, orange, teal, violet and crimson.
+Use them in this order, so adjacent series stay apart for color-blind readers and every color keeps 3:1 contrast
+against the page, card and elevated surfaces in light and dark. The hues are fixed: they follow light and dark mode but
+not `data-appearance-primary`. The palette has five colors and does not repeat; group the rest as "Other" or split the
+chart.
+
 ## Styling hooks
 
 Component CSS selects a part of a component by a `data-<component>` attribute, never by a class or `data-slot`.

@@ -10,8 +10,9 @@ export default defineConfig({
   test: {
     // Print failures only, like the root config.
     reporters: ['agent'],
-    // Lets toMatchScreenshot write reference images; the server stays on localhost.
-    api: { allowWrite: true },
+    // Lets toMatchScreenshot write reference images, and a story drive the browser through `cdp()` (emulated media);
+    // the server stays on localhost.
+    api: { allowWrite: true, allowExec: true },
     // One project per theme: each runs every story with that theme pinned.
     projects: THEMES.map((theme) => ({
       plugins: [storybookTest({ configDir: '.storybook', initialGlobals: { theme } })],

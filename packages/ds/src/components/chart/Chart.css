@@ -1,0 +1,132 @@
+@layer components {
+  /* The sized element is in the server HTML, so the chart's space is reserved before it draws. */
+  [data-chart='root'] {
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 16 / 9;
+    font-size: var(--role-body-sm-size);
+    line-height: var(--role-body-sm-leading);
+  }
+
+  [data-chart='root'][data-chart-height] {
+    aspect-ratio: auto;
+  }
+
+  [data-chart='root'][data-chart-height='xs'] {
+    height: var(--surface-h-xs);
+  }
+
+  [data-chart='root'][data-chart-height='sm'] {
+    height: var(--surface-h-sm);
+  }
+
+  [data-chart='root'][data-chart-height='md'] {
+    height: var(--surface-h-md);
+  }
+
+  [data-chart='root'][data-chart-height='lg'] {
+    height: var(--surface-h-lg);
+  }
+
+  [data-chart='root'][data-chart-height='xl'] {
+    height: var(--surface-h-xl);
+  }
+
+  [data-chart='root'][data-chart-height='2xl'] {
+    height: var(--surface-h-2xl);
+  }
+
+  /* The keyboard layer of Recharts focuses the chart's svg. */
+  [data-chart='root'] svg:focus-visible {
+    outline: none;
+    box-shadow: var(--state-focus-shadow);
+  }
+
+  [data-chart='tooltip'] {
+    min-width: 8rem;
+    color: var(--base-fg);
+  }
+
+  [data-chart='tooltip-label'] {
+    font-weight: var(--role-body-sm-weight);
+    color: var(--base-fg);
+  }
+
+  [data-chart='tooltip-items'] {
+    display: grid;
+    gap: var(--space-xs);
+  }
+
+  [data-chart='tooltip-item'] {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+
+  [data-chart='tooltip-row'] {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+  }
+
+  [data-chart='tooltip-name'] {
+    color: var(--base-fg-muted);
+  }
+
+  [data-chart='tooltip-value'] {
+    font-variant-numeric: tabular-nums;
+    color: var(--base-fg);
+  }
+
+  [data-chart='legend'] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs) var(--space-md);
+    color: var(--base-fg-muted);
+  }
+
+  [data-chart='legend-item'] {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+
+  [data-chart='mark'] {
+    flex: none;
+    background-color: var(--chart-mark-color);
+  }
+
+  [data-chart='mark'][data-chart-mark-shape='dot'] {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: var(--surface-radius-xs);
+  }
+
+  [data-chart='mark'][data-chart-mark-shape='line'] {
+    width: 0.25rem;
+    align-self: stretch;
+    border-radius: var(--surface-radius-xs);
+  }
+
+  [data-chart='mark'][data-chart-mark-shape='dashed'] {
+    width: 0;
+    align-self: stretch;
+    border-inline-start: 0.125rem dashed var(--chart-mark-color);
+    background-color: transparent;
+  }
+
+  [data-chart='icon'] {
+    display: inline-flex;
+    flex: none;
+    color: var(--base-fg-muted);
+
+    & svg {
+      width: 0.875rem;
+      height: 0.875rem;
+    }
+  }
+}

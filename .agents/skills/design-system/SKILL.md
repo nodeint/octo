@@ -12,6 +12,7 @@ Package rules, such as colors and styling hooks, live in [`packages/ds/README.md
 
 - Build UI only from existing `@workspace/ds` components. Do not write new components or one-off markup.
 - Do not use plain HTML elements such as `div`, `span`, `button`, or `input`. Use `Box`, `Flex`, `Stack`, `Grid`, `Text`, `Button`, `Input`, and the other components in the table below.
+- Exception: inside `Chart.Root`, build the chart from the Recharts primitives imported from `recharts` (`BarChart`, `Bar`, `XAxis`, `Tooltip` and so on). Set each series color through the `Chart.Root` config.
 - Do not use Tailwind classes or `className` utilities. Style through component props and variants.
 - If no component fits, stop and ask the user instead of working around the gap.
 
@@ -135,6 +136,7 @@ In the **Shape** column, `Single` is one component and `Compound` is a namespace
 | Accordion | `accordion` | Compound | Several related sections, each opening one panel |
 | Badge | `badge` | Single | A pill for a status, count, or label |
 | Card | `card` | Compound | A bordered self-contained item |
+| Chart | `chart` | Compound | A bar, line, area or pie chart composed from Recharts primitives, themed with the design system |
 | Collapsible | `collapsible` | Compound | One region of secondary content that opens and closes |
 | DataGrid | `data-grid` | Compound | The rows of a `DataTable` as a grid of items, in place of `DataTable.Content`; shares its `Root`, `Filter` and `Pagination` |
 | DataTable | `data-table` | Compound | A TanStack Table instance shown as a `Table`: sorting, selection, filtering, paging, resizing and pinning |

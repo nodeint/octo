@@ -30,6 +30,7 @@
     "./button-group": "./src/components/button-group/index.ts",
     "./calendar": "./src/components/calendar/index.ts",
     "./card": "./src/components/card/index.ts",
+    "./chart": "./src/components/chart/index.ts",
     "./checkbox": "./src/components/checkbox/index.ts",
     "./collapsible": "./src/components/collapsible/index.ts",
     "./combobox": "./src/components/combobox/index.ts",
@@ -110,7 +111,8 @@
     "@tanstack/react-table": "^9.3.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.86.0",
-    "react-aria-components": "^1.23.0"
+    "react-aria-components": "^1.23.0",
+    "recharts": "^3.11.3"
   },
   "scripts": {
     "build": "tsc"

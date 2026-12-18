@@ -1,0 +1,19 @@
+/*
+ * Chart palette: five categorical hues in a fixed order, used in order (--chart-1 first).
+ * Fixed hues, so they follow light and dark mode but not data-appearance-primary.
+ * The order and the steps were chosen so that adjacent colors stay apart for color-blind readers
+ * and every color keeps 3:1 contrast against the page, card and elevated surfaces in both modes.
+ * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
+ */
+:root,
+.dark {
+  --chart-1: var(--blue-10);
+  --chart-2: var(--orange-10);
+  --chart-3: var(--teal-10);
+  --chart-4: var(--violet-10);
+  --chart-5: var(--crimson-10);
+}
+
+.dark {
+  --chart-2: var(--orange-9);
+}
