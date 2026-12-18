@@ -1,7 +1,7 @@
 import { CalendarDate } from '@internationalized/date';
 import { expect, test } from 'vitest';
 
-import { hoverDay, initialViews, moveView, paintDay, pressDay, shownRange } from './CalendarRangeGroup';
+import { hoverDay, initialViews, moveView, paintDay, pressDay, rangeKey, shownRange } from './CalendarRangeGroup';
 
 const day = (year: number, month: number, date: number): CalendarDate => new CalendarDate(year, month, date);
 
@@ -62,4 +62,11 @@ test('a calendar that reaches the month of the other pushes it one month on', ()
   const views = { first: day(2026, 12, 1), second: day(2027, 1, 1) };
   expect(moveView(views, 'first', day(2027, 1, 1)).second.toString()).toBe('2027-02-01');
   expect(moveView(views, 'second', day(2026, 12, 1)).first.toString()).toBe('2026-11-01');
+});
+
+test('equal ranges share a key, and a different end or no range does not', () => {
+  const range = { start: day(2026, 12, 1), end: day(2026, 12, 18) };
+  expect(rangeKey(range)).toBe(rangeKey({ start: day(2026, 12, 1), end: day(2026, 12, 18) }));
+  expect(rangeKey(range)).not.toBe(rangeKey({ start: day(2026, 12, 1), end: day(2026, 12, 19) }));
+  expect(rangeKey(null)).toBe('');
 });

@@ -1,6 +1,7 @@
 'use client';
 
 import { useMergedRefs } from '@base-ui/utils/useMergedRefs';
+import { type CalendarDate, getLocalTimeZone, toCalendarDate, today as todayIn } from '@internationalized/date';
 import { createContext, useContext, useRef } from 'react';
 import {
   Button as AriaButton,
@@ -8,9 +9,13 @@ import {
   DateInput as InputPrimitive,
   DatePicker as DatePickerPrimitive,
   DateRangePicker as DateRangePickerPrimitive,
+  DateRangePickerStateContext,
   DateSegment as SegmentPrimitive,
   type DateValue,
   Group as GroupPrimitive,
+  RangeCalendarContext,
+  type RangeCalendarProps,
+  useSlottedContext,
 } from 'react-aria-components';
 
 import type { FieldWidth } from '../../lib/field-width';
@@ -20,6 +25,8 @@ import { Calendar } from '../calendar';
 import { Icon } from '../icon';
 import { InputGroup } from '../input-group';
 import { Popover } from '../popover';
+import { Stack } from '../stack';
+import { isActivePreset, isPresetDisabled, type PresetLimits, type PresetValue, resolvePreset } from './presets';
 
 type Mode = 'single' | 'range';
 type Variant = Exclude<GroupFieldVariant, 'secondary'>;
@@ -30,6 +37,8 @@ type DatePickerContextValue = {
   readonly variant: Variant;
   readonly size: Size;
   readonly width: FieldWidth | undefined;
+  /** The day a preset that moves with the date counts from. */
+  readonly today: CalendarDate | undefined;
   /** The box of the field: the popup is placed against it, and a press inside it is not an outside press. */
   readonly groupRef: React.RefObject<HTMLDivElement | null>;
 };
@@ -54,14 +63,15 @@ type LayoutProps = {
 };
 
 /** Holds the popover open state of a picker: react-aria owns it, and the ds popover shows it. */
-function Shell({ mode, state, children, variant = 'field', size = 'md', width }: LayoutProps & {
+function Shell({ mode, state, children, variant = 'field', size = 'md', width, today }: LayoutProps & {
   mode: Mode;
+  today?: CalendarDate;
   state: PickerState;
   children: React.ReactNode;
 }): React.JSX.Element {
   const groupRef = useRef<HTMLDivElement>(null);
   return (
-    <DatePickerContext.Provider value={{ mode, variant, size, width, groupRef }}>
+    <DatePickerContext.Provider value={{ mode, variant, size, width, today, groupRef }}>
       <Popover.Root
         open={state.isOpen}
         onOpenChange={(open, details) => {
@@ -115,17 +125,16 @@ namespace Root {
  * `value` and `onChange` carry `{ start, end }`.
  */
 function RangeRoot<Value extends DateValue>(
-  { className, children, variant, size, width, ...props }: RangeRoot.Props<Value>,
+  { className, children, variant, size, width, today, ...props }: RangeRoot.Props<Value>,
 ): React.JSX.Element {
   return (
     <DateRangePickerPrimitive<Value>
       data-date-picker="root"
       data-date-picker-mode="range"
-    
       {...props}
     >
       {composeRenderProps(children, (content, { state }) => (
-        <Shell mode="range" state={state} variant={variant} size={size} width={width}>
+        <Shell mode="range" state={state} variant={variant} size={size} width={width} today={today}>
           {content ?? <DefaultLayout mode="range" />}
         </Shell>
       ))}
@@ -140,6 +149,11 @@ namespace RangeRoot {
     & LayoutProps
     & {
       className?: string;
+      /**
+       * The day `DatePicker.Preset` values that are functions count from. Defaults to today in the local time zone;
+       * pass it to count from the day of the server, or a fixed day in a test.
+       */
+      today?: CalendarDate;
       /** The parts of the picker. Without it the picker renders the usual assembly. */
       children?: React.ComponentProps<typeof DateRangePickerPrimitive<Value>>['children'];
     };
@@ -279,7 +293,7 @@ function Popup({ children }: Popup.Props): React.JSX.Element {
           data-date-picker="popup"
           finalFocus={() => groupRef.current?.querySelector<HTMLElement>('[data-date-picker="trigger"]') ?? true}
         >
-          <Popover.Content data-date-picker="content">
+          <Popover.Content data-date-picker="content" orientation="horizontal" align="start" gap="md">
             {children ?? <DefaultCalendar mode={mode} />}
           </Popover.Content>
         </Popover.Popup>
@@ -297,10 +311,136 @@ namespace Popup {
   };
 }
 
+type PresetState = {
+  /** The picker holds exactly the span of the preset. */
+  readonly isActive: boolean;
+  /** The span leaves the min and max of the picker, holds an unavailable day, or the picker is disabled. */
+  readonly isDisabled: boolean;
+};
+
+type PresetOptions = {
+  /** Disables the preset whatever its span. Without it a preset is disabled only when the picker cannot take it. */
+  isDisabled?: boolean;
+  /** Closes the popup after the span is set. Defaults to `true`. */
+  closeOnSelect?: boolean;
+  /** Runs with the span after it is set. */
+  onSelect?: (range: { start: CalendarDate; end: CalendarDate }) => void;
+};
+
+/** The settings of the picker that bound a preset; a disabled or read only picker takes none. */
+function toPresetLimits(limits: RangeCalendarProps<DateValue> | null | undefined): PresetLimits {
+  if (limits?.isDisabled || limits?.isReadOnly) return { isDateUnavailable: () => true };
+  const isUnavailable = limits?.isDateUnavailable;
+  return {
+    minValue: limits?.minValue,
+    maxValue: limits?.maxValue,
+    isDateUnavailable: isUnavailable ? (date) => isUnavailable(date, null) : null,
+  };
+}
+
+/**
+ * The state of one preset and the way to pick it, without any markup: build a button, a menu item or a select option
+ * on it. Use it inside `DatePicker.RangeRoot`. `DatePicker.Preset` is the usual button built on it.
+ */
+function usePreset(
+  value: PresetValue,
+  { isDisabled = false, closeOnSelect = true, onSelect }: PresetOptions = {},
+): PresetState & { readonly select: () => void } {
+  const { mode, today } = useDatePicker();
+  const state = useContext(DateRangePickerStateContext);
+  const limits = useSlottedContext(RangeCalendarContext);
+  if (mode !== 'range' || !state) throw new Error('[DatePicker] A preset must be inside DatePicker.RangeRoot.');
+
+  const range = resolvePreset(value, today ?? toCalendarDate(todayIn(getLocalTimeZone())));
+  const isUnusable = isDisabled || isPresetDisabled(range, toPresetLimits(limits));
+  const select = (): void => {
+    if (isUnusable) return;
+    state.setValue(range);
+    onSelect?.(range);
+    if (closeOnSelect) state.close();
+  };
+  return { isActive: isActivePreset(range, state.value), isDisabled: isUnusable, select };
+}
+
+/**
+ * The group of presets: quick spans such as "Last 7 days". Put it in a `DatePicker.Popup` next to the calendar, or
+ * anywhere inside the picker. It lays the presets out and names the group; it holds no spans itself, so each app lists
+ * its own as `DatePicker.Preset` children.
+ */
+function Presets({ className, orientation = 'vertical', children, ...props }: Presets.Props): React.JSX.Element {
+  return (
+    <Stack
+      data-date-picker="presets"
+      role="group"
+      orientation={orientation}
+      gap="xxs"
+      data-orientation={orientation}
+      className={className}
+      {...props}
+    >
+      {children}
+    </Stack>
+  );
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `DatePicker.Presets.Props`
+namespace Presets {
+  export type Props = {
+    className?: string;
+    /** `vertical` is a list beside the calendar; `horizontal` is a row of chips. Defaults to `vertical`. */
+    orientation?: 'vertical' | 'horizontal';
+    /** Names the group for assistive technology. */
+    'aria-label'?: string;
+    children?: React.ReactNode;
+  };
+}
+
+/**
+ * A span the operator picks with one press. `value` is the span, or a function of today for one that moves with the
+ * date. Pressing it sets the range and closes the popup; it is pressed while the picker holds exactly that span.
+ */
+function Preset(
+  { value, children, className, render, isDisabled, closeOnSelect, onSelect, ...props }: Preset.Props,
+): React.JSX.Element {
+  const preset = usePreset(value, { isDisabled, closeOnSelect, onSelect });
+  // A plain button: react-aria's own Button would take the context of the trigger and open the popup again.
+  return (
+    <Action.Root<'button'>
+      data-date-picker="preset"
+      variant={preset.isActive ? 'secondary' : 'ghost'}
+      size="sm"
+      justify="flex-start"
+      data-active={preset.isActive ? '' : undefined}
+      render={render ?? <button type="button" />}
+      disabled={preset.isDisabled}
+      aria-pressed={preset.isActive}
+      onClick={preset.select}
+      className={className}
+      {...props}
+    >
+      {typeof children === 'function' ? children(preset) : children}
+    </Action.Root>
+  );
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `DatePicker.Preset.Props`
+namespace Preset {
+  export type Props = PresetOptions & {
+    /** The span: `{ start, end }`, or a function of today that returns it. */
+    value: PresetValue;
+    className?: string;
+    /** The label, or a function of the state of the preset. */
+    children: React.ReactNode | ((state: PresetState) => React.ReactNode);
+    /** The element to render instead of the button; it gets the state, the press and the label. */
+    render?: React.ReactElement;
+    'aria-label'?: string;
+  };
+}
+
 function DefaultCalendar({ mode }: { mode: Mode }): React.JSX.Element {
   if (mode === 'single') return <Calendar.Root />;
   return <Calendar.RangeGroup />;
 }
 
-export type { Size, Variant };
-export { Group, Input, Popup, RangeRoot, Root, Segment, Separator, Trigger };
+export type { PresetOptions, PresetState, Size, Variant };
+export { Group, Input, Popup, Preset, Presets, RangeRoot, Root, Segment, Separator, Trigger, usePreset };

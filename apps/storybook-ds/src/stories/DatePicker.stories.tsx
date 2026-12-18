@@ -1,5 +1,7 @@
-import { parseDate } from '@internationalized/date';
+import { type CalendarDate, parseDate } from '@internationalized/date';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Action } from '@workspace/ds/action';
+import { Calendar } from '@workspace/ds/calendar';
 import { DatePicker } from '@workspace/ds/date-picker';
 import { Field } from '@workspace/ds/field';
 import * as React from 'react';
@@ -12,6 +14,45 @@ const MIN_DATE = parseDate('2026-12-05');
 const MAX_DATE = parseDate('2026-12-20');
 const FIXED_RANGE = { start: parseDate('2026-12-10'), end: parseDate('2026-12-16') };
 const VISIBLE_MONTHS = 2;
+const MIN_PRESET_DATE = parseDate('2026-12-01');
+const PRESETS = [
+  { id: '7d', label: 'Last 7 days', value: (today: CalendarDate) => ({ start: today.subtract({ days: 6 }), end: today }) },
+  { id: '30d', label: 'Last 30 days', value: (today: CalendarDate) => ({ start: today.subtract({ days: 29 }), end: today }) },
+  {
+    id: 'month',
+    label: 'This month',
+    value: (today: CalendarDate) => ({ start: today.set({ day: 1 }), end: today }),
+  },
+] as const;
+
+function PresetList(): React.JSX.Element {
+  return (
+    <>
+      {PRESETS.map((preset) => (
+        <DatePicker.Preset key={preset.id} value={preset.value}>{preset.label}</DatePicker.Preset>
+      ))}
+    </>
+  );
+}
+
+/** A preset built on the hook: a plain chip that reads the state and picks the span. */
+type Span = (today: CalendarDate) => { start: CalendarDate; end: CalendarDate };
+
+function Chip({ label, value }: { label: string; value: Span }): React.JSX.Element {
+  const { isActive, isDisabled, select } = DatePicker.usePreset(value, { closeOnSelect: false });
+  return (
+    <Action.Root<'button'>
+      variant={isActive ? 'secondary' : 'outline'}
+      size="sm"
+      render={<button type="button" />}
+      aria-pressed={isActive}
+      disabled={isDisabled}
+      onClick={select}
+    >
+      {label}
+    </Action.Root>
+  );
+}
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
 const VARIANTS = ['field', 'outline', 'ghost'] as const;
 
@@ -184,6 +225,91 @@ export const TypingADate: Story = {
     await userEvent.click(canvas.getAllByRole('spinbutton')[0]);
     await userEvent.keyboard('12152026');
     await expect(canvas.getByRole('group', { name: 'Date' })).toHaveTextContent('12/15/2026');
+  },
+};
+
+export const WithPresets: Story = {
+  tags: ['!autodocs'],
+  parameters: {
+    storyWidth: 'lg',
+    screenshot: 'popup',
+    docs: {
+      description: {
+        story: 'Presets beside the calendar. `Last 30 days` is disabled because it starts before the `minValue`.',
+      },
+    },
+  },
+  render: () => (
+    <DatePicker.RangeRoot aria-label="Dates" today={FIXED_DATE} minValue={MIN_PRESET_DATE} defaultValue={{ start: parseDate('2026-12-06'), end: FIXED_DATE }}>
+      <DatePicker.Group>
+        <DatePicker.Input slot="start" />
+        <DatePicker.Separator />
+        <DatePicker.Input slot="end" />
+        <DatePicker.Trigger />
+      </DatePicker.Group>
+      <DatePicker.Popup>
+        <DatePicker.Presets aria-label="Quick ranges"><PresetList /></DatePicker.Presets>
+        <Calendar.RangeGroup />
+      </DatePicker.Popup>
+    </DatePicker.RangeRoot>
+  ),
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('button', { name: /calendar/i }));
+    await within(canvasElement.ownerDocument.body).findAllByRole('grid');
+  },
+};
+
+export const CustomPresetControls: Story = {
+  parameters: {
+    storyWidth: 'lg',
+    docs: { description: { story: '`usePreset` builds any control on a preset: here chips above the field, which keep the popup closed.' } },
+  },
+  render: () => (
+    <DatePicker.RangeRoot aria-label="Dates" today={FIXED_DATE} defaultValue={{ start: parseDate('2026-12-06'), end: FIXED_DATE }}>
+      <DatePicker.Presets orientation="horizontal" aria-label="Quick ranges">
+        {PRESETS.map((preset) => <Chip key={preset.id} label={preset.label} value={preset.value} />)}
+      </DatePicker.Presets>
+      <DatePicker.Group>
+        <DatePicker.Input slot="start" />
+        <DatePicker.Separator />
+        <DatePicker.Input slot="end" />
+        <DatePicker.Trigger />
+      </DatePicker.Group>
+      <DatePicker.Popup><Calendar.RangeGroup /></DatePicker.Popup>
+    </DatePicker.RangeRoot>
+  ),
+};
+
+export const PickingAPreset: Story = {
+  tags: ['!autodocs'],
+  parameters: {
+    storyWidth: 'lg',
+    docs: { description: { story: 'Pressing a preset sets the range and closes the popup; a disabled preset does nothing. The check runs only under Vitest.' } },
+  },
+  render: () => (
+    <DatePicker.RangeRoot aria-label="Dates" today={FIXED_DATE} minValue={MIN_PRESET_DATE}>
+      <DatePicker.Group>
+        <DatePicker.Input slot="start" />
+        <DatePicker.Separator />
+        <DatePicker.Input slot="end" />
+        <DatePicker.Trigger />
+      </DatePicker.Group>
+      <DatePicker.Popup>
+        <DatePicker.Presets aria-label="Quick ranges"><PresetList /></DatePicker.Presets>
+        <Calendar.RangeGroup />
+      </DatePicker.Popup>
+    </DatePicker.RangeRoot>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const body = within(canvasElement.ownerDocument.body);
+    await userEvent.click(canvas.getByRole('button', { name: /calendar/i }));
+    await expect(await body.findByRole('button', { name: 'Last 30 days' })).toBeDisabled();
+    await userEvent.click(await body.findByRole('button', { name: 'Last 7 days' }));
+    await waitFor(() => expect(screen.queryByRole('grid')).toBeNull());
+    await expect(canvas.getByRole('group', { name: 'Dates' })).toHaveTextContent('12/6/2026–12/12/2026');
+    await userEvent.click(canvas.getByRole('button', { name: /calendar/i }));
+    await expect(await body.findByRole('button', { name: 'Last 7 days' })).toHaveAttribute('aria-pressed', 'true');
   },
 };
 

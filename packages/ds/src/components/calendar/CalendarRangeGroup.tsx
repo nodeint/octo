@@ -63,6 +63,11 @@ function monthIndex(day: CalendarDate): number {
   return day.year * day.calendar.getMonthsInYear(day) + day.month;
 }
 
+/** A key that is equal for equal ranges, so a change of range can be told from a rerender. */
+export function rangeKey(range: DayRange | null): string {
+  return range ? `${range.start.toString()}/${range.end.toString()}` : '';
+}
+
 /** The calendars open on the month of the range start, and the month of its end or else the one after. */
 export function initialViews(picked: DayRange | null, fallback: CalendarDate): Views {
   const first = picked?.start ?? fallback;
@@ -109,10 +114,21 @@ function RangeGroup(
   });
   const [draft, setDraft] = useState<Draft | null>(null);
 
+  // A range that changes from outside (a preset, a typed date) ends the draft and brings the calendars to it. A range
+  // this group picked is already shown, so its key is recorded and it does not move the calendars.
+  const [seenKey, setSeenKey] = useState(rangeKey(picked));
+  const pickedKey = rangeKey(picked);
+  if (seenKey !== pickedKey) {
+    setSeenKey(pickedKey);
+    setDraft(null);
+    setViews(initialViews(picked, toCalendarDate(inherited?.defaultFocusedValue ?? today(getLocalTimeZone()))));
+  }
+
   const handlePress = (day: CalendarDate): void => {
     const next = pressDay(draft, day);
     setDraft(next.draft);
     if (!next.range) return;
+    setSeenKey(rangeKey(next.range));
     setOwnValue(next.range);
     onChange?.(next.range);
     inherited?.onChange?.(next.range);
