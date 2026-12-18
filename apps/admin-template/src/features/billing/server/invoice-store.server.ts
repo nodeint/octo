@@ -1,8 +1,8 @@
 import type { ListPage } from '../../../lib/list-query';
 import { getMockStore, simulateLatency } from '../../../lib/mock-store.server';
 import { createSeedPlans } from '../../plans/server/plan-seed';
-import { type BillingQuery, type InvoiceRow, queryInvoices } from '../model/billing-query';
 import type { Invoice } from '../model/invoice';
+import { type InvoiceQuery, type InvoiceRow, queryInvoices } from '../model/invoice-query';
 import { createSeedInvoices } from './invoice-seed';
 import { createSeedSubscriptions } from './subscription-seed';
 
@@ -23,7 +23,7 @@ function getStore(): Store {
 
 /** One page of invoices. `orgNames` is the loader's join, since billing does not read organizations (D6). */
 export async function listInvoices(
-  query: BillingQuery,
+  query: InvoiceQuery,
   orgNames: ReadonlyMap<string, string>,
 ): Promise<ListPage<InvoiceRow>> {
   await simulateLatency();

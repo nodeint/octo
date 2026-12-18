@@ -1,5 +1,6 @@
 import {
   type ColumnDef,
+  type ColumnPinningState,
   functionalUpdate,
   type PaginationState,
   type ReactTable,
@@ -17,13 +18,15 @@ type PagedTableOptions<Row extends RowData> = Readonly<{
   getRowId: (row: Row) => string
   /** A page size change goes back to the first page. */
   onPageChange: (page: number, pageSize: number) => void
+  /** Columns pinned to either edge from the start. */
+  columnPinning?: ColumnPinningState
 }>;
 
 /** A table whose rows and paging come from outside, so each page of it is a URL. It does not sort. */
 export function usePagedTable<Row extends RowData>(
   options: PagedTableOptions<Row>,
 ): ReactTable<DataTableFeatures, Row> {
-  const { columns, page, pageSize, getRowId, onPageChange } = options;
+  const { columns, page, pageSize, getRowId, onPageChange, columnPinning } = options;
   const pagination: PaginationState = { pageIndex: page.page - 1, pageSize };
 
   return useTable({
@@ -31,6 +34,7 @@ export function usePagedTable<Row extends RowData>(
     columns,
     data: [...page.rows],
     getRowId,
+    initialState: { columnPinning },
     manualPagination: true,
     rowCount: page.total,
     state: { pagination },

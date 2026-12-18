@@ -46,6 +46,7 @@ export function SubscriptionsSection({ result, list, dialogs, onRetry }: Subscri
     page,
     pageSize: query.pageSize,
     getRowId: (row) => row.id,
+    columnPinning: { start: ['orgName'], end: ['actions'] },
     onPageChange: (next, pageSize) => updateQuery({ page: next, pageSize }),
   });
   const planOptions: readonly SelectOption<string>[] = [

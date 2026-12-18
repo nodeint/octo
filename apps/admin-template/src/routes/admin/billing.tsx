@@ -1,5 +1,4 @@
 import { Stack } from '@workspace/ds/stack';
-import { Tabs } from '@workspace/ds/tabs';
 import { type ShouldRevalidateFunctionArgs, useRevalidator } from 'react-router';
 
 import type { BreadcrumbHandle } from '../../components/route-breadcrumb';
@@ -7,15 +6,13 @@ import { isSettingsNavigation } from '../../features/account/model/settings-loca
 import { LoadFailed } from '../../features/billing/components/billing-empty';
 import { BillingHeader } from '../../features/billing/components/billing-header';
 import { BillingStats } from '../../features/billing/components/billing-stats';
-import { InvoicesSection } from '../../features/billing/components/invoices-section';
 import { SubscriptionDialogsView } from '../../features/billing/components/subscription-dialogs';
 import { SubscriptionsSection } from '../../features/billing/components/subscriptions-section';
 import { type BillingData, useBillingData } from '../../features/billing/hooks/use-billing-data';
 import { useBillingList } from '../../features/billing/hooks/use-billing-list';
 import { useSubscriptionDialogs } from '../../features/billing/hooks/use-subscription-dialogs';
 import type { BillingActionResult } from '../../features/billing/model/billing-action';
-import { BILLING_TABS, type BillingTab, parseBillingQuery } from '../../features/billing/model/billing-query';
-import { listInvoices } from '../../features/billing/server/invoice-store.server';
+import { parseBillingQuery } from '../../features/billing/model/billing-query';
 import { handleBillingAction } from '../../features/billing/server/subscription-action.server';
 import { getBillingStats, listSubscriptions } from '../../features/billing/server/subscription-store.server';
 import { listOrganizationNames } from '../../features/organizations/server/organization-store.server';
@@ -35,11 +32,8 @@ async function loadBilling(searchParams: URLSearchParams): Promise<BillingData> 
   }
   const query = parseBillingQuery(searchParams);
   const orgNames = listOrganizationNames();
-  const [subscriptions, invoices] = await Promise.all([
-    query.tab === 'subscriptions' ? listSubscriptions(query, orgNames) : null,
-    query.tab === 'invoices' ? listInvoices(query, orgNames) : null,
-  ]);
-  return { stats: getBillingStats(), subscriptions, invoices, plans: listAllPlans(), activePlans: listActivePlans() };
+  const subscriptions = await listSubscriptions(query, orgNames);
+  return { stats: getBillingStats(), subscriptions, plans: listAllPlans(), activePlans: listActivePlans() };
 }
 
 /** Returns the promise unawaited: the route renders at once and the billing data streams in behind it. */
@@ -56,12 +50,6 @@ export async function action({ request }: Route.ActionArgs): Promise<BillingActi
   return handleBillingAction(await request.formData());
 }
 
-const TAB_LABELS: Readonly<Record<BillingTab, string>> = { subscriptions: 'Subscriptions', invoices: 'Invoices' };
-
-function isBillingTab(value: unknown): value is BillingTab {
-  return BILLING_TABS.some((tab) => tab === value);
-}
-
 export default function BillingPage({ loaderData }: Route.ComponentProps): React.ReactElement {
   const result = useBillingData(loaderData.billing);
   const { revalidate } = useRevalidator();
@@ -73,18 +61,7 @@ export default function BillingPage({ loaderData }: Route.ComponentProps): React
     <Stack gap="xl">
       <BillingHeader />
       <BillingStats stats={result.data?.stats ?? null} />
-      <Tabs.Root value={list.query.tab} onValueChange={(tab) => (isBillingTab(tab) ? list.setTab(tab) : undefined)}>
-        <Tabs.List>
-          <Tabs.Indicator />
-          {BILLING_TABS.map((tab) => <Tabs.Tab key={tab} value={tab}>{TAB_LABELS[tab]}</Tabs.Tab>)}
-        </Tabs.List>
-        <Tabs.Panel value="subscriptions">
-          <SubscriptionsSection result={result} list={list} dialogs={dialogs} onRetry={retry} />
-        </Tabs.Panel>
-        <Tabs.Panel value="invoices">
-          <InvoicesSection result={result} list={list} onRetry={retry} />
-        </Tabs.Panel>
-      </Tabs.Root>
+      <SubscriptionsSection result={result} list={list} dialogs={dialogs} onRetry={retry} />
       <SubscriptionDialogsView dialogs={dialogs} activePlans={result.data?.activePlans ?? []} />
     </Stack>
   );

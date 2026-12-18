@@ -1,14 +1,12 @@
 import type { ListPage } from '../../../lib/list-query';
 import { type StreamedState, useStreamedData } from '../../../lib/streamed-data';
 import type { Plan } from '../../plans/model/plan';
-import type { InvoiceRow, SubscriptionRow } from '../model/billing-query';
+import type { SubscriptionRow } from '../model/billing-query';
 import type { BillingStats } from '../model/subscription';
 
 export type BillingData = Readonly<{
   stats: BillingStats
-  /** The page of the open tab; the other is `null`. */
-  subscriptions: ListPage<SubscriptionRow> | null
-  invoices: ListPage<InvoiceRow> | null
+  subscriptions: ListPage<SubscriptionRow>
   /** Every plan, archived ones included, because subscriptions keep an archived plan (D8). */
   plans: readonly Plan[]
   /** The plans a subscription can be moved to. */

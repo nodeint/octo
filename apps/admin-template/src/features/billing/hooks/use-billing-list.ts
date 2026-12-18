@@ -3,7 +3,6 @@ import { useSearchParams } from 'react-router';
 
 import {
   type BillingQuery,
-  type BillingTab,
   hasSubscriptionFilters,
   parseBillingQuery,
   serializeBillingQuery,
@@ -12,10 +11,7 @@ import {
 export type BillingList = Readonly<{
   query: BillingQuery
   hasSubscriptionFilters: boolean
-  hasInvoiceFilters: boolean
   updateQuery: (patch: Partial<BillingQuery>) => void
-  /** Opens a tab with its filters and page cleared. */
-  setTab: (tab: BillingTab) => void
   clearFilters: () => void
 }>;
 
@@ -31,22 +27,15 @@ export function useBillingList(): BillingList {
     );
   }, [query, setSearchParams]);
 
-  const setTab = React.useCallback((tab: BillingTab) => {
-    const fresh = parseBillingQuery(new URLSearchParams());
-    setSearchParams(serializeBillingQuery({ ...fresh, tab }), { preventScrollReset: true });
-  }, [setSearchParams]);
-
   const clearFilters = React.useCallback(
-    () => updateQuery({ search: '', status: null, planId: null, invoiceStatus: null }),
+    () => updateQuery({ search: '', status: null, planId: null }),
     [updateQuery],
   );
 
   return {
     query,
     hasSubscriptionFilters: hasSubscriptionFilters(query),
-    hasInvoiceFilters: query.invoiceStatus !== null,
     updateQuery,
-    setTab,
     clearFilters,
   };
 }

@@ -5,7 +5,7 @@ import { Text } from '@workspace/ds/text';
 import { labelHeader } from '../../../components/column-header';
 import { formatMoney } from '../../plans/model/plan-money';
 import { formatDay } from '../../users/model/user-time';
-import type { InvoiceRow } from '../model/billing-query';
+import type { InvoiceRow } from '../model/invoice-query';
 import { InvoiceStatusBadge } from './invoice-status-badge';
 
 const columnHelper = createColumnHelper<DataTableFeatures, InvoiceRow>();

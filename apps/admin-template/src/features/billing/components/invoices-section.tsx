@@ -7,10 +7,10 @@ import { Stack } from '@workspace/ds/stack';
 import { TableContent } from '../../../components/table-content';
 import { usePagedTable } from '../../../lib/use-paged-table';
 import { OptionSelect, type SelectOption } from '../../users/shared/option-select';
-import type { BillingDataState } from '../hooks/use-billing-data';
-import type { BillingList } from '../hooks/use-billing-list';
-import type { InvoiceRow } from '../model/billing-query';
+import type { InvoicesDataState } from '../hooks/use-invoices-data';
+import type { InvoicesList } from '../hooks/use-invoices-list';
 import { INVOICE_STATUS_LABELS, INVOICE_STATUSES, type InvoiceStatus } from '../model/invoice';
+import type { InvoiceRow } from '../model/invoice-query';
 import { BillingEmpty, LoadFailed } from './billing-empty';
 import { INVOICES_COLUMNS } from './invoices-columns';
 
@@ -22,8 +22,8 @@ const STATUS_OPTIONS: readonly SelectOption<InvoiceStatus | 'all'>[] = [
 const EMPTY_PAGE = { rows: [] as InvoiceRow[], total: 0, page: 1, pageCount: 1 };
 
 type InvoicesSectionProps = Readonly<{
-  result: BillingDataState
-  list: BillingList
+  result: InvoicesDataState
+  list: InvoicesList
   onRetry: () => void
 }>;
 
@@ -32,14 +32,14 @@ export function InvoicesSection({ result, list, onRetry }: InvoicesSectionProps)
   const { query, updateQuery } = list;
   const table = usePagedTable({
     columns: INVOICES_COLUMNS,
-    page: result.data?.invoices ?? EMPTY_PAGE,
+    page: result.data ?? EMPTY_PAGE,
     pageSize: query.pageSize,
     getRowId: (row) => row.id,
     onPageChange: (page, pageSize) => updateQuery({ page, pageSize }),
   });
   const empty = result.data === null
     ? null
-    : <BillingEmpty kind="invoices" hasFilters={list.hasInvoiceFilters} onClear={list.clearFilters} />;
+    : <BillingEmpty kind="invoices" hasFilters={list.hasFilters} onClear={list.clearFilters} />;
 
   return (
     <DataTable.Root table={table} loading={result.status === 'loading' || result.status === 'refreshing'}>
@@ -47,12 +47,12 @@ export function InvoicesSection({ result, list, onRetry }: InvoicesSectionProps)
         <Flex gap="sm" align="center" wrap="wrap">
           <OptionSelect
             options={STATUS_OPTIONS}
-            value={query.invoiceStatus ?? 'all'}
+            value={query.status ?? 'all'}
             aria-label="Filter by status"
             width="sm"
-            onValueChange={(status) => updateQuery({ invoiceStatus: status === 'all' ? null : status })}
+            onValueChange={(status) => updateQuery({ status: status === 'all' ? null : status })}
           />
-          {list.hasInvoiceFilters ? <Button variant="outline" onClick={list.clearFilters}><Icon name="x" /> Clear</Button> : null}
+          {list.hasFilters ? <Button variant="outline" onClick={list.clearFilters}><Icon name="x" /> Clear</Button> : null}
         </Flex>
         <TableContent empty={empty} failed={result.status === 'failed' ? <LoadFailed onRetry={onRetry} /> : null} />
       </Stack>

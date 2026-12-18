@@ -14,6 +14,7 @@ export const adminRoutes = [
         route(':orgId', 'routes/admin/organizations/detail.tsx'),
       ]),
       route('billing', 'routes/admin/billing.tsx'),
+      route('invoices', 'routes/admin/invoices.tsx'),
       route('plans', 'routes/admin/plans.tsx'),
     ]),
   ]),
