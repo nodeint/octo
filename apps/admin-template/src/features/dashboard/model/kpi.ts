@@ -1,10 +1,8 @@
-import { shiftUtcDay, type UtcDay } from '../../../lib/utc-day';
-import { createSpanReader, type HistoryPoint, type SpanReader } from './history';
+import type { UtcDay } from '../../../lib/utc-day';
+import { createSpanReader, type HistoryPoint } from './history';
 import type { DashboardRange } from './range';
 import { precedingRange } from './range';
 
-/** Churn is a monthly rate, so spans of different lengths compare (D6). */
-const CHURN_DAYS = 30;
 const PERCENT = 100;
 /** A change that rounds to zero at this many decimals is shown as no change. */
 const CHANGE_DECIMALS = 1;
@@ -12,7 +10,12 @@ const CHANGE_DECIMALS = 1;
 export type TrendPoint = Readonly<{ date: UtcDay, value: number | null }>;
 
 /** How a KPI moved against the preceding span. `null` means there is nothing to compare with. */
-export type KpiChange = Readonly<{ unit: 'percent' | 'points', amount: number }> | null;
+export type KpiChange = Readonly<{
+  unit: 'percent' | 'points'
+  amount: number
+  /** For a count, how many more or fewer than before: a percent of a handful alone misleads. */
+  difference?: number
+}> | null;
 
 export type Kpi = Readonly<{
   /** Cents for MRR and a percent for churn. `null` when there is nothing to divide by. */
@@ -27,10 +30,18 @@ function sum(points: readonly HistoryPoint[], read: (point: HistoryPoint) => num
   return points.reduce((total, point) => total + read(point), 0);
 }
 
-/** The percent of subscribers that cancel per 30 days over `points`, or `null` when no day had a subscriber. */
-function churnRate(points: readonly HistoryPoint[]): number | null {
-  const subscriberDays = sum(points, (point) => point.subscribers);
-  return subscriberDays === 0 ? null : (PERCENT * CHURN_DAYS * sum(points, (point) => point.canceled)) / subscriberDays;
+/** The subscribers a span started with: those at the end of its first day, minus its starts, plus its cancellations. */
+function openingSubscribers(span: readonly HistoryPoint[]): number {
+  const [first] = span;
+  return first.subscribers - first.created + first.canceled;
+}
+
+/**
+ * The percent of the subscribers a span started with that canceled during it, or `null` when it started with none.
+ * `canceledSoFar` is the cancellations counted up to the day shown.
+ */
+function churnPercent(canceledSoFar: number, opening: number): number | null {
+  return opening === 0 ? null : (PERCENT * canceledSoFar) / opening;
 }
 
 function percentChange(current: number, previous: number): KpiChange {
@@ -72,10 +83,12 @@ function stockKpi(
 
 function newCustomersKpi(span: readonly HistoryPoint[], preceding: readonly HistoryPoint[]): Kpi {
   const value = sum(span, (point) => point.created);
+  const previous = sum(preceding, (point) => point.created);
+  const change = percentChange(value, previous);
   let running = 0;
   return {
     value,
-    change: percentChange(value, sum(preceding, (point) => point.created)),
+    change: change === null ? null : { ...change, difference: value - previous },
     trend: span.map((point) => {
       running += point.created;
       return { date: point.date, value: running };
@@ -83,17 +96,19 @@ function newCustomersKpi(span: readonly HistoryPoint[], preceding: readonly Hist
   };
 }
 
-function churnKpi(readSpan: SpanReader, span: readonly HistoryPoint[], preceding: readonly HistoryPoint[]): Kpi {
-  const value = churnRate(span);
-  const previous = churnRate(preceding);
+/** Churn is the share of the opening subscribers that canceled in the span. The trend adds up day by day to it. */
+function churnKpi(span: readonly HistoryPoint[], preceding: readonly HistoryPoint[]): Kpi {
+  const opening = openingSubscribers(span);
+  const value = churnPercent(sum(span, (point) => point.canceled), opening);
+  const previous = churnPercent(sum(preceding, (point) => point.canceled), openingSubscribers(preceding));
+  let canceled = 0;
   return {
     value,
     change: value === null || previous === null ? null : { unit: 'points', amount: value - previous },
-    // The 30 days that end on each day always lie inside the history: a span starts at most 364 days before today.
-    trend: span.map((point) => ({
-      date: point.date,
-      value: churnRate(readSpan(shiftUtcDay(point.date, 1 - CHURN_DAYS), point.date)),
-    })),
+    trend: span.map((point) => {
+      canceled += point.canceled;
+      return { date: point.date, value: churnPercent(canceled, opening) };
+    }),
   };
 }
 
@@ -110,6 +125,6 @@ export function computeKpis(history: readonly HistoryPoint[], range: DashboardRa
     mrr: stockKpi(span, preceding, (point) => point.mrr),
     active: stockKpi(span, preceding, (point) => point.active),
     newCustomers: newCustomersKpi(span, preceding),
-    churn: churnKpi(readSpan, span, preceding),
+    churn: churnKpi(span, preceding),
   };
 }
