@@ -105,4 +105,126 @@
       grid-template-columns: repeat(6, minmax(0, 1fr));
     }
   }
+
+  [data-grid='item'] {
+    min-width: 0;
+  }
+
+  [data-grid='item'][data-span='1'] {
+    grid-column: span 1;
+  }
+
+  [data-grid='item'][data-span='2'] {
+    grid-column: span 2;
+  }
+
+  [data-grid='item'][data-span='3'] {
+    grid-column: span 3;
+  }
+
+  [data-grid='item'][data-span='4'] {
+    grid-column: span 4;
+  }
+
+  [data-grid='item'][data-span='5'] {
+    grid-column: span 5;
+  }
+
+  [data-grid='item'][data-span='6'] {
+    grid-column: span 6;
+  }
+
+  [data-grid='item'][data-span='full'] {
+    grid-column: 1 / -1;
+  }
+
+  @media (min-width: 40rem) {
+    [data-grid='item'][data-span-sm='1'] {
+      grid-column: span 1;
+    }
+
+    [data-grid='item'][data-span-sm='2'] {
+      grid-column: span 2;
+    }
+
+    [data-grid='item'][data-span-sm='3'] {
+      grid-column: span 3;
+    }
+
+    [data-grid='item'][data-span-sm='4'] {
+      grid-column: span 4;
+    }
+
+    [data-grid='item'][data-span-sm='5'] {
+      grid-column: span 5;
+    }
+
+    [data-grid='item'][data-span-sm='6'] {
+      grid-column: span 6;
+    }
+
+    [data-grid='item'][data-span-sm='full'] {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    [data-grid='item'][data-span-md='1'] {
+      grid-column: span 1;
+    }
+
+    [data-grid='item'][data-span-md='2'] {
+      grid-column: span 2;
+    }
+
+    [data-grid='item'][data-span-md='3'] {
+      grid-column: span 3;
+    }
+
+    [data-grid='item'][data-span-md='4'] {
+      grid-column: span 4;
+    }
+
+    [data-grid='item'][data-span-md='5'] {
+      grid-column: span 5;
+    }
+
+    [data-grid='item'][data-span-md='6'] {
+      grid-column: span 6;
+    }
+
+    [data-grid='item'][data-span-md='full'] {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    [data-grid='item'][data-span-lg='1'] {
+      grid-column: span 1;
+    }
+
+    [data-grid='item'][data-span-lg='2'] {
+      grid-column: span 2;
+    }
+
+    [data-grid='item'][data-span-lg='3'] {
+      grid-column: span 3;
+    }
+
+    [data-grid='item'][data-span-lg='4'] {
+      grid-column: span 4;
+    }
+
+    [data-grid='item'][data-span-lg='5'] {
+      grid-column: span 5;
+    }
+
+    [data-grid='item'][data-span-lg='6'] {
+      grid-column: span 6;
+    }
+
+    [data-grid='item'][data-span-lg='full'] {
+      grid-column: 1 / -1;
+    }
+  }
 }

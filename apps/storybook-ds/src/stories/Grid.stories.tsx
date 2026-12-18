@@ -6,9 +6,10 @@ import { Text } from '@workspace/ds/text';
 
 import { hiddenBoxArgTypes } from '../support/argtypes';
 
-function Cell({ children }: { children?: React.ReactNode }): React.JSX.Element {
+function Cell({ children, ...props }: Box.Props): React.JSX.Element {
   return (
     <Box
+      {...props}
       radius="sm"
       variant="secondary"
       bordered
@@ -98,4 +99,54 @@ export const Responsive: Story = {
     docs: { description: { story: 'Pass an object to set a column count per breakpoint (`base`, `sm`, `md`, `lg`).' } },
   },
   render: () => <Grid columns={{ base: 1, sm: 2, md: THREE, lg: 4 }}>{cells(EIGHT)}</Grid>,
+};
+
+const SPANS = [1, two, three, four, five, six, 'full'] as const;
+
+export const Spans: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story: 'Every `Grid.Item` span, 1 to 6 and `full`, in a six column grid, then the default span and a Box prop.',
+      },
+    },
+  },
+  render: () => (
+    <Stack gap="lg">
+      {SPANS.map((span) => (
+        <Stack key={span} gap="sm">
+          <Text variant="caption">{`span={${typeof span === 'number' ? span : `'${span}'`}}`}</Text>
+          <Grid columns={SIX}>
+            <Grid.Item span={span} render={<Cell />}>{span}</Grid.Item>
+            {span === 'full' ? null : cells(SIX - span)}
+          </Grid>
+        </Stack>
+      ))}
+      <Stack gap="sm">
+        <Text variant="caption">default span with render, then span 2 with Box props</Text>
+        <Grid columns={THREE}>
+          <Grid.Item render={<Cell />}>default</Grid.Item>
+          <Grid.Item span={2} radius="sm" variant="secondary" bordered>Box props</Grid.Item>
+        </Grid>
+      </Stack>
+    </Stack>
+  ),
+};
+
+export const ResponsiveSpans: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story: 'A span per breakpoint: the first item spans 1 column at `base`, 2 at `sm`, 3 at `md` and the full row at `lg`.',
+      },
+    },
+  },
+  render: () => (
+    <Grid columns={{ base: 1, sm: 2, md: THREE, lg: SIX }}>
+      <Grid.Item span={{ base: 1, sm: 2, md: THREE, lg: 'full' }} render={<Cell />}>
+        base 1, sm 2, md 3, lg full
+      </Grid.Item>
+      {cells(SIX)}
+    </Grid>
+  ),
 };

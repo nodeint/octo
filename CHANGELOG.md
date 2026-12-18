@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add `Grid.Item`, a child of `Grid` that spans 1 to 6 columns or the full row, with a span per breakpoint.
 - Add `Chart`, a themed wrapper around one Recharts chart, with `Chart.TooltipContent` and `Chart.LegendContent`,
   and the fixed-hue `--chart-1` to `--chart-5` palette tokens. Apps that build a chart declare `recharts` (3.11 or
   later) themselves.
