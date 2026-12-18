@@ -99,7 +99,7 @@ function Main({
 }: Main.Props): React.JSX.Element {
   return (
     <ScrollArea.Root data-app-shell="main" render={render ?? <main />} {...props}>
-      <ScrollArea.Viewport render={<Flex direction="column" />}>
+      <ScrollArea.Viewport data-app-shell="viewport" render={<Flex direction="column" />}>
         <Flex
           data-app-shell="content"
           direction="column"

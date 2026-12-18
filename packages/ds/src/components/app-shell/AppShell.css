@@ -1,0 +1,10 @@
+/*
+ * While an `Affix` is pinned to the top of this area it publishes the height it covers as
+ * `--affix-inset-block-start`. Reading it as scroll padding makes the browser stop a control it scrolls into view on
+ * focus below the pinned element. Nothing pinned means `0px`, so a page without `Affix` scrolls as before.
+ */
+@layer components {
+  [data-app-shell='viewport'] {
+    scroll-padding-block-start: var(--affix-inset-block-start, 0px);
+  }
+}

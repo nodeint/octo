@@ -1,6 +1,11 @@
+import { Affix } from '@workspace/ds/affix';
 import { Button } from '@workspace/ds/button';
 import { Header } from '@workspace/ds/header';
 import { Icon } from '@workspace/ds/icon';
+import { useMediaQuery } from '@workspace/ds/media-query';
+
+/** The width from which the action pins; below it the action stays in the header. */
+const MD_QUERY = '(min-width: 48rem)';
 
 type OrganizationsHeaderProps = Readonly<{
   /** The button that adds an organization shows when this is given. */
@@ -9,6 +14,8 @@ type OrganizationsHeaderProps = Readonly<{
 }>;
 
 export function OrganizationsHeader({ onAdd, isBusy = false }: OrganizationsHeaderProps): React.JSX.Element {
+  const isMd = useMediaQuery(MD_QUERY);
+
   return (
     <Header.Root size="lg">
       <Header.Content>
@@ -18,8 +25,10 @@ export function OrganizationsHeader({ onAdd, isBusy = false }: OrganizationsHead
       {onAdd === undefined
         ? null
         : (
-            <Header.Action position="sticky" top="0">
-              <Button disabled={isBusy} onClick={onAdd}><Icon name="plus" /> New organization</Button>
+            <Header.Action>
+              <Affix disabled={!isMd}>
+                <Button disabled={isBusy} onClick={onAdd}><Icon name="plus" /> New organization</Button>
+              </Affix>
             </Header.Action>
           )}
     </Header.Root>
