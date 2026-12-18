@@ -18,8 +18,8 @@ const meta = {
     ...hiddenBoxArgTypes,
     placement: {
       control: 'inline-radio',
-      options: ['top'],
-      description: 'Where the element is kept. `top` pins it to the top edge of the scroll container. Default `top`.',
+      options: ['top', 'center'],
+      description: 'Where the element is kept. `top` pins it to the top edge of the scroll container; `center` keeps it in the middle of the visible part of its parent. Default `top`.',
     },
     offsetTop: {
       control: 'select',
@@ -38,9 +38,10 @@ const meta = {
     docs: {
       description: {
         component:
-          'Keeps an element in view of its scroll container: it stays in the flow, then pins to the top edge once it would '
-          + 'scroll away, with a placeholder that holds its place so nothing around it moves. Use `Dock` for a surface that '
-          + 'is always pinned to the viewport, and `Float` to anchor an element to a corner of its container.',
+          'Keeps an element in view of its scroll container: with `top` it stays in the flow, then pins to the top edge once '
+          + 'it would scroll away, with a placeholder that holds its place so nothing around it moves; with `center` it stays '
+          + 'in the middle of the visible part of its parent. Use `Dock` for a surface that is always pinned to the viewport, '
+          + 'and `Float` to anchor an element to a corner of its container.',
       },
     },
   },
@@ -83,12 +84,10 @@ function scrollerOf(canvasElement: HTMLElement): HTMLElement {
 
 export const Demo: Story = {
   args: { placement: 'top', offsetTop: 'lg', disabled: false },
-  parameters: { docs: { description: { story: 'The action in the title row. Scroll the frame and it pins to the top edge; scroll back and it returns to its place.' } } },
-  render: (args) => (
-    <Scroller>
-      <Affix {...args}><Button>Add user</Button></Affix>
-    </Scroller>
-  ),
+  parameters: { docs: { description: { story: 'The action in the title row. Scroll the frame and it pins to the top edge; scroll back and it returns to its place. With `placement` set to `center` it stays in the middle of the visible part of a tall parent.' } } },
+  render: (args) => (args.placement === 'center'
+    ? <TallFrame><Affix {...args}><Button>Add user</Button></Affix></TallFrame>
+    : <Scroller><Affix {...args}><Button>Add user</Button></Affix></Scroller>),
 };
 
 export const Pinned: Story = {
@@ -115,6 +114,85 @@ export const Disabled: Story = {
     scrollerOf(canvasElement).scrollTo({ top: 150 });
     await new Promise((resolve) => { requestAnimationFrame(() => { requestAnimationFrame(resolve); }); });
     await expect(canvasElement.querySelector('[data-affixed]')).toBeNull();
+  },
+};
+
+const CENTER_TOLERANCE_PX = 2;
+const CENTER_HALF = 2;
+const SLIVER_PX = 10;
+const EDGE_TOLERANCE_PX = 0.5;
+const PARENT_PADDING = '20rem';
+
+/** A scroll container with room around one tall, positioned parent that holds the centered element. */
+function TallFrame({ children }: { children: React.ReactNode }): React.JSX.Element {
+  return (
+    <div
+      role="region"
+      aria-label="Scrolling frame"
+      tabIndex={0}
+      style={{ height: '14rem', overflow: 'auto', border: '1px solid var(--base-border)' }}
+    >
+      <div style={{ height: PARENT_PADDING }} />
+      <div
+        data-testid="parent"
+        style={{ position: 'relative', height: '40rem', border: '12px dashed var(--base-border)' }}
+      >
+        <Text>The rows of a long table</Text>
+        {children}
+      </div>
+      <div style={{ height: PARENT_PADDING }} />
+    </div>
+  );
+}
+
+export const Center: Story = {
+  args: { placement: 'center' },
+  parameters: {
+    docs: {
+      description: {
+        story: '`center` keeps the element in the middle of the part of its parent that shows in the frame, and never moves it out of the parent. Scroll the frame to see it follow.',
+      },
+    },
+  },
+  render: (args) => (
+    <TallFrame>
+      <Affix {...args}><Button>In view</Button></Affix>
+    </TallFrame>
+  ),
+  play: async ({ canvasElement, canvas }) => {
+    const scroller = scrollerOf(canvasElement);
+    const parent = canvas.getByTestId('parent');
+    const content = pinnedOf(canvasElement);
+    const frame = (): DOMRect => scroller.getBoundingClientRect();
+    const rect = (): DOMRect => parent.getBoundingClientRect();
+    const middle = (box: DOMRect): number => box.top + box.height / CENTER_HALF;
+
+    // The parent starts out of view, so the element is at the middle of the parent.
+    await expect(content).not.toHaveAttribute('data-affixed');
+    scroller.scrollBy({ top: middle(rect()) - middle(frame()) });
+    await waitFor(() => expect(content).toHaveAttribute('data-affixed'));
+    await expect(Math.abs(middle(content.getBoundingClientRect()) - middle(frame()))).toBeLessThan(CENTER_TOLERANCE_PX);
+
+    // A sliver of the parent at the bottom edge of the frame: the element stays in the parent, and the frame clips it.
+    scroller.scrollBy({ top: rect().top - (frame().bottom - SLIVER_PX) });
+    await waitFor(() => expect(content).toHaveAttribute('data-affix-local'));
+    await expect(content).not.toHaveAttribute('data-affixed');
+    await waitFor(async () => {
+      await expect(content.getBoundingClientRect().top).toBeGreaterThanOrEqual(rect().top - EDGE_TOLERANCE_PX);
+      await expect(content.getBoundingClientRect().top).toBeLessThan(frame().bottom);
+    });
+
+    // A sliver at the top edge.
+    scroller.scrollBy({ top: rect().bottom - (frame().top + SLIVER_PX) });
+    await waitFor(() => expect(content).toHaveAttribute('data-affix-local'));
+    await waitFor(async () => {
+      await expect(content.getBoundingClientRect().bottom).toBeLessThanOrEqual(rect().bottom + EDGE_TOLERANCE_PX);
+      await expect(content.getBoundingClientRect().bottom).toBeGreaterThan(frame().top);
+    });
+
+    // Back in the middle of the frame, the state a reader sees in the screenshot.
+    scroller.scrollBy({ top: middle(rect()) - middle(frame()) });
+    await waitFor(() => expect(content).toHaveAttribute('data-affixed'));
   },
 };
 

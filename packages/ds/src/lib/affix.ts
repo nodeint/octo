@@ -21,6 +21,8 @@ type ScrollportInput = Readonly<{
   viewport: Readonly<{ width: number, height: number }>
 }>
 
+const HALF = 0.5;
+
 const EMPTY_RECT: Rect = { top: 0, left: 0, width: 0, height: 0 };
 
 /** The part of `rect` that is inside `bounds`, or an empty rectangle when the two do not overlap. */
@@ -87,5 +89,64 @@ function focusCorrection({ target, pinned }: FocusInput): number {
   return pinned.top + pinned.height - target.top;
 }
 
-export { decideTop, focusCorrection, visibleScrollport };
+type CenterInput = Readonly<{
+  /** The parent of the placeholder, which the content never leaves. */
+  boundary: Rect
+  scrollport: Rect
+  /** The size of the content. */
+  size: Readonly<{ width: number, height: number }>
+}>
+
+/**
+ * Where the centered element sits. `default` is the middle of the boundary and needs no coordinates. `fixed` is
+ * pinned: `top` and `left` are viewport coordinates. `local` stays in the boundary: `top` and `left` are boundary
+ * coordinates. All three are the center point of the content.
+ */
+type Center =
+  | Readonly<{ state: 'default' }>
+  | Readonly<{ state: 'fixed' | 'local', top: number, left: number }>
+
+function isInside(inner: Rect, outer: Rect): boolean {
+  return inner.top >= outer.top
+    && inner.left >= outer.left
+    && inner.top + inner.height <= outer.top + outer.height
+    && inner.left + inner.width <= outer.left + outer.width;
+}
+
+/** Moves `point` so that `half` on both sides of it stays inside the span; a span too short for that is centered. */
+function clampToSpan(point: number, span: Readonly<{ start: number, length: number }>, half: number): number {
+  const lowest = span.start + half;
+  const highest = span.start + span.length - half;
+  if (lowest > highest) return span.start + span.length * HALF;
+  return Math.min(Math.max(point, lowest), highest);
+}
+
+/**
+ * Keeps the content in the middle of the part of the boundary that shows in the scrollport. While the whole boundary
+ * shows, or none of it does, the content stays at the middle of the boundary (`default`). Otherwise the middle of the
+ * visible part, kept inside the boundary, is `fixed` when the content fits in the scrollport there. When it does not
+ * fit, as with a sliver of the boundary, it is `local`, so the scroll container clips it.
+ */
+function decideCenter({ boundary, scrollport, size }: CenterInput): Center {
+  const visible = intersect(boundary, scrollport);
+  if (isInside(boundary, scrollport) || visible.width === 0 || visible.height === 0) return { state: 'default' };
+
+  const halfWidth = size.width * HALF;
+  const halfHeight = size.height * HALF;
+  const top = clampToSpan(
+    visible.top + visible.height * HALF,
+    { start: boundary.top, length: boundary.height },
+    halfHeight
+  );
+  const left = clampToSpan(
+    visible.left + visible.width * HALF,
+    { start: boundary.left, length: boundary.width },
+    halfWidth
+  );
+  const box = { top: top - halfHeight, left: left - halfWidth, width: size.width, height: size.height };
+  if (isInside(box, scrollport)) return { state: 'fixed', top, left };
+  return { state: 'local', top: top - boundary.top, left: left - boundary.left };
+}
+
+export { decideCenter, decideTop, focusCorrection, visibleScrollport };
 export type { Rect };

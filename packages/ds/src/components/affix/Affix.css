@@ -17,13 +17,13 @@
     display: flow-root;
   }
 
-  [data-affix='root'][data-affixed] {
+  [data-affix='root'][data-affix-placement='top'][data-affixed] {
     min-width: var(--affix-placeholder-width);
     min-height: var(--affix-placeholder-height);
   }
 
   /* A drop shadow follows the rounded shape of the content, where a box shadow would draw a rectangle. It reads the strengths of `--elevation-floating`. */
-  [data-affix='content'][data-affixed] {
+  [data-affix='root'][data-affix-placement='top'] > [data-affix='content'][data-affixed] {
     position: fixed;
     inset-block-start: var(--affix-top);
     left: var(--affix-left);
@@ -32,5 +32,36 @@
     filter:
       drop-shadow(0 6px 6px color-mix(in oklab, var(--shadow-color) var(--elevation-floating-a1), transparent))
       drop-shadow(0 6px 9px color-mix(in oklab, var(--shadow-color) var(--elevation-floating-a2), transparent));
+  }
+
+  /*
+   * `center`: the root is a layer over the parent that takes no space and ignores the pointer. The content centers on a
+   * point, so it is shifted back by half its own size; the point is physical, so writing direction does not matter.
+   * The layer is `--z-chrome` in every state. `default` is the middle of the parent, `fixed` is a viewport point and
+   * `local` is a point in the parent that the scroll container clips.
+   */
+  [data-affix='root'][data-affix-placement='center'] {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    > [data-affix='content'] {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      translate: -50% -50%;
+      z-index: var(--z-chrome);
+
+      &[data-affixed] {
+        position: fixed;
+        top: var(--affix-top);
+        left: var(--affix-left);
+      }
+
+      &[data-affix-local] {
+        top: var(--affix-top);
+        left: var(--affix-left);
+      }
+    }
   }
 }

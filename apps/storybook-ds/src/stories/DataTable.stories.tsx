@@ -262,6 +262,97 @@ export const Refreshing: Story = {
   },
 };
 
+const SPACER_STYLE = { height: '20rem' } as const;
+const SLIVER_PX = 10;
+
+type ScrollingPaymentsProps = {
+  defaultView: 'table' | 'grid'
+  loading: boolean
+};
+
+/** The payments in a short scroll frame, with room before and after them so that only a sliver can be in view. */
+function ScrollingPayments({ defaultView, loading }: ScrollingPaymentsProps): React.JSX.Element {
+  return (
+    <div
+      role="region"
+      aria-label="Scrolling frame"
+      tabIndex={0}
+      style={{ height: '16rem', overflow: 'auto', border: '1px solid var(--base-border)' }}
+    >
+      <div style={SPACER_STYLE} />
+      <PaymentViews loading={loading} defaultView={defaultView} />
+      <div style={SPACER_STYLE} />
+    </div>
+  );
+}
+
+function getScrollingParts(spinner: HTMLElement, root: HTMLElement) {
+  const scroller = root.querySelector('[aria-label="Scrolling frame"]');
+  const rows = spinner.closest('[aria-busy]');
+  if (!scroller || !rows) {
+    throw new Error('The scrolling frame or the rows are missing');
+  }
+  return { scroller, spinner, rows };
+}
+
+/** The spinner stays inside the rows, and inside the frame too while enough of the rows is in view. */
+async function expectSpinnerFollowsRows(
+  { scroller, spinner, rows }: ReturnType<typeof getScrollingParts>
+): Promise<void> {
+  const rowsRect = (): DOMRect => rows.getBoundingClientRect();
+  const isWithin = async (inner: DOMRect, outer: { top: number, bottom: number }) => {
+    await expect(inner.top).toBeGreaterThanOrEqual(outer.top - 1);
+    await expect(inner.bottom).toBeLessThanOrEqual(outer.bottom + 1);
+  };
+
+  scroller.scrollTo({ top: scroller.scrollHeight / 2 });
+  await waitFor(async () => {
+    const frame = scroller.getBoundingClientRect();
+    const { top, bottom } = rowsRect();
+    const visible = { top: Math.max(frame.top, top), bottom: Math.min(frame.bottom, bottom) };
+    await isWithin(spinner.getBoundingClientRect(), visible);
+  });
+
+  // Only a sliver of the rows at the bottom of the frame: the spinner stays in the rows, so the frame clips it.
+  scroller.scrollBy({ top: rowsRect().top - (scroller.getBoundingClientRect().bottom - SLIVER_PX) });
+  await waitFor(async () => {
+    await isWithin(spinner.getBoundingClientRect(), rowsRect());
+    await expect(spinner.closest('[data-affix="content"]')).not.toHaveAttribute('data-affixed');
+  });
+
+  // Only a sliver at the top of the frame.
+  scroller.scrollBy({ top: rowsRect().bottom - (scroller.getBoundingClientRect().top + SLIVER_PX) });
+  await waitFor(async () => {
+    await isWithin(spinner.getBoundingClientRect(), rowsRect());
+    await expect(spinner.closest('[data-affix="content"]')).not.toHaveAttribute('data-affixed');
+  });
+
+  // Back in the middle, the state a reader sees in the screenshot.
+  scroller.scrollTo({ top: scroller.scrollHeight / 2 });
+  await waitFor(async () => {
+    const frame = scroller.getBoundingClientRect();
+    const box = spinner.getBoundingClientRect();
+    await expect(box.top).toBeGreaterThanOrEqual(frame.top);
+    await expect(box.bottom).toBeLessThanOrEqual(frame.bottom);
+  });
+}
+
+export const RefreshingLongTable: Story = {
+  parameters: { docs: { description: { story: 'On a table taller than its scroll area, the refreshing spinner stays in the visible part of the rows, and never leaves them.' } } },
+  render: () => <ScrollingPayments defaultView="table" loading />,
+  play: async ({ canvas, canvasElement }) => {
+    await expectSpinnerFollowsRows(getScrollingParts(canvas.getByRole('status', { name: 'Loading' }), canvasElement));
+  },
+};
+
+export const RefreshingLongGrid: Story = {
+  parameters: { docs: { description: { story: 'In the grid view, the refreshing spinner also stays in the visible part of the items, and never leaves them.' } } },
+  render: () => <ScrollingPayments defaultView="grid" loading />,
+  play: async ({ canvas, canvasElement }) => {
+    await expectSpinnerFollowsRows(getScrollingParts(canvas.getByRole('status', { name: 'Loading' }), canvasElement));
+  },
+};
+
 export const GridRefreshing: Story = {
   parameters: { docs: { description: { story: 'In the grid view, `loading` with rows keeps the items, dimmed and inert under a spinner, while paging stays available.' } } },
   render: () => <PaymentViews loading defaultView="grid" />,
@@ -832,5 +923,30 @@ export const ResponsiveViewBeforeHydration: Story = {
       for (const root of [withRows, withoutRows, ...customized]) root.remove();
       await page.viewport(innerWidth, innerHeight);
     }
+  },
+};
+
+function EndingRefresh(): React.JSX.Element {
+  const [isLoading, setLoading] = React.useState(true);
+  return (
+    <Stack gap="sm">
+      <Button size="sm" variant="outline" onClick={() => setLoading(false)}>Finish refresh</Button>
+      <ScrollingPayments defaultView="table" loading={isLoading} />
+    </Stack>
+  );
+}
+
+export const RefreshEndsAndRowsRespond: Story = {
+  tags: ['!autodocs'],
+  parameters: { docs: { description: { story: 'The spinner layer ignores the pointer, and once the refresh ends the spinner is gone and a row can be selected.' } } },
+  render: () => <EndingRefresh />,
+  play: async ({ canvas }) => {
+    const spinner = canvas.getByRole('status', { name: 'Loading' });
+    await expect(getComputedStyle(spinner.closest('[data-affix="root"]') ?? spinner).pointerEvents).toBe('none');
+    await userEvent.click(canvas.getByRole('button', { name: 'Finish refresh' }));
+    await expect(canvas.queryByRole('status', { name: 'Loading' })).toBeNull();
+    const [, firstRow] = canvas.getAllByRole('checkbox');
+    await userEvent.click(firstRow);
+    await expect(firstRow).toBeChecked();
   },
 };

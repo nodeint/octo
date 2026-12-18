@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { decideTop, focusCorrection, type Rect, visibleScrollport } from './affix';
+import { decideCenter, decideTop, focusCorrection, type Rect, visibleScrollport } from './affix';
 
 function rect(top: number, left: number, width: number, height: number): Rect {
   return { top, left, width, height };
@@ -100,5 +100,50 @@ describe('focusCorrection', () => {
 
   test('counts a control that is only partly covered', () => {
     expect(focusCorrection({ target: rect(50, 520, 50, 20), pinned })).toBe(14);
+  });
+});
+
+describe('decideCenter', () => {
+  const scrollport = rect(100, 0, 600, 400);
+  const size = { width: 40, height: 40 };
+
+  test('stays at the middle of a boundary that is inside the scrollport', () => {
+    expect(decideCenter({ boundary: rect(150, 20, 300, 200), scrollport, size })).toEqual({ state: 'default' });
+  });
+
+  test('stays at the middle of a boundary that does not overlap the scrollport', () => {
+    expect(decideCenter({ boundary: rect(600, 20, 300, 200), scrollport, size })).toEqual({ state: 'default' });
+  });
+
+  test('pins at the middle of the visible part of a boundary that sticks out', () => {
+    expect(decideCenter({ boundary: rect(-500, 20, 300, 1000), scrollport, size })).toEqual({
+      state: 'fixed',
+      top: 300,
+      left: 170,
+    });
+  });
+
+  test('is local at the first row while only a sliver of the top of the boundary is visible', () => {
+    expect(decideCenter({ boundary: rect(490, 20, 300, 1000), scrollport, size })).toEqual({
+      state: 'local',
+      top: 20,
+      left: 150,
+    });
+  });
+
+  test('is local at the last row while only a sliver of the bottom of the boundary is visible', () => {
+    expect(decideCenter({ boundary: rect(-880, 20, 300, 1000), scrollport, size })).toEqual({
+      state: 'local',
+      top: 980,
+      left: 150,
+    });
+  });
+
+  test('is local while the visible part is narrower than the content', () => {
+    expect(decideCenter({ boundary: rect(-500, 580, 300, 1000), scrollport, size })).toEqual({
+      state: 'local',
+      top: 800,
+      left: 20,
+    });
   });
 });

@@ -1,7 +1,7 @@
 import type * as React from 'react';
 
+import { Affix } from '../affix';
 import { Box } from '../box';
-import { Float } from '../float';
 import { Spinner } from '../spinner';
 import type { RowsState } from './rowsState';
 
@@ -16,9 +16,9 @@ function RowsFrame({ state, children, ...props }: RowsFrameProps): React.JSX.Ele
     <Box position="relative" width="full" aria-busy={isRefreshing || state === 'placeholder'} {...props}>
       {children}
       {isRefreshing && (
-        <Float placement="middle-center" z="chrome">
+        <Affix placement="center">
           <Spinner size="lg" />
-        </Float>
+        </Affix>
       )}
     </Box>
   );

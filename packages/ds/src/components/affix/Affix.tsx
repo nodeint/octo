@@ -2,10 +2,13 @@
 
 import * as React from 'react';
 
-import { decideTop, focusCorrection, type Rect, visibleScrollport } from '../../lib/affix';
+import { decideCenter, decideTop, focusCorrection, type Rect, visibleScrollport } from '../../lib/affix';
 import { Box } from '../box';
 
-type AffixPlacement = 'top'
+type AffixPlacement = 'top' | 'center'
+
+/** `fixed` is pinned. `local` is `center` only: it stays in its parent, which the scroll container clips. */
+type AffixState = 'default' | 'fixed' | 'local'
 
 /**
  * A named distance, or any CSS length. `inset` is the padding the nearest container gives its children;
@@ -64,8 +67,8 @@ type Parts = Readonly<{
   container: HTMLElement | null
 }>
 
-/** Reads the geometry and returns the pinned state it implies, writing the geometry to custom properties. */
-function measure({ root, content, container }: Parts, isPinnedBefore: boolean): boolean {
+/** Reads the geometry of a `top` affix and returns its state, writing the geometry to custom properties. */
+function measureTop({ root, content, container }: Parts, isPinnedBefore: boolean): AffixState {
   const scrollport = readScrollport(container);
   const placeholder = toRect(root.getBoundingClientRect());
   const contentRect = toRect(content.getBoundingClientRect());
@@ -75,7 +78,7 @@ function measure({ root, content, container }: Parts, isPinnedBefore: boolean): 
   const pin = decideTop({ placeholder, scrollport, offset });
   if (!pin) {
     scrollOwner.style.removeProperty(INSET_PROPERTY);
-    return false;
+    return 'default';
   }
 
   if (!isPinnedBefore || !root.style.getPropertyValue(PLACEHOLDER_WIDTH)) {
@@ -86,15 +89,39 @@ function measure({ root, content, container }: Parts, isPinnedBefore: boolean): 
   content.style.setProperty('--affix-left', `${pin.left}px`);
   content.style.setProperty('--affix-width', `${pin.width}px`);
   scrollOwner.style.setProperty(INSET_PROPERTY, `${pin.top - scrollport.top + contentRect.height}px`);
-  return true;
+  return 'fixed';
 }
+
+/** Reads the geometry of a `center` affix and returns its state, writing the geometry to custom properties. */
+function measureCenter({ root, content, container }: Parts): AffixState {
+  const boundary = root.parentElement;
+  if (!boundary) return 'default';
+  const { width, height } = content.getBoundingClientRect();
+  const center = decideCenter({
+    boundary: toRect(boundary.getBoundingClientRect()),
+    scrollport: readScrollport(container),
+    size: { width, height },
+  });
+  if (center.state === 'default') return 'default';
+  // `local` is relative to the border box of the boundary, but the layer starts inside its border.
+  const isLocal = center.state === 'local';
+  content.style.setProperty('--affix-top', `${isLocal ? center.top - boundary.clientTop : center.top}px`);
+  content.style.setProperty('--affix-left', `${isLocal ? center.left - boundary.clientLeft : center.left}px`);
+  return center.state;
+}
+
+function measure(placement: AffixPlacement, parts: Parts, stateBefore: AffixState): AffixState {
+  return placement === 'top' ? measureTop(parts, stateBefore === 'fixed') : measureCenter(parts);
+}
+
+type Observed = Readonly<Parts & { placement: AffixPlacement, onMeasure: () => void, isAffixed: () => boolean }>
 
 /**
  * Starts a measurement on each scroll, resize and focus, at most one for each animation frame, and stops all of it
  * when the returned function is called.
  */
-function observe(parts: Readonly<Parts & { onMeasure: () => void, isAffixed: () => boolean }>): () => void {
-  const { root, content, container, onMeasure, isAffixed } = parts;
+function observe(parts: Observed): () => void {
+  const { root, content, container, placement, onMeasure, isAffixed } = parts;
   let frame = 0;
   let focusFrame = 0;
   const schedule = (): void => {
@@ -124,9 +151,9 @@ function observe(parts: Readonly<Parts & { onMeasure: () => void, isAffixed: () 
   scrollTarget.addEventListener('scroll', schedule, { passive: true });
   if (container) window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', schedule, { passive: true });
-  focusTarget.addEventListener('focusin', correctFocus);
+  if (placement === 'top') focusTarget.addEventListener('focusin', correctFocus);
   const resize = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(schedule);
-  for (const element of [root, content, container]) {
+  for (const element of [root, content, container, placement === 'center' ? root.parentElement : null]) {
     if (element) resize?.observe(element);
   }
 
@@ -136,7 +163,7 @@ function observe(parts: Readonly<Parts & { onMeasure: () => void, isAffixed: () 
     scrollTarget.removeEventListener('scroll', schedule);
     if (container) window.removeEventListener('scroll', schedule);
     window.removeEventListener('resize', schedule);
-    focusTarget.removeEventListener('focusin', correctFocus);
+    if (placement === 'top') focusTarget.removeEventListener('focusin', correctFocus);
     resize?.disconnect();
   };
 }
@@ -146,15 +173,21 @@ function observe(parts: Readonly<Parts & { onMeasure: () => void, isAffixed: () 
  * above `offsetTop` from the top edge of the container, then pins there, keeping its position across and its width.
  * A placeholder holds its place, so the layout around it does not move. It is never pinned on the first render.
  *
- * A pinned element is below dialogs, menus and popovers. While it is pinned, `Affix` publishes how far it reaches
- * down as `--affix-inset-block-start` on the container, which `AppShell.Main` reads as scroll padding, and it scrolls
- * a control that keyboard focus reaches under it back into view.
+ * With `placement="center"` the element stays in the middle of the part of its parent that shows in the container, and
+ * never leaves the parent. The placeholder is a layer over the parent that takes no space and ignores the pointer, so
+ * the parent must be positioned. Where the visible part is too small for the element, it stays in the parent and the
+ * container clips it.
+ *
+ * A pinned `top` element is below dialogs, menus and popovers. While it is pinned, `Affix` publishes how far it
+ * reaches down as `--affix-inset-block-start` on the container, which `AppShell.Main` reads as scroll padding, and it
+ * scrolls a control that keyboard focus reaches under it back into view.
  *
  * `target` and `offsetTop` re-measure when they change, so memoize `target` to avoid re-attaching listeners on each
  * render.
  *
  * Known limits: inside a transformed ancestor such as a Drawer, a pinned element is placed relative to that ancestor
- * and is offset; and one pinned affix per container is supported, because a second one overwrites the variable above.
+ * and is offset; and one pinned `top` affix per container is supported, because a second one overwrites the variable
+ * above.
  */
 function Affix({
   placement = 'top',
@@ -168,41 +201,43 @@ function Affix({
 }: Affix.Props): React.JSX.Element {
   const rootRef = React.useRef<HTMLDivElement>(null);
   const contentRef = React.useRef<HTMLDivElement>(null);
-  const [isPinned, setIsPinned] = React.useState(false);
-  const affixedRef = React.useRef(false);
+  const [state, setState] = React.useState<AffixState>('default');
+  const stateRef = React.useRef<AffixState>('default');
   const onChangeRef = React.useRef(onChange);
   React.useEffect(() => {
     onChangeRef.current = onChange;
   });
 
   React.useEffect(() => {
-    const flip = (next: boolean): void => {
-      if (affixedRef.current === next) return;
-      affixedRef.current = next;
-      setIsPinned(next);
-      onChangeRef.current?.(next);
+    const flip = (next: AffixState): void => {
+      const before = stateRef.current;
+      if (before === next) return;
+      stateRef.current = next;
+      setState(next);
+      if ((before === 'fixed') !== (next === 'fixed')) onChangeRef.current?.(next === 'fixed');
     };
 
     const root = rootRef.current;
     const content = contentRef.current;
     if (disabled || !root || !content) {
-      flip(false);
+      flip('default');
       return undefined;
     }
 
     const container = target?.() ?? findScrollContainer(root);
     const parts = { root, content, container };
-    const update = (): void => flip(measure(parts, affixedRef.current));
-    const stop = observe({ ...parts, onMeasure: update, isAffixed: () => affixedRef.current });
+    const update = (): void => flip(measure(placement, parts, stateRef.current));
+    const stop = observe({ ...parts, placement, onMeasure: update, isAffixed: () => stateRef.current === 'fixed' });
     update();
 
     return () => {
       stop();
-      (container ?? document.documentElement).style.removeProperty(INSET_PROPERTY);
+      if (placement === 'top') (container ?? document.documentElement).style.removeProperty(INSET_PROPERTY);
     };
-  }, [disabled, target, offsetTop]);
+  }, [disabled, target, offsetTop, placement]);
 
-  const isAffixed = isPinned && !disabled;
+  const isAffixed = state === 'fixed' && !disabled;
+  const isLocal = state === 'local' && !disabled;
 
   // The locks go after the commit that returns the content to the flow, so the placeholder never collapses early.
   React.useEffect(() => {
@@ -227,6 +262,7 @@ function Affix({
       <div
         data-affix="content"
         data-affixed={isAffixed || undefined}
+        data-affix-local={isLocal || undefined}
         ref={contentRef}
         style={offsetStyle}
       >
@@ -239,9 +275,15 @@ function Affix({
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Affix.Props`
 namespace Affix {
   export type Props = Omit<Box.Props, 'ref' | 'onChange'> & {
-    /** Where the element is kept. `top` pins it to the top edge of the scroll container. Default `top`. */
+    /**
+     * Where the element is kept. `top` pins it to the top edge of the scroll container. `center` keeps it in the
+     * middle of the visible part of its parent. Default `top`.
+     */
     placement?: AffixPlacement
-    /** Distance from the container's top edge to the pinned element: a named distance or CSS length. Default `lg`. */
+    /**
+     * `top` only. Distance from the top edge of the container to the pinned element.
+     * A named distance or CSS length. Default `lg`.
+     */
     offsetTop?: AffixOffset
     /** Returns the scroll container that offsets are measured from. Default: the nearest scrolling ancestor. */
     target?: () => HTMLElement | null
