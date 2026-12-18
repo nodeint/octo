@@ -37,3 +37,8 @@ export function listInvoicesForOrg(orgId: string): readonly Invoice[] {
     .filter((invoice) => invoice.orgId === orgId)
     .sort((left, right) => Date.parse(right.issuedAt) - Date.parse(left.issuedAt));
 }
+
+/** The newest `limit` invoices, in the order of `queryInvoices`. Joins no names and reads without waiting. */
+export function listRecentInvoices(limit: number): readonly Invoice[] {
+  return queryInvoices(getStore().invoices, { status: null, page: 1, pageSize: limit }).rows;
+}

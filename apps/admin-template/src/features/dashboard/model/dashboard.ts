@@ -1,8 +1,12 @@
+import type { InvoiceRow } from '../../billing/model/invoice-query';
+import type { ActivityItem } from './activity';
+import type { Attention } from './attention';
 import type { Growth } from './growth';
 import type { KpiSet } from './kpi';
 import type { PlanMix } from './plan-mix';
 import type { DashboardRange } from './range';
 import type { SeriesRow } from './series';
+import type { TopOrganization } from './top-organizations';
 
 /** What one response of the dashboard loader carries. */
 export type DashboardData = Readonly<{
@@ -16,4 +20,9 @@ export type DashboardData = Readonly<{
   growth: Growth
   /** The plan mix right now; it ignores the range. */
   planMix: PlanMix
+  /** The blocks below show the state at `generatedAt` and ignore the range. */
+  attention: Attention
+  activity: readonly ActivityItem[]
+  topOrganizations: readonly TopOrganization[]
+  invoices: readonly InvoiceRow[]
 }>;

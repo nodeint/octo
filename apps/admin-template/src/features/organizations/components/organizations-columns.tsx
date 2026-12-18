@@ -8,7 +8,7 @@ import * as React from 'react';
 import { SubscriptionStatusBadge } from '../../billing/components/subscription-status-badge';
 import { formatDay } from '../../users/model/user-time';
 import { Highlighted } from '../../users/shared/user-identity';
-import type { Organization, OrganizationRow } from '../model/organization';
+import { type Organization, type OrganizationRow, toInitials } from '../model/organization';
 import { OrganizationActionsMenu } from './organization-actions-menu';
 import { OrganizationStatusBadge } from './organization-status-badge';
 
@@ -21,7 +21,6 @@ const BADGE_COLUMN_SIZE = 130;
 const MEMBERS_COLUMN_SIZE = 110;
 const DATE_COLUMN_SIZE = 148;
 const ACTIONS_COLUMN_SIZE = 56;
-const INITIALS_LENGTH = 2;
 
 type ColumnContext = Readonly<{
   search: string
@@ -29,10 +28,6 @@ type ColumnContext = Readonly<{
   onEdit: (organization: Organization) => void
   onSetSuspended: (organization: Organization, isSuspended: boolean) => void
 }>;
-
-function toInitials(name: string): string {
-  return name.split(/\s+/u).map((part) => part.charAt(0)).join('').slice(0, INITIALS_LENGTH).toUpperCase();
-}
 
 function nameColumn({ search }: ColumnContext) {
   return columnHelper.accessor('name', {

@@ -10,7 +10,7 @@ import { describeRange, formatUtcDay, formatUtcDayShort } from '../model/range-l
 import { ChartCardSkeleton } from './chart-card-skeleton';
 
 const TITLE = 'Subscription growth';
-const SPAN = 'full';
+const SPAN = { base: 1, lg: 2 } as const;
 const DESCRIPTION = 'New subscriptions include trials. The tooltip shows the net change.';
 const BAR_RADIUS = 4;
 const Y_AXIS_WIDTH = 32;

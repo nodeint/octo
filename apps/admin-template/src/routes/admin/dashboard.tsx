@@ -2,8 +2,8 @@ import { Stack } from '@workspace/ds/stack';
 import { type ShouldRevalidateFunctionArgs, useRevalidator } from 'react-router';
 
 import { isSettingsNavigation } from '../../features/account/model/settings-location';
-import { DashboardCharts } from '../../features/dashboard/components/dashboard-charts';
 import { LoadFailed } from '../../features/dashboard/components/dashboard-empty';
+import { DashboardGrid } from '../../features/dashboard/components/dashboard-grid';
 import { DashboardHeader } from '../../features/dashboard/components/dashboard-header';
 import { KpiCards } from '../../features/dashboard/components/kpi-cards';
 import { useDashboardData } from '../../features/dashboard/hooks/use-dashboard-data';
@@ -79,7 +79,7 @@ export default function DashboardPage({ loaderData }: Route.ComponentProps): Rea
           : (
               <>
                 <KpiCards data={result.data} />
-                <DashboardCharts data={result.data} />
+                <DashboardGrid data={result.data} />
               </>
             )}
       </Stack>

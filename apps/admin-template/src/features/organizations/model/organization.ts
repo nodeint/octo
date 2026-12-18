@@ -50,3 +50,10 @@ export type OrganizationRow = Organization & Readonly<{
   subscriptionStatus: SubscriptionStatus
   memberCount: number
 }>;
+
+const INITIALS_LENGTH = 2;
+
+/** The first letters of the first two words of a name, in capitals: "Acme Labs" gives "AL". */
+export function toInitials(name: string): string {
+  return name.split(/\s+/u).map((part) => part.charAt(0)).join('').slice(0, INITIALS_LENGTH).toUpperCase();
+}

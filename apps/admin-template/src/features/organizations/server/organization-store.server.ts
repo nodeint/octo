@@ -49,6 +49,11 @@ export function findOrganization(id: string): Organization | undefined {
   return getStore().organizations.find((organization) => organization.id === id);
 }
 
+/** Every organization. Reads without waiting, like `listAllPlans`. */
+export function listAllOrganizations(): readonly Organization[] {
+  return getStore().organizations;
+}
+
 /** Every organization's name by id: the lookup billing's queries take instead of reading organizations (D6). */
 export function listOrganizationNames(): ReadonlyMap<string, string> {
   return new Map(getStore().organizations.map((organization) => [organization.id, organization.name]));
