@@ -92,16 +92,18 @@ export default function PlansPage({ loaderData }: Route.ComponentProps): React.R
   return (
     <Stack gap="xl">
       <PlansHeader onAdd={() => startForm(null)} isBusy={isSubmitting} />
-      <PlansFilter value={query.filter} counts={result.data?.counts ?? null} onValueChange={setFilter} />
-      <PlansContent
-        result={result}
-        onRetry={() => void revalidate()}
-        onAdd={() => startForm(null)}
-        onShowAll={() => setFilter('all')}
-        onEdit={startForm}
-        onSetArchived={changeArchived}
-        isBusy={isSubmitting}
-      />
+      <Stack gap="md">
+        <PlansFilter value={query.filter} counts={result.data?.counts ?? null} onValueChange={setFilter} />
+        <PlansContent
+          result={result}
+          onRetry={() => void revalidate()}
+          onAdd={() => startForm(null)}
+          onShowAll={() => setFilter('all')}
+          onEdit={startForm}
+          onSetArchived={changeArchived}
+          isBusy={isSubmitting}
+        />
+      </Stack>
       <PlanFormDialog
         plan={form.target}
         isOpen={form.isOpen}

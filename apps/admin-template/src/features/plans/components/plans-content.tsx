@@ -1,5 +1,7 @@
+import { type ReactTable, useTable } from '@tanstack/react-table';
 import { Card } from '@workspace/ds/card';
-import { Grid } from '@workspace/ds/grid';
+import { DataGrid } from '@workspace/ds/data-grid';
+import { DataTable,type DataTableFeatures, dataTableFeatures } from '@workspace/ds/data-table';
 import { Skeleton } from '@workspace/ds/skeleton';
 import { Stack } from '@workspace/ds/stack';
 
@@ -10,6 +12,24 @@ import { LoadFailed, NoMatchingPlans, NoPlans } from './plans-empty';
 
 const SKELETON_COUNT = 3;
 const PLAN_COLUMNS = { base: 1, md: 2, lg: 3 } as const;
+const NO_COLUMNS: never[] = [];
+/** Every plan is on one page; the page size only sets how many placeholders show while loading. */
+const PAGINATION = { pageIndex: 0, pageSize: SKELETON_COUNT } as const;
+
+/** A table of the plans the grid reads its rows from. It does not page, sort or filter: the server does. */
+function usePlansTable(plans: readonly Plan[]): ReactTable<DataTableFeatures, Plan> {
+  return useTable({
+    features: dataTableFeatures,
+    columns: NO_COLUMNS,
+    data: [...plans],
+    getRowId: (plan) => plan.id,
+    manualPagination: true,
+    manualSorting: true,
+    manualFiltering: true,
+    rowCount: plans.length,
+    state: { pagination: PAGINATION },
+  });
+}
 
 /** Stands in for one `PlanCard` while the plans load. */
 function PlanCardSkeleton(): React.JSX.Element {
@@ -46,29 +66,30 @@ type PlansContentProps = Readonly<{
 /** The cards, a skeleton while the first load runs, and the empty and failed states. */
 export function PlansContent(props: PlansContentProps): React.JSX.Element {
   const { result, onRetry, onAdd, onShowAll, onEdit, onSetArchived, isBusy } = props;
+  const { data } = result;
+  const table = usePlansTable(data?.plans ?? []);
   if (result.status === 'failed') {
     return <LoadFailed onRetry={onRetry} />;
   }
-  if (result.data === null) {
-    return (
-      <Grid columns={PLAN_COLUMNS} gap="md" aria-busy>
-        {Array.from({ length: SKELETON_COUNT }, (_, index) => <PlanCardSkeleton key={index} />)}
-      </Grid>
-    );
-  }
-  const { plans, counts, subscriberCounts } = result.data;
-  if (plans.length === 0) {
-    return counts.all === 0 ? <NoPlans onAdd={onAdd} isBusy={isBusy} /> : <NoMatchingPlans onShowAll={onShowAll} />;
+  let empty: React.ReactNode = null;
+  if (data !== null) {
+    empty = data.counts.all === 0
+      ? <NoPlans onAdd={onAdd} isBusy={isBusy} />
+      : <NoMatchingPlans onShowAll={onShowAll} />;
   }
   return (
-    <Grid columns={PLAN_COLUMNS} gap="md" aria-busy={result.status === 'refreshing'}>
-      {plans.map((plan) => (
-        <PlanCard
-          key={plan.id}
-          plan={plan}
-          subscriberCount={subscriberCounts.get(plan.id) ?? 0}
-          isBusy={isBusy} onEdit={onEdit} onSetArchived={onSetArchived} />
-      ))}
-    </Grid>
+    <DataTable.Root table={table} loading={data === null || result.status === 'refreshing'}>
+      <DataGrid.Content<Plan> columns={PLAN_COLUMNS} gap="md" skeleton={<PlanCardSkeleton />} empty={empty}>
+        {(row) => (
+          <PlanCard
+            plan={row.original}
+            subscriberCount={data?.subscriberCounts.get(row.original.id) ?? 0}
+            isBusy={isBusy}
+            onEdit={onEdit}
+            onSetArchived={onSetArchived}
+          />
+        )}
+      </DataGrid.Content>
+    </DataTable.Root>
   );
 }
