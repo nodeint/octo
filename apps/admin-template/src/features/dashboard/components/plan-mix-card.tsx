@@ -1,11 +1,12 @@
 import { Card } from '@workspace/ds/card';
 import { Chart, type ChartConfig } from '@workspace/ds/chart';
+import { Dot } from '@workspace/ds/dot';
 import { Flex } from '@workspace/ds/flex';
 import { Grid } from '@workspace/ds/grid';
 import { Stack } from '@workspace/ds/stack';
 import { Text } from '@workspace/ds/text';
 import * as React from 'react';
-import { Legend, Pie, PieChart, Tooltip } from 'recharts';
+import { Pie, PieChart, Tooltip } from 'recharts';
 
 import { formatMoney } from '../../plans/model/plan-money';
 import type { DashboardData } from '../model/dashboard';
@@ -42,11 +43,10 @@ function PlanMixChart({ mix }: { mix: PlanMix }): React.JSX.Element {
   const config = React.useMemo(() => toConfig(mix), [mix]);
   const rows = React.useMemo(() => toRows(mix), [mix]);
   return (
-    <Chart.Root config={config} height="md" role="group" aria-label="Subscribers per plan">
+    <Chart.Root config={config} height="sm" role="group" aria-label="Subscribers per plan">
       <PieChart>
         <Tooltip isAnimationActive={false} content={<Chart.TooltipContent nameKey="key" hideLabel />} />
         <Pie data={[...rows]} dataKey="subscribers" nameKey="key" innerRadius={INNER_RADIUS} />
-        <Legend content={<Chart.LegendContent nameKey="key" />} />
       </PieChart>
     </Chart.Root>
   );
@@ -55,7 +55,7 @@ function PlanMixChart({ mix }: { mix: PlanMix }): React.JSX.Element {
 /** Subscribers per plan right now, and each plan's MRR. It ignores the range. */
 export function PlanMixCard({ data }: { data: DashboardData | null }): React.JSX.Element {
   if (data === null) {
-    return <ChartCardSkeleton title={TITLE} description={DESCRIPTION} height="md" span={SPAN} listRows={LIST_ROWS} />;
+    return <ChartCardSkeleton title={TITLE} description={DESCRIPTION} height="sm" span={SPAN} listRows={LIST_ROWS} />;
   }
   const { planMix } = data;
   return (
@@ -70,15 +70,18 @@ export function PlanMixCard({ data }: { data: DashboardData | null }): React.JSX
         <Stack gap="md">
           {planMix.slices.length === 0
             ? (
-                <Flex height="md" align="center" justify="center">
+                <Flex height="sm" align="center" justify="center">
                   <Text variant="body-sm" emphasis="muted">No subscribers yet.</Text>
                 </Flex>
               )
             : <PlanMixChart mix={planMix} />}
           <Stack gap="xs" render={<ul />}>
-            {planMix.slices.map((slice) => (
-              <Flex key={slice.key} justify="space-between" gap="sm" render={<li />}>
-                <Text variant="body-sm" overflow="truncate">{slice.name}</Text>
+            {planMix.slices.map((slice, index) => (
+              <Flex key={slice.key} justify="space-between" align="center" gap="sm" render={<li />}>
+                <Flex align="center" gap="xs">
+                  <Dot style={{ backgroundColor: `var(--chart-${index + 1})` }} />
+                  <Text variant="body-sm" overflow="truncate">{slice.name}</Text>
+                </Flex>
                 <Text variant="body-sm" emphasis="muted" numeric>
                   {integers.format(slice.subscribers)} · {formatMoney(slice.mrr)}/mo
                 </Text>

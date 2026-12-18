@@ -86,12 +86,14 @@ function RevenueChart({ data, metric }: RevenueChartProps): React.JSX.Element {
           tickLine={false}
           axisLine={false}
           minTickGap={24}
+          tickMargin={8}
           tickFormatter={(day: string) => formatUtcDayShort(day)}
         />
         <YAxis
           width={Y_AXIS_WIDTH}
           tickLine={false}
           axisLine={false}
+          tickMargin={8}
           domain={['auto', 'auto']}
           tickFormatter={(value: number) => formatValue(metric, value)}
         />
@@ -104,7 +106,7 @@ function RevenueChart({ data, metric }: RevenueChartProps): React.JSX.Element {
             name === 'previous' ? `${previousLabel}: ${formatUtcDay(readText(item.payload, 'previousDate'))}` : currentLabel,
           ]}
         />
-        <Legend content={<Chart.LegendContent />} />
+        <Legend content={<Chart.LegendContent />} wrapperStyle={{ paddingTop: 12 }} />
         <Area
           dataKey="current"
           name="current"
