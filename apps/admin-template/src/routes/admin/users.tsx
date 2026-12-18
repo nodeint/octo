@@ -18,6 +18,7 @@ import { type UsersData, useUsersData } from '../../features/users/hooks/use-use
 import { useUsersList } from '../../features/users/hooks/use-users-list';
 import type { UserActionResult } from '../../features/users/model/user-action';
 import { parseUserQuery, type UserPage } from '../../features/users/model/user-query';
+import { isViewNavigation } from '../../features/users/model/user-view';
 import { handleUserAction } from '../../features/users/server/user-action.server';
 import { listUsers } from '../../features/users/server/user-store.server';
 import type { Route } from './+types/users';
@@ -46,7 +47,8 @@ export function loader({ request }: Route.LoaderArgs): { users: Promise<UsersDat
 
 export function shouldRevalidate(args: ShouldRevalidateFunctionArgs): boolean {
   const { currentUrl, nextUrl, defaultShouldRevalidate } = args;
-  return !isSettingsNavigation(currentUrl, nextUrl) && defaultShouldRevalidate;
+  const isFree = isSettingsNavigation(currentUrl, nextUrl) || isViewNavigation(currentUrl, nextUrl);
+  return !isFree && defaultShouldRevalidate;
 }
 
 export async function action({ request }: Route.ActionArgs): Promise<UserActionResult> {
@@ -82,11 +84,12 @@ export default function UsersPage({ loaderData }: Route.ComponentProps): React.R
       <DataTable.Root
         table={table}
         loading={result.status === 'loading' || result.status === 'refreshing'}
-        view={list.view}
-        onViewChange={list.setView}
       >
         <UsersToolbar
           query={query}
+          view={list.view}
+          table={table}
+          onViewChange={list.setView}
           onSearchChange={(search) => updateQuery({ search })}
           onRoleChange={(role) => updateQuery({ role })}
           onStatusChange={(status) => updateQuery({ status })}

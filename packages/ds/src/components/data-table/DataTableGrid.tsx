@@ -3,7 +3,6 @@
 import type { Row, RowData } from '@tanstack/react-table';
 import * as React from 'react';
 
-import { getHiddenRanges } from '../../lib/responsive';
 import { Box } from '../box';
 import { Grid as GridBase } from '../grid';
 import { useDataTableContext } from './DataTableContext';
@@ -12,7 +11,7 @@ import { RowsFrame } from './RowsFrame';
 import { getPlaceholderCount, getRowsState } from './rowsState';
 
 /**
- * The rows of the current page as a grid of items, shown while the view of `Root` is `grid`. Name the row type of the
+ * The rows of the current page as a grid of items, in place of `Content`. Name the row type of the
  * `Root` table as the type argument, `<DataTable.Grid<User>>`: it is not checked against that table.
  */
 function Grid<TData extends RowData = RowData>({
@@ -20,22 +19,16 @@ function Grid<TData extends RowData = RowData>({
   skeleton,
   empty,
   ...props
-}: Grid.Props<TData>): React.JSX.Element | null {
-  const { table, loading, viewRuns } = useDataTableContext('DataTable.Grid');
-  if (!viewRuns.some((run) => run.value === 'grid')) return null;
-
-  const hiddenRanges = getHiddenRanges(viewRuns, (run) => run.value === 'grid');
-
+}: Grid.Props<TData>): React.JSX.Element {
+  const { table, loading } = useDataTableContext('DataTable.Grid');
   // eslint-disable-next-line @typescript-eslint/no-unsafe-type-assertion -- rows of the table given to `Root`
   const rows = table.getRowModel().rows as unknown as Row<DataTableFeatures, TData>[];
   const state = getRowsState(loading, rows.length);
   if (state === 'empty') {
-    const message = empty === undefined ? <Box textAlign="center" py="xl">No results.</Box> : empty;
-    // `empty` can be any node, so only a box around it can take the attribute.
-    return hiddenRanges === undefined ? <>{message}</> : <Box data-data-table-hide={hiddenRanges}>{message}</Box>;
+    return <>{empty === undefined ? <Box textAlign="center" py="xl">No results.</Box> : empty}</>;
   }
   return (
-    <RowsFrame data-data-table="grid-frame" data-data-table-hide={hiddenRanges} state={state}>
+    <RowsFrame data-data-table="grid-frame" state={state}>
       {state === 'placeholder'
         ? (
             // The two grids have their own keys, so no item inherits a placeholder whose index equals its row id.

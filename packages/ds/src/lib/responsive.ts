@@ -51,45 +51,6 @@ function widerBreakpoint(first: Breakpoint, second: Breakpoint | undefined): Bre
   return order.indexOf(second) > order.indexOf(first) ? second : first;
 }
 
-/** The viewports from one breakpoint up to the next; `base` is below `sm`. */
-type BreakpointRange = 'base' | Breakpoint;
-
-/** Adjacent ranges that share one value. */
-type ResponsiveRun<T extends ResponsiveValue> = {
-  readonly value: T;
-  readonly ranges: readonly BreakpointRange[];
-};
-
-/** A value as the runs of ranges it holds over, narrowest first. A plain value is one run over every range. */
-function splitResponsive<T extends ResponsiveValue>(value: Responsive<T>): readonly ResponsiveRun<T>[] {
-  let current = typeof value === 'object' ? value.base : value;
-  let ranges: BreakpointRange[] = ['base'];
-  const runs = [{ value: current, ranges }];
-  for (const [breakpoint] of BREAKPOINT_QUERIES) {
-    const next = typeof value === 'object' ? value[breakpoint] ?? current : current;
-    if (next === current) {
-      ranges.push(breakpoint);
-    } else {
-      current = next;
-      ranges = [breakpoint];
-      runs.push({ value: current, ranges });
-    }
-  }
-  return runs;
-}
-
-/**
- * The ranges of the runs that are not shown, as the value of an attribute that a stylesheet hides by (`~=`), or
- * `undefined` when every run is shown.
- */
-function getHiddenRanges<T extends ResponsiveValue>(
-  runs: readonly ResponsiveRun<T>[],
-  isShown: (run: ResponsiveRun<T>) => boolean
-): string | undefined {
-  const hidden = runs.filter((run) => !isShown(run)).flatMap((run) => run.ranges);
-  return hidden.length > 0 ? hidden.join(' ') : undefined;
-}
-
 function matchesQuery(query: string): boolean {
   return window.matchMedia(query).matches;
 }
@@ -115,5 +76,5 @@ function useResponsive<T extends ResponsiveValue>(value: Responsive<T>): T | und
   );
 }
 
-export { getHiddenRanges, resolveResponsive, resolveWithoutViewport, splitResponsive, useResponsive, widerBreakpoint };
-export type { Breakpoint, Responsive, ResponsiveRun };
+export { resolveResponsive, resolveWithoutViewport, useResponsive, widerBreakpoint };
+export type { Breakpoint };

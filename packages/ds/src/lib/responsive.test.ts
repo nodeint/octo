@@ -1,10 +1,8 @@
 import { describe, expect, test } from 'vitest';
 
 import {
-  getHiddenRanges,
   resolveResponsive,
   resolveWithoutViewport,
-  splitResponsive,
   widerBreakpoint,
 } from './responsive';
 
@@ -53,34 +51,5 @@ describe('widerBreakpoint', () => {
     { first: 'md', second: 'md', expected: 'md' },
   ] as const)('of $first and $second is $expected', ({ first, second, expected }) => {
     expect(widerBreakpoint(first, second)).toBe(expected);
-  });
-});
-
-describe('splitResponsive', () => {
-  test('adjacent breakpoints with the same value share a range', () => {
-    expect(splitResponsive({ base: 'grid', sm: 'table', md: 'table' })).toEqual([
-      { value: 'grid', ranges: ['base'] },
-      { value: 'table', ranges: ['sm', 'md', 'lg'] },
-    ]);
-  });
-
-  test('a value that returns after another one gets a range of its own', () => {
-    expect(splitResponsive({ base: 'grid', sm: 'table', lg: 'grid' })).toEqual([
-      { value: 'grid', ranges: ['base'] },
-      { value: 'table', ranges: ['sm', 'md'] },
-      { value: 'grid', ranges: ['lg'] },
-    ]);
-  });
-});
-
-describe('getHiddenRanges', () => {
-  const runs = splitResponsive({ base: 'grid', sm: 'table', lg: 'grid' });
-
-  test('lists the ranges of the runs that are not shown', () => {
-    expect(getHiddenRanges(runs, (run) => run.value === 'grid')).toBe('sm md');
-  });
-
-  test('is undefined when every run is shown', () => {
-    expect(getHiddenRanges(runs, () => true)).toBeUndefined();
   });
 });

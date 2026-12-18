@@ -7,14 +7,14 @@ import { DropdownMenu } from '@workspace/ds/dropdown-menu';
 import { Empty as EmptyState } from '@workspace/ds/empty';
 import { Flex } from '@workspace/ds/flex';
 import { Icon } from '@workspace/ds/icon';
-import { lucideIconPack } from '@workspace/ds/icons/lucide';
 import { List } from '@workspace/ds/list';
 import { Skeleton } from '@workspace/ds/skeleton';
 import { Stack } from '@workspace/ds/stack';
 import { Text } from '@workspace/ds/text';
+import { Toggle } from '@workspace/ds/toggle';
+import { ToggleGroup } from '@workspace/ds/toggle-group';
 import * as React from 'react';
-import { renderToString } from 'react-dom/server';
-import { expect, fireEvent, fn, screen, userEvent, waitFor } from 'storybook/test';
+import { expect, fireEvent, screen, userEvent, waitFor } from 'storybook/test';
 
 /* eslint-disable no-magic-numbers -- story data: amounts and counts are the content */
 type Payment = {
@@ -109,7 +109,41 @@ const COLUMNS_WITH_TOTAL = createColumns(() => {
   return <Text align="end" numeric render={<div />}>{`$${total.toFixed(2)}`}</Text>;
 });
 
-const COLUMN_LABELS = { status: 'Status', email: 'Email', amount: 'Amount' };
+const COLUMN_LABELS: Readonly<Record<string, string>> = { status: 'Status', email: 'Email', amount: 'Amount' };
+
+type PaymentsTable = ReturnType<typeof useTable<DataTableFeatures, Payment>>;
+
+/** The menu that shows and hides the columns that can be hidden: the table does not bring one. */
+function ColumnMenu({ table }: { table: PaymentsTable }): React.JSX.Element {
+  return (
+    <DropdownMenu.Root>
+      <DropdownMenu.Trigger>
+        <Icon name="settings2" />
+        View
+      </DropdownMenu.Trigger>
+      <DropdownMenu.Portal>
+        <DropdownMenu.Positioner align="end">
+          <DropdownMenu.Popup>
+            <DropdownMenu.Content>
+              {table.getAllLeafColumns().filter((column) => column.getCanHide()).map((column) => (
+                <DropdownMenu.CheckboxItem
+                  key={column.id}
+                  checked={column.getIsVisible()}
+                  onCheckedChange={(checked) => column.toggleVisibility(checked)}
+                >
+                  <List.ItemTitle>{COLUMN_LABELS[column.id] ?? column.id}</List.ItemTitle>
+                  <DropdownMenu.CheckboxItemIndicator render={<List.ItemAddon align="end" />}>
+                    <Icon name="check" />
+                  </DropdownMenu.CheckboxItemIndicator>
+                </DropdownMenu.CheckboxItem>
+              ))}
+            </DropdownMenu.Content>
+          </DropdownMenu.Popup>
+        </DropdownMenu.Positioner>
+      </DropdownMenu.Portal>
+    </DropdownMenu.Root>
+  );
+}
 
 type PaymentsProps = {
   data?: Payment[]
@@ -133,7 +167,7 @@ function Payments(props: PaymentsProps): React.JSX.Element {
     <DataTable.Root table={table} loading={loading} gap={gap}>
       <Flex gap="sm" justify="space-between">
         <DataTable.Filter columnId="email" aria-label="Filter emails" placeholder="Filter emails..." width="md" />
-        <DataTable.ViewOptions labels={COLUMN_LABELS} />
+        <ColumnMenu table={table} />
       </Flex>
       <DataTable.Content {...content} />
       <Text emphasis="subtle">
@@ -154,14 +188,16 @@ function PaymentSkeleton(): React.JSX.Element {
   );
 }
 
-type PaymentViewsProps = Pick<DataTable.Root.Props<Payment>, 'loading' | 'view' | 'defaultView' | 'onViewChange'> & {
+type PaymentViewsProps = {
   data?: Payment[]
   empty?: React.ReactNode
-  switchProps?: DataTable.ViewSwitch.Props
+  loading?: boolean
+  defaultView?: 'table' | 'grid'
 };
 
-/** The payments as a table or a grid, with the switch between the two. */
-function PaymentViews({ data = PAYMENTS, empty, switchProps, ...props }: PaymentViewsProps): React.JSX.Element {
+/** The payments as a table or a grid, with the switch between the two. The story owns the view, not the table. */
+function PaymentViews({ data = PAYMENTS, empty, loading, defaultView = 'table' }: PaymentViewsProps): React.JSX.Element {
+  const [view, setView] = React.useState(defaultView);
   const table = useTable({
     features: dataTableFeatures,
     columns: COLUMNS,
@@ -170,22 +206,34 @@ function PaymentViews({ data = PAYMENTS, empty, switchProps, ...props }: Payment
     initialState: { pagination: { pageIndex: 0, pageSize: 10 } },
   });
   return (
-    <DataTable.Root table={table} {...props}>
+    <DataTable.Root table={table} loading={loading}>
       <Flex gap="sm" justify="flex-end">
-        <DataTable.ViewOptions labels={COLUMN_LABELS} />
-        <DataTable.ViewSwitch {...switchProps} />
+        {view === 'table' ? <ColumnMenu table={table} /> : null}
+        <ToggleGroup
+          aria-label="View"
+          value={[view]}
+          onValueChange={([next]: readonly unknown[]) => {
+            if (next === 'table' || next === 'grid') setView(next);
+          }}
+        >
+          <Toggle value="table" shape="icon" aria-label="Table view"><Icon name="list" /></Toggle>
+          <Toggle value="grid" shape="icon" aria-label="Grid view"><Icon name="grid" /></Toggle>
+        </ToggleGroup>
       </Flex>
-      <DataTable.Content />
-      <DataTable.Grid<Payment> columns={GRID_COLUMNS} gap="sm" skeleton={<PaymentSkeleton />} empty={empty}>
-        {(row) => (
-          <Box bordered radius="md" p="md" data-testid="payment-card">
-            <Flex gap="sm" align="center">
-              <DataTable.SelectRow row={row} />
-              <Text>{row.original.email}</Text>
-            </Flex>
-          </Box>
-        )}
-      </DataTable.Grid>
+      {view === 'table'
+        ? <DataTable.Content />
+        : (
+            <DataTable.Grid<Payment> columns={GRID_COLUMNS} gap="sm" skeleton={<PaymentSkeleton />} empty={empty}>
+              {(row) => (
+                <Box bordered radius="md" p="md" data-testid="payment-card">
+                  <Flex gap="sm" align="center">
+                    <DataTable.SelectRow row={row} />
+                    <Text>{row.original.email}</Text>
+                  </Flex>
+                </Box>
+              )}
+            </DataTable.Grid>
+          )}
       <DataTable.Pagination />
     </DataTable.Root>
   );
@@ -198,9 +246,6 @@ const meta = {
   argTypes: {
     table: { table: { disable: true } },
     loading: { control: 'boolean', description: 'Placeholder rows, or the last rows dimmed under a spinner.' },
-    view: { control: false, description: 'The view, when the parent controls it: `table` or `grid`, for every viewport or per breakpoint.' },
-    defaultView: { control: false, description: 'The view to start in when the parent does not control it.' },
-    onViewChange: { control: false, description: 'Called with the view that `DataTable.ViewSwitch` asks for.' },
     gap: { control: 'inline-radio', options: ['sm', 'md', 'lg'], description: 'The space between the parts.' },
   },
   parameters: {
@@ -210,8 +255,9 @@ const meta = {
         component:
           'A `Table` driven by a TanStack Table instance, with sorting, row selection, filtering, column visibility, '
           + 'pagination, a sticky header and footer, pinned columns and column resizing. Call `useTable` with `dataTableFeatures`, then compose `DataTable.Filter`, '
-          + '`DataTable.ViewOptions`, `DataTable.Content` and `DataTable.Pagination` inside `DataTable.Root`. '
-          + 'Add `DataTable.Grid` and `DataTable.ViewSwitch` to show the same rows as a grid of items. '
+          + '`DataTable.Content` and `DataTable.Pagination` inside `DataTable.Root`. '
+          + 'Render `DataTable.Grid` in place of `DataTable.Content` to show the same rows as a grid of items; the page '
+          + 'owns which of the two, and the switch between them. '
           + 'Use `Table` for rows that need none of this.',
       },
     },
@@ -412,7 +458,7 @@ export const GridCustomEmpty: Story = {
 };
 
 export const GridView: Story = {
-  parameters: { docs: { description: { story: '`DataTable.Grid` renders one item per row of the page, and `DataTable.ViewSwitch` changes between it and the table.' } } },
+  parameters: { docs: { description: { story: '`DataTable.Grid` renders one item per row of the page, in place of the table.' } } },
   render: () => <PaymentViews defaultView="grid" />,
   play: async ({ canvas }) => {
     const items = canvas.getAllByTestId('payment-card');
@@ -420,53 +466,6 @@ export const GridView: Story = {
     await expect(items[0]).toHaveTextContent('ken99@example.com');
     await expect(items[9]).toHaveTextContent('ivan@example.com');
     await expect(canvas.queryByRole('table')).toBeNull();
-  },
-};
-
-function ResponsivePaymentViews(): React.JSX.Element {
-  const [view, setView] = React.useState<DataTable.View>('table');
-  return <PaymentViews view={{ base: 'grid', sm: view }} onViewChange={setView} />;
-}
-
-/** The view and the number of switches a client render shows. */
-function getRenderedViews(root: Element) {
-  return {
-    table: root.querySelector('[data-data-table="content"]') !== null,
-    grid: root.querySelector('[data-data-table="grid"]') !== null,
-    switches: root.querySelectorAll('[data-data-table="view-switch"]').length,
-  };
-}
-
-export const ResponsiveView: Story = {
-  parameters: { docs: { description: { story: 'A `view` per breakpoint, here the grid below 40rem and the chosen view from there up, with a viewport-resizing check that runs only under Vitest.' } } },
-  render: () => <ResponsivePaymentViews />,
-  play: async ({ canvas, canvasElement }) => {
-    // `vitest/browser` throws outside Vitest.
-    if (import.meta.env.MODE !== 'test') return;
-    const { page } = await import('vitest/browser');
-    const { innerWidth, innerHeight } = window;
-    try {
-      for (const { width: viewportWidth, view } of [
-        { width: 390, view: 'grid' },
-        { width: 800, view: 'table' },
-        { width: 1280, view: 'table' },
-        { width: 390, view: 'grid' },
-        // Ends wide: the presses below wait for the table, or they would land on the pressed grid toggle.
-        { width: 1280, view: 'table' },
-      ]) {
-        await page.viewport(viewportWidth, innerHeight);
-        await waitFor(() => expect(getRenderedViews(canvasElement))
-          .toEqual({ table: view === 'table', grid: view === 'grid', switches: 1 }));
-      }
-      // The switch reports a plain view, which the parent puts back under `sm`.
-      await userEvent.click(await canvas.findByRole('button', { name: 'Grid view' }));
-      await waitFor(() => expect(getRenderedViews(canvasElement)).toEqual({ table: false, grid: true, switches: 1 }));
-      await expect(canvas.getByRole('button', { name: 'Grid view' })).toHaveFocus();
-      await userEvent.click(canvas.getByRole('button', { name: 'Table view' }));
-      await waitFor(() => expect(getRenderedViews(canvasElement)).toEqual({ table: true, grid: false, switches: 1 }));
-    } finally {
-      await page.viewport(innerWidth, innerHeight);
-    }
   },
 };
 
@@ -631,9 +630,9 @@ export const PagesAndColumns: Story = {
   },
 };
 
-export const UncontrolledView: Story = {
+export const SwitchingViews: Story = {
   tags: ['!autodocs'],
-  parameters: { docs: { description: { story: 'Without a `view` prop, the root starts in `defaultView` and the switch moves it to the other view and back.' } } },
+  parameters: { docs: { description: { story: 'The page, here the story, switches between `DataTable.Content` and `DataTable.Grid` over one table.' } } },
   render: () => <PaymentViews defaultView="grid" />,
   play: async ({ canvas }) => {
     await expect(canvas.getAllByTestId('payment-card')).toHaveLength(10);
@@ -647,41 +646,9 @@ export const UncontrolledView: Story = {
   },
 };
 
-type ViewChangeArgs = {
-  onViewChange: (view: DataTable.View) => void
-};
-
-function ControlledPaymentViews({ onViewChange }: ViewChangeArgs): React.JSX.Element {
-  const [view, setView] = React.useState<DataTable.View>('table');
-  return (
-    <Stack gap="md">
-      <PaymentViews view={view} onViewChange={onViewChange} />
-      <Box>
-        <Button size="sm" variant="outline" onClick={() => setView('grid')}>Set the view prop to grid</Button>
-      </Box>
-    </Stack>
-  );
-}
-
-export const ControlledView: StoryObj<ViewChangeArgs> = {
-  tags: ['!autodocs'],
-  parameters: { docs: { description: { story: 'With a `view` prop, the switch only calls `onViewChange`, and the view changes when the parent changes the prop.' } } },
-  args: { onViewChange: fn() },
-  render: (args) => <ControlledPaymentViews {...args} />,
-  play: async ({ canvas, args }) => {
-    await userEvent.click(canvas.getByRole('button', { name: 'Grid view' }));
-    await expect(args.onViewChange).toHaveBeenCalledWith('grid');
-    await expect(canvas.getByRole('table')).toBeVisible();
-    await expect(canvas.queryByTestId('payment-card')).toBeNull();
-    await userEvent.click(canvas.getByRole('button', { name: 'Set the view prop to grid' }));
-    await expect(canvas.getAllByTestId('payment-card')).toHaveLength(10);
-    await expect(canvas.queryByRole('table')).toBeNull();
-  },
-};
-
 export const ViewsShareState: Story = {
   tags: ['!autodocs'],
-  parameters: { docs: { description: { story: 'Both views read one table: a selection made in one shows in the other, both page, and the column menu shows only with the table.' } } },
+  parameters: { docs: { description: { story: 'Both views read one table: a selection made in one shows in the other, both page.' } } },
   render: () => <PaymentViews />,
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: 'View' })).toBeVisible();
@@ -702,34 +669,6 @@ export const ViewsShareState: Story = {
     await expect(canvas.getByText('julia@example.com')).toBeVisible();
     await userEvent.click(canvas.getByRole('button', { name: 'Previous page' }));
     await expect(canvas.getAllByRole('checkbox', { name: 'Select row' })[1]).toBeChecked();
-  },
-};
-
-export const ActiveToggleControlled: StoryObj<ViewChangeArgs> = {
-  tags: ['!autodocs'],
-  parameters: { docs: { description: { story: 'Pressing the toggle of the controlled view keeps the view and calls no `onViewChange`.' } } },
-  args: { onViewChange: fn() },
-  render: (args) => <PaymentViews view="grid" onViewChange={args.onViewChange} />,
-  play: async ({ canvas, args }) => {
-    const toggle = canvas.getByRole('button', { name: 'Grid view' });
-    await userEvent.click(toggle);
-    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
-    await expect(canvas.getAllByTestId('payment-card')).toHaveLength(10);
-    await expect(args.onViewChange).toHaveBeenCalledTimes(0);
-  },
-};
-
-export const ActiveToggleUncontrolled: StoryObj<ViewChangeArgs> = {
-  tags: ['!autodocs'],
-  parameters: { docs: { description: { story: 'Pressing the toggle of the uncontrolled view keeps the view and calls no `onViewChange`.' } } },
-  args: { onViewChange: fn() },
-  render: (args) => <PaymentViews defaultView="grid" onViewChange={args.onViewChange} />,
-  play: async ({ canvas, args }) => {
-    const toggle = canvas.getByRole('button', { name: 'Grid view' });
-    await userEvent.click(toggle);
-    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
-    await expect(canvas.getAllByTestId('payment-card')).toHaveLength(10);
-    await expect(args.onViewChange).toHaveBeenCalledTimes(0);
   },
 };
 
@@ -789,7 +728,7 @@ function ReloadingPaymentGrid(): React.JSX.Element {
     setLoading(false);
   };
   return (
-    <DataTable.Root table={table} loading={isLoading} defaultView="grid">
+    <DataTable.Root table={table} loading={isLoading}>
       <Flex gap="sm">
         <Button size="sm" variant="outline" onClick={loadRows}>Load the rows</Button>
         <Button size="sm" variant="outline" onClick={() => setLoading(!isLoading)}>Toggle loading</Button>
@@ -828,101 +767,6 @@ export const GridRowsReplacePlaceholders: Story = {
     await userEvent.click(toggle);
     await expect(canvas.queryByRole('status', { name: 'Loading' })).toBeNull();
     await expect(items.map((item) => item.isConnected)).toEqual([true, true]);
-  },
-};
-
-const ALTERNATING_VIEW = { base: 'grid', sm: 'table', lg: 'grid' } as const;
-
-/** The markup a server sends for the element. It renders outside the story, so it brings its own icon pack. */
-function renderServerMarkup(element: React.ReactElement): string {
-  return renderToString(<Icon.Provider pack={lucideIconPack}>{element}</Icon.Provider>);
-}
-
-/** Switches whose caller sets an inline `display` and puts an `id` on the element, in each form of `render`. */
-const CUSTOM_SWITCHES: readonly DataTable.ViewSwitch.Props[] = [
-  { style: { display: 'grid' }, render: <Stack id="payment-view" orientation="horizontal" /> },
-  { style: { display: 'grid' }, render: (props) => <div {...props} id="payment-view" /> },
-];
-
-/** The ids and the computed `display` of the visible switches of server-rendered views. */
-function getPaintedSwitches(root: Element) {
-  return {
-    ids: Array.from(root.querySelectorAll('[id="payment-view"]')).length,
-    displays: Array.from(root.querySelectorAll('[data-data-table="view-switch"]'))
-      .filter((element) => element.checkVisibility())
-      .map((element) => getComputedStyle(element).display),
-  };
-}
-
-function renderViewsWithSwitch(switchProps: DataTable.ViewSwitch.Props = {}): HTMLElement {
-  const root = document.createElement('div');
-  root.innerHTML = renderServerMarkup(<PaymentViews view={ALTERNATING_VIEW} switchProps={switchProps} />);
-  return root;
-}
-
-/** What CSS leaves visible of server-rendered views, and what the visible switches report as pressed. */
-function getPaintedViews(root: Element) {
-  const isShown = (selector: string) =>
-    Array.from(root.querySelectorAll(selector)).some((element) => element.checkVisibility());
-  const switches = Array.from(root.querySelectorAll('[data-data-table="view-switch"]'))
-    .filter((element) => element.checkVisibility());
-  return {
-    table: isShown('[data-data-table="content"]'),
-    grid: isShown('[data-data-table="grid"]'),
-    empty: isShown('[data-testid="server-empty"]'),
-    columnMenu: isShown('[data-data-table="view-options"]'),
-    pressed: switches.map((element) => Array.from(
-      element.querySelectorAll('button[aria-pressed="true"][data-pressed]'),
-      (toggle) => toggle.getAttribute('aria-label')
-    )),
-  };
-}
-
-export const ResponsiveViewBeforeHydration: Story = {
-  tags: ['!autodocs'],
-  parameters: { docs: { description: { story: 'Unhydrated server markup shows the view of the viewport and one switch pressing it, with or without rows and with a caller-styled switch or custom `render`, in a viewport-resizing check that runs only under Vitest.' } } },
-  render: () => <PaymentViews view={ALTERNATING_VIEW} />,
-  play: async ({ canvasElement }) => {
-    // `vitest/browser` throws outside Vitest.
-    if (import.meta.env.MODE !== 'test') return;
-    const { page } = await import('vitest/browser');
-    const document = canvasElement.ownerDocument;
-    const withRows = renderViewsWithSwitch();
-    const withoutRows = document.createElement('div');
-    withoutRows.innerHTML = renderServerMarkup(
-      <PaymentViews view={ALTERNATING_VIEW} data={NO_PAYMENTS} empty={<Text data-testid="server-empty">No payments</Text>} />
-    );
-
-    const customized = CUSTOM_SWITCHES.map((switchProps) => renderViewsWithSwitch(switchProps));
-
-    const ids = Array.from(withRows.querySelectorAll('[id]'), (element) => element.id);
-    await expect(ids.filter((id, index) => ids.indexOf(id) !== index)).toEqual([]);
-
-    const { innerWidth, innerHeight } = window;
-    canvasElement.append(withRows, withoutRows, ...customized);
-    try {
-      for (const { width: viewportWidth, view, label } of [
-        { width: 390, view: 'grid', label: 'Grid view' },
-        { width: 800, view: 'table', label: 'Table view' },
-        { width: 1280, view: 'grid', label: 'Grid view' },
-      ]) {
-        const isTable = view === 'table';
-        await page.viewport(viewportWidth, innerHeight);
-        await waitFor(() => expect(getPaintedViews(withRows)).toEqual({
-          table: isTable, grid: !isTable, empty: false, columnMenu: isTable, pressed: [[label]],
-        }));
-        await expect(getPaintedViews(withoutRows)).toEqual({
-          table: isTable, grid: false, empty: !isTable, columnMenu: isTable, pressed: [[label]],
-        });
-        await expect(customized.map(getPaintedSwitches)).toEqual([
-          { ids: 1, displays: ['grid'] },
-          { ids: 1, displays: ['grid'] },
-        ]);
-      }
-    } finally {
-      for (const root of [withRows, withoutRows, ...customized]) root.remove();
-      await page.viewport(innerWidth, innerHeight);
-    }
   },
 };
 

@@ -1,10 +1,9 @@
 import type { RowSelectionState } from '@tanstack/react-table';
-import type { DataTable } from '@workspace/ds/data-table';
 import * as React from 'react';
 import { useSearchParams } from 'react-router';
 
-import type { User } from '../model/user';
 import { parseUserQuery, serializeUserQuery, type UserQuery } from '../model/user-query';
+import { parseUsersView, type UsersView, withUsersView } from '../model/user-view';
 
 function isPageOnlyChange(patch: Partial<UserQuery>): boolean {
   return Object.keys(patch).every((key) => key === 'page' || key === 'pageSize');
@@ -12,9 +11,9 @@ function isPageOnlyChange(patch: Partial<UserQuery>): boolean {
 
 export type UsersList = Readonly<{
   query: UserQuery
-  /** The view per viewport: below `sm` the table has no room for its columns, so it is `grid` whatever was chosen. */
-  view: DataTable.Root.Props<User>['view']
-  setView: (view: DataTable.View) => void
+  /** The view kept in the URL, so the server renders it and a link keeps it. */
+  view: UsersView
+  setView: (view: UsersView) => void
   selection: RowSelectionState
   setSelection: (selection: RowSelectionState) => void
   clearSelection: () => void
@@ -22,12 +21,11 @@ export type UsersList = Readonly<{
   clearFilters: () => void
 }>;
 
-/** The query kept in the URL, plus what is only on screen: the view and the selected rows. */
+/** The query and the view kept in the URL, plus what is only on screen: the selected rows. */
 export function useUsersList(): UsersList {
   const [searchParams, setSearchParams] = useSearchParams();
   const query = React.useMemo(() => parseUserQuery(searchParams), [searchParams]);
-  const [chosenView, setView] = React.useState<DataTable.View>('table');
-  const view = React.useMemo(() => ({ base: 'grid', sm: chosenView } as const), [chosenView]);
+  const view = React.useMemo(() => parseUsersView(searchParams), [searchParams]);
   const [selection, setSelection] = React.useState<RowSelectionState>({});
 
   const updateQuery = React.useCallback((patch: Partial<UserQuery>) => {
@@ -35,9 +33,13 @@ export function useUsersList(): UsersList {
       setSelection({});
     }
     setSearchParams(
-      serializeUserQuery({ ...query, page: 1, ...patch }),
+      withUsersView(serializeUserQuery({ ...query, page: 1, ...patch }), view),
       { preventScrollReset: true, replace: patch.search !== undefined },
     );
+  }, [query, view, setSearchParams]);
+
+  const setView = React.useCallback((next: UsersView) => {
+    setSearchParams(withUsersView(serializeUserQuery(query), next), { preventScrollReset: true, replace: true });
   }, [query, setSearchParams]);
 
   const clearFilters = React.useCallback(() => {

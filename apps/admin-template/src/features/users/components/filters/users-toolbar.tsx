@@ -1,17 +1,21 @@
+import type { ReactTable } from '@tanstack/react-table';
 import { Box } from '@workspace/ds/box';
 import { Button } from '@workspace/ds/button';
-import { DataTable } from '@workspace/ds/data-table';
+import type { DataTableFeatures } from '@workspace/ds/data-table';
 import { DropdownMenu } from '@workspace/ds/dropdown-menu';
 import { Flex } from '@workspace/ds/flex';
 import { Icon } from '@workspace/ds/icon';
 import { Overflow } from '@workspace/ds/overflow';
 
 import { SearchBox } from '../../../../components/search-box';
+import type { User } from '../../model/user';
 import { ROLE_LABELS, STATUS_LABELS, USER_ROLES, USER_STATUSES, type UserRole, type UserStatus } from '../../model/user';
 import { hasActiveFilters, type UserQuery } from '../../model/user-query';
+import type { UsersView } from '../../model/user-view';
 import { OptionSelect, type SelectOption } from '../../shared/option-select';
-import { COLUMN_LABELS } from '../list/users-columns';
+import { UsersColumnOptions } from './users-column-options';
 import { UsersFilterSubmenu } from './users-filter-submenu';
+import { UsersViewSwitch } from './users-view-switch';
 
 type RoleFilter = UserRole | 'all';
 type StatusFilter = UserStatus | 'all';
@@ -28,6 +32,9 @@ const ROLE_FILTER_OPTIONS: readonly SelectOption<RoleFilter>[] = [
 
 type UsersToolbarProps = {
   query: UserQuery
+  view: UsersView
+  table: ReactTable<DataTableFeatures, User>
+  onViewChange: (view: UsersView) => void
   onSearchChange: (search: string) => void
   onRoleChange: (role: UserRole | null) => void
   onStatusChange: (status: UserStatus | null) => void
@@ -79,11 +86,10 @@ function UsersFilters({ query, onRoleChange, onStatusChange, onClear }: UsersFil
 }
 
 /**
- * The search box, role and status filters, clear button, view switch and column options.
- * Needs a surrounding `DataTable.Root`.
+ * The search box, role and status filters, clear button, view switch and, in the table view, column options.
  */
 export function UsersToolbar(props: UsersToolbarProps): React.JSX.Element {
-  const { query, onSearchChange, onRoleChange, onStatusChange, onClear } = props;
+  const { query, view, table, onViewChange, onSearchChange, onRoleChange, onStatusChange, onClear } = props;
   return (
     <Flex direction="column">
       <Flex gap="sm" align="center" justify="space-between" wrap="wrap">
@@ -100,9 +106,8 @@ export function UsersToolbar(props: UsersToolbarProps): React.JSX.Element {
           <UsersFilters query={query} onRoleChange={onRoleChange} onStatusChange={onStatusChange} onClear={onClear} />
         </Flex>
         <Flex gap="sm" align="center">
-          <DataTable.ViewOptions labels={COLUMN_LABELS} />
-          {/* Below `sm` the view is always the grid. */}
-          <Box hideBelow="sm"><DataTable.ViewSwitch /></Box>
+          {view === 'table' ? <UsersColumnOptions table={table} /> : null}
+          <UsersViewSwitch view={view} onViewChange={onViewChange} />
         </Flex>
       </Flex>
     </Flex>

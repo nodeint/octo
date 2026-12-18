@@ -3,20 +3,13 @@
 import type { Column, ReactTable, RowData } from '@tanstack/react-table';
 import * as React from 'react';
 
-import type { ResponsiveRun } from '../../lib/responsive';
 import type { DataTableFeatures } from './features';
 
 type DataTableInstance<TData extends RowData> = ReactTable<DataTableFeatures, TData>;
 
-/** How `Root` shows the rows: as `Content` or as `Grid`. */
-type View = 'table' | 'grid';
-
 type ContextValue = {
   table: DataTableInstance<RowData>
   loading: boolean
-  /** The view per range of viewports: one run once the viewport is known, and one per change of view before. */
-  viewRuns: readonly ResponsiveRun<View>[]
-  setView: (view: View) => void
   /** Scrolls back to the start of `Root` when it is above the viewport. */
   revealStart: () => void
 };
@@ -43,4 +36,4 @@ function getColumnOrThrow(table: DataTableInstance<RowData>, columnId: string): 
   return column;
 }
 
-export { DataTableContext, type DataTableInstance, getColumnOrThrow, useDataTable, useDataTableContext, type View };
+export { DataTableContext, type DataTableInstance, getColumnOrThrow, useDataTable, useDataTableContext };

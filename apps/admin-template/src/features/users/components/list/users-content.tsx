@@ -51,8 +51,8 @@ function UsersEmpty({ data, framed, ...props }: LoadedProps & { framed: boolean 
 }
 
 /**
- * The list as a table or as cards, whichever the view of the surrounding `DataTable.Root` is, or the error if the first
- * load failed. `Content` and `Grid` pick between placeholders, `empty` and the rows themselves.
+ * The list as a table or as cards, whichever `list.view` is, or the error if the first load failed. `Content` and
+ * `Grid` pick between placeholders, `empty` and the rows themselves.
  */
 export function UsersContent(props: UsersContentProps): React.JSX.Element {
   if (props.result.status === 'failed') {
@@ -65,17 +65,25 @@ export function UsersContent(props: UsersContentProps): React.JSX.Element {
     <Box>
       <Dock.Anchor>
         <Stack gap="lg">
-          <DataTable.Content empty={renderEmpty(false)} />
-          <DataTable.Grid<User>
-            columns={{ base: 1, sm: 2, lg: 3 }}
-            gap="md"
-            skeleton={<UserCardSkeleton />}
-            empty={renderEmpty(true)}
-          >
-            {(row) => (
-              <UserCard row={row} search={props.list.query.search} now={data?.now ?? 0} onCommand={props.onCommand} />
-            )}
-          </DataTable.Grid>
+          {props.list.view === 'table'
+            ? <DataTable.Content empty={renderEmpty(false)} />
+            : (
+                <DataTable.Grid<User>
+                  columns={{ base: 1, sm: 2, lg: 3 }}
+                  gap="md"
+                  skeleton={<UserCardSkeleton />}
+                  empty={renderEmpty(true)}
+                >
+                  {(row) => (
+                    <UserCard
+                      row={row}
+                      search={props.list.query.search}
+                      now={data?.now ?? 0}
+                      onCommand={props.onCommand}
+                    />
+                  )}
+                </DataTable.Grid>
+              )}
           <DataTable.Pagination pageSizeOptions={PAGE_SIZE_OPTIONS} />
         </Stack>
       </Dock.Anchor>
