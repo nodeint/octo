@@ -126,6 +126,11 @@
   padding-block: var(--panel-gap);
 }
 
+/* Last in the panel, the root's own padding already closes it: the gap would double it. */
+[data-panel='body']:last-child {
+  padding-block-end: 0;
+}
+
 [data-panel='scroll-area'] {
   width: auto;
 
