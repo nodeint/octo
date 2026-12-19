@@ -8,15 +8,14 @@ import { Scrollable } from '../scrollable';
 
 type ListVariant = 'default' | 'line' | 'filled'
 type LineSide = 'start' | 'end'
-type ListSize = 'sm' | 'md' | 'lg'
-type TriggerSize = 'xs' | 'sm' | 'md'
+type ListSize = 'sm' | 'md'
 type Orientation = 'horizontal' | 'vertical'
 
-/** The step a trigger takes: one below its list, as the group's item step (styles/recipes/group.css). */
-const TRIGGER_SIZE: Record<ListSize, TriggerSize> = { sm: 'xs', md: 'sm', lg: 'md' };
+/** The group step of a list: one above its triggers, which take the group's item step (styles/recipes/group.css). */
+const GROUP_SIZE: Record<ListSize, 'md' | 'lg'> = { sm: 'md', md: 'lg' };
 
 /** Lets a trigger pick the action size, and with it the label font, that matches its list. */
-const ListSizeContext = createContext<TriggerSize>(TRIGGER_SIZE.md);
+const ListSizeContext = createContext<ListSize>('md');
 
 /** Lets a list frame know which way its tabs run, so a scrollable list scrolls along that axis. */
 const OrientationContext = createContext<Orientation>('horizontal');
@@ -64,13 +63,13 @@ function List({
       data-track={track}
       data-line-side={lineSide}
       data-full-width={fullWidth}
-      data-group-size={size}
+      data-group-size={GROUP_SIZE[size]}
       data-group="root"
       className={className}
       render={render ?? <div />}
       {...props}
     >
-      <ListSizeContext value={TRIGGER_SIZE[size]}>
+      <ListSizeContext value={size}>
         {children}
       </ListSizeContext>
     </TabsPrimitive.List>
@@ -81,7 +80,7 @@ function List({
 namespace List {
   export type Props = TabsPrimitive.List.Props & {
     variant?: ListVariant
-    /** One step of the control scale; the triggers sit one step below it, inside the list's padding. Default `md`. */
+    /** The size of the triggers; the list is as tall as they are. Default `md`. */
     size?: ListSize
     /** Whether the `line` variant draws its track, the line under the indicator. Ignored by others. Default `true`. */
     track?: boolean
@@ -117,7 +116,7 @@ function ListFrame({
       data-variant={variant}
       data-track={track}
       data-line-side={lineSide}
-      data-group-size={size}
+      data-group-size={GROUP_SIZE[size]}
       data-group="root"
       className={className}
       {...props}

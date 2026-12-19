@@ -85,7 +85,7 @@ export const Demo: Story = {
 export const Sizes: Story = {
   render: (args) => (
     <Stack gap="lg">
-      {(['sm', 'md', 'lg'] as const).map((size) => (
+      {(['sm', 'md'] as const).map((size) => (
         <Tabs.Root key={size} defaultValue="overview" {...args}>
           <Tabs.List size={size}>
             <Tabs.Indicator />
@@ -102,7 +102,7 @@ export const Sizes: Story = {
 export const Line: Story = {
   render: (args) => (
     <Stack gap="lg">
-      {(['sm', 'md', 'lg'] as const).map((size) => (
+      {(['sm', 'md'] as const).map((size) => (
         <Tabs.Root key={size} defaultValue="overview" {...args}>
           <Tabs.List variant="line" size={size}>
             <Tabs.Indicator />
@@ -119,7 +119,7 @@ export const Line: Story = {
 export const Vertical: Story = {
   render: (args) => (
     <Stack orientation="horizontal" gap="2xl" align="start">
-      {(['sm', 'md', 'lg'] as const).map((size) => (
+      {(['sm', 'md'] as const).map((size) => (
         <Tabs.Root key={size} defaultValue="account" orientation="vertical" {...args}>
           <Tabs.List size={size}>
             <Tabs.Indicator />
@@ -172,7 +172,7 @@ export const Filled: Story = {
   parameters: { docs: { description: { story: 'The `filled` variant fills the active tab with a box, with the same corner as `default`, and has no frame around the list.' } } },
   render: (args) => (
     <Stack gap="lg">
-      {(['sm', 'md', 'lg'] as const).map((size) => (
+      {(['sm', 'md'] as const).map((size) => (
         <Tabs.Root key={size} defaultValue="overview" {...args}>
           <Tabs.List variant="filled" size={size}>
             <Tabs.Indicator />
