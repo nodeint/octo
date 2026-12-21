@@ -35,7 +35,7 @@ export function ListCard(props: ListCardProps): React.JSX.Element {
           <Card.Description>{description}</Card.Description>
         </Card.HeaderContent>
       </Card.Header>
-      <Card.Content flex="1" style={{ minHeight }}>{children}</Card.Content>
+      <Card.Content flex="1" bleed={['x', 'bottom']} style={{ minHeight }}>{children}</Card.Content>
       {footer === undefined ? null : <Card.Footer>{footer}</Card.Footer>}
     </Grid.Item>
   );
@@ -61,7 +61,7 @@ type RowsProps = Readonly<{ label: string, children: React.ReactNode }>;
 
 /** Rows in one list with no border of their own, since the card has one. */
 export function ListRows({ label, children }: RowsProps): React.JSX.Element {
-  return <Item.Group size="sm" bordered={false} aria-label={label}>{children}</Item.Group>;
+  return <Item.Group radius='0' bordered={false} aria-label={label}>{children}</Item.Group>;
 }
 
 /** What a list says when it has no rows. It is as tall as one row; the fillers hold the rest of the height. */
