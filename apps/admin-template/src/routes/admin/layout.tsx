@@ -13,6 +13,9 @@ import { SettingsDialog } from '../../features/account/components/settings-dialo
 import { UserMenu } from '../../features/account/components/user-menu';
 import { isSettingsNavigation } from '../../features/account/model/settings-location';
 import { isMetricOnlyChange } from '../../features/dashboard/model/metric';
+import { NotificationsPopover } from '../../features/notifications/components/notifications-popover';
+import type { Notification } from '../../features/notifications/model/notification';
+import { listNotifications } from '../../features/notifications/server/notification-store.server';
 import { isOrganizationTabChange } from '../../features/organizations/model/organization-location';
 import type { User } from '../../features/users/model/user';
 import { findCurrentUser } from '../../features/users/server/user-store.server';
@@ -21,8 +24,8 @@ import type { Route } from './+types/layout';
 
 export const handle = { breadcrumb: 'Admin' } satisfies BreadcrumbHandle;
 
-export function loader(): { currentUser: User } {
-  return { currentUser: findCurrentUser() };
+export function loader(): { currentUser: User, notifications: readonly Notification[], now: number } {
+  return { currentUser: findCurrentUser(), notifications: listNotifications(), now: Date.now() };
 }
 
 export function shouldRevalidate(args: ShouldRevalidateFunctionArgs): boolean {
@@ -65,7 +68,8 @@ export default function AdminLayout({ loaderData }: Route.ComponentProps): React
                 </Sidebar.Trigger>
                 <RouteBreadcrumb />
               </Stack>
-              <Stack alignSelf="end">
+              <Stack orientation="horizontal" gap="xs" alignSelf="end">
+                <NotificationsPopover notifications={loaderData.notifications} now={loaderData.now} />
                 <LightModeMenu value={mode} onValueChange={setMode} />
               </Stack>
             </AppShell.Header>

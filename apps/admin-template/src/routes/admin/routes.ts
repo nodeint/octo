@@ -6,6 +6,7 @@ export const adminRoutes = [
     route('account/profile', 'routes/admin/account-profile.ts'),
     route('account/security', 'routes/admin/account-security.ts'),
     route('account/preferences', 'routes/admin/account-preferences.ts'),
+    route('notifications', 'routes/admin/notifications.ts'),
     layout('routes/admin/layout.tsx', [
       index('routes/admin/dashboard.tsx'),
       route('operations', 'routes/admin/dashboard-operations.tsx'),
