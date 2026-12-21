@@ -10,6 +10,7 @@ import { Link } from 'react-router';
 import { formatDateTime, formatRelative } from '../../users/model/user-time';
 import { ACTIVITY_STATE_LABELS, type ActivityEntry, type ActivityState } from '../model/activity';
 import { CONVERSATION_PATH } from '../model/paths';
+import { PageHeader } from './page-header';
 
 const TONES: Readonly<Record<ActivityState, Dot.Tone>> = {
   rejected: 'base',
@@ -69,9 +70,15 @@ type ActivityViewProps = Readonly<{ entries: readonly ActivityEntry[], now: numb
 
 /** Every change the admin approved or rejected, from the moment of the decision. */
 export function ActivityView({ entries, now }: ActivityViewProps): React.JSX.Element {
-  if (entries.length === 0) {
-    return <NoActivity />;
-  }
+  return (
+    <Stack gap="xl">
+      <PageHeader title="Activity" description="Every change you approved or rejected, and how it ended." />
+      {entries.length === 0 ? <NoActivity /> : <ActivityTable entries={entries} now={now} />}
+    </Stack>
+  );
+}
+
+function ActivityTable({ entries, now }: ActivityViewProps): React.JSX.Element {
   return (
     <Table.Container>
       <Table.Root>

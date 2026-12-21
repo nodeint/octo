@@ -1,6 +1,8 @@
 import { Sidebar } from '@workspace/ds/sidebar';
 import { NavLink, useLocation } from 'react-router';
 
+import { ACTIVITY_PATH, findTab, NEW_CHAT_PATH, SCHEDULES_PATH } from '../features/assistant/model/paths';
+
 type NavItem = Readonly<{
   label: string
   icon: Sidebar.MenuIcon.Props['name']
@@ -9,6 +11,8 @@ type NavItem = Readonly<{
   end?: boolean
   /** Other exact paths that also select it, such as the tabs of a page. */
   alsoOn?: readonly string[]
+  /** Replaces the path rules when the item owns paths that a prefix cannot tell apart from its siblings. */
+  isSelected?: (pathname: string) => boolean
 }>;
 
 type NavGroup = Readonly<{ id: string, label: string, items: readonly NavItem[] }>;
@@ -33,15 +37,20 @@ const NAV_GROUPS: readonly NavGroup[] = [
     ],
   },
   {
-    id: 'tools',
-    label: 'Tools',
+    id: 'assistant',
+    label: 'Assistant',
     items: [
-      { label: 'Assistant', icon: 'sparkles', to: '/admin/assistant' },
+      { label: 'Chat', icon: 'sparkles', to: NEW_CHAT_PATH, isSelected: (pathname) => findTab(pathname) === 'chat' },
+      { label: 'Activity', icon: 'history', to: ACTIVITY_PATH },
+      { label: 'Schedules', icon: 'calendar', to: SCHEDULES_PATH },
     ],
   },
 ];
 
 function isSelected(item: NavItem, pathname: string): boolean {
+  if (item.isSelected !== undefined) {
+    return item.isSelected(pathname);
+  }
   if (item.alsoOn?.includes(pathname) === true) {
     return true;
   }

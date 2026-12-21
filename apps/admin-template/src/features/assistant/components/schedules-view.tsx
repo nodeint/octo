@@ -5,6 +5,7 @@ import { Stack } from '@workspace/ds/stack';
 import { Table } from '@workspace/ds/table';
 
 import { type Schedule,SCHEDULE_STATUS_LABELS } from '../model/schedules';
+import { PageHeader } from './page-header';
 
 /** Schedules are counted in UTC, so the next run is shown in UTC too, whatever the viewer's time zone. */
 const nextRunFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' });
@@ -14,7 +15,8 @@ type SchedulesViewProps = Readonly<{ schedules: readonly Schedule[] }>;
 /** Sample recurring tasks. They are a list to read: nothing starts, pauses or runs them. */
 export function SchedulesView({ schedules }: SchedulesViewProps): React.JSX.Element {
   return (
-    <Stack gap="lg">
+    <Stack gap="xl">
+      <PageHeader title="Schedules" description="Recurring tasks the assistant could run on its own." />
       <Banner.Root>
         <Banner.Icon><Icon name="info" /></Banner.Icon>
         <Banner.Content>
