@@ -5,6 +5,7 @@ import { Sidebar } from '@workspace/ds/sidebar';
 import { Stack } from '@workspace/ds/stack';
 import { useNavigate } from 'react-router';
 
+import { forgetStreamedData } from '../../../lib/streamed-data';
 import type { User } from '../../users/model/user';
 import { UserAvatar } from '../../users/shared/user-identity';
 import { useSettingsDialog } from '../hooks/use-settings-dialog';
@@ -14,6 +15,10 @@ export function UserMenu({ user }: { user: User }): React.JSX.Element {
   const { open } = useSettingsDialog();
   const { isMobile, setOpen } = Sidebar.useSidebar();
   const navigate = useNavigate();
+  const signOut = (): void => {
+    forgetStreamedData();
+    void navigate('/login');
+  };
 
   function openSettings(): void {
     if (isMobile) {
@@ -48,7 +53,7 @@ export function UserMenu({ user }: { user: User }): React.JSX.Element {
                 </DropdownMenu.Item>
               </DropdownMenu.Group>
               <DropdownMenu.Separator />
-              <DropdownMenu.Item onClick={() => void navigate('/login')}>
+              <DropdownMenu.Item onClick={signOut}>
                 <Icon name="log-out" />
                 Sign out
               </DropdownMenu.Item>
