@@ -21,6 +21,7 @@ Package rules, such as colors and styling hooks, live in [`packages/ds/README.md
 1. Find the component in the table below.
 2. Read its source in `packages/ds/src/components/<folder>/` for parts, props, and states.
 3. Read `apps/storybook-ds/src/stories/<Component>.stories.tsx` for usage. `Label` has no story file.
+4. Read the reference for the component when one exists: [`Box`](references/box.md), [`Flex`](references/flex.md), [`Stack`](references/stack.md), [`Grid`](references/grid.md), [`Text`](references/text.md).
 
 ## Imports
 
