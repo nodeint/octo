@@ -11,7 +11,7 @@ async function runIntent(intent: BillingIntent, form: FormData): Promise<Billing
       if (!isBillingInterval(interval)) {
         throw new Error('The request names an unknown billing interval.');
       }
-      await changeSubscription(id, readText(form, 'planId'), interval);
+      await changeSubscription(id, { planId: readText(form, 'planId'), interval });
       return { ok: true, intent, message: 'The subscription was updated.' };
     }
     case 'cancel': {

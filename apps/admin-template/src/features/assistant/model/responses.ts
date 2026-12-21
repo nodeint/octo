@@ -29,7 +29,10 @@ export type ToolName =
   | 'list_open_invoices'
   | 'list_pending_invitations'
   | 'find_suspension_candidate'
-  | 'find_cancellation_candidate';
+  | 'find_cancellation_candidate'
+  | 'find_past_due_organizations'
+  | 'find_legacy_subscribers'
+  | 'find_pending_invitations';
 
 /** A lookup the server ran itself. */
 export type ToolCallItem = Readonly<{

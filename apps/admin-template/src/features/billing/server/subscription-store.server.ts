@@ -135,27 +135,34 @@ function replaceSubscription(updated: Subscription, now: number, flows: LedgerFl
   record(now, flows);
 }
 
-/** Moves a subscription to another plan or billing interval. A canceled subscription cannot be changed (AC6). */
-export async function changeSubscription(
-  id: string,
-  planId: string,
-  interval: Subscription['interval'],
-): Promise<Subscription> {
-  await simulateLatency();
-  const current = requireSubscription(id);
-  if (current.status === 'canceled') {
-    throw new RuleError('A canceled subscription cannot be changed.');
-  }
-  requireChoosablePlan(planId);
-  const updated: Subscription = { ...current, planId, interval };
-  replaceSubscription(updated, Date.now(), { created: 0, canceled: 0 });
-  return updated;
-}
-
 function isSameTerms(current: PlanTerms, expected: PlanTerms): boolean {
   return current.planId === expected.planId
     && current.interval === expected.interval
     && current.status === expected.status;
+}
+
+/**
+ * Moves a subscription to another plan or billing interval. A canceled subscription cannot be changed (AC6). With
+ * `expected`, the write is refused when the plan, interval or status is not that one at the moment of the write, before
+ * any other rule, so a change made meanwhile is never overwritten (AC10).
+ */
+export async function changeSubscription(
+  id: string,
+  next: Pick<PlanTerms, 'planId' | 'interval'>,
+  expected?: PlanTerms,
+): Promise<Subscription> {
+  await simulateLatency();
+  const current = requireSubscription(id);
+  if (expected !== undefined && !isSameTerms(current, expected)) {
+    throw new RuleError(CHANGED_SINCE_PROPOSED);
+  }
+  if (current.status === 'canceled') {
+    throw new RuleError('A canceled subscription cannot be changed.');
+  }
+  requireChoosablePlan(next.planId);
+  const updated: Subscription = { ...current, planId: next.planId, interval: next.interval };
+  replaceSubscription(updated, Date.now(), { created: 0, canceled: 0 });
+  return updated;
 }
 
 /**

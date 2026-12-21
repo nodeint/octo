@@ -1,13 +1,28 @@
-import type { PlanTerms } from '../../billing/model/subscription';
+import type { BillingInterval, PlanTerms } from '../../billing/model/subscription';
 import type { OrganizationStatus } from '../../organizations/model/organization';
+import type { UserStatus } from '../../users/model/user';
 import type { FunctionCallOutputItem } from './responses';
 
 /** What one operation does to one record, with the value the admin saw. The store refuses the write if it changed. */
 export type Change =
   | Readonly<{ kind: 'set-org-status', orgId: string, before: OrganizationStatus, after: OrganizationStatus }>
-  | Readonly<{ kind: 'cancel-subscription', subscriptionId: string, before: PlanTerms }>;
+  | Readonly<{ kind: 'cancel-subscription', subscriptionId: string, before: PlanTerms }>
+  /** The new plan is the one the admin picks on the card; it is saved in the operation's state, not here. */
+  | Readonly<{ kind: 'change-plan', subscriptionId: string, before: PlanTerms }>
+  | Readonly<{ kind: 'set-user-status', userId: string, before: UserStatus, after: UserStatus }>;
 
 export type OperationStatus = 'pending' | 'skipped' | 'rejected' | 'approved' | 'running' | 'done' | 'failed';
+
+/** The prices, in cents, that an item pays for its own billing interval, as they were when the proposal was made. */
+export type Pricing = Readonly<{
+  interval: BillingInterval
+  current: number
+  /** The price of each plan that can be picked. */
+  byPlan: Readonly<Record<string, number>>
+}>;
+
+/** A plan the admin can pick on the card. */
+export type PlanOption = Readonly<{ id: string, name: string }>;
 
 /** What the card shows for one operation. It never changes after the proposal is made. */
 export type OperationPlan = Readonly<{
@@ -17,6 +32,8 @@ export type OperationPlan = Readonly<{
   /** The current value as text, and the one the change gives. */
   current: string
   next: string
+  /** Set for an operation that moves a subscription to the plan the admin picks. */
+  pricing: Pricing | null
 }>;
 
 /** The `arguments` of the `propose_changes` function call, as JSON text. */
@@ -26,11 +43,19 @@ export type ProposalArguments = Readonly<{
   warning: string | null
   /** The approve button uses the destructive style. */
   isDestructive: boolean
+  /** The active plans the admin picks one from, for a proposal that moves subscriptions; `null` otherwise. */
+  planChoice: readonly PlanOption[] | null
   operations: readonly OperationPlan[]
 }>;
 
 /** How far an operation has come. The server keeps it; the plan above is what it was made from. */
-export type OperationState = Readonly<{ id: string, status: OperationStatus, error: string | null }>;
+export type OperationState = Readonly<{
+  id: string
+  status: OperationStatus
+  error: string | null
+  /** The plan picked when the operation was approved, for a `change-plan`; `null` otherwise. */
+  planId: string | null
+}>;
 
 /** The decisions and runs of one `propose_changes` call. */
 export type Proposal = Readonly<{
@@ -49,7 +74,8 @@ function isRecord(value: unknown): value is Readonly<Record<string, unknown>> {
 /** The server wrote the text itself; the checks only keep a half-received or foreign text out. */
 function isProposalArguments(value: unknown): value is ProposalArguments {
   return isRecord(value) && typeof value.title === 'string' && typeof value.isDestructive === 'boolean'
-    && (value.warning === null || typeof value.warning === 'string') && Array.isArray(value.operations);
+    && (value.warning === null || typeof value.warning === 'string') && Array.isArray(value.operations)
+    && (value.planChoice === null || Array.isArray(value.planChoice));
 }
 
 /** The arguments of a `propose_changes` call, or `null` while they are still arriving or are not a proposal. */
@@ -65,7 +91,7 @@ export function parseProposalArguments(text: string): ProposalArguments | null {
 export function createProposal(callId: string, plan: ProposalArguments): Proposal {
   return {
     callId,
-    operations: plan.operations.map((operation) => ({ id: operation.id, status: 'pending', error: null })),
+    operations: plan.operations.map((operation) => ({ id: operation.id, status: 'pending', error: null, planId: null })),
     output: null,
   };
 }
@@ -86,9 +112,13 @@ export function rejectAll(proposal: Proposal): Proposal {
   return mapOperations(proposal, (operation) => ({ ...operation, status: 'rejected' }));
 }
 
-/** Approve turns the picked operations to `approved` and the rest to `skipped`. */
-export function approvePicked(proposal: Proposal, picked: ReadonlySet<string>): Proposal {
-  return mapOperations(proposal, (operation) => ({ ...operation, status: picked.has(operation.id) ? 'approved' : 'skipped' }));
+/** Approve turns the picked operations to `approved`, with the plan picked, and the rest to `skipped`. */
+export function approvePicked(proposal: Proposal, picked: ReadonlySet<string>, planId: string | null): Proposal {
+  return mapOperations(proposal, (operation) => (
+    picked.has(operation.id)
+      ? { ...operation, status: 'approved', planId }
+      : { ...operation, status: 'skipped' }
+  ));
 }
 
 export function findOperation(proposal: Proposal, operationId: string): OperationState | undefined {

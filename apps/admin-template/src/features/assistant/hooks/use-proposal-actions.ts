@@ -10,7 +10,8 @@ export type ProposalActions = Readonly<{
   isBusy: boolean
   /** The reason the last request was refused, until the next one. */
   error: string | null
-  approve: (picked: readonly string[]) => Promise<void>
+  /** `planId` is the plan picked for a proposal that moves subscriptions, `null` for the others. */
+  approve: (picked: readonly string[], planId: string | null) => Promise<void>
   reject: () => Promise<void>
   /** Runs the operations one at a time, each reporting its own progress. Leaving the page ends the loop. */
   run: (operationIds: readonly string[]) => Promise<void>
@@ -54,9 +55,9 @@ export function useProposalActions(conversationId: string, callId: string): Prop
     }
   }, [decide]);
 
-  const approve = React.useCallback(async (picked: readonly string[]): Promise<void> => {
+  const approve = React.useCallback(async (picked: readonly string[], planId: string | null): Promise<void> => {
     setBusy(true);
-    const isDecided = await decide({ intent: 'approve', operation: picked });
+    const isDecided = await decide({ intent: 'approve', operation: picked, ...(planId === null ? {} : { planId }) });
     if (isDecided) {
       await run(picked);
     }

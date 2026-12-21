@@ -1,5 +1,4 @@
-const TOPICS = ['overview', 'billing', 'people', 'changes'] as const;
-type Topic = (typeof TOPICS)[number];
+type Topic = 'overview' | 'billing' | 'people' | 'changes';
 
 const SCRIPT_IDS = [
   'attention',
@@ -9,6 +8,9 @@ const SCRIPT_IDS = [
   'pending-invitations',
   'suspend-top-mrr',
   'cancel-suspended',
+  'suspend-past-due',
+  'move-legacy',
+  'disable-invitations',
 ] as const;
 export type ScriptId = (typeof SCRIPT_IDS)[number];
 
@@ -29,6 +31,9 @@ const SCRIPTS: readonly Script[] = [
   { id: 'pending-invitations', label: 'Who has not accepted their invitation?', topic: 'people', related: ['attention', 'past-due'] },
   { id: 'suspend-top-mrr', label: 'Suspend the past-due organization with the highest MRR', topic: 'changes', related: ['cancel-suspended', 'attention'] },
   { id: 'cancel-suspended', label: 'Cancel the subscription of a suspended organization', topic: 'changes', related: ['suspend-top-mrr', 'mrr-by-plan'] },
+  { id: 'suspend-past-due', label: 'Suspend organizations that are past due', topic: 'changes', related: ['move-legacy', 'past-due'] },
+  { id: 'move-legacy', label: 'Move Legacy subscribers to a current plan', topic: 'changes', related: ['suspend-past-due', 'mrr-by-plan'] },
+  { id: 'disable-invitations', label: 'Disable pending invitations', topic: 'changes', related: ['pending-invitations', 'attention'] },
 ];
 
 export function isScriptId(value: unknown): value is ScriptId {
@@ -43,17 +48,13 @@ export function findScript(id: ScriptId): Script {
   return found;
 }
 
-function firstOfTopic(topic: Topic): readonly Script[] {
-  const first = SCRIPTS.find((script) => script.topic === topic);
-  return first === undefined ? [] : [first];
-}
-
-/** The suggestions after an answer: the script's related ones, or one of each topic after the general reply. */
+/** The suggestions after an answer: the script's related ones, or every script after the general reply. */
 export function suggestScripts(scriptId: ScriptId | null): readonly Script[] {
   if (scriptId !== null) {
     return findScript(scriptId).related.map(findScript);
   }
-  return TOPICS.flatMap((topic) => firstOfTopic(topic));
+  // The catalog lists the scripts topic by topic.
+  return SCRIPTS;
 }
 
 export const GENERAL_REPLY = 'This is a demo: I only answer the suggestions below, so I cannot read what you type. '

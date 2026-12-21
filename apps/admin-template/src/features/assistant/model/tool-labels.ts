@@ -12,4 +12,7 @@ export const TOOL_LABELS: Readonly<Record<ToolName, ToolLabel>> = {
   list_pending_invitations: { running: 'Reading pending invitations', done: 'Read pending invitations' },
   find_suspension_candidate: { running: 'Finding the past-due organization with the highest MRR', done: 'Found the past-due organization with the highest MRR' },
   find_cancellation_candidate: { running: 'Finding a suspended organization to cancel', done: 'Found a suspended organization to cancel' },
+  find_past_due_organizations: { running: 'Finding active organizations that are past due', done: 'Found active organizations that are past due' },
+  find_legacy_subscribers: { running: 'Finding subscribers on the Legacy plan', done: 'Found subscribers on the Legacy plan' },
+  find_pending_invitations: { running: 'Finding invitations that are still pending', done: 'Found invitations that are still pending' },
 };

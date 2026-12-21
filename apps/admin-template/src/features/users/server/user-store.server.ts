@@ -1,4 +1,4 @@
-import { RuleError } from '../../../lib/action';
+import { CHANGED_SINCE_PROPOSED, RuleError } from '../../../lib/action';
 import { getMockStore, simulateLatency } from '../../../lib/mock-store.server';
 import { CURRENT_USER_ID, DEFAULT_PREFERENCES, EMPTY_SECURITY, splitName, type User, type UserDraft } from '../model/user';
 import type { StatusEntry } from '../model/user-action';
@@ -100,14 +100,27 @@ export async function updateUser(id: string, draft: UserDraft): Promise<User> {
   return updated;
 }
 
+function isSameStatuses(current: readonly StatusEntry[], expected: readonly StatusEntry[]): boolean {
+  const wanted = new Map(expected.map((entry) => [entry.id, entry.status]));
+  return current.every((entry) => wanted.get(entry.id) === entry.status);
+}
+
 /**
  * Sets each user to its own status, which lets "undo" restore users that had different statuses.
- * Returns the statuses the users had before.
+ * Returns the statuses the users had before. With `expected`, the write is refused when any of those users has a
+ * status other than the one listed for it at the moment of the write, before any other rule, so a change made
+ * meanwhile is never overwritten (AC10).
  */
-export async function setUserStatuses(entries: readonly StatusEntry[]): Promise<StatusEntry[]> {
+export async function setUserStatuses(
+  entries: readonly StatusEntry[],
+  expected?: readonly StatusEntry[],
+): Promise<StatusEntry[]> {
   await simulateLatency();
   const store = getStore();
   const previous = entries.map((entry) => requireUser(entry.id)).map(({ id, status }) => ({ id, status }));
+  if (expected !== undefined && !isSameStatuses(previous, expected)) {
+    throw new RuleError(CHANGED_SINCE_PROPOSED);
+  }
   const disabling = entries.filter((entry) => entry.status === 'disabled').map((entry) => entry.id);
   const blocked = explainBlockedRemoval({ users: store.users, ids: disabling, currentUserId: CURRENT_USER_ID, removal: 'disable' });
   if (blocked !== null) {

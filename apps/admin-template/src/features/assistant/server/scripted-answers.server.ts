@@ -16,8 +16,14 @@ import {
 } from './lookups.server';
 import {
   lookupCancellationCandidate,
+  lookupLegacySubscribers,
+  lookupPastDueOrganizations,
+  lookupPendingInvitationUsers,
   lookupSuspensionCandidate,
+  proposeBulkSuspension,
   proposeCancellation,
+  proposeInvitationsDisabled,
+  proposeLegacyMove,
   proposeSuspension,
 } from './proposals.server';
 
@@ -25,7 +31,7 @@ type ScriptPlan = Readonly<{
   /** Runs when the answer is built, so each answer reads the stores as they are then. */
   lookups: readonly (() => Lookup)[]
   /** The text of the answer, from what the lookups found. */
-  reply: (results: readonly ToolResult[]) => string
+  reply: (results: readonly ToolResult[], proposal: ProposalArguments | null) => string
   /** Runs right after the lookups, in the same step, so the proposal is made from what they read. */
   propose?: () => ProposalArguments | null
 }>;
@@ -115,6 +121,35 @@ function replyForCancellation(results: readonly ToolResult[]): string {
       + 'Nothing changes until you approve.';
 }
 
+function replyForBulkSuspension(results: readonly ToolResult[]): string {
+  const { records } = requireResult(results, 0, 'records');
+  return records.length === 0
+    ? 'No active organization is past due, so there is nothing to suspend.'
+    : `${plural(records.length, 'active organization is', 'active organizations are')} past due. I propose suspending `
+      + 'them. Pick the ones to suspend; nothing changes until you approve.';
+}
+
+function replyForLegacyMove(results: readonly ToolResult[], proposal: ProposalArguments | null): string {
+  const { records } = requireResult(results, 0, 'records');
+  if (records.length === 0) {
+    return 'Nobody is on the Legacy plan, so there is nothing to move.';
+  }
+  if (proposal === null) {
+    return `${plural(records.length, 'subscription is', 'subscriptions are')} on the Legacy plan, but no plan is active `
+      + 'to move them to. Unarchive a plan first.';
+  }
+  return `${plural(records.length, 'subscription is', 'subscriptions are')} on the Legacy plan. Pick the plan to move them to `
+      + 'and the subscriptions to move; each keeps its billing interval. Nothing changes until you approve.';
+}
+
+function replyForInvitationsDisabled(results: readonly ToolResult[]): string {
+  const { records } = requireResult(results, 0, 'records');
+  return records.length === 0
+    ? 'No invitations are pending, so there is nothing to disable.'
+    : `${plural(records.length, 'invitation is', 'invitations are')} still pending. I propose disabling them. `
+      + 'Pick the ones to disable; nothing changes until you approve.';
+}
+
 const PLANS: Readonly<Record<ScriptId, ScriptPlan>> = {
   attention: { lookups: [lookupAttentionSummary, lookupAttentionOrganizations], reply: replyForAttention },
   'past-due': { lookups: [lookupPastDueSubscriptions], reply: replyForPastDue },
@@ -123,6 +158,13 @@ const PLANS: Readonly<Record<ScriptId, ScriptPlan>> = {
   'pending-invitations': { lookups: [lookupPendingInvitations], reply: replyForInvitations },
   'suspend-top-mrr': { lookups: [lookupSuspensionCandidate], reply: replyForSuspension, propose: proposeSuspension },
   'cancel-suspended': { lookups: [lookupCancellationCandidate], reply: replyForCancellation, propose: proposeCancellation },
+  'suspend-past-due': { lookups: [lookupPastDueOrganizations], reply: replyForBulkSuspension, propose: proposeBulkSuspension },
+  'move-legacy': { lookups: [lookupLegacySubscribers], reply: replyForLegacyMove, propose: proposeLegacyMove },
+  'disable-invitations': {
+    lookups: [lookupPendingInvitationUsers],
+    reply: replyForInvitationsDisabled,
+    propose: proposeInvitationsDisabled,
+  },
 };
 
 function toToolCall(lookup: Lookup): ToolCallItem {
@@ -163,5 +205,5 @@ export function buildAnswer(scriptId: ScriptId | null): readonly OutputItem[] {
   const calls = plan.lookups.map((lookup) => toToolCall(lookup()));
   const results = calls.flatMap((call) => (call.result === null ? [] : [call.result]));
   const proposal = plan.propose?.() ?? null;
-  return [...calls, toMessage(plan.reply(results)), ...(proposal === null ? [] : [toFunctionCall(proposal)])];
+  return [...calls, toMessage(plan.reply(results, proposal)), ...(proposal === null ? [] : [toFunctionCall(proposal)])];
 }

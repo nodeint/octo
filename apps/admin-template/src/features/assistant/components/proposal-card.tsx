@@ -3,16 +3,20 @@ import { Banner } from '@workspace/ds/banner';
 import { Box } from '@workspace/ds/box';
 import { Button } from '@workspace/ds/button';
 import { Card } from '@workspace/ds/card';
+import { Checkbox } from '@workspace/ds/checkbox';
 import type { Dot } from '@workspace/ds/dot';
+import { Field } from '@workspace/ds/field';
 import { Flex } from '@workspace/ds/flex';
 import { Icon } from '@workspace/ds/icon';
 import { LinkButton } from '@workspace/ds/link-button';
+import { RadioGroup } from '@workspace/ds/radio-group';
 import { Spinner } from '@workspace/ds/spinner';
 import { Stack } from '@workspace/ds/stack';
 import { Text } from '@workspace/ds/text';
 import * as React from 'react';
 import { Link } from 'react-router';
 
+import { formatMoney } from '../../plans/model/plan-money';
 import { type ProposalActions, useProposalActions } from '../hooks/use-proposal-actions';
 import type { Answer } from '../model/conversation';
 import {
@@ -22,6 +26,8 @@ import {
   type OperationState,
   type OperationStatus,
   parseProposalArguments,
+  type PlanOption,
+  type Pricing,
   type Proposal,
   type ProposalArguments,
 } from '../model/proposal';
@@ -45,24 +51,107 @@ type ProposalCardProps = Readonly<{
   answerStatus: Answer['status']
 }>;
 
-type OperationRowProps = Readonly<{ plan: OperationPlan, state: OperationState | undefined, isRunning: boolean }>;
+const INTERVAL_SUFFIXES = { month: 'a month', year: 'a year' } as const;
 
-function OperationRow({ plan, state, isRunning }: OperationRowProps): React.JSX.Element {
+function formatPrice(cents: number, pricing: Pricing): string {
+  return `${formatMoney(cents)} ${INTERVAL_SUFFIXES[pricing.interval]}`;
+}
+
+/** The text of the old and new value; with prices, each one shows what the item pays for its own interval. */
+type Values = Readonly<{ current: string, next: string }>;
+
+function describeValues(plan: OperationPlan, chosen: PlanOption | undefined): Values {
+  const { pricing } = plan;
+  if (pricing === null) {
+    return { current: plan.current, next: plan.next };
+  }
+  const price = chosen === undefined ? undefined : pricing.byPlan[chosen.id];
+  return {
+    current: `${plan.current} · ${formatPrice(pricing.current, pricing)}`,
+    next: chosen === undefined || price === undefined ? plan.next : `${chosen.name} · ${formatPrice(price, pricing)}`,
+  };
+}
+
+type Selection = Readonly<{
+  isPicked: boolean
+  isDisabled: boolean
+  onChange: (isPicked: boolean) => void
+}>;
+
+type OperationRowProps = Readonly<{
+  plan: OperationPlan
+  state: OperationState | undefined
+  isRunning: boolean
+  /** The plan the admin picked, or the one saved with the decision. */
+  chosen: PlanOption | undefined
+  /** `null` once the proposal is decided, or when it has a single change. */
+  selection: Selection | null
+}>;
+
+function OperationRow({ plan, state, isRunning, chosen, selection }: OperationRowProps): React.JSX.Element {
   const status: OperationStatus = isRunning ? 'running' : state?.status ?? 'pending';
   const error = state?.error ?? null;
+  const values = describeValues(plan, chosen);
   return (
-    <Stack gap="xxs" render={<li />}>
-      <Flex align="center" justify="space-between" gap="sm" wrap="wrap">
-        <LinkButton render={<Link to={plan.target.to} />}>{plan.target.label}</LinkButton>
-        {state === undefined ? null : <Badge tone={TONES[status]} emphasis="solid-subtle">{OPERATION_STATUS_LABELS[status]}</Badge>}
-      </Flex>
-      <Flex align="center" gap="xs" wrap="wrap">
-        <Text variant="body-sm" emphasis="muted">{plan.current}</Text>
-        <Icon name="arrow-right" aria-hidden />
-        <Text variant="body-sm">{plan.next}</Text>
-      </Flex>
-      {error === null ? null : <Text variant="body-sm" tone="destructive">{error}</Text>}
-    </Stack>
+    <Flex gap="sm" render={<li />}>
+      {selection === null
+        ? null
+        : (
+            <Checkbox.Root
+              aria-label={`Include ${plan.target.label}`}
+              checked={selection.isPicked}
+              disabled={selection.isDisabled}
+              onCheckedChange={selection.onChange}
+            />
+          )}
+      <Stack gap="xxs">
+        <Flex align="center" justify="space-between" gap="sm" wrap="wrap">
+          <LinkButton render={<Link to={plan.target.to} />}>{plan.target.label}</LinkButton>
+          {state === undefined ? null : <Badge tone={TONES[status]} emphasis="solid-subtle">{OPERATION_STATUS_LABELS[status]}</Badge>}
+        </Flex>
+        <Flex align="center" gap="xs" wrap="wrap">
+          <Text variant="body-sm" emphasis="muted">{values.current}</Text>
+          <Icon name="arrow-right" aria-hidden />
+          <Text variant="body-sm">{values.next}</Text>
+        </Flex>
+        {error === null ? null : <Text variant="body-sm" tone="destructive">{error}</Text>}
+      </Stack>
+    </Flex>
+  );
+}
+
+type PlanChoiceProps = Readonly<{
+  options: readonly PlanOption[]
+  /** The picked plan's id, or empty text while none is picked. */
+  value: string
+  isDisabled: boolean
+  onChange: (planId: string) => void
+}>;
+
+/** One plan for every picked item. Nothing is preselected. */
+function PlanChoice({ options, value, isDisabled, onChange }: PlanChoiceProps): React.JSX.Element {
+  // Several proposals can be open in one conversation, so each card's controls need ids of their own.
+  const idPrefix = React.useId();
+  return (
+    <Field.Set>
+      <Field.SetTitle>Move to plan</Field.SetTitle>
+      <RadioGroup.Root
+        value={value}
+        disabled={isDisabled}
+        onValueChange={(next) => {
+          if (typeof next === 'string') {
+            onChange(next);
+          }
+        }}
+      >
+        {options.map((option) => (
+          <Field.Root key={option.id} orientation="horizontal">
+            <RadioGroup.Item value={option.id} id={`${idPrefix}-${option.id}`} />
+            <Field.Label htmlFor={`${idPrefix}-${option.id}`}>{option.name}</Field.Label>
+          </Field.Root>
+        ))}
+      </RadioGroup.Root>
+    </Field.Set>
   );
 }
 
@@ -70,21 +159,24 @@ type FooterProps = Readonly<{
   plan: ProposalArguments
   proposal: Proposal
   actions: ProposalActions
+  picked: ReadonlySet<string>
+  planId: string | null
 }>;
 
-function Footer({ plan, proposal, actions }: FooterProps): React.JSX.Element | null {
+function Footer({ plan, proposal, actions, picked, planId }: FooterProps): React.JSX.Element | null {
   const { isBusy, approve, reject, run } = actions;
   if (!isDecided(proposal)) {
-    const ids = plan.operations.map((operation) => operation.id);
+    const ids = plan.operations.map((operation) => operation.id).filter((id) => picked.has(id));
+    const isPlanMissing = plan.planChoice !== null && planId === null;
     return (
       <Card.Footer>
         <Button variant="outline" disabled={isBusy} onClick={() => void reject()}>Reject</Button>
         <Button
           variant={plan.isDestructive ? 'destructive' : undefined}
-          disabled={isBusy}
-          onClick={() => void approve(ids)}
+          disabled={isBusy || ids.length === 0 || isPlanMissing}
+          onClick={() => void approve(ids, planId)}
         >
-          Approve
+          {ids.length === plan.operations.length ? 'Approve' : `Approve ${ids.length}`}
         </Button>
       </Card.Footer>
     );
@@ -129,28 +221,58 @@ function buttonsOf(proposal: Proposal | undefined): Buttons {
   return proposal.operations.some((operation) => operation.status === 'approved') ? 'continue' : 'none';
 }
 
+/**
+ * The buttons that took the press go away once it is decided or run, so focus moves to the card's status line. A card
+ * that already showed these buttons when it appeared does not take focus.
+ */
+function useStatusFocus(buttons: Buttons, isBusy: boolean): React.RefObject<HTMLDivElement | null> {
+  const statusRef = React.useRef<HTMLDivElement>(null);
+  const lastButtons = React.useRef(buttons);
+  React.useEffect(() => {
+    const hasChanged = buttons !== lastButtons.current;
+    lastButtons.current = buttons;
+    const isFocusLost = document.activeElement === null || document.activeElement === document.body;
+    if (hasChanged && (isFocusLost || isBusy)) {
+      statusRef.current?.focus();
+    }
+  }, [buttons, isBusy]);
+  return statusRef;
+}
+
+type Picking = Readonly<{ picked: ReadonlySet<string>, toggle: (id: string, isPicked: boolean) => void }>;
+
+/** The changes the admin includes. Every one is included until the admin clears it. */
+function usePicking(ids: readonly string[]): Picking {
+  const [cleared, setCleared] = React.useState<ReadonlySet<string>>(new Set());
+  const picked = new Set(ids.filter((id) => !cleared.has(id)));
+  const toggle = (id: string, isPicked: boolean): void => {
+    const next = new Set(cleared);
+    if (isPicked) {
+      next.delete(id);
+    } else {
+      next.add(id);
+    }
+    setCleared(next);
+  };
+  return { picked, toggle };
+}
+
 /** A proposal that waits for the admin: each change with its current and new value, then Reject and Approve. */
 export function ProposalCard(props: ProposalCardProps): React.JSX.Element | null {
   const { item, proposal, conversationId, answerStatus } = props;
   const plan = parseProposalArguments(item.arguments);
   const actions = useProposalActions(conversationId ?? '', item.call_id);
-  const statusRef = React.useRef<HTMLDivElement>(null);
-  const buttons = buttonsOf(proposal);
-  const lastButtons = React.useRef(buttons);
-  React.useEffect(() => {
-    // The buttons that took the press go away once it is decided or run, so focus moves to the card's status line. A
-    // card that already showed these buttons when it appeared does not take focus.
-    const hasChanged = buttons !== lastButtons.current;
-    lastButtons.current = buttons;
-    const isFocusLost = document.activeElement === null || document.activeElement === document.body;
-    if (hasChanged && (isFocusLost || actions.isBusy)) {
-      statusRef.current?.focus();
-    }
-  }, [buttons, actions.isBusy]);
+  const { picked, toggle } = usePicking(plan?.operations.map((operation) => operation.id) ?? []);
+  const [planId, setPlanId] = React.useState<string | null>(null);
+  const statusRef = useStatusFocus(buttonsOf(proposal), actions.isBusy);
   if (plan === null) {
     return null;
   }
   const isDecidable = proposal !== undefined && conversationId !== null;
+  const isOpen = isDecidable && !isDecided(proposal);
+  const optionOf = (id: string | null | undefined): PlanOption | undefined => (
+    plan.planChoice?.find((option) => option.id === id)
+  );
   const stateOf = (id: string): OperationState | undefined => (
     proposal?.operations.find((operation) => operation.id === id)
   );
@@ -179,16 +301,29 @@ export function ProposalCard(props: ProposalCardProps): React.JSX.Element | null
                 plan={operation}
                 state={stateOf(operation.id)}
                 isRunning={actions.runningId === operation.id}
+                chosen={optionOf(stateOf(operation.id)?.planId ?? (isOpen ? planId : null))}
+                selection={isOpen && plan.operations.length > 1
+                  ? {
+                      isPicked: picked.has(operation.id),
+                      isDisabled: actions.isBusy,
+                      onChange: (isPicked) => toggle(operation.id, isPicked),
+                    }
+                  : null}
               />
             ))}
           </Stack>
+          {isOpen && plan.planChoice !== null
+            ? <PlanChoice options={plan.planChoice} value={planId ?? ''} isDisabled={actions.isBusy} onChange={setPlanId} />
+            : null}
           <Box ref={statusRef} tabIndex={-1} aria-live="polite">
             {actions.error === null ? null : <Text variant="body-sm" tone="destructive">{actions.error}</Text>}
           </Box>
           {isDecidable ? null : <Note>{noteFor(answerStatus)}</Note>}
         </Stack>
       </Card.Content>
-      {isDecidable ? <Footer plan={plan} proposal={proposal} actions={actions} /> : null}
+      {isDecidable
+        ? <Footer plan={plan} proposal={proposal} actions={actions} picked={picked} planId={planId} />
+        : null}
     </Card.Root>
   );
 }

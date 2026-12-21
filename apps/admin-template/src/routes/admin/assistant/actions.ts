@@ -11,6 +11,7 @@ async function runIntent(intent: AssistantIntent, form: FormData): Promise<Assis
       decideProposal(conversationId, callId, {
         kind: 'approve',
         picked: new Set(form.getAll('operation').filter((id) => typeof id === 'string')),
+        planId: readText(form, 'planId') || null,
       });
       return { ok: true, intent, message: 'The changes were approved.' };
     case 'reject':
