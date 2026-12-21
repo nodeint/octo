@@ -12,7 +12,7 @@ import type { ToolName } from '../model/responses';
 import type { ResultLink } from '../model/tool-result';
 import type { Lookup } from './lookups.server';
 
-const orgLink = (orgId: string): string => `/admin/organizations/${orgId}`;
+export const orgLink = (orgId: string): string => `/admin/organizations/${orgId}`;
 
 type Candidate = Readonly<{ organization: Organization, subscription: Subscription }>;
 
@@ -55,7 +55,7 @@ function findCancellationCandidate(): Candidate | null {
   return [...matching].sort(byName).at(0) ?? null;
 }
 
-function describePlan(subscription: Subscription): string {
+export function describePlan(subscription: Subscription): string {
   const plan = findPlan(subscription.planId);
   const { interval, status } = subscription;
   return [plan?.name ?? 'Unknown plan', BILLING_INTERVAL_LABELS[interval], SUBSCRIPTION_STATUS_LABELS[status]].join(' · ');
@@ -146,7 +146,7 @@ export function proposeCancellation(): ProposalArguments | null {
 const INVITED_USERS_LINK = '/admin/users?status=invited';
 
 /** The users page searched for one email: it stays valid whatever the user's status becomes. */
-const userLink = (email: string): string => `/admin/users?${new URLSearchParams({ q: email })}`;
+export const userLink = (email: string): string => `/admin/users?${new URLSearchParams({ q: email })}`;
 const BILLING_LINK = '/admin/billing';
 const LEGACY_PLAN_NAME = 'Legacy';
 

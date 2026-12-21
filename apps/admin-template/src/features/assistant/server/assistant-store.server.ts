@@ -1,19 +1,23 @@
+import { RuleError } from '../../../lib/action';
 import { getMockStore } from '../../../lib/mock-store.server';
+import type { ActivityEntry } from '../model/activity';
 import { AnswerRefusal, type AnswerRequest } from '../model/answer-request';
 import {
   type Answer,
   type Conversation,
   type ConversationSummary,
+  explainTitle,
   isAnswering,
+  normalizeTitle,
   toConversationId,
   toTitle,
   type Turn,
 } from '../model/conversation';
 import { createProposal, parseProposalArguments, type Proposal } from '../model/proposal';
 import type { FunctionCallItem } from '../model/responses';
-import { createSeedConversations } from './assistant-seed';
+import { createSeedAssistant } from './assistant-seed';
 
-type Store = { conversations: Conversation[], nextNumber: number };
+type Store = { conversations: Conversation[], nextNumber: number, activity: ActivityEntry[] };
 
 declare module '../../../lib/mock-store.server' {
   interface MockStores {
@@ -23,8 +27,8 @@ declare module '../../../lib/mock-store.server' {
 
 function getStore(): Store {
   return getMockStore('assistant', () => {
-    const conversations = createSeedConversations(Date.now());
-    return { conversations, nextNumber: conversations.length + 1 };
+    const { conversations, activity } = createSeedAssistant(Date.now());
+    return { conversations, nextNumber: conversations.length + 1, activity };
   });
 }
 
@@ -143,4 +147,56 @@ export function saveProposal(conversationId: string, proposal: Proposal): void {
     ...conversation,
     proposals: conversation.proposals.map((existing) => (existing.callId === proposal.callId ? proposal : existing)),
   });
+}
+
+/** Renames a conversation. Its place in the list stays, because nothing was said in it. */
+export function renameConversation(id: string, title: string): void {
+  const conversation = findConversation(id);
+  if (conversation === undefined) {
+    throw new RuleError('This conversation no longer exists.');
+  }
+  const normalized = normalizeTitle(title);
+  const problem = explainTitle(normalized);
+  if (problem !== null) {
+    throw new RuleError(problem);
+  }
+  replaceConversation({ ...conversation, title: normalized });
+}
+
+/**
+ * Deletes a conversation. Its activity entries stay without the link, and the ones still waiting become `not-run`:
+ * nothing is left to run them. An operation that is already running goes on and updates its entry.
+ */
+export function deleteConversation(id: string): void {
+  const store = getStore();
+  if (findConversation(id) === undefined) {
+    throw new RuleError('This conversation no longer exists.');
+  }
+  store.conversations = store.conversations.filter((conversation) => conversation.id !== id);
+  store.activity = store.activity.map((entry) => {
+    if (entry.conversationId !== id) {
+      return entry;
+    }
+    return { ...entry, conversationId: null, state: entry.state === 'waiting' ? 'not-run' : entry.state };
+  });
+}
+
+/** Every entry, the latest decision first. Entries of one decision keep the order of their operations. */
+export function listActivity(): readonly ActivityEntry[] {
+  return [...getStore().activity].sort((left, right) => Date.parse(right.decidedAt) - Date.parse(left.decidedAt));
+}
+
+export function addActivity(entries: readonly ActivityEntry[]): void {
+  const store = getStore();
+  store.activity = [...store.activity, ...entries];
+}
+
+export type ActivityProgress = Readonly<Partial<Pick<ActivityEntry, 'state' | 'error' | 'finishedAt'>>>;
+
+/** Updates the entry of one operation. An entry that does not exist is skipped. */
+export function updateActivity(callId: string, operationId: string, progress: ActivityProgress): void {
+  const store = getStore();
+  store.activity = store.activity.map((entry) => (
+    entry.callId === callId && entry.operationId === operationId ? { ...entry, ...progress } : entry
+  ));
 }

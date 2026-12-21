@@ -20,9 +20,13 @@ export const adminRoutes = [
       route('billing', 'routes/admin/billing.tsx'),
       route('invoices', 'routes/admin/invoices.tsx'),
       route('plans', 'routes/admin/plans.tsx'),
-      route('assistant', 'routes/admin/assistant/chat.tsx', [
-        index('routes/admin/assistant/new-chat.tsx'),
-        route('conversations/:conversationId', 'routes/admin/assistant/conversation.tsx'),
+      route('assistant', 'routes/admin/assistant/layout.tsx', [
+        layout('routes/admin/assistant/chat.tsx', [
+          index('routes/admin/assistant/new-chat.tsx'),
+          route('conversations/:conversationId', 'routes/admin/assistant/conversation.tsx'),
+        ]),
+        route('activity', 'routes/admin/assistant/activity.tsx'),
+        route('schedules', 'routes/admin/assistant/schedules.tsx'),
       ]),
     ]),
   ]),

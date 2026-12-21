@@ -2,7 +2,7 @@ import type { ActionResult } from '../../../lib/action';
 
 export const ASSISTANT_ACTIONS_PATH = '/admin/assistant/actions';
 
-const INTENTS = ['approve', 'reject', 'run-operation'] as const;
+const INTENTS = ['approve', 'reject', 'run-operation', 'rename', 'delete'] as const;
 export type AssistantIntent = (typeof INTENTS)[number];
 
 export function isAssistantIntent(value: unknown): value is AssistantIntent {

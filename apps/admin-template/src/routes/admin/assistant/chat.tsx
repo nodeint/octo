@@ -1,14 +1,11 @@
 import { Outlet, type ShouldRevalidateFunctionArgs, useParams, useRouteLoaderData, useSearchParams } from 'react-router';
 
-import type { BreadcrumbHandle } from '../../../components/route-breadcrumb';
 import { ChatView } from '../../../features/assistant/components/chat-view';
 import type { ConversationSummary } from '../../../features/assistant/model/conversation';
 import { NEW_CHAT_PATH } from '../../../features/assistant/model/paths';
 import { listConversations } from '../../../features/assistant/server/assistant-store.server';
 import type { Route } from './+types/chat';
 import type { ConversationData } from './conversation';
-
-export const handle = { breadcrumb: 'Assistant' } satisfies BreadcrumbHandle;
 
 export function meta(): Route.MetaDescriptors {
   return [{ title: 'Assistant' }];

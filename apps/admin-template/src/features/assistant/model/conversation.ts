@@ -57,3 +57,18 @@ export function toTitle(message: string): string {
   const text = message.replaceAll(/\s+/gu, ' ').trim();
   return text.length > TITLE_LENGTH ? `${text.slice(0, TITLE_LENGTH - 1).trimEnd()}…` : text;
 }
+
+export const MAX_TITLE_LENGTH = 80;
+
+/** The title as the list shows it: one line, with no spaces at its ends. */
+export function normalizeTitle(text: string): string {
+  return text.replaceAll(/\s+/gu, ' ').trim();
+}
+
+/** Why a normalized title cannot be used, or `null` when it can. */
+export function explainTitle(title: string): string | null {
+  if (title === '') {
+    return 'Give the conversation a title.';
+  }
+  return title.length > MAX_TITLE_LENGTH ? `Keep the title to ${MAX_TITLE_LENGTH} characters or fewer.` : null;
+}

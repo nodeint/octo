@@ -2,7 +2,8 @@ import { RuleError } from '../../../lib/action';
 import { cancelSubscription, changeSubscription } from '../../billing/server/subscription-store.server';
 import { setOrganizationStatus } from '../../organizations/server/organization-store.server';
 import { findPlan } from '../../plans/server/plan-store.server';
-import { setUserStatuses } from '../../users/server/user-store.server';
+import { findCurrentUser, setUserStatuses } from '../../users/server/user-store.server';
+import { toActivityEntry } from '../model/activity';
 import {
   approvePicked,
   type Change,
@@ -17,7 +18,7 @@ import {
   toOutput,
 } from '../model/proposal';
 import type { FunctionCallItem } from '../model/responses';
-import { findProposal, type ProposalRecord, saveProposal } from './assistant-store.server';
+import { addActivity, findProposal, type ProposalRecord, saveProposal, updateActivity } from './assistant-store.server';
 
 const GENERAL_FAILURE = 'This change could not be made. Try again.';
 
@@ -51,6 +52,7 @@ export function decideProposal(conversationId: string, callId: string, decision:
   }
   if (decision.kind === 'reject') {
     save(conversationId, rejectAll(proposal));
+    recordDecision({ conversationId, callItem, state: 'rejected', operationIds: null, planId: null });
     return;
   }
   const { picked, planId } = decision;
@@ -62,6 +64,37 @@ export function decideProposal(conversationId: string, callId: string, decision:
   }
   requireChoice(callItem, planId);
   save(conversationId, approvePicked(proposal, picked, planId));
+  recordDecision({ conversationId, callItem, state: 'waiting', operationIds: picked, planId });
+}
+
+type DecisionRecord = Readonly<{
+  conversationId: string
+  callItem: FunctionCallItem
+  state: 'rejected' | 'waiting'
+  /** The operations the decision applies to; `null` for all of them. Skipped ones have no entry. */
+  operationIds: ReadonlySet<string> | null
+  planId: string | null
+}>;
+
+/** Writes the activity entries of a decision, in the same step as the decision. */
+function recordDecision({ conversationId, callItem, state, operationIds, planId }: DecisionRecord): void {
+  const plan = parseProposalArguments(callItem.arguments);
+  if (plan === null) {
+    return;
+  }
+  const pickedPlanName = planId === null ? null : (findPlan(planId)?.name ?? null);
+  const decision = {
+    callId: callItem.call_id,
+    conversationId,
+    approver: findCurrentUser().name,
+    decidedAt: new Date().toISOString(),
+    state,
+  } as const;
+  addActivity(
+    plan.operations
+      .filter((operation) => operationIds === null || operationIds.has(operation.id))
+      .map((operation) => toActivityEntry(decision, operation, pickedPlanName)),
+  );
 }
 
 /** A proposal with a plan choice needs one of the plans it offered, and one that can still be chosen now. */
@@ -134,6 +167,7 @@ export async function runOperation(conversationId: string, callId: string, opera
   const change = requireChange(record, operationId);
   const running: OperationState = { ...operation, status: 'running' };
   save(conversationId, setOperation(record.proposal, running));
+  updateActivity(callId, operationId, { state: 'running' });
   let finished: OperationState;
   try {
     await apply(change, operation.planId);
@@ -141,6 +175,12 @@ export async function runOperation(conversationId: string, callId: string, opera
   } catch (error) {
     finished = { ...running, status: 'failed', error: toFailure(error) };
   }
+  // The entry is updated even if the conversation was deleted during the wait: the operation ran all the same.
+  updateActivity(callId, operationId, {
+    state: finished.status === 'failed' ? 'failed' : 'done',
+    error: finished.error,
+    finishedAt: new Date().toISOString(),
+  });
   // The proposal is read again: other operations may have finished during the wait.
   const latest = findProposal(conversationId, callId);
   if (latest !== undefined) {

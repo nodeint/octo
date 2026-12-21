@@ -110,4 +110,6 @@
   The assistant can also propose changes: suspending an organization or canceling a subscription, suspending every
   past-due organization, moving Legacy subscribers to a plan the admin picks, and disabling pending invitations. The
   admin picks the items, approves or rejects them on a card, and sees the progress and any failure of each item. An
-  approved change is refused if the record changed after it was proposed.
+  approved change is refused if the record changed after it was proposed. Conversations can be renamed and deleted, an
+  Activity tab lists every approved or rejected change with its approver and how far it has run, and a Schedules tab
+  shows sample recurring tasks that do not run.

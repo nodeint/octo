@@ -1,4 +1,5 @@
 import { type AssistantActionResult, type AssistantIntent, isAssistantIntent } from '../../../features/assistant/model/assistant-action';
+import { deleteConversation, renameConversation } from '../../../features/assistant/server/assistant-store.server';
 import { decideProposal, runOperation } from '../../../features/assistant/server/proposal-runner.server';
 import { readText, runAction } from '../../../lib/action';
 import type { Route } from './+types/actions';
@@ -20,6 +21,12 @@ async function runIntent(intent: AssistantIntent, form: FormData): Promise<Assis
     case 'run-operation':
       await runOperation(conversationId, callId, readText(form, 'operationId'));
       return { ok: true, intent, message: 'The change was run.' };
+    case 'rename':
+      renameConversation(conversationId, readText(form, 'title'));
+      return { ok: true, intent, message: 'The conversation was renamed.' };
+    case 'delete':
+      deleteConversation(conversationId);
+      return { ok: true, intent, message: 'The conversation was deleted.' };
     default: {
       const unreachable: never = intent;
       throw new Error(`Unhandled assistant intent: ${String(unreachable)}`);

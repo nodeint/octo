@@ -9,6 +9,7 @@ import { Stack } from '@workspace/ds/stack';
 import * as React from 'react';
 
 import { type LiveTurn, type Notice, useAnswerStream } from '../hooks/use-answer-stream';
+import { useConversationActions } from '../hooks/use-conversation-actions';
 import { useFollowScroll } from '../hooks/use-follow-scroll';
 import {
   type Conversation,
@@ -20,6 +21,7 @@ import {
 import type { Proposal } from '../model/proposal';
 import { type ScriptId, suggestScripts } from '../model/scripts';
 import { Composer } from './composer';
+import { type ConversationDialog,ConversationDialogs } from './conversation-dialogs';
 import { ConversationList } from './conversation-list';
 import { ConversationNotFound } from './conversation-not-found';
 import { Suggestions } from './suggestions';
@@ -146,6 +148,8 @@ export function ChatView(props: ChatViewProps): React.JSX.Element {
   });
   const follow = useFollowScroll(live?.answer.items);
   const fieldRef = React.useRef<HTMLTextAreaElement>(null);
+  const [dialog, setDialog] = React.useState<ConversationDialog | null>(null);
+  const conversationActions = useConversationActions(currentId);
   const isSubmitted = (message: string, scriptId: ScriptId | null): boolean => {
     follow.follow();
     // The suggestion or Retry button that sent this goes away, so focus moves to the field instead of the page.
@@ -163,11 +167,32 @@ export function ChatView(props: ChatViewProps): React.JSX.Element {
   // With a notice, Retry is on the notice: the last turn is the one it is about, or was saved by the server.
   const turns = toThreadTurns(saved, live, shownNotice === null && canSend ? retry : null);
   const list = (close?: () => void): React.ReactNode => (
-    <ConversationList conversations={conversations} currentId={currentId} now={now} onNavigate={close} />
+    <ConversationList
+      conversations={conversations}
+      currentId={currentId}
+      now={now}
+      onNavigate={close}
+      onRename={(target) => {
+        close?.();
+        setDialog({ kind: 'rename', conversation: target });
+      }}
+      onDelete={(target) => {
+        close?.();
+        setDialog({ kind: 'delete', conversation: target });
+      }}
+    />
+  );
+  const dialogs = (
+    <ConversationDialogs
+      dialog={dialog}
+      actions={conversationActions}
+      onClose={() => setDialog(null)}
+      getFocusAfterDelete={() => fieldRef.current}
+    />
   );
 
   if (conversation === null) {
-    return <ChatLayout list={list}><ConversationNotFound /></ChatLayout>;
+    return <ChatLayout list={list}><ConversationNotFound />{dialogs}</ChatLayout>;
   }
   return (
     <ChatLayout list={list}>
@@ -191,6 +216,7 @@ export function ChatView(props: ChatViewProps): React.JSX.Element {
         onSend={(message) => isSubmitted(message, null)}
         onStop={stop}
       />
+      {dialogs}
     </ChatLayout>
   );
 }
