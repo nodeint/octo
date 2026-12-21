@@ -135,6 +135,9 @@
      * The track is drawn only when data-track is not "false"; the indicator stays either way.
      */
     &[data-variant='line'] {
+      /* The active tab has no fill: the indicator is the underline alone. */
+      --group-action-bg-active: transparent;
+
       padding: var(--tabs-halo);
       border-radius: 0;
 
