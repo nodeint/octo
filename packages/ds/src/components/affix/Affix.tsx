@@ -17,7 +17,7 @@ type AffixState = 'default' | 'fixed' | 'local'
 type AffixOffset = 'inset' | 'xs' | 'sm' | 'md' | 'lg' | (string & {})
 
 const OFFSET_TOKENS: Record<string, string> = {
-  inset: 'var(--inset)',
+  inset: 'var(--inset-block-start)',
   xs: 'var(--space-xs)',
   sm: 'var(--space-sm)',
   md: 'var(--space-md)',

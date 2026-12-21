@@ -51,11 +51,15 @@
 
   /*
    * Adaptive radius: data-media-radius='adaptive' rounds the tile concentrically with the Box that pads it, as the
-   * outer radius (--box-radius) minus the padding (--inset), never below --surface-radius-xs so a tile in a tight
+   * outer radius (--box-radius) minus the largest padding of that Box (--inset-*), never below --surface-radius-xs so a tile in a tight
    * Box stays rounded. Without a Box that declares them it falls back to the step. The border width of the outer Box is not subtracted. Placed after the size block so it wins.
    */
   [data-media='root'][data-media-radius='adaptive'] {
-    --media-radius: max(var(--surface-radius-xs), calc(var(--box-radius, var(--surface-radius-md)) - var(--inset, 0px)));
+    --media-inset-max: max(var(--inset-block-start), var(--inset-block-end), var(--inset-inline-start), var(--inset-inline-end));
+    --media-radius: max(
+      var(--surface-radius-xs),
+      calc(var(--box-radius, var(--surface-radius-md)) - var(--media-inset-max))
+    );
   }
 
   /* data-media-radius='none' squares the frame. */

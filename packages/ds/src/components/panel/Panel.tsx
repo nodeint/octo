@@ -20,8 +20,8 @@ const SizeContext = React.createContext<Size>('md');
 
 /**
  * A vertical Stack with no gap. The Box props pad it (`p`) and round it (`radius`) by the size step, which also
- * declares `--inset` and `--box-radius` for the parts inside; `recipes/panel.css` keeps only the rules a Box prop
- * cannot say.
+ * declares the `--inset-*` values and `--box-radius` for the parts inside; `recipes/panel.css` keeps only the rules a
+ * Box prop cannot say.
  */
 function Root({
   size = 'md',
@@ -152,7 +152,7 @@ namespace HeaderDescription {
   export type Props = HeaderBase.Description.Props;
 }
 
-/** A `Box` for the content between header and footer. It pads its block axis with the panel gap. */
+/** A `Box` for the content between header and footer. It pads its block axis with the inset. */
 function Body({ ...props }: Body.Props): React.JSX.Element {
   return <Box data-panel="body" {...props} />;
 }

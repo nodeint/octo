@@ -45,12 +45,12 @@ type BoxPadding = 'xxs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
 
 /**
  * A side or axis takes a step, `0` to clear the padding that `p` or an axis would give it,
- * or `inset` to pad with the surrounding container's `--inset`.
+ * or `inset` to pad with the surrounding container's padding on that side (`--inset-*`).
  */
 type BoxPaddingSide<Step extends string = BoxPadding> = Step | '0' | 'inset';
 
 /**
- * Which sides cancel the padding of the surrounding container (`--inset`).
+ * Which sides cancel the padding of the surrounding container (`--inset-*`).
  * `x`, `y` and `all` take both sides of an axis or every side; `top`, `bottom`, `start` and `end` take one side
  * (block start, block end, inline start, inline end).
  */
@@ -77,8 +77,10 @@ type BoxHeight =
  */
 type BoxStyleProps = {
   /**
-   * Extends the box to the edges of the container that pads it, by a negative margin of `--inset`.
-   * The container declares `--inset` with the same value as its padding; without one the bleed is 0.
+   * Extends the box to the edges of the container that pads it, by a negative margin of its padding on that side.
+   * The container declares `--inset-block-start`, `--inset-block-end`, `--inset-inline-start` and
+   * `--inset-inline-end` with the same values as its padding; without one the bleed is 0.
+   * A box that pads a side itself and also bleeds it cancels its own padding, not the container's.
    * The box does not pad itself again; give it its own padding to keep content aligned.
    * A list bleeds every side it names, such as `['x', 'top']` for a band that reaches the top and both sides.
    * A bleed over the inline axis (`x`, `all`) sizes the box by its margins and wins over `width`.
@@ -142,9 +144,10 @@ type BoxStyleProps = {
 /** The padding props over one scale of steps. */
 type BoxPaddingProps<Step extends string = BoxPadding> = {
   /**
-   * The padding step on every side. Also sets `--inset` for descendants, so a Box `bleed` inside cancels it.
-   * `inset` pads with the `--inset` of the surrounding container (0 when none declares one) and leaves it unchanged,
-   * so a box that bleeds to the container edge can keep its content aligned: `<Box bleed="x" px="inset">`.
+   * The padding step on every side. Also sets the `--inset-*` values for descendants, so a Box `bleed` inside
+   * cancels it. `inset` pads with the `--inset-*` of the surrounding container (0 when none declares one) and leaves
+   * them unchanged, so a box that bleeds to the container edge can keep its content aligned:
+   * `<Box bleed="x" px="inset">`.
    */
   p?: Step | 'inset';
   /** The inline axis, both start and end. Wins over `p`. */

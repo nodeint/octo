@@ -10,7 +10,7 @@
   }
 
   [data-combobox='list'] {
-    max-height: calc(min(var(--surface-h-lg), var(--available-height)) - var(--inset) * 2);
+    max-height: calc(min(var(--surface-h-lg), var(--available-height)) - var(--inset-block-start) - var(--inset-block-end));
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;

@@ -102,18 +102,19 @@
 }
 
 /*
- * cancel the padding of the container around the box; the container declares it as --inset (0 when none does).
+ * cancel the padding of the container around the box; the container declares it per side as --inset-block-start,
+ * --inset-block-end, --inset-inline-start and --inset-inline-end (0 when none does).
  * data-box-bleed holds one side or a space separated list, so each side is matched as a word.
  */
 [data-box-bleed] {
   &[data-box-bleed~='x'],
   &[data-box-bleed~='all'] {
-    margin-inline: calc(var(--inset) * -1);
+    margin-inline: calc(var(--inset-inline-start) * -1) calc(var(--inset-inline-end) * -1);
   }
 
   &[data-box-bleed~='y'],
   &[data-box-bleed~='all'] {
-    margin-block: calc(var(--inset) * -1);
+    margin-block: calc(var(--inset-block-start) * -1) calc(var(--inset-block-end) * -1);
   }
 
   /* An inline bleed sizes the box by its negative margins, so it wins over `width`. */
@@ -123,19 +124,19 @@
   }
 
   &[data-box-bleed~='top'] {
-    margin-block-start: calc(var(--inset) * -1);
+    margin-block-start: calc(var(--inset-block-start) * -1);
   }
 
   &[data-box-bleed~='bottom'] {
-    margin-block-end: calc(var(--inset) * -1);
+    margin-block-end: calc(var(--inset-block-end) * -1);
   }
 
   &[data-box-bleed~='start'] {
-    margin-inline-start: calc(var(--inset) * -1);
+    margin-inline-start: calc(var(--inset-inline-start) * -1);
   }
 
   &[data-box-bleed~='end'] {
-    margin-inline-end: calc(var(--inset) * -1);
+    margin-inline-end: calc(var(--inset-inline-end) * -1);
   }
 }
 
@@ -959,287 +960,363 @@
   }
 }
 
-/* padding: `p` sets every side and the --inset that a descendant Box bleed cancels. `inset` pads with the inherited --inset and leaves it unchanged. */
+/*
+ * padding: `p` sets every side and the four --inset-* values that a descendant Box bleed cancels, one per side, so a
+ * box padded unevenly tells its descendants the padding of each side. An axis or side sets only its own --inset-*.
+ * `inset` pads with the inherited --inset-* and leaves them unchanged.
+ */
 [data-box-p] {
   &[data-box-p='inset'] {
-    padding: var(--inset);
+    padding-block: var(--inset-block-start) var(--inset-block-end);
+    padding-inline: var(--inset-inline-start) var(--inset-inline-end);
   }
 
   &[data-box-p='xxs'] {
-    --inset: var(--box-pad-xxs);
-    padding: var(--inset);
+    --inset-block-start: var(--box-pad-xxs);
+    --inset-block-end: var(--box-pad-xxs);
+    --inset-inline-start: var(--box-pad-xxs);
+    --inset-inline-end: var(--box-pad-xxs);
+    padding: var(--box-pad-xxs);
   }
 
   &[data-box-p='xs'] {
-    --inset: var(--box-pad-xs);
-    padding: var(--inset);
+    --inset-block-start: var(--box-pad-xs);
+    --inset-block-end: var(--box-pad-xs);
+    --inset-inline-start: var(--box-pad-xs);
+    --inset-inline-end: var(--box-pad-xs);
+    padding: var(--box-pad-xs);
   }
 
   &[data-box-p='sm'] {
-    --inset: var(--box-pad-sm);
-    padding: var(--inset);
+    --inset-block-start: var(--box-pad-sm);
+    --inset-block-end: var(--box-pad-sm);
+    --inset-inline-start: var(--box-pad-sm);
+    --inset-inline-end: var(--box-pad-sm);
+    padding: var(--box-pad-sm);
   }
 
   &[data-box-p='md'] {
-    --inset: var(--box-pad-md);
-    padding: var(--inset);
+    --inset-block-start: var(--box-pad-md);
+    --inset-block-end: var(--box-pad-md);
+    --inset-inline-start: var(--box-pad-md);
+    --inset-inline-end: var(--box-pad-md);
+    padding: var(--box-pad-md);
   }
 
   &[data-box-p='lg'] {
-    --inset: var(--box-pad-lg);
-    padding: var(--inset);
+    --inset-block-start: var(--box-pad-lg);
+    --inset-block-end: var(--box-pad-lg);
+    --inset-inline-start: var(--box-pad-lg);
+    --inset-inline-end: var(--box-pad-lg);
+    padding: var(--box-pad-lg);
   }
 
   &[data-box-p='xl'] {
-    --inset: var(--box-pad-xl);
-    padding: var(--inset);
+    --inset-block-start: var(--box-pad-xl);
+    --inset-block-end: var(--box-pad-xl);
+    --inset-inline-start: var(--box-pad-xl);
+    --inset-inline-end: var(--box-pad-xl);
+    padding: var(--box-pad-xl);
   }
 
   &[data-box-p='2xl'] {
-    --inset: var(--box-pad-2xl);
-    padding: var(--inset);
+    --inset-block-start: var(--box-pad-2xl);
+    --inset-block-end: var(--box-pad-2xl);
+    --inset-inline-start: var(--box-pad-2xl);
+    --inset-inline-end: var(--box-pad-2xl);
+    padding: var(--box-pad-2xl);
   }
-}
-
-/*
- * An axis or side on its own step pads sides unevenly, which one --inset cannot describe.
- * Reset it to 0 so a Box bleed inside does nothing instead of cancelling the wrong amount.
- * `inset` is exempt: it pads with the inherited --inset, so the element keeps it for its own padding and bleed.
- */
-[data-box-px]:not([data-box-px='inset']),
-[data-box-py]:not([data-box-py='inset']),
-[data-box-pt]:not([data-box-pt='inset']),
-[data-box-pb]:not([data-box-pb='inset']),
-[data-box-ps]:not([data-box-ps='inset']),
-[data-box-pe]:not([data-box-pe='inset']) {
-  --inset: 0px;
 }
 
 /* An axis or side on its own step. Later than `p`, so these win. */
 [data-box-px] {
   &[data-box-px='0'] {
+    --inset-inline-start: 0px;
+    --inset-inline-end: 0px;
     padding-inline: 0;
   }
 
   &[data-box-px='inset'] {
-    padding-inline: var(--inset);
+    padding-inline: var(--inset-inline-start) var(--inset-inline-end);
   }
 
   &[data-box-px='xxs'] {
+    --inset-inline-start: var(--box-pad-xxs);
+    --inset-inline-end: var(--box-pad-xxs);
     padding-inline: var(--box-pad-xxs);
   }
 
   &[data-box-px='xs'] {
+    --inset-inline-start: var(--box-pad-xs);
+    --inset-inline-end: var(--box-pad-xs);
     padding-inline: var(--box-pad-xs);
   }
 
   &[data-box-px='sm'] {
+    --inset-inline-start: var(--box-pad-sm);
+    --inset-inline-end: var(--box-pad-sm);
     padding-inline: var(--box-pad-sm);
   }
 
   &[data-box-px='md'] {
+    --inset-inline-start: var(--box-pad-md);
+    --inset-inline-end: var(--box-pad-md);
     padding-inline: var(--box-pad-md);
   }
 
   &[data-box-px='lg'] {
+    --inset-inline-start: var(--box-pad-lg);
+    --inset-inline-end: var(--box-pad-lg);
     padding-inline: var(--box-pad-lg);
   }
 
   &[data-box-px='xl'] {
+    --inset-inline-start: var(--box-pad-xl);
+    --inset-inline-end: var(--box-pad-xl);
     padding-inline: var(--box-pad-xl);
   }
 
   &[data-box-px='2xl'] {
+    --inset-inline-start: var(--box-pad-2xl);
+    --inset-inline-end: var(--box-pad-2xl);
     padding-inline: var(--box-pad-2xl);
   }
 }
 
 [data-box-py] {
   &[data-box-py='0'] {
+    --inset-block-start: 0px;
+    --inset-block-end: 0px;
     padding-block: 0;
   }
 
   &[data-box-py='inset'] {
-    padding-block: var(--inset);
+    padding-block: var(--inset-block-start) var(--inset-block-end);
   }
 
   &[data-box-py='xxs'] {
+    --inset-block-start: var(--box-pad-xxs);
+    --inset-block-end: var(--box-pad-xxs);
     padding-block: var(--box-pad-xxs);
   }
 
   &[data-box-py='xs'] {
+    --inset-block-start: var(--box-pad-xs);
+    --inset-block-end: var(--box-pad-xs);
     padding-block: var(--box-pad-xs);
   }
 
   &[data-box-py='sm'] {
+    --inset-block-start: var(--box-pad-sm);
+    --inset-block-end: var(--box-pad-sm);
     padding-block: var(--box-pad-sm);
   }
 
   &[data-box-py='md'] {
+    --inset-block-start: var(--box-pad-md);
+    --inset-block-end: var(--box-pad-md);
     padding-block: var(--box-pad-md);
   }
 
   &[data-box-py='lg'] {
+    --inset-block-start: var(--box-pad-lg);
+    --inset-block-end: var(--box-pad-lg);
     padding-block: var(--box-pad-lg);
   }
 
   &[data-box-py='xl'] {
+    --inset-block-start: var(--box-pad-xl);
+    --inset-block-end: var(--box-pad-xl);
     padding-block: var(--box-pad-xl);
   }
 
   &[data-box-py='2xl'] {
+    --inset-block-start: var(--box-pad-2xl);
+    --inset-block-end: var(--box-pad-2xl);
     padding-block: var(--box-pad-2xl);
   }
 }
 
 [data-box-pt] {
   &[data-box-pt='0'] {
+    --inset-block-start: 0px;
     padding-block-start: 0;
   }
 
   &[data-box-pt='inset'] {
-    padding-block-start: var(--inset);
+    padding-block-start: var(--inset-block-start);
   }
 
   &[data-box-pt='xxs'] {
+    --inset-block-start: var(--box-pad-xxs);
     padding-block-start: var(--box-pad-xxs);
   }
 
   &[data-box-pt='xs'] {
+    --inset-block-start: var(--box-pad-xs);
     padding-block-start: var(--box-pad-xs);
   }
 
   &[data-box-pt='sm'] {
+    --inset-block-start: var(--box-pad-sm);
     padding-block-start: var(--box-pad-sm);
   }
 
   &[data-box-pt='md'] {
+    --inset-block-start: var(--box-pad-md);
     padding-block-start: var(--box-pad-md);
   }
 
   &[data-box-pt='lg'] {
+    --inset-block-start: var(--box-pad-lg);
     padding-block-start: var(--box-pad-lg);
   }
 
   &[data-box-pt='xl'] {
+    --inset-block-start: var(--box-pad-xl);
     padding-block-start: var(--box-pad-xl);
   }
 
   &[data-box-pt='2xl'] {
+    --inset-block-start: var(--box-pad-2xl);
     padding-block-start: var(--box-pad-2xl);
   }
 }
 
 [data-box-pb] {
   &[data-box-pb='0'] {
+    --inset-block-end: 0px;
     padding-block-end: 0;
   }
 
   &[data-box-pb='inset'] {
-    padding-block-end: var(--inset);
+    padding-block-end: var(--inset-block-end);
   }
 
   &[data-box-pb='xxs'] {
+    --inset-block-end: var(--box-pad-xxs);
     padding-block-end: var(--box-pad-xxs);
   }
 
   &[data-box-pb='xs'] {
+    --inset-block-end: var(--box-pad-xs);
     padding-block-end: var(--box-pad-xs);
   }
 
   &[data-box-pb='sm'] {
+    --inset-block-end: var(--box-pad-sm);
     padding-block-end: var(--box-pad-sm);
   }
 
   &[data-box-pb='md'] {
+    --inset-block-end: var(--box-pad-md);
     padding-block-end: var(--box-pad-md);
   }
 
   &[data-box-pb='lg'] {
+    --inset-block-end: var(--box-pad-lg);
     padding-block-end: var(--box-pad-lg);
   }
 
   &[data-box-pb='xl'] {
+    --inset-block-end: var(--box-pad-xl);
     padding-block-end: var(--box-pad-xl);
   }
 
   &[data-box-pb='2xl'] {
+    --inset-block-end: var(--box-pad-2xl);
     padding-block-end: var(--box-pad-2xl);
   }
 }
 
 [data-box-ps] {
   &[data-box-ps='0'] {
+    --inset-inline-start: 0px;
     padding-inline-start: 0;
   }
 
   &[data-box-ps='inset'] {
-    padding-inline-start: var(--inset);
+    padding-inline-start: var(--inset-inline-start);
   }
 
   &[data-box-ps='xxs'] {
+    --inset-inline-start: var(--box-pad-xxs);
     padding-inline-start: var(--box-pad-xxs);
   }
 
   &[data-box-ps='xs'] {
+    --inset-inline-start: var(--box-pad-xs);
     padding-inline-start: var(--box-pad-xs);
   }
 
   &[data-box-ps='sm'] {
+    --inset-inline-start: var(--box-pad-sm);
     padding-inline-start: var(--box-pad-sm);
   }
 
   &[data-box-ps='md'] {
+    --inset-inline-start: var(--box-pad-md);
     padding-inline-start: var(--box-pad-md);
   }
 
   &[data-box-ps='lg'] {
+    --inset-inline-start: var(--box-pad-lg);
     padding-inline-start: var(--box-pad-lg);
   }
 
   &[data-box-ps='xl'] {
+    --inset-inline-start: var(--box-pad-xl);
     padding-inline-start: var(--box-pad-xl);
   }
 
   &[data-box-ps='2xl'] {
+    --inset-inline-start: var(--box-pad-2xl);
     padding-inline-start: var(--box-pad-2xl);
   }
 }
 
 [data-box-pe] {
   &[data-box-pe='0'] {
+    --inset-inline-end: 0px;
     padding-inline-end: 0;
   }
 
   &[data-box-pe='inset'] {
-    padding-inline-end: var(--inset);
+    padding-inline-end: var(--inset-inline-end);
   }
 
   &[data-box-pe='xxs'] {
+    --inset-inline-end: var(--box-pad-xxs);
     padding-inline-end: var(--box-pad-xxs);
   }
 
   &[data-box-pe='xs'] {
+    --inset-inline-end: var(--box-pad-xs);
     padding-inline-end: var(--box-pad-xs);
   }
 
   &[data-box-pe='sm'] {
+    --inset-inline-end: var(--box-pad-sm);
     padding-inline-end: var(--box-pad-sm);
   }
 
   &[data-box-pe='md'] {
+    --inset-inline-end: var(--box-pad-md);
     padding-inline-end: var(--box-pad-md);
   }
 
   &[data-box-pe='lg'] {
+    --inset-inline-end: var(--box-pad-lg);
     padding-inline-end: var(--box-pad-lg);
   }
 
   &[data-box-pe='xl'] {
+    --inset-inline-end: var(--box-pad-xl);
     padding-inline-end: var(--box-pad-xl);
   }
 
   &[data-box-pe='2xl'] {
+    --inset-inline-end: var(--box-pad-2xl);
     padding-inline-end: var(--box-pad-2xl);
   }
 }

@@ -38,7 +38,7 @@ const VARIANTS = [
 
 /**
  * A labelled Box. It pads with `p="md"` only when the caller sets no padding prop or `bleed`: an axis or side
- * overrides `p` and resets `--inset`, so a default would change the caller's padding.
+ * overrides `p`, so a default would change the caller's padding.
  */
 function Sample({ label, children, ...props }: Box.Props & { label?: string }): React.JSX.Element {
   const hasPadding = PADDING_PROPS.some((name) => props[name] !== undefined);
@@ -621,7 +621,7 @@ export const Bleed: Story = {
     storyWidth: 'md',
     docs: {
       description: {
-        story: 'The container declares `--inset` with its padding, `bleed` cancels it, and `p="inset"` or `px="inset"` pads the bleeding box back.',
+        story: 'The container declares its padding per side as `--inset-*`, `bleed` cancels it, and `p="inset"` or `px="inset"` pads the bleeding box back.',
       },
     },
   },
@@ -636,6 +636,25 @@ export const Bleed: Story = {
   ),
 };
 
+export const BleedUnevenPadding: Story = {
+  parameters: {
+    storyWidth: 'md',
+    docs: {
+      description: {
+        story: 'A container that pads each axis on its own step tells its descendants the padding of every side, so a bleeding child reaches each edge exactly: the inline axis by `xl`, the block axis by `sm`.',
+      },
+    },
+  },
+  render: () => (
+    <Sample bordered radius="md" px="xl" py="sm">
+      <Stack>
+        <Sample bordered label="Inside the container padding" />
+        <Sample bleed="all" p="inset" variant="secondary" label='bleed="all" p="inset"' />
+      </Stack>
+    </Sample>
+  ),
+};
+
 const INSET_PROPS = ['p', ...SIDE_PADDING_PROPS] as const;
 
 export const InheritedInset: Story = {
@@ -643,7 +662,7 @@ export const InheritedInset: Story = {
     storyWidth: 'md',
     docs: {
       description: {
-        story: '`inset` pads with the `--inset` of the surrounding container, here a box with `p="xl"`; on the axis and side props `0` pads nothing, and `p` compares unset with `inset`.',
+        story: '`inset` pads with the `--inset-*` of the surrounding container, here a box with `p="xl"`; on the axis and side props `0` pads nothing, and `p` compares unset with `inset`.',
       },
     },
   },

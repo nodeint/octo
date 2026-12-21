@@ -20,14 +20,17 @@ type FloatPlacement =
 type FloatOffset = 'inset' | 'xs' | 'sm' | 'md' | 'lg' | (string & {});
 
 const OFFSET_TOKENS: Record<string, string> = {
-  inset: 'var(--inset)',
   xs: 'var(--space-xs)',
   sm: 'var(--space-sm)',
   md: 'var(--space-md)',
   lg: 'var(--space-lg)',
 };
 
-function resolveOffset(offset: FloatOffset | undefined): string | undefined {
+/** `inset` is the padding of the side the element is anchored to; a `center` axis ignores the offset. */
+function resolveOffset(offset: FloatOffset | undefined, insetSide: string): string | undefined {
+  if (offset === 'inset') {
+    return `var(--inset-${insetSide})`;
+  }
   return offset === undefined ? undefined : OFFSET_TOKENS[offset] ?? offset;
 }
 
@@ -63,13 +66,16 @@ function Float({
   style,
   ...props
 }: Float.Props): React.JSX.Element {
+  const [block = 'top', inline = 'end'] = placement.split('-');
+  const blockSide = block === 'bottom' ? 'block-end' : 'block-start';
+  const inlineSide = inline === 'end' ? 'inline-end' : 'inline-start';
   return (
     <Box
       data-float="root"
       className={className}
       style={{
-        '--float-offset-x': resolveOffset(offsetX ?? offset),
-        '--float-offset-y': resolveOffset(offsetY ?? offset),
+        '--float-offset-x': resolveOffset(offsetX ?? offset, inlineSide),
+        '--float-offset-y': resolveOffset(offsetY ?? offset, blockSide),
         ...style,
       } as React.CSSProperties}
       data-float-placement={placement}

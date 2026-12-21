@@ -6,7 +6,7 @@
  *   data-stack-align      start · center · end → the cross axis (stretch when vertical, center when horizontal, without the attribute)
  *   data-stack-wrap       present → flex-wrap: wrap
  * The stack applies only the gap. A box that is padded or rounded reads --stack-inset and --stack-radius
- * on its own root, and sets --inset to --stack-inset so a bleeding child reaches its edge.
+ * on its own root.
  * A component never declares display, flex-direction or gap on a stack.
  */
 [data-stack='root'] {

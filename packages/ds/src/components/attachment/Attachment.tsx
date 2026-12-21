@@ -166,7 +166,7 @@ function Preview({ bleed = false, style, ...props }: Preview.Props): React.JSX.E
         overflow={bleed ? 'hidden' : undefined}
         style={{
           // A bleed sizes the box by its margins, so its basis spans the row plus both insets to take the whole line.
-          flexBasis: bleed ? 'calc(100% + var(--inset) * 2)' : undefined,
+          flexBasis: bleed ? 'calc(100% + var(--inset-inline-start) + var(--inset-inline-end))' : undefined,
           ...style,
         }}
         {...props}

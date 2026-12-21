@@ -4,8 +4,11 @@
  */
 
 :root {
-  /* Inset: padding of one box. --inset is what the nearest container gives its children; Box bleed reads it. */
-  --inset: 0px;
+  /* Inset: padding of one box, per side. These are what the nearest container gives its children; Box bleed reads them. */
+  --inset-block-start: 0px;
+  --inset-block-end: 0px;
+  --inset-inline-start: 0px;
+  --inset-inline-end: 0px;
 
   /* Motion: durations and easings. Prefer these over raw duration-* and ease-*. */
   --motion-duration-fast: 100ms;

@@ -1,6 +1,6 @@
 /*
  * Panel: a vertical Stack with no gap that card, dialog, alert dialog and drawer share. The Box props do the box work:
- * `p` pads it and sets --inset, `radius` rounds it and sets --box-radius, and a header or footer band bleeds, pads,
+ * `p` pads it and sets the --inset-* values, `radius` rounds it and sets --box-radius, and a header or footer band bleeds, pads,
  * draws its rule and paints itself with its own Box props. This file keeps only what a Box prop cannot say: the body
  * type, the clip, the order of the parts, and rules that depend on a neighbor.
  *
@@ -13,13 +13,10 @@
  *   data-panel-figure-bleed     direct panel-figure children bleed to the edge; data-panel-figure-placement leading|trailing moves it to the start or end of the content
  *   data-panel-reveal-scope    hovering or focusing inside it reveals a data-reveal='hover-keep-pressed' media action
  *
- * Size: the Panel size picks p and radius (--space-* and --surface-radius-*). --panel-gap is the one value left here,
- * the block padding of the body and of a part that touches a figure; it is the space step of the same size.
- *   xs  --space-sm    sm  --space-md    md  --space-md    lg  --space-md
+ * Size: the Panel size picks p and radius (--space-* and --surface-radius-*). The block padding of the body and of a
+ * part that touches a figure is the --inset-* that p declares for that side, so it equals the side padding and a bleed cancels it.
  */
 [data-panel='root'] {
-  --panel-gap: var(--space-md);
-
   overflow: hidden;
 
   &[data-panel-transition] {
@@ -34,8 +31,8 @@
 
   & > [data-panel='figure-action'] {
     position: absolute;
-    top: var(--inset);
-    inset-inline-end: var(--inset);
+    top: var(--inset-block-start);
+    inset-inline-end: var(--inset-inline-end);
   }
 }
 
@@ -49,19 +46,19 @@
  */
 [data-panel-figure-bleed] {
   & > [data-panel='figure'] {
-    margin-inline: calc(var(--inset) * -1);
+    margin-inline: calc(var(--inset-inline-start) * -1) calc(var(--inset-inline-end) * -1);
   }
 
   & > [data-panel='figure'][data-panel-figure-placement='leading'],
   & > [data-panel='figure']:not([data-panel-figure-placement]):first-child {
-    margin-block-start: calc(var(--inset) * -1);
+    margin-block-start: calc(var(--inset-block-start) * -1);
     border-top-left-radius: var(--box-radius);
     border-top-right-radius: var(--box-radius);
   }
 
   & > [data-panel='figure']:not([data-panel-figure-placement]):last-child,
   &:not(:has(> [data-panel='footer'])) > [data-panel='figure'][data-panel-figure-placement='trailing'] {
-    margin-block-end: calc(var(--inset) * -1);
+    margin-block-end: calc(var(--inset-block-end) * -1);
     border-bottom-left-radius: var(--box-radius);
     border-bottom-right-radius: var(--box-radius);
   }
@@ -87,7 +84,7 @@
   &:has(> [data-panel='figure'][data-panel-figure-placement='leading']) > [data-panel='header'],
   & > [data-panel='figure']:not([data-panel-figure-placement]) + [data-panel='header'] {
     &:not([data-panel-header-bordered], [data-panel-header-filled]) {
-      padding-block-start: var(--panel-gap);
+      padding-block-start: var(--inset-block-start);
     }
 
     &:is([data-panel-header-bordered], [data-panel-header-filled]) {
@@ -97,17 +94,17 @@
 
   &:has(> [data-panel='figure'][data-panel-figure-placement='trailing']) > [data-panel='header']:not([data-panel-header-bordered], [data-panel-header-filled]),
   & > [data-panel='header']:not([data-panel-header-bordered], [data-panel-header-filled]):has(+ [data-panel='figure']:not([data-panel-figure-placement])) {
-    padding-block-end: var(--panel-gap);
+    padding-block-end: var(--inset-block-end);
   }
 
   /* A plain header directly above a footer: the footer band bleeds to its rule, so the header pads its own end. */
   & > [data-panel='header']:not([data-panel-header-bordered], [data-panel-header-filled]):has(+ [data-panel='footer']) {
-    padding-block-end: var(--panel-gap);
+    padding-block-end: var(--inset-block-end);
   }
 
   &:has(> [data-panel='figure'][data-panel-figure-placement='trailing']) > [data-panel='footer']:not([data-panel-footer-bordered], [data-panel-footer-filled]),
   & > [data-panel='figure']:not([data-panel-figure-placement]) + [data-panel='footer']:not([data-panel-footer-bordered], [data-panel-footer-filled]) {
-    padding-block-start: var(--panel-gap);
+    padding-block-start: var(--inset-block-start);
   }
 }
 
@@ -121,9 +118,9 @@
  * width: 100%, which a negative margin would only shift; auto lets the flex column stretch it to the edges.
  * The content is padded with the inset again on x and the gap on y.
  */
-/* The body and the scroll content pad the block axis by default, where a gap used to space the parts. */
+/* The body and the scroll content pad the block axis by the inset, where a gap used to space the parts. */
 [data-panel='body'] {
-  padding-block: var(--panel-gap);
+  padding-block: var(--inset-block-start) var(--inset-block-end);
 }
 
 /* Last in the panel, the root's own padding already closes it: the gap would double it. */
@@ -135,8 +132,8 @@
   width: auto;
 
   & > [data-scroll-area='viewport'] > * {
-    padding-inline: var(--inset);
-    padding-block: var(--panel-gap);
+    padding-inline: var(--inset-inline-start) var(--inset-inline-end);
+    padding-block: var(--inset-block-start) var(--inset-block-end);
   }
 }
 
