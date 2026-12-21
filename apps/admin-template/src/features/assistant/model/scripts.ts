@@ -1,0 +1,56 @@
+const TOPICS = ['overview', 'billing', 'people'] as const;
+type Topic = (typeof TOPICS)[number];
+
+const SCRIPT_IDS = [
+  'attention',
+  'past-due',
+  'mrr-by-plan',
+  'open-invoices',
+  'pending-invitations',
+] as const;
+export type ScriptId = (typeof SCRIPT_IDS)[number];
+
+export type Script = Readonly<{
+  id: ScriptId
+  /** The text of the suggestion, and the message the admin sends by pressing it. */
+  label: string
+  topic: Topic
+  /** Suggested after this script's answer. */
+  related: readonly ScriptId[]
+}>;
+
+const SCRIPTS: readonly Script[] = [
+  { id: 'attention', label: 'What needs my attention today?', topic: 'overview', related: ['past-due', 'pending-invitations'] },
+  { id: 'past-due', label: 'Which subscriptions are past due?', topic: 'billing', related: ['open-invoices', 'mrr-by-plan'] },
+  { id: 'mrr-by-plan', label: 'Show MRR by plan', topic: 'billing', related: ['past-due', 'open-invoices'] },
+  { id: 'open-invoices', label: 'List open invoices', topic: 'billing', related: ['past-due', 'mrr-by-plan'] },
+  { id: 'pending-invitations', label: 'Who has not accepted their invitation?', topic: 'people', related: ['attention', 'past-due'] },
+];
+
+export function isScriptId(value: unknown): value is ScriptId {
+  return SCRIPT_IDS.some((id) => id === value);
+}
+
+export function findScript(id: ScriptId): Script {
+  const found = SCRIPTS.find((script) => script.id === id);
+  if (found === undefined) {
+    throw new Error(`Script ${id} is not in the catalog.`);
+  }
+  return found;
+}
+
+function firstOfTopic(topic: Topic): readonly Script[] {
+  const first = SCRIPTS.find((script) => script.topic === topic);
+  return first === undefined ? [] : [first];
+}
+
+/** The suggestions after an answer: the script's related ones, or one of each topic after the general reply. */
+export function suggestScripts(scriptId: ScriptId | null): readonly Script[] {
+  if (scriptId !== null) {
+    return findScript(scriptId).related.map(findScript);
+  }
+  return TOPICS.flatMap((topic) => firstOfTopic(topic));
+}
+
+export const GENERAL_REPLY = 'This is a demo: I only answer the suggestions below, so I cannot read what you type. '
+  + 'Press one to see how an answer looks.';

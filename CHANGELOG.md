@@ -104,3 +104,6 @@
 - Add the `textAlign` prop to Box for start, center, and end text alignment.
 - Draw the rounded table border on `Table.Container`, which scrolls horizontally when the table is wider than its frame.
 - Render the default marks in `Checkbox.Root` and `RadioGroup.Item` and the thumb in `Switch.Root`.
+- Add an Assistant page to the admin template at `/admin/assistant`: a scripted chat that looks up past-due
+  subscriptions, MRR, open invoices and pending invitations in the mock data and streams each answer, with its steps,
+  from a `POST /admin/assistant/v1/responses` endpoint. Chats are saved, and an answer can be stopped and retried.

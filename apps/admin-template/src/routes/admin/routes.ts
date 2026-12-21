@@ -7,6 +7,7 @@ export const adminRoutes = [
     route('account/security', 'routes/admin/account-security.ts'),
     route('account/preferences', 'routes/admin/account-preferences.ts'),
     route('notifications', 'routes/admin/notifications.ts'),
+    route('assistant/v1/responses', 'routes/admin/assistant/responses.ts'),
     layout('routes/admin/layout.tsx', [
       index('routes/admin/dashboard.tsx'),
       route('operations', 'routes/admin/dashboard-operations.tsx'),
@@ -18,6 +19,10 @@ export const adminRoutes = [
       route('billing', 'routes/admin/billing.tsx'),
       route('invoices', 'routes/admin/invoices.tsx'),
       route('plans', 'routes/admin/plans.tsx'),
+      route('assistant', 'routes/admin/assistant/chat.tsx', [
+        index('routes/admin/assistant/new-chat.tsx'),
+        route('conversations/:conversationId', 'routes/admin/assistant/conversation.tsx'),
+      ]),
     ]),
   ]),
 ] satisfies RouteConfigEntry[];

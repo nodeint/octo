@@ -31,6 +31,11 @@ export function findCurrentUser(): User {
   return requireUser(CURRENT_USER_ID);
 }
 
+/** Every user. Reads without waiting, like `listAllOrganizations`. */
+export function listAllUsers(): readonly User[] {
+  return getStore().users;
+}
+
 /** Replaces the signed-in user with what `change` makes of them. An error thrown by `change` leaves the store as is. */
 export async function updateCurrentUser(change: (user: User) => User): Promise<User> {
   await simulateLatency();

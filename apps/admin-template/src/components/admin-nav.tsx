@@ -32,6 +32,13 @@ const NAV_GROUPS: readonly NavGroup[] = [
       { label: 'Plans', icon: 'tag', to: '/admin/plans' },
     ],
   },
+  {
+    id: 'tools',
+    label: 'Tools',
+    items: [
+      { label: 'Assistant', icon: 'sparkles', to: '/admin/assistant' },
+    ],
+  },
 ];
 
 function isSelected(item: NavItem, pathname: string): boolean {

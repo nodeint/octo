@@ -65,7 +65,7 @@ function scrollTo(viewport: HTMLElement, top: number, onRunning: (isRunning: boo
  * only handles the window. Pass the returned ref to `AppShell.Main` as `viewportRef`.
  *
  * - A back or forward press returns to the position its history entry last had.
- * - A link to another page starts at the top.
+ * - A link to another page starts at the top. A replace of the address keeps the position.
  * - A change of the search of the same page keeps the position, as the `preventScrollReset` links expect.
  */
 export function useScrollRestoration(): React.RefObject<HTMLDivElement | null> {
@@ -104,7 +104,8 @@ export function useScrollRestoration(): React.RefObject<HTMLDivElement | null> {
       return undefined;
     }
     const remembered = positions.current.get(key);
-    let top = isNewPage ? 0 : undefined;
+    // A replace is the same page under a better address, such as a new chat that gets its saved path.
+    let top = isNewPage && navigationType !== NavigationType.Replace ? 0 : undefined;
     if (navigationType === NavigationType.Pop) {
       top = remembered;
     }

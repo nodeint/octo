@@ -31,6 +31,11 @@ export async function listInvoices(
   return { ...page, rows: page.rows.map((invoice) => ({ ...invoice, orgName: orgNames.get(invoice.orgId) ?? 'Unknown organization' })) };
 }
 
+/** Every invoice. Reads without waiting, like `listAllSubscriptions`. */
+export function listAllInvoices(): readonly Invoice[] {
+  return getStore().invoices;
+}
+
 /** The invoices of one organization, newest first. Reads without waiting, for code already part of a request. */
 export function listInvoicesForOrg(orgId: string): readonly Invoice[] {
   return getStore().invoices
