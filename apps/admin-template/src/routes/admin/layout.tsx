@@ -16,6 +16,7 @@ import { isMetricOnlyChange } from '../../features/dashboard/model/metric';
 import { isOrganizationTabChange } from '../../features/organizations/model/organization-location';
 import type { User } from '../../features/users/model/user';
 import { findCurrentUser } from '../../features/users/server/user-store.server';
+import { useScrollRestoration } from '../../lib/use-scroll-restoration';
 import type { Route } from './+types/layout';
 
 export const handle = { breadcrumb: 'Admin' } satisfies BreadcrumbHandle;
@@ -34,6 +35,7 @@ export function shouldRevalidate(args: ShouldRevalidateFunctionArgs): boolean {
 
 export default function AdminLayout({ loaderData }: Route.ComponentProps): React.ReactElement {
   const { mode, setMode } = useTheme();
+  const viewportRef = useScrollRestoration();
 
   return (
     <Toast.Provider>
@@ -67,7 +69,7 @@ export default function AdminLayout({ loaderData }: Route.ComponentProps): React
                 <LightModeMenu value={mode} onValueChange={setMode} />
               </Stack>
             </AppShell.Header>
-            <AppShell.Main padding="lg">
+            <AppShell.Main padding="lg" viewportRef={viewportRef}>
               <Outlet />
             </AppShell.Main>
           </AppShell.Page>

@@ -94,12 +94,13 @@ function Main({
   padding,
   maxWidth,
   gap,
+  viewportRef,
   children,
   ...props
 }: Main.Props): React.JSX.Element {
   return (
     <ScrollArea.Root data-app-shell="main" render={render ?? <main />} {...props}>
-      <ScrollArea.Viewport data-app-shell="viewport" render={<Flex direction="column" />}>
+      <ScrollArea.Viewport ref={viewportRef} data-app-shell="viewport" render={<Flex direction="column" />}>
         <Flex
           data-app-shell="content"
           direction="column"
@@ -137,6 +138,11 @@ namespace Main {
     maxWidth?: Box.Width;
     /** The space between the children. */
     gap?: Box.Gap;
+    /**
+     * The element that scrolls. The page scrolls inside the area, not in the window, so a router's scroll
+     * restoration cannot reach it: read and set `scrollTop` here to keep the position across navigations.
+     */
+    viewportRef?: React.Ref<HTMLDivElement>;
   };
 }
 

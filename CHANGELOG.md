@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add `viewportRef` to `AppShell.Main`: the element that scrolls, so an app can keep the scroll position of the
+  main area across navigations.
 - Add `DatePicker.Presets`, `DatePicker.Preset` and `DatePicker.usePreset` for quick spans in a range picker, and a
   `today` prop on `DatePicker.RangeRoot`. `Calendar.RangeGroup` now follows a range that changes from outside.
 - Add `Grid.Item`, a child of `Grid` that spans 1 to 6 columns or the full row, with a span per breakpoint.
