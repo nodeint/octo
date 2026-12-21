@@ -22,6 +22,8 @@ Source: `packages/ds/src/components/text/Text.tsx`.
   The native props of that element are typed through `Text<'label'>`.
 - The `overflow` modes `truncate`, `clamp-*`, and `no-wrap` need a bounded width.
   In a box that grows with its text there is nothing to cut.
+- The default `span` is inline, so `truncate` and `align` have no effect on it.
+  Render a block element such as `<p />` or `<div />` for them. `clamp-*` sets its own display.
 
 ## Examples
 
@@ -46,14 +48,14 @@ A tone and a truncated line:
 
 ```tsx
 <Box maxWidth="md">
-  <Text tone="destructive" overflow="truncate">A long error message that does not fit</Text>
+  <Text tone="destructive" overflow="truncate" render={<p />}>A long error message that does not fit</Text>
 </Box>
 ```
 
 A column of figures:
 
 ```tsx
-<Text numeric align="end">1,234.50</Text>
+<Text numeric align="end" render={<p />}>1,234.50</Text>
 ```
 
 ## API reference
@@ -71,7 +73,7 @@ Every prop is optional.
 | `overflow` | `truncate`, `clamp-1`, `clamp-2`, `clamp-3`, `break`, `pre`, `no-wrap` | How long text behaves when it does not fit |
 | `italic` | `boolean` | Default `false` |
 | `numeric` | `boolean` | Tabular figures; default `false` |
-| `render` | An element | Replaces the `span`; its props merge with the text's |
+| `render` | An element, or a render callback | Replaces the `span`; an element's props merge with the text's, and a callback receives the merged props and the state |
 | `className` and native props | | Passed to the element |
 
 The value types are exported as `Text.Role`, `Text.Align`, `Text.Emphasis`, `Text.LineHeight`, and `Text.Overflow`.
