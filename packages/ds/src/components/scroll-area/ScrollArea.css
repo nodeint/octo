@@ -10,13 +10,15 @@
   }
 
   /* A strip sizes to its content, so it does not claim the free space of a column. */
-  [data-scroll-area='root'][data-orientation='horizontal'] {
+  [data-scroll-area='root']:is([data-orientation='horizontal'], [data-orientation='both']) {
     flex: none;
   }
 
   [data-scroll-area='viewport'] {
     width: 100%;
     height: 100%;
+    /* Keeps the z-index of sticky content (a pinned column, a sticky header) below the scrollbar that follows. */
+    isolation: isolate;
     border-radius: inherit;
     outline: none;
     transition-property: color, box-shadow;

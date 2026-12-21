@@ -3,7 +3,8 @@
 import type { RowData } from '@tanstack/react-table';
 import type * as React from 'react';
 
-import type { Box } from '../box';
+import { Box } from '../box';
+import { ScrollArea } from '../scroll-area';
 import { Table } from '../table';
 import { type DataTableInstance, useDataTableContext } from './DataTableContext';
 import { RowsFrame } from './RowsFrame';
@@ -79,34 +80,41 @@ function Content({
   const footerRows = getFilledFooterRows(headerRows);
   return (
     <RowsFrame data-data-table="content" state={state}>
-      <Table.Container
+      <ScrollArea.Root
         data-data-table="container"
-        maxHeight={maxHeight}
-        {...(table.getIsSomeColumnsPinned() ? SURFACE_PAINT : {})}
+        orientation="both"
+        render={<Box bordered radius="md" {...(table.getIsSomeColumnsPinned() ? SURFACE_PAINT : {})} />}
       >
-        <Table.Root data-data-table="table" style={{ minWidth: table.getTotalSize(), ...style }} {...props}>
-          {children}
-          <ColumnGroup table={table} />
-          <Table.Header {...(stickyHeader ? STICKY_HEADER : {})}>
-            {headerRows.map(({ id, headers }) => (
-              <HeaderRow
-                key={id}
-                table={table}
-                headers={headers}
-                paint={stickyHeader ? BAND_PAINT : SURFACE_PAINT}
-              />
-            ))}
-          </Table.Header>
-          <Body table={table} state={state} empty={empty} />
-          {footerRows.length > 0 && rows.length > 0 && (
-            <Table.Footer {...(stickyFooter ? STICKY_FOOTER : {})}>
-              {footerRows.map(({ id, headers }) => (
-                <FooterRow key={id} table={table} headers={headers} />
-              ))}
-            </Table.Footer>
-          )}
-        </Table.Root>
-      </Table.Container>
+        <ScrollArea.Viewport orientation="both" render={<Box maxHeight={maxHeight} />}>
+          <ScrollArea.Content>
+            <Table.Root data-data-table="table" style={{ minWidth: table.getTotalSize(), ...style }} {...props}>
+              {children}
+              <ColumnGroup table={table} />
+              <Table.Header {...(stickyHeader ? STICKY_HEADER : {})}>
+                {headerRows.map(({ id, headers }) => (
+                  <HeaderRow
+                    key={id}
+                    table={table}
+                    headers={headers}
+                    paint={stickyHeader ? BAND_PAINT : SURFACE_PAINT}
+                  />
+                ))}
+              </Table.Header>
+              <Body table={table} state={state} empty={empty} />
+              {footerRows.length > 0 && rows.length > 0 && (
+                <Table.Footer {...(stickyFooter ? STICKY_FOOTER : {})}>
+                  {footerRows.map(({ id, headers }) => (
+                    <FooterRow key={id} table={table} headers={headers} />
+                  ))}
+                </Table.Footer>
+              )}
+            </Table.Root>
+          </ScrollArea.Content>
+        </ScrollArea.Viewport>
+        <ScrollArea.Scrollbar orientation="vertical"><ScrollArea.Thumb /></ScrollArea.Scrollbar>
+        <ScrollArea.Scrollbar orientation="horizontal"><ScrollArea.Thumb /></ScrollArea.Scrollbar>
+        <ScrollArea.Corner />
+      </ScrollArea.Root>
     </RowsFrame>
   );
 }

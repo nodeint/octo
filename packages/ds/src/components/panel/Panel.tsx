@@ -187,7 +187,9 @@ function ScrollAreaRoot({ children, orientation = 'vertical', ...props }: Scroll
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Panel.ScrollArea.Props`
 namespace ScrollAreaRoot {
-  export type Props = ScrollArea.Root.Props;
+  export type Props = Omit<ScrollArea.Root.Props, 'orientation'> & {
+    orientation?: ScrollArea.ScrollbarOrientation;
+  };
 }
 
 /**

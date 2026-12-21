@@ -228,7 +228,7 @@ export const StickyHeaderAndFooter: Story = {
   parameters: { docs: { description: { story: '`maxHeight` scrolls the rows, while `stickyHeader` and `stickyFooter` keep the titles and the total in view.' } } },
   render: () => <Payments columns={COLUMNS_WITH_TOTAL} content={{ maxHeight: 'lg', stickyHeader: true, stickyFooter: true }} />,
   play: async ({ canvas }) => {
-    const frame = canvas.getByRole('table').parentElement;
+    const frame = canvas.getByRole('table').closest<HTMLElement>('[data-scroll-area="viewport"]');
     if (frame === null) {
       throw new Error('The table has no frame');
     }
@@ -251,7 +251,7 @@ export const PinnedColumns: Story = {
     />
   ),
   play: async ({ canvas }) => {
-    const frame = canvas.getByRole('table').parentElement;
+    const frame = canvas.getByRole('table').closest<HTMLElement>('[data-scroll-area="viewport"]');
     if (frame === null) {
       throw new Error('The table has no frame');
     }
@@ -319,7 +319,7 @@ export const ResizableEndPinnedColumn: Story = {
   },
   render: () => <Payments pinning={{ start: ['select', 'status'], end: ['amount', 'actions'] }} />,
   play: async ({ canvas }) => {
-    const frame = canvas.getByRole('table').parentElement;
+    const frame = canvas.getByRole('table').closest<HTMLElement>('[data-scroll-area="viewport"]');
     if (frame === null) {
       throw new Error('The table has no frame');
     }
