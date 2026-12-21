@@ -4,6 +4,7 @@ import { DataTable, type DataTableFeatures } from '@workspace/ds/data-table';
 import { Flex } from '@workspace/ds/flex';
 import { Text } from '@workspace/ds/text';
 import * as React from 'react';
+import { Link } from 'react-router';
 
 import { SubscriptionStatusBadge } from '../../billing/components/subscription-status-badge';
 import { formatDay } from '../../users/model/user-time';
@@ -41,7 +42,9 @@ function nameColumn({ search }: ColumnContext) {
           <Avatar.Fallback tone={row.original.color}>{toInitials(row.original.name)}</Avatar.Fallback>
         </Avatar.Root>
         <Flex direction="column">
-          <Text><Highlighted text={row.original.name} query={search} /></Text>
+          <Link to={`/admin/organizations/${row.original.id}`}>
+            <Text><Highlighted text={row.original.name} query={search} /></Text>
+          </Link>
           <Text variant="body-sm" emphasis="subtle"><Highlighted text={row.original.slug} query={search} /></Text>
         </Flex>
       </Flex>
