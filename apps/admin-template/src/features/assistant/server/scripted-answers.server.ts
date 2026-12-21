@@ -1,7 +1,8 @@
 import { randomUUID } from 'node:crypto';
 
 import { formatMoney } from '../../plans/model/plan-money';
-import type { MessageItem, OutputItem, ToolCallItem } from '../model/responses';
+import { type ProposalArguments, PROPOSE_CHANGES } from '../model/proposal';
+import type { FunctionCallItem, MessageItem, OutputItem, ToolCallItem } from '../model/responses';
 import { GENERAL_REPLY, type ScriptId } from '../model/scripts';
 import type { ToolResult } from '../model/tool-result';
 import {
@@ -13,12 +14,20 @@ import {
   lookupPastDueSubscriptions,
   lookupPendingInvitations,
 } from './lookups.server';
+import {
+  lookupCancellationCandidate,
+  lookupSuspensionCandidate,
+  proposeCancellation,
+  proposeSuspension,
+} from './proposals.server';
 
 type ScriptPlan = Readonly<{
   /** Runs when the answer is built, so each answer reads the stores as they are then. */
   lookups: readonly (() => Lookup)[]
   /** The text of the answer, from what the lookups found. */
   reply: (results: readonly ToolResult[]) => string
+  /** Runs right after the lookups, in the same step, so the proposal is made from what they read. */
+  propose?: () => ProposalArguments | null
 }>;
 
 const ID_HEX_LENGTH = 24;
@@ -90,12 +99,30 @@ function replyForInvitations(results: readonly ToolResult[]): string {
     : `${plural(total, 'person has', 'people have')} not accepted their invitation yet.`;
 }
 
+function replyForSuspension(results: readonly ToolResult[]): string {
+  const record = requireResult(results, 0, 'records').records.at(0);
+  return record === undefined
+    ? 'No active organization is past due, so there is nothing to suspend.'
+    : `${record.title} is past due and has the highest MRR (${record.detail}). I propose suspending it. `
+      + 'Nothing changes until you approve.';
+}
+
+function replyForCancellation(results: readonly ToolResult[]): string {
+  const record = requireResult(results, 0, 'records').records.at(0);
+  return record === undefined
+    ? 'No suspended organization has a subscription left to cancel.'
+    : `${record.title} is suspended and still has a subscription (${record.detail}). I propose canceling it. `
+      + 'Nothing changes until you approve.';
+}
+
 const PLANS: Readonly<Record<ScriptId, ScriptPlan>> = {
   attention: { lookups: [lookupAttentionSummary, lookupAttentionOrganizations], reply: replyForAttention },
   'past-due': { lookups: [lookupPastDueSubscriptions], reply: replyForPastDue },
   'mrr-by-plan': { lookups: [lookupMrrByPlan], reply: replyForMrr },
   'open-invoices': { lookups: [lookupOpenInvoices], reply: replyForInvoices },
   'pending-invitations': { lookups: [lookupPendingInvitations], reply: replyForInvitations },
+  'suspend-top-mrr': { lookups: [lookupSuspensionCandidate], reply: replyForSuspension, propose: proposeSuspension },
+  'cancel-suspended': { lookups: [lookupCancellationCandidate], reply: replyForCancellation, propose: proposeCancellation },
 };
 
 function toToolCall(lookup: Lookup): ToolCallItem {
@@ -113,6 +140,17 @@ function toMessage(text: string): MessageItem {
   return { type: 'message', id: newId('msg'), role: 'assistant', status: 'completed', content: [{ type: 'output_text', text, annotations: [], logprobs: [] }] };
 }
 
+function toFunctionCall(plan: ProposalArguments): FunctionCallItem {
+  return {
+    type: 'function_call',
+    id: newId('fc'),
+    call_id: newId('call'),
+    name: PROPOSE_CHANGES,
+    arguments: JSON.stringify(plan),
+    status: 'completed',
+  };
+}
+
 /**
  * The finished answer to a script, or the general reply for `null`. It reads the stores now. The responder reveals
  * these items one event at a time.
@@ -124,5 +162,6 @@ export function buildAnswer(scriptId: ScriptId | null): readonly OutputItem[] {
   const plan = PLANS[scriptId];
   const calls = plan.lookups.map((lookup) => toToolCall(lookup()));
   const results = calls.flatMap((call) => (call.result === null ? [] : [call.result]));
-  return [...calls, toMessage(plan.reply(results))];
+  const proposal = plan.propose?.() ?? null;
+  return [...calls, toMessage(plan.reply(results)), ...(proposal === null ? [] : [toFunctionCall(proposal)])];
 }

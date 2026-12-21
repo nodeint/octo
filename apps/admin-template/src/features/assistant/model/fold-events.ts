@@ -1,4 +1,4 @@
-import type { ItemEvent, ItemStatus, MessageItem, OutputItem } from './responses';
+import type { FunctionCallItem, ItemEvent, ItemStatus, MessageItem, OutputItem } from './responses';
 
 function replaceAt(items: readonly OutputItem[], index: number, item: OutputItem): readonly OutputItem[] {
   return items.map((existing, position) => (position === index ? item : existing));
@@ -8,6 +8,14 @@ function requireMessage(items: readonly OutputItem[], index: number, event: Item
   const item = items.at(index);
   if (item?.type !== 'message') {
     throw new Error(`Event ${event.type} names output ${index}, which is not a message.`);
+  }
+  return item;
+}
+
+function requireFunctionCall(items: readonly OutputItem[], index: number, event: ItemEvent): FunctionCallItem {
+  const item = items.at(index);
+  if (item?.type !== 'function_call') {
+    throw new Error(`Event ${event.type} names output ${index}, which is not a function call.`);
   }
   return item;
 }
@@ -42,6 +50,14 @@ export function foldItemEvent(items: readonly OutputItem[], event: ItemEvent): r
     case 'response.output_text.done': {
       const message = requireMessage(items, event.output_index, event);
       return replaceAt(items, event.output_index, withText(message, event.content_index, () => event.text));
+    }
+    case 'response.function_call_arguments.delta': {
+      const call = requireFunctionCall(items, event.output_index, event);
+      return replaceAt(items, event.output_index, { ...call, arguments: call.arguments + event.delta });
+    }
+    case 'response.function_call_arguments.done': {
+      const call = requireFunctionCall(items, event.output_index, event);
+      return replaceAt(items, event.output_index, { ...call, arguments: event.arguments });
     }
     case 'response.content_part.done':
       return items;

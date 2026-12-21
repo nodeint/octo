@@ -107,3 +107,5 @@
 - Add an Assistant page to the admin template at `/admin/assistant`: a scripted chat that looks up past-due
   subscriptions, MRR, open invoices and pending invitations in the mock data and streams each answer, with its steps,
   from a `POST /admin/assistant/v1/responses` endpoint. Chats are saved, and an answer can be stopped and retried.
+  The assistant can also propose suspending an organization or canceling a subscription: the admin approves or rejects
+  the change on a card, and an approved change is refused if the record changed after it was proposed.

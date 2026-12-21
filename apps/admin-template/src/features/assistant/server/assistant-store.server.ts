@@ -9,6 +9,8 @@ import {
   toTitle,
   type Turn,
 } from '../model/conversation';
+import { createProposal, parseProposalArguments, type Proposal } from '../model/proposal';
+import type { FunctionCallItem } from '../model/responses';
 import { createSeedConversations } from './assistant-seed';
 
 type Store = { conversations: Conversation[], nextNumber: number };
@@ -80,11 +82,19 @@ export function startTurn(request: AnswerRequest, now: number): StartedTurn {
   const updatedAt = new Date(now).toISOString();
   if (existing === undefined) {
     store.nextNumber += 1;
-    store.conversations.unshift({ id, title: toTitle(message), updatedAt, turns: [turn] });
+    store.conversations.unshift({ id, title: toTitle(message), updatedAt, turns: [turn], proposals: [] });
   } else {
     replaceConversation({ ...existing, updatedAt, turns: [...existing.turns, turn] });
   }
   return { conversationId: id, turnId: turn.id };
+}
+
+/** The proposals of a completed answer: one for each `propose_changes` call whose arguments make a proposal. */
+function toProposals(items: Answer['items']): readonly Proposal[] {
+  return items.flatMap((item) => {
+    const plan = item.type === 'function_call' ? parseProposalArguments(item.arguments) : null;
+    return item.type === 'function_call' && plan !== null ? [createProposal(item.call_id, plan)] : [];
+  });
 }
 
 /** Saves the answer of a turn. A conversation that no longer exists is skipped: nobody is left to read it. */
@@ -94,9 +104,43 @@ export function saveAnswer(turn: StartedTurn, answer: Answer, now: number): void
   if (conversation === undefined) {
     return;
   }
+  // Only a completed answer has proposals the admin can decide (the design's Answer lifecycle).
+  const proposals = answer.status === 'completed' ? [...conversation.proposals, ...toProposals(answer.items)] : conversation.proposals;
   replaceConversation({
     ...conversation,
     updatedAt: new Date(now).toISOString(),
+    proposals,
     turns: conversation.turns.map((turn) => (turn.id === turnId ? { ...turn, answer } : turn)),
+  });
+}
+
+export type ProposalRecord = Readonly<{
+  conversation: Conversation
+  proposal: Proposal
+  /** The answer that holds the call must be complete for the proposal to exist, so this is always a completed one. */
+  callItem: FunctionCallItem
+}>;
+
+/** The proposal of a `propose_changes` call with the call itself, or `undefined` when there is no such proposal. */
+export function findProposal(conversationId: string, callId: string): ProposalRecord | undefined {
+  const conversation = findConversation(conversationId);
+  const proposal = conversation?.proposals.find((candidate) => candidate.callId === callId);
+  const callItem = conversation?.turns
+    .flatMap((turn) => turn.answer.items)
+    .find((item): item is FunctionCallItem => item.type === 'function_call' && item.call_id === callId);
+  return conversation === undefined || proposal === undefined || callItem === undefined
+    ? undefined
+    : { conversation, proposal, callItem };
+}
+
+/** Saves the new state of a proposal. A conversation or proposal that no longer exists is skipped. */
+export function saveProposal(conversationId: string, proposal: Proposal): void {
+  const conversation = findConversation(conversationId);
+  if (conversation === undefined) {
+    return;
+  }
+  replaceConversation({
+    ...conversation,
+    proposals: conversation.proposals.map((existing) => (existing.callId === proposal.callId ? proposal : existing)),
   });
 }

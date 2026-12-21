@@ -1,3 +1,4 @@
+import type { Proposal } from './proposal';
 import type { OutputItem } from './responses';
 import type { ScriptId } from './scripts';
 
@@ -26,6 +27,8 @@ export type Conversation = Readonly<{
   /** ISO time of the last change; the list sorts by it. */
   updatedAt: string
   turns: readonly Turn[]
+  /** The decisions on the proposals in the answers, one per `propose_changes` call of a completed answer. */
+  proposals: readonly Proposal[]
 }>;
 
 export type ConversationSummary = Readonly<Pick<Conversation, 'id' | 'title' | 'updatedAt'>>;

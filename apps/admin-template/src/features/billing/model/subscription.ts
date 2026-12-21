@@ -24,6 +24,9 @@ export type Subscription = Readonly<{
   canceledAt: string | null
 }>;
 
+/** The part of a subscription that a caller saw and agreed to change. */
+export type PlanTerms = Readonly<Pick<Subscription, 'planId' | 'interval' | 'status'>>;
+
 export function isBillingInterval(value: unknown): value is BillingInterval {
   return value === 'month' || value === 'year';
 }

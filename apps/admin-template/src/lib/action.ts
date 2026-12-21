@@ -27,6 +27,9 @@ export class RuleError<Field extends string = string> extends Error {
   }
 }
 
+/** The message of the {@link RuleError} a store throws when a record is not what the caller expected (AC10). */
+export const CHANGED_SINCE_PROPOSED = 'Changed since this was proposed.';
+
 /** A text field of the form; a missing field or a file reads as empty. */
 export function readText(form: FormData, key: string): string {
   const value = form.get(key);

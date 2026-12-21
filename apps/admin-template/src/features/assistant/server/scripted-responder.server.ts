@@ -1,5 +1,5 @@
 import type { AnswerRequest } from '../model/answer-request';
-import type { ItemEvent, MessageItem, OutputItem, ToolCallItem } from '../model/responses';
+import type { FunctionCallItem, ItemEvent, MessageItem, OutputItem, ToolCallItem } from '../model/responses';
 import { ScriptError } from './script-error';
 import { buildAnswer } from './scripted-answers.server';
 
@@ -7,6 +7,8 @@ const STEP_MIN_MS = 500;
 const STEP_SPREAD_MS = 500;
 const WORD_MS = 35;
 const WORDS_PER_DELTA = 2;
+const ARGUMENT_CHUNK = 48;
+const ARGUMENT_MS = 25;
 
 function toError(reason: unknown): Error {
   return reason instanceof Error ? reason : new Error('The wait was aborted.');
@@ -68,8 +70,34 @@ async function* revealMessage(
   yield { type: 'response.output_item.done', output_index: index, item };
 }
 
+async function* revealFunctionCall(
+  item: FunctionCallItem,
+  index: number,
+  signal: AbortSignal,
+): AsyncGenerator<ItemEvent> {
+  const base = { item_id: item.id, output_index: index };
+  yield { type: 'response.output_item.added', output_index: index, item: { ...item, status: 'in_progress', arguments: '' } };
+  for (let start = 0; start < item.arguments.length; start += ARGUMENT_CHUNK) {
+    await sleep(ARGUMENT_MS, signal);
+    yield { ...base, type: 'response.function_call_arguments.delta', delta: item.arguments.slice(start, start + ARGUMENT_CHUNK) };
+  }
+  yield { ...base, type: 'response.function_call_arguments.done', arguments: item.arguments };
+  yield { type: 'response.output_item.done', output_index: index, item };
+}
+
 function reveal(item: OutputItem, index: number, signal: AbortSignal): AsyncGenerator<ItemEvent> {
-  return item.type === 'message' ? revealMessage(item, index, signal) : revealToolCall(item, index, signal);
+  switch (item.type) {
+    case 'message':
+      return revealMessage(item, index, signal);
+    case 'function_call':
+      return revealFunctionCall(item, index, signal);
+    case 'octo:tool_call':
+      return revealToolCall(item, index, signal);
+    default: {
+      const unreachable: never = item;
+      throw new Error(`Unknown item ${JSON.stringify(unreachable)}.`);
+    }
+  }
 }
 
 /** How many events of the first item a demo failure lets through, so the failed answer shows something. */

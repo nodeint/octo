@@ -1,4 +1,4 @@
-const TOPICS = ['overview', 'billing', 'people'] as const;
+const TOPICS = ['overview', 'billing', 'people', 'changes'] as const;
 type Topic = (typeof TOPICS)[number];
 
 const SCRIPT_IDS = [
@@ -7,6 +7,8 @@ const SCRIPT_IDS = [
   'mrr-by-plan',
   'open-invoices',
   'pending-invitations',
+  'suspend-top-mrr',
+  'cancel-suspended',
 ] as const;
 export type ScriptId = (typeof SCRIPT_IDS)[number];
 
@@ -25,6 +27,8 @@ const SCRIPTS: readonly Script[] = [
   { id: 'mrr-by-plan', label: 'Show MRR by plan', topic: 'billing', related: ['past-due', 'open-invoices'] },
   { id: 'open-invoices', label: 'List open invoices', topic: 'billing', related: ['past-due', 'mrr-by-plan'] },
   { id: 'pending-invitations', label: 'Who has not accepted their invitation?', topic: 'people', related: ['attention', 'past-due'] },
+  { id: 'suspend-top-mrr', label: 'Suspend the past-due organization with the highest MRR', topic: 'changes', related: ['cancel-suspended', 'attention'] },
+  { id: 'cancel-suspended', label: 'Cancel the subscription of a suspended organization', topic: 'changes', related: ['suspend-top-mrr', 'mrr-by-plan'] },
 ];
 
 export function isScriptId(value: unknown): value is ScriptId {

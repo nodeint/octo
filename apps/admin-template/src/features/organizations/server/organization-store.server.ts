@@ -1,4 +1,4 @@
-import { RuleError } from '../../../lib/action';
+import { CHANGED_SINCE_PROPOSED, RuleError } from '../../../lib/action';
 import { getMockStore, simulateLatency } from '../../../lib/mock-store.server';
 import { SEED_ORGANIZATION_COUNT, toOrganizationId } from '../../billing/server/subscription-seed';
 import { commitSubscription, prepareSubscription } from '../../billing/server/subscription-store.server';
@@ -106,10 +106,22 @@ export async function updateOrganization(id: string, input: OrganizationInput): 
   return updated;
 }
 
-export async function setOrganizationStatus(id: string, status: OrganizationStatus): Promise<Organization> {
+/**
+ * Sets the status. With `expected`, the write is refused when the status is not that one at the moment of the write,
+ * so a change made meanwhile is never overwritten (AC10).
+ */
+export async function setOrganizationStatus(
+  id: string,
+  status: OrganizationStatus,
+  expected?: OrganizationStatus,
+): Promise<Organization> {
   await simulateLatency();
   const store = getStore();
-  const updated: Organization = { ...requireOrganization(id), status };
+  const current = requireOrganization(id);
+  if (expected !== undefined && current.status !== expected) {
+    throw new RuleError(CHANGED_SINCE_PROPOSED);
+  }
+  const updated: Organization = { ...current, status };
   store.organizations = store.organizations.map((organization) => (organization.id === id ? updated : organization));
   return updated;
 }

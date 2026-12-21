@@ -1,4 +1,4 @@
-import { RuleError } from '../../../lib/action';
+import { CHANGED_SINCE_PROPOSED, RuleError } from '../../../lib/action';
 import type { ListPage } from '../../../lib/list-query';
 import { getMockStore, simulateLatency } from '../../../lib/mock-store.server';
 import { toUtcDay } from '../../../lib/utc-day';
@@ -11,6 +11,7 @@ import {
   type BillingStats,
   computeBillingStats,
   countSubscribersByPlan,
+  type PlanTerms,
   type Subscription,
   toAmount,
 } from '../model/subscription';
@@ -151,9 +152,22 @@ export async function changeSubscription(
   return updated;
 }
 
-export async function cancelSubscription(id: string): Promise<Subscription> {
+function isSameTerms(current: PlanTerms, expected: PlanTerms): boolean {
+  return current.planId === expected.planId
+    && current.interval === expected.interval
+    && current.status === expected.status;
+}
+
+/**
+ * Cancels a subscription. With `expected`, the write is refused when the plan, interval or status is not that one at
+ * the moment of the write, before any other rule, so a change made meanwhile is never overwritten (AC10).
+ */
+export async function cancelSubscription(id: string, expected?: PlanTerms): Promise<Subscription> {
   await simulateLatency();
   const current = requireSubscription(id);
+  if (expected !== undefined && !isSameTerms(current, expected)) {
+    throw new RuleError(CHANGED_SINCE_PROPOSED);
+  }
   if (current.status === 'canceled') {
     throw new RuleError('This subscription is already canceled.');
   }

@@ -1,3 +1,4 @@
+import { PROPOSE_CHANGES } from './proposal';
 import type { ToolResult } from './tool-result';
 
 /**
@@ -26,7 +27,9 @@ export type ToolName =
   | 'list_past_due_subscriptions'
   | 'get_mrr_by_plan'
   | 'list_open_invoices'
-  | 'list_pending_invitations';
+  | 'list_pending_invitations'
+  | 'find_suspension_candidate'
+  | 'find_cancellation_candidate';
 
 /** A lookup the server ran itself. */
 export type ToolCallItem = Readonly<{
@@ -40,7 +43,25 @@ export type ToolCallItem = Readonly<{
   result: ToolResult | null
 }>;
 
-export type OutputItem = MessageItem | ToolCallItem;
+/** A standard function call: the proposal that waits for the admin. Its arguments are the proposal as JSON. */
+export type FunctionCallItem = Readonly<{
+  type: 'function_call'
+  id: string
+  call_id: string
+  name: typeof PROPOSE_CHANGES
+  arguments: string
+  status: ItemStatus
+}>;
+
+/** A standard input item: what happened to a function call, saved once the proposal is settled. */
+export type FunctionCallOutputItem = Readonly<{
+  type: 'function_call_output'
+  id: string
+  call_id: string
+  output: string
+}>;
+
+export type OutputItem = MessageItem | ToolCallItem | FunctionCallItem;
 
 type ResponseStatus = 'in_progress' | 'completed' | 'failed';
 
@@ -83,6 +104,18 @@ export type ItemEvent =
     content_index: number
     text: string
     logprobs: readonly never[]
+  }>
+  | Readonly<{
+    type: 'response.function_call_arguments.delta'
+    item_id: string
+    output_index: number
+    delta: string
+  }>
+  | Readonly<{
+    type: 'response.function_call_arguments.done'
+    item_id: string
+    output_index: number
+    arguments: string
   }>
   | Readonly<{
     type: 'response.content_part.done'

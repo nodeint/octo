@@ -17,6 +17,7 @@ import {
   isAnswering,
   type Turn,
 } from '../model/conversation';
+import type { Proposal } from '../model/proposal';
 import { type ScriptId, suggestScripts } from '../model/scripts';
 import { Composer } from './composer';
 import { ConversationList } from './conversation-list';
@@ -68,13 +69,23 @@ function EmptyChat(): React.JSX.Element {
   );
 }
 
-type Saved = Readonly<{ turns: readonly Turn[], last: Turn | undefined, isAnswering: boolean }>;
+type Saved = Readonly<{
+  turns: readonly Turn[]
+  proposals: readonly Proposal[]
+  last: Turn | undefined
+  isAnswering: boolean
+}>;
 
 function readSaved(conversation: Conversation | null | undefined): Saved {
   if (conversation === undefined || conversation === null) {
-    return { turns: [], last: undefined, isAnswering: false };
+    return { turns: [], proposals: [], last: undefined, isAnswering: false };
   }
-  return { turns: conversation.turns, last: findLastTurn(conversation), isAnswering: isAnswering(conversation) };
+  return {
+    turns: conversation.turns,
+    proposals: conversation.proposals,
+    last: findLastTurn(conversation),
+    isAnswering: isAnswering(conversation),
+  };
 }
 
 function canRetryTurn(turn: Turn | undefined): turn is Turn {
@@ -161,7 +172,9 @@ export function ChatView(props: ChatViewProps): React.JSX.Element {
   return (
     <ChatLayout list={list}>
       <Stack gap="xl" flex="1">
-        {turns.length === 0 ? <EmptyChat /> : <Thread turns={turns} />}
+        {turns.length === 0
+          ? <EmptyChat />
+          : <Thread turns={turns} proposals={saved.proposals} conversationId={currentId} />}
         {shownNotice === null ? null : <Alert notice={shownNotice} canRetry={canSend} onRetry={retry} />}
         {live !== null || saved.isAnswering ? null : (
           <Suggestions

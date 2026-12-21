@@ -26,7 +26,7 @@ function toConversation({ scriptId, ageMs }: Sample, index: number, now: number)
     scriptId,
     answer: { status: 'completed', items: buildAnswer(scriptId) },
   };
-  return { id, title: label, updatedAt: new Date(now - ageMs).toISOString(), turns: [turn] };
+  return { id, title: label, updatedAt: new Date(now - ageMs).toISOString(), turns: [turn], proposals: [] };
 }
 
 /** The conversations of a fresh store, which hold lookups only. */

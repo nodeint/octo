@@ -10,4 +10,6 @@ export const TOOL_LABELS: Readonly<Record<ToolName, ToolLabel>> = {
   get_mrr_by_plan: { running: 'Adding up MRR by plan', done: 'Added up MRR by plan' },
   list_open_invoices: { running: 'Reading open invoices', done: 'Read open invoices' },
   list_pending_invitations: { running: 'Reading pending invitations', done: 'Read pending invitations' },
+  find_suspension_candidate: { running: 'Finding the past-due organization with the highest MRR', done: 'Found the past-due organization with the highest MRR' },
+  find_cancellation_candidate: { running: 'Finding a suspended organization to cancel', done: 'Found a suspended organization to cancel' },
 };

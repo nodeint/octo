@@ -8,7 +8,9 @@ import { Text } from '@workspace/ds/text';
 import { Trace } from '@workspace/ds/trace';
 
 import type { Answer } from '../model/conversation';
+import type { Proposal } from '../model/proposal';
 import type { MessageItem, OutputItem } from '../model/responses';
+import { ProposalCard } from './proposal-card';
 import { ToolOutcome, ToolStep } from './tool-step';
 
 function MessageView({ item }: { item: MessageItem }): React.JSX.Element | null {
@@ -25,9 +27,26 @@ function MessageView({ item }: { item: MessageItem }): React.JSX.Element | null 
   );
 }
 
-function ItemView({ item }: { item: OutputItem }): React.JSX.Element | null {
+type ItemViewProps = Readonly<{
+  item: OutputItem
+  answer: Answer
+  proposals: readonly Proposal[]
+  conversationId: string | null
+}>;
+
+function ItemView({ item, answer, proposals, conversationId }: ItemViewProps): React.JSX.Element | null {
   if (item.type === 'message') {
     return <MessageView item={item} />;
+  }
+  if (item.type === 'function_call') {
+    return (
+      <ProposalCard
+        item={item}
+        proposal={proposals.find((proposal) => proposal.callId === item.call_id)}
+        conversationId={conversationId}
+        answerStatus={answer.status}
+      />
+    );
   }
   return (
     <>
@@ -73,10 +92,20 @@ function Ending({ answer, onRetry }: { answer: Answer, onRetry: (() => void) | n
 }
 
 /** The steps, results and text of an answer, and how it ended. `onRetry` is set only on the last answer. */
-export function AnswerView({ answer, onRetry }: { answer: Answer, onRetry: (() => void) | null }): React.JSX.Element {
+type AnswerViewProps = Readonly<{
+  answer: Answer
+  onRetry: (() => void) | null
+  /** The decisions saved in the conversation; none for the live answer. */
+  proposals: readonly Proposal[]
+  conversationId: string | null
+}>;
+
+export function AnswerView({ answer, onRetry, proposals, conversationId }: AnswerViewProps): React.JSX.Element {
   return (
     <Stack gap="md" aria-live={answer.status === 'in_progress' ? 'polite' : undefined}>
-      {answer.items.map((item) => <ItemView key={item.id} item={item} />)}
+      {answer.items.map((item) => (
+        <ItemView key={item.id} item={item} answer={answer} proposals={proposals} conversationId={conversationId} />
+      ))}
       {answer.status === 'in_progress' && answer.items.length === 0
         ? <Spinner aria-label="The assistant is starting to answer" />
         : null}
