@@ -14,6 +14,8 @@ type BoxBorderType = 'solid' | 'dashed' | 'dotted';
  * Without it the box draws no border, except a preset that carries one (`variant="outline"`).
  */
 type BoxBordered = boolean | BoxBorderSide;
+/** The axis a box separates its children along: `y` for stacked children, `x` for side by side ones. */
+type BoxDivided = 'x' | 'y';
 type BoxShadow = 'none' | 'resting' | 'raised' | 'floating' | 'overlay';
 /** A step of the gap scale; `0` removes the gap. */
 type BoxGap = 0 | '0' | 'xxs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl';
@@ -129,6 +131,12 @@ type BoxStyleProps = {
   borderWidth?: BoxBorderWidth;
   /** The border style, used by `bordered`. Default `solid`. */
   borderType?: BoxBorderType;
+  /**
+   * A line between the direct children, none after the last: `y` under each child but the last, `x` after each child
+   * but the last (the inline end edge, so it follows the writing direction). Drawn in the border color, width and type
+   * of `bordered`, so it does not double the box's own border at the ends.
+   */
+  divided?: BoxDivided;
 };
 
 /** The padding props over one scale of steps. */
@@ -160,6 +168,7 @@ export type {
   BoxBorderSide,
   BoxBorderType,
   BoxBorderWidth,
+  BoxDivided,
   BoxGap,
   BoxHeight,
   BoxOffset,

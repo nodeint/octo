@@ -36,7 +36,7 @@ const EVENTS: Readonly<Record<ActivityKind, Readonly<{ icon: Icon.Name, text: st
 function ActivityRow({ item, now }: { item: ActivityItem, now: number }): React.JSX.Element {
   const event = EVENTS[item.kind];
   return (
-    <Table.Row bordered="bottom">
+    <Table.Row>
       <Table.Cell>
         <Flex gap="sm" align="center">
           <Avatar.Root>
@@ -61,7 +61,7 @@ function ActivityRow({ item, now }: { item: ActivityItem, now: number }): React.
 
 function SkeletonRow(): React.JSX.Element {
   return (
-    <Table.Row bordered="bottom">
+    <Table.Row>
       <Table.Cell>
         <Flex gap="sm" align="center">
           <Avatar.Root><Skeleton shape="circle" /></Avatar.Root>
@@ -76,7 +76,7 @@ function SkeletonRow(): React.JSX.Element {
 
 function ActivityTable({ children }: { children: React.ReactNode }): React.JSX.Element {
   return (
-    <Table.Container>
+    <Table.Container bordered={false}>
       <Table.Root>
         <Table.Header>
           <Table.Row>
@@ -120,7 +120,9 @@ export function ActivityCard({ data }: { data: OperationsData | null }): React.J
           <Card.Description>{DESCRIPTION}</Card.Description>
         </Card.HeaderContent>
       </Card.Header>
-      <Card.Content><ActivityBody data={data} /></Card.Content>
+      <Card.Content bleed={['x', 'bottom']}>
+        <ActivityBody data={data} />
+      </Card.Content>
     </Grid.Item>
   );
 }

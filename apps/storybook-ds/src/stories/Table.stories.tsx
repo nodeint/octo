@@ -56,7 +56,7 @@ export const Demo: Story = {
       </Table.Header>
       <Table.Body>
         {INVOICES.map((invoice) => (
-          <Table.Row key={invoice.invoice} bordered="bottom">
+          <Table.Row key={invoice.invoice}>
             <Table.Cell>{invoice.invoice}</Table.Cell>
             <Table.Cell>{invoice.paymentStatus}</Table.Cell>
             <Table.Cell>{invoice.paymentMethod}</Table.Cell>

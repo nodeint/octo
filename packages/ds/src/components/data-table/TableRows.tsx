@@ -143,16 +143,14 @@ function HeaderRow({ table, headers, paint }: HeaderRowProps): React.JSX.Element
 type BodyRowProps = {
   table: DataTableInstance<RowData>
   row: TableRow<DataTableFeatures, RowData>
-  isLast: boolean
 };
 
-function BodyRow({ table, row, isLast }: BodyRowProps): React.JSX.Element {
+function BodyRow({ table, row }: BodyRowProps): React.JSX.Element {
   const isSelected = row.getIsSelected();
   // A pinned cell needs an opaque fill of its own: the columns scroll under it.
   const paint = isSelected ? SELECTED_PAINT : SURFACE_PAINT;
   return (
     <Table.Row
-      bordered={isLast ? false : 'bottom'}
       variant={isSelected ? 'secondary' : undefined}
       data-selected={isSelected ? '' : undefined}
     >

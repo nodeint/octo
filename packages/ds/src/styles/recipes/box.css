@@ -741,6 +741,29 @@
   }
 }
 
+/*
+ * divided: a line between the direct children, none after the last, so a bordered box does not double its own edge.
+ * `y` borders the bottom of each child, `x` its inline end edge. It takes the width, type and color of `bordered`.
+ * The width and type are not inherited, so the box resolves them into --box-divided-* for its children to read.
+ */
+[data-box-divided] {
+  --box-divided-color: var(--variant-border);
+  --box-divided-type: var(--box-border-type, solid);
+  --box-divided-width: var(--box-border-width, var(--box-border-width-default));
+
+  & > :not(:last-child) {
+    border: 0 var(--box-divided-type) var(--box-divided-color);
+  }
+
+  &[data-box-divided='y'] > :not(:last-child) {
+    border-bottom-width: var(--box-divided-width);
+  }
+
+  &[data-box-divided='x'] > :not(:last-child) {
+    border-inline-end-width: var(--box-divided-width);
+  }
+}
+
 /* Shadow */
 [data-box-shadow] {
   &[data-box-shadow='none'] {

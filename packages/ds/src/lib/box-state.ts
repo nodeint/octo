@@ -69,6 +69,7 @@ function toBoxState(input: BoxStateInput): Record<string, string | number | unde
     'box-bordered': input.edge === true ? 'all' : input.edge || undefined,
     'box-border-width': input.borderWidth,
     'box-border-type': input.borderType,
+    'box-divided': input.divided,
   };
 }
 

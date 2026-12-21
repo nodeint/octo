@@ -29,7 +29,7 @@ export function OrganizationMembers({ members }: { members: readonly Member[] })
             </Table.Header>
             <Table.Body>
               {members.map((member) => (
-                <Table.Row key={member.id} bordered="bottom">
+                <Table.Row key={member.id}>
                   <Table.Cell>{member.name}</Table.Cell>
                   <Table.Cell>{member.email}</Table.Cell>
                   <Table.Cell>{ROLE_LABELS[member.role]}</Table.Cell>

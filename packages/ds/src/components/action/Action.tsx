@@ -40,7 +40,7 @@ type ActionUnderline = 'none' | 'hover' | 'always';
 
 type ActionBoxBaseProps<Element extends React.ElementType = 'div'> = useRender.ComponentProps<Element>
   & ActionPaint
-  & Omit<BoxStyleProps, 'radius'>
+  & Omit<BoxStyleProps, 'radius' | 'divided'>
   & BoxPaddingProps<ActionPadding>
   & {
     /** The preset of height, inset, gap and radius. Without it the action takes no preset; the props below size it. */

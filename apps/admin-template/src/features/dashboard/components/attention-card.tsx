@@ -46,7 +46,7 @@ function AttentionLinks({ counts }: { counts: Attention['counts'] }): React.JSX.
 
 function AttentionRow({ row }: { row: Attention['rows'][number] }): React.JSX.Element {
   return (
-    <Table.Row bordered="bottom">
+    <Table.Row>
       <Table.Cell>
         <Flex gap="sm" align="center">
           <Avatar.Root>
@@ -75,7 +75,7 @@ function AttentionRow({ row }: { row: Attention['rows'][number] }): React.JSX.El
 
 function SkeletonRow(): React.JSX.Element {
   return (
-    <Table.Row bordered="bottom">
+    <Table.Row>
       <Table.Cell>
         <Flex gap="sm" align="center">
           <Avatar.Root><Skeleton shape="circle" /></Avatar.Root>
@@ -92,7 +92,7 @@ function SkeletonRow(): React.JSX.Element {
 
 function AttentionTable({ children }: { children: React.ReactNode }): React.JSX.Element {
   return (
-    <Table.Container>
+    <Table.Container bordered={false}>
       <Table.Root>
         <Table.Header>
           <Table.Row>
@@ -137,7 +137,9 @@ export function AttentionCard({ data }: { data: OperationsData | null }): React.
           ? null
           : <Card.HeaderAction><AttentionLinks counts={attention.counts} /></Card.HeaderAction>}
       </Card.Header>
-      <Card.Content><AttentionBody attention={attention} /></Card.Content>
+      <Card.Content bleed={['x', 'bottom']}>
+        <AttentionBody attention={attention} />
+      </Card.Content>
     </Grid.Item>
   );
 }

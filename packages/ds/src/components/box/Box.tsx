@@ -11,6 +11,7 @@ import type {
   BoxBorderSide,
   BoxBorderType,
   BoxBorderWidth,
+  BoxDivided,
   BoxGap,
   BoxHeight,
   BoxOffset,
@@ -127,7 +128,7 @@ function Box({
   pe,
   bordered,
   borderWidth,
-  borderType,
+  borderType, divided,
   className,
   render,
   ...props
@@ -167,7 +168,7 @@ function Box({
       ps,
       pe,
       borderWidth,
-      borderType,
+      borderType, divided,
     }),
     render,
   });
@@ -183,6 +184,7 @@ namespace Box {
   export type BorderSide = BoxBorderSide;
   export type BorderType = BoxBorderType;
   export type BorderWidth = BoxBorderWidth;
+  export type Divided = BoxDivided;
   export type Gap = BoxGap;
   export type Offset = BoxOffset;
   export type Overflow = BoxOverflow;

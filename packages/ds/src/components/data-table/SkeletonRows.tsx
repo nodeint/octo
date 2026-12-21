@@ -13,7 +13,7 @@ type RowProps = {
   paint: Box.Paint
 };
 
-function SkeletonRow({ table, paint, isLast }: RowProps & { isLast: boolean }): React.JSX.Element {
+function SkeletonRow({ table, paint }: RowProps): React.JSX.Element {
   const renderCell = (column: Column<DataTableFeatures, RowData>) => (
     <Table.Cell key={column.id} {...getPinnedProps(column, paint)}>
       <Skeleton size="sm" />
@@ -21,7 +21,7 @@ function SkeletonRow({ table, paint, isLast }: RowProps & { isLast: boolean }): 
     </Table.Cell>
   );
   return (
-    <Table.Row aria-hidden data-data-table="skeleton-row" bordered={isLast ? false : 'bottom'}>
+    <Table.Row aria-hidden data-data-table="skeleton-row">
       {table.getStartVisibleLeafColumns().map(renderCell)}
       {table.getCenterVisibleLeafColumns().map(renderCell)}
       <Table.Cell data-data-table="filler" />
@@ -34,7 +34,7 @@ function SkeletonRow({ table, paint, isLast }: RowProps & { isLast: boolean }): 
 function SkeletonRows({ table, paint }: RowProps): React.JSX.Element[] {
   const count = getPlaceholderCount(table.state.pagination.pageSize);
   return Array.from({ length: count }, (_, index) => (
-    <SkeletonRow key={index} table={table} paint={paint} isLast={index === count - 1} />
+    <SkeletonRow key={index} table={table} paint={paint} />
   ));
 }
 

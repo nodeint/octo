@@ -94,7 +94,7 @@ function InvoicesCard({ invoices }: Pick<OrganizationBillingProps, 'invoices'>):
                   </Table.Header>
                   <Table.Body>
                     {invoices.map((invoice) => (
-                      <Table.Row key={invoice.id} bordered="bottom">
+                      <Table.Row key={invoice.id}>
                         <Table.Cell>{invoice.number}</Table.Cell>
                         <Table.Cell><InvoiceStatusBadge status={invoice.status} /></Table.Cell>
                         <Table.Cell>{formatDay(invoice.issuedAt)}</Table.Cell>

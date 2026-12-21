@@ -45,9 +45,9 @@ function Body({ table, state, empty }: BodyProps): React.JSX.Element {
     );
   }
   return (
-    <Table.Body data-data-table="body" data-refreshing={state === 'refreshing' ? '' : undefined} inert={state === 'refreshing'}>
-      {rows.map((row, index) => (
-        <BodyRow key={row.id} table={table} row={row} isLast={index === rows.length - 1} />
+    <Table.Body data-data-table="body" divided="y" data-refreshing={state === 'refreshing' ? '' : undefined} inert={state === 'refreshing'}>
+      {rows.map((row) => (
+        <BodyRow key={row.id} table={table} row={row} />
       ))}
     </Table.Body>
   );

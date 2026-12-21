@@ -31,7 +31,7 @@ namespace Header {
 }
 
 function Body({ ...props }: Body.Props): React.JSX.Element {
-  return <Box<'tbody'> render={<tbody />} data-table="body" {...props} />;
+  return <Box<'tbody'> render={<tbody />} data-table="body" divided="y" {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Table.Body.Props`
@@ -40,7 +40,7 @@ namespace Body {
 }
 
 function Footer({ ...props }: Footer.Props): React.JSX.Element {
-  return <Box<'tfoot'> render={<tfoot />} data-table="footer" variant="secondary" {...props} />;
+  return <Box<'tfoot'> render={<tfoot />} data-table="footer" variant="secondary" bordered="top" {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Table.Footer.Props`

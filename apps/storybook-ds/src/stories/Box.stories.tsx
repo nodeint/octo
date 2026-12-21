@@ -69,6 +69,7 @@ const meta = {
     radiusBottomStart: { control: 'select', options: [undefined, ...RADII] , description: 'Rounds the bottom-start corner.' },
     radiusBottomEnd: { control: 'select', options: [undefined, ...RADII] , description: 'Rounds the bottom-end corner.' },
     bordered: { control: 'select', options: [undefined, true, 'top', 'right', 'bottom', 'left', 'start', 'end'] , description: 'Draws every edge, or one side. `start` and `end` follow the writing direction.' },
+    divided: { control: 'inline-radio', options: [undefined, 'x', 'y'] , description: 'A line between the direct children, none after the last. `x` follows the writing direction.' },
     maxWidth: { control: 'select', options: [undefined, ...SIZES] , description: 'The widest the box grows: a step of the `--surface-w-*` scale, `full`, or `screen` for the viewport width.' },
     maxHeight: { control: 'select', options: [undefined, ...HEIGHTS, 'full', 'screen', 'available'] , description: 'The tallest the box grows: a step of the `--surface-h-*` scale, `full`, `screen` for the viewport height, or `available` for the space a popup has left.' },
     minWidth: { control: 'select', options: [undefined, ...SIZES] , description: 'The narrowest the box shrinks: a step of the `--surface-w-*` scale, `full`, or `screen` for the viewport width.' },
@@ -268,6 +269,35 @@ export const Borders: Story = {
       <Sample variant="outline" radius="md" label="outline: border from the preset" />
       <Sample tone="blue" emphasis="ghost" bordered radius="md" label="blue ghost bordered: paint border color" />
       <Sample variant="primary" bordered borderWidth="thick" radius="md" label="primary bordered thick" />
+    </Stack>
+  ),
+};
+
+export const Dividers: Story = {
+  parameters: {
+    storyWidth: 'md',
+    docs: {
+      description: {
+        story: '`divided` draws a line between the direct children and none after the last, so with `bordered` the box edge is not doubled. `y` separates stacked children, `x` separates side by side ones and follows the writing direction. It takes the width and type of `borderWidth` and `borderType`.',
+      },
+    },
+  },
+  render: () => (
+    <Stack gap="lg">
+      <Box bordered radius="md" divided="y">
+        <Sample label='divided="y"' />
+        <Sample label="second" />
+        <Sample label="third" />
+      </Box>
+      <Box bordered radius="md" divided="x" style={{ display: 'flex' }}>
+        <Sample label='divided="x"' />
+        <Sample label="second" />
+        <Sample label="third" />
+      </Box>
+      <Box bordered radius="md" divided="y" borderType="dashed" borderWidth="thick">
+        <Sample label="dashed thick" />
+        <Sample label="second" />
+      </Box>
     </Stack>
   ),
 };
