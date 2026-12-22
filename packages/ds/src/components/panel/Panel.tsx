@@ -47,7 +47,6 @@ function Root({
         gap="0"
         p={size}
         radius={size}
-        shadow="raised"
         bordered={true}
         {...paint}
         {...props}

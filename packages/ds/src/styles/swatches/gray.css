@@ -32,19 +32,19 @@
   --gray-subtle-bg-disabled: color-mix(in oklab, var(--gray-subtle-bg) 50%, transparent);
 
   --gray-fg: var(--gray-12);
-  --gray-fg-subtle: color-mix(in oklab, var(--gray-fg) 80%, transparent);
-  --gray-fg-muted: color-mix(in oklab, var(--gray-fg) 60%, transparent);
+  --gray-fg-subtle: color-mix(in oklab, var(--gray-fg) 70%, transparent);
+  --gray-fg-muted: color-mix(in oklab, var(--gray-fg) 50%, transparent);
   
   --gray-bg: var(--gray-1);
   --gray-bg-page: var(--gray-2);
   --gray-bg-elevate: var(--gray-1);
   --gray-bg-secondary: var(--gray-3);
-  --gray-bg-hover: color-mix(in oklab, var(--gray-4) 80%, transparent);
-  --gray-bg-active: color-mix(in oklab, var(--gray-5) 80%, transparent);
+  --gray-bg-hover: color-mix(in oklab, var(--gray-4) 50%, transparent);
+  --gray-bg-active: color-mix(in oklab, var(--gray-5) 60%, transparent);
   --gray-bg-disabled: color-mix(in oklab, var(--gray-bg-secondary) 50%, transparent);
 
-  --gray-border: var(--gray-6);
-  --gray-border-subtle: var(--gray-5);
+  --gray-border: var(--gray-4);
+  --gray-border-subtle: var(--gray-4);
   --gray-border-muted: color-mix(in oklab, var(--gray-border) 50%, transparent);
 }
 

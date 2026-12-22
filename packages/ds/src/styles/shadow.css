@@ -18,14 +18,14 @@
   --ring-edge: color-mix(in oklab, var(--base-border) 25%, transparent);
   --ring-edge-width: 1px;
 
-  --elevation-resting-a1: 4%;
-  --elevation-resting-a2: 3%;
-  --elevation-raised-a1: 10%;
-  --elevation-raised-a2: 12%;
-  --elevation-floating-a1: 4%;
-  --elevation-floating-a2: 12%;
-  --elevation-overlay-a: 8%;
-  --shadow-inset-a: 4%;
+  --elevation-resting-a1: 3%;
+  --elevation-resting-a2: 2%;
+  --elevation-raised-a1: 5%;
+  --elevation-raised-a2: 7%;
+  --elevation-floating-a1: 3%;
+  --elevation-floating-a2: 8%;
+  --elevation-overlay-a: 5%;
+  --shadow-inset-a: 3%;
 }
 
 .dark {

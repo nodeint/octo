@@ -57,6 +57,9 @@ function Header({ render, ...props }: Header.Props): React.JSX.Element {
       px="lg"
       py="sm"
       bordered="bottom"
+      tone="base"
+      emphasis="surface"
+      
       {...props}
     />
   );

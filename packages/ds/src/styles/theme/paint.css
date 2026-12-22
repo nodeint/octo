@@ -46,7 +46,7 @@
   --paint-bg-active: var(--tone-strong-bg);
   --paint-bg-disabled: var(--tone-strong-bg-disabled);
   --paint-fg: var(--tone-strong-fg);
-  --paint-fg-subtle: var(--tone-strong-fg-subtle);
+  --paint-fg-disabled: var(--tone-strong-fg);
   --paint-fg-hover: var(--tone-strong-fg);
   --paint-fg-active: var(--tone-strong-fg);
 }
