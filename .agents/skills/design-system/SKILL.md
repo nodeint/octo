@@ -60,13 +60,13 @@ In the **Shape** column, `Single` is one component and `Compound` is a namespace
 
 | Component | Folder | Shape | Use for |
 | --- | --- | --- | --- |
-| Avatar | `avatar` | Compound | A round picture of a person or entity, with fallback initials |
-| Icon | `icon` | Single | A glyph from the closed icon catalog |
-| Kbd | `kbd` | Compound | A key or shortcut cap |
-| Label | `label` | Single | A label for a control that is not part of a form |
-| Media | `media` | Single | A small square or ratio-shaped icon or image |
+| [Avatar](references/avatar.md) | `avatar` | Compound | A round picture of a person or entity, with fallback initials |
+| [Icon](references/icon.md) | `icon` | Single | A glyph from the icon catalog; `Icon.Provider` supplies the glyphs |
+| [Kbd](references/kbd.md) | `kbd` | Compound | A key or shortcut cap |
+| [Label](references/label.md) | `label` | Single | A label for a control that is not part of a form |
+| [Media](references/media.md) | `media` | Single | A small square or ratio-shaped icon or image |
 | [Text](references/text.md) | `text` | Single | A run of text that follows the type roles |
-| TextHighlight | `text-highlight` | Compound | Marking the parts of text that match a search query |
+| [TextHighlight](references/text-highlight.md) | `text-highlight` | Compound | Marking the parts of text that match a search query |
 
 ### Actions
 
