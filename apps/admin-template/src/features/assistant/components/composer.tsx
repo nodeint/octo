@@ -3,6 +3,9 @@ import { InputGroup } from '@workspace/ds/input-group';
 import { Textarea } from '@workspace/ds/textarea';
 import * as React from 'react';
 
+/** A block addon starts its items at the start edge; the button goes to the end, as in the InputGroup stories. */
+const PUSH_END = { marginInlineStart: 'auto' } as const;
+
 type ComposerProps = Readonly<{
   /** The field, so the page can move focus to it after an action whose button goes away. */
   fieldRef: React.RefObject<HTMLTextAreaElement | null>
@@ -41,7 +44,7 @@ export function Composer({ fieldRef, isAnswering, canSend, onSend, onStop }: Com
         ref={fieldRef}
         aria-label="Message"
         placeholder="Ask about billing, invoices or people"
-        rows={2}
+        rows={1}
         value={text}
         onChange={(event) => setText(event.currentTarget.value)}
         onKeyDown={(event) => {
@@ -54,12 +57,12 @@ export function Composer({ fieldRef, isAnswering, canSend, onSend, onStop }: Com
       <InputGroup.Addon align="block-end">
         {isAnswering
           ? (
-              <InputGroup.Button variant="outline" aria-label="Stop" onClick={stop}>
+              <InputGroup.Button variant="outline" aria-label="Stop" style={PUSH_END} onClick={stop}>
                 <Icon name="square" />
               </InputGroup.Button>
             )
           : (
-              <InputGroup.Button variant="default" aria-label="Send" disabled={message === '' || !canSend} onClick={submit}>
+              <InputGroup.Button variant="default" aria-label="Send" style={PUSH_END} disabled={message === '' || !canSend} onClick={submit}>
                 <Icon name="arrow-up" />
               </InputGroup.Button>
             )}

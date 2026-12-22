@@ -161,3 +161,41 @@ export const OPERATION_STATUS_LABELS: Readonly<Record<OperationStatus, string>> 
   done: 'Done',
   failed: 'Failed',
 };
+
+const SUMMARY_ORDER: readonly OperationStatus[] = ['done', 'failed', 'running', 'approved', 'rejected', 'skipped'];
+
+const SUMMARY_LABELS: Readonly<Record<OperationStatus, string>> = {
+  pending: 'waiting',
+  skipped: 'skipped',
+  rejected: 'rejected',
+  approved: 'waiting to run',
+  running: 'running',
+  done: 'done',
+  failed: 'failed',
+};
+
+function countOf(proposal: Proposal, status: OperationStatus): number {
+  return proposal.operations.filter((operation) => operation.status === status).length;
+}
+
+/** What became of a decided proposal as one line, such as "1 done · 1 failed"; empty text while none is decided. */
+export function summarizeOperations(proposal: Proposal): string {
+  return SUMMARY_ORDER
+    .filter((status) => countOf(proposal, status) > 0)
+    .map((status) => `${countOf(proposal, status)} ${SUMMARY_LABELS[status]}`)
+    .join(' · ');
+}
+
+const MIN_SHARING_OPERATIONS = 2;
+
+/** The old and new value that every operation of a proposal with several changes shares; `null` when they differ. */
+export function findSharedValues(plan: ProposalArguments): Readonly<{ current: string, next: string }> | null {
+  if (plan.operations.length < MIN_SHARING_OPERATIONS) {
+    return null;
+  }
+  const [first] = plan.operations;
+  const isShared = plan.operations.every((operation) => (
+    operation.pricing === null && operation.current === first.current && operation.next === first.next
+  ));
+  return isShared ? { current: first.current, next: first.next } : null;
+}

@@ -19,7 +19,7 @@ function Chips({ scripts, onPick }: ChipsProps): React.JSX.Element {
   return (
     <Flex gap="xs" wrap="wrap">
       {scripts.map((script) => (
-        <Button key={script.id} variant="outline" size="sm" onClick={() => onPick(script)}>
+        <Button key={script.id} variant="secondary" size="sm" onClick={() => onPick(script)}>
           {script.label}
         </Button>
       ))}

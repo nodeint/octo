@@ -1,5 +1,4 @@
 import { Banner } from '@workspace/ds/banner';
-import { Bubble } from '@workspace/ds/bubble';
 import { Button } from '@workspace/ds/button';
 import { Icon } from '@workspace/ds/icon';
 import { Spinner } from '@workspace/ds/spinner';
@@ -19,11 +18,7 @@ function MessageView({ item }: { item: MessageItem }): React.JSX.Element | null 
     return null;
   }
   return (
-    <Bubble.Root variant="secondary">
-      <Bubble.Content>
-        <Text variant="body" render={<p />}>{text}</Text>
-      </Bubble.Content>
-    </Bubble.Root>
+    <Text variant="body" overflow="break" render={<p />}>{text}</Text>
   );
 }
 
@@ -32,9 +27,11 @@ type ItemViewProps = Readonly<{
   answer: Answer
   proposals: readonly Proposal[]
   conversationId: string | null
+  /** The answer proposes changes, which show what its lookups found; their raw result stays on the step. */
+  hasProposal: boolean
 }>;
 
-function ItemView({ item, answer, proposals, conversationId }: ItemViewProps): React.JSX.Element | null {
+function ItemView({ item, answer, proposals, conversationId, hasProposal }: ItemViewProps): React.JSX.Element | null {
   if (item.type === 'message') {
     return <MessageView item={item} />;
   }
@@ -51,7 +48,7 @@ function ItemView({ item, answer, proposals, conversationId }: ItemViewProps): R
   return (
     <>
       <Trace.Root><ToolStep item={item} /></Trace.Root>
-      <ToolOutcome item={item} />
+      {hasProposal ? null : <ToolOutcome item={item} />}
     </>
   );
 }
@@ -101,10 +98,18 @@ type AnswerViewProps = Readonly<{
 }>;
 
 export function AnswerView({ answer, onRetry, proposals, conversationId }: AnswerViewProps): React.JSX.Element {
+  const hasProposal = answer.items.some((item) => item.type === 'function_call');
   return (
     <Stack gap="md" aria-live={answer.status === 'in_progress' ? 'polite' : undefined}>
       {answer.items.map((item) => (
-        <ItemView key={item.id} item={item} answer={answer} proposals={proposals} conversationId={conversationId} />
+        <ItemView
+          key={item.id}
+          item={item}
+          answer={answer}
+          proposals={proposals}
+          conversationId={conversationId}
+          hasProposal={hasProposal}
+        />
       ))}
       {answer.status === 'in_progress' && answer.items.length === 0
         ? <Spinner aria-label="The assistant is starting to answer" />

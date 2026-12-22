@@ -20,6 +20,7 @@ import { formatMoney } from '../../plans/model/plan-money';
 import { type ProposalActions, useProposalActions } from '../hooks/use-proposal-actions';
 import type { Answer } from '../model/conversation';
 import {
+  findSharedValues,
   isDecided,
   OPERATION_STATUS_LABELS,
   type OperationPlan,
@@ -30,6 +31,7 @@ import {
   type Pricing,
   type Proposal,
   type ProposalArguments,
+  summarizeOperations,
 } from '../model/proposal';
 import type { FunctionCallItem } from '../model/responses';
 
@@ -84,11 +86,24 @@ type OperationRowProps = Readonly<{
   isRunning: boolean
   /** The plan the admin picked, or the one saved with the decision. */
   chosen: PlanOption | undefined
+  /** The card's header already shows the change, because every operation makes the same one. */
+  isValuesShared: boolean
   /** `null` once the proposal is decided, or when it has a single change. */
   selection: Selection | null
 }>;
 
-function OperationRow({ plan, state, isRunning, chosen, selection }: OperationRowProps): React.JSX.Element {
+function Transition({ values }: { values: Values }): React.JSX.Element {
+  return (
+    <Flex align="center" gap="xs" wrap="wrap">
+      <Text variant="body-sm" emphasis="muted">{values.current}</Text>
+      <Icon name="arrow-right" aria-hidden />
+      <Text variant="body-sm">{values.next}</Text>
+    </Flex>
+  );
+}
+
+function OperationRow(props: OperationRowProps): React.JSX.Element {
+  const { plan, state, isRunning, chosen, isValuesShared, selection } = props;
   const status: OperationStatus = isRunning ? 'running' : state?.status ?? 'pending';
   const error = state?.error ?? null;
   const values = describeValues(plan, chosen);
@@ -104,16 +119,12 @@ function OperationRow({ plan, state, isRunning, chosen, selection }: OperationRo
               onCheckedChange={selection.onChange}
             />
           )}
-      <Stack gap="xxs">
-        <Flex align="center" justify="space-between" gap="sm" wrap="wrap">
-          <LinkButton render={<Link to={plan.target.to} />}>{plan.target.label}</LinkButton>
+      <Stack gap="xxs" flex="1" minWidth="0">
+        <Flex align="center" justify="space-between" gap="sm">
+          <LinkButton tone="base" render={<Link to={plan.target.to} />}>{plan.target.label}</LinkButton>
           {state === undefined ? null : <Badge tone={TONES[status]} emphasis="solid-subtle">{OPERATION_STATUS_LABELS[status]}</Badge>}
         </Flex>
-        <Flex align="center" gap="xs" wrap="wrap">
-          <Text variant="body-sm" emphasis="muted">{values.current}</Text>
-          <Icon name="arrow-right" aria-hidden />
-          <Text variant="body-sm">{values.next}</Text>
-        </Flex>
+        {isValuesShared ? null : <Transition values={values} />}
         {error === null ? null : <Text variant="body-sm" tone="destructive">{error}</Text>}
       </Stack>
     </Flex>
@@ -257,6 +268,13 @@ function usePicking(ids: readonly string[]): Picking {
   return { picked, toggle };
 }
 
+/** Before a decision the card says nothing happens yet; after it, what became of the changes. */
+function describe(proposal: Proposal | undefined): string {
+  return proposal !== undefined && isDecided(proposal)
+    ? summarizeOperations(proposal)
+    : 'Proposed change. Nothing happens until you approve.';
+}
+
 /** A proposal that waits for the admin: each change with its current and new value, then Reject and Approve. */
 export function ProposalCard(props: ProposalCardProps): React.JSX.Element | null {
   const { item, proposal, conversationId, answerStatus } = props;
@@ -268,6 +286,7 @@ export function ProposalCard(props: ProposalCardProps): React.JSX.Element | null
   if (plan === null) {
     return null;
   }
+  const sharedValues = findSharedValues(plan);
   const isDecidable = proposal !== undefined && conversationId !== null;
   const isOpen = isDecidable && !isDecided(proposal);
   const optionOf = (id: string | null | undefined): PlanOption | undefined => (
@@ -281,7 +300,8 @@ export function ProposalCard(props: ProposalCardProps): React.JSX.Element | null
       <Card.Header>
         <Card.HeaderContent>
           <Card.Title>{plan.title}</Card.Title>
-          <Card.Description>Proposed change. Nothing happens until you approve.</Card.Description>
+          <Card.Description>{describe(proposal)}</Card.Description>
+          {sharedValues === null ? null : <Transition values={sharedValues} />}
         </Card.HeaderContent>
       </Card.Header>
       <Card.Content>
@@ -301,6 +321,7 @@ export function ProposalCard(props: ProposalCardProps): React.JSX.Element | null
                 plan={operation}
                 state={stateOf(operation.id)}
                 isRunning={actions.runningId === operation.id}
+                isValuesShared={sharedValues !== null}
                 chosen={optionOf(stateOf(operation.id)?.planId ?? (isOpen ? planId : null))}
                 selection={isOpen && plan.operations.length > 1
                   ? {

@@ -54,7 +54,7 @@ function Records({ result }: { result: ResultOf<'records'> }): React.JSX.Element
             <Stack gap="xs" render={<ul />}>
               {result.records.map((record) => (
                 <Stack key={record.id} gap="xxs" render={<li />}>
-                  <LinkButton render={<Link to={record.to} />}>{record.title}</LinkButton>
+                  <LinkButton tone="base" render={<Link to={record.to} />}>{record.title}</LinkButton>
                   <Text variant="body-sm" emphasis="muted">{record.detail}</Text>
                 </Stack>
               ))}
@@ -68,7 +68,7 @@ function Records({ result }: { result: ResultOf<'records'> }): React.JSX.Element
 function Cell({ cell }: { cell: TableCell }): React.JSX.Element {
   return cell.to === undefined
     ? <>{cell.text}</>
-    : <LinkButton render={<Link to={cell.to} />}>{cell.text}</LinkButton>;
+    : <LinkButton tone="base" render={<Link to={cell.to} />}>{cell.text}</LinkButton>;
 }
 
 function alignOf(column: TableColumn): 'end' | 'start' {
