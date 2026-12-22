@@ -51,6 +51,7 @@
     "./guide": "./src/components/guide/index.ts",
     "./header": "./src/components/header/index.ts",
     "./icon": "./src/components/icon/index.ts",
+    "./icon/names": "./src/components/icon/iconNames.ts",
     "./icons/lucide": "./src/components/icon/icons/lucide.ts",
     "./icons/phosphor": "./src/components/icon/icons/phosphor.ts",
     "./icons/tabler": "./src/components/icon/icons/tabler.ts",

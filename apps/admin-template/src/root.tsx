@@ -14,6 +14,7 @@ import {
 } from 'react-router';
 
 import type { Route } from './+types/root';
+import { extraIcons } from './lib/extra-icons';
 
 const HTTP_NOT_FOUND = 404;
 
@@ -52,7 +53,7 @@ export function Layout({ children }: { children: React.ReactNode }): React.React
 export default function App(): React.ReactElement {
   return (
     <ThemeProvider>
-      <Icon.Provider pack={lucideIconPack}>
+      <Icon.Provider pack={lucideIconPack} extra={extraIcons}>
         <Outlet />
       </Icon.Provider>
     </ThemeProvider>

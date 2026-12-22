@@ -107,7 +107,7 @@ function SidebarOverlay(
 
 type NavItemProps = {
   href?: string
-  icon?: string
+  icon?: Icon.Name
   selected?: boolean
   badge?: string
   tooltip?: string

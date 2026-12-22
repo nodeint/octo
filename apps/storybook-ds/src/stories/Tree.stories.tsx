@@ -3,6 +3,7 @@ import { Badge } from '@workspace/ds/badge';
 import { Box } from '@workspace/ds/box';
 import { Collapsible } from '@workspace/ds/collapsible';
 import { Guide } from '@workspace/ds/guide';
+import { Icon } from '@workspace/ds/icon';
 import { List } from '@workspace/ds/list';
 import { Tree } from '@workspace/ds/tree';
 import { expect, userEvent, waitFor } from 'storybook/test';
@@ -65,7 +66,7 @@ function Branches({ children }: { children: React.ReactNode }): React.JSX.Elemen
 
 type FolderProps = {
   name: string
-  icon?: string
+  icon?: Icon.Name
   defaultOpen?: boolean
   selected?: boolean
   children: React.ReactNode
@@ -88,7 +89,7 @@ type FileProps = {
   name: string
   selected?: boolean
   badge?: string
-  icon?: string | false
+  icon?: Icon.Name | false
 };
 
 function File({ name, selected, badge, icon = 'file' }: FileProps): React.JSX.Element {

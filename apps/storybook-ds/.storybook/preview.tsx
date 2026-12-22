@@ -16,6 +16,7 @@ import { lucideIconPack } from '@workspace/ds/icons/lucide';
 import type * as React from 'react';
 import { themes } from 'storybook/theming';
 
+import { extraIcons } from '../src/support/extra-icons';
 import { storyLayoutDecorator } from '../src/support/story-width';
 import { APPEARANCE_AXES, DEFAULT_OPTION, INITIAL_APPEARANCE } from './appearance';
 
@@ -37,7 +38,7 @@ const withAppearance: Decorator = (Story, context) => {
 
 /** Every `Icon` needs a pack; Lucide is the one the screenshots use. */
 const withIconPack: Decorator = (Story) => (
-  <Icon.Provider pack={lucideIconPack}>
+  <Icon.Provider pack={lucideIconPack} extra={extraIcons}>
     <Story />
   </Icon.Provider>
 );

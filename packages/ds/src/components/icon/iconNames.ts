@@ -1,115 +1,51 @@
 /**
- * Closed product icon catalog — kebab-case ids (Lucide-equivalent).
- * Grow explicitly per PR: add the id here, then add it to every icon pack (the pack type requires all ids).
+ * Core product icon catalog — kebab-case ids (Lucide-equivalent).
+ * Grow it per PR: add the id here, then add it to every icon pack the design system ships
+ * (their type requires all ids).
  * Consumers pass **names only**; glyphs come from the `Icon.Pack` given to `Icon.Provider`.
+ * An app adds its own names through {@link IconRegistry}.
  */
 export const ICON_NAMES = [
-    'align-vertical-space-around',
-    'app-window',
     'arrow-down',
-    'arrow-down-up',
-    'arrow-left',
-    'arrow-right',
     'arrow-up',
-    'bell',
-    'bolt',
-    'book',
-    'bot',
-    'box',
-    'building',
     'calendar',
     'check',
     'chevron-down',
     'chevron-left',
     'chevron-right',
     'chevron-up',
-    'chevrons-down-up',
     'chevrons-left',
     'chevrons-right',
     'chevrons-up-down',
     'circle-check',
-    'circle-help',
-    'clipboard',
-    'cloud',
-    'code-2',
-    'copy',
-    'cpu',
-    'database',
-    'diamond',
-    'download',
-    'edit',
-    'equal',
-    'eraser',
-    'external-link',
-    'eye',
     'eye-off',
-    'file',
-    'file-archive',
-    'file-audio',
-    'file-image',
-    'file-spreadsheet',
-    'file-text',
-    'file-video',
-    'folder',
-    'globe',
-    'grid',
-    'hash',
-    'heart',
-    'history',
-    'home',
-    'image',
-    'inbox',
     'info',
-    'key-round',
-    'keyboard',
     'laptop',
-    'leaf',
-    'link-2',
-    'list',
-    'list-checks',
-    'list-filter',
-    'loader-2',
-    'loader-circle',
-    'log-in',
-    'log-out',
-    'maximize-2',
     'minus',
     'moon',
     'more-horizontal',
     'octagon-x',
-    'palette',
     'panel-left',
-    'pencil',
-    'pin',
-    'pin-off',
-    'plus',
-    'presentation',
-    'refresh-cw',
-    'scissors',
-    'search',
-    'settings',
-    'settings2',
-    'shield-check',
-    'sparkles',
-    'square',
-    'star',
-    'sticky-note',
     'sun',
-    'tag',
-    'target',
-    'terminal',
-    'trash',
-    'trash-2',
     'triangle-alert',
-    'type',
-    'upload',
-    'user',
-    'user-round',
-    'users',
-    'wifi-off',
-    'workflow',
     'x',
 ] as const;
 
-/** Closed product icon catalog — use this name in new code. */
-export type IconName = (typeof ICON_NAMES)[number];
+/** A name every pack of the design system draws. */
+export type CoreIconName = (typeof ICON_NAMES)[number];
+
+/**
+ * Every name `Icon` accepts: the core catalog, plus the names an app adds by merging into this interface.
+ * Merge them in with a module augmentation, then give their glyphs to `Icon.Provider` through `extra`:
+ *
+ * ```ts
+ * declare module '@workspace/ds/icon/names' {
+ *   interface IconRegistry { invoice: true }
+ * }
+ * ```
+ */
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type -- apps extend it by declaration merging
+export interface IconRegistry extends Record<CoreIconName, true> {}
+
+/** Every name `Icon` accepts: the core catalog plus the names an app registered. */
+export type IconName = keyof IconRegistry;

@@ -5,6 +5,7 @@ import { lucideIconPack } from '@workspace/ds/icons/lucide';
 import { phosphorIconPack } from '@workspace/ds/icons/phosphor';
 import { tablerIconPack } from '@workspace/ds/icons/tabler';
 
+import { extraIcons } from '../support/extra-icons';
 import { Matrix } from '../support/matrix';
 
 const SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const satisfies readonly Icon.Size[];
@@ -13,7 +14,7 @@ const PACKS = {
   lucide: lucideIconPack,
   phosphor: phosphorIconPack,
   tabler: tablerIconPack,
-} as const satisfies Record<(typeof PACK_NAMES)[number], Icon.Pack>;
+} as const satisfies Record<(typeof PACK_NAMES)[number], Icon.CorePack>;
 const TONES = ['base', 'primary', 'destructive', 'success', 'warning', 'info'] as const;
 const EMPHASES = ['strong', 'subtle', 'muted'] as const;
 function CustomMark(props: React.ComponentProps<'svg'>): React.JSX.Element {
@@ -25,7 +26,7 @@ function CustomMark(props: React.ComponentProps<'svg'>): React.JSX.Element {
   );
 }
 
-const NAMES = ['search', 'settings', 'star', 'heart', 'user', 'trash', 'download', 'terminal'] as const;
+const NAMES = ['calendar', 'check', 'info', 'moon', 'sun', 'triangle-alert', 'circle-check', 'panel-left'] as const;
 
 const meta = {
   title: 'Components/Icon',
@@ -54,7 +55,7 @@ const meta = {
     },
     className: { table: { disable: true } },
   },
-  args: { name: 'star', size: 'md' },
+  args: { name: 'calendar', size: 'md' },
   parameters: {
     docs: {
       description: {
@@ -103,7 +104,7 @@ export const Packs: Story = {
   render: (args) => (
     <Matrix rows={PACK_NAMES} columns={NAMES}>
       {(packName, name) => (
-        <Icon.Provider pack={PACKS[packName]}>
+        <Icon.Provider pack={PACKS[packName]} extra={extraIcons}>
           <Icon {...args} name={name} />
         </Icon.Provider>
       )}

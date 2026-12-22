@@ -6,8 +6,8 @@ import type { ComponentType, ReactNode } from 'react';
 
 import { paintName, type SurfaceTone } from '../../lib/paint';
 import type { Text } from '../text';
-import { ICON_NAMES, type IconName } from './iconNames';
-import { type IconGlyph, type IconPack, IconProvider, useIconPack } from './IconProvider';
+import type { IconName } from './iconNames';
+import { type CoreIconPack, type IconExtra, type IconGlyph, type IconPack, IconProvider, useIconPack } from './IconProvider';
 
 
 /** Runtime-only component icon (custom SVG). Prefer a catalog {@link IconName} with {@link Icon}. */
@@ -29,10 +29,10 @@ type IconBaseProps = Omit<React.ComponentProps<'svg'>, 'children'> & {
 
 type IconProps = IconBaseProps & {
   /**
-   * Closed catalog id. `undefined` / `null` / empty → renders nothing.
-   * Host icon id strings accepted; unknown ids throw in development.
+   * A catalog id: a core name or one the app registered in `IconRegistry`. `undefined` / `null` renders nothing.
+   * A name the pack does not draw throws in development.
    */
-  name?: string | null;
+  name?: IconName | null;
   /**
    * A custom SVG element to paint instead of a catalog glyph, such as `<MyLogo />`; it wins over `name`.
    * It receives the icon's size, tone and `className`, so it must paint with `currentColor`
@@ -41,25 +41,21 @@ type IconProps = IconBaseProps & {
   render?: React.ReactElement;
 };
 
-function isPresentName(name: IconProps['name']): name is string {
+function isPresentName(name: IconProps['name']): name is IconName {
   return typeof name === 'string' && name.length > 0;
-}
-
-function isIconName(value: string): value is IconName {
-  return (ICON_NAMES as readonly string[]).includes(value);
 }
 
 const NODE_ENV_PRODUCTION = 'production';
 
-function resolveCatalogName(name: string): IconName | null {
-  if (!isIconName(name)) {
+function resolveGlyph(pack: IconPack, name: IconName): IconGlyph | null {
+  if (!Object.hasOwn(pack, name)) {
     if (process.env.NODE_ENV !== NODE_ENV_PRODUCTION) {
       throw new Error(`[Icon] Unknown catalog icon: ${name}`);
     }
     return null;
   }
 
-  return name;
+  return pack[name];
 }
 
 function iconPaintProps(
@@ -85,7 +81,7 @@ function RenderedIcon(
 }
 
 function CatalogIcon(
-  { name, size = 'md', tone, emphasis, className, ...svgProps }: IconBaseProps & { name?: string | null },
+  { name, size = 'md', tone, emphasis, className, ...svgProps }: IconBaseProps & { name?: IconName | null },
 ): ReactNode {
   const pack = useIconPack();
 
@@ -93,12 +89,10 @@ function CatalogIcon(
     return null;
   }
 
-  const catalogName = resolveCatalogName(name);
-  if (!catalogName) {
+  const Glyph = resolveGlyph(pack, name);
+  if (!Glyph) {
     return null;
   }
-
-  const Glyph = pack[catalogName];
 
   return <Glyph {...svgProps} {...iconPaintProps({ size, tone, emphasis, className })} />;
 }
@@ -129,6 +123,8 @@ namespace Icon {
   export type Component = IconComponent;
   export type Glyph = IconGlyph;
   export type Pack = IconPack;
+  export type CorePack = CoreIconPack;
+  export type Extra = IconExtra;
   /** Gives every `Icon` below it the glyphs of a pack. */
   export const Provider = IconProvider;
 }
