@@ -82,7 +82,6 @@ function ActivityTable({ entries, now }: ActivityViewProps): React.JSX.Element {
   return (
     <Table.Container>
       <Table.Root>
-        <Table.Caption>Approved and rejected changes, the latest first</Table.Caption>
         <Table.Header>
           <Table.Row>
             <Table.Head>Decided</Table.Head>
