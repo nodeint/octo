@@ -63,6 +63,11 @@ const meta = {
       description: '`icon` is a square of the control height; it needs an `aria-label`.',
       table: { defaultValue: { summary: 'default' } },
     },
+    radius: {
+      control: 'inline-radio',
+      options: ['adaptive', 'pill'],
+      description: '`adaptive` rounds concentrically with the surrounding Box; `pill` rounds the ends fully.',
+    },
     disabled: { control: 'boolean', description: 'Native `disabled`: blocks activation and focus.' },
     flush: {
       control: 'select',
@@ -165,6 +170,21 @@ export const Sizes: Story = {
         if (row === 'Text and icon') return <Button size={size}><PlusIcon />Button</Button>;
         return <Button size={size} shape="icon" aria-label={`Add (${size})`}><PlusIcon /></Button>;
       }}
+    </Matrix>
+  ),
+};
+
+export const Radii: Story = {
+  parameters: {
+    docs: { description: { story: '`adaptive` follows the step radius; `pill` rounds the ends fully, so an icon-only button is a circle.' } },
+  },
+  render: () => (
+    <Matrix columns={['adaptive', 'pill'] as const} rows={['Text', 'Icon only'] as const}>
+      {(row, radius) => (
+        row === 'Text'
+          ? <Button radius={radius}>Button</Button>
+          : <Button radius={radius} shape="icon" aria-label={`Add (${radius})`}><PlusIcon /></Button>
+      )}
     </Matrix>
   ),
 };

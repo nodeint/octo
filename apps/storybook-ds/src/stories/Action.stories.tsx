@@ -7,7 +7,7 @@ const VARIANTS = ['primary', 'secondary', 'outline', 'ghost', 'subtle', 'destruc
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
 const PADDINGS = ['xs', 'sm', 'md', 'lg'] as const;
 const GAPS = ['0', ...SIZES] as const;
-const RADII = ['0', 'xs', 'sm', 'md', 'lg'] as const;
+const RADII = ['0', 'xs', 'sm', 'md', 'lg', 'pill'] as const;
 const FLUSHES = ['x', 'start', 'end'] as const;
 const ALIGN_SELVES = ['start', 'center', 'end', 'stretch', 'baseline'] as const;
 const HIDDEN = [
@@ -27,7 +27,7 @@ const meta = {
     p: { control: 'select', options: PADDINGS, description: 'Padding on every side, a step of `--action-inset-*`.' },
     gap: { control: 'select', options: GAPS, description: 'Space between children, a step of `--control-gap-*`.' },
     height: { control: 'select', options: SIZES, description: 'Height, a step of `--control-h-*`, or `full`.' },
-    radius: { control: 'select', options: RADII, description: 'Corner radius, a step of `--action-radius-*`.' },
+    radius: { control: 'select', options: RADII, description: 'Corner radius, a step of `--action-radius-*`, or `pill` for fully rounded ends.' },
     bordered: { control: 'boolean', description: 'Draws the border in the paint\'s border color.' },
     flush: { control: 'select', options: FLUSHES, description: 'Pulls the action out by its inline padding on one side, or both with `x`.' },
     alignSelf: { control: 'select', options: [undefined, ...ALIGN_SELVES], description: 'The cross axis placement in a flex or grid container. See the `AlignSelves` story.' },
@@ -138,7 +138,7 @@ export const Heights: Story = {
 };
 
 export const Radii: Story = {
-  parameters: { docs: { description: { story: 'Every corner radius, read from `--action-radius-*`.' } } },
+  parameters: { docs: { description: { story: 'Every corner radius: the steps read from `--action-radius-*`, and `pill`, which rounds the ends fully.' } } },
   render: () => (
     <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
       {RADII.map((radius) => (

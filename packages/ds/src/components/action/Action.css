@@ -470,4 +470,12 @@
       )
     );
   }
+
+  /*
+   * Pill radius: data-action-radius='pill' rounds the ends fully, whatever the height, so an icon-only action is a
+   * circle. It sets border-radius itself and does not depend on a size; `:not([data-box-radius])` gives it the specificity to beat the size rule. A group's radius still wins over it.
+   */
+  :is([data-action='root'], [data-action='box'])[data-action-radius='pill']:not([data-box-radius]) {
+    border-radius: var(--group-action-radius, 9999px);
+  }
 }

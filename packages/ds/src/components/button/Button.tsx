@@ -1,16 +1,17 @@
 import { Button as ButtonPrimitive } from '@base-ui/react/button';
 
 import type { ApprovedActionPaint } from '../../lib/action';
-import type { FlexItem } from '../../lib/flex';
 import { Action } from '../action';
-import type { Flex } from '../flex';
 
 type ButtonSize = 'xs' | 'sm' | 'md' | 'lg';
 type ButtonShape = 'default' | 'icon';
-/** `adaptive` rounds the action concentrically with the Box around it; the default. */
-type ButtonRadius = 'adaptive';
+/**
+ * `adaptive` rounds the action concentrically with the Box around it; the default.
+ * `pill` rounds the ends fully; an icon action is a circle.
+ */
+type ButtonRadius = 'adaptive' | 'pill';
 
-type ButtonProps = ButtonPrimitive.Props & ApprovedActionPaint & {
+type ButtonProps = ButtonPrimitive.Props & ApprovedActionPaint & Pick<Action.Root.Props<'button'>, 'flush' | 'flex' | 'justify'> & {
   /**
    * The control height, inline padding, gap, radius, icon size and text step (font size and line height).
    * Default `md`.
@@ -19,12 +20,6 @@ type ButtonProps = ButtonPrimitive.Props & ApprovedActionPaint & {
   /** `icon` is a square of the control height; it needs an `aria-label`. Default `default`. */
   shape?: ButtonShape;
   radius?: ButtonRadius;
-  /** Pulls the action out by its own inline padding; see `Action`. */
-  flush?: Action.Flush;
-  /** The flex item sizing of the action inside a flex container. */
-  flex?: FlexItem;
-  /** Aligns the contents along the main axis. Defaults to center. */
-  justify?: Flex.Justify;
   /**
    * Draws the border in the paint's border color. Without it the action follows its preset
    * (`variant="outline"` draws it); `false` removes the border a preset draws.
@@ -46,10 +41,6 @@ type ButtonProps = ButtonPrimitive.Props & ApprovedActionPaint & {
 function Button({
   size = 'md',
   shape = 'default',
-  radius,
-  flush,
-  flex,
-  justify,
   bordered,
   className,
   style,
@@ -61,10 +52,6 @@ function Button({
       data-button="root"
       size={size}
       shape={shape}
-      radius={radius}
-      flush={flush}
-      flex={flex}
-      justify={justify}
       bordered={bordered}
       render={<ButtonPrimitive className={className} style={style} render={render} />}
       {...props}

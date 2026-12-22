@@ -29,8 +29,11 @@ type ActionHeight = ActionSize | 'full' | 'auto';
 /** The row shapes the action recipe lays out: a row with its inset, an icon-only square, or the label alone. */
 type ActionShape = 'default' | 'icon' | 'text';
 
-/** `adaptive` rounds the action concentrically with the Box around it; else a step of `--action-radius-*`. */
-type ActionRadius = BoxStyles.Radius | 'adaptive';
+/**
+ * `adaptive` rounds the action concentrically with the Box around it; `pill` rounds the ends fully, so an icon
+ * action is a circle; else a step of `--action-radius-*`.
+ */
+type ActionRadius = BoxStyles.Radius | 'adaptive' | 'pill';
 
 /** The inline side whose padding the action pulls back with a negative margin; `x` is both. */
 type ActionFlush = 'x' | 'start' | 'end';
@@ -111,7 +114,7 @@ function mergeActionProps(own: ActionOwn, props: React.ComponentProps<'div'>): R
     'data-action-justify': own.justify,
     'data-underline': own.underline,
     'data-action-flush': own.flush,
-    'data-action-radius': own.radius === 'adaptive' ? 'adaptive' : undefined,
+    'data-action-radius': own.radius === 'adaptive' || own.radius === 'pill' ? own.radius : undefined,
   };
   const defined = Object.entries(owned).filter(([name, value]) => value !== undefined || name === 'data-bordered');
   return {
@@ -153,7 +156,7 @@ function renderAction({
       bleed,
       width,
       height,
-      radius: radius === 'adaptive' ? undefined : radius,
+      radius: radius === 'adaptive' || radius === 'pill' ? undefined : radius,
       radiusTop,
       radiusBottom,
       radiusStart,

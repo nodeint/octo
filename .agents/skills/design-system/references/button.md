@@ -61,7 +61,7 @@ import { Button } from '@workspace/ds/button';
 | `tone`, `emphasis` | Approved pairs | Replace `variant` |
 | `size` | `xs`, `sm`, `md`, `lg` | Height, padding, gap, radius, icon size, text step; default `md` |
 | `shape` | `default`, `icon` | `icon` is a square of the control height; default `default` |
-| `radius` | `adaptive` | Rounds concentrically with the surrounding `Box` |
+| `radius` | `adaptive` | `adaptive` rounds concentrically with the surrounding `Box`; `pill` rounds the ends fully (an icon button is a circle) |
 | `bordered` | `boolean` | Draws the border in the paint color; `false` removes a preset's border |
 | `flush` | `Action.Flush` | Pulls the button out by its own inline padding |
 | `flex` | `FlexItem` | Flex item sizing inside a flex container |
