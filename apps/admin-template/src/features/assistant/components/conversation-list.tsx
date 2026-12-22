@@ -1,5 +1,4 @@
 import { Icon } from '@workspace/ds/icon';
-import { LinkButton } from '@workspace/ds/link-button';
 import { List } from '@workspace/ds/list';
 import { Sidebar } from '@workspace/ds/sidebar';
 import { Stack } from '@workspace/ds/stack';
@@ -92,28 +91,41 @@ export function ConversationList(props: ConversationListProps): React.JSX.Elemen
   const { conversations, currentId, now, onRename, onDelete } = props;
   return (
     <Sidebar.Root label="Conversations">
-      <Sidebar.Header>
-        <LinkButton render={<Link to={NEW_CHAT_PATH} />}>
-          <Icon name="plus" /> New chat
-        </LinkButton>
-      </Sidebar.Header>
       <Sidebar.Content>
-        {conversations.length === 0
-          ? <Text variant="body-sm" emphasis="muted">No conversations yet.</Text>
-          : (
-              <Stack gap="md">
-                {groupConversations(conversations, now).map((group) => (
-                  <ConversationGroupSection
-                    key={group.id}
-                    group={group}
-                    currentId={currentId}
-                    now={now}
-                    onRename={onRename}
-                    onDelete={onDelete}
-                  />
-                ))}
-              </Stack>
-            )}
+        <Stack gap="md">
+          <Sidebar.Menu aria-label="Chat">
+            <Sidebar.MenuItem>
+              <Sidebar.Button>
+                <List.ItemContent>
+                  <List.ItemTitle>
+                    <Sidebar.ButtonTrigger render={<Link to={NEW_CHAT_PATH} />}>
+                      <Sidebar.ButtonLabel>New chat</Sidebar.ButtonLabel>
+                    </Sidebar.ButtonTrigger>
+                  </List.ItemTitle>
+                </List.ItemContent>
+                <Sidebar.ButtonAddon>
+                  <Icon name="plus" />
+                </Sidebar.ButtonAddon>
+              </Sidebar.Button>
+            </Sidebar.MenuItem>
+          </Sidebar.Menu>
+          {conversations.length === 0
+            ? <Text variant="body-sm" emphasis="muted">No conversations yet.</Text>
+            : (
+                <>
+                  {groupConversations(conversations, now).map((group) => (
+                    <ConversationGroupSection
+                      key={group.id}
+                      group={group}
+                      currentId={currentId}
+                      now={now}
+                      onRename={onRename}
+                      onDelete={onDelete}
+                    />
+                  ))}
+                </>
+              )}
+        </Stack>
       </Sidebar.Content>
       <Sidebar.Rail />
     </Sidebar.Root>

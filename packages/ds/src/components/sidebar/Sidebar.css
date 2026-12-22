@@ -49,9 +49,17 @@
       overflow-x: clip;
     }
 
-    /* A rail on the end edge sits where the scrollbar would, so the scrollbar moves in by the width of the rail. */
-    &:has(> [data-sidebar='rail'][data-edge='end']) [data-scroll-area='scrollbar'][data-orientation='vertical'] {
-      margin-inline-end: 0.5rem;
+    /*
+     * With no header above, the scroll area runs to the panel edge, so a scrolled row is not cut below a gap of the
+     * panel's padding. Its content pads itself with the inset, so the rows rest where they did. The same holds at the
+     * bottom with no footer: the rail is out of the flow, so it does not count as a part below.
+     */
+    & > [data-sidebar='content']:first-child {
+      margin-block-start: calc(var(--inset-block-start) * -1);
+    }
+
+    & > [data-sidebar='content']:not(:has(~ :not([data-sidebar='rail']))) {
+      margin-block-end: calc(var(--inset-block-end) * -1);
     }
 
     /* What holds a hidden part must shrink with the rail instead of wrapping it onto a new line or holding its width. */
