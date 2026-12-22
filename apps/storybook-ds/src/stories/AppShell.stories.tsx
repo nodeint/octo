@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { AppShell } from '@workspace/ds/app-shell';
 import { Card } from '@workspace/ds/card';
+import { Flex } from '@workspace/ds/flex';
 import { Grid } from '@workspace/ds/grid';
 import { Sidebar } from '@workspace/ds/sidebar';
 import { Stack } from '@workspace/ds/stack';
@@ -169,6 +170,82 @@ export const ScrollingMain: Story = {
     await expect(viewport.scrollTop).toBe(0);
     viewport.scrollTo({ top: viewport.scrollHeight, behavior: 'instant' });
     await waitFor(() => expect(viewport.scrollTop).toBeGreaterThan(0));
+  },
+};
+
+export const FixedMain: Story = {
+  parameters: { docs: { description: { story: '`scroll="none"` keeps the main area from scrolling: content taller than the frame is clipped to the frame, for a page that scrolls a part of itself.' } } },
+  render: (args) => (
+    <div style={{ height: '24rem' }}>
+      <AppShell.Root {...args} fit="parent">
+        <AppShell.Header>
+          <Text variant="label">Dashboard</Text>
+        </AppShell.Header>
+        <AppShell.Body>
+          <AppShell.Main scroll="none">
+            {Array.from({ length: 6 }, (_, index) => <Content key={index} />)}
+          </AppShell.Main>
+        </AppShell.Body>
+      </AppShell.Root>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const viewport = canvasElement.querySelector<HTMLElement>("main [data-app-shell='viewport']");
+    const content = canvasElement.querySelector<HTMLElement>("main [data-app-shell='content']");
+    if (!viewport || !content) throw new Error('The main area did not render.');
+    await expect(getComputedStyle(viewport).overflowY).toBe('hidden');
+    await expect(Math.round(content.getBoundingClientRect().height)).toBe(viewport.clientHeight);
+  },
+};
+
+function NestedFrame(): React.JSX.Element {
+  return (
+    <Sidebar.Provider defaultMode="icon">
+      <div style={{ height: '34rem' }}>
+        <AppShell.Root fit="parent">
+          <AppShell.Header>
+            <SidebarToggle />
+            <Text variant="label">Assistant</Text>
+          </AppShell.Header>
+          <AppShell.Body>
+            <AdminSidebar />
+            <AppShell.Main scroll="none">
+              <Sidebar.Provider defaultWidth={176}>
+                <AppShell.Root fit="parent">
+                  <AppShell.Body>
+                    <AdminSidebar label="Conversations" />
+                    <Flex direction="column" flex="1" minWidth="0">
+                      <AppShell.Main padding="lg" aria-label="Conversation" render={<div role="region" />}>
+                        <Stack gap="md">
+                          {Array.from({ length: 12 }, (_, index) => (
+                            <Card.Root key={index}><Text variant="label">Message {index + 1}</Text></Card.Root>
+                          ))}
+                        </Stack>
+                      </AppShell.Main>
+                      <Flex p="lg" bordered="top"><Text variant="label">Composer</Text></Flex>
+                    </Flex>
+                  </AppShell.Body>
+                </AppShell.Root>
+              </Sidebar.Provider>
+            </AppShell.Main>
+          </AppShell.Body>
+        </AppShell.Root>
+      </div>
+    </Sidebar.Provider>
+  );
+}
+
+export const NestedFrames: Story = {
+  parameters: { docs: { description: { story: 'A page that holds a frame of its own: the outer main area is `scroll="none"`, so the inner frame fills it and only the conversation scrolls, with its sidebar and composer in place. The inner main area is not a second `main` landmark.' } } },
+  render: () => <NestedFrame />,
+  play: async ({ canvasElement }) => {
+    await expect(canvasElement.querySelectorAll('main')).toHaveLength(1);
+    const outer = canvasElement.querySelector<HTMLElement>("main [data-app-shell='viewport']");
+    const inner = canvasElement.querySelector<HTMLElement>("[role='region'] [data-app-shell='viewport']");
+    if (!outer || !inner) throw new Error('The main areas did not render.');
+    inner.scrollTo({ top: inner.scrollHeight, behavior: 'instant' });
+    await waitFor(() => expect(inner.scrollTop).toBeGreaterThan(0));
+    await expect(outer.scrollTop).toBe(0);
   },
 };
 

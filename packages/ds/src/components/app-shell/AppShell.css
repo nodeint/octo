@@ -8,3 +8,16 @@
     scroll-padding-block-start: var(--affix-inset-block-start, 0px);
   }
 }
+
+/*
+ * `scroll="none"`: the area does not scroll and its content is exactly as tall as the area, a definite height a nested
+ * frame can fill. The viewport stays in the tree, clipped by an inline style (it sets `overflow: scroll` inline), so
+ * a consumer's ref to it keeps its element across the two modes.
+ */
+@layer components {
+  [data-app-shell='main'][data-scroll='none'] [data-app-shell='content'] {
+    flex: 1 1 0%;
+    min-height: 0;
+    height: 100%;
+  }
+}

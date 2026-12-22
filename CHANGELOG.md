@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add `scroll` to `AppShell.Main`: `none` clips the area instead of scrolling it and sizes its content to the
+  area's height, so a page can fill it with a nested `AppShell.Root fit="parent"` that scrolls its own `AppShell.Main`.
 - Add `viewportRef` to `AppShell.Main`: the element that scrolls, so an app can keep the scroll position of the
   main area across navigations.
 - Add `DatePicker.Presets`, `DatePicker.Preset` and `DatePicker.usePreset` for quick spans in a range picker, and a

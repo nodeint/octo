@@ -7,6 +7,12 @@ import { ScrollArea } from '../scroll-area';
 /** What the frame measures itself against: the viewport, or the height its parent gives it. */
 type Fit = 'viewport' | 'parent';
 
+/**
+ * What the main area does with content taller than itself: `auto` scrolls it, `none` clips it to the area so the page
+ * can scroll a part of itself, or hold a frame of its own that fills the area.
+ */
+type Scroll = 'auto' | 'none';
+
 /** Where the content of the main area sits: from the start edge, or centered on both axes. */
 type Align = 'start' | 'center';
 
@@ -87,10 +93,15 @@ namespace Page {
 /**
  * The main area, rendered as `main`. It takes the free space of the frame or of the body, and scrolls on its own so
  * the sidebars stay put. It brings its own viewport and scrollbar: pass the page as `children`.
+ *
+ * With `scroll="none"` it does not scroll and its content is exactly as tall as the area, so a page can fill it: a
+ * nested `AppShell.Root fit="parent"` takes the whole area and scrolls its own `AppShell.Main`. A page holds one `main`
+ * landmark, so give the inner one another element with `render`, such as `<div role="region" aria-label="..." />`.
  */
 function Main({
   render,
   align = 'start',
+  scroll = 'auto',
   padding,
   maxWidth,
   gap,
@@ -99,8 +110,14 @@ function Main({
   ...props
 }: Main.Props): React.JSX.Element {
   return (
-    <ScrollArea.Root data-app-shell="main" render={render ?? <main />} {...props}>
-      <ScrollArea.Viewport ref={viewportRef} data-app-shell="viewport" render={<Flex direction="column" />}>
+    <ScrollArea.Root data-app-shell="main" data-scroll={scroll} render={render ?? <main />} {...props}>
+      <ScrollArea.Viewport
+        ref={viewportRef}
+        data-app-shell="viewport"
+        // The viewport sets `overflow: scroll` inline, which a stylesheet cannot override.
+        style={scroll === 'none' ? { overflow: 'hidden' } : undefined}
+        render={<Flex direction="column" />}
+      >
         <Flex
           data-app-shell="content"
           direction="column"
@@ -132,6 +149,11 @@ namespace Main {
      * of the area, for a page that holds one block, such as a sign-in form or a not-found message.
      */
     align?: Align;
+    /**
+     * `auto` (default) scrolls content taller than the area. `none` clips it to the area and sizes the content to the
+     * area's height, for a page that scrolls a part of itself or holds a frame of its own.
+     */
+    scroll?: Scroll;
     /** The padding around the content. */
     padding?: Box.Padding;
     /** The widest the content grows. It is centered in the area when narrower. */
@@ -146,5 +168,5 @@ namespace Main {
   };
 }
 
-export type { Align, Fit };
+export type { Align, Fit, Scroll };
 export { Body, Header, Main, Page, Root };
