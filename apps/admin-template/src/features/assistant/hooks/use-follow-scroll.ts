@@ -16,9 +16,10 @@ export type FollowScroll = Readonly<{
 
 /**
  * Keeps the end of the thread in view while it grows, but only while the admin is at the end: scrolling up to read
- * stops it, and returning to the end starts it again. `signal` changes each time the thread grows.
+ * stops it, and returning to the end starts it again. `signal` changes each time the thread grows. With `isActive`
+ * off, as in a chat without a thread, the page stays where it is instead of jumping to the end of the suggestions.
  */
-export function useFollowScroll(signal: unknown): FollowScroll {
+export function useFollowScroll(signal: unknown, isActive: boolean): FollowScroll {
   const endRef = React.useRef<HTMLDivElement>(null);
   const follows = React.useRef(true);
 
@@ -37,10 +38,10 @@ export function useFollowScroll(signal: unknown): FollowScroll {
 
   React.useLayoutEffect(() => {
     const viewport = findViewport(endRef.current);
-    if (viewport !== null && follows.current) {
+    if (viewport !== null && isActive && follows.current) {
       viewport.scrollTo({ top: viewport.scrollHeight, behavior: 'instant' });
     }
-  }, [signal]);
+  }, [signal, isActive]);
 
   const follow = React.useCallback((): void => {
     follows.current = true;

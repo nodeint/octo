@@ -129,6 +129,17 @@
     }
   }
 
+  /* An addon that reveals on hover is hidden until its row is hovered, focused or highlighted, or its own menu is open. */
+  @media (hover: hover) {
+    [data-list='item-addon'][data-reveal='hover']:not(:focus-within, :has([aria-expanded='true'])) {
+      opacity: 0;
+    }
+
+    [data-list='item']:is(:hover, :focus-within, [data-highlighted]) [data-list='item-addon'][data-reveal='hover'] {
+      opacity: 1;
+    }
+  }
+
   /*
    * The trigger stretches over the whole row, so a click anywhere on the row acts and trailing buttons stay above it.
    * Keyed by `data-list` and `data-action`, which a render prop that merges props over the trigger does not replace.

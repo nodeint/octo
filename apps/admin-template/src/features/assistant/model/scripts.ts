@@ -57,5 +57,28 @@ export function suggestScripts(scriptId: ScriptId | null): readonly Script[] {
   return SCRIPTS;
 }
 
+export type ScriptGroup = Readonly<{ topic: Topic, label: string, scripts: readonly Script[] }>;
+
+const TOPIC_LABELS: Readonly<Record<Topic, string>> = {
+  overview: 'Overview',
+  billing: 'Billing',
+  people: 'People',
+  changes: 'Changes you approve first',
+};
+
+/** The scripts split by topic, in the order the topics first appear. */
+export function groupScriptsByTopic(scripts: readonly Script[]): readonly ScriptGroup[] {
+  const groups: { topic: Topic, label: string, scripts: Script[] }[] = [];
+  for (const script of scripts) {
+    const group = groups.find((candidate) => candidate.topic === script.topic);
+    if (group === undefined) {
+      groups.push({ topic: script.topic, label: TOPIC_LABELS[script.topic], scripts: [script] });
+    } else {
+      group.scripts.push(script);
+    }
+  }
+  return groups;
+}
+
 export const GENERAL_REPLY = 'This is a demo: I only answer the suggestions below, so I cannot read what you type. '
   + 'Press one to see how an answer looks.';

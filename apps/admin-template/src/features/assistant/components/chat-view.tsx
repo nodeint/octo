@@ -1,10 +1,10 @@
 import { Banner } from '@workspace/ds/banner';
 import { Box } from '@workspace/ds/box';
 import { Button } from '@workspace/ds/button';
-import { Drawer } from '@workspace/ds/drawer';
 import { Empty } from '@workspace/ds/empty';
 import { Flex } from '@workspace/ds/flex';
 import { Icon } from '@workspace/ds/icon';
+import { Sidebar } from '@workspace/ds/sidebar';
 import { Stack } from '@workspace/ds/stack';
 import * as React from 'react';
 
@@ -37,31 +37,9 @@ type ChatViewProps = Readonly<{
   isDemoError: boolean
 }>;
 
-function ListDrawer({ children }: { children: (close: () => void) => React.ReactNode }): React.JSX.Element {
-  const [isOpen, setOpen] = React.useState(false);
-  return (
-    <Drawer.Root side="left" open={isOpen} onOpenChange={setOpen}>
-      <Drawer.Trigger render={<Button variant="outline" size="sm"><Icon name="list" /> Conversations</Button>} />
-      <Drawer.Portal>
-        <Drawer.Backdrop />
-        <Drawer.Viewport>
-          <Drawer.Popup>
-            <Drawer.Content>
-              <Drawer.Header>
-                <Drawer.HeaderContent><Drawer.Title>Conversations</Drawer.Title></Drawer.HeaderContent>
-              </Drawer.Header>
-              <Drawer.Body>{children(() => setOpen(false))}</Drawer.Body>
-            </Drawer.Content>
-          </Drawer.Popup>
-        </Drawer.Viewport>
-      </Drawer.Portal>
-    </Drawer.Root>
-  );
-}
-
 function EmptyChat(): React.JSX.Element {
   return (
-    <Empty.Root bordered={false} width="full" py="2xl">
+    <Empty.Root bordered={false} width="full" py="lg">
       <Empty.Media size="md"><Icon name="sparkles" /></Empty.Media>
       <Empty.Header>
         <Empty.Title>Ask the assistant</Empty.Title>
@@ -121,18 +99,27 @@ function Alert({ notice, canRetry, onRetry }: AlertProps): React.JSX.Element {
   );
 }
 
-/** The list beside the thread from `lg`, and in a drawer below it. */
-type ChatLayoutProps = Readonly<{ list: (close?: () => void) => React.ReactNode, children: React.ReactNode }>;
+/**
+ * The conversation sidebar beside the thread; it is a drawer below `lg`, which the trigger opens. The layout bleeds
+ * over the page padding so the sidebar meets the header and the edge of the page.
+ */
+type ChatLayoutProps = Readonly<{ list: React.ReactNode, children: React.ReactNode }>;
 
 function ChatLayout({ list, children }: ChatLayoutProps): React.JSX.Element {
   return (
-    <Flex gap="lg" flex="1" align="stretch">
-      <Flex hideBelow="lg" width="xs" shrink={0} direction="column">{list()}</Flex>
-      <Flex direction="column" flex="1" minWidth="0" gap="md">
-        <Box hideFrom="lg"><ListDrawer>{(close) => list(close)}</ListDrawer></Box>
-        {children}
+    <Sidebar.Provider mobileBelow="lg" collapsedMode="hidden" defaultWidth={280}>
+      <Flex bleed="all" flex="1" minWidth="0" align="stretch">
+        {list}
+        <Flex direction="column" flex="1" minWidth="0" align="center" p="lg">
+          <Flex direction="column" flex="1" gap="md" width="full" maxWidth="4xl">
+            <Box hideFrom="lg">
+              <Sidebar.Trigger variant="outline" size="sm"><Icon name="list" /></Sidebar.Trigger>
+            </Box>
+            {children}
+          </Flex>
+        </Flex>
       </Flex>
-    </Flex>
+    </Sidebar.Provider>
   );
 }
 
@@ -146,7 +133,7 @@ export function ChatView(props: ChatViewProps): React.JSX.Element {
     isSavedAnswering: saved.isAnswering,
     isDemoError,
   });
-  const follow = useFollowScroll(live?.answer.items);
+  const follow = useFollowScroll(live?.answer.items, saved.turns.length > 0 || live !== null);
   const fieldRef = React.useRef<HTMLTextAreaElement>(null);
   const [dialog, setDialog] = React.useState<ConversationDialog | null>(null);
   const conversationActions = useConversationActions(currentId);
@@ -166,20 +153,13 @@ export function ChatView(props: ChatViewProps): React.JSX.Element {
   };
   // With a notice, Retry is on the notice: the last turn is the one it is about, or was saved by the server.
   const turns = toThreadTurns(saved, live, shownNotice === null && canSend ? retry : null);
-  const list = (close?: () => void): React.ReactNode => (
+  const list = (
     <ConversationList
       conversations={conversations}
       currentId={currentId}
       now={now}
-      onNavigate={close}
-      onRename={(target) => {
-        close?.();
-        setDialog({ kind: 'rename', conversation: target });
-      }}
-      onDelete={(target) => {
-        close?.();
-        setDialog({ kind: 'delete', conversation: target });
-      }}
+      onRename={(target) => setDialog({ kind: 'rename', conversation: target })}
+      onDelete={(target) => setDialog({ kind: 'delete', conversation: target })}
     />
   );
   const dialogs = (

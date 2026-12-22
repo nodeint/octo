@@ -174,11 +174,16 @@ type ItemAddonAlign = 'start' | 'end';
  * It sits at the stacking step of a `List.ItemTrigger`'s cover, so an addon after the trigger stays pressable
  * and one before it does not block the row.
  */
-function ItemAddon({ align, className, render, ...props }: ItemAddon.Props): React.JSX.Element {
+function ItemAddon({ align, revealOnHover, className, render, ...props }: ItemAddon.Props): React.JSX.Element {
   return useRender({
     defaultTagName: 'span',
     props: mergeProps<'span'>(
-      { className, 'data-list': 'item-addon', 'data-align': align } as React.ComponentProps<'span'>,
+      {
+        className,
+        'data-list': 'item-addon',
+        'data-align': align,
+        'data-reveal': revealOnHover === true ? 'hover' : undefined,
+      } as React.ComponentProps<'span'>,
       props
     ),
     render,
@@ -193,6 +198,11 @@ namespace ItemAddon {
      * Without it the order decides: the first child leads, one after the content trails.
      */
     align?: ItemAddonAlign;
+    /**
+     * Hides the addon until the row is hovered, holds focus, or the addon has an open menu. A device without hover
+     * shows it all the time, since it has no way to reveal it.
+     */
+    revealOnHover?: boolean;
   };
 }
 
