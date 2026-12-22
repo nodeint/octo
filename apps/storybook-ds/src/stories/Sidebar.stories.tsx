@@ -132,11 +132,16 @@ export const RowActions: Story = {
     docs: {
       description: {
         story: 'A chat app: a search field in the header, conversations grouped by day, and `actions` that show over '
-          + 'the end of a hovered row. The hover runs only under Vitest.',
+          + 'the end of a hovered row. A title longer than its row ends in an ellipsis. The hover runs only under Vitest.',
       },
     },
   },
-  play: async ({ canvas }) => {
+  play: async ({ canvas, canvasElement }) => {
+    const labels = [...canvasElement.querySelectorAll<HTMLElement>("[data-sidebar='button-label']")];
+    const long = labels.find((label) => label.textContent.startsWith('A conversation with a very long title'));
+    if (!long) throw new Error('The long row did not render.');
+    await expect(getComputedStyle(long).textOverflow).toBe('ellipsis');
+    await expect(long.scrollWidth).toBeGreaterThan(long.clientWidth);
     const pointer = await browserPointer();
     if (pointer === undefined) return;
     await pointer.hover(canvas.getByRole('button', { name: 'Planning the launch' }));
