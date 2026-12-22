@@ -34,7 +34,7 @@ type TextButtonProps = ButtonPrimitive.Props & TextButtonPaint & {
   underline?: TextButtonUnderline;
   /**
    * The gap, icon size, radius and text step (font size and line height) of the `Button` size set. It adds no
-   * height and no padding. Without it the button sets no font and inherits the parent's.
+   * height and no padding. Default `md`.
    */
   size?: Button.Size;
   /** Aligns the contents along the main axis. Default `flex-start`. */

@@ -188,7 +188,7 @@
 
     /*
      * The text shape: the label alone, with no fill, no border and no padding, so the text sits on the content edge.
-     * The height is the content's, and a text button sets no size, so the font is the parent's. data-underline
+     * The height is the content's; the font comes from the size set, as on any action. data-underline
      * says when the text is underlined (always, hover, or none). Every state keeps the fill and the border off; only the text color and the focus
      * halo (a box-shadow, so it needs no border) change.
      */

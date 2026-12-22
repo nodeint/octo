@@ -1,12 +1,13 @@
-import { mergeProps } from '@base-ui/react/merge-props';
-import { useRender } from '@base-ui/react/use-render';
-
-import { paintName, type SurfaceTone } from '../../lib/paint';
+import type { SurfaceTone } from '../../lib/paint';
+import { Text } from '../text';
 
 type LinkButtonUnderline = 'none' | 'hover' | 'always';
 type LinkButtonEmphasis = 'ghost' | 'ghost-subtle';
 
-type LinkButtonProps = useRender.ComponentProps<'a'> & {
+/** The `Text` emphasis each link emphasis rests at. */
+const TEXT_EMPHASIS = { 'ghost': 'strong', 'ghost-subtle': 'subtle' } as const;
+
+type LinkButtonProps = Omit<Text.Props<'a'>, 'tone' | 'emphasis'> & {
   /** The paint tone. Default `primary`. */
   tone?: SurfaceTone;
   /** `ghost` keeps the full text color; `ghost-subtle` rests subtle. Default `ghost`. */
@@ -17,15 +18,15 @@ type LinkButtonProps = useRender.ComponentProps<'a'> & {
 
 /**
  * A navigation link that shares `Button`'s paint but never draws a border or a background.
- * It renders an `<a>`; pass `render` to swap in a router link.
+ * It renders an `<a>` through `Text`, so `variant` picks a font role; without it the font is the parent's.
+ * Pass `render` to swap in a router link.
  *
  * Accessibility contract:
  * - content is phrasing content (text, an inline svg) with no interactive descendants;
  * - an icon-only link needs `aria-label`;
  * - set `href` for navigation;
- * - `aria-disabled="true"` only paints the disabled state and blocks the pointer; it does not stop
- *   Enter from following the link;
- * - it is meant for short labels: a link is `inline-flex`, so its label does not wrap.
+ * - a link has no disabled state: render a `Button` or `TextButton` for a command that can be unavailable;
+ * - it is inline, so a long label wraps; a link with an icon is `inline-flex`, so its label does not wrap.
  */
 function LinkButton({
   tone = 'primary',
@@ -34,16 +35,16 @@ function LinkButton({
   render,
   ...props
 }: LinkButton.Props): React.JSX.Element {
-  return useRender({
-    defaultTagName: 'a',
-    props: mergeProps<'a'>({}, props),
-    state: {
-      'link-button': 'root',
-      'paint': paintName({ tone, emphasis }),
-      underline,
-    },
-    render,
-  });
+  return (
+    <Text<'a'>
+      data-link-button="root"
+      data-underline={underline}
+      tone={tone}
+      emphasis={TEXT_EMPHASIS[emphasis]}
+      render={render ?? <a />}
+      {...props}
+    />
+  );
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `LinkButton.Props` and the value types

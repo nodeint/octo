@@ -1,41 +1,31 @@
 @layer components {
   /*
-   * A link has one size and sets no font: it inherits the parent's. It uses the md gap, icon and focus-ring radius.
-   * It adds no height and no padding, so the text sits on the content edge.
+   * The color, the font and the tone come from Text. The link stays inline so a long label wraps like any link; a link
+   * with an icon becomes an inline-flex row for it. This adds the hover and active colors and the underline. It adds no height, no padding, no fill and no border, so the text sits on the
+   * content edge. The doubled attribute raises the specificity above Text's emphasis color.
    */
-  [data-link-button='root'] {
-    color: var(--variant-fg);
-    display: inline-flex;
-    align-items: center;
-    gap: var(--control-gap-md);
-    border-radius: var(--action-radius-md);
-    background-color: transparent;
-    border-width: 0;
+  [data-text='root'][data-link-button='root'] {
     outline: none;
     text-underline-offset: 4px;
-    transition-property: color, box-shadow;
-    transition-duration: var(--default-transition-duration);
-    transition-timing-function: var(--default-transition-timing-function);
+    transition: color var(--default-transition-duration) var(--default-transition-timing-function);
+
+    &:has(svg) {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--control-gap-md);
+    }
 
     &:hover {
       color: var(--variant-fg-hover);
-      background-color: transparent;
     }
 
     &:active {
       color: var(--variant-fg-active);
-      background-color: transparent;
     }
 
     &:focus-visible {
       text-decoration-line: underline;
       text-decoration-style: dotted;
-    }
-
-    &[aria-disabled='true'] {
-      pointer-events: none;
-      background-color: transparent;
-      color: var(--variant-fg-disabled);
     }
 
     & svg {
@@ -45,10 +35,7 @@
       height: var(--icon-md);
     }
 
-    &[data-underline='always'] {
-      text-decoration-line: underline;
-    }
-
+    &[data-underline='always'],
     &[data-underline='hover']:hover {
       text-decoration-line: underline;
     }

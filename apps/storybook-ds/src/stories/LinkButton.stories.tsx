@@ -3,7 +3,7 @@ import { LinkButton } from '@workspace/ds/link-button';
 import { Stack } from '@workspace/ds/stack';
 import { Text } from '@workspace/ds/text';
 import * as React from 'react';
-import { expect, fn, userEvent, waitFor } from 'storybook/test';
+import { expect, waitFor } from 'storybook/test';
 
 import { ArrowIcon } from '../support/icons';
 import { Matrix } from '../support/matrix';
@@ -45,11 +45,6 @@ const meta = {
     },
     href: { control: 'text', description: 'Where the link goes. Set it for navigation.' },
     render: { control: false, description: 'Swaps the rendered element, e.g. a router link.' },
-    'aria-disabled': {
-      control: 'inline-radio',
-      options: [undefined, 'true'],
-      description: 'Paints the disabled state and blocks the pointer. It does not stop keyboard activation.',
-    },
   },
   parameters: {
     docs: {
@@ -64,9 +59,8 @@ const meta = {
           '- Content is phrasing content with no interactive descendants.',
           '- An icon-only link needs `aria-label`.',
           '- Set `href` for navigation.',
-          '- `aria-disabled="true"` only paints the disabled state and blocks the pointer. It does not stop',
-          '  Enter from following the link.',
-          '- It is meant for short labels: a link is `inline-flex`, so its label does not wrap.',
+          '- A link has no disabled state: render a `Button` or `TextButton` for a command that can be unavailable.',
+          '- It is inline, so a long label wraps; a link with an icon is `inline-flex`, so its label does not wrap.',
         ].join('\n'),
       },
     },
@@ -202,7 +196,7 @@ export const RenderSwap: Story = {
 
 export const InlineInText: Story = {
   parameters: {
-    docs: { description: { story: 'A link inside a sentence takes the surrounding text size and baseline, and stays on one line because it is `inline-flex`.' } },
+    docs: { description: { story: 'A link inside a sentence takes the surrounding text size and baseline, and wraps with the sentence.' } },
   },
   render: () => (
     <Text render={<p />} variant="body" style={{ maxWidth: '24rem' }}>
@@ -223,7 +217,7 @@ export const InlineInText: Story = {
 
 export const LongLabel: Story = {
   parameters: {
-    docs: { description: { story: 'A link does not wrap its label; it grows with the text.' } },
+    docs: { description: { story: 'A long label wraps like any inline link; a link with an icon stays on one line.' } },
   },
   render: () => <LinkButton href="#">A label that is much longer than a typical link</LinkButton>,
 };
@@ -258,44 +252,23 @@ export const NoFillNoBorder: Story = {
   render: () => (
     <Stack orientation="horizontal" gap="lg">
       <LinkButton href="#" emphasis="ghost" tone="primary" onClick={(event) => event.preventDefault()}>Ghost</LinkButton>
-      <LinkButton href="#" emphasis="ghost-subtle" tone="base" onClick={(event) => event.preventDefault()}>Subtle</LinkButton>
-      <LinkButton href="#" emphasis="ghost" aria-disabled="true">Disabled</LinkButton>
+      <LinkButton href="#" emphasis="ghost-subtle" tone="primary" onClick={(event) => event.preventDefault()}>Subtle</LinkButton>
     </Stack>
   ),
   play: async ({ canvas }) => {
     for (const name of ['Ghost', 'Subtle']) {
       await expectNoFillNoBorder(canvas.getByRole('link', { name }));
     }
-    const disabled = canvas.getByRole('link', { name: 'Disabled' });
-    await expectNoFillNoBorder(disabled);
-    await expect(getComputedStyle(disabled).color).toBe(slotColor(disabled, '--variant-fg-disabled'));
 
     const pointer = await browserPointer();
     if (!pointer) return;
     for (const name of ['Ghost', 'Subtle']) {
       await checkPointerStates(pointer, canvas.getByRole('link', { name }), name === 'Subtle');
     }
-    // Keyboard focus on a link the pointer passes: a real Tab continues from the last clicked link.
-    await pointer.tab();
+    // Keyboard focus on a link the pointer passes: a real Shift+Tab continues backward from the last clicked link.
+    await pointer.tab({ shift: true });
     const focused = document.activeElement;
     await expect(focused).toBeInstanceOf(HTMLAnchorElement);
     if (focused instanceof HTMLElement) await expectNoFillNoBorder(focused);
-  },
-};
-
-export const DisabledBlocksPointer: Story = {
-  tags: ['!autodocs'],
-  parameters: {
-    docs: { description: { story: '`aria-disabled="true"` paints the disabled color and blocks the pointer but does not stop Enter from following the link.' } },
-  },
-  args: { onClick: fn() },
-  render: (args) => <LinkButton {...args} href="#" aria-disabled="true">Disabled</LinkButton>,
-  play: async ({ canvas, args }) => {
-    const link = canvas.getByRole('link', { name: 'Disabled' });
-    await expect(getComputedStyle(link).pointerEvents).toBe('none');
-    await expect(getComputedStyle(link).color).toBe(slotColor(link, '--variant-fg-disabled'));
-    // user-event refuses to click an element with pointer-events: none, like a real pointer.
-    await expect(userEvent.click(link)).rejects.toThrow(/pointer-events/);
-    await expect(args.onClick).not.toHaveBeenCalled();
   },
 };
