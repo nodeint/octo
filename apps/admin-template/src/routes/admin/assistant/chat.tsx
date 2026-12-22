@@ -1,11 +1,15 @@
 import { Outlet, type ShouldRevalidateFunctionArgs, useParams, useRouteLoaderData, useSearchParams } from 'react-router';
 
+import type { ShellHandle } from '../../../components/route-shell';
 import { ChatView } from '../../../features/assistant/components/chat-view';
 import type { ConversationSummary } from '../../../features/assistant/model/conversation';
 import { NEW_CHAT_PATH } from '../../../features/assistant/model/paths';
 import { listConversations } from '../../../features/assistant/server/assistant-store.server';
 import type { Route } from './+types/chat';
 import type { ConversationData } from './conversation';
+
+/** The chat fills the main area and scrolls its thread, so the list and the composer stay in place. */
+export const handle = { shell: 'frame' } satisfies ShellHandle;
 
 export function meta(): Route.MetaDescriptors {
   return [{ title: 'Assistant' }];

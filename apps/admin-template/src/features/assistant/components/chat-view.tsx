@@ -1,3 +1,4 @@
+import { AppShell } from '@workspace/ds/app-shell';
 import { Banner } from '@workspace/ds/banner';
 import { Box } from '@workspace/ds/box';
 import { Button } from '@workspace/ds/button';
@@ -100,25 +101,43 @@ function Alert({ notice, canRetry, onRetry }: AlertProps): React.JSX.Element {
 }
 
 /**
- * The conversation sidebar beside the thread; it is a drawer below `lg`, which the trigger opens. The layout bleeds
- * over the page padding so the sidebar meets the header and the edge of the page.
+ * A frame of its own in the main area, which the route asks to fill: the conversation sidebar beside the thread, a
+ * drawer below `lg` that the trigger opens. Only the thread scrolls; the sidebar and the composer stay in place.
+ * The thread's area is a region, not a second `main`.
  */
-type ChatLayoutProps = Readonly<{ list: React.ReactNode, children: React.ReactNode }>;
+type ChatLayoutProps = Readonly<{
+  list: React.ReactNode
+  /** The field under the thread; `null` where there is no conversation to write in. */
+  composer: React.ReactNode
+  children: React.ReactNode
+}>;
 
-function ChatLayout({ list, children }: ChatLayoutProps): React.JSX.Element {
+function ChatLayout({ list, composer, children }: ChatLayoutProps): React.JSX.Element {
   return (
     <Sidebar.Provider mobileBelow="lg" collapsedMode="hidden" defaultWidth={280}>
-      <Flex bleed="all" flex="1" minWidth="0" align="stretch">
-        {list}
-        <Flex direction="column" flex="1" minWidth="0" align="center" p="lg">
-          <Flex direction="column" flex="1" gap="md" width="full" maxWidth="4xl">
-            <Box hideFrom="lg">
+      <AppShell.Root fit="parent">
+        <AppShell.Body>
+          {list}
+          <Flex direction="column" flex="1" minWidth="0">
+            <Box hideFrom="lg" px="lg" pt="lg">
               <Sidebar.Trigger variant="outline" size="sm"><Icon name="list" /></Sidebar.Trigger>
             </Box>
-            {children}
+            <AppShell.Main
+              padding="lg"
+              maxWidth="4xl"
+              aria-label="Conversation"
+              render={<div role="region" />}
+            >
+              {children}
+            </AppShell.Main>
+            {composer === null ? null : (
+              <Flex direction="column" width="full" maxWidth="4xl" alignSelf="center" px="lg" pb="lg">
+                {composer}
+              </Flex>
+            )}
           </Flex>
-        </Flex>
-      </Flex>
+        </AppShell.Body>
+      </AppShell.Root>
     </Sidebar.Provider>
   );
 }
@@ -172,10 +191,21 @@ export function ChatView(props: ChatViewProps): React.JSX.Element {
   );
 
   if (conversation === null) {
-    return <ChatLayout list={list}><ConversationNotFound />{dialogs}</ChatLayout>;
+    return <ChatLayout list={list} composer={null}><ConversationNotFound />{dialogs}</ChatLayout>;
   }
   return (
-    <ChatLayout list={list}>
+    <ChatLayout
+      list={list}
+      composer={(
+        <Composer
+          fieldRef={fieldRef}
+          isAnswering={live !== null && !live.isSettling}
+          canSend={canSend}
+          onSend={(message) => isSubmitted(message, null)}
+          onStop={stop}
+        />
+      )}
+    >
       <Stack gap="xl" flex="1">
         {turns.length === 0
           ? <EmptyChat />
@@ -189,13 +219,6 @@ export function ChatView(props: ChatViewProps): React.JSX.Element {
         )}
         <Box ref={follow.endRef} aria-hidden />
       </Stack>
-      <Composer
-        fieldRef={fieldRef}
-        isAnswering={live !== null && !live.isSettling}
-        canSend={canSend}
-        onSend={(message) => isSubmitted(message, null)}
-        onStop={stop}
-      />
       {dialogs}
     </ChatLayout>
   );

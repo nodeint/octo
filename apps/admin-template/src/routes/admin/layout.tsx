@@ -9,6 +9,7 @@ import { Outlet, type ShouldRevalidateFunctionArgs } from 'react-router';
 
 import { AdminNav } from '../../components/admin-nav';
 import { type BreadcrumbHandle, RouteBreadcrumb } from '../../components/route-breadcrumb';
+import { useRouteShell } from '../../components/route-shell';
 import { SettingsDialog } from '../../features/account/components/settings-dialog/settings-dialog';
 import { UserMenu } from '../../features/account/components/user-menu';
 import { isSettingsNavigation } from '../../features/account/model/settings-location';
@@ -39,6 +40,7 @@ export function shouldRevalidate(args: ShouldRevalidateFunctionArgs): boolean {
 export default function AdminLayout({ loaderData }: Route.ComponentProps): React.ReactElement {
   const { mode, setMode } = useTheme();
   const viewportRef = useScrollRestoration();
+  const isFrame = useRouteShell() === 'frame';
 
   return (
     <Toast.Provider>
@@ -73,7 +75,11 @@ export default function AdminLayout({ loaderData }: Route.ComponentProps): React
                 <LightModeMenu value={mode} onValueChange={setMode} />
               </Stack>
             </AppShell.Header>
-            <AppShell.Main padding="lg" viewportRef={viewportRef}>
+            <AppShell.Main
+              scroll={isFrame ? 'none' : 'auto'}
+              padding={isFrame ? undefined : 'lg'}
+              viewportRef={viewportRef}
+            >
               <Outlet />
             </AppShell.Main>
           </AppShell.Page>

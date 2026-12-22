@@ -1,4 +1,3 @@
-import { Box } from '@workspace/ds/box';
 import { Icon } from '@workspace/ds/icon';
 import { InputGroup } from '@workspace/ds/input-group';
 import { Textarea } from '@workspace/ds/textarea';
@@ -15,7 +14,7 @@ type ComposerProps = Readonly<{
   onStop: () => void
 }>;
 
-/** The field and its Send button, which becomes Stop while an answer streams. It sticks to the bottom of the page. */
+/** The field and its Send button, which becomes Stop while an answer streams. The page keeps it below the thread. */
 export function Composer({ fieldRef, isAnswering, canSend, onSend, onStop }: ComposerProps): React.JSX.Element {
   const [text, setText] = React.useState('');
   const message = text.trim();
@@ -37,36 +36,34 @@ export function Composer({ fieldRef, isAnswering, canSend, onSend, onStop }: Com
   };
 
   return (
-    <Box position="sticky" bottom="0" variant="plain" pt="md" pb="xxs">
-      <InputGroup.Root>
-        <Textarea
-          ref={fieldRef}
-          aria-label="Message"
-          placeholder="Ask about billing, invoices or people"
-          rows={2}
-          value={text}
-          onChange={(event) => setText(event.currentTarget.value)}
-          onKeyDown={(event) => {
-            if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
-              event.preventDefault();
-              submit();
-            }
-          }}
-        />
-        <InputGroup.Addon align="block-end">
-          {isAnswering
-            ? (
-                <InputGroup.Button variant="outline" aria-label="Stop" onClick={stop}>
-                  <Icon name="square" />
-                </InputGroup.Button>
-              )
-            : (
-                <InputGroup.Button variant="default" aria-label="Send" disabled={message === '' || !canSend} onClick={submit}>
-                  <Icon name="arrow-up" />
-                </InputGroup.Button>
-              )}
-        </InputGroup.Addon>
-      </InputGroup.Root>
-    </Box>
+    <InputGroup.Root>
+      <Textarea
+        ref={fieldRef}
+        aria-label="Message"
+        placeholder="Ask about billing, invoices or people"
+        rows={2}
+        value={text}
+        onChange={(event) => setText(event.currentTarget.value)}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
+            event.preventDefault();
+            submit();
+          }
+        }}
+      />
+      <InputGroup.Addon align="block-end">
+        {isAnswering
+          ? (
+              <InputGroup.Button variant="outline" aria-label="Stop" onClick={stop}>
+                <Icon name="square" />
+              </InputGroup.Button>
+            )
+          : (
+              <InputGroup.Button variant="default" aria-label="Send" disabled={message === '' || !canSend} onClick={submit}>
+                <Icon name="arrow-up" />
+              </InputGroup.Button>
+            )}
+      </InputGroup.Addon>
+    </InputGroup.Root>
   );
 }
