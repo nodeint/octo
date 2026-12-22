@@ -6,10 +6,13 @@ export const ANSWER_ENDPOINT = '/admin/assistant/v1/responses';
 
 export type AssistantTab = 'chat' | 'activity' | 'schedules';
 
-/** The tab a path belongs to: the chat owns its new and saved paths. */
-export function findTab(pathname: string): AssistantTab {
+/** The tab a path belongs to: the chat owns its new and saved paths. Other pages belong to none. */
+export function findTab(pathname: string): AssistantTab | undefined {
   if (pathname === ACTIVITY_PATH) {
     return 'activity';
   }
-  return pathname === SCHEDULES_PATH ? 'schedules' : 'chat';
+  if (pathname === SCHEDULES_PATH) {
+    return 'schedules';
+  }
+  return pathname === NEW_CHAT_PATH || pathname.startsWith(`${CONVERSATION_PATH}/`) ? 'chat' : undefined;
 }
