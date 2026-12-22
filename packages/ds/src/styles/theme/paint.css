@@ -1,80 +1,80 @@
 /*
  * Shared paint emphasis. A theme (primary, destructive, ...) maps its roles onto the --tone-* slots for
  * [data-paint^='<theme>-'] in its own file; data-paint='<theme>-<emphasis>' then reads only --tone-* here.
- * Emphasis: contrast, solid, solid-subtle, ghost, ghost-subtle, surface, surface-elevate, surface-secondary. Slots a variant does not declare follow base.css.
+ * Emphasis: contrast, solid, solid-subtle, ghost, ghost-subtle, surface, surface-elevate, surface-secondary. Slots a paint does not declare follow base.css.
  */
 [data-paint*='-'] {
-  --variant-border: var(--tone-border);
-  --variant-border-hover: var(--tone-border);
-  --variant-border-active: var(--tone-border);
-  --variant-border-disabled: var(--tone-border-muted);
+  --paint-border: var(--tone-border);
+  --paint-border-hover: var(--tone-border);
+  --paint-border-active: var(--tone-border);
+  --paint-border-disabled: var(--tone-border-muted);
 
-  --variant-fg: var(--tone-fg);
-  --variant-fg-subtle: var(--tone-fg-subtle);
-  --variant-fg-muted: var(--tone-fg-muted);
-  --variant-fg-hover: var(--tone-fg);
-  --variant-fg-active: var(--tone-fg);
-  --variant-fg-disabled: var(--tone-fg-muted);
+  --paint-fg: var(--tone-fg);
+  --paint-fg-subtle: var(--tone-fg-subtle);
+  --paint-fg-muted: var(--tone-fg-muted);
+  --paint-fg-hover: var(--tone-fg);
+  --paint-fg-active: var(--tone-fg);
+  --paint-fg-disabled: var(--tone-fg-muted);
 
-  --variant-ring: var(--tone-fg);
-  --variant-shadow-focus: 0 0 0 var(--ring-focus-width) color-mix(in oklab, var(--variant-ring) var(--ring-focus-strength), transparent);
-  --variant-shadow-invalid: var(--state-invalid-shadow);
+  --paint-ring: var(--tone-fg);
+  --paint-shadow-focus: 0 0 0 var(--ring-focus-width) color-mix(in oklab, var(--paint-ring) var(--ring-focus-strength), transparent);
+  --paint-shadow-invalid: var(--state-invalid-shadow);
 }
 
 /* contrast: the inverse of the page, a light fill in the dark theme and a dark fill in the light theme. */
 [data-paint$='-contrast'] {
-  --variant-bg: var(--tone-contrast-bg);
-  --variant-bg-hover: var(--tone-contrast-bg-hover);
-  --variant-bg-active: var(--tone-contrast-bg-active);
-  --variant-bg-disabled: var(--tone-contrast-bg-disabled);
-  --variant-fg: var(--tone-contrast-fg);
-  --variant-fg-subtle: var(--tone-contrast-fg-subtle);
-  --variant-fg-muted: var(--tone-contrast-fg-muted);
-  --variant-fg-hover: var(--tone-contrast-fg);
-  --variant-fg-active: var(--tone-contrast-fg);
-  --variant-fg-disabled: var(--tone-contrast-fg-muted);
-  --variant-border: var(--tone-contrast-border-subtle);
-  --variant-border-hover: var(--tone-contrast-border);
-  --variant-border-active: var(--tone-contrast-border);
-  --variant-border-disabled: var(--tone-contrast-border-muted);
-  --variant-ring: var(--tone-contrast-fg);
+  --paint-bg: var(--tone-contrast-bg);
+  --paint-bg-hover: var(--tone-contrast-bg-hover);
+  --paint-bg-active: var(--tone-contrast-bg-active);
+  --paint-bg-disabled: var(--tone-contrast-bg-disabled);
+  --paint-fg: var(--tone-contrast-fg);
+  --paint-fg-subtle: var(--tone-contrast-fg-subtle);
+  --paint-fg-muted: var(--tone-contrast-fg-muted);
+  --paint-fg-hover: var(--tone-contrast-fg);
+  --paint-fg-active: var(--tone-contrast-fg);
+  --paint-fg-disabled: var(--tone-contrast-fg-muted);
+  --paint-border: var(--tone-contrast-border-subtle);
+  --paint-border-hover: var(--tone-contrast-border);
+  --paint-border-active: var(--tone-contrast-border);
+  --paint-border-disabled: var(--tone-contrast-border-muted);
+  --paint-ring: var(--tone-contrast-fg);
 }
 
 [data-paint$='-solid'] {
-  --variant-bg: var(--tone-strong-bg);
-  --variant-bg-hover: var(--tone-strong-bg-hover);
-  --variant-bg-active: var(--tone-strong-bg);
-  --variant-bg-disabled: var(--tone-strong-bg-disabled);
-  --variant-fg: var(--tone-strong-fg);
-  --variant-fg-subtle: var(--tone-strong-fg-subtle);
-  --variant-fg-hover: var(--tone-strong-fg);
-  --variant-fg-active: var(--tone-strong-fg);
+  --paint-bg: var(--tone-strong-bg);
+  --paint-bg-hover: var(--tone-strong-bg-hover);
+  --paint-bg-active: var(--tone-strong-bg);
+  --paint-bg-disabled: var(--tone-strong-bg-disabled);
+  --paint-fg: var(--tone-strong-fg);
+  --paint-fg-subtle: var(--tone-strong-fg-subtle);
+  --paint-fg-hover: var(--tone-strong-fg);
+  --paint-fg-active: var(--tone-strong-fg);
 }
 
 [data-paint$='-solid-subtle'] {
-  --variant-bg: var(--tone-subtle-bg);
-  --variant-bg-hover: var(--tone-subtle-bg-hover);
-  --variant-bg-active: var(--tone-subtle-bg-active);
-  --variant-bg-disabled: var(--tone-subtle-bg-disabled);
+  --paint-bg: var(--tone-subtle-bg);
+  --paint-bg-hover: var(--tone-subtle-bg-hover);
+  --paint-bg-active: var(--tone-subtle-bg-active);
+  --paint-bg-disabled: var(--tone-subtle-bg-disabled);
 
 }
 
 /* ghost: plain with a background on hover and active. */
 [data-paint$='-ghost'] {
-  --variant-bg: transparent;
-  --variant-bg-hover: var(--tone-bg-hover);
-  --variant-bg-active: var(--tone-bg-active);
-  --variant-bg-disabled: transparent;
+  --paint-bg: transparent;
+  --paint-bg-hover: var(--tone-bg-hover);
+  --paint-bg-active: var(--tone-bg-active);
+  --paint-bg-disabled: transparent;
 }
 
 /* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
 [data-paint$='-ghost-subtle'] {
-  --variant-bg-hover: var(--tone-bg-hover);
-  --variant-bg-active: var(--tone-bg-active);
-  --variant-bg-disabled: transparent;
-  --variant-fg: var(--tone-fg-subtle);
-  --variant-fg-hover: var(--tone-fg);
-  --variant-fg-active: var(--tone-fg);
+  --paint-bg-hover: var(--tone-bg-hover);
+  --paint-bg-active: var(--tone-bg-active);
+  --paint-bg-disabled: transparent;
+  --paint-fg: var(--tone-fg-subtle);
+  --paint-fg-hover: var(--tone-fg);
+  --paint-fg-active: var(--tone-fg);
 }
 
 /*
@@ -87,20 +87,20 @@
 [data-paint$='-surface'],
 [data-paint$='-surface-elevate'],
 [data-paint$='-surface-secondary'] {
-  --variant-fg: var(--tone-fg);
-  --variant-fg-subtle: var(--tone-fg-subtle);
-  --variant-border: var(--tone-border-subtle);
+  --paint-fg: var(--tone-fg);
+  --paint-fg-subtle: var(--tone-fg-subtle);
+  --paint-border: var(--tone-border-subtle);
 }
 
 [data-paint$='-surface'] {
-  --variant-bg: var(--tone-bg);
+  --paint-bg: var(--tone-bg);
 }
 
 [data-paint$='-surface-elevate'] {
-  --variant-bg: var(--tone-bg-elevate, var(--tone-bg));
+  --paint-bg: var(--tone-bg-elevate, var(--tone-bg));
 }
 
 [data-paint$='-surface-secondary'] {
-  --variant-bg: var(--tone-bg-secondary);
+  --paint-bg: var(--tone-bg-secondary);
 }
 

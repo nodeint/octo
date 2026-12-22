@@ -56,22 +56,22 @@
 
     &[data-type='literal'] {
       margin-inline-start: 0;
-      color: var(--variant-fg-muted);
+      color: var(--paint-fg-muted);
     }
 
     &[data-focused] {
-      background-color: var(--variant-bg-hover);
-      color: var(--variant-fg-hover);
+      background-color: var(--paint-bg-hover);
+      color: var(--paint-fg-hover);
     }
 
     &[data-disabled] {
-      color: var(--variant-fg-muted);
+      color: var(--paint-fg-muted);
     }
   }
 
   [data-date-picker='separator'] {
     padding-inline: var(--group-gap, var(--control-gap-xs));
-    color: var(--variant-fg-muted);
+    color: var(--paint-fg-muted);
     user-select: none;
   }
 

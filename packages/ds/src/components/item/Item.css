@@ -10,12 +10,12 @@
     transition-timing-function: var(--default-transition-timing-function);
 
     &:has([data-item='trigger']:hover) {
-      background-color: var(--variant-bg-hover, var(--base-bg-hover));
+      background-color: var(--paint-bg-hover, var(--base-bg-hover));
     }
 
     &:has([data-item='trigger']:focus-visible) {
-      border-color: var(--variant-border-focus, var(--state-focus-border));
-      box-shadow: var(--variant-shadow-focus, var(--state-focus-shadow));
+      border-color: var(--paint-border-focus, var(--state-focus-border));
+      box-shadow: var(--paint-shadow-focus, var(--state-focus-shadow));
       outline: var(--focus-width) solid transparent;
     }
   }
@@ -33,7 +33,7 @@
     & > [data-item='root']:has([data-item='trigger']:focus-visible) {
       z-index: var(--z-raised);
       box-shadow:
-        0 0 0 var(--field-border-width) var(--variant-border-focus, var(--state-focus-border)),
+        0 0 0 var(--field-border-width) var(--paint-border-focus, var(--state-focus-border)),
         0 0 0 calc(var(--field-border-width) + var(--ring-focus-width)) var(--state-focus-halo);
     }
 

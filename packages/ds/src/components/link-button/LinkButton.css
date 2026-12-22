@@ -16,11 +16,11 @@
     }
 
     &:hover {
-      color: var(--variant-fg-hover);
+      color: var(--paint-fg-hover);
     }
 
     &:active {
-      color: var(--variant-fg-active);
+      color: var(--paint-fg-active);
     }
 
     &:focus-visible {

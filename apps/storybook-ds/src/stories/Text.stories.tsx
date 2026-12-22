@@ -303,9 +303,9 @@ export const Colors: Story = {
     const slot = (id: string, name: string): string =>
       resolveColor(getComputedStyle(canvas.getByTestId(id)).getPropertyValue(name));
     const color = (id: string): string => getComputedStyle(canvas.getByTestId(id)).color;
-    await expect(color('color-label-sm')).toBe(slot('color-label-sm', '--variant-fg-muted'));
-    await expect(color('color-description')).toBe(slot('color-description', '--variant-fg-subtle'));
-    await expect(color('color-caption')).toBe(slot('color-caption', '--variant-fg-subtle'));
+    await expect(color('color-label-sm')).toBe(slot('color-label-sm', '--paint-fg-muted'));
+    await expect(color('color-description')).toBe(slot('color-description', '--paint-fg-subtle'));
+    await expect(color('color-caption')).toBe(slot('color-caption', '--paint-fg-subtle'));
     const parent = canvas.getByTestId('color-body').parentElement;
     await expect(parent).not.toBeNull();
     await expect(color('color-body')).toBe(parent ? getComputedStyle(parent).color : '');
@@ -341,7 +341,7 @@ export const Tones: Story = {
     }
     const levelOnly = canvas.getByTestId('level-only');
     await expect(levelOnly).not.toHaveAttribute('data-paint');
-    await expect(getComputedStyle(levelOnly).color).toBe(resolveColor(getComputedStyle(levelOnly).getPropertyValue('--variant-fg-muted')));
+    await expect(getComputedStyle(levelOnly).color).toBe(resolveColor(getComputedStyle(levelOnly).getPropertyValue('--paint-fg-muted')));
   },
 };
 

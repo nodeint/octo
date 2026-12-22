@@ -1,6 +1,6 @@
 /*
  * A strip of toolbar items. The strip owns the paint and the one border; the items inside draw none.
- *   - data-paint on the root sets the fill and the border color (--variant-*), and the colors the fields read
+ *   - data-paint on the root sets the fill and the border color (--paint-*), and the colors the fields read
  *     (--group-field-*, styles/recipes/group.css). An item keeps its own paint. data-group-size sets their height.
  *   - An item has no border. Neighbors meet edge to edge; a `ToolbarSeparator` is the only line between two. Only the
  *     first and last item are rounded, with the strip's corner, so a ring drawn on them follows the strip's shape.
@@ -28,8 +28,8 @@
     position: relative;
     width: fit-content;
     border-radius: var(--group-radius);
-    background-color: var(--variant-bg);
-    color: var(--variant-fg);
+    background-color: var(--paint-bg);
+    color: var(--paint-fg);
 
     /* The strip's border, over the items. A focused item is raised above it, so its ring covers the edge. */
     &::after {
@@ -37,14 +37,14 @@
       position: absolute;
       inset: 0;
       z-index: 1;
-      border: var(--field-border-width) solid var(--variant-border);
+      border: var(--field-border-width) solid var(--paint-border);
       border-radius: inherit;
       pointer-events: none;
     }
 
     &[data-disabled] {
       pointer-events: none;
-      color: var(--variant-fg-muted);
+      color: var(--paint-fg-muted);
     }
   }
 
@@ -117,11 +117,11 @@
     font-size: var(--role-description-size);
     line-height: var(--role-description-leading);
     letter-spacing: var(--role-description-tracking);
-    color: var(--variant-fg-subtle);
+    color: var(--paint-fg-subtle);
     text-underline-offset: 4px;
 
     &:hover {
-      color: var(--variant-fg);
+      color: var(--paint-fg);
       text-decoration-line: underline;
     }
   }
@@ -131,7 +131,7 @@
    * strip's top and bottom edge, so it reads as a divider; `bleed` runs it the full height.
    */
   :is([data-toolbar='root'], [data-toolbar='group']) > [data-toolbar='separator'] {
-    --separator-color: var(--variant-border);
+    --separator-color: var(--paint-border);
 
     align-self: stretch;
     margin-block: calc(var(--group-height) / 4);

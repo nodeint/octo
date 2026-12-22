@@ -31,14 +31,14 @@
   }
 
   [data-icon='root'][data-emphasis='strong'] {
-    color: var(--variant-fg, var(--tone-fg));
+    color: var(--paint-fg, var(--tone-fg));
   }
 
   [data-icon='root'][data-emphasis='subtle'] {
-    color: var(--variant-fg-subtle, var(--tone-fg-subtle));
+    color: var(--paint-fg-subtle, var(--tone-fg-subtle));
   }
 
   [data-icon='root'][data-emphasis='muted'] {
-    color: var(--variant-fg-muted, var(--tone-fg-muted));
+    color: var(--paint-fg-muted, var(--tone-fg-muted));
   }
 }

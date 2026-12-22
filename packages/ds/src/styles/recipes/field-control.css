@@ -157,7 +157,7 @@
     background-color: var(--group-field-bg-disabled, var(--field-bg-disabled));
     pointer-events: none;
     border-color: var(--group-field-border-disabled, var(--base-border-muted));
-    color: var(--variant-fg-muted);
+    color: var(--paint-fg-muted);
   }
 
   /*

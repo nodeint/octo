@@ -1,7 +1,7 @@
 /*
  * A strip of buttons joined edge to edge. The group owns the paint and the one border; the items inside draw none, as in
  * a toolbar.
- *   - data-paint on the root sets the fill and the border color (--variant-*), and the colors the items read
+ *   - data-paint on the root sets the fill and the border color (--paint-*), and the colors the items read
  *     (--group-action-*, styles/recipes/group.css). Only a bordered group (outline) draws a border.
  *   - An item has no border. Neighbors meet edge to edge; a `ButtonGroupSeparator` is the only line between two. Only the
  *     first and last item are rounded, with the group's corner, so a ring drawn on them follows the group's shape.
@@ -15,7 +15,7 @@
     /* Items join, so none is spaced (a group that holds another group sets its own gap below). */
     --group-gap: 0;
     --button-group-radius: var(--group-radius, var(--action-radius-md));
-    --group-action-fg-disabled: var(--variant-fg-disabled);
+    --group-action-fg-disabled: var(--paint-fg-disabled);
     --button-group-separator: var(--base-border);
 
     position: relative;
@@ -23,8 +23,8 @@
     align-items: stretch;
     width: fit-content;
     border-radius: var(--button-group-radius);
-    background-color: var(--variant-bg);
-    color: var(--variant-fg);
+    background-color: var(--paint-bg);
+    color: var(--paint-fg);
 
     /* The group's border, over the items. A focused item is raised above it, so its ring covers the edge. */
     &[data-bordered]::after {
@@ -32,7 +32,7 @@
       position: absolute;
       inset: 0;
       z-index: 1;
-      border: var(--action-border-width) solid var(--variant-border);
+      border: var(--action-border-width) solid var(--paint-border);
       border-radius: inherit;
       pointer-events: none;
     }

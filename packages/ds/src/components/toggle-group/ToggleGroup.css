@@ -22,10 +22,10 @@
   }
 
   [data-toggle-group='root'][data-bordered] {
-    --group-action-border: var(--variant-border);
-    --group-action-border-hover: var(--variant-border-hover);
-    --group-action-border-active: var(--variant-border-hover);
-    --group-action-border-disabled: var(--variant-border-disabled);
+    --group-action-border: var(--paint-border);
+    --group-action-border-hover: var(--paint-border-hover);
+    --group-action-border-active: var(--paint-border-hover);
+    --group-action-border-disabled: var(--paint-border-disabled);
   }
 
   [data-toggle-group='root'][data-wrap] {

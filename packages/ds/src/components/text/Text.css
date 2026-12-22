@@ -86,7 +86,7 @@
     line-height: var(--role-label-sm-leading);
     letter-spacing: var(--role-label-sm-tracking);
     font-weight: var(--role-label-sm-weight);
-    color: var(--variant-fg-muted);
+    color: var(--paint-fg-muted);
   }
 
   [data-text='root'][data-variant='description'] {
@@ -94,7 +94,7 @@
     line-height: var(--role-description-leading);
     letter-spacing: var(--role-description-tracking);
     font-weight: var(--role-description-weight);
-    color: var(--variant-fg-subtle);
+    color: var(--paint-fg-subtle);
   }
 
   [data-text='root'][data-variant='caption'] {
@@ -102,7 +102,7 @@
     line-height: var(--role-caption-leading);
     letter-spacing: var(--role-caption-tracking);
     font-weight: var(--role-caption-weight);
-    color: var(--variant-fg-subtle);
+    color: var(--paint-fg-subtle);
   }
 
   [data-text='root'][data-variant='code'] {
@@ -154,15 +154,15 @@
   }
 
   [data-text='root'][data-emphasis='strong'] {
-    color: var(--variant-fg, var(--tone-fg));
+    color: var(--paint-fg, var(--tone-fg));
   }
 
   [data-text='root'][data-emphasis='subtle'] {
-    color: var(--variant-fg-subtle, var(--tone-fg-subtle));
+    color: var(--paint-fg-subtle, var(--tone-fg-subtle));
   }
 
   [data-text='root'][data-emphasis='muted'] {
-    color: var(--variant-fg-muted, var(--tone-fg-muted));
+    color: var(--paint-fg-muted, var(--tone-fg-muted));
   }
 
   [data-text='root'][data-align='start'] {

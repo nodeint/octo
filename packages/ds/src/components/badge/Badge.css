@@ -1,5 +1,5 @@
 /*
- * A badge is a small inline label painted by the shared --variant-* colors, with a pill corner. data-size picks one step
+ * A badge is a small inline label painted by the shared --paint-* colors, with a pill corner. data-size picks one step
  * of the control ladder (xs, sm, md, lg): height, inset, gap, glyph and type role.
  * The border is always laid out (transparent) so size never changes; data-bordered paints it.
  * Focus ring and invalid paint apply when a badge is rendered as a link or other focusable element.
@@ -18,9 +18,9 @@
     overflow: hidden;
     border: var(--badge-border) solid transparent;
     border-radius: var(--badge-radius);
-    background-color: var(--variant-bg);
+    background-color: var(--paint-bg);
     outline: none;
-    color: var(--variant-fg);
+    color: var(--paint-fg);
     font-size: var(--role-body-size);
     line-height: var(--role-body-leading);
     letter-spacing: var(--role-body-tracking);
@@ -32,7 +32,7 @@
   }
 
   [data-badge='root'][data-bordered] {
-    border-color: var(--variant-border);
+    border-color: var(--paint-border);
   }
 
   [data-badge='root']:focus-visible {

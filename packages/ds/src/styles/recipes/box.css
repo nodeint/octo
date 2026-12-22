@@ -90,13 +90,13 @@
 [data-box='root'] {
   box-shadow: var(--box-elevation, 0 0 #0000);
   &[data-paint] {
-    --box-border-color: var(--variant-border);
+    --box-border-color: var(--paint-border);
   }
 
   /* An action paints itself (styles of components/action/Action.css), with its hover and group colors. */
   &[data-paint]:not(:is([data-action='root'], [data-action='box'])) {
-    color: var(--variant-fg);
-    background-color: var(--variant-bg);
+    color: var(--paint-fg);
+    background-color: var(--paint-bg);
     border-color: var(--box-border-color);
   }
 }
@@ -710,7 +710,7 @@
  * color; unpainted, the color falls back to --base-border.
  */
 [data-box-bordered] {
-  --box-border-color: var(--variant-border);
+  --box-border-color: var(--paint-border);
   border: 0 var(--box-border-type, solid) var(--box-border-color);
 
   &[data-box-bordered='all'] {
@@ -748,7 +748,7 @@
  * The width and type are not inherited, so the box resolves them into --box-divided-* for its children to read.
  */
 [data-box-divided] {
-  --box-divided-color: var(--variant-border);
+  --box-divided-color: var(--paint-border);
   --box-divided-type: var(--box-border-type, solid);
   --box-divided-width: var(--box-border-width, var(--box-border-width-default));
 

@@ -1,23 +1,23 @@
 #!/usr/bin/env node
-// Reorders `--variant-*` declarations inside every rule block of the given CSS files.
-// Usage: node scripts/sort-variant-tokens.mjs [--check] <file.css>...
+// Reorders `--paint-*` declarations inside every rule block of the given CSS files.
+// Usage: node scripts/sort-paint-tokens.mjs [--check] <file.css>...
 
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const ORDER = [
-  '--variant-ring',
-  '--variant-bg',
-  '--variant-bg-hover',
-  '--variant-bg-active',
-  '--variant-bg-disabled',
-  '--variant-fg',
-  '--variant-fg-subtle',
-  '--variant-fg-muted',
-  '--variant-fg-hover',
-  '--variant-fg-active',
-  '--variant-border',
-  '--variant-border-hover',
-  '--variant-border-disabled',
+  '--paint-ring',
+  '--paint-bg',
+  '--paint-bg-hover',
+  '--paint-bg-active',
+  '--paint-bg-disabled',
+  '--paint-fg',
+  '--paint-fg-subtle',
+  '--paint-fg-muted',
+  '--paint-fg-hover',
+  '--paint-fg-active',
+  '--paint-border',
+  '--paint-border-hover',
+  '--paint-border-disabled',
 ];
 
 const rank = (name) => {
@@ -34,8 +34,8 @@ function sortBlock(lines) {
     name: DECLARATION.exec(line)?.[1],
   }));
 
-  // Only reorder blocks made purely of `--variant-*` declarations.
-  if (!indexed.every((entry) => entry.name?.startsWith('--variant-'))) {
+  // Only reorder blocks made purely of `--paint-*` declarations.
+  if (!indexed.every((entry) => entry.name?.startsWith('--paint-'))) {
     return lines;
   }
 
@@ -68,7 +68,7 @@ const check = args.includes('--check');
 const files = args.filter((arg) => arg !== '--check');
 
 if (files.length === 0) {
-  console.error('Usage: sort-variant-tokens.mjs [--check] <file.css>...');
+  console.error('Usage: sort-paint-tokens.mjs [--check] <file.css>...');
   process.exit(1);
 }
 

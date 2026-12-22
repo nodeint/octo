@@ -136,7 +136,7 @@
     &:has(> [data-field-control='root']:disabled) {
       border-color: var(--input-group-border-disabled);
       background-color: var(--input-group-bg-disabled);
-      color: var(--variant-fg-muted);
+      color: var(--paint-fg-muted);
     }
 
     /*
@@ -164,7 +164,7 @@
     line-height: var(--role-label-leading);
     letter-spacing: var(--role-label-tracking);
     font-weight: var(--role-label-weight);
-    color: var(--variant-fg-muted);
+    color: var(--paint-fg-muted);
     user-select: none;
 
     /* a direct-child button or kbd tucks toward the edge */
@@ -217,6 +217,6 @@
     line-height: var(--role-description-leading);
     letter-spacing: var(--role-description-tracking);
     font-weight: var(--role-description-weight);
-    color: var(--variant-fg-subtle);
+    color: var(--paint-fg-subtle);
   }
 }

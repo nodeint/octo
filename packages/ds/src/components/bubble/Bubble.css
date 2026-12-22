@@ -1,7 +1,7 @@
 /*
  * DOM contract: the bubble is a transparent column, and data-bubble="content" is the painted box.
  * Anything else in the column (a show-more control) sits below the box.
- * The column layout, padding and radius are selected here by the part's own hook. The paint is the shared --variant-*
+ * The column layout, padding and radius are selected here by the part's own hook. The paint is the shared --paint-*
  * colors, which data-paint (set from the Root) selects, so a render replacement looks the same as the default element.
  */
 @layer components {
@@ -26,10 +26,10 @@
 
   [data-bubble='content'] {
     padding: var(--space-md) var(--space-lg);
-    border: 0 solid var(--variant-border);
+    border: 0 solid var(--paint-border);
     border-radius: var(--surface-radius-md);
-    color: var(--variant-fg);
-    background-color: var(--variant-bg);
+    color: var(--paint-fg);
+    background-color: var(--paint-bg);
     align-items: flex-start;
     width: fit-content;
     max-width: 100%;

@@ -11,7 +11,7 @@
 
   [data-slider='root']:has(input:disabled) {
     pointer-events: none;
-    color: var(--variant-fg-muted);
+    color: var(--paint-fg-muted);
     opacity: var(--opacity-dim);
   }
 
@@ -93,7 +93,7 @@
   }
 
   [data-slider='mark-label'] {
-    color: var(--variant-fg-muted);
+    color: var(--paint-fg-muted);
     white-space: nowrap;
   }
 }

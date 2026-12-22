@@ -80,7 +80,7 @@
 
   [data-field='label'][data-disabled],
   [data-field='root'][data-disabled] [data-field='title'] {
-    color: var(--variant-fg-muted);
+    color: var(--paint-fg-muted);
   }
 
   [data-field='content'],

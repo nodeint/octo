@@ -167,7 +167,7 @@ function FontWeightSelector(args: React.ComponentProps<typeof ToggleGroup>): Rea
             style={{ flexDirection: 'column', justifyContent: 'center', width: '4rem', height: '4rem' }}
           >
             <span style={{ fontSize: '1.5rem', lineHeight: 1, fontWeight: item.weight }}>Aa</span>
-            <span style={{ fontSize: '0.75rem', color: 'var(--variant-fg-subtle)' }}>{item.label}</span>
+            <span style={{ fontSize: '0.75rem', color: 'var(--paint-fg-subtle)' }}>{item.label}</span>
           </Toggle>
         ))}
       </ToggleGroup>

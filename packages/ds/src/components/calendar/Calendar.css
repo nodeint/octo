@@ -39,8 +39,8 @@
     }
 
     &[data-focus-visible] > [data-action] {
-      border-color: var(--variant-border-focus);
-      box-shadow: var(--variant-shadow-focus);
+      border-color: var(--paint-border-focus);
+      box-shadow: var(--paint-shadow-focus);
     }
   }
 }

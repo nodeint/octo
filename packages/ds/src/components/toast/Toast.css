@@ -48,8 +48,8 @@
 
     /* Focus: focus border plus a soft halo over the elevation; the transparent outline shows in forced-colors mode. */
     &:focus-visible {
-      border-color: var(--variant-border-focus);
-      box-shadow: var(--box-elevation, 0 0 #0000), var(--variant-shadow-focus);
+      border-color: var(--paint-border-focus);
+      box-shadow: var(--box-elevation, 0 0 #0000), var(--paint-shadow-focus);
       outline: var(--focus-width) solid transparent;
     }
 

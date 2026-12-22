@@ -113,11 +113,11 @@
 
   /*
    * Group paint: the group root carries data-paint (lib/group-paint.ts maps data-group-variant to
-   * them), so styles/variants/ has already built --variant-* on it. This block only hands those slots to the
+   * them), so styles/variants/ has already built --paint-* on it. This block only hands those slots to the
    * actions and fields inside as --group-*; it declares no color. A change to a tone or an emphasis reaches every
    * group with no edit here. A field (input, select trigger) reads --group-field-*; an action (button) reads
-   * --group-action-*. Each falls back to the child's own --variant-*, so a child outside a group paints as before:
-   * var(--group-action-bg, var(--variant-bg)).
+   * --group-action-*. Each falls back to the child's own --paint-*, so a child outside a group paints as before:
+   * var(--group-action-bg, var(--paint-bg)).
    *
    * Only identity slots are handed down: bg, fg and border at rest, hover and active, plus the disabled
    * fill and edge. Focus, invalid, disabled text, ring and placeholder stay with the child.
@@ -128,37 +128,37 @@
    * layer beats this one), with a comment that gives the reason. It never copies the set.
    */
   &[data-paint] {
-    --group-action-bg: var(--variant-bg);
-    --group-action-fg: var(--variant-fg);
-    --group-action-border: var(--variant-border);
-    --group-action-bg-hover: var(--variant-bg-hover);
-    --group-action-fg-hover: var(--variant-fg-hover);
-    --group-action-border-hover: var(--variant-border-hover);
-    --group-action-fg-active: var(--variant-fg-active);
-    --group-action-border-active: var(--variant-border-active);
-    --group-action-bg-active: var(--variant-bg-active);
-    --group-action-bg-disabled: var(--variant-bg-disabled);
-    --group-action-border-disabled: var(--variant-border-disabled);
+    --group-action-bg: var(--paint-bg);
+    --group-action-fg: var(--paint-fg);
+    --group-action-border: var(--paint-border);
+    --group-action-bg-hover: var(--paint-bg-hover);
+    --group-action-fg-hover: var(--paint-fg-hover);
+    --group-action-border-hover: var(--paint-border-hover);
+    --group-action-fg-active: var(--paint-fg-active);
+    --group-action-border-active: var(--paint-border-active);
+    --group-action-bg-active: var(--paint-bg-active);
+    --group-action-bg-disabled: var(--paint-bg-disabled);
+    --group-action-border-disabled: var(--paint-border-disabled);
 
-    --group-field-bg: var(--variant-bg);
-    --group-field-fg: var(--variant-fg);
-    --group-field-border: var(--variant-border);
+    --group-field-bg: var(--paint-bg);
+    --group-field-fg: var(--paint-fg);
+    --group-field-border: var(--paint-border);
 
-    --group-field-bg-hover: var(--variant-bg-hover);
-    --group-field-fg-hover: var(--variant-fg-hover);
-    --group-field-border-hover: var(--variant-border-hover);
+    --group-field-bg-hover: var(--paint-bg-hover);
+    --group-field-fg-hover: var(--paint-fg-hover);
+    --group-field-border-hover: var(--paint-border-hover);
 
-    --group-field-bg-focus: var(--variant-bg-hover);
-    --group-field-fg-focus: var(--variant-fg-hover);
-    --group-field-border-focus: var(--variant-border-hover);
+    --group-field-bg-focus: var(--paint-bg-hover);
+    --group-field-fg-focus: var(--paint-fg-hover);
+    --group-field-border-focus: var(--paint-border-hover);
 
-    --group-field-fg-active: var(--variant-fg-active);
-    --group-field-border-active: var(--variant-border-active);
+    --group-field-fg-active: var(--paint-fg-active);
+    --group-field-border-active: var(--paint-border-active);
 
-    --group-field-bg-active: var(--variant-bg-active);
+    --group-field-bg-active: var(--paint-bg-active);
 
-    --group-field-bg-disabled: var(--variant-bg-disabled);
-    --group-field-border-disabled: var(--variant-border-disabled);
+    --group-field-bg-disabled: var(--paint-bg-disabled);
+    --group-field-border-disabled: var(--paint-border-disabled);
   }
 }
 

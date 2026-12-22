@@ -108,7 +108,7 @@
 
   /* Switch */
   --switch-thumb-checked-background: var(--primary-strong-fg);
-  --switch-thumb-unchecked-background: var(--variant-fg);
+  --switch-thumb-unchecked-background: var(--paint-fg);
 
   /* Choice controls */
   --choice-control-surface: var(--base-bg-secondary);

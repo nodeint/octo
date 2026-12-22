@@ -71,7 +71,7 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** The computed color of a paint slot (`--variant-fg-hover`, ...) as the element sees it. */
+/** The computed color of a paint slot (`--paint-fg-hover`, ...) as the element sees it. */
 function slotColor(element: HTMLElement, slot: string): string {
   const probe = document.createElement('span');
   probe.style.color = getComputedStyle(element).getPropertyValue(slot);
@@ -230,13 +230,13 @@ async function checkPointerStates(
 ): Promise<void> {
   const restColor = getComputedStyle(link).color;
 
-  const hoverColor = slotColor(link, '--variant-fg-hover');
+  const hoverColor = slotColor(link, '--paint-fg-hover');
   await pointer.hover(link);
   await waitFor(() => expect(getComputedStyle(link).color).toBe(hoverColor));
   await expectNoFillNoBorder(link);
   if (shouldChangeOnHover) await expect(hoverColor).not.toBe(restColor);
 
-  const activeColor = slotColor(link, '--variant-fg-active');
+  const activeColor = slotColor(link, '--paint-fg-active');
   await pointer.pointer({ target: link, keys: '[MouseLeft>]' });
   await waitFor(() => expect(getComputedStyle(link).color).toBe(activeColor));
   await expectNoFillNoBorder(link);

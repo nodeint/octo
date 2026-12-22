@@ -10,7 +10,7 @@
     padding-inline: var(--group-item-px, var(--action-inset-xs));
     border-radius: var(--group-item-radius, var(--action-radius-xs));
     background-color: var(--base-bg-secondary);
-    color: var(--variant-fg-muted);
+    color: var(--paint-fg-muted);
     font-family: var(--font-mono);
     font-size: var(--role-body-sm-size);
     line-height: var(--role-body-sm-leading);
