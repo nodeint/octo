@@ -77,7 +77,7 @@ namespace Link {
 function Button(props: Button.Props): React.JSX.Element {
   return (
     <TextButton
-      variant="muted"
+      variant="subtle"
       data-breadcrumb="button"
       {...props}
     />
@@ -87,7 +87,7 @@ function Button(props: Button.Props): React.JSX.Element {
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Breadcrumb.Button.Props`
 namespace Button {
   export type Props = Omit<TextButton.Props, 'tone' | 'emphasis' | 'variant'> & {
-    /** The `TextButton` paint preset. Default `muted`. */
+    /** The `TextButton` paint preset. Default `subtle`. */
     variant?: TextButton.Variant;
   };
 }

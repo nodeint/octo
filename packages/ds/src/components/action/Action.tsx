@@ -76,12 +76,12 @@ type ActionBoxProps<Element extends React.ElementType = 'div'> = ActionBoxBasePr
 /** An `Action` takes the props of an `ActionBox`: it differs by behavior, not by input. */
 type ActionProps<Element extends React.ElementType = 'div'> = ActionBoxProps<Element>;
 
-/** The paint name and the border edge an action draws. Without `variant`, `tone` and `emphasis` it is `default`. */
+/** The paint name and the border edge an action draws. Without `variant`, `tone` and `emphasis` it is `primary`. */
 function resolveActionBoxPaint(
   input: { variant?: ActionPaint['variant'], tone?: ActionPaint['tone'], emphasis?: ActionPaint['emphasis'] },
   bordered: BoxStyles.Bordered | undefined
 ): { paint: string, edge: BoxStyles.Bordered | undefined } {
-  const resolved = resolveActionPaint(input, 'default');
+  const resolved = resolveActionPaint(input, 'primary');
   return { paint: paintName(resolved), edge: bordered ?? (resolved.bordered ? true : undefined) };
 }
 

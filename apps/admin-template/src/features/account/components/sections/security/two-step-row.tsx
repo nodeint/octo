@@ -39,7 +39,7 @@ export function TwoStepRow({ isEnabled, isMobile, onEdit }: TwoStepRowProps): Re
         : (
           <Collapsible.Root open={isAdding} onOpenChange={setIsAdding}>
             <SectionValue>
-              <Collapsible.Trigger render={<TextButton variant="muted" />}>
+              <Collapsible.Trigger render={<TextButton variant="subtle" />}>
                 + Add two-step verification
               </Collapsible.Trigger>
             </SectionValue>

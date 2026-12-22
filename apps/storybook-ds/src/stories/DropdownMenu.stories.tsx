@@ -9,7 +9,7 @@ import { Matrix } from '../support/matrix';
 import { DropdownMenuSurface, MenuItemIcon } from '../support/menu';
 import { browserPointer } from '../support/pointer';
 
-const VARIANTS = ['default', 'outline', 'secondary', 'ghost', 'subtle', 'destructive'] as const satisfies readonly ActionVariant[];
+const VARIANTS = ['primary', 'outline', 'secondary', 'ghost', 'subtle', 'destructive'] as const satisfies readonly ActionVariant[];
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const satisfies readonly Button.Size[];
 const ITEM_VARIANTS = ['ghost', 'destructive'] as const satisfies readonly MenuItemVariant[];
 const WIDTHS = ['sm', 'md', 'lg', 'xl'] as const;

@@ -43,7 +43,7 @@ export function VerifyPhoneForm({ phone, onClose }: VerifyPhoneFormProps): React
           </Field.Root>
           <Text variant="description">
             Didn&apos;t receive code?{' '}
-            <TextButton variant="muted" underline="hover" disabled={resendFetcher.state !== 'idle'} onClick={resend}>
+            <TextButton variant="subtle" underline="hover" disabled={resendFetcher.state !== 'idle'} onClick={resend}>
               Resend
             </TextButton>
           </Text>

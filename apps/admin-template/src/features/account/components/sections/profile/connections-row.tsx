@@ -42,7 +42,7 @@ export function ConnectionsRow({ accounts, isMobile, onEdit }: ConnectionsRowPro
         <SectionValue>
           <DropdownMenu.Root>
             <DropdownMenu.Trigger
-              render={<TextButton variant="muted" />}
+              render={<TextButton variant="subtle" />}
             >
               + Connect account
             </DropdownMenu.Trigger>

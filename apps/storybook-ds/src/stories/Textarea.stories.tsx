@@ -164,7 +164,7 @@ export const WithAction: Story = {
   render: (args) => (
     <div style={{ display: 'grid', gap: '0.5rem' }}>
       <Textarea {...args} aria-label="Message" />
-      <Button variant="default">Send message</Button>
+      <Button variant="primary">Send message</Button>
     </div>
   ),
 };

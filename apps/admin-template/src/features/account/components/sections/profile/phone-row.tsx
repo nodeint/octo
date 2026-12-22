@@ -69,7 +69,7 @@ export function PhoneRow({ phones, isMobile, onEdit }: PhoneRowProps): React.JSX
       ))}
       <Collapsible.Root open={isAdding} onOpenChange={setIsAdding}>
         <SectionValue>
-          <Collapsible.Trigger render={<TextButton variant="muted"/>}>
+          <Collapsible.Trigger render={<TextButton variant="subtle"/>}>
             + Add phone number
           </Collapsible.Trigger>
         </SectionValue>

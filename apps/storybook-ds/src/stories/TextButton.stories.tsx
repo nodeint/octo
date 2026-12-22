@@ -9,7 +9,7 @@ import { SEMANTIC_TONES, SWATCH_TONES } from '../support/tones';
 
 const TONES = [...SEMANTIC_TONES, ...SWATCH_TONES] as const;
 const EMPHASES = ['ghost', 'ghost-subtle'] as const;
-const VARIANTS = ['default', 'ghost', 'muted', 'destructive', 'info', 'success', 'warning'] as const;
+const VARIANTS = ['primary', 'ghost', 'subtle', 'destructive', 'info', 'success', 'warning'] as const;
 const UNDERLINES = ['none', 'hover', 'always'] as const;
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
 const JUSTIFICATIONS = ['flex-start', 'center', 'flex-end', 'space-between', 'space-around', 'space-evenly'] as const;
@@ -23,7 +23,7 @@ const meta = {
       control: 'select',
       options: VARIANTS,
       description: 'A preset, as on Button. Use it, or `tone` with `emphasis`, not both.',
-      table: { defaultValue: { summary: 'default' } },
+      table: { defaultValue: { summary: 'primary' } },
     },
     tone: {
       control: 'select',
@@ -109,9 +109,9 @@ export const Variants: Story = {
     </Stack>
   ),
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole('button', { name: 'default' })).toHaveAttribute('data-paint', 'primary-ghost');
+    await expect(canvas.getByRole('button', { name: 'primary' })).toHaveAttribute('data-paint', 'primary-ghost');
     await expect(canvas.getByRole('button', { name: 'ghost' })).toHaveAttribute('data-paint', 'base-ghost');
-    await expect(canvas.getByRole('button', { name: 'muted' })).toHaveAttribute('data-paint', 'base-ghost-subtle');
+    await expect(canvas.getByRole('button', { name: 'subtle' })).toHaveAttribute('data-paint', 'base-ghost-subtle');
     await expect(canvas.getByRole('button', { name: 'destructive' })).toHaveAttribute('data-paint', 'destructive-ghost');
     await expect(canvas.getByRole('button', { name: 'info' })).toHaveAttribute('data-paint', 'info-ghost');
     await expect(canvas.getByRole('button', { name: 'success' })).toHaveAttribute('data-paint', 'success-ghost');

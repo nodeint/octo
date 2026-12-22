@@ -223,7 +223,7 @@ export const CustomMenu: Story = {
           ))}
           <Overflow.Menu>
             <DropdownMenu.Root>
-              <Overflow.Trigger render={<DropdownMenu.Trigger variant="default">More</DropdownMenu.Trigger>} />
+              <Overflow.Trigger render={<DropdownMenu.Trigger variant="primary">More</DropdownMenu.Trigger>} />
               <DropdownMenu.Portal>
                 <DropdownMenu.Positioner side="bottom" align="start" sideOffset={8}>
                   <DropdownMenu.Popup>
@@ -605,7 +605,7 @@ export const MissingRowWarns: Story = {
           ))}
           <Overflow.Menu>
             <DropdownMenu.Root>
-              <Overflow.Trigger render={<DropdownMenu.Trigger variant="default">More</DropdownMenu.Trigger>} />
+              <Overflow.Trigger render={<DropdownMenu.Trigger variant="primary">More</DropdownMenu.Trigger>} />
               <DropdownMenu.Portal>
                 <DropdownMenu.Positioner>
                   <DropdownMenu.Popup>

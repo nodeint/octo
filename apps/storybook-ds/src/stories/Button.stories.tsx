@@ -7,7 +7,7 @@ import { PlusIcon } from '../support/icons';
 import { Captioned, Matrix } from '../support/matrix';
 import { browserPointer } from '../support/pointer';
 
-const VARIANTS = ['default', 'secondary', 'outline', 'ghost', 'subtle', 'destructive'] as const;
+const VARIANTS = ['primary', 'secondary', 'outline', 'ghost', 'subtle', 'destructive'] as const;
 const TONES = ['base', 'primary', 'destructive'] as const;
 const EMPHASES = ['solid', 'solid-subtle', 'ghost', 'ghost-subtle'] as const;
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
@@ -15,7 +15,7 @@ const JUSTIFICATIONS = ['flex-start', 'center', 'flex-end', 'space-between', 'sp
 
 /** The tone and emphasis each variant preset stands for (see `ACTION_PRESETS` in the design system). */
 const PRESET_AXES = {
-  default: 'primary / solid',
+  primary: 'primary / solid',
   secondary: 'base / solid-subtle',
   outline: 'base / ghost + bordered',
   ghost: 'base / ghost',
@@ -39,7 +39,7 @@ const meta = {
       control: 'select',
       options: VARIANTS,
       description: 'A preset tone and emphasis pair. Do not combine it with `tone` and `emphasis`.',
-      table: { defaultValue: { summary: 'default' } },
+      table: { defaultValue: { summary: 'primary' } },
     },
     tone: {
       control: 'select',
@@ -113,7 +113,7 @@ export const Demo: Story = {
   parameters: {
     docs: { description: { story: 'The default action, with controls for its paint, size and shape.' } },
   },
-  args: { children: 'Button', variant: 'default', size: 'md', shape: 'default' },
+  args: { children: 'Button', variant: 'primary', size: 'md', shape: 'default' },
 };
 
 export const Variants: Story = {

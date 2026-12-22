@@ -46,7 +46,7 @@ export function PasskeyRow({ passkeys, isMobile, onEdit }: PasskeyRowProps): Rea
       ))}
       <Collapsible.Root open={isAdding} onOpenChange={setIsAdding}>
         <SectionValue>
-          <Collapsible.Trigger render={<TextButton variant="muted" />}>
+          <Collapsible.Trigger render={<TextButton variant="subtle" />}>
             + Add a passkey
           </Collapsible.Trigger>
         </SectionValue>

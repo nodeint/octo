@@ -62,7 +62,7 @@ export function Composer({ fieldRef, isAnswering, canSend, onSend, onStop }: Com
               </InputGroup.Button>
             )
           : (
-              <InputGroup.Button variant="default" aria-label="Send" style={PUSH_END} disabled={message === '' || !canSend} onClick={submit}>
+              <InputGroup.Button variant="primary" aria-label="Send" style={PUSH_END} disabled={message === '' || !canSend} onClick={submit}>
                 <Icon name="arrow-up" />
               </InputGroup.Button>
             )}

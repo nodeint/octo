@@ -25,7 +25,7 @@ export function UsersSelectionBar(
             <Icon name="octagon-x" />
             Disable
           </Toolbar.Button>
-          <Toolbar.Button value="delete" variant="destructive-ghost" onClick={onDelete}>
+          <Toolbar.Button value="delete" tone="destructive" emphasis="ghost" onClick={onDelete}>
             <Icon name="trash-2" />
             Delete
           </Toolbar.Button>
@@ -35,7 +35,7 @@ export function UsersSelectionBar(
               <Icon name="octagon-x" />
               Disable
             </Toolbar.MenuButton>
-            <Toolbar.MenuButton value="delete" variant="destructive-ghost" onClick={onDelete}>
+            <Toolbar.MenuButton value="delete" tone="destructive" emphasis="ghost" onClick={onDelete}>
               <Icon name="trash-2" />
               Delete
             </Toolbar.MenuButton>

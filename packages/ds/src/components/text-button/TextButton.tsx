@@ -10,12 +10,12 @@ import type { Flex } from '../flex';
 type TextButtonUnderline = 'none' | 'hover' | 'always';
 type TextButtonEmphasis = 'ghost' | 'ghost-subtle';
 /** The presets that stay distinct with no fill and no border; `Button`'s `outline` and `secondary` read as `ghost`. */
-type TextButtonVariant = 'default' | 'ghost' | 'muted' | 'destructive' | 'info' | 'success' | 'warning';
+type TextButtonVariant = 'primary' | 'ghost' | 'subtle' | 'destructive' | 'info' | 'success' | 'warning';
 
 const TEXT_BUTTON_PRESETS: Record<TextButtonVariant, { tone: SurfaceTone, emphasis: TextButtonEmphasis }> = {
-  default: { tone: 'primary', emphasis: 'ghost' },
+  primary: { tone: 'primary', emphasis: 'ghost' },
   ghost: { tone: 'base', emphasis: 'ghost' },
-  muted: { tone: 'base', emphasis: 'ghost-subtle' },
+  subtle: { tone: 'base', emphasis: 'ghost-subtle' },
   destructive: { tone: 'destructive', emphasis: 'ghost' },
   info: { tone: 'info', emphasis: 'ghost' },
   success: { tone: 'success', emphasis: 'ghost' },
@@ -23,7 +23,7 @@ const TEXT_BUTTON_PRESETS: Record<TextButtonVariant, { tone: SurfaceTone, emphas
 };
 
 type TextButtonPaint = {
-  /** A preset name, as on `Button`. Default `default`. */
+  /** A preset name, as on `Button`. Default `primary`. */
   variant?: TextButtonVariant;
   tone?: ActionTone;
   emphasis?: ActionEmphasis;
@@ -56,7 +56,7 @@ type TextButtonProps = ButtonPrimitive.Props & TextButtonPaint & {
  * - it is meant for short labels: it is `inline-flex`, so its label does not wrap.
  */
 function TextButton({
-  variant = 'default',
+  variant = 'primary',
   tone,
   emphasis,
   underline = 'none',

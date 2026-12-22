@@ -127,7 +127,7 @@ namespace Actions {
 }
 
 function Action({ ...props }: Action.Props): React.JSX.Element {
-  return <TextButton data-attachment="action" size="sm" variant="muted" {...props} />;
+  return <TextButton data-attachment="action" size="sm" variant="subtle" {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Attachment.Action.Props`

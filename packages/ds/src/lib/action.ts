@@ -9,14 +9,13 @@ type ActionTone = SurfaceTone
 type ActionEmphasis = 'contrast' | 'solid' | 'solid-subtle' | 'ghost' | 'ghost-subtle'
 
 type ActionVariant =
-  | 'default'
+  | 'primary'
   | 'contrast'
   | 'outline'
   | 'secondary'
   | 'ghost'
   | 'subtle'
   | 'destructive'
-  | 'destructive-ghost'
 type ToggleVariant = 'ghost' | 'outline'
 type ToggleEmphasis = 'ghost'
 
@@ -24,7 +23,7 @@ type ToggleEmphasis = 'ghost'
 type ActionAxes =
   | { tone: 'primary', emphasis: 'solid' }
   | { tone: 'base', emphasis: 'solid-subtle' | 'ghost' | 'ghost-subtle' | 'contrast' }
-  | { tone: 'destructive', emphasis: 'solid-subtle' }
+  | { tone: 'destructive', emphasis: 'solid-subtle' | 'ghost' }
 
 /** What `Action` accepts: a preset, or any tone with any emphasis. */
 type ActionPaint =
@@ -41,14 +40,13 @@ type TogglePaint =
   | { variant?: never, emphasis: ToggleEmphasis }
 
 const ACTION_PRESETS: Record<ActionVariant, Preset<ActionTone, ActionEmphasis>> = {
-  default: { tone: 'primary', emphasis: 'solid' },
+  primary: { tone: 'primary', emphasis: 'solid' },
   contrast: { tone: 'base', emphasis: 'contrast' },
   secondary: { tone: 'base', emphasis: 'solid-subtle' },
   outline: { tone: 'base', emphasis: 'ghost', bordered: true },
   ghost: { tone: 'base', emphasis: 'ghost' },
   subtle: { tone: 'base', emphasis: 'ghost-subtle' },
   destructive: { tone: 'destructive', emphasis: 'solid-subtle' },
-  'destructive-ghost': { tone: 'destructive', emphasis: 'ghost' },
 };
 
 /** Resolve an action preset or axis pair; `fallback` is the component's default preset. */

@@ -9,6 +9,7 @@ import {
   type TogglePaint,
   withDefaultVariant,
 } from '../../lib/action';
+import type { MenuItemPaint } from '../../lib/menu-item';
 import { paintName, type SurfaceEmphasis, type SurfaceTone } from '../../lib/paint';
 import { Action } from '../action';
 import { Button as ButtonBase } from '../button';
@@ -243,24 +244,24 @@ namespace MenuContent {
 }
 
 /**
- * The row for the `Button` of the same `value`, shown while that button is folded. Its `variant` defaults to the
- * strip's `variant`. Put an icon and text in it, as in a button.
+ * The row for the `Button` of the same `value`, shown while that button is folded. Its paint is a `variant`, or a
+ * `tone` with an `emphasis` as on `Button`; without either, it takes the strip's `variant`. Put an icon and text in
+ * it, as in a button.
  */
-function MenuButton({ value, variant, ...props }: MenuButton.Props): React.JSX.Element {
+function MenuButton({ value, variant, tone, emphasis, ...props }: MenuButton.Props): React.JSX.Element {
   const { variant: stripVariant } = React.use(ToolbarPaintContext);
 
-  const item = <DropdownMenu.Item variant={variant ?? stripVariant} {...props} />;
+  const paint: MenuItemPaint = tone === undefined ? { variant: variant ?? stripVariant } : { tone, emphasis };
+  const item = <DropdownMenu.Item {...paint} {...props} />;
 
   return <Overflow.MenuItem value={value} render={item} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Toolbar.MenuButton.Props`
 namespace MenuButton {
-  export type Props = Omit<DropdownMenu.Item.Props, 'value' | 'render' | 'variant' | 'tone' | 'emphasis'> & {
+  export type Props = Omit<DropdownMenu.Item.Props, 'value' | 'render' | 'variant' | 'tone' | 'emphasis'> & ApprovedActionPaint & {
     /** The `value` of the `Button` this row stands for. */
     value: string
-    /** An action preset. Default: the strip's `variant`. */
-    variant?: ActionVariant
   };
 }
 

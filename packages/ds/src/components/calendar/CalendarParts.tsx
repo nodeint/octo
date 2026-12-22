@@ -151,7 +151,7 @@ type DayProps = {
 };
 
 const DAY_PAINT = {
-  selected: { variant: 'default' },
+  selected: { variant: 'primary' },
   band: { tone: 'primary', emphasis: 'solid-subtle' },
   today: { variant: 'secondary' },
   muted: { variant: 'subtle' },
