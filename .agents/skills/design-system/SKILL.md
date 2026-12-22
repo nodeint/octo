@@ -21,7 +21,6 @@ Package rules, such as colors and styling hooks, live in [`packages/ds/README.md
 1. Find the component in the table below.
 2. Read its source in `packages/ds/src/components/<folder>/` for parts, props, and states.
 3. Read `apps/storybook-ds/src/stories/<Component>.stories.tsx` for usage. `Label` has no story file.
-4. Read the reference for the component when one exists: [`Box`](references/box.md), [`Flex`](references/flex.md), [`Stack`](references/stack.md), [`Grid`](references/grid.md), [`Text`](references/text.md).
 
 ## Imports
 
@@ -42,11 +41,11 @@ In the **Shape** column, `Single` is one component and `Compound` is a namespace
 | --- | --- | --- | --- |
 | Affix | `affix` | Single | An element that stays in view of its scroll container, pinned to the top edge or centered in the visible part of its parent |
 | AppShell | `app-shell` | Compound | A page frame: optional header and sidebars around a scrolling main area that can center its content; a page column keeps the header beside the sidebars |
-| Box | `box` | Single | The base surface and spacing primitive |
+| [Box](references/box.md) | `box` | Single | The base surface and spacing primitive |
 | Dock | `dock` | Compound | A surface pinned to the bottom of the viewport and centered on an anchor region, for actions on a selection |
-| Flex | `flex` | Compound | Full control of direction, alignment, justification, and wrapping |
+| [Flex](references/flex.md) | `flex` | Compound | Full control of direction, alignment, justification, and wrapping |
 | Float | `float` | Single | An element anchored to an edge or corner of a container |
-| Grid | `grid` | Single | Equal columns for cards or tiles; `Grid.Item` spans columns, with a span per breakpoint |
+| [Grid](references/grid.md) | `grid` | Single | Equal columns for cards or tiles; `Grid.Item` spans columns, with a span per breakpoint |
 | Header | `header` | Compound | A title and description with optional media and actions |
 | Overflow | `overflow` | Compound | A row of actions that folds the ones that do not fit into a menu, inside any host such as `Toolbar` or `Header` |
 | Resizer | `resizer` | Single | A drag and keyboard handle on an edge of a resizable element |
@@ -54,7 +53,7 @@ In the **Shape** column, `Single` is one component and `Compound` is a namespace
 | ScrollArea | `scroll-area` | Compound | A scrollable region with an overlay scrollbar |
 | Separator | `separator` | Single | A divider line between groups |
 | Sidebar | `sidebar` | Compound | A navigation or tools column beside the main area |
-| Stack | `stack` | Single | A row or column of children with one gap |
+| [Stack](references/stack.md) | `stack` | Single | A row or column of children with one gap |
 | ThemeProvider | `theme-provider` | Compound | Stores and applies the light mode (`useTheme`); `ThemeScript` in the head avoids a flash |
 
 ### Typography and media
@@ -66,7 +65,7 @@ In the **Shape** column, `Single` is one component and `Compound` is a namespace
 | Kbd | `kbd` | Compound | A key or shortcut cap |
 | Label | `label` | Single | A label for a control that is not part of a form |
 | Media | `media` | Single | A small square or ratio-shaped icon or image |
-| Text | `text` | Single | A run of text that follows the type roles |
+| [Text](references/text.md) | `text` | Single | A run of text that follows the type roles |
 | TextHighlight | `text-highlight` | Compound | Marking the parts of text that match a search query |
 
 ### Actions
@@ -74,13 +73,13 @@ In the **Shape** column, `Single` is one component and `Compound` is a namespace
 | Component | Folder | Shape | Use for |
 | --- | --- | --- | --- |
 | Action | `action` | Compound | A custom row or card that acts as a control |
-| Button | `button` | Single | A command |
+| [Button](references/button.md) | `button` | Single | A command |
 | ButtonGroup | `button-group` | Compound | Related actions joined edge to edge |
-| LinkButton | `link-button` | Single | Navigation with quiet button paint |
+| [LinkButton](references/link-button.md) | `link-button` | Single | Navigation with quiet button paint |
 | LightModeMenu | `light-mode-menu` | Single | A menu to pick light, dark or system mode; UI only, it stores nothing |
 | LightModeToggle | `light-mode-toggle` | Single | A button that flips between light and dark; UI only, it stores nothing |
 | List | `list` | Compound | A short list of pressable commands or links outside a menu |
-| TextButton | `text-button` | Single | A quiet command |
+| [TextButton](references/text-button.md) | `text-button` | Single | A quiet command |
 | Toggle | `toggle` | Single | A two-state button |
 | ToggleGroup | `toggle-group` | Single | Toggles that share a value |
 | Toolbar | `toolbar` | Compound | A horizontal strip of buttons, toggles, and inputs |
