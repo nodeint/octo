@@ -60,8 +60,8 @@
     }
 
     &[data-focused] {
-      background-color: var(--paint-bg-hover);
-      color: var(--paint-fg-hover);
+      background-color: var(--paint-bg-active);
+      color: var(--paint-fg-active);
     }
 
     &[data-disabled] {
