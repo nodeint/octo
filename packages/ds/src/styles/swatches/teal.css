@@ -5,17 +5,19 @@
  */
 @import "@radix-ui/colors/teal.css";
 @import "@radix-ui/colors/teal-dark.css";
+@import "@radix-ui/colors/teal-alpha.css";
+@import "@radix-ui/colors/teal-dark-alpha.css";
 
 :root,
 .dark {
-  --teal-contrast: #fff;
+  --teal-contrast: var(--white-a12);
 
-  --teal-strong-bg: var(--teal-9);
-  --teal-strong-bg-hover: var(--teal-10);
-  --teal-strong-bg-disabled: color-mix(in oklab, var(--teal-9) 50%, transparent);
-  --teal-strong-fg: var(--teal-contrast);
-  --teal-strong-fg-subtle: color-mix(in oklab, var(--teal-contrast) 80%, transparent);
-  --teal-strong-fg-muted: color-mix(in oklab, var(--teal-contrast) 50%, transparent);
+  --teal-strong-bg: var(--teal-a9);
+  --teal-strong-bg-hover: var(--teal-a10);
+  --teal-strong-bg-disabled: var(--teal-a8);
+  --teal-strong-fg: var(--white-a12);
+  --teal-strong-fg-subtle: var(--white-a11);
+  --teal-strong-fg-muted: var(--white-a10);
 
   --teal-subtle-bg: var(--teal-3);
   --teal-subtle-bg-hover: var(--teal-4);

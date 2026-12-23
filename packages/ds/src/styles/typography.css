@@ -76,8 +76,8 @@
  * A --role-*-tracking reads its group; a theme may still set a role alone.
  */
 :root {
-  --weight-heading: 600;
-  --weight-label: 500;
+  --weight-heading: 500;
+  --weight-label: 400;
 
   --tracking-display: 0em;
   --tracking-title: 0em;

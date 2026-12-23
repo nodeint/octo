@@ -242,11 +242,11 @@ namespace ItemContent {
 function ItemTrigger({ render, className, ...props }: ItemTrigger.Props): React.JSX.Element {
   return (
     <Action.Root<'button'>
-      variant="ghost"
+      data-list="item-trigger"
+      variant="subtle"
       shape="text"
       render={render ?? <button type="button" />}
       className={className}
-      data-list="item-trigger"
       {...props}
     />
   );

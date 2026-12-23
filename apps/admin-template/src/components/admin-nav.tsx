@@ -66,6 +66,7 @@ function NavEntry({ item, pathname }: { item: NavItem, pathname: string }): Reac
         <Sidebar.ButtonTrigger
           iconLabel={item.label}
           aria-current={isCurrent ? 'page' : undefined}
+          data-active={isCurrent ? true : undefined}
           render={<NavLink to={item.to} end={item.end === true} />}
         >
           <Sidebar.ButtonLabel>{item.label}</Sidebar.ButtonLabel>

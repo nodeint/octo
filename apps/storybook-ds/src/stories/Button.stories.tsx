@@ -7,9 +7,9 @@ import { PlusIcon } from '../support/icons';
 import { Captioned, Matrix } from '../support/matrix';
 import { browserPointer } from '../support/pointer';
 
-const VARIANTS = ['primary', 'secondary', 'outline', 'ghost', 'subtle', 'destructive'] as const;
+const VARIANTS = ['primary', 'contrast', 'secondary', 'outline', 'ghost', 'subtle', 'destructive'] as const;
 const TONES = ['base', 'primary', 'destructive'] as const;
-const EMPHASES = ['solid', 'solid-subtle', 'ghost', 'ghost-subtle'] as const;
+const EMPHASES = ['solid', 'solid-subtle', 'ghost', 'ghost-subtle', 'contrast'] as const;
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
 const JUSTIFICATIONS = ['flex-start', 'center', 'flex-end', 'space-between', 'space-around', 'space-evenly'] as const;
 
@@ -118,7 +118,7 @@ export const Demo: Story = {
   parameters: {
     docs: { description: { story: 'The default action, with controls for its paint, size and shape.' } },
   },
-  args: { children: 'Button', variant: 'primary', size: 'md', shape: 'default' },
+  args: { children: 'Button', variant: 'primary', size: 'md', shape: 'default', tone: 'base', emphasis: 'solid' },
 };
 
 export const Variants: Story = {

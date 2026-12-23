@@ -4,61 +4,61 @@
  * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
  */
 @import "@radix-ui/colors/gray.css";
+@import "@radix-ui/colors/gray-alpha.css";
 @import "@radix-ui/colors/gray-dark.css";
+@import "@radix-ui/colors/gray-dark-alpha.css";
 
 :root,
 .dark {
-  --gray-contrast-bg: var(--gray-12);
-  --gray-contrast-bg-hover: color-mix(in oklab, var(--gray-contrast-bg) 90%, var(--gray-contrast-fg));
-  --gray-contrast-bg-active: color-mix(in oklab, var(--gray-contrast-bg) 80%, var(--gray-contrast-fg));
-  --gray-contrast-bg-disabled: color-mix(in oklab, var(--gray-contrast-bg) 50%, transparent);
+  --gray-contrast-bg: var(--gray-a12);
+  --gray-contrast-bg-disabled: var(--gray-a11);
   --gray-contrast-fg: var(--gray-1);
-  --gray-contrast-fg-subtle: color-mix(in oklab, var(--gray-contrast-fg) 80%, transparent);
-  --gray-contrast-fg-muted: color-mix(in oklab, var(--gray-contrast-fg) 60%, transparent);
-  --gray-contrast-border: color-mix(in oklab, var(--gray-contrast-bg) 80%, var(--gray-contrast-fg));
-  --gray-contrast-border-subtle: color-mix(in oklab, var(--gray-contrast-bg) 90%, var(--gray-contrast-fg));
-  --gray-contrast-border-muted: color-mix(in oklab, var(--gray-contrast-border) 50%, transparent);
+  --gray-contrast-fg-subtle: var(--gray-2);
+  --gray-contrast-fg-muted: var(--gray-3);
 
-  --gray-strong-bg: var(--gray-9);
-  --gray-strong-bg-hover: var(--gray-10);
-  --gray-strong-bg-disabled: color-mix(in oklab, var(--gray-9) 50%, transparent);
-  --gray-strong-fg: var(--gray-contrast-bg);
-  --gray-strong-fg-subtle: color-mix(in oklab, var(--gray-contrast-bg) 80%, transparent);
-  --gray-strong-fg-muted: color-mix(in oklab, var(--gray-contrast-bg) 50%, transparent);
+  --gray-strong-bg: var(--gray-a9);
+  --gray-strong-bg-hover: var(--gray-a10);
+  --gray-strong-bg-disabled: var(--gray-a6);
+  --gray-strong-fg: var(--white-a12);
+  --gray-strong-fg-subtle: var(--white-a11);
+  --gray-strong-fg-muted: var(--white-a8);
 
-  --gray-subtle-bg: var(--gray-3);
-  --gray-subtle-bg-hover: var(--gray-4);
-  --gray-subtle-bg-active: var(--gray-5);
-  --gray-subtle-bg-disabled: color-mix(in oklab, var(--gray-subtle-bg) 50%, transparent);
+  --gray-subtle-bg: var(--gray-a3);
+  --gray-subtle-bg-hover: var(--gray-a4);
+  --gray-subtle-bg-active: var(--gray-a4);
+  --gray-subtle-bg-disabled: var(--gray-a2);
 
-  --gray-fg: var(--gray-12);
-  --gray-fg-subtle: color-mix(in oklab, var(--gray-fg) 70%, transparent);
-  --gray-fg-muted: color-mix(in oklab, var(--gray-fg) 50%, transparent);
+  --gray-fg: var(--gray-a12);
+  --gray-fg-subtle: var(--gray-a11);
+  --gray-fg-muted: var(--gray-a10);
   
-  --gray-bg: var(--gray-1);
+  --gray-bg: #fff;
   --gray-bg-page: var(--gray-2);
   --gray-bg-elevate: var(--gray-1);
   --gray-bg-secondary: var(--gray-3);
-  --gray-bg-hover: color-mix(in oklab, var(--gray-4) 50%, transparent);
-  --gray-bg-active: color-mix(in oklab, var(--gray-5) 60%, transparent);
-  --gray-bg-disabled: color-mix(in oklab, var(--gray-bg-secondary) 50%, transparent);
 
-  --gray-border: var(--gray-4);
-  --gray-border-subtle: var(--gray-4);
-  --gray-border-muted: color-mix(in oklab, var(--gray-border) 50%, transparent);
+  --gray-bg-hover: var(--gray-a2);
+  --gray-bg-active: var(--gray-a3);
+  --gray-bg-disabled: var(--gray-a1);
+
+  --gray-border: var(--gray-a5);
+  --gray-border-subtle: var(--gray-a4);
+  --gray-border-muted: var(--gray-a3);
 }
 
 .dark {
+  --gray-subtle-bg: var(--gray-a5);
+  --gray-subtle-bg-hover: var(--gray-a6);
+  --gray-subtle-bg-active: var(--gray-a7);
+  --gray-subtle-bg-disabled: var(--gray-a4);
+
   --gray-bg: var(--gray-2);
   --gray-bg-page: var(--gray-1);
   --gray-bg-elevate: var(--gray-3);
   --gray-bg-secondary: var(--gray-4);
 
-  --gray-bg-hover: var(--gray-5);
-  --gray-bg-active: var(--gray-6);
-
-  --gray-border: var(--gray-7);
-  --gray-border-subtle: var(--gray-6);
+  --gray-bg-hover: var(--gray-a3);
+  --gray-bg-active: var(--gray-a4);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
