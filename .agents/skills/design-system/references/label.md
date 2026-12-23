@@ -7,7 +7,7 @@ Source: `packages/ds/src/components/label/Label.tsx`. There is no story file.
 ## Role
 
 - Use `Label` to name a standalone control, such as a `Switch` or `Checkbox` outside a form.
-- Inside a form, use `Field`, which carries the label, description, and error.
+- Inside a form, use [`Field`](field.md), which carries the label, description, and error.
 
 ## Markup
 

@@ -92,16 +92,16 @@ In the **Shape** column, `Single` is one component and `Compound` is a namespace
 | Checkbox | `checkbox` | Compound | A checked, unchecked, or indeterminate choice |
 | Combobox | `combobox` | Compound | A single choice from a searchable list |
 | DatePicker | `date-picker` | Compound | A typed date field with a calendar popup, for one date or a span of dates |
-| Field | `field` | Compound | A form control with its label, description, and error |
-| Input | `input` | Single | A single-line text field |
-| InputGroup | `input-group` | Compound | A field with icon, text, or button addons |
-| OtpField | `otp-field` | Compound | A one-time code entered one character per box |
+| [Field](references/field.md) | `field` | Compound | A form control with its label, description, and error |
+| [Input](references/input.md) | `input` | Single | A single-line text field |
+| [InputGroup](references/input-group.md) | `input-group` | Compound | A field with icon, text, or button addons |
+| [OtpField](references/otp-field.md) | `otp-field` | Compound | A one-time code entered one character per box |
 | RadioGroup | `radio-group` | Compound | One choice among a few visible options |
 | Select | `select` | Compound | A single choice from a known list |
-| SensitiveInput | `sensitive-input` | Compound | A password or API key field with show/hide and copy |
+| [SensitiveInput](references/sensitive-input.md) | `sensitive-input` | Compound | A password or API key field with show/hide and copy |
 | Slider | `slider` | Compound | An approximate number picked from a range |
 | Switch | `switch` | Compound | An on or off setting in a form |
-| Textarea | `textarea` | Single | A multi-line text field |
+| [Textarea](references/textarea.md) | `textarea` | Single | A multi-line text field |
 
 ### Navigation
 

@@ -9,7 +9,7 @@ Source: `packages/ds/src/components/text/Text.tsx`.
 - Use `Text` for any text that should follow the type roles: size, weight, leading, family, and color.
 - Pick the role with `variant`. Without it the text inherits its font and color from the parent.
 - Pick the element with `render` so the markup carries the meaning: a heading, a paragraph, a label.
-- Use `Label` for a control label outside a form, and `Field` for a label inside one.
+- Use `Label` for a control label outside a form, and [`Field`](field.md) for a label inside one.
 
 ## Markup
 
