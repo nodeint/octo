@@ -107,10 +107,10 @@ In the **Shape** column, `Single` is one component and `Compound` is a namespace
 
 | Component | Folder | Shape | Use for |
 | --- | --- | --- | --- |
-| Breadcrumb | `breadcrumb` | Compound | The path to the current page |
-| Pagination | `pagination` | Compound | A bar with the shown range, a page size choice, and first, previous, next and last page controls |
-| Tabs | `tabs` | Compound | Switching between peer views |
-| Tree | `tree` | Compound | Folders and files, or nested navigation |
+| [Breadcrumb](references/breadcrumb.md) | `breadcrumb` | Compound | The path to the current page |
+| [Pagination](references/pagination.md) | `pagination` | Compound | A bar with the shown range, a page size choice, and first, previous, next and last page controls |
+| [Tabs](references/tabs.md) | `tabs` | Compound | Switching between peer views |
+| [Tree](references/tree.md) | `tree` | Compound | Folders and files, or nested navigation |
 
 ### Modals
 
