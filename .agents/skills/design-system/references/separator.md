@@ -8,7 +8,8 @@ Source: `packages/ds/src/components/separator/Separator.tsx`.
 
 - Use `Separator` to divide groups of related content, such as sections of a menu or panels of a layout.
 - Use `divided` on [`DescriptionList.Root`](description-list.md) for a line between every pair.
-- Use `Toolbar.Separator` (see [`Toolbar`](toolbar.md)) and `DropdownMenu.Separator` inside those components.
+- Use `Toolbar.Separator` (see [`Toolbar`](toolbar.md)) and `DropdownMenu.Separator` (see
+  [`DropdownMenu`](dropdown-menu.md)) inside those components.
 
 ## Markup
 

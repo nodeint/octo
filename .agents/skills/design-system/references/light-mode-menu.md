@@ -14,7 +14,7 @@ Source: `packages/ds/src/components/light-mode-menu/LightModeMenu.tsx`.
 
 ## Markup
 
-`LightModeMenu` is a single component built from a `DropdownMenu` of radio items.
+`LightModeMenu` is a single component built from a [`DropdownMenu`](dropdown-menu.md) of radio items.
 
 - The trigger is a ghost icon button. Its glyph is the current mode: `sun` for light, `moon` for dark, and `laptop`
   for system. Its `aria-label` is `Color mode: ` and the current label.

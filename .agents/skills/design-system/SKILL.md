@@ -124,10 +124,10 @@ In the **Shape** column, `Single` is one component and `Compound` is a namespace
 
 | Component | Folder | Shape | Use for |
 | --- | --- | --- | --- |
-| ContextMenu | `context-menu` | Compound | A menu that opens on right click or long press |
-| DropdownMenu | `dropdown-menu` | Compound | A menu of actions that opens from a button |
-| Popover | `popover` | Compound | Interactive floating content anchored to a trigger |
-| Tooltip | `tooltip` | Compound | A short label on hover or focus |
+| [ContextMenu](references/context-menu.md) | `context-menu` | Compound | A menu that opens on right click or long press |
+| [DropdownMenu](references/dropdown-menu.md) | `dropdown-menu` | Compound | A menu of actions that opens from a button |
+| [Popover](references/popover.md) | `popover` | Compound | Interactive floating content anchored to a trigger |
+| [Tooltip](references/tooltip.md) | `tooltip` | Compound | A short label on hover or focus |
 
 ### Data display
 

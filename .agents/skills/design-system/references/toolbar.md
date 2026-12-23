@@ -21,7 +21,7 @@ Source: `packages/ds/src/components/toolbar/Toolbar.tsx`.
 | --- | --- | --- |
 | `Root` | [`Stack`](stack.md), horizontal, no gap | The strip; `render` replaces it |
 | `Group` | [`Stack`](stack.md), horizontal, no gap | A set of items |
-| `Button` | [`Action.Root`](action.md) as `button` | A command; also the trigger of a `Tooltip` or menu through `render` |
+| `Button` | [`Action.Root`](action.md) as `button` | A command; also the trigger of a [`Tooltip`](tooltip.md) or menu through `render` |
 | `Toggle` | [`Action.Root`](action.md) as `button` | A two-state item with `aria-pressed` |
 | `Text` | [`Text`](text.md) as `span` | Static text, such as a selection count |
 | `Link` | Base UI toolbar link | A link in the strip's focus order |
@@ -29,8 +29,8 @@ Source: `packages/ds/src/components/toolbar/Toolbar.tsx`.
 | `Separator` | Base UI toolbar separator | A vertical line |
 | `Menu` | `Toolbar.Group` | A row that folds the buttons that do not fit into a menu |
 | `MenuTrigger` | `Toolbar.Button` as a menu trigger | Shown only while a button is folded |
-| `MenuContent` | A `DropdownMenu` popup | Holds the `MenuButton`s |
-| `MenuButton` | A `DropdownMenu` item | The row for the `Button` of the same `value` |
+| `MenuContent` | A [`DropdownMenu`](dropdown-menu.md) popup | Holds the `MenuButton`s |
+| `MenuButton` | A [`DropdownMenu`](dropdown-menu.md) item | The row for the `Button` of the same `value` |
 
 - `Root` has `data-toolbar="root"`, `data-group="root"`, `data-paint`, and `data-group-size`. The other parts have
   `data-toolbar` set to `group`, `button`, `toggle`, `text`, `link`, or `separator`; `Input` has
@@ -122,13 +122,13 @@ Set `variant`, or `tone` with `emphasis`, not both.
 | `Toolbar.Text` | `Text.Props<'span'>`; `variant` defaults to `label` and `overflow` to `no-wrap` |
 | `Toolbar.Menu` | `Overflow.List.Props` |
 | `Toolbar.MenuTrigger` | `Toolbar.Button.Props` |
-| `Toolbar.MenuContent` | `DropdownMenu.Content.Props` plus `side`, `align`, and `sideOffset` |
+| `Toolbar.MenuContent` | [`DropdownMenu.Content.Props`](dropdown-menu.md) plus `side`, `align`, and `sideOffset` |
 
 | Prop | Values | Default | Notes |
 | --- | --- | --- | --- |
 | `Separator` `bleed` | `boolean` | `false` | Runs the line the full height of the strip |
-| `MenuContent` `side` | As the `DropdownMenu` positioner | `bottom` | Where the popup opens |
-| `MenuContent` `align` | As the `DropdownMenu` positioner | `end` | Alignment against the trigger |
+| `MenuContent` `side` | As the [`DropdownMenu`](dropdown-menu.md) positioner | `bottom` | Where the popup opens |
+| `MenuContent` `align` | As the [`DropdownMenu`](dropdown-menu.md) positioner | `end` | Alignment against the trigger |
 
 ### Toolbar.Button
 
@@ -144,8 +144,9 @@ Set `variant`, or `tone` with `emphasis`, not both.
 
 ### Toolbar.MenuButton
 
-`Toolbar.MenuButton.Props` is `DropdownMenu.Item.Props` without `render`, plus `variant`, or `tone` with `emphasis`,
-as on `Toolbar.Button`, and the required prop below. Without a paint it takes the strip's `variant`.
+`Toolbar.MenuButton.Props` is [`DropdownMenu.Item.Props`](dropdown-menu.md) without `render`, plus `variant`, or
+`tone` with `emphasis`, as on `Toolbar.Button`, and the required prop below. Without a paint it takes the strip's
+`variant`.
 
 | Prop | Values | Notes |
 | --- | --- | --- |
