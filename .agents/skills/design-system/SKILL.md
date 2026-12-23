@@ -150,11 +150,11 @@ In the **Shape** column, `Single` is one component and `Compound` is a namespace
 
 | Component | Folder | Shape | Use for |
 | --- | --- | --- | --- |
-| Banner | `banner` | Compound | A page-level status or alert callout |
-| Empty | `empty` | Compound | A placeholder for a region with nothing to show |
-| Skeleton | `skeleton` | Single | A loading placeholder for content of a known shape |
-| Spinner | `spinner` | Single | A wait of unknown shape or length |
-| Toast | `toast` | Compound | A brief stacked notification that dismisses itself |
+| [Banner](references/banner.md) | `banner` | Compound | A page-level status or alert callout |
+| [Empty](references/empty.md) | `empty` | Compound | A placeholder for a region with nothing to show |
+| [Skeleton](references/skeleton.md) | `skeleton` | Single | A loading placeholder for content of a known shape |
+| [Spinner](references/spinner.md) | `spinner` | Single | A wait of unknown shape or length |
+| [Toast](references/toast.md) | `toast` | Compound | A brief stacked notification that dismisses itself |
 
 ### Chat and AI
 
