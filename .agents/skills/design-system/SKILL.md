@@ -140,6 +140,7 @@ In the **Shape** column, `Single` is one component and `Compound` is a namespace
 | Collapsible | `collapsible` | Compound | One region of secondary content that opens and closes |
 | DataGrid | `data-grid` | Compound | The rows of a `DataTable` as a grid of items, in place of `DataTable.Content`; shares its `Root`, `Filter` and `Pagination` |
 | DataTable | `data-table` | Compound | A TanStack Table instance shown as a `Table`: sorting, selection, filtering, paging, resizing and pinning |
+| DescriptionList | `description-list` | Compound | Label and value pairs, such as the details of a record or the figures of a legend |
 | Dot | `dot` | Single | A small status or unread mark, a quarter of the height of a control (`xs` to `lg`) |
 | Item | `item` | Compound | A row for one entity with media, text, and actions |
 | Panel | `panel` | Compound | A dashboard tile or settings section with a scrolling body |

@@ -1,0 +1,70 @@
+@layer components {
+  [data-description-list='root'] {
+    --description-list-divider-space: var(--space-md);
+    min-width: 0;
+    font-size: var(--role-body-size);
+    line-height: var(--role-body-leading);
+  }
+
+  [data-description-list='root'][data-size='sm'] {
+    --description-list-divider-space: var(--space-sm);
+    font-size: var(--role-body-sm-size);
+    line-height: var(--role-body-sm-leading);
+  }
+
+  /*
+   * The value column is as wide as its content and the label takes the rest, down to --description-list-label-min; only
+   * then does the value wrap. A box that sizes to its content, such as a tooltip, fits both without wrapping.
+   */
+  [data-description-list='item'] {
+    display: grid;
+    grid-template-columns: minmax(var(--description-list-label-min, 5rem), 1fr) auto;
+    align-items: center;
+    column-gap: var(--space-md);
+    min-width: 0;
+  }
+
+  [data-description-list='label'] {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  [data-description-list='value'] {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-xs);
+    min-width: 0;
+    text-align: end;
+    overflow-wrap: anywhere;
+  }
+
+  [data-description-list='root'][data-item-orientation='vertical'] > [data-description-list='item'] {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    row-gap: var(--space-xxs);
+
+    & > [data-description-list='label'] {
+      font-size: var(--role-caption-size);
+      line-height: var(--role-caption-leading);
+    }
+
+    & > [data-description-list='value'] {
+      justify-content: flex-start;
+      text-align: start;
+    }
+  }
+
+  [data-description-list='root'][data-divided] > [data-description-list='item'] {
+    &:not(:last-child) {
+      padding-block-end: var(--description-list-divider-space);
+    }
+
+    & + [data-description-list='item'] {
+      padding-block-start: var(--description-list-divider-space);
+    }
+  }
+}

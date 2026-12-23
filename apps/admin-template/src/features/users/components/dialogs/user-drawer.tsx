@@ -1,13 +1,10 @@
 import { Box } from '@workspace/ds/box';
 import { Button } from '@workspace/ds/button';
+import { DescriptionList } from '@workspace/ds/description-list';
 import { Drawer } from '@workspace/ds/drawer';
-import { Flex } from '@workspace/ds/flex';
 import { Float } from '@workspace/ds/float';
 import { Icon } from '@workspace/ds/icon';
-import { Separator } from '@workspace/ds/separator';
-import { Stack } from '@workspace/ds/stack';
 import { Tabs } from '@workspace/ds/tabs';
-import { Text } from '@workspace/ds/text';
 import { Trace } from '@workspace/ds/trace';
 
 import { CURRENT_USER_ID, type User } from '../../model/user';
@@ -24,28 +21,25 @@ type UserDrawerProps = {
   onCommand: (command: UserCommand, user: User) => void
 };
 
-function DetailRow({ label, children }: { label: string, children: React.ReactNode }): React.JSX.Element {
+function DetailItem({ label, children }: { label: string, children: React.ReactNode }): React.JSX.Element {
   return (
-    <Flex justify="space-between" align="center" gap="md">
-      <Text emphasis="subtle">{label}</Text>
-      {children}
-    </Flex>
+    <DescriptionList.Item>
+      <DescriptionList.Label>{label}</DescriptionList.Label>
+      <DescriptionList.Value>{children}</DescriptionList.Value>
+    </DescriptionList.Item>
   );
 }
 
 function Overview({ user }: { user: User }): React.JSX.Element {
   return (
-    <Stack gap="md">
-      <DetailRow label="Role"><RoleBadge role={user.role} /></DetailRow>
-      <Separator />
-      <DetailRow label="Status"><StatusBadge status={user.status} /></DetailRow>
-      <Separator />
-      <DetailRow label="Created"><Text>{formatDateTime(user.createdAt)}</Text></DetailRow>
-      <Separator />
-      <DetailRow label="Last active">
-        <Text>{user.lastActiveAt === null ? 'Never' : formatDateTime(user.lastActiveAt)}</Text>
-      </DetailRow>
-    </Stack>
+    <DescriptionList.Root divided>
+      <DetailItem label="Role"><RoleBadge role={user.role} /></DetailItem>
+      <DetailItem label="Status"><StatusBadge status={user.status} /></DetailItem>
+      <DetailItem label="Created">{formatDateTime(user.createdAt)}</DetailItem>
+      <DetailItem label="Last active">
+        {user.lastActiveAt === null ? 'Never' : formatDateTime(user.lastActiveAt)}
+      </DetailItem>
+    </DescriptionList.Root>
   );
 }
 

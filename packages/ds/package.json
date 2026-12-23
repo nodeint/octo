@@ -38,6 +38,7 @@
     "./data-grid": "./src/components/data-grid/index.ts",
     "./data-table": "./src/components/data-table/index.ts",
     "./date-picker": "./src/components/date-picker/index.ts",
+    "./description-list": "./src/components/description-list/index.ts",
     "./dialog": "./src/components/dialog/index.ts",
     "./dock": "./src/components/dock/index.ts",
     "./dropdown-menu": "./src/components/dropdown-menu/index.ts",

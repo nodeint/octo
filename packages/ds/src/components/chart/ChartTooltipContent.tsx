@@ -4,6 +4,7 @@ import type * as React from 'react';
 import type { TooltipContentProps, TooltipPayloadEntry } from 'recharts';
 
 import { readChartField, resolveChartEntry, resolveChartLabel } from '../../lib/chart';
+import { DescriptionList } from '../description-list';
 import { Panel } from '../panel';
 import { useChartConfig } from './ChartContext';
 import { ChartMark } from './ChartMark';
@@ -60,7 +61,7 @@ function TooltipContent({
       shadow="floating"
     >
       {hasHeading ? <div data-chart="tooltip-label">{heading}</div> : null}
-      <div data-chart="tooltip-items">
+      <DescriptionList.Root size="sm" data-chart="tooltip-items">
         {items.map((item, index) => {
           const entry = resolveChartEntry(config, item, nameKey);
           const itemLabel = resolveChartLabel(config, item, nameKey);
@@ -70,18 +71,18 @@ function TooltipContent({
           const value = isCustom ? formatted[0] : (formatted ?? formatValue(item.value));
           const name = isCustom ? formatted[1] : itemLabel;
           return (
-            <div key={key} data-chart="tooltip-item" data-chart-indicator={indicator}>
-              {hideIndicator === true
-                ? null
-                : <ChartMark color={readColor(item)} shape={indicator === 'dot' ? 'dot' : indicator} icon={entry?.icon} />}
-              <div data-chart="tooltip-row">
-                <span data-chart="tooltip-name">{name}</span>
-                <span data-chart="tooltip-value">{value}</span>
-              </div>
-            </div>
+            <DescriptionList.Item key={key} data-chart="tooltip-item" data-chart-indicator={indicator}>
+              <DescriptionList.Label emphasis="muted" data-chart="tooltip-name">
+                {hideIndicator === true
+                  ? null
+                  : <ChartMark color={readColor(item)} shape={indicator === 'dot' ? 'dot' : indicator} icon={entry?.icon} />}
+                {name}
+              </DescriptionList.Label>
+              <DescriptionList.Value numeric data-chart="tooltip-value">{value}</DescriptionList.Value>
+            </DescriptionList.Item>
           );
         })}
-      </div>
+      </DescriptionList.Root>
     </Panel.Root>
   );
 }

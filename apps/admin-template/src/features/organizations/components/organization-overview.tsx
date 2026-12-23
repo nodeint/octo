@@ -1,7 +1,5 @@
 import { Card } from '@workspace/ds/card';
-import { Grid } from '@workspace/ds/grid';
-import { Stack } from '@workspace/ds/stack';
-import { Text } from '@workspace/ds/text';
+import { DescriptionList } from '@workspace/ds/description-list';
 
 import { SubscriptionStatusBadge } from '../../billing/components/subscription-status-badge';
 import type { Subscription } from '../../billing/model/subscription';
@@ -17,10 +15,10 @@ type OrganizationOverviewProps = Readonly<{
 
 function Figure({ label, children }: { label: string, children: React.ReactNode }): React.JSX.Element {
   return (
-    <Stack gap="xxs">
-      <Text variant="caption" emphasis="subtle">{label}</Text>
-      {children}
-    </Stack>
+    <DescriptionList.Item>
+      <DescriptionList.Label>{label}</DescriptionList.Label>
+      <DescriptionList.Value>{children}</DescriptionList.Value>
+    </DescriptionList.Item>
   );
 }
 
@@ -36,14 +34,14 @@ export function OrganizationOverview(props: OrganizationOverviewProps): React.JS
         </Card.HeaderContent>
       </Card.Header>
       <Card.Content>
-        <Grid columns={{ base: 1, md: 2, lg: 3 }} gap="lg">
-          <Figure label="Owner"><Text>{organization.ownerEmail}</Text></Figure>
-          <Figure label="Slug"><Text>{organization.slug}</Text></Figure>
-          <Figure label="Created"><Text>{formatDay(organization.createdAt)}</Text></Figure>
-          <Figure label="Members"><Text numeric>{organization.members.length}</Text></Figure>
-          <Figure label="Plan"><Text>{plan.name}</Text></Figure>
+        <DescriptionList.Root orientation="vertical" columns={{ base: 1, md: 2, lg: 3 }}>
+          <Figure label="Owner">{organization.ownerEmail}</Figure>
+          <Figure label="Slug">{organization.slug}</Figure>
+          <Figure label="Created">{formatDay(organization.createdAt)}</Figure>
+          <Figure label="Members">{organization.members.length}</Figure>
+          <Figure label="Plan">{plan.name}</Figure>
           <Figure label="Subscription"><SubscriptionStatusBadge status={subscription.status} /></Figure>
-        </Grid>
+        </DescriptionList.Root>
       </Card.Content>
     </Card.Root>
   );

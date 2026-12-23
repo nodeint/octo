@@ -1,9 +1,8 @@
 import { Button } from '@workspace/ds/button';
 import { Card } from '@workspace/ds/card';
-import { Flex } from '@workspace/ds/flex';
+import { DescriptionList } from '@workspace/ds/description-list';
 import { Stack } from '@workspace/ds/stack';
 import { Table } from '@workspace/ds/table';
-import { Text } from '@workspace/ds/text';
 
 import type { Plan } from '../../plans/model/plan';
 import { formatMoney } from '../../plans/model/plan-money';
@@ -25,10 +24,10 @@ type OrganizationBillingProps = Readonly<{
 
 function Detail({ label, children }: { label: string, children: React.ReactNode }): React.JSX.Element {
   return (
-    <Stack gap="xxs">
-      <Text variant="caption" emphasis="subtle">{label}</Text>
-      {children}
-    </Stack>
+    <DescriptionList.Item>
+      <DescriptionList.Label>{label}</DescriptionList.Label>
+      <DescriptionList.Value>{children}</DescriptionList.Value>
+    </DescriptionList.Item>
   );
 }
 
@@ -54,16 +53,16 @@ function SubscriptionCard(props: Omit<OrganizationBillingProps, 'invoices'>): Re
             )}
       </Card.Header>
       <Card.Content>
-        <Flex gap="xl" wrap="wrap">
-          <Detail label="Plan"><Text>{plan.name}</Text></Detail>
+        <DescriptionList.Root orientation="vertical" columns={{ base: 2, lg: 4 }}>
+          <Detail label="Plan">{plan.name}</Detail>
           <Detail label="Status"><SubscriptionStatusBadge status={subscription.status} /></Detail>
           <Detail label="Billing">
-            <Text>{`${formatMoney(toAmount(subscription, plan))} ${BILLING_INTERVAL_LABELS[subscription.interval].toLowerCase()}`}</Text>
+            {`${formatMoney(toAmount(subscription, plan))} ${BILLING_INTERVAL_LABELS[subscription.interval].toLowerCase()}`}
           </Detail>
           <Detail label={subscription.canceledAt === null ? 'Renews' : 'Canceled'}>
-            <Text>{formatDay(subscription.canceledAt ?? subscription.currentPeriodEnd)}</Text>
+            {formatDay(subscription.canceledAt ?? subscription.currentPeriodEnd)}
           </Detail>
-        </Flex>
+        </DescriptionList.Root>
       </Card.Content>
     </Card.Root>
   );

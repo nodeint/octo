@@ -1,5 +1,6 @@
 import { Card } from '@workspace/ds/card';
 import { Chart, type ChartConfig } from '@workspace/ds/chart';
+import { DescriptionList } from '@workspace/ds/description-list';
 import { Dot } from '@workspace/ds/dot';
 import { Flex } from '@workspace/ds/flex';
 import { Grid } from '@workspace/ds/grid';
@@ -75,22 +76,24 @@ export function PlanMixCard({ data }: { data: OverviewData | null }): React.JSX.
                 </Flex>
               )
             : <PlanMixChart mix={planMix} />}
-          <Stack gap="xs" render={<ul />}>
+          <DescriptionList.Root size="sm">
             {planMix.slices.map((slice, index) => (
-              <Flex key={slice.key} justify="space-between" align="center" gap="sm" render={<li />}>
-                <Flex align="center" gap="xs">
+              <DescriptionList.Item key={slice.key}>
+                <DescriptionList.Label emphasis="strong">
                   <Dot style={{ backgroundColor: `var(--chart-${index + 1})` }} />
-                  <Text variant="body-sm" overflow="truncate">{slice.name}</Text>
-                </Flex>
-                <Text variant="body-sm" emphasis="muted" numeric>
+                  <Text overflow="truncate" emphasis="subtle" >{slice.name}</Text>
+                </DescriptionList.Label>
+                <DescriptionList.Value numeric>
                   {integers.format(slice.subscribers)} · {formatMoney(slice.mrr)}/mo
-                </Text>
-              </Flex>
+                </DescriptionList.Value>
+              </DescriptionList.Item>
             ))}
             {FILLER_ROWS.slice(planMix.slices.length).map((row) => (
-              <Text key={`filler-${row}`} variant="body-sm" aria-hidden render={<li />}>{'\u00a0'}</Text>
+              <DescriptionList.Item key={`filler-${row}`} aria-hidden>
+                <DescriptionList.Label>{'\u00a0'}</DescriptionList.Label>
+              </DescriptionList.Item>
             ))}
-          </Stack>
+          </DescriptionList.Root>
         </Stack>
       </Card.Content>
     </Grid.Item>

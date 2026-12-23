@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add `DescriptionList` for label and value pairs: horizontal or vertical items, dividers, and equal columns.
 - `Sidebar.ButtonLabel` ends a label longer than its row in an ellipsis instead of cutting it off.
 - Add `scroll` to `AppShell.Main`: `none` clips the area instead of scrolling it and sizes its content to the
   area's height, so a page can fill it with a nested `AppShell.Root fit="parent"` that scrolls its own `AppShell.Main`.
