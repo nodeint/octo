@@ -7,7 +7,7 @@ Source: `packages/ds/src/components/item/Item.tsx`.
 ## Role
 
 - Use `Item` for a row about one entity, such as a person or a file.
-- Use [`Card`](card.md) for a standalone surface, and `Table` to compare several records.
+- Use [`Card`](card.md) for a standalone surface, and [`Table`](table.md) to compare several records.
 - Use [`List`](list.md) for pressable commands or links, and [`DescriptionList`](description-list.md) for label and
   value pairs.
 

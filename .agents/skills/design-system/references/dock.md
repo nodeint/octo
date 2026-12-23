@@ -42,7 +42,7 @@ import { Dock } from '@workspace/ds/dock';
 </Dock.Root>
 ```
 
-A bar centered on the table it acts on:
+A bar centered on the [`Table`](table.md) it acts on:
 
 ```tsx
 <Dock.Anchor>
