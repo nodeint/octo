@@ -1,14 +1,15 @@
 # Overflow
 
 `Overflow` is a row of actions that folds the ones that do not fit into a menu. It works inside any host, such as
-`Toolbar` or [`Header`](header.md).
+[`Toolbar`](toolbar.md) or [`Header`](header.md).
 
 Source: `packages/ds/src/components/overflow/Overflow.tsx`.
 
 ## Role
 
 - Use `Overflow` for a row of actions in a space of changing width, where some actions move to a "more" menu.
-- Use `Toolbar` or [`Header`](header.md) when they already fold their own actions; they build on `Overflow`.
+- Use [`Toolbar`](toolbar.md) or [`Header`](header.md) when they already fold their own actions;
+  they build on `Overflow`.
 - Use [`Scrollable`](scrollable.md) for a strip the user scrolls instead of one that folds.
 
 ## Markup

@@ -20,7 +20,7 @@ Source: `packages/ds/src/components/dock/Dock.tsx`.
 | `Anchor` | [`Box`](box.md) | The region the dock centers on |
 
 - Each part has `data-dock` set to `root` or `anchor`. `Root` adds `data-open` while it is open.
-- `Root` adds no strip of its own: put a `Toolbar.Root` or any other content inside it.
+- `Root` adds no strip of its own: put a [`Toolbar`](toolbar.md) or any other content inside it.
 - `Root` sits one `lg` space above the bottom edge. It is centered on the `Anchor` when the browser supports CSS anchor
   positioning, and on the viewport otherwise. It never grows wider than that region.
 - While `open` is `false`, `Root` fades out, stays mounted, and is `inert`.

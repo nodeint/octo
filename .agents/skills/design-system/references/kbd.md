@@ -22,7 +22,8 @@ Both render a native `<kbd>`.
 
 - The cap is at the `xs` control step, in the mono font and the muted color; it has no size or variant props.
 - It does not wrap, so keep each cap to a key name or symbol.
-- Inside a component that sets `--group-item-*` tokens, such as `ButtonGroup`, those tokens size the cap.
+- Inside a component that sets `--group-item-*` tokens, such as [`ButtonGroup`](button-group.md),
+  those tokens size the cap.
 
 ## Examples
 

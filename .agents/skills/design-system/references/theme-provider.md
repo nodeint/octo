@@ -9,8 +9,8 @@ Source: `packages/ds/src/components/theme-provider/ThemeProvider.tsx` and `Theme
 
 - Use `ThemeProvider` once, near the root of the app, so that light, dark, and system modes work.
 - Use `useTheme` to read the mode or to change it.
-- `LightModeMenu` and `LightModeToggle` are the UI for picking a mode. They store nothing, so wire them to
-  `useTheme`.
+- [`LightModeMenu`](light-mode-menu.md) and [`LightModeToggle`](light-mode-toggle.md) are the UI for picking a mode.
+  They store nothing, so wire them to `useTheme`.
 
 ## Markup
 

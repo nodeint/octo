@@ -28,7 +28,7 @@ Source: `packages/ds/src/components/sidebar/Sidebar.tsx`.
 | `Footer` | `Panel.Footer` | The pinned bottom, with no rule or fill unless asked |
 | `Separator` | [`Separator`](separator.md) | A rule between groups |
 
-The other parts build on `Panel`, `List`, and `Tree`:
+The other parts build on `Panel`, [`List`](list.md), and `Tree`:
 
 | Parts | Built on | Collapsed to `icon` |
 | --- | --- | --- |

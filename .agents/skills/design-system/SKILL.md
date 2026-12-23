@@ -72,17 +72,17 @@ In the **Shape** column, `Single` is one component and `Compound` is a namespace
 
 | Component | Folder | Shape | Use for |
 | --- | --- | --- | --- |
-| Action | `action` | Compound | A custom row or card that acts as a control |
+| [Action](references/action.md) | `action` | Compound | A custom row or card that acts as a control |
 | [Button](references/button.md) | `button` | Single | A command |
-| ButtonGroup | `button-group` | Compound | Related actions joined edge to edge |
+| [ButtonGroup](references/button-group.md) | `button-group` | Compound | Related actions joined edge to edge |
 | [LinkButton](references/link-button.md) | `link-button` | Single | Navigation with quiet button paint |
-| LightModeMenu | `light-mode-menu` | Single | A menu to pick light, dark or system mode; UI only, it stores nothing |
-| LightModeToggle | `light-mode-toggle` | Single | A button that flips between light and dark; UI only, it stores nothing |
-| List | `list` | Compound | A short list of pressable commands or links outside a menu |
+| [LightModeMenu](references/light-mode-menu.md) | `light-mode-menu` | Single | A menu to pick light, dark or system mode; UI only, it stores nothing |
+| [LightModeToggle](references/light-mode-toggle.md) | `light-mode-toggle` | Single | A button that flips between light and dark; UI only, it stores nothing |
+| [List](references/list.md) | `list` | Compound | A short list of pressable commands or links outside a menu |
 | [TextButton](references/text-button.md) | `text-button` | Single | A quiet command |
-| Toggle | `toggle` | Single | A two-state button |
-| ToggleGroup | `toggle-group` | Single | Toggles that share a value |
-| Toolbar | `toolbar` | Compound | A horizontal strip of buttons, toggles, and inputs |
+| [Toggle](references/toggle.md) | `toggle` | Single | A two-state button |
+| [ToggleGroup](references/toggle-group.md) | `toggle-group` | Single | Toggles that share a value |
+| [Toolbar](references/toolbar.md) | `toolbar` | Compound | A horizontal strip of buttons, toggles, and inputs |
 
 ### Form controls
 
