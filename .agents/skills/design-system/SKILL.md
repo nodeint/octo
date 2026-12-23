@@ -160,9 +160,9 @@ In the **Shape** column, `Single` is one component and `Compound` is a namespace
 
 | Component | Folder | Shape | Use for |
 | --- | --- | --- | --- |
-| Attachment | `attachment` | Compound | A file chip with upload and processing states |
-| Bubble | `bubble` | Compound | A chat message bubble aligned to the start or end |
-| Trace | `trace` | Compound | A list of one-line steps with their status |
+| [Attachment](references/attachment.md) | `attachment` | Compound | A file chip with upload and processing states |
+| [Bubble](references/bubble.md) | `bubble` | Compound | A chat message bubble aligned to the start or end |
+| [Trace](references/trace.md) | `trace` | Compound | A list of one-line steps with their status |
 
 ## Maintenance
 

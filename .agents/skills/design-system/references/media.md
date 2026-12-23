@@ -8,8 +8,8 @@ Source: `packages/ds/src/components/media/Media.tsx`.
 
 - Use `Media` for a mark beside text, such as the leading tile of a row or the picture of a card.
 - Use `Avatar` for a person or entity, and `Icon` alone when no frame is needed.
-- [`Item`](item.md), [`Empty`](empty.md), `Attachment`, and [`AlertDialog`](alert-dialog.md) have media parts built on
-  the same frame; use those inside them.
+- [`Item`](item.md), [`Empty`](empty.md), [`Attachment`](attachment.md), and [`AlertDialog`](alert-dialog.md) have
+  media parts built on the same frame; use those inside them.
 
 ## Markup
 
