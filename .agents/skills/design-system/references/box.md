@@ -116,7 +116,7 @@ Every prop is optional. Value types are exported as `Box.<Name>`, such as `Box.P
 
 | Prop | Values | Notes |
 | --- | --- | --- |
-| `position` | `static`, `relative`, `absolute`, `fixed`, `sticky` | `relative` anchors a `Float` |
+| `position` | `static`, `relative`, `absolute`, `fixed`, `sticky` | `relative` anchors a [`Float`](float.md) |
 | `top`, `bottom` | `0` | A `sticky` box needs one to stick |
 | `z` | `base`, `raised`, `chrome`, `floating`, `top` | Takes effect on a positioned box or a flex or grid item |
 | `overflow` | `visible`, `hidden`, `clip`, `auto`, `scroll` | Both axes; `clip` crops without a scroll container |
