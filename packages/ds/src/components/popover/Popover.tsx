@@ -86,13 +86,13 @@ namespace Popup {
  * The popover's surface: a `Panel.Root` painted as an elevated base surface, so its parts are the `Panel` parts. Its
  * `width` sizes the whole popover. Put it inside a `Popover.Popup`, around the header, body and footer.
  */
-function Content({ className, width, size = 'sm', ...props }: Content.Props): React.JSX.Element {
+function Content({ className, width, ...props }: Content.Props): React.JSX.Element {
   return (
     <Panel.Root
       data-popover="content"
       data-popup="content"
       data-popup-width={width}
-      size={size}
+      size="md"
       tone="base"
       emphasis="surface-elevate"
       shadow="floating"
