@@ -8,7 +8,7 @@ Source: `packages/ds/src/components/dropdown-menu/DropdownMenu.tsx`.
 
 - Use `DropdownMenu` for a short list of commands behind one button.
 - Use [`ContextMenu`](context-menu.md) for a menu that opens on right click or long press.
-- Use `Select` to pick a value, and [`Popover`](popover.md) for floating content with fields or text.
+- Use [`Select`](select.md) to pick a value, and [`Popover`](popover.md) for floating content with fields or text.
 - Rows are [`List`](list.md) parts, so a row composes `List.ItemContent`, `List.ItemTitle`, and `List.ItemAddon`.
 
 ## Markup

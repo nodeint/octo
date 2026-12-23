@@ -8,7 +8,7 @@ Source: `packages/ds/src/components/toggle/Toggle.tsx`.
 
 - Use `Toggle` for one binary mode that a person switches on and off.
 - Use [`ToggleGroup`](toggle-group.md) for several toggles that share a value.
-- Use [`Button`](button.md) for a command that runs once. Use `Switch` for a setting in a form.
+- Use [`Button`](button.md) for a command that runs once. Use [`Switch`](switch.md) for a setting in a form.
 - Use `Toolbar.Toggle` inside a [`Toolbar`](toolbar.md).
 - [`LightModeToggle`](light-mode-toggle.md) is a `Toggle` that picks light or dark.
 

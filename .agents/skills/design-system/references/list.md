@@ -10,8 +10,8 @@ Source: `packages/ds/src/components/list/List.tsx`.
 - Use `List.ItemButton` for a row that is one button or link, and `List.Item` for a row with its own trailing
   buttons.
 - Use [`Action`](action.md) for one custom control, and `Item` for a row about an entity with media and text.
-- [`DropdownMenu`](dropdown-menu.md), [`ContextMenu`](context-menu.md), `Select`, and `Combobox` build their rows
-  from `List` parts.
+- [`DropdownMenu`](dropdown-menu.md), [`ContextMenu`](context-menu.md), [`Select`](select.md), and
+  [`Combobox`](combobox.md) build their rows from `List` parts.
 
 ## Markup
 

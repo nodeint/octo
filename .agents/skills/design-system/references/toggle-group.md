@@ -10,7 +10,7 @@ Source: `packages/ds/src/components/toggle-group/ToggleGroup.tsx`.
 - Use `ToggleGroup` for toggles that belong together. Pick one at a time, or several with `multiple`.
 - Use a single [`Toggle`](toggle.md) for one binary mode.
 - Use [`ButtonGroup`](button-group.md) for commands that do not hold a state.
-- Use `RadioGroup` for a choice in a form.
+- Use [`RadioGroup`](radio-group.md) for a choice in a form.
 
 ## Markup
 
