@@ -11,7 +11,7 @@ Source: `packages/ds/src/components/sidebar/Sidebar.tsx`.
 - It fills the height its parent gives it and sets no position, so any layout can hold it. [`AppShell`](app-shell.md)
   is one such layout.
 - Use one `Sidebar.Provider` for each sidebar. A left and a right sidebar are two providers.
-- Use `Drawer` for a panel that is never docked.
+- Use [`Drawer`](drawer.md) for a panel that is never docked.
 
 ## Markup
 
@@ -20,7 +20,7 @@ Source: `packages/ds/src/components/sidebar/Sidebar.tsx`.
 | Part | Renders | Notes |
 | --- | --- | --- |
 | `Provider` | none | The mode, width, and drawer state of one sidebar |
-| `Root` | `<aside>` | A `Panel.Root`; a `Drawer` on a narrow viewport |
+| `Root` | `<aside>` | A `Panel.Root`; a [`Drawer`](drawer.md) on a narrow viewport |
 | `Trigger` | `Button` | Toggles the sidebar; named `Toggle sidebar`; place it anywhere under the provider |
 | `Rail` | [`Resizer`](resizer.md) | The resize strip on the edge that faces the main area |
 | `Header` | `Panel.Header` | The pinned top: a logo, a workspace switcher, or a search field |
@@ -66,7 +66,7 @@ The other parts build on `Panel`, [`List`](list.md), and `Tree`:
 | `icon` | A narrow rail of icons, one control wide |
 | `hidden` | Nothing; the sidebar takes no space |
 
-- Below the `mobileBelow` breakpoint the sidebar leaves the layout. `Root` renders its parts in a `Drawer` from `side`,
+- Below the `mobileBelow` breakpoint the sidebar leaves the layout. `Root` renders its parts in a [`Drawer`](drawer.md) from `side`,
   closed until `Trigger` opens it, and the mode is always `expanded`. Choosing a link in it closes it. The drawer state
   is not stored by the app. While the viewport width is unknown, `Root` renders the desktop form and CSS hides it
   below the breakpoint.

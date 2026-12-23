@@ -116,9 +116,9 @@ In the **Shape** column, `Single` is one component and `Compound` is a namespace
 
 | Component | Folder | Shape | Use for |
 | --- | --- | --- | --- |
-| AlertDialog | `alert-dialog` | Compound | A modal that asks for a decision and ignores outside presses |
-| Dialog | `dialog` | Compound | A centered modal for content or a form |
-| Drawer | `drawer` | Compound | A panel that slides in from a screen edge |
+| [AlertDialog](references/alert-dialog.md) | `alert-dialog` | Compound | A modal that asks for a decision and ignores outside presses |
+| [Dialog](references/dialog.md) | `dialog` | Compound | A centered modal for content or a form |
+| [Drawer](references/drawer.md) | `drawer` | Compound | A panel that slides in from a screen edge |
 
 ### Floating
 

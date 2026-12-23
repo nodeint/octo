@@ -9,7 +9,7 @@ Source: `packages/ds/src/components/popover/Popover.tsx`.
 
 - Use `Popover` for content the reader can interact with, such as fields, buttons, or text with a title.
 - Use [`Tooltip`](tooltip.md) for a short label that needs no interaction.
-- Use [`DropdownMenu`](dropdown-menu.md) for a list of commands, and `Dialog` for a task that blocks the page.
+- Use [`DropdownMenu`](dropdown-menu.md) for a list of commands, and [`Dialog`](dialog.md) for a task that blocks the page.
 
 ## Markup
 
