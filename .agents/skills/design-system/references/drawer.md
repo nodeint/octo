@@ -25,13 +25,13 @@ Source: `packages/ds/src/components/drawer/Drawer.tsx`.
 | `Viewport` | Base UI viewport | Positions the popup on its edge |
 | `Popup` | Base UI popup | Places, slides, and stacks the drawer |
 | `CloseButton` | Base UI drawer close as a ghost icon `Button` | An icon button that closes the drawer |
-| `Content` | Base UI drawer content as `Panel.Root` | An elevated base surface with an overlay shadow |
-| `Header` | `Panel.Header` | The band at the top |
-| `HeaderContent` | `Panel.HeaderContent` | Holds the title and description |
-| `Title` | Base UI drawer title as `Panel.HeaderTitle` | Names the drawer for assistive technology |
-| `Description` | Base UI drawer description as `Panel.HeaderDescription` | Describes it |
-| `Body` | `Panel.ScrollArea` | Takes the free height and scrolls |
-| `Footer` | `Panel.Footer` | A band of actions at the bottom, right-aligned |
+| `Content` | Base UI drawer content as [`Panel.Root`](panel.md) | An elevated base surface with an overlay shadow |
+| `Header` | [`Panel.Header`](panel.md) | The band at the top |
+| `HeaderContent` | [`Panel.HeaderContent`](panel.md) | Holds the title and description |
+| `Title` | Base UI drawer title as [`Panel.HeaderTitle`](panel.md) | Names the drawer for assistive technology |
+| `Description` | Base UI drawer description as [`Panel.HeaderDescription`](panel.md) | Describes it |
+| `Body` | [`Panel.ScrollArea`](panel.md) | Takes the free height and scrolls |
+| `Footer` | [`Panel.Footer`](panel.md) | A band of actions at the bottom, right-aligned |
 
 - Each part except `Root` has `data-drawer` set to its name in kebab case: `trigger`, `close`, `portal`, `backdrop`,
   `viewport`, `popup`, `close-button`, `content`, `header`, `header-content`, `body`, `title`, `description`, or
@@ -43,7 +43,7 @@ Source: `packages/ds/src/components/drawer/Drawer.tsx`.
   down, and `left` left. You cannot pass `swipeDirection`.
 - `Content` is `tone="base"`, `emphasis="surface-elevate"`, and `shadow="overlay"`. Its `width` sizes a left or right
   drawer.
-- `Body` is a `Panel.ScrollArea` with a vertical `orientation`: pass the content as its `children`.
+- `Body` is a [`Panel.ScrollArea`](panel.md) with a vertical `orientation`: pass the content as its `children`.
 - `Footer` sits at the bottom edge and puts its children at the end; pass `justify` to change that.
 - `CloseButton` holds the glyph you pass, such as `<Icon name="x" />`, and has `aria-label="Close"`; pass `aria-label`
   to rename it. It sets no position: place it in a [`Float`](float.md) with `inside` and `placement="top-end"`.
@@ -105,7 +105,7 @@ A drawer from the left:
 
 ### Drawer.Content
 
-`Drawer.Content.Props` is `Panel.Root.Props` without `width`, plus the prop below.
+`Drawer.Content.Props` is [`Panel.Root.Props`](panel.md) without `width`, plus the prop below.
 
 | Prop | Values | Default | Notes |
 | --- | --- | --- | --- |
@@ -117,8 +117,8 @@ A drawer from the left:
 | --- | --- |
 | `Drawer.Trigger`, `Drawer.Close`, `Drawer.Portal`, `Drawer.Backdrop`, `Drawer.Viewport`, `Drawer.Popup` | Base UI drawer props of the part |
 | `Drawer.CloseButton` | Base UI drawer close props; `render` defaults to a ghost small icon `Button` |
-| `Drawer.Header`, `Drawer.HeaderContent`, `Drawer.Footer` | The `Panel` props of the part; `Footer` sets `justify="flex-end"` |
-| `Drawer.Body` | `Panel.ScrollArea` props; `orientation` defaults to `vertical` |
-| `Drawer.Title`, `Drawer.Description` | Base UI props of the part; `render` defaults to the `Panel` title or description |
+| `Drawer.Header`, `Drawer.HeaderContent`, `Drawer.Footer` | The [`Panel`](panel.md) props of the part; `Footer` sets `justify="flex-end"` |
+| `Drawer.Body` | [`Panel.ScrollArea`](panel.md) props; `orientation` defaults to `vertical` |
+| `Drawer.Title`, `Drawer.Description` | Base UI props of the part; `render` defaults to the [`Panel`](panel.md) title or description |
 
 Each part exports its props as `Drawer.<Part>.Props`.

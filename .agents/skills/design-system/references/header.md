@@ -8,7 +8,7 @@ Source: `packages/ds/src/components/header/Header.tsx`.
 
 - Use `Header` for a title and description with optional media and actions, above a card, panel, or section.
 - Use `AppShell.Header` for the top bar of a page: see [`AppShell`](app-shell.md).
-- Use `Card` or `Panel` when you also need a body and a footer.
+- Use [`Card`](card.md) or [`Panel`](panel.md) when you also need a body and a footer.
 
 ## Markup
 

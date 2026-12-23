@@ -133,17 +133,17 @@ In the **Shape** column, `Single` is one component and `Compound` is a namespace
 
 | Component | Folder | Shape | Use for |
 | --- | --- | --- | --- |
-| Accordion | `accordion` | Compound | Several related sections, each opening one panel |
-| Badge | `badge` | Single | A pill for a status, count, or label |
-| Card | `card` | Compound | A bordered self-contained item |
-| Chart | `chart` | Compound | A bar, line, area or pie chart composed from Recharts primitives, themed with the design system |
-| Collapsible | `collapsible` | Compound | One region of secondary content that opens and closes |
+| [Accordion](references/accordion.md) | `accordion` | Compound | Several related sections, each opening one panel |
+| [Badge](references/badge.md) | `badge` | Single | A pill for a status, count, or label |
+| [Card](references/card.md) | `card` | Compound | A bordered self-contained item |
+| [Chart](references/chart.md) | `chart` | Compound | A bar, line, area or pie chart composed from Recharts primitives, themed with the design system |
+| [Collapsible](references/collapsible.md) | `collapsible` | Compound | One region of secondary content that opens and closes |
 | DataGrid | `data-grid` | Compound | The rows of a `DataTable` as a grid of items, in place of `DataTable.Content`; shares its `Root`, `Filter` and `Pagination` |
 | DataTable | `data-table` | Compound | A TanStack Table instance shown as a `Table`: sorting, selection, filtering, paging, resizing and pinning |
 | [DescriptionList](references/description-list.md) | `description-list` | Compound | Label and value pairs, such as the details of a record or the figures of a legend |
-| Dot | `dot` | Single | A small status or unread mark, a quarter of the height of a control (`xs` to `lg`) |
-| Item | `item` | Compound | A row for one entity with media, text, and actions |
-| Panel | `panel` | Compound | A dashboard tile or settings section with a scrolling body |
+| [Dot](references/dot.md) | `dot` | Single | A small status or unread mark, a quarter of the height of a control (`xs` to `lg`) |
+| [Item](references/item.md) | `item` | Compound | A row for one entity with media, text, and actions |
+| [Panel](references/panel.md) | `panel` | Compound | A dashboard tile or settings section with a scrolling body |
 | Table | `table` | Compound | Rows of comparable records |
 
 ### Feedback

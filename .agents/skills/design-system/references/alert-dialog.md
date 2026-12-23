@@ -24,13 +24,13 @@ Source: `packages/ds/src/components/alert-dialog/AlertDialog.tsx`.
 | `Portal` | Base UI portal | Moves the dialog to the end of the page |
 | `Backdrop` | Base UI backdrop | The scrim behind the popup |
 | `Popup` | Base UI popup | Places and animates the dialog |
-| `Content` | `Panel.Root` | An elevated base surface; its parts are the `Panel` parts |
-| `Header` | `Panel.Header` | The band at the top |
-| `HeaderMedia` | `Panel.HeaderMedia` | An icon or avatar before the text |
-| `HeaderContent` | `Panel.HeaderContent` | Holds the title and description |
-| `Title` | Base UI alert dialog title as `Panel.HeaderTitle` | Names the dialog for assistive technology |
-| `Description` | Base UI alert dialog description as `Panel.HeaderDescription` | Describes it |
-| `Footer` | `Panel.Footer` | A band of actions, right-aligned |
+| `Content` | [`Panel.Root`](panel.md) | An elevated base surface; its parts are the [`Panel`](panel.md) parts |
+| `Header` | [`Panel.Header`](panel.md) | The band at the top |
+| `HeaderMedia` | [`Panel.HeaderMedia`](panel.md) | An icon or avatar before the text |
+| `HeaderContent` | [`Panel.HeaderContent`](panel.md) | Holds the title and description |
+| `Title` | Base UI alert dialog title as [`Panel.HeaderTitle`](panel.md) | Names the dialog for assistive technology |
+| `Description` | Base UI alert dialog description as [`Panel.HeaderDescription`](panel.md) | Describes it |
+| `Footer` | [`Panel.Footer`](panel.md) | A band of actions, right-aligned |
 | `Action` | [`Button`](button.md) | The confirming action; it does not close the dialog |
 | `Cancel` | Base UI alert dialog close as an `outline` `Button` | Closes the dialog |
 
@@ -95,7 +95,7 @@ const [open, setOpen] = React.useState(false);
 
 ### AlertDialog.Content
 
-`AlertDialog.Content.Props` is `Panel.Root.Props` without `width`, plus the prop below.
+`AlertDialog.Content.Props` is [`Panel.Root.Props`](panel.md) without `width`, plus the prop below.
 
 | Prop | Values | Default | Notes |
 | --- | --- | --- | --- |
@@ -106,9 +106,9 @@ const [open, setOpen] = React.useState(false);
 | Part | Props |
 | --- | --- |
 | `AlertDialog.Trigger`, `AlertDialog.Portal`, `AlertDialog.Backdrop`, `AlertDialog.Popup` | Base UI alert dialog props of the part |
-| `AlertDialog.Header`, `AlertDialog.HeaderMedia`, `AlertDialog.HeaderContent` | The `Panel` props of the part |
-| `AlertDialog.Title`, `AlertDialog.Description` | Base UI props of the part; `render` defaults to the `Panel` title or description |
-| `AlertDialog.Footer` | The `Panel.Footer` props; sets `justify="flex-end"` |
+| `AlertDialog.Header`, `AlertDialog.HeaderMedia`, `AlertDialog.HeaderContent` | The [`Panel`](panel.md) props of the part |
+| `AlertDialog.Title`, `AlertDialog.Description` | Base UI props of the part; `render` defaults to the [`Panel`](panel.md) title or description |
+| `AlertDialog.Footer` | The [`Panel.Footer`](panel.md) props; sets `justify="flex-end"` |
 | `AlertDialog.Action` | [`Button`](button.md) props |
 | `AlertDialog.Cancel` | Base UI alert dialog close props; `render` defaults to an `outline` `Button` |
 

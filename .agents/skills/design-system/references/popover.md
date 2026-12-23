@@ -24,15 +24,15 @@ Source: `packages/ds/src/components/popover/Popover.tsx`.
 | `Portal` | Base UI portal | Moves the popup to the end of the page |
 | `Positioner` | Base UI positioner | Places the popup against the trigger |
 | `Popup` | Base UI popup | The floating element |
-| `Content` | `Panel.Root` | An elevated base surface; its parts are the `Panel` parts |
-| `Header` | `Panel.Header` | The band at the top |
-| `HeaderMedia` | `Panel.HeaderMedia` | An icon or avatar before the text |
-| `HeaderContent` | `Panel.HeaderContent` | Holds the title and description |
-| `HeaderAction` | `Panel.HeaderAction` | The container of the actions at the end of the header |
-| `Title` | Base UI popover title as `Panel.HeaderTitle` | Names the popover for assistive technology |
-| `Description` | Base UI popover description as `Panel.HeaderDescription` | Describes it |
-| `Body` | `Panel.Body` | The content between header and footer |
-| `Footer` | `Panel.Footer` | A band of actions, right-aligned |
+| `Content` | [`Panel.Root`](panel.md) | An elevated base surface; its parts are the [`Panel`](panel.md) parts |
+| `Header` | [`Panel.Header`](panel.md) | The band at the top |
+| `HeaderMedia` | [`Panel.HeaderMedia`](panel.md) | An icon or avatar before the text |
+| `HeaderContent` | [`Panel.HeaderContent`](panel.md) | Holds the title and description |
+| `HeaderAction` | [`Panel.HeaderAction`](panel.md) | The container of the actions at the end of the header |
+| `Title` | Base UI popover title as [`Panel.HeaderTitle`](panel.md) | Names the popover for assistive technology |
+| `Description` | Base UI popover description as [`Panel.HeaderDescription`](panel.md) | Describes it |
+| `Body` | [`Panel.Body`](panel.md) | The content between header and footer |
+| `Footer` | [`Panel.Footer`](panel.md) | A band of actions, right-aligned |
 
 - Each part except `Root` has `data-popover` set to its name in kebab case: `trigger`, `anchor`, `portal`,
   `positioner`, `popup`, `content`, `header`, `header-media`, `header-content`, `header-action`, `title`,
@@ -41,7 +41,7 @@ Source: `packages/ds/src/components/popover/Popover.tsx`.
 - `Content` is `size="md"`, `tone="base"`, `emphasis="surface-elevate"`, and `shadow="floating"`. Its `width` sizes
   the whole popover. Without it the popover is as wide as its content.
 - `Footer` puts its children at the end; pass `justify` to change that.
-- For a tall popover, use a `Panel.ScrollArea` instead of `Body`.
+- For a tall popover, use a [`Panel.ScrollArea`](panel.md) instead of `Body`.
 - Base UI sets `data-popup-open` on the trigger while the popover is open.
 - `Anchor` is a trigger, not an inert marker: it also opens the popover. Use it when the element to open from is not a
   button, such as a table cell. Compose it through `render`.
@@ -126,7 +126,7 @@ Base UI.
 
 ### Popover.Content
 
-`Popover.Content.Props` is `Panel.Root.Props` without `width`, plus the prop below.
+`Popover.Content.Props` is [`Panel.Root.Props`](panel.md) without `width`, plus the prop below.
 
 | Prop | Values | Default | Notes |
 | --- | --- | --- | --- |
@@ -138,8 +138,8 @@ Base UI.
 | --- | --- |
 | `Popover.Trigger`, `Popover.Anchor` | Base UI popover trigger props |
 | `Popover.Portal`, `Popover.Popup` | Base UI popover props of the part |
-| `Popover.Header`, `Popover.HeaderMedia`, `Popover.HeaderContent`, `Popover.HeaderAction` | The `Panel` props of the part |
-| `Popover.Title`, `Popover.Description` | Base UI props of the part; `render` defaults to the `Panel` title or description |
-| `Popover.Body`, `Popover.Footer` | The `Panel` props of the part; `Footer` sets `justify="flex-end"` |
+| `Popover.Header`, `Popover.HeaderMedia`, `Popover.HeaderContent`, `Popover.HeaderAction` | The [`Panel`](panel.md) props of the part |
+| `Popover.Title`, `Popover.Description` | Base UI props of the part; `render` defaults to the [`Panel`](panel.md) title or description |
+| `Popover.Body`, `Popover.Footer` | The [`Panel`](panel.md) props of the part; `Footer` sets `justify="flex-end"` |
 
 Each part exports its props as `Popover.<Part>.Props`.

@@ -9,7 +9,8 @@ Source: `packages/ds/src/components/list/List.tsx`.
 - Use `List` for rows of commands or links in a panel, a sidebar, or the popup of a menu, select, or combobox.
 - Use `List.ItemButton` for a row that is one button or link, and `List.Item` for a row with its own trailing
   buttons.
-- Use [`Action`](action.md) for one custom control, and `Item` for a row about an entity with media and text.
+- Use [`Action`](action.md) for one custom control, and [`Item`](item.md) for a row about an
+  entity with media and text.
 - [`DropdownMenu`](dropdown-menu.md), [`ContextMenu`](context-menu.md), [`Select`](select.md), and
   [`Combobox`](combobox.md) build their rows from `List` parts.
 

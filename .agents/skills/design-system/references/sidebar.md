@@ -20,21 +20,21 @@ Source: `packages/ds/src/components/sidebar/Sidebar.tsx`.
 | Part | Renders | Notes |
 | --- | --- | --- |
 | `Provider` | none | The mode, width, and drawer state of one sidebar |
-| `Root` | `<aside>` | A `Panel.Root`; a [`Drawer`](drawer.md) on a narrow viewport |
+| `Root` | `<aside>` | A [`Panel.Root`](panel.md); a [`Drawer`](drawer.md) on a narrow viewport |
 | `Trigger` | `Button` | Toggles the sidebar; named `Toggle sidebar`; place it anywhere under the provider |
 | `Rail` | [`Resizer`](resizer.md) | The resize strip on the edge that faces the main area |
-| `Header` | `Panel.Header` | The pinned top: a logo, a workspace switcher, or a search field |
-| `Content` | `Panel.ScrollArea` | The scrolling middle; it brings its own viewport and scrollbar |
-| `Footer` | `Panel.Footer` | The pinned bottom, with no rule or fill unless asked |
+| `Header` | [`Panel.Header`](panel.md) | The pinned top: a logo, a workspace switcher, or a search field |
+| `Content` | [`Panel.ScrollArea`](panel.md) | The scrolling middle; it brings its own viewport and scrollbar |
+| `Footer` | [`Panel.Footer`](panel.md) | The pinned bottom, with no rule or fill unless asked |
 | `Separator` | [`Separator`](separator.md) | A rule between groups |
 
-The other parts build on `Panel`, [`List`](list.md), and [`Tree`](tree.md):
+The other parts build on [`Panel`](panel.md), [`List`](list.md), and [`Tree`](tree.md):
 
 | Parts | Built on | Collapsed to `icon` |
 | --- | --- | --- |
-| `HeaderMedia` | `Panel.HeaderMedia` | Stays, centered |
-| `HeaderContent`, `HeaderAction` | `Panel.HeaderContent`, `Panel.HeaderAction` | Fade out |
-| `HeaderTitle` | `Panel.HeaderTitle` | Hidden with its content |
+| `HeaderMedia` | [`Panel.HeaderMedia`](panel.md) | Stays, centered |
+| `HeaderContent`, `HeaderAction` | [`Panel.HeaderContent`](panel.md), [`Panel.HeaderAction`](panel.md) | Fade out |
+| `HeaderTitle` | [`Panel.HeaderTitle`](panel.md) | Hidden with its content |
 | `Group` | `List.Group` | Stays |
 | `GroupHeader`, `GroupLabel`, `GroupHeaderActions` | `List.GroupHeader`, `List.GroupLabel`, `List.GroupHeaderActions` | Fold away with the group header |
 | `Menu` | `Tree.Root` | Stays |
@@ -189,7 +189,8 @@ The provider keeps every width inside `minWidth` and `maxWidth`.
 
 ### Sidebar.Root
 
-`Sidebar.Root.Props` is `Panel.Root.Props` without `size`, plus the props below. `render` defaults to `<aside />`.
+`Sidebar.Root.Props` is [`Panel.Root.Props`](panel.md) without `size`, plus the props below. `render` defaults to
+`<aside />`.
 
 | Prop | Values | Default | Notes |
 | --- | --- | --- | --- |
@@ -209,7 +210,7 @@ A menu row of the collapsed size or smaller stays centered in the rail in `icon`
 
 ### Sidebar.Footer
 
-`Sidebar.Footer.Props` is `Panel.Footer.Props`, with `bordered` and `filled` both `false` by default.
+`Sidebar.Footer.Props` is [`Panel.Footer.Props`](panel.md), with `bordered` and `filled` both `false` by default.
 
 ### useSidebar
 

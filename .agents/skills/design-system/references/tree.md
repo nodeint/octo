@@ -9,7 +9,7 @@ Source: `packages/ds/src/components/tree/Tree.tsx`.
 - Use `Tree` for nested rows that open and close, with keyboard navigation among them.
 - It holds no data. The caller maps its own nodes onto the parts.
 - Use [`Sidebar`](sidebar.md) for the navigation of an app shell, which builds on `Tree`.
-- Use `Collapsible` for one region that opens, with no tree behavior.
+- Use [`Collapsible`](collapsible.md) for one region that opens, with no tree behavior.
 
 ## Markup
 
@@ -19,13 +19,13 @@ Source: `packages/ds/src/components/tree/Tree.tsx`.
 | --- | --- | --- |
 | `Root` | `<ul role="tree">` | A [`Stack`](stack.md) with no gap; owns the keyboard |
 | `Item` | `<li role="treeitem">` | A leaf |
-| `Branch` | `<li role="treeitem">` | A `Collapsible` that opens onto a `Group` |
+| `Branch` | `<li role="treeitem">` | A [`Collapsible`](collapsible.md) that opens onto a `Group` |
 | `Button` | [`List.Item`](list.md) | The row of an item |
 | `Trigger` | [`List.ItemTrigger`](list.md) | The primary action of a row, stretched over it |
 | `ItemIcon` | [`Icon`](icon.md) | The leading icon of a row |
 | `ButtonAddon` | [`List.ItemAddon`](list.md) | A trailing element, such as a badge or a button |
-| `Chevron` | `Collapsible.Icon` | A `chevron-right` that points down while its branch is open |
-| `Group` | `Collapsible` panel | The children of a branch; animates its height |
+| `Chevron` | [`Collapsible.Icon`](collapsible.md) | A `chevron-right` that points down while its branch is open |
+| `Group` | [`Collapsible`](collapsible.md) panel | The children of a branch; animates its height |
 | `Guide` | `Guide.Content` | The content of a group with a guide line along its start edge |
 | `GroupList` | `<ul role="group">` | A [`Stack`](stack.md) with no gap; holds `Item` and `Branch` parts |
 
@@ -43,7 +43,8 @@ Source: `packages/ds/src/components/tree/Tree.tsx`.
 - Right opens a branch, or enters it when it is open. Left closes it, or goes to its parent. Both follow the
   writing direction.
 - A key opens a branch by pressing its button, so a controlled `open` still decides.
-- To fold a branch with its row, render the `Tree.Trigger` from a `Collapsible.Trigger` inside the title, so the row
+- To fold a branch with its row, render the `Tree.Trigger` from a [`Collapsible.Trigger`](collapsible.md) inside the
+  title, so the row
   button gets the open state and `aria-expanded`:
   `<Collapsible.Trigger render={<Tree.Trigger>Name</Tree.Trigger>} />`. To open a page, pass `render` a link.
 - The guide of a group runs through the center of the `Tree.ItemIcon` in the row, else along the start edge of the
@@ -105,13 +106,13 @@ A row with no icon uses a leading `Tree.Chevron` in a `Guide.Anchor`, so the gui
 | --- | --- |
 | `Tree.Root` | `Stack.Props<'ul'>`; `aria-label` and `aria-labelledby` name the tree |
 | `Tree.Item` | `React.ComponentProps<'li'>` without `role`, plus `selected` |
-| `Tree.Branch` | Base UI `Collapsible.Root.Props` plus `selected` |
+| `Tree.Branch` | Base UI [`Collapsible.Root.Props`](collapsible.md) plus `selected` |
 | `Tree.Button` | `List.Item.Props` without `active`, `variant`, `tone`, and `emphasis` |
 | `Tree.Trigger` | `List.ItemTrigger.Props` |
 | `Tree.ItemIcon` | `Icon.Props` |
 | `Tree.ButtonAddon` | `List.ItemAddon.Props` |
-| `Tree.Chevron` | `Collapsible.Icon.Props` |
-| `Tree.Group` | Base UI `Collapsible.Panel.Props` |
+| `Tree.Chevron` | [`Collapsible.Icon.Props`](collapsible.md) |
+| `Tree.Group` | Base UI [`Collapsible.Panel.Props`](collapsible.md) |
 | `Tree.Guide` | `Guide.Content.Props` |
 | `Tree.GroupList` | `Stack.Props<'ul'>` |
 

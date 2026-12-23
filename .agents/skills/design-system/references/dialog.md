@@ -25,15 +25,15 @@ Source: `packages/ds/src/components/dialog/Dialog.tsx`.
 | `Backdrop` | Base UI backdrop | The scrim behind the popup |
 | `Viewport` | Base UI viewport | Scrolls a tall dialog on the page edge |
 | `Popup` | Base UI popup | Places and animates the dialog |
-| `Content` | `Panel.Root` | An elevated base surface; its parts are the `Panel` parts |
-| `Header` | `Panel.Header` | The band at the top |
-| `HeaderMedia` | `Panel.HeaderMedia` | An icon or avatar before the text |
-| `HeaderContent` | `Panel.HeaderContent` | Holds the title and description |
-| `HeaderAction` | `Panel.HeaderAction` | The container of the actions at the end of the header |
-| `Title` | Base UI dialog title as `Panel.HeaderTitle` | Names the dialog for assistive technology |
-| `Description` | Base UI dialog description as `Panel.HeaderDescription` | Describes it |
-| `Body` | `Panel.Body` | The content between header and footer |
-| `Footer` | `Panel.Footer` | A band of actions, right-aligned |
+| `Content` | [`Panel.Root`](panel.md) | An elevated base surface; its parts are the [`Panel`](panel.md) parts |
+| `Header` | [`Panel.Header`](panel.md) | The band at the top |
+| `HeaderMedia` | [`Panel.HeaderMedia`](panel.md) | An icon or avatar before the text |
+| `HeaderContent` | [`Panel.HeaderContent`](panel.md) | Holds the title and description |
+| `HeaderAction` | [`Panel.HeaderAction`](panel.md) | The container of the actions at the end of the header |
+| `Title` | Base UI dialog title as [`Panel.HeaderTitle`](panel.md) | Names the dialog for assistive technology |
+| `Description` | Base UI dialog description as [`Panel.HeaderDescription`](panel.md) | Describes it |
+| `Body` | [`Panel.Body`](panel.md) | The content between header and footer |
+| `Footer` | [`Panel.Footer`](panel.md) | A band of actions, right-aligned |
 | `Close` | Base UI dialog close as an `outline` `Button` | Closes the dialog |
 | `CloseButton` | Base UI dialog close as a ghost icon `Button` | An icon button that closes the dialog |
 
@@ -47,7 +47,7 @@ Source: `packages/ds/src/components/dialog/Dialog.tsx`.
 - `Popup` has `data-modal-scroll` set to `inside` or `outside` when its `scroll` is not `none`.
 - `scroll` on `Popup` picks where a tall dialog scrolls:
   - `none` grows with the content. A `full` dialog reads it as `inside`.
-  - `inside` fixes the height to the viewport. Put a `Panel.ScrollArea` in `Content` instead of `Body`.
+  - `inside` fixes the height to the viewport. Put a [`Panel.ScrollArea`](panel.md) in `Content` instead of `Body`.
   - `outside` lets the dialog grow and scrolls the `Viewport` around it. Wrap `Popup` in `Viewport`. The popup takes
     the initial focus, so the page does not jump to a footer action.
 - `Footer` puts its children at the end; pass `justify` to change that.
@@ -97,7 +97,7 @@ import { Input } from '@workspace/ds/input';
 </Dialog.Root>
 ```
 
-A tall dialog that scrolls its body, with `Panel.ScrollArea` in place of `Body`:
+A tall dialog that scrolls its body, with [`Panel.ScrollArea`](panel.md) in place of `Body`:
 
 ```tsx
 <Dialog.Popup scroll="inside">
@@ -139,7 +139,7 @@ popup's own.
 
 ### Dialog.Content
 
-`Dialog.Content.Props` is `Panel.Root.Props` without `width`, plus the prop below.
+`Dialog.Content.Props` is [`Panel.Root.Props`](panel.md) without `width`, plus the prop below.
 
 | Prop | Values | Default | Notes |
 | --- | --- | --- | --- |
@@ -154,9 +154,9 @@ popup's own.
 | Part | Props |
 | --- | --- |
 | `Dialog.Trigger`, `Dialog.Portal`, `Dialog.Backdrop`, `Dialog.Viewport` | Base UI dialog props of the part |
-| `Dialog.Header`, `Dialog.HeaderMedia`, `Dialog.HeaderContent`, `Dialog.HeaderAction` | The `Panel` props of the part |
-| `Dialog.Title`, `Dialog.Description` | Base UI props of the part; `render` defaults to the `Panel` title or description |
-| `Dialog.Footer` | The `Panel.Footer` props; sets `justify="flex-end"` |
+| `Dialog.Header`, `Dialog.HeaderMedia`, `Dialog.HeaderContent`, `Dialog.HeaderAction` | The [`Panel`](panel.md) props of the part |
+| `Dialog.Title`, `Dialog.Description` | Base UI props of the part; `render` defaults to the [`Panel`](panel.md) title or description |
+| `Dialog.Footer` | The [`Panel.Footer`](panel.md) props; sets `justify="flex-end"` |
 | `Dialog.Close`, `Dialog.CloseButton` | Base UI dialog close props; `render` defaults to an `outline` `Button`, or a ghost small icon `Button` |
 
 Each part exports its props as `Dialog.<Part>.Props`.

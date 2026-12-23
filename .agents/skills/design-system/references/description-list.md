@@ -7,7 +7,7 @@ Source: `packages/ds/src/components/description-list/DescriptionList.tsx`.
 ## Role
 
 - Use `DescriptionList` to name the values of one record, or the figures beside a chart.
-- Use `Item` for a row about one entity with media, text, and actions.
+- Use [`Item`](item.md) for a row about one entity with media, text, and actions.
 - Use `Table` to compare several records.
 
 ## Markup

@@ -12,7 +12,7 @@ Source: `packages/ds/src/components/box/Box.tsx`. Stories: `apps/storybook-ds/sr
 - Use `Box` for a wrapper that needs one decoration, such as a width limit, a scroll area, or a visibility rule.
 - Do not use `Box` to lay out children. `gap` applies only when the box is already a flex or grid container,
   so a plain `Box` ignores it.
-- Use `Card`, `Panel`, or `Item` when the surface is a card, tile, or row.
+- Use [`Card`](card.md), [`Panel`](panel.md), or [`Item`](item.md) when the surface is a card, tile, or row.
 
 ## Markup
 
