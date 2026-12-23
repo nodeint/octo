@@ -54,7 +54,7 @@ function TooltipContent({
   return (
     <Panel.Root
       data-chart="tooltip"
-      size="xs"
+      size="sm"
       tone="base"
       emphasis="surface-elevate"
       shadow="floating"
