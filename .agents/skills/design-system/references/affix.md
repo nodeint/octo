@@ -28,8 +28,8 @@ Source: `packages/ds/src/components/affix/Affix.tsx`.
 - `center` keeps the element in the middle of the part of its parent that shows in the container, and never leaves the
   parent. The placeholder is then a layer over the parent that takes no space, so the parent must be positioned.
 - A pinned `top` element is below dialogs, menus, and popovers. While it is pinned, it sets
-  `--affix-inset-block-start` on the container, which `AppShell.Main` reads as scroll padding. It also scrolls a
-  control that keyboard focus reaches under it back into view.
+  `--affix-inset-block-start` on the container, which [`AppShell.Main`](app-shell.md) reads as scroll padding.
+  It also scrolls a control that keyboard focus reaches under it back into view.
 - Known limits: inside a transformed ancestor such as a `Drawer`, a pinned element is offset. Only one pinned `top`
   affix for each container is supported.
 

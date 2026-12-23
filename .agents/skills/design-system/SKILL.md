@@ -40,21 +40,21 @@ In the **Shape** column, `Single` is one component and `Compound` is a namespace
 | Component | Folder | Shape | Use for |
 | --- | --- | --- | --- |
 | [Affix](references/affix.md) | `affix` | Single | An element that stays in view of its scroll container, pinned to the top edge or centered in the visible part of its parent |
-| AppShell | `app-shell` | Compound | A page frame: optional header and sidebars around a scrolling main area that can center its content; a page column keeps the header beside the sidebars |
+| [AppShell](references/app-shell.md) | `app-shell` | Compound | A page frame: optional header and sidebars around a scrolling main area that can center its content; a page column keeps the header beside the sidebars |
 | [Box](references/box.md) | `box` | Single | The base surface and spacing primitive |
 | [Dock](references/dock.md) | `dock` | Compound | A surface pinned to the bottom of the viewport and centered on an anchor region, for actions on a selection |
 | [Flex](references/flex.md) | `flex` | Compound | Full control of direction, alignment, justification, and wrapping |
 | [Float](references/float.md) | `float` | Single | An element anchored to an edge or corner of a container |
 | [Grid](references/grid.md) | `grid` | Single | Equal columns for cards or tiles; `Grid.Item` spans columns, with a span per breakpoint |
-| Header | `header` | Compound | A title and description with optional media and actions |
+| [Header](references/header.md) | `header` | Compound | A title and description with optional media and actions |
 | [Overflow](references/overflow.md) | `overflow` | Compound | A row of actions that folds the ones that do not fit into a menu, inside any host such as `Toolbar` or `Header` |
-| Resizer | `resizer` | Single | A drag and keyboard handle on an edge of a resizable element |
+| [Resizer](references/resizer.md) | `resizer` | Single | A drag and keyboard handle on an edge of a resizable element |
 | [Scrollable](references/scrollable.md) | `scrollable` | Compound | An overflowing strip or list with faded ends and arrows |
 | [ScrollArea](references/scroll-area.md) | `scroll-area` | Compound | A scrollable region with an overlay scrollbar |
 | [Separator](references/separator.md) | `separator` | Single | A divider line between groups |
-| Sidebar | `sidebar` | Compound | A navigation or tools column beside the main area |
+| [Sidebar](references/sidebar.md) | `sidebar` | Compound | A navigation or tools column beside the main area |
 | [Stack](references/stack.md) | `stack` | Single | A row or column of children with one gap |
-| ThemeProvider | `theme-provider` | Compound | Stores and applies the light mode (`useTheme`); `ThemeScript` in the head avoids a flash |
+| [ThemeProvider](references/theme-provider.md) | `theme-provider` | Compound | Stores and applies the light mode (`useTheme`); `ThemeScript` in the head avoids a flash |
 
 ### Typography and media
 
