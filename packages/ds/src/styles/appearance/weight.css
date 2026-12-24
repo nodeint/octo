@@ -1,11 +1,30 @@
 /*
- * Weight axis: data-appearance-weight rebinds the weight scale declared in typography.css, whatever the font.
- *   data-appearance-weight = regular | omit (default: 300 · 400)
+ * Weight axes: each rebinds one weight scale declared in typography.css, whatever the font.
+ *   data-appearance-weight         = light|regular | omit    body and control text
+ *   data-appearance-heading-weight = light|regular | omit    titles
  *
- * regular  400 · 500.
+ *   value    regular · medium
+ *   light    200 · 300. Thin strokes: suits large sizes.
+ *   default  300 · 400
+ *   regular  400 · 500
  */
+
+:root[data-appearance-weight='light'] {
+  --font-weight-regular: 200;
+  --font-weight-medium: 300;
+}
 
 :root[data-appearance-weight='regular'] {
   --font-weight-regular: 400;
   --font-weight-medium: 500;
+}
+
+:root[data-appearance-heading-weight='light'] {
+  --heading-weight-regular: 200;
+  --heading-weight-medium: 300;
+}
+
+:root[data-appearance-heading-weight='regular'] {
+  --heading-weight-regular: 400;
+  --heading-weight-medium: 500;
 }

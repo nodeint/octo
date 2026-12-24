@@ -1,0 +1,40 @@
+/*
+ * Size axes: each rebinds one size scale declared in typography.css. Text only: spacing and control heights stay with
+ * the layout axis.
+ *   data-appearance-size         = small|large | omit    body and control text
+ *   data-appearance-heading-size = small|large | omit    titles
+ *
+ *   px at a 16px root   content xs · sm · md   heading sm · md · lg · xl
+ *   small               12 · 13 · 14           14 · 18 · 28 · 36
+ *   default             12 · 14 · 16           16 · 20 · 32 · 40
+ *   large               14 · 16 · 18           18 · 22 · 36 · 44
+ */
+
+:root[data-appearance-size='small'] {
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.8125rem;
+  --font-size-md: 0.875rem;
+
+  /* iOS Safari zooms into a focused field whose text is under 16px. */
+  --role-field-size-coarse: 1rem;
+}
+
+:root[data-appearance-size='large'] {
+  --font-size-xs: 0.875rem;
+  --font-size-sm: 1rem;
+  --font-size-md: 1.125rem;
+}
+
+:root[data-appearance-heading-size='small'] {
+  --heading-size-sm: 0.875rem;
+  --heading-size-md: 1.125rem;
+  --heading-size-lg: 1.75rem;
+  --heading-size-xl: 2.25rem;
+}
+
+:root[data-appearance-heading-size='large'] {
+  --heading-size-sm: 1.125rem;
+  --heading-size-md: 1.375rem;
+  --heading-size-lg: 2.25rem;
+  --heading-size-xl: 2.75rem;
+}

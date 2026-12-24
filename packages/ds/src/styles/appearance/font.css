@@ -1,16 +1,54 @@
 /*
- * Font axis: data-appearance-font rebinds the live --font-content declared in typography.css.
- *   data-appearance-font = system-ui|georgia|menlo | omit
+ * Font axes: each rebinds a live family declared in typography.css.
+ *   data-appearance-font         = system-ui|georgia|menlo | omit          body and control text
+ *   data-appearance-heading-font = inter|system-ui|georgia|menlo | omit    titles; omit follows the content font
+ *   data-appearance-mono-font    = menlo|consolas|courier | omit         code and kbd; a missing font falls back
  */
 
+/* The stacks that content and heading share. */
+:root {
+  --font-stack-inter: 'Inter Variable', sans-serif;
+  --font-stack-system: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-stack-georgia: ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
+  --font-stack-menlo: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, Liberation Mono, monospace;
+}
+
 :root[data-appearance-font='system-ui'] {
-  --font-content: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-content: var(--font-stack-system);
 }
 
 :root[data-appearance-font='georgia'] {
-  --font-content: ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
+  --font-content: var(--font-stack-georgia);
 }
 
 :root[data-appearance-font='menlo'] {
-  --font-content: var(--font-mono);
+  --font-content: var(--font-stack-menlo);
+}
+
+:root[data-appearance-heading-font='inter'] {
+  --font-heading: var(--font-stack-inter);
+}
+
+:root[data-appearance-heading-font='system-ui'] {
+  --font-heading: var(--font-stack-system);
+}
+
+:root[data-appearance-heading-font='georgia'] {
+  --font-heading: var(--font-stack-georgia);
+}
+
+:root[data-appearance-heading-font='menlo'] {
+  --font-heading: var(--font-stack-menlo);
+}
+
+:root[data-appearance-mono-font='menlo'] {
+  --font-mono: Menlo, monospace;
+}
+
+:root[data-appearance-mono-font='consolas'] {
+  --font-mono: Consolas, monospace;
+}
+
+:root[data-appearance-mono-font='courier'] {
+  --font-mono: 'Courier New', Courier, monospace;
 }

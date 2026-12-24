@@ -2,20 +2,27 @@
   /**
    * Scales: the only place a type value is a number. A role (further down in this file) is the way to get a full
    * text style, and it reads a step of these.
-   *   font-size-xs … 2xl: 12 · 14 · 16 · 20 · 32 · 40, read by the roles only
-   *   font-weight-regular · medium
+   * Content and titles have separate size and weight scales, so each is tuned without moving the other.
+   *   font-size-xs · sm · md: 12 · 14 · 16, read by the content roles only
+   *   heading-size-sm · md · lg · xl: 16 · 20 · 32 · 40, read by the title roles only
+   *   font-weight-regular · medium, and heading-weight-regular · medium for titles
    *   leading-none … relaxed: also the line height steps of Text
    *   font-mono: the monospace stack. The content family defaults to Inter.
    */
   --font-size-xs: 0.75rem;
   --font-size-sm: 0.875rem;
   --font-size-md: 1rem;
-  --font-size-lg: 1.25rem;
-  --font-size-xl: 2rem;
-  --font-size-2xl: 2.5rem;
+
+  --heading-size-sm: 1rem;
+  --heading-size-md: 1.25rem;
+  --heading-size-lg: 2rem;
+  --heading-size-xl: 2.5rem;
 
   --font-weight-regular: 300;
   --font-weight-medium: 400;
+
+  --heading-weight-regular: 300;
+  --heading-weight-medium: 400;
 
   --leading-none: 1;
   --leading-tight: 1.25;
@@ -30,7 +37,7 @@
    */
   --font-content: 'Inter Variable', sans-serif;
 
-  /* Heading roles (below) follow the live content family, so data-appearance-font retypes them too. */
+  /* Heading roles (below) follow the live content family until data-appearance-heading-font sets their own. */
   --font-heading: var(--font-content);
 
   /**
@@ -42,7 +49,7 @@
    *                      wants a negative value; small type a slightly positive one.
    * A --role-*-tracking reads its group; a theme may still set a role alone.
    */
-  --weight-heading: var(--font-weight-medium);
+  --weight-heading: var(--heading-weight-medium);
   --weight-label: var(--font-weight-regular);
 
   --tracking-display: 0em;
@@ -62,32 +69,32 @@
    *   code      code                                                  (monospace)
    *   field     field                                                 (text typed into an input)
    */
-  --role-display-size: var(--font-size-2xl);
-  --role-display-weight: var(--font-weight-medium);
+  --role-display-size: var(--heading-size-xl);
+  --role-display-weight: var(--heading-weight-medium);
   --role-display-leading: var(--leading-snug);
   --role-display-tracking: var(--tracking-display);
   --role-display-family: var(--font-heading);
   
-  --role-title-lg-size: var(--font-size-xl);
+  --role-title-lg-size: var(--heading-size-lg);
   --role-title-lg-weight: var(--weight-heading);
   --role-title-lg-leading: var(--leading-normal);
   --role-title-lg-tracking: var(--tracking-title);
   --role-title-lg-family: var(--font-heading);
   
-  --role-title-md-size: var(--font-size-lg);
+  --role-title-md-size: var(--heading-size-md);
   --role-title-md-weight: var(--weight-heading);
   --role-title-md-leading: var(--leading-relaxed);
   --role-title-md-tracking: var(--tracking-title);
   --role-title-md-family: var(--font-heading);
   
-  --role-title-sm-size: var(--font-size-md);
+  --role-title-sm-size: var(--heading-size-sm);
   --role-title-sm-weight: var(--weight-heading);
   --role-title-sm-leading: var(--leading-normal);
   --role-title-sm-tracking: var(--tracking-title);
   --role-title-sm-family: var(--font-heading);
   
-  --role-subtitle-size: var(--font-size-lg);
-  --role-subtitle-weight: var(--font-weight-regular);
+  --role-subtitle-size: var(--heading-size-md);
+  --role-subtitle-weight: var(--heading-weight-regular);
   --role-subtitle-leading: var(--leading-relaxed);
   --role-subtitle-tracking: var(--tracking-title);
   --role-subtitle-family: var(--font-heading);
