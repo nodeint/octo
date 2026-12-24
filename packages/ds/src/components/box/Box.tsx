@@ -80,16 +80,20 @@ type BoxBaseProps<Element extends React.ElementType = 'div'> = useRender.Compone
  */
 type BoxProps<Element extends React.ElementType = 'div'> = BoxBaseProps<Element>;
 
-/** The paint name and the border edge a box draws: its own `bordered`, else the one its paint carries. */
+/** The paint name, border edge and shadow a box draws: its own `bordered` and `shadow`, else those of its paint. */
 function resolveBoxPaint(
   input: BoxPaint,
-  bordered: BoxBordered | undefined
-): { paint: string | undefined; edge: BoxBordered | undefined } {
+  { bordered, shadow }: { bordered: BoxBordered | undefined, shadow: BoxShadow | undefined }
+): { paint: string | undefined; edge: BoxBordered | undefined; shadow: BoxShadow | undefined } {
   if (input.variant === undefined && input.tone === undefined) {
-    return { paint: undefined, edge: bordered };
+    return { paint: undefined, edge: bordered, shadow };
   }
   const resolved = resolveSurfacePaint(input, 'primary');
-  return { paint: paintName(resolved), edge: bordered ?? (resolved.bordered ? true : undefined) };
+  return {
+    paint: paintName(resolved),
+    edge: bordered ?? (resolved.bordered ? true : undefined),
+    shadow: shadow ?? resolved.shadow,
+  };
 }
 
 function Box<Element extends React.ElementType = 'div'>(props: Box.Props<Element>): React.JSX.Element;
@@ -137,7 +141,7 @@ function Box({
     defaultTagName: 'div',
     props: mergeProps<'div'>({ 'data-box': 'root', className } as React.ComponentProps<'div'>, props),
     state: toBoxState({
-      ...resolveBoxPaint({ variant, tone, emphasis }, bordered),
+      ...resolveBoxPaint({ variant, tone, emphasis }, { bordered, shadow }),
       bleed,
       width, height, maxWidth, maxHeight, minWidth, minHeight,
       radius,
@@ -149,7 +153,6 @@ function Box({
       radiusTopEnd,
       radiusBottomStart,
       radiusBottomEnd,
-      shadow,
       z,
       position, top, bottom,
       overflow,

@@ -40,6 +40,20 @@
   }
 }
 
+/* The same moves without the fade, for a popup whose panel is glass (recipes/popup.css). */
+@keyframes overlay-slide-in-opaque {
+  from {
+    scale: 0.95;
+    translate: var(--overlay-x, 0) var(--overlay-y, 0);
+  }
+}
+
+@keyframes overlay-zoom-out-opaque {
+  to {
+    scale: 0.95;
+  }
+}
+
 /* Visually hidden, still read by assistive technology. */
 .sr-only {
   position: absolute;

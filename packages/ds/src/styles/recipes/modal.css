@@ -32,8 +32,8 @@
   inset: 0;
   z-index: var(--z-floating);
   background-color: var(--overlay);
-  backdrop-filter: var(--surface-overlay-filter);
   -webkit-backdrop-filter: var(--surface-overlay-filter);
+  backdrop-filter: var(--surface-overlay-filter);
 }
 
 /* Fade-only scrim motion for centered modals. A drawer fades by transition, so it does not add this class. */

@@ -34,6 +34,7 @@ const VARIANTS = [
   'success',
   'warning',
   'info',
+  'glass',
 ] as const;
 
 /**
@@ -56,7 +57,7 @@ const meta = {
   argTypes: {
     variant: { control: 'select', options: [undefined, ...VARIANTS] , description: 'A preset tone and emphasis pair.' },
     tone: { control: 'select', options: [undefined, ...SEMANTIC_TONES, ...SWATCH_TONES] , description: 'Which colors. Pass it with `emphasis`.' },
-    emphasis: { control: 'select', options: [undefined, ...EMPHASES] , description: 'How the colors are painted. Pass it with `tone`.' },
+    emphasis: { control: 'select', options: [undefined, ...EMPHASES, 'surface-glass'] , description: 'How the colors are painted. Pass it with `tone`.' },
     width: { control: 'select', options: [undefined, ...SIZES] , description: 'A step of the `--surface-w-*` scale, `full`, or `screen` for the viewport width.' },
     height: { control: 'select', options: [undefined, ...HEIGHTS, 'full', 'screen'] , description: 'A step of the `--surface-h-*` scale, `full`, or `screen` for the viewport height.' },
     radius: { control: 'select', options: [undefined, ...RADII] , description: 'Rounds every corner.' },
@@ -200,6 +201,61 @@ export const SwatchTones: Story = {
     </Stack>
   ),
 };
+const GLASS_BACKDROP_TONES = ['blue', 'crimson', 'yellow', 'jade', 'violet', 'gray'] as const;
+const GLASS_TINTS = ['primary', 'info', 'warning', 'destructive'] as const;
+const GLASS_SHADOWS = ['none', 'overlay'] as const;
+
+/** Busy color blocks and text to sit behind glass, so its blur and fill show. */
+function GlassBackdrop(): React.JSX.Element {
+  return (
+    <div aria-hidden="true" style={{ gridArea: '1 / 1', display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', overflow: 'hidden' }}>
+      {Array.from({ length: 48 }, (_, index) => (
+        <Box key={index} tone={GLASS_BACKDROP_TONES[index % GLASS_BACKDROP_TONES.length]} emphasis="solid" p="sm">
+          Backdrop
+        </Box>
+      ))}
+    </div>
+  );
+}
+
+export const Glass: Story = {
+  parameters: {
+    storyWidth: 'lg',
+    docs: {
+      description: {
+        story:
+          '`variant="glass"` is a translucent, blurred surface with its own edge and floating shadow, for a surface that floats over content. `shadow` overrides the elevation, and `tone` with `emphasis="surface-glass"` tints it.',
+      },
+    },
+  },
+  render: () => (
+    <div style={{ display: 'grid' }}>
+      <GlassBackdrop />
+      <Stack gap="md" style={{ gridArea: '1 / 1', position: 'relative', padding: '1.5rem' }}>
+        <Box variant="glass" radius="md" p="lg" data-testid="glass">
+          <Stack gap="xs">
+            <span>variant=&quot;glass&quot;</span>
+            <Text variant="caption">Secondary text stays readable over the backdrop.</Text>
+          </Stack>
+        </Box>
+        <Stack orientation="horizontal" gap="md">
+          {GLASS_SHADOWS.map((shadow) => (
+            <Sample key={shadow} variant="glass" shadow={shadow} radius="md" style={{ flex: 1 }} label={`shadow="${shadow}"`} />
+          ))}
+        </Stack>
+        <Stack orientation="horizontal" gap="md">
+          {GLASS_TINTS.map((tone) => (
+            <Sample key={tone} tone={tone} emphasis="surface-glass" bordered shadow="floating" radius="md" style={{ flex: 1 }} label={tone} />
+          ))}
+        </Stack>
+      </Stack>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await expect(getComputedStyle(canvas.getByTestId('glass')).backdropFilter).toContain('blur');
+  },
+};
+
 const RADIUS_PROPS = [
   'radius', 'radiusTop', 'radiusBottom', 'radiusStart', 'radiusEnd',
   'radiusTopStart', 'radiusTopEnd', 'radiusBottomStart', 'radiusBottomEnd',

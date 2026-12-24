@@ -34,15 +34,15 @@
   
   --gray-bg: #fff;
   --gray-bg-page: var(--gray-2);
-  --gray-bg-elevate: var(--gray-1);
-  --gray-bg-secondary: var(--gray-3);
+  --gray-bg-elevate: #fff;
+  --gray-bg-secondary: var(--gray-a3);
 
   --gray-bg-hover: var(--gray-a2);
   --gray-bg-active: var(--gray-a3);
   --gray-bg-disabled: var(--gray-a1);
 
   --gray-border: var(--gray-a5);
-  --gray-border-subtle: var(--gray-a4);
+  --gray-border-subtle: var(--gray-a5);
   --gray-border-muted: var(--gray-a3);
 }
 
@@ -54,8 +54,8 @@
 
   --gray-bg: var(--gray-2);
   --gray-bg-page: var(--gray-1);
-  --gray-bg-elevate: var(--gray-3);
-  --gray-bg-secondary: var(--gray-4);
+  --gray-bg-elevate: var(--gray-2);
+  --gray-bg-secondary: var(--gray-a3);
 
   --gray-bg-hover: var(--gray-a3);
   --gray-bg-active: var(--gray-a4);

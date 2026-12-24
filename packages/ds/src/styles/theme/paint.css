@@ -1,7 +1,8 @@
 /*
  * Shared paint emphasis. A theme (primary, destructive, ...) maps its roles onto the --tone-* slots for
  * [data-paint^='<theme>-'] in its own file; data-paint='<theme>-<emphasis>' then reads only --tone-* here.
- * Emphasis: contrast, solid, solid-subtle, ghost, ghost-subtle, surface, surface-elevate, surface-secondary.
+ * Emphasis: contrast, solid, solid-subtle, ghost, ghost-subtle, surface, surface-elevate, surface-secondary,
+ * surface-glass.
  *
  * Contract: every emphasis declares the full state set, bg, fg and border, each for rest, -hover, -active and -disabled
  * (12 tokens), the way contrast does. The rule below maps only the shared tokens that have no state.
@@ -15,6 +16,10 @@
   --paint-ring: var(--tone-fg);
   --paint-shadow-focus: 0 0 0 var(--ring-focus-width) color-mix(in oklab, var(--paint-ring) var(--ring-focus-strength), transparent);
   --paint-shadow-invalid: var(--state-invalid-shadow);
+
+  /* Only surface-glass sets these; reset here so a painted child of a glass surface does not inherit them. */
+  --paint-backdrop: none;
+  --paint-highlight: 0 0 #0000;
 }
 
 /* contrast: the inverse of the page, a light fill in the dark theme and a dark fill in the light theme. */
@@ -128,4 +133,26 @@
 
 [data-paint$='-surface-secondary'] {
   --paint-bg: var(--tone-bg-secondary);
+}
+
+/*
+ * surface-glass: a translucent, blurred fill for a floating surface, built from the tokens in ../glass.css.
+ */
+[data-paint$='-surface-glass'] {
+  --paint-bg: color-mix(in oklab, var(--tone-bg-elevate, var(--tone-bg)) var(--surface-glass-alpha), transparent);
+  --paint-bg-hover: color-mix(in oklab, var(--tone-fg) 4%, var(--paint-bg));
+  --paint-bg-active: color-mix(in oklab, var(--tone-fg) 8%, var(--paint-bg));
+  --paint-bg-disabled: var(--paint-bg);
+  --paint-fg: var(--tone-fg);
+  --paint-fg-subtle: color-mix(in oklab, var(--tone-fg) var(--surface-glass-fg-lift), var(--tone-fg-subtle));
+  --paint-fg-muted: color-mix(in oklab, var(--tone-fg) var(--surface-glass-fg-lift), var(--tone-fg-muted));
+  --paint-fg-hover: var(--tone-fg);
+  --paint-fg-active: var(--tone-fg);
+  --paint-fg-disabled: var(--tone-fg-muted);
+  --paint-border: color-mix(in oklab, var(--tone-fg) var(--surface-glass-edge), transparent);
+  --paint-border-hover: var(--paint-border);
+  --paint-border-active: var(--paint-border);
+  --paint-border-disabled: var(--tone-border-muted);
+  --paint-backdrop: var(--surface-glass-filter);
+  --paint-highlight: inset 0 1px 0 0 var(--surface-glass-highlight);
 }

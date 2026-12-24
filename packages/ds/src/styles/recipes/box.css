@@ -98,6 +98,10 @@
     color: var(--paint-fg);
     background-color: var(--paint-bg);
     border-color: var(--box-border-color);
+    /* Only the glass emphasis sets these two (styles/theme/paint.css). */
+    box-shadow: var(--paint-highlight, 0 0 #0000), var(--box-elevation, 0 0 #0000);
+    -webkit-backdrop-filter: var(--paint-backdrop, none);
+    backdrop-filter: var(--paint-backdrop, none);
   }
 }
 

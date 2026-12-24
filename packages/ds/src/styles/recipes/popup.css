@@ -15,6 +15,48 @@
   isolation: isolate;
   z-index: var(--z-floating);
   outline: none;
+  /* A visibility transition hides at its end and shows at its start, so the fade below is seen both ways. */
+  transition: visibility var(--motion-duration-fast);
+
+  /*
+   * The anchor scrolled out of view. Hiding also keeps a glass popup off the viewport edge, where Chromium's backdrop
+   * blur draws a dark band.
+   */
+  &[data-anchor-hidden] {
+    visibility: hidden;
+  }
+}
+
+/*
+ * The fade and slide of an anchor that leaves the view: the popup slides toward its anchor, the reverse of how it opens.
+ * A glass panel fades itself, since its popup's opacity would stop its blur.
+ */
+[data-popup='popup'] {
+  transition:
+    opacity var(--motion-duration-fast),
+    translate var(--motion-duration-fast);
+}
+
+[data-popup='popup'] > [data-paint$='-surface-glass'] {
+  transition: opacity var(--motion-duration-fast);
+}
+
+[data-popup='positioner'][data-anchor-hidden] {
+  & > [data-popup='popup'] {
+    translate: var(--overlay-x, 0) var(--overlay-y, 0);
+  }
+
+  & > [data-popup='popup']:not(:has(> [data-paint$='-surface-glass'])),
+  & > [data-popup='popup'] > [data-paint$='-surface-glass'] {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-popup='popup'],
+  [data-popup='popup'] > [data-paint$='-surface-glass'] {
+    transition-duration: 1ms;
+  }
 }
 
 [data-popup='popup'] {
@@ -55,6 +97,41 @@
 
   @media (prefers-reduced-motion: reduce) {
     & {
+      animation-duration: 1ms;
+    }
+  }
+}
+
+/*
+ * A glass panel cannot blur the page while an ancestor's opacity is below 1. So its popup only moves and scales, and
+ * the panel fades itself.
+ */
+[data-popup='popup']:has(> [data-paint$='-surface-glass']) {
+  &[data-open] {
+    animation-name: overlay-slide-in-opaque;
+  }
+
+  &[data-closed] {
+    animation-name: overlay-zoom-out-opaque;
+  }
+
+  & > [data-paint$='-surface-glass'] {
+    animation-duration: var(--motion-duration-fast);
+  }
+
+  &[data-open] > [data-paint$='-surface-glass'] {
+    animation-name: overlay-fade-in;
+    animation-timing-function: var(--ease-enter);
+  }
+
+  &[data-closed] > [data-paint$='-surface-glass'] {
+    animation-name: overlay-fade-out;
+    animation-timing-function: var(--ease-exit);
+    animation-fill-mode: forwards;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    & > [data-paint$='-surface-glass'] {
       animation-duration: 1ms;
     }
   }

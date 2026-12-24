@@ -31,6 +31,17 @@ against the page, card and elevated surfaces in light and dark. The hues are fix
 not `data-appearance-primary`. The palette has five colors and does not repeat; group the rest as "Other" or split the
 chart.
 
+## Glass
+
+`styles/glass.css` declares the tokens of the one glass material, `styles/appearance/glass.css` their
+`data-appearance-glass` steps, and `styles/theme/paint.css` the `surface-glass` paint that reads them.
+
+- `variant="glass"` is the standard look: base tone, edge, and floating shadow. To tint it, pass `tone` with
+  `emphasis="surface-glass"`; `tone` beside `variant` is ignored.
+- Use it on a floating surface, not on a panel at rest, and do not nest one in another.
+- An ancestor with `opacity` below 1 stops the blur, so a popup around a glass panel does not fade (`recipes/popup.css`).
+- Write `-webkit-backdrop-filter` before `backdrop-filter`: the build keeps only the last one when the value is a `var()`.
+
 ## Styling hooks
 
 Component CSS selects a part of a component by a `data-<component>` attribute, never by a class or `data-slot`.

@@ -4,6 +4,8 @@
  * The CSS sets live in styles/variants/.
  */
 
+import type { BoxShadow } from '../types';
+
 /** Omit that keeps each member of a union, so the preset or axes choice survives. */
 type OmitFromUnion<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never
 
@@ -36,7 +38,7 @@ type SwatchTone =
   | 'olive'
   | 'sand'
 type SurfaceTone = 'base' | 'primary' | 'destructive' | 'success' | 'warning' | 'info' | SwatchTone
-type SurfaceEmphasis = 'solid' | 'solid-subtle' | 'ghost' | 'ghost-subtle' | 'surface' | 'surface-elevate' | 'surface-secondary' | 'contrast';
+type SurfaceEmphasis = 'solid' | 'solid-subtle' | 'ghost' | 'ghost-subtle' | 'surface' | 'surface-elevate' | 'surface-secondary' | 'surface-glass' | 'contrast';
 
 type SurfaceVariant =
   | 'primary'
@@ -49,6 +51,7 @@ type SurfaceVariant =
   | 'success'
   | 'warning'
   | 'info'
+  | 'glass'
 
 /** The exposed tone and emphasis pairs: every emphasis takes every tone. */
 type SurfaceAxes = { tone: SurfaceTone, emphasis: SurfaceEmphasis }
@@ -68,6 +71,7 @@ const SURFACE_PRESETS: Record<SurfaceVariant, Preset<SurfaceTone, SurfaceEmphasi
   success: { tone: 'success', emphasis: 'solid-subtle' },
   warning: { tone: 'warning', emphasis: 'solid-subtle' },
   info: { tone: 'info', emphasis: 'solid-subtle' },
+  glass: { tone: 'base', emphasis: 'surface-glass', bordered: true, shadow: 'floating' },
 };
 
 /** Resolve a surface preset or axis pair; `fallback` is the component's default preset. */
@@ -78,14 +82,16 @@ function resolveSurfacePaint(
   return resolvePreset(SURFACE_PRESETS, paint, fallback);
 }
 
-/** A preset: one approved tone and emphasis pair, and whether it draws its border. */
-type Preset<T, E> = { tone: T, emphasis: E, bordered?: true }
+/** A preset: one approved tone and emphasis pair, whether it draws its border, and the shadow it casts. */
+type Preset<T, E> = { tone: T, emphasis: E, bordered?: true, shadow?: BoxShadow }
 
 interface ResolvedPaint<T = SurfaceTone, E = SurfaceEmphasis> {
   tone: T
   emphasis: E
   /** Whether the preset draws its border; the paint always carries the border color. */
   bordered: boolean
+  /** The elevation of the preset, if it casts one; only Box draws it. */
+  shadow?: BoxShadow
 }
 
 /** Resolve a preset name or a tone and emphasis pair; `fallback` is the component's default preset. */

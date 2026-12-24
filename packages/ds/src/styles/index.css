@@ -26,6 +26,7 @@
 @import "./swatches/index.css" layer(theme);
 @import "./state.css" layer(theme);
 @import "./shadow.css" layer(theme);
+@import "./glass.css" layer(theme);
 
 /* Layer */
 @import "./dimension.css" layer(layout);
