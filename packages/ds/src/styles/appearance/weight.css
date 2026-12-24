@@ -1,0 +1,11 @@
+/*
+ * Weight axis: data-appearance-weight rebinds the weight scale declared in typography.css, whatever the font.
+ *   data-appearance-weight = regular | omit (default: 300 · 400)
+ *
+ * regular  400 · 500.
+ */
+
+:root[data-appearance-weight='regular'] {
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+}

@@ -4,7 +4,11 @@ import { addons, types, useGlobals } from 'storybook/manager-api';
 
 import { APPEARANCE_AXES, type AppearanceAxis, INITIAL_APPEARANCE } from './appearance';
 
-const TOOL_ID = 'octo/appearance';
+type MenuProps = {
+  readonly menu: AppearanceAxis['menu'];
+  readonly title: string;
+  readonly icon: React.JSX.Element;
+};
 
 function AppearanceIcon(): React.JSX.Element {
   return (
@@ -15,7 +19,16 @@ function AppearanceIcon(): React.JSX.Element {
   );
 }
 
-function AppearanceMenu(): React.JSX.Element {
+function FontIcon(): React.JSX.Element {
+  return (
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+      <path d="M2 4V2.5h10V4M7 2.5v9M5 11.5h4" stroke="currentColor" strokeWidth="1.2" />
+    </svg>
+  );
+}
+
+function AppearanceMenu({ menu, title, icon }: MenuProps): React.JSX.Element {
+  const axes = APPEARANCE_AXES.filter((axis) => axis.menu === menu);
   const [globals, updateGlobals] = useGlobals();
   const [openAxis, setOpenAxis] = useState<AppearanceAxis | null>(null);
 
@@ -23,7 +36,7 @@ function AppearanceMenu(): React.JSX.Element {
   const currentValue = (axis: AppearanceAxis): string => String(globals[axis.key] ?? INITIAL_APPEARANCE[axis.key]);
 
   const rows = openAxis === null
-    ? APPEARANCE_AXES.map((axis) => ({
+    ? axes.map((axis) => ({
         id: axis.key,
         title: axis.label,
         right: currentValue(axis),
@@ -43,7 +56,7 @@ function AppearanceMenu(): React.JSX.Element {
 
   return (
     <PopoverProvider
-      ariaLabel="Appearance"
+      ariaLabel={title}
       placement="bottom-start"
       padding={4}
       onVisibleChange={(isVisible: boolean) => {
@@ -66,17 +79,26 @@ function AppearanceMenu(): React.JSX.Element {
         </div>
       )}
     >
-      <Button variant="ghost" padding="small" ariaLabel="Appearance">
-        <AppearanceIcon />
+      <Button variant="ghost" padding="small" ariaLabel={title}>
+        {icon}
       </Button>
     </PopoverProvider>
   );
 }
 
-addons.register(TOOL_ID, () => {
-  addons.add(TOOL_ID, {
-    type: types.TOOL,
-    title: 'Appearance',
-    render: () => <AppearanceMenu />,
+const TOOLS: readonly MenuProps[] = [
+  { menu: 'appearance', title: 'Appearance', icon: <AppearanceIcon /> },
+  { menu: 'font', title: 'Font', icon: <FontIcon /> },
+];
+
+for (const tool of TOOLS) {
+  const toolId = `octo/${tool.menu}`;
+
+  addons.register(toolId, () => {
+    addons.add(toolId, {
+      type: types.TOOL,
+      title: tool.title,
+      render: () => <AppearanceMenu {...tool} />,
+    });
   });
-});
+}

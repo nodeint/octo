@@ -4,6 +4,7 @@
  * Light and dark still use the `.dark` class. They live in the appearance layer, above components, so these maps win over every token a lower layer declares.
  */
 @import "./font.css";
+@import "./weight.css";
 @import "./primary.css";
 @import "./base.css";
 @import "./glass.css";
