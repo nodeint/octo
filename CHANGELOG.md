@@ -2,12 +2,16 @@
 
 ## Unreleased
 
-- **Breaking:** replace `data-appearance-layout` with six axes: `data-appearance-space` (`compact`, `airy`),
+- **Breaking:** replace `data-appearance-layout` with separate axes: `data-appearance-space` (`compact`, `airy`),
   `data-appearance-surface-radius`, `data-appearance-action-radius` and `data-appearance-field-radius` (`small`,
-  `large`), `data-appearance-shadow` (`flat`, `soft`) and `data-appearance-ring` (`line`, `halo`). Set all six to get
-  a former layout: `compact` is `compact`, `small` for each radius, `flat`, `line`; `airy` is `airy`, `large` for each
-  radius, `soft`, `halo`. A `large` action radius now matches the field radius instead of making a pill; the action and field radius also
-  take `pill`.
+  `large`), `data-appearance-shadow` (`flat`, `soft`) and the ring axes. To get a former layout, set `compact`,
+  `small` for each radius, `flat` and `data-appearance-ring-halo="none"` for `compact`; set `airy`, `large` for each
+  radius, `soft` and `data-appearance-ring-halo="wide"` for `airy`. A `large` action radius now matches the field
+  radius instead of making a pill; the action and field radius also take `pill`.
+- Add the ring axes for focus and invalid: `data-appearance-ring-outline` (`thick`), `data-appearance-ring-halo`
+  (`none`, `thin`, `wide`), `data-appearance-ring-offset` (`gap`) and `data-appearance-ring-color` (`neutral`).
+- **Breaking:** every control draws its focus ring in one color, primary by default, whatever its tone, and draws the
+  stroke as a CSS `outline` instead of recoloring its border.
 - Add the glass surface: `variant="glass"` on a surface component, or `emphasis="surface-glass"` to choose the tone.
   `Popover.Content` paints it by default.
 - Popups, menus and tooltips fade and slide out while their anchor is scrolled out of view.

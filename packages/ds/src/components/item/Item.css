@@ -32,7 +32,7 @@
     /* A row in a group has no border of its own, so the ring goes around the row, over the group's border. */
     & > [data-item='root']:has([data-item='trigger']:focus-visible) {
       z-index: var(--z-raised);
-      box-shadow: 0 0 0 calc(var(--ring-outline-width) + var(--ring-halo-width)) var(--state-focus-halo);
+      box-shadow: 0 0 0 calc(var(--ring-halo-width) + min(var(--ring-halo-width), var(--ring-outline-width))) var(--state-focus-halo);
       outline-offset: calc(var(--ring-outline-offset) + var(--ring-outline-width));
     }
 

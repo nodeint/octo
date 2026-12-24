@@ -1,8 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { FieldWidth } from '@workspace/ds';
 import { Input } from '@workspace/ds/input';
-import { expect, fn, userEvent } from 'storybook/test';
+import { expect, fn, userEvent, waitFor } from 'storybook/test';
 
+import { browserCdp } from '../support/browser-media';
 import { Captioned } from '../support/matrix';
 
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
@@ -240,5 +241,86 @@ export const ReadOnlyRejectsTyping: Story = {
     await userEvent.type(input, 'abc');
     await expect(input).toHaveValue('Read only');
     await expect(args.onValueChange).not.toHaveBeenCalled();
+  },
+};
+
+/** Runs `check` with the given `data-appearance-ring-*` values on the root, then restores the toolbar's. */
+async function withRingAxes(axes: Readonly<Record<string, string>>, check: () => Promise<void>): Promise<void> {
+  const { dataset } = document.documentElement;
+  const previous = Object.keys(axes).map((name) => [name, dataset[name]] as const);
+  Object.assign(dataset, axes);
+  try {
+    await check();
+  } finally {
+    for (const [name, value] of previous) {
+      if (value === undefined) delete dataset[name];
+      else dataset[name] = value;
+    }
+  }
+}
+
+export const RingHaloCoversInvalid: Story = {
+  tags: ['!autodocs'],
+  parameters: { docs: { description: { story: 'The halo axis sizes the halo of an invalid field as it does a focused one.' } } },
+  args: { 'aria-invalid': true, 'aria-label': 'invalid' },
+  play: async ({ canvas }) => {
+    const input = canvas.getByRole('textbox');
+    for (const [halo, spread] of [['none', '0px'], ['thin', '2px'], ['wide', '5px']] as const) {
+      await withRingAxes({ appearanceRingHalo: halo }, async () => {
+        await waitFor(() => expect(getComputedStyle(input).boxShadow).toMatch(new RegExp(`0px 0px 0px ${spread}$`)));
+      });
+    }
+  },
+};
+
+export const RingAxesShapeFocusOutline: Story = {
+  tags: ['!autodocs'],
+  parameters: { docs: { description: { story: 'The outline, offset and color axes reach a focused field inside a nested `.dark`.' } } },
+  args: { 'aria-label': 'focused' },
+  render: (args) => <div className="dark"><Input {...args} /></div>,
+  play: async ({ canvas }) => {
+    const input = canvas.getByRole('textbox');
+    await userEvent.tab();
+    await expect(input).toHaveFocus();
+    await withRingAxes({ appearanceRingOutline: 'thick', appearanceRingOffset: 'gap', appearanceRingColor: 'neutral' }, async () => {
+      const style = getComputedStyle(input);
+      await expect(style.outlineWidth).toBe('2px');
+      await expect(style.outlineOffset).toBe('2px');
+      const probe = input.parentElement?.appendChild(document.createElement('span'));
+      if (probe === undefined) throw new Error('The field has no parent to resolve --base-fg in.');
+      probe.style.color = 'var(--base-fg)';
+      await waitFor(() => expect(style.outlineColor).toBe(getComputedStyle(probe).color));
+      probe.remove();
+    });
+  },
+};
+
+export const RingShowsInForcedColors: Story = {
+  tags: ['!autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        story: 'With the halo off and forced colors on, a focused field still has an outline. The check runs only under Vitest.',
+      },
+    },
+  },
+  args: { 'aria-label': 'focused' },
+  play: async ({ canvas }) => {
+    const cdp = await browserCdp();
+    if (cdp === undefined) return;
+    const input = canvas.getByRole('textbox');
+    const emulate = (value: 'active' | 'none'): Promise<unknown> => cdp().send('Emulation.setEmulatedMedia', {
+      features: [{ name: 'forced-colors', value }],
+    });
+    try {
+      await emulate('active');
+      await userEvent.tab();
+      await withRingAxes({ appearanceRingHalo: 'none' }, async () => {
+        await expect(getComputedStyle(input).outlineStyle).toBe('solid');
+        await expect(getComputedStyle(input).outlineWidth).toBe('1px');
+      });
+    } finally {
+      await cdp().send('Emulation.setEmulatedMedia', { features: [] });
+    }
   },
 };

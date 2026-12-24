@@ -10,7 +10,7 @@
  *   state-focus-halo, state-invalid-halo         the halo color
  *   state-focus-shadow, state-invalid-shadow     the box-shadow built from these
  * The outline also shows in forced-colors mode, which drops the shadow.
- * An appearance rebinds the ring-* tokens (data-appearance-ring).
+ * An appearance rebinds the ring-* tokens (data-appearance-ring-*, styles/appearance/ring.css).
  * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own colors.
  */
 :root,

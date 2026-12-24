@@ -1,17 +1,40 @@
 /*
- * Ring axis: data-appearance-ring = line|halo | omit (default).
- *   line  no halo: the outline alone marks focus, the border color alone marks invalid
- *   halo  a wide, faint ring
+ * Ring axes: each rebinds one part of the ring (styles/state.css), so the four can be mixed. Omit one for its default.
+ *   data-appearance-ring-outline = thick             a heavier stroke
+ *   data-appearance-ring-halo    = none|thin|wide    the soft layer of focus and invalid; a thinner one is stronger
+ *   data-appearance-ring-offset  = gap               the stroke stands off the control instead of lying on its edge
+ *   data-appearance-ring-color   = neutral           the text color instead of primary; invalid stays destructive
  * Declared on a nested .dark too: state.css redeclares the ring there.
  */
 
-:root[data-appearance-ring='line'],
-:root[data-appearance-ring='line'] .dark {
+:root[data-appearance-ring-outline='thick'],
+:root[data-appearance-ring-outline='thick'] .dark {
+  --ring-outline-width: 2px;
+}
+
+:root[data-appearance-ring-halo='none'],
+:root[data-appearance-ring-halo='none'] .dark {
   --ring-halo-width: 0px;
 }
 
-:root[data-appearance-ring='halo'],
-:root[data-appearance-ring='halo'] .dark {
+:root[data-appearance-ring-halo='thin'],
+:root[data-appearance-ring-halo='thin'] .dark {
+  --ring-halo-width: 0.125rem;
+  --ring-halo-strength: 50%;
+}
+
+:root[data-appearance-ring-halo='wide'],
+:root[data-appearance-ring-halo='wide'] .dark {
   --ring-halo-width: 0.3125rem;
   --ring-halo-strength: 28%;
+}
+
+:root[data-appearance-ring-offset='gap'],
+:root[data-appearance-ring-offset='gap'] .dark {
+  --ring-outline-offset: 2px;
+}
+
+:root[data-appearance-ring-color='neutral'],
+:root[data-appearance-ring-color='neutral'] .dark {
+  --ring-color: var(--base-fg);
 }

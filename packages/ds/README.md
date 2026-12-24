@@ -42,6 +42,25 @@ chart.
 - An ancestor with `opacity` below 1 stops the blur, so a popup around a glass panel does not fade (`recipes/popup.css`).
 - Write `-webkit-backdrop-filter` before `backdrop-filter`: the build keeps only the last one when the value is a `var()`.
 
+## Ring
+
+The focus and invalid ring has two layers: an `outline` stroke and a `box-shadow` halo. `styles/state.css` declares its
+tokens, `styles/appearance/ring.css` the four axes that rebind them.
+
+| Attribute | Omitted | Values |
+| :--- | :--- | :--- |
+| `data-appearance-ring-outline` | 1px | `thick` |
+| `data-appearance-ring-halo` | 3px | `none`, `thin`, `wide` |
+| `data-appearance-ring-offset` | on the edge | `gap` |
+| `data-appearance-ring-color` | primary | `neutral` |
+
+- A component draws `--state-focus-outline`, `--ring-outline-offset` and `--state-focus-shadow`; a container that clips
+  leaves `--ring-extent` of room.
+- Override a `--ring-*` token on `:root` outside any `@layer` for a value the axes do not offer.
+- With `ring-halo="none"` and no `gap`:
+  - Focus on a solid primary control or a checked box is barely visible.
+  - A focused invalid field looks the same as an unfocused one.
+
 ## Styling hooks
 
 Component CSS selects a part of a component by a `data-<component>` attribute, never by a class or `data-slot`.
