@@ -18,6 +18,7 @@ import {
   ListIcon,
   LogInIcon,
   LogOutIcon,
+  PaletteIcon,
   PencilIcon,
   PlayIcon,
   PlusIcon,
@@ -58,6 +59,7 @@ declare module '@workspace/ds/icon/names' {
     'list-filter': true;
     'log-in': true;
     'log-out': true;
+    palette: true;
     pencil: true;
     play: true;
     plus: true;
@@ -99,6 +101,7 @@ export const extraIcons = {
   'list-filter': ListFilterIcon,
   'log-in': LogInIcon,
   'log-out': LogOutIcon,
+  palette: PaletteIcon,
   pencil: PencilIcon,
   play: PlayIcon,
   plus: PlusIcon,

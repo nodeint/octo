@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Add appearance settings to the admin template: a right sidebar that changes the mode, primary and base color,
+  radius, density, font and text size, and keeps the choice in the browser.
+- `ThemeProvider` now also stores and applies the appearance (`appearance`, `setAppearance` and `resetAppearance` on
+  `useTheme`), `ThemeScript` applies it before the first paint, and `@workspace/ds/appearance` lists the axes.
 - Lighten the subtle and muted text of the colored swatches, so subtle text differs from the main text.
 - Add `ColorSwatchPicker` to pick one color from a set of swatches.
 - **Breaking:** replace `data-appearance-layout` with separate axes: `data-appearance-space` (`compact`, `airy`),

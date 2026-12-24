@@ -25,12 +25,12 @@ const withAppearance: Decorator = (Story, context) => {
   const root = document.documentElement;
   for (const axis of APPEARANCE_AXES) {
     const value: unknown = context.globals[axis.key];
-    if (axis.dataset === null) {
+    if (axis.attribute === null) {
       root.classList.toggle('dark', value === 'dark');
     } else if (typeof value === 'string' && value !== DEFAULT_OPTION) {
-      root.dataset[axis.dataset] = value;
+      root.setAttribute(axis.attribute, value);
     } else {
-      delete root.dataset[axis.dataset];
+      root.removeAttribute(axis.attribute);
     }
   }
   return <Story />;

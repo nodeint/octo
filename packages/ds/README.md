@@ -7,6 +7,13 @@ Entry: `@workspace/ds/styles.css`. It declares the cascade layers; the consumer 
 Folders: `theme/`, `layout/`, `variants/`, `recipes/`, `appearance/`, plus `reset.css`, `base.css`, `typography.css`,
 `components.css`, `utilities.css`.
 
+## Appearance
+
+`data-appearance-*` attributes on the root element change the look; `styles/appearance/` declares them.
+`@workspace/ds/appearance` lists every axis and value for code: keep it in step with those stylesheets.
+`ThemeProvider` owns the attributes in an app, stores the choice and applies it with `ThemeScript` before the first
+paint.
+
 ## Color
 
 Colors are [Radix Colors](https://www.radix-ui.com/colors): `theme/radix.css` imports each hue's 12-step light and

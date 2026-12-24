@@ -1,14 +1,15 @@
 # ThemeProvider
 
-`ThemeProvider` stores the light mode, applies it to the page, and shares it through `useTheme`.
-`ThemeScript` in the document head avoids a flash of the wrong theme.
+`ThemeProvider` owns the theme of the page: it stores the light mode and the appearance, applies both to the root
+element, and shares them through `useTheme`. `ThemeScript` in the document head avoids a flash of the wrong theme.
 
 Source: `packages/ds/src/components/theme-provider/ThemeProvider.tsx` and `ThemeScript.tsx`.
 
 ## Role
 
 - Use `ThemeProvider` once, near the root of the app, so that light, dark, and system modes work.
-- Use `useTheme` to read the mode or to change it.
+- Use `useTheme` to read or change the mode and the appearance.
+- Do not set `data-appearance-*` on the root element beside the provider: it overwrites them.
 - [`LightModeMenu`](light-mode-menu.md) and [`LightModeToggle`](light-mode-toggle.md) are the UI for picking a mode.
   They store nothing, so wire them to `useTheme`.
 
@@ -25,8 +26,12 @@ Source: `packages/ds/src/components/theme-provider/ThemeProvider.tsx` and `Theme
   reduced, and the look changes. The circle starts at `origin`, else at the last pointer press, else at the page center.
   Otherwise the change is instant.
 - If storage is blocked, the change still applies to the page.
-- `ThemeScript` renders an inline `<script>` that applies the stored mode before React runs. Put it in the document
-  head, and put `suppressHydrationWarning` on the `<html>` element, because the script changes its class and style.
+- The appearance is one JSON object in `localStorage` under `appearance`, keyed by the axes of
+  `@workspace/ds/appearance`. An unknown axis or value is dropped. An axis left out sets no attribute.
+- Applying an appearance sets or removes the `data-appearance-*` attributes, without the reveal.
+- While hydrating `appearance` is empty, and the attributes that `ThemeScript` set stay.
+- `ThemeScript` renders an inline `<script>` that applies the stored mode and appearance before React runs. Put it in the document
+  head, and put `suppressHydrationWarning` on the `<html>` element, because the script changes its attributes.
 - `useTheme` throws outside a `ThemeProvider`.
 
 ## Examples
@@ -56,6 +61,14 @@ function ThemeFlip(): React.JSX.Element {
 }
 ```
 
+A control that picks the primary hue:
+
+```tsx
+const { appearance, setAppearance } = useTheme();
+
+<Button onClick={() => setAppearance({ primary: 'blue' })}>{appearance.primary ?? 'teal'}</Button>
+```
+
 ## API reference
 
 ### ThemeProvider
@@ -68,7 +81,7 @@ function ThemeFlip(): React.JSX.Element {
 | `storageKey` | `string` | `theme` | The `localStorage` key that holds the mode; pass the same value to `ThemeScript` |
 | `children` | `React.ReactNode` | unset | |
 
-The value types are exported as `ThemeProvider.Mode` and `ThemeProvider.Resolved`.
+The value types are exported as `ThemeProvider.Mode`, `ThemeProvider.Resolved` and `ThemeProvider.Change`.
 
 ### ThemeScript
 
@@ -88,3 +101,6 @@ The value types are exported as `ThemeProvider.Mode` and `ThemeProvider.Resolved
 | `mode` | `light`, `dark`, `system` | The mode the user picked |
 | `resolved` | `light`, `dark` | The theme in effect |
 | `setMode` | `(mode, options?) => void` | Applies and stores a mode; `options.origin` is the circle's center in viewport pixels, as `{ x, y }` |
+| `appearance` | `Appearance` | The picked value of each axis; an axis left out keeps the default look |
+| `setAppearance` | `(change: ThemeProvider.Change) => void` | Applies and stores the given axes; `undefined` returns one to the default |
+| `resetAppearance` | `() => void` | Returns every axis to the default; the mode stays |

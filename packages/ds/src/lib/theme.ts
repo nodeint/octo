@@ -2,6 +2,16 @@ type ThemeMode = 'light' | 'dark' | 'system'
 type ResolvedTheme = 'light' | 'dark'
 
 const THEME_STORAGE_KEY = 'theme';
+const APPEARANCE_STORAGE_KEY = 'appearance';
+
+/** What applying and validating needs of an appearance axis. */
+type AppearanceRule = Readonly<{ key: string, attribute: string, values: readonly string[] }>
+
+type AppearanceRoot = {
+  getAttribute: (name: string) => string | null
+  setAttribute: (name: string, value: string) => unknown
+  removeAttribute: (name: string) => unknown
+}
 
 function isThemeMode(value: unknown): value is ThemeMode {
   return value === 'light' || value === 'dark' || value === 'system';
@@ -50,5 +60,93 @@ function themeInitScript(storageKey: string, defaultMode: ThemeMode): string {
   return `try{(${applyStoredTheme.toString()})(${args})}catch(e){}`;
 }
 
-export { applyStoredTheme, parseThemeMode, resolveTheme, THEME_STORAGE_KEY, themeInitScript };
+/** Reads a stored appearance. Text that is not a JSON object, an unknown axis and an unknown value are dropped. */
+function parseAppearance(stored: string | null, rules: readonly AppearanceRule[]): Record<string, string> {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(stored ?? '{}');
+  } catch {
+    return {};
+  }
+  if (typeof parsed !== 'object' || parsed === null) {
+    return {};
+  }
+  const appearance: Record<string, string> = {};
+  for (const { key, values } of rules) {
+    const value: unknown = Reflect.get(parsed, key);
+    if (typeof value === 'string' && values.includes(value)) {
+      appearance[key] = value;
+    }
+  }
+  return appearance;
+}
+
+/** Whether the root element carries exactly the attributes of `appearance`. */
+function isAppearanceApplied(
+  root: AppearanceRoot,
+  appearance: Readonly<Partial<Record<string, string>>>,
+  rules: readonly AppearanceRule[],
+): boolean {
+  return rules.every(({ key, attribute }) => root.getAttribute(attribute) === (appearance[key] ?? null));
+}
+
+/** Sets the attribute of every picked axis on the root element and removes the others. */
+function applyAppearance(
+  root: AppearanceRoot,
+  appearance: Readonly<Partial<Record<string, string>>>,
+  rules: readonly AppearanceRule[],
+): void {
+  for (const { key, attribute } of rules) {
+    const value = appearance[key];
+    if (value === undefined) {
+      root.removeAttribute(attribute);
+    } else {
+      root.setAttribute(attribute, value);
+    }
+  }
+}
+
+type AppearanceEnv = {
+  storage: { getItem: (key: string) => string | null }
+  root: { setAttribute: (name: string, value: string) => unknown }
+}
+
+/**
+ * Sets the stored appearance on the root element. Like `applyStoredTheme` it is serialized with `toString()`, so it
+ * repeats the validation of `parseAppearance` and reads only its parameters.
+ */
+function applyStoredAppearance(storageKey: string, rules: readonly AppearanceRule[], env: AppearanceEnv): void {
+  const parsed: unknown = JSON.parse(env.storage.getItem(storageKey) ?? '{}');
+  if (typeof parsed !== 'object' || parsed === null) {
+    return;
+  }
+  for (const rule of rules) {
+    const value: unknown = Reflect.get(parsed, rule.key);
+    if (typeof value === 'string' && rule.values.includes(value)) {
+      env.root.setAttribute(rule.attribute, value);
+    }
+  }
+}
+
+/** The source of an inline script that applies the stored appearance before the first paint. */
+function appearanceInitScript(storageKey: string, rules: readonly AppearanceRule[]): string {
+  const plain = rules.map(({ key, attribute, values }) => ({ key, attribute, values }));
+  const args = `${JSON.stringify(storageKey)},${JSON.stringify(plain)},`
+    + '{storage:localStorage,root:document.documentElement}';
+  return `try{(${applyStoredAppearance.toString()})(${args})}catch(e){}`;
+}
+
+export {
+  APPEARANCE_STORAGE_KEY,
+  appearanceInitScript,
+  applyAppearance,
+  applyStoredAppearance,
+  applyStoredTheme,
+  isAppearanceApplied,
+  parseAppearance,
+  parseThemeMode,
+  resolveTheme,
+  THEME_STORAGE_KEY,
+  themeInitScript,
+};
 export type { ResolvedTheme, ThemeMode };

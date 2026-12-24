@@ -2,13 +2,17 @@
 
 import * as React from 'react';
 
+import { type Appearance, APPEARANCE_AXES, type AppearanceKey } from '../../lib/appearance';
 import {
+  APPEARANCE_STORAGE_KEY,
+  parseAppearance,
   parseThemeMode,
   type ResolvedTheme,
   resolveTheme,
   THEME_STORAGE_KEY,
   type ThemeMode,
 } from '../../lib/theme';
+import { applyAppearanceToPage, applyThemeToPage, commitWithReveal } from './applyToPage';
 
 const CHANGE_EVENT = 'octo-theme-change';
 const DARK_QUERY = '(prefers-color-scheme: dark)';
@@ -23,7 +27,15 @@ type ThemeContextValue = {
    * theme spreads as a circle from `origin` (default: where the pointer last went down, else the page center).
    */
   setMode: (mode: ThemeMode, options?: SetModeOptions) => void
+  /** The picked appearance values. It is empty on the server and while hydrating. */
+  appearance: Appearance
+  /** Applies and stores the given axes and keeps the others. An `undefined` value returns its axis to the default. */
+  setAppearance: (change: AppearanceChange) => void
+  /** Returns every axis to the default. The mode stays. */
+  resetAppearance: () => void
 }
+
+type AppearanceChange = Partial<Record<AppearanceKey, string | undefined>>
 
 type SetModeOptions = {
   /** The circle's center in viewport pixels. */
@@ -38,7 +50,6 @@ type ThemeProviderProps = {
   children?: React.ReactNode
 }
 
-const REVEAL_DURATION = 300;
 const CENTER = 0.5;
 
 const ThemeContext = React.createContext<ThemeContextValue | null>(null);
@@ -58,7 +69,7 @@ function subscribeToSystem(callback: () => void): () => void {
   return () => query.removeEventListener('change', callback);
 }
 
-function readStoredMode(storageKey: string): string | null {
+function readStored(storageKey: string): string | null {
   try {
     return window.localStorage.getItem(storageKey);
   } catch {
@@ -66,54 +77,61 @@ function readStoredMode(storageKey: string): string | null {
   }
 }
 
-/**
- * Sets the `dark` class and `color-scheme` on the root element. Component transitions on color are switched
- * off for the change: they would fade each element on its own timing, which reads as flicker.
- */
-function applyTheme(resolved: ResolvedTheme): void {
-  const root = document.documentElement;
-  if (root.classList.contains('dark') === (resolved === 'dark') && root.style.colorScheme === resolved) {
-    return;
-  }
-  const style = document.createElement('style');
-  style.textContent = '*,*::before,*::after{transition:none!important}';
-  document.head.append(style);
-  root.classList.toggle('dark', resolved === 'dark');
-  root.style.colorScheme = resolved;
-  // Reading a style flushes the change while transitions are off; the next frame turns them back on.
-  void getComputedStyle(root).color;
-  requestAnimationFrame(() => {
-    style.remove();
-  });
-}
-
-/** Runs `commit` inside a view transition and grows the new theme as a circle from `origin`. */
-async function commitWithReveal(commit: () => void, origin: { x: number, y: number }): Promise<void> {
-  const root = document.documentElement;
-  const radius = Math.hypot(
-    Math.max(origin.x, window.innerWidth - origin.x),
-    Math.max(origin.y, window.innerHeight - origin.y),
-  );
-  root.dataset.themeReveal = '';
-  const transition = document.startViewTransition(commit);
+/** Stores the appearance, or removes the entry when nothing is picked. Returns whether storage took it. */
+function writeAppearance(appearance: Appearance): boolean {
   try {
-    await transition.ready;
-    root.animate(
-      { clipPath: [`circle(0px at ${origin.x}px ${origin.y}px)`, `circle(${radius}px at ${origin.x}px ${origin.y}px)`] },
-      { duration: REVEAL_DURATION, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)' },
-    );
-    await transition.finished;
+    if (Object.keys(appearance).length === 0) {
+      window.localStorage.removeItem(APPEARANCE_STORAGE_KEY);
+    } else {
+      window.localStorage.setItem(APPEARANCE_STORAGE_KEY, JSON.stringify(appearance));
+    }
+    return true;
   } catch {
-    // The transition was skipped (for example the tab is hidden): the theme is already applied by `commit`.
-  } finally {
-    delete root.dataset.themeReveal;
+    return false;
   }
 }
 
+/** The appearance half of the provider: the stored values, applied to the page. */
+function useAppearance(): Pick<ThemeContextValue, 'appearance' | 'setAppearance' | 'resetAppearance'> {
+  // `undefined` while hydrating: storage is not read yet, so the attributes of `ThemeScript` must stay.
+  const stored = React.useSyncExternalStore<string | null | undefined>(
+    subscribeToStorage,
+    () => readStored(APPEARANCE_STORAGE_KEY),
+    () => undefined,
+  );
+  // Holds a choice that storage did not take, so it still applies to this page.
+  const [unsaved, setUnsaved] = React.useState<Appearance | null>(null);
+  const saved = React.useMemo<Appearance>(() => parseAppearance(stored ?? null, APPEARANCE_AXES), [stored]);
+  const appearance = unsaved ?? saved;
+  const isKnown = unsaved !== null || stored !== undefined;
+
+  React.useLayoutEffect(() => {
+    if (isKnown) {
+      applyAppearanceToPage(appearance);
+    }
+  }, [appearance, isKnown]);
+
+  const commit = React.useCallback((next: Appearance) => {
+    applyAppearanceToPage(next);
+    setUnsaved(writeAppearance(next) ? null : next);
+    window.dispatchEvent(new Event(CHANGE_EVENT));
+  }, []);
+
+  const setAppearance = React.useCallback((change: AppearanceChange) => {
+    const current = unsaved ?? parseAppearance(readStored(APPEARANCE_STORAGE_KEY), APPEARANCE_AXES);
+    // Parsing again drops the `undefined` entries.
+    commit(parseAppearance(JSON.stringify({ ...current, ...change }), APPEARANCE_AXES));
+  }, [commit, unsaved]);
+
+  const resetAppearance = React.useCallback(() => commit({}), [commit]);
+
+  return { appearance, setAppearance, resetAppearance };
+}
+
 /**
- * Holds the light mode, stores it in `localStorage` and applies it to the page: the `dark` class and
- * `color-scheme` on the root element. Pair it with `ThemeScript` in the document head to avoid a flash of the
- * wrong theme before React runs.
+ * Owns the theme of the page: the light mode (the `dark` class and `color-scheme`) and the appearance (the
+ * `data-appearance-*` attributes), all on the root element and stored in `localStorage`. Pair it with `ThemeScript`
+ * in the document head to avoid a flash of the wrong theme before React runs.
  */
 function ThemeProvider({
   defaultMode = 'system',
@@ -122,7 +140,7 @@ function ThemeProvider({
 }: ThemeProvider.Props): React.JSX.Element {
   const stored = React.useSyncExternalStore(
     subscribeToStorage,
-    () => readStoredMode(storageKey),
+    () => readStored(storageKey),
     () => null,
   );
   const isSystemDark = React.useSyncExternalStore(
@@ -136,7 +154,7 @@ function ThemeProvider({
 
   // A layout effect applies a change from the system or another tab before the browser paints.
   React.useLayoutEffect(() => {
-    applyTheme(resolved);
+    applyThemeToPage(resolved);
   }, [resolved]);
 
   const lastPointer = React.useRef<{ x: number, y: number } | null>(null);
@@ -152,7 +170,7 @@ function ThemeProvider({
     const nextResolved = resolveTheme(next, window.matchMedia(DARK_QUERY).matches);
     const commit = (): void => {
       // Apply before the store notifies, so the page and the control that asked for the change update together.
-      applyTheme(nextResolved);
+      applyThemeToPage(nextResolved);
       try {
         window.localStorage.setItem(storageKey, next);
       } catch {
@@ -176,7 +194,12 @@ function ThemeProvider({
     void commitWithReveal(commit, origin);
   }, [storageKey]);
 
-  const value = React.useMemo(() => ({ mode, resolved, setMode }), [mode, resolved, setMode]);
+  const { appearance, setAppearance, resetAppearance } = useAppearance();
+
+  const value = React.useMemo(
+    () => ({ mode, resolved, setMode, appearance, setAppearance, resetAppearance }),
+    [mode, resolved, setMode, appearance, setAppearance, resetAppearance],
+  );
 
   return <ThemeContext value={value}>{children}</ThemeContext>;
 }
@@ -186,6 +209,7 @@ namespace ThemeProvider {
   export type Props = ThemeProviderProps;
   export type Mode = ThemeMode;
   export type Resolved = ResolvedTheme;
+  export type Change = AppearanceChange;
 }
 
 function useTheme(): ThemeContextValue {

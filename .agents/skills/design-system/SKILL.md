@@ -54,7 +54,7 @@ In the **Shape** column, `Single` is one component and `Compound` is a namespace
 | [Separator](references/separator.md) | `separator` | Single | A divider line between groups |
 | [Sidebar](references/sidebar.md) | `sidebar` | Compound | A navigation or tools column beside the main area |
 | [Stack](references/stack.md) | `stack` | Single | A row or column of children with one gap |
-| [ThemeProvider](references/theme-provider.md) | `theme-provider` | Compound | Stores and applies the light mode (`useTheme`); `ThemeScript` in the head avoids a flash |
+| [ThemeProvider](references/theme-provider.md) | `theme-provider` | Compound | Stores and applies the light mode and the appearance (`useTheme`); `ThemeScript` in the head avoids a flash |
 
 ### Typography and media
 
