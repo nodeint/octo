@@ -31,8 +31,8 @@
   --sky-subtle-bg-disabled: var(--sky-a2);
 
   --sky-fg: var(--sky-a11);
-  --sky-fg-subtle: var(--sky-a11);
-  --sky-fg-muted: var(--sky-a10);
+  --sky-fg-subtle: var(--sky-a10);
+  --sky-fg-muted: var(--sky-a9);
   
   --sky-bg: #fff;
   --sky-bg-page: var(--sky-2);

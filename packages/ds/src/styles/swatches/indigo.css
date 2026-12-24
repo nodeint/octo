@@ -31,8 +31,8 @@
   --indigo-subtle-bg-disabled: var(--indigo-a2);
 
   --indigo-fg: var(--indigo-a11);
-  --indigo-fg-subtle: var(--indigo-a11);
-  --indigo-fg-muted: var(--indigo-a10);
+  --indigo-fg-subtle: var(--indigo-a10);
+  --indigo-fg-muted: var(--indigo-a9);
   
   --indigo-bg: #fff;
   --indigo-bg-page: var(--indigo-2);

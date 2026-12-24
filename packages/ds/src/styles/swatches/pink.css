@@ -31,8 +31,8 @@
   --pink-subtle-bg-disabled: var(--pink-a2);
 
   --pink-fg: var(--pink-a11);
-  --pink-fg-subtle: var(--pink-a11);
-  --pink-fg-muted: var(--pink-a10);
+  --pink-fg-subtle: var(--pink-a10);
+  --pink-fg-muted: var(--pink-a9);
   
   --pink-bg: #fff;
   --pink-bg-page: var(--pink-2);

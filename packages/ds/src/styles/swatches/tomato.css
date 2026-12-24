@@ -31,8 +31,8 @@
   --tomato-subtle-bg-disabled: var(--tomato-a2);
 
   --tomato-fg: var(--tomato-a11);
-  --tomato-fg-subtle: var(--tomato-a11);
-  --tomato-fg-muted: var(--tomato-a10);
+  --tomato-fg-subtle: var(--tomato-a10);
+  --tomato-fg-muted: var(--tomato-a9);
   
   --tomato-bg: #fff;
   --tomato-bg-page: var(--tomato-2);

@@ -31,8 +31,8 @@
   --amber-subtle-bg-disabled: var(--amber-a2);
 
   --amber-fg: var(--amber-a11);
-  --amber-fg-subtle: var(--amber-a11);
-  --amber-fg-muted: var(--amber-a10);
+  --amber-fg-subtle: var(--amber-a10);
+  --amber-fg-muted: var(--amber-a9);
   
   --amber-bg: #fff;
   --amber-bg-page: var(--amber-2);

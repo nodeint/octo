@@ -31,8 +31,8 @@
   --crimson-subtle-bg-disabled: var(--crimson-a2);
 
   --crimson-fg: var(--crimson-a11);
-  --crimson-fg-subtle: var(--crimson-a11);
-  --crimson-fg-muted: var(--crimson-a10);
+  --crimson-fg-subtle: var(--crimson-a10);
+  --crimson-fg-muted: var(--crimson-a9);
   
   --crimson-bg: #fff;
   --crimson-bg-page: var(--crimson-2);

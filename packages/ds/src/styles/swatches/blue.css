@@ -31,8 +31,8 @@
   --blue-subtle-bg-disabled: var(--blue-a2);
 
   --blue-fg: var(--blue-a11);
-  --blue-fg-subtle: var(--blue-a11);
-  --blue-fg-muted: var(--blue-a10);
+  --blue-fg-subtle: var(--blue-a10);
+  --blue-fg-muted: var(--blue-a9);
   
   --blue-bg: #fff;
   --blue-bg-page: var(--blue-2);

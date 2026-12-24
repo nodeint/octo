@@ -31,8 +31,8 @@
   --bronze-subtle-bg-disabled: var(--bronze-a2);
 
   --bronze-fg: var(--bronze-a11);
-  --bronze-fg-subtle: var(--bronze-a11);
-  --bronze-fg-muted: var(--bronze-a10);
+  --bronze-fg-subtle: var(--bronze-a10);
+  --bronze-fg-muted: var(--bronze-a9);
   
   --bronze-bg: #fff;
   --bronze-bg-page: var(--bronze-2);

@@ -31,8 +31,8 @@
   --plum-subtle-bg-disabled: var(--plum-a2);
 
   --plum-fg: var(--plum-a11);
-  --plum-fg-subtle: var(--plum-a11);
-  --plum-fg-muted: var(--plum-a10);
+  --plum-fg-subtle: var(--plum-a10);
+  --plum-fg-muted: var(--plum-a9);
   
   --plum-bg: #fff;
   --plum-bg-page: var(--plum-2);

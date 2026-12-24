@@ -31,8 +31,8 @@
   --cyan-subtle-bg-disabled: var(--cyan-a2);
 
   --cyan-fg: var(--cyan-a11);
-  --cyan-fg-subtle: var(--cyan-a11);
-  --cyan-fg-muted: var(--cyan-a10);
+  --cyan-fg-subtle: var(--cyan-a10);
+  --cyan-fg-muted: var(--cyan-a9);
   
   --cyan-bg: #fff;
   --cyan-bg-page: var(--cyan-2);

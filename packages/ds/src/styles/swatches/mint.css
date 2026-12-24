@@ -31,8 +31,8 @@
   --mint-subtle-bg-disabled: var(--mint-a2);
 
   --mint-fg: var(--mint-a11);
-  --mint-fg-subtle: var(--mint-a11);
-  --mint-fg-muted: var(--mint-a10);
+  --mint-fg-subtle: var(--mint-a10);
+  --mint-fg-muted: var(--mint-a9);
   
   --mint-bg: #fff;
   --mint-bg-page: var(--mint-2);

@@ -31,8 +31,8 @@
   --jade-subtle-bg-disabled: var(--jade-a2);
 
   --jade-fg: var(--jade-a11);
-  --jade-fg-subtle: var(--jade-a11);
-  --jade-fg-muted: var(--jade-a10);
+  --jade-fg-subtle: var(--jade-a10);
+  --jade-fg-muted: var(--jade-a9);
   
   --jade-bg: #fff;
   --jade-bg-page: var(--jade-2);

@@ -31,8 +31,8 @@
   --gold-subtle-bg-disabled: var(--gold-a2);
 
   --gold-fg: var(--gold-a11);
-  --gold-fg-subtle: var(--gold-a11);
-  --gold-fg-muted: var(--gold-a10);
+  --gold-fg-subtle: var(--gold-a10);
+  --gold-fg-muted: var(--gold-a9);
   
   --gold-bg: #fff;
   --gold-bg-page: var(--gold-2);

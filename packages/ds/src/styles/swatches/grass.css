@@ -31,8 +31,8 @@
   --grass-subtle-bg-disabled: var(--grass-a2);
 
   --grass-fg: var(--grass-a11);
-  --grass-fg-subtle: var(--grass-a11);
-  --grass-fg-muted: var(--grass-a10);
+  --grass-fg-subtle: var(--grass-a10);
+  --grass-fg-muted: var(--grass-a9);
   
   --grass-bg: #fff;
   --grass-bg-page: var(--grass-2);

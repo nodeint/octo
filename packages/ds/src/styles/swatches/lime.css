@@ -31,8 +31,8 @@
   --lime-subtle-bg-disabled: var(--lime-a2);
 
   --lime-fg: var(--lime-a11);
-  --lime-fg-subtle: var(--lime-a11);
-  --lime-fg-muted: var(--lime-a10);
+  --lime-fg-subtle: var(--lime-a10);
+  --lime-fg-muted: var(--lime-a9);
   
   --lime-bg: #fff;
   --lime-bg-page: var(--lime-2);

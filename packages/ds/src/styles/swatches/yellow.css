@@ -31,8 +31,8 @@
   --yellow-subtle-bg-disabled: var(--yellow-a2);
 
   --yellow-fg: var(--yellow-a11);
-  --yellow-fg-subtle: var(--yellow-a11);
-  --yellow-fg-muted: var(--yellow-a10);
+  --yellow-fg-subtle: var(--yellow-a10);
+  --yellow-fg-muted: var(--yellow-a9);
   
   --yellow-bg: #fff;
   --yellow-bg-page: var(--yellow-2);

@@ -31,8 +31,8 @@
   --iris-subtle-bg-disabled: var(--iris-a2);
 
   --iris-fg: var(--iris-a11);
-  --iris-fg-subtle: var(--iris-a11);
-  --iris-fg-muted: var(--iris-a10);
+  --iris-fg-subtle: var(--iris-a10);
+  --iris-fg-muted: var(--iris-a9);
   
   --iris-bg: #fff;
   --iris-bg-page: var(--iris-2);

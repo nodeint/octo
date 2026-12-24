@@ -31,8 +31,8 @@
   --purple-subtle-bg-disabled: var(--purple-a2);
 
   --purple-fg: var(--purple-a11);
-  --purple-fg-subtle: var(--purple-a11);
-  --purple-fg-muted: var(--purple-a10);
+  --purple-fg-subtle: var(--purple-a10);
+  --purple-fg-muted: var(--purple-a9);
   
   --purple-bg: #fff;
   --purple-bg-page: var(--purple-2);

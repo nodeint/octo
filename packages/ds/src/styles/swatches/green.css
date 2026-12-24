@@ -31,8 +31,8 @@
   --green-subtle-bg-disabled: var(--green-a2);
 
   --green-fg: var(--green-a11);
-  --green-fg-subtle: var(--green-a11);
-  --green-fg-muted: var(--green-a10);
+  --green-fg-subtle: var(--green-a10);
+  --green-fg-muted: var(--green-a9);
   
   --green-bg: #fff;
   --green-bg-page: var(--green-2);

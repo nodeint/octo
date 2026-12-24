@@ -31,8 +31,8 @@
   --teal-subtle-bg-disabled: var(--teal-a2);
 
   --teal-fg: var(--teal-a11);
-  --teal-fg-subtle: var(--teal-a11);
-  --teal-fg-muted: var(--teal-a10);
+  --teal-fg-subtle: var(--teal-a10);
+  --teal-fg-muted: var(--teal-a9);
   
   --teal-bg: #fff;
   --teal-bg-page: var(--teal-2);

@@ -31,8 +31,8 @@
   --brown-subtle-bg-disabled: var(--brown-a2);
 
   --brown-fg: var(--brown-a11);
-  --brown-fg-subtle: var(--brown-a11);
-  --brown-fg-muted: var(--brown-a10);
+  --brown-fg-subtle: var(--brown-a10);
+  --brown-fg-muted: var(--brown-a9);
   
   --brown-bg: #fff;
   --brown-bg-page: var(--brown-2);

@@ -31,8 +31,8 @@
   --ruby-subtle-bg-disabled: var(--ruby-a2);
 
   --ruby-fg: var(--ruby-a11);
-  --ruby-fg-subtle: var(--ruby-a11);
-  --ruby-fg-muted: var(--ruby-a10);
+  --ruby-fg-subtle: var(--ruby-a10);
+  --ruby-fg-muted: var(--ruby-a9);
   
   --ruby-bg: #fff;
   --ruby-bg-page: var(--ruby-2);

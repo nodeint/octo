@@ -31,8 +31,8 @@
   --orange-subtle-bg-disabled: var(--orange-a2);
 
   --orange-fg: var(--orange-a11);
-  --orange-fg-subtle: var(--orange-a11);
-  --orange-fg-muted: var(--orange-a10);
+  --orange-fg-subtle: var(--orange-a10);
+  --orange-fg-muted: var(--orange-a9);
   
   --orange-bg: #fff;
   --orange-bg-page: var(--orange-2);

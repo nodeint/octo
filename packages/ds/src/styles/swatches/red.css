@@ -31,8 +31,8 @@
   --red-subtle-bg-disabled: var(--red-a2);
 
   --red-fg: var(--red-a11);
-  --red-fg-subtle: var(--red-a11);
-  --red-fg-muted: var(--red-a10);
+  --red-fg-subtle: var(--red-a10);
+  --red-fg-muted: var(--red-a9);
   
   --red-bg: #fff;
   --red-bg-page: var(--red-2);

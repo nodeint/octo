@@ -31,8 +31,8 @@
   --violet-subtle-bg-disabled: var(--violet-a2);
 
   --violet-fg: var(--violet-a11);
-  --violet-fg-subtle: var(--violet-a11);
-  --violet-fg-muted: var(--violet-a10);
+  --violet-fg-subtle: var(--violet-a10);
+  --violet-fg-muted: var(--violet-a9);
   
   --violet-bg: #fff;
   --violet-bg-page: var(--violet-2);
