@@ -35,14 +35,18 @@
   }
 
   &:focus-visible {
-    border-color: var(--state-focus-border);
     box-shadow: var(--state-focus-shadow);
-    outline: var(--focus-width) solid transparent;
+    outline: var(--state-focus-outline);
+    outline-offset: var(--ring-outline-offset);
   }
 
   &[aria-invalid='true'] {
     border-color: var(--state-invalid-border);
     box-shadow: var(--state-invalid-shadow);
+
+    &:focus-visible {
+      outline-color: var(--state-invalid-border);
+    }
 
     /* A filled control turns destructive as a whole, so the error is read from the box and not only its rim. */
     &:is([data-checked], [data-indeterminate]) {

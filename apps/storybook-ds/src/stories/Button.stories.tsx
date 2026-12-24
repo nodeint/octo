@@ -297,6 +297,8 @@ export const FocusVisible: Story = {
     if (!pointer) return;
     // box-shadow transitions in, so wait for the halo to appear.
     await waitFor(() => expect(getComputedStyle(button).boxShadow).not.toBe('none'));
+    await expect(getComputedStyle(button).outlineStyle).toBe('solid');
+    await expect(getComputedStyle(button).outlineWidth).toBe('1px');
   },
 };
 

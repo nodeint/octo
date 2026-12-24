@@ -38,7 +38,8 @@
 
   /* The keyboard layer of Recharts focuses the chart's svg. */
   [data-chart='root'] svg:focus-visible {
-    outline: none;
+    outline: var(--state-focus-outline);
+    outline-offset: var(--ring-outline-offset);
     box-shadow: var(--state-focus-shadow);
   }
 

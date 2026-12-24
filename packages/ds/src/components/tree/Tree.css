@@ -4,7 +4,7 @@
  * A Tree.Trigger in a branch's row sets --guide-content-x to where its title starts: the group sits in to that edge.
  * The guide of a group is a Guide.Content holding a Guide.Line: --guide-x, --guide-width and --guide-inset (see Guide.css) set where it runs.
  * A Tree.ItemIcon in a branch's row sets --guide-x to the center of the icon; without one it is the inline-start edge of the branch.
- * A group leaves --ring-focus-width of room around its rows, so its panel does not clip their focus ring.
+ * A group leaves --ring-extent of room around its rows, so its panel does not clip their focus ring.
  * The chevron turns a quarter while its branch is open (aria-expanded on the branch).
  */
 @layer components {
@@ -18,11 +18,11 @@
   [data-tree='group'] {
     position: relative;
     /* The panel clips what overflows it, and the focus ring of a row is a shadow outside the row: leave room for it. */
-    padding-inline-end: var(--ring-focus-width);
+    padding-inline-end: var(--ring-extent);
 
     /* Block room goes on the list inside the panel, since padding on the panel itself would keep it from closing. */
     [data-tree='group-list'] {
-      padding-block: var(--ring-focus-width);
+      padding-block: var(--ring-extent);
     }
   }
 

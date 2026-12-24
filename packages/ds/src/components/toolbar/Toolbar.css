@@ -84,15 +84,16 @@
   }
 
   /*
-   * Focus and invalid: the control ring. With no border to recolor, the edge is an inset line of the border width, and
-   * the halo is the shared ring shadow outside. The item is raised so the ring covers the strip's border.
+   * Focus and invalid: the control ring on the item. With no border to recolor, invalid draws an inset line of the
+   * border width. The item is raised so the ring covers the strip's border.
    */
   :is([data-toolbar='root'], [data-toolbar='group']) > :is([data-action='root'], [data-action='box'], [data-field-control='root']):focus-visible,
   :is([data-toolbar='root'], [data-toolbar='group']) > [data-input-group='root']:has(:focus-visible) {
     position: relative;
     z-index: var(--z-raised);
-    box-shadow: inset 0 0 0 var(--field-border-width) var(--state-focus-border), var(--state-focus-shadow);
-    outline: var(--focus-width) solid transparent;
+    box-shadow: var(--state-focus-shadow);
+    outline: var(--state-focus-outline);
+    outline-offset: var(--ring-outline-offset);
   }
 
   /* After focus on purpose: invalid paint wins while focused, so there is one ring. */
@@ -101,6 +102,11 @@
     position: relative;
     z-index: var(--z-raised);
     box-shadow: inset 0 0 0 var(--field-border-width) var(--state-invalid-border), var(--state-invalid-shadow);
+  }
+
+  :is([data-toolbar='root'], [data-toolbar='group']) > :is([data-action='root'], [data-action='box'], [data-field-control='root'])[aria-invalid='true']:focus-visible,
+  :is([data-toolbar='root'], [data-toolbar='group']) > [data-input-group='root']:has([aria-invalid='true']) {
+    outline-color: var(--state-invalid-border);
   }
 
   /* Static text: centered on the strip's height, with the inline padding of a button of the strip's size. */

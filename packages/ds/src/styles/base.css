@@ -6,7 +6,6 @@
 :root {
   --overlay: var(--black-a2);
 
-  --ring: var(--primary-strong-bg);
   --placeholder: color-mix(in oklab, currentColor 50%, transparent);
 
   /* Base paint: the default paint every element reads when no data-paint ancestor sets one. A data-paint block
@@ -28,7 +27,7 @@
 ::before,
 ::after {
   border-color: var(--base-border-subtle);
-  outline-color: color-mix(in oklab, var(--ring) 50%, transparent);
+  outline-color: color-mix(in oklab, var(--ring-color) 50%, transparent);
 }
 
 html {

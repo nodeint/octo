@@ -159,9 +159,9 @@
 
   /* The ring shows on the row, not on the text of the trigger. */
   [data-list='item']:has([data-list='item-trigger']:focus-visible) {
-    border-color: var(--paint-border-focus);
-    box-shadow: var(--paint-shadow-focus);
-    outline: var(--focus-width) solid transparent;
+    box-shadow: var(--state-focus-shadow);
+    outline: var(--state-focus-outline);
+    outline-offset: var(--ring-outline-offset);
   }
 
   /* A row of a Base UI menu is highlighted by keyboard or pointer, which `:hover` does not cover. */
@@ -174,6 +174,7 @@
   [data-list='item'][data-highlighted]:hover:focus-visible {
     border-color: transparent;
     box-shadow: none;
+    outline-color: transparent;
   }
 
   [data-list='item'][data-disabled]:not([data-disabled='false']) {

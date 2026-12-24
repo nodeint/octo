@@ -46,11 +46,11 @@
     user-select: none;
     outline: none;
 
-    /* Focus: focus border plus a soft halo over the elevation; the transparent outline shows in forced-colors mode. */
+    /* Focus: the outline plus a soft halo over the elevation. */
     &:focus-visible {
-      border-color: var(--paint-border-focus);
-      box-shadow: var(--box-elevation, 0 0 #0000), var(--paint-shadow-focus);
-      outline: var(--focus-width) solid transparent;
+      box-shadow: var(--box-elevation, 0 0 #0000), var(--state-focus-shadow);
+      outline: var(--state-focus-outline);
+      outline-offset: var(--ring-outline-offset);
     }
 
     /* Bridges the gap above each toast, so the stack stays expanded while the pointer crosses it. */

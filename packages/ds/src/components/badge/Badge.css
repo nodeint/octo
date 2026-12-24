@@ -36,14 +36,18 @@
   }
 
   [data-badge='root']:focus-visible {
-    border-color: var(--state-focus-border);
     box-shadow: var(--state-focus-shadow);
-    outline: var(--focus-width) solid transparent;
+    outline: var(--state-focus-outline);
+    outline-offset: var(--ring-outline-offset);
   }
 
   [data-badge='root'][aria-invalid='true'] {
     border-color: var(--state-invalid-border);
     box-shadow: var(--state-invalid-shadow);
+
+    &:focus-visible {
+      outline-color: var(--state-invalid-border);
+    }
   }
 
   /* Size steps. The control scale has no lg glyph step; lg keeps the md glyph, as a large button does. */

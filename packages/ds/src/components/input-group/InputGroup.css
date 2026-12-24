@@ -22,6 +22,8 @@
     --group-field-border-width: 0;
     --group-field-shadow-focus: none;
     --group-field-shadow-invalid: none;
+    /* The group draws the ring. A ghost group draws none, so its field keeps an outline for forced-colors mode. */
+    --group-field-outline-focus: var(--ring-outline-width) solid transparent;
     --group-field-flex: 1 1 0%;
     --group-field-resize: none;
     --group-field-radius: 0;
@@ -61,12 +63,14 @@
     gap: var(--group-gap);
     height: var(--group-field-height);
     /* The ring tokens come from the group recipe (styles/recipes/group.css); invalid wins over focus. */
-    border: var(--field-border-width) solid var(--group-invalid-border, var(--group-focus-border, var(--input-group-border)));
+    border: var(--field-border-width) solid var(--group-invalid-border, var(--input-group-border));
     border-radius: var(--group-radius);
     background-color: var(--input-group-bg);
     color: var(--group-field-fg);
     box-shadow: var(--group-invalid-shadow, var(--group-focus-shadow, none));
     outline: var(--group-focus-outline, none);
+    outline-color: var(--group-invalid-border, var(--ring-color));
+    outline-offset: var(--ring-outline-offset);
     /* Color comes from data-group-variant (below). Focus and invalid halos come from the group's own data-paint. */
     transition-property: color, background-color, border-color, box-shadow;
     transition-duration: var(--default-transition-duration);

@@ -1,20 +1,17 @@
 /*
  * Ring axis: data-appearance-ring = line|halo | omit (default).
- *   line  no ring: the border color alone marks focus and invalid
+ *   line  no halo: the outline alone marks focus, the border color alone marks invalid
  *   halo  a wide, faint ring
  * Declared on a nested .dark too: state.css redeclares the ring there.
  */
 
 :root[data-appearance-ring='line'],
 :root[data-appearance-ring='line'] .dark {
-  --ring-focus-width: 0px;
-  --ring-invalid-width: 0px;
+  --ring-halo-width: 0px;
 }
 
 :root[data-appearance-ring='halo'],
 :root[data-appearance-ring='halo'] .dark {
-  --ring-focus-width: 0.3125rem;
-  --ring-focus-strength: 28%;
-  --ring-invalid-width: 0.3125rem;
-  --ring-invalid-strength: 28%;
+  --ring-halo-width: 0.3125rem;
+  --ring-halo-strength: 28%;
 }

@@ -111,15 +111,7 @@
         &:hover,
         &:active {
           background-color: var(--tabs-active-bg);
-        }
-
-        /* The focus border stays: it is the ring's inner edge, drawn by the action recipe. */
-        &:not(:focus-visible) {
-          &,
-          &:hover,
-          &:active {
-            border-color: transparent;
-          }
+          border-color: transparent;
         }
       }
 
@@ -220,7 +212,7 @@
        * Every variant adds --tabs-halo to its own padding so the halo has room, and a negative margin of the same
        * width keeps the list's footprint and the triggers' position as they were.
        */
-      --tabs-halo: var(--focus-width);
+      --tabs-halo: var(--ring-extent);
 
       margin: calc(-1 * var(--tabs-halo));
 

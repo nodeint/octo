@@ -59,9 +59,11 @@
 
   /* Focus lands on the range input nested in the thumb div, so the thumb itself is never :focus-visible. */
   [data-slider='thumb']:has(input:focus-visible) {
-    border-color: var(--state-focus-border);
+    /* The thumb's border is thicker than the outline, so it takes the color too. */
+    border-color: var(--ring-color);
     box-shadow: var(--state-focus-shadow);
-    outline: var(--focus-width) solid transparent;
+    outline: var(--state-focus-outline);
+    outline-offset: var(--ring-outline-offset);
   }
 
   [data-slider='marks'] {

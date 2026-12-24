@@ -16,9 +16,8 @@
     padding-inline-start: var(--group-action-px);
 
     &:has([data-date-picker='segment']:focus):not([data-group-variant='ghost']) {
-      --group-focus-border: var(--state-focus-border);
       --group-focus-shadow: var(--state-focus-shadow);
-      --group-focus-outline: var(--focus-width) solid transparent;
+      --group-focus-outline: var(--state-focus-outline);
     }
 
     &[data-invalid] {

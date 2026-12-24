@@ -138,11 +138,11 @@
     color: var(--placeholder);
   }
 
-  /* Focus: focus border plus a soft halo, matching invalid. The transparent outline still shows in forced-colors mode. */
+  /* Focus: the outline plus a soft halo, matching invalid. A group that draws the ring itself blanks both. */
   &:focus-visible {
-    border-color: var(--state-focus-border);
     box-shadow: var(--group-field-shadow-focus, var(--state-focus-shadow));
-    outline: var(--focus-width) solid transparent;
+    outline: var(--group-field-outline-focus, var(--state-focus-outline));
+    outline-offset: var(--ring-outline-offset);
   }
 
   /* After the focus rule on purpose: invalid paint wins while focused, so there is one ring. */
@@ -150,6 +150,10 @@
     border-color: var(--state-invalid-border);
     box-shadow: var(--group-field-shadow-invalid, var(--state-invalid-shadow));
     caret-color: var(--state-invalid-border);
+
+    &:focus-visible {
+      outline-color: var(--state-invalid-border);
+    }
   }
 
   &:disabled,

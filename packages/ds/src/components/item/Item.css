@@ -14,9 +14,9 @@
     }
 
     &:has([data-item='trigger']:focus-visible) {
-      border-color: var(--paint-border-focus, var(--state-focus-border));
-      box-shadow: var(--paint-shadow-focus, var(--state-focus-shadow));
-      outline: var(--focus-width) solid transparent;
+      box-shadow: var(--state-focus-shadow);
+      outline: var(--state-focus-outline);
+      outline-offset: var(--ring-outline-offset);
     }
   }
 
@@ -29,12 +29,11 @@
       border-start-end-radius: var(--item-group-inner-radius);
     }
 
-    /* A row in a group has no border to recolor, so the ring is a shadow around the row, over the group's border. */
+    /* A row in a group has no border of its own, so the ring goes around the row, over the group's border. */
     & > [data-item='root']:has([data-item='trigger']:focus-visible) {
       z-index: var(--z-raised);
-      box-shadow:
-        0 0 0 var(--field-border-width) var(--paint-border-focus, var(--state-focus-border)),
-        0 0 0 calc(var(--field-border-width) + var(--ring-focus-width)) var(--state-focus-halo);
+      box-shadow: 0 0 0 calc(var(--ring-outline-width) + var(--ring-halo-width)) var(--state-focus-halo);
+      outline-offset: calc(var(--ring-outline-offset) + var(--ring-outline-width));
     }
 
     & > [data-item='root']:last-child {

@@ -253,6 +253,8 @@ export const FocusVisible: Story = {
     await pointer.tab();
     await expect(button).toHaveFocus();
     await waitFor(() => expect(getComputedStyle(button).boxShadow).not.toBe('none'));
+    await expect(getComputedStyle(button).outlineStyle).toBe('solid');
+    await expect(getComputedStyle(button).outlineWidth).toBe('1px');
   },
 };
 

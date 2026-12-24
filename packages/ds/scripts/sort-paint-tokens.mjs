@@ -5,7 +5,6 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const ORDER = [
-  '--paint-ring',
   '--paint-bg',
   '--paint-bg-hover',
   '--paint-bg-active',

@@ -25,7 +25,6 @@
     background-color: var(--group-action-bg, var(--paint-bg));
     border-color: var(--group-action-border, var(--action-border-color, transparent));
     color: var(--group-action-fg, var(--paint-fg));
-    outline-color: var(--paint-ring);
     font-size: var(--action-font-size);
     line-height: var(--action-leading);
     letter-spacing: var(--action-tracking);
@@ -154,11 +153,11 @@
         color: var(--group-action-fg-active, var(--paint-fg-active));
       }
 
-      /* Focus: focus border plus a soft halo, matching input. The transparent outline still shows in forced-colors mode. */
+      /* Focus: the outline plus a soft halo, matching input. */
       &:focus-visible {
-        border-color: var(--paint-border-focus);
-        box-shadow: var(--paint-shadow-focus);
-        outline: var(--focus-width) solid transparent;
+        box-shadow: var(--state-focus-shadow);
+        outline: var(--state-focus-outline);
+        outline-offset: var(--ring-outline-offset);
       }
 
       &:disabled,

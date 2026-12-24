@@ -13,8 +13,6 @@
   --paint-fg-muted: var(--tone-fg-muted);
   --paint-border: var(--tone-border);
 
-  --paint-ring: var(--tone-fg);
-  --paint-shadow-focus: 0 0 0 var(--ring-focus-width) color-mix(in oklab, var(--paint-ring) var(--ring-focus-strength), transparent);
   --paint-shadow-invalid: var(--state-invalid-shadow);
 
   /* Only surface-glass sets these; reset here so a painted child of a glass surface does not inherit them. */

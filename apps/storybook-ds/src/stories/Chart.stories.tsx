@@ -440,6 +440,8 @@ export const KeyboardAccess: Story = {
     await keyboard.tab();
     await expect(surface.matches(':focus-visible')).toBe(true);
     await expect(getComputedStyle(surface).boxShadow).not.toBe('none');
+    await expect(getComputedStyle(surface).outlineStyle).toBe('solid');
+    await expect(getComputedStyle(surface).outlineWidth).toBe('1px');
     const heading = (): string | undefined => canvasElement
       .querySelector("[data-chart='tooltip-label']")?.textContent ?? undefined;
     await keyboard.keyboard('{ArrowRight}');

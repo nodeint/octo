@@ -1,30 +1,33 @@
 /*
  * Interaction rings: the focus ring and the invalid ring. One source for every control, so a change to a ring lands
- * everywhere. The colors come from --ring (base.css) and --destructive-strong-bg (destructive.css).
- *   state-focus-border, state-invalid-border     border color while focused or invalid
- *   ring-focus-width, ring-invalid-width         thickness of the ring drawn around the control
- *   ring-focus-strength, ring-invalid-strength   share of the border color in the ring: a low share is a soft halo,
- *                                                100% is a solid stroke
- *   state-focus-halo, state-invalid-halo         the ring color
- *   state-focus-shadow, state-invalid-shadow     the box-shadow built from these; a component reads only these
- * An appearance rebinds the widths and strengths (data-appearance-ring).
- * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own --ring.
+ * everywhere. A ring is two layers: an outline (a solid stroke) and a halo (a soft box-shadow).
+ *   ring-color                                   focus color, the same for every control and tone
+ *   state-invalid-border                         invalid color
+ *   ring-outline-width, ring-outline-offset      the stroke; the default offset lays it over a 1px border
+ *   ring-halo-width, ring-halo-strength          the halo, shared by focus and invalid; a low share is softer
+ *   ring-extent                                  room a ring needs outside a control, for a container that clips
+ *   state-focus-outline                          the focus outline; a component pairs it with ring-outline-offset
+ *   state-focus-halo, state-invalid-halo         the halo color
+ *   state-focus-shadow, state-invalid-shadow     the box-shadow built from these
+ * The outline also shows in forced-colors mode, which drops the shadow.
+ * An appearance rebinds the ring-* tokens (data-appearance-ring).
+ * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own colors.
  */
 :root,
 .dark {
-  --state-focus-border: var(--ring);
+  --ring-color: var(--primary-strong-bg);
   --state-invalid-border: var(--destructive-border);
 
-  --ring-focus-width: 0.1875rem;
-  --ring-focus-strength: 40%;
-  --ring-invalid-width: 0.1875rem;
-  --ring-invalid-strength: 40%;
+  --ring-outline-width: 1px;
+  --ring-outline-offset: -1px;
+  --ring-halo-width: 0.1875rem;
+  --ring-halo-strength: 40%;
+  --ring-extent: max(var(--ring-halo-width), var(--ring-outline-offset) + var(--ring-outline-width));
 
-  --state-focus-halo: color-mix(in oklab, var(--state-focus-border) var(--ring-focus-strength), transparent);
-  --state-invalid-halo: color-mix(in oklab, var(--state-invalid-border) var(--ring-invalid-strength), transparent);
+  --state-focus-halo: color-mix(in oklab, var(--ring-color) var(--ring-halo-strength), transparent);
+  --state-invalid-halo: color-mix(in oklab, var(--state-invalid-border) var(--ring-halo-strength), transparent);
 
-  /* The transparent outline that components draw beside the ring keeps it visible in forced-colors mode. */
-  --focus-width: var(--ring-focus-width);
-  --state-focus-shadow: 0 0 0 var(--ring-focus-width) var(--state-focus-halo);
-  --state-invalid-shadow: 0 0 0 var(--ring-invalid-width) var(--state-invalid-halo);
+  --state-focus-outline: var(--ring-outline-width) solid var(--ring-color);
+  --state-focus-shadow: 0 0 0 var(--ring-halo-width) var(--state-focus-halo);
+  --state-invalid-shadow: 0 0 0 var(--ring-halo-width) var(--state-invalid-halo);
 }
