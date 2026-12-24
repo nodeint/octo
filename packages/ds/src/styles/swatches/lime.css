@@ -4,46 +4,79 @@
  * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
  */
 @import "@radix-ui/colors/lime.css";
+@import "@radix-ui/colors/lime-alpha.css";
 @import "@radix-ui/colors/lime-dark.css";
+@import "@radix-ui/colors/lime-dark-alpha.css";
 
 :root,
 .dark {
-  --lime-contrast: #1c2024;
+  --lime-contrast: var(--black-a12);
 
-  --lime-strong-bg: var(--lime-9);
-  --lime-strong-bg-hover: var(--lime-10);
-  --lime-strong-bg-disabled: color-mix(in oklab, var(--lime-9) 50%, transparent);
-  --lime-strong-fg: var(--lime-contrast);
-  --lime-strong-fg-subtle: color-mix(in oklab, var(--lime-contrast) 80%, transparent);
-  --lime-strong-fg-muted: color-mix(in oklab, var(--lime-contrast) 50%, transparent);
+  --lime-contrast-bg: var(--lime-a12);
+  --lime-contrast-bg-disabled: var(--lime-a11);
+  --lime-contrast-fg: var(--lime-1);
+  --lime-contrast-fg-subtle: var(--lime-2);
+  --lime-contrast-fg-muted: var(--lime-3);
 
-  --lime-subtle-bg: var(--lime-3);
-  --lime-subtle-bg-hover: var(--lime-4);
-  --lime-subtle-bg-active: var(--lime-5);
-  --lime-subtle-bg-disabled: color-mix(in oklab, var(--lime-subtle-bg) 50%, transparent);
+  --lime-strong-bg: var(--lime-a9);
+  --lime-strong-bg-hover: var(--lime-a10);
+  --lime-strong-bg-disabled: var(--lime-a6);
+  --lime-strong-fg: var(--black-a12);
+  --lime-strong-fg-subtle: var(--black-a11);
+  --lime-strong-fg-muted: var(--black-a8);
 
-  --lime-fg: var(--lime-11);
-  --lime-fg-subtle: color-mix(in oklab, var(--lime-fg) 80%, transparent);
-  --lime-fg-muted: color-mix(in oklab, var(--lime-fg) 60%, transparent);
-  --lime-bg: var(--lime-1);
-  --lime-bg-secondary: var(--lime-2);
-  --lime-bg-hover: var(--lime-4);
-  --lime-bg-active: var(--lime-5);
-  --lime-bg-disabled: color-mix(in oklab, var(--lime-2) 50%, transparent);
+  --lime-subtle-bg: var(--lime-a3);
+  --lime-subtle-bg-hover: var(--lime-a4);
+  --lime-subtle-bg-active: var(--lime-a4);
+  --lime-subtle-bg-disabled: var(--lime-a2);
 
-  --lime-border: var(--lime-6);
-  --lime-border-subtle: var(--lime-7);
-  --lime-border-muted: color-mix(in oklab, var(--lime-border) 50%, transparent);
+  --lime-fg: var(--lime-a11);
+  --lime-fg-subtle: var(--lime-a11);
+  --lime-fg-muted: var(--lime-a10);
+  
+  --lime-bg: #fff;
+  --lime-bg-page: var(--lime-2);
+  --lime-bg-elevate: #fff;
+  --lime-bg-secondary: var(--lime-a3);
+
+  --lime-bg-hover: var(--lime-a2);
+  --lime-bg-active: var(--lime-a3);
+  --lime-bg-disabled: var(--lime-a1);
+
+  --lime-border: var(--lime-a5);
+  --lime-border-subtle: var(--lime-a5);
+  --lime-border-muted: var(--lime-a3);
 }
 
 .dark {
-  --lime-border: var(--lime-8);
-  --lime-border-subtle: var(--lime-7);
+  --lime-subtle-bg: var(--lime-a5);
+  --lime-subtle-bg-hover: var(--lime-a6);
+  --lime-subtle-bg-active: var(--lime-a7);
+  --lime-subtle-bg-disabled: var(--lime-a4);
+
+  --lime-bg: var(--lime-2);
+  --lime-bg-page: var(--lime-1);
+  --lime-bg-elevate: var(--lime-2);
+  --lime-bg-secondary: var(--lime-a3);
+
+  --lime-bg-hover: var(--lime-a3);
+  --lime-bg-active: var(--lime-a4);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='lime-'] {
   --tone-contrast: var(--lime-contrast);
+
+  --tone-contrast-bg: var(--lime-contrast-bg);
+  --tone-contrast-bg-hover: var(--lime-contrast-bg-hover);
+  --tone-contrast-bg-active: var(--lime-contrast-bg-active);
+  --tone-contrast-bg-disabled: var(--lime-contrast-bg-disabled);
+  --tone-contrast-fg: var(--lime-contrast-fg);
+  --tone-contrast-fg-subtle: var(--lime-contrast-fg-subtle);
+  --tone-contrast-fg-muted: var(--lime-contrast-fg-muted);
+  --tone-contrast-border: var(--lime-contrast-border);
+  --tone-contrast-border-subtle: var(--lime-contrast-border-subtle);
+  --tone-contrast-border-muted: var(--lime-contrast-border-muted);
 
   --tone-strong-bg: var(--lime-strong-bg);
   --tone-strong-bg-hover: var(--lime-strong-bg-hover);
@@ -62,6 +95,7 @@
   --tone-fg-muted: var(--lime-fg-muted);
   --tone-bg: var(--lime-bg);
   --tone-bg-secondary: var(--lime-bg-secondary);
+  --tone-bg-elevate: var(--lime-bg-elevate);
   --tone-bg-hover: var(--lime-bg-hover);
   --tone-bg-active: var(--lime-bg-active);
   --tone-bg-disabled: var(--lime-bg-disabled);

@@ -4,46 +4,79 @@
  * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
  */
 @import "@radix-ui/colors/cyan.css";
+@import "@radix-ui/colors/cyan-alpha.css";
 @import "@radix-ui/colors/cyan-dark.css";
+@import "@radix-ui/colors/cyan-dark-alpha.css";
 
 :root,
 .dark {
-  --cyan-contrast: #fff;
+  --cyan-contrast: var(--white-a12);
 
-  --cyan-strong-bg: var(--cyan-9);
-  --cyan-strong-bg-hover: var(--cyan-10);
-  --cyan-strong-bg-disabled: color-mix(in oklab, var(--cyan-9) 50%, transparent);
-  --cyan-strong-fg: var(--cyan-contrast);
-  --cyan-strong-fg-subtle: color-mix(in oklab, var(--cyan-contrast) 80%, transparent);
-  --cyan-strong-fg-muted: color-mix(in oklab, var(--cyan-contrast) 50%, transparent);
+  --cyan-contrast-bg: var(--cyan-a12);
+  --cyan-contrast-bg-disabled: var(--cyan-a11);
+  --cyan-contrast-fg: var(--cyan-1);
+  --cyan-contrast-fg-subtle: var(--cyan-2);
+  --cyan-contrast-fg-muted: var(--cyan-3);
 
-  --cyan-subtle-bg: var(--cyan-3);
-  --cyan-subtle-bg-hover: var(--cyan-4);
-  --cyan-subtle-bg-active: var(--cyan-5);
-  --cyan-subtle-bg-disabled: color-mix(in oklab, var(--cyan-subtle-bg) 50%, transparent);
+  --cyan-strong-bg: var(--cyan-a9);
+  --cyan-strong-bg-hover: var(--cyan-a10);
+  --cyan-strong-bg-disabled: var(--cyan-a6);
+  --cyan-strong-fg: var(--white-a12);
+  --cyan-strong-fg-subtle: var(--white-a11);
+  --cyan-strong-fg-muted: var(--white-a8);
 
-  --cyan-fg: var(--cyan-11);
-  --cyan-fg-subtle: color-mix(in oklab, var(--cyan-fg) 80%, transparent);
-  --cyan-fg-muted: color-mix(in oklab, var(--cyan-fg) 60%, transparent);
-  --cyan-bg: var(--cyan-1);
-  --cyan-bg-secondary: var(--cyan-2);
-  --cyan-bg-hover: var(--cyan-4);
-  --cyan-bg-active: var(--cyan-5);
-  --cyan-bg-disabled: color-mix(in oklab, var(--cyan-2) 50%, transparent);
+  --cyan-subtle-bg: var(--cyan-a3);
+  --cyan-subtle-bg-hover: var(--cyan-a4);
+  --cyan-subtle-bg-active: var(--cyan-a4);
+  --cyan-subtle-bg-disabled: var(--cyan-a2);
 
-  --cyan-border: var(--cyan-6);
-  --cyan-border-subtle: var(--cyan-7);
-  --cyan-border-muted: color-mix(in oklab, var(--cyan-border) 50%, transparent);
+  --cyan-fg: var(--cyan-a11);
+  --cyan-fg-subtle: var(--cyan-a11);
+  --cyan-fg-muted: var(--cyan-a10);
+  
+  --cyan-bg: #fff;
+  --cyan-bg-page: var(--cyan-2);
+  --cyan-bg-elevate: #fff;
+  --cyan-bg-secondary: var(--cyan-a3);
+
+  --cyan-bg-hover: var(--cyan-a2);
+  --cyan-bg-active: var(--cyan-a3);
+  --cyan-bg-disabled: var(--cyan-a1);
+
+  --cyan-border: var(--cyan-a5);
+  --cyan-border-subtle: var(--cyan-a5);
+  --cyan-border-muted: var(--cyan-a3);
 }
 
 .dark {
-  --cyan-border: var(--cyan-8);
-  --cyan-border-subtle: var(--cyan-7);
+  --cyan-subtle-bg: var(--cyan-a5);
+  --cyan-subtle-bg-hover: var(--cyan-a6);
+  --cyan-subtle-bg-active: var(--cyan-a7);
+  --cyan-subtle-bg-disabled: var(--cyan-a4);
+
+  --cyan-bg: var(--cyan-2);
+  --cyan-bg-page: var(--cyan-1);
+  --cyan-bg-elevate: var(--cyan-2);
+  --cyan-bg-secondary: var(--cyan-a3);
+
+  --cyan-bg-hover: var(--cyan-a3);
+  --cyan-bg-active: var(--cyan-a4);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='cyan-'] {
   --tone-contrast: var(--cyan-contrast);
+
+  --tone-contrast-bg: var(--cyan-contrast-bg);
+  --tone-contrast-bg-hover: var(--cyan-contrast-bg-hover);
+  --tone-contrast-bg-active: var(--cyan-contrast-bg-active);
+  --tone-contrast-bg-disabled: var(--cyan-contrast-bg-disabled);
+  --tone-contrast-fg: var(--cyan-contrast-fg);
+  --tone-contrast-fg-subtle: var(--cyan-contrast-fg-subtle);
+  --tone-contrast-fg-muted: var(--cyan-contrast-fg-muted);
+  --tone-contrast-border: var(--cyan-contrast-border);
+  --tone-contrast-border-subtle: var(--cyan-contrast-border-subtle);
+  --tone-contrast-border-muted: var(--cyan-contrast-border-muted);
 
   --tone-strong-bg: var(--cyan-strong-bg);
   --tone-strong-bg-hover: var(--cyan-strong-bg-hover);
@@ -62,6 +95,7 @@
   --tone-fg-muted: var(--cyan-fg-muted);
   --tone-bg: var(--cyan-bg);
   --tone-bg-secondary: var(--cyan-bg-secondary);
+  --tone-bg-elevate: var(--cyan-bg-elevate);
   --tone-bg-hover: var(--cyan-bg-hover);
   --tone-bg-active: var(--cyan-bg-active);
   --tone-bg-disabled: var(--cyan-bg-disabled);

@@ -4,47 +4,79 @@
  * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
  */
 @import "@radix-ui/colors/amber.css";
+@import "@radix-ui/colors/amber-alpha.css";
 @import "@radix-ui/colors/amber-dark.css";
+@import "@radix-ui/colors/amber-dark-alpha.css";
 
 :root,
 .dark {
-  --amber-contrast: #1c2024;
+  --amber-contrast: var(--black-a12);
 
-  --amber-strong-bg: var(--amber-9);
-  --amber-strong-bg-hover: var(--amber-10);
-  --amber-strong-bg-disabled: color-mix(in oklab, var(--amber-9) 50%, transparent);
-  --amber-strong-fg: var(--amber-contrast);
-  --amber-strong-fg-subtle: color-mix(in oklab, var(--amber-contrast) 80%, transparent);
-  --amber-strong-fg-muted: color-mix(in oklab, var(--amber-contrast) 50%, transparent);
+  --amber-contrast-bg: var(--amber-a12);
+  --amber-contrast-bg-disabled: var(--amber-a11);
+  --amber-contrast-fg: var(--amber-1);
+  --amber-contrast-fg-subtle: var(--amber-2);
+  --amber-contrast-fg-muted: var(--amber-3);
 
-  --amber-subtle-bg: var(--amber-3);
-  --amber-subtle-bg-hover: var(--amber-4);
-  --amber-subtle-bg-active: var(--amber-5);
-  --amber-subtle-bg-disabled: color-mix(in oklab, var(--amber-subtle-bg) 50%, transparent);
+  --amber-strong-bg: var(--amber-a9);
+  --amber-strong-bg-hover: var(--amber-a10);
+  --amber-strong-bg-disabled: var(--amber-a6);
+  --amber-strong-fg: var(--black-a12);
+  --amber-strong-fg-subtle: var(--black-a11);
+  --amber-strong-fg-muted: var(--black-a8);
 
-  --amber-fg: var(--amber-11);
-  --amber-fg-subtle: color-mix(in oklab, var(--amber-fg) 80%, transparent);
-  --amber-fg-muted: color-mix(in oklab, var(--amber-fg) 60%, transparent);
+  --amber-subtle-bg: var(--amber-a3);
+  --amber-subtle-bg-hover: var(--amber-a4);
+  --amber-subtle-bg-active: var(--amber-a4);
+  --amber-subtle-bg-disabled: var(--amber-a2);
+
+  --amber-fg: var(--amber-a11);
+  --amber-fg-subtle: var(--amber-a11);
+  --amber-fg-muted: var(--amber-a10);
   
-  --amber-bg: var(--amber-1);
-  --amber-bg-secondary: var(--amber-2);
-  --amber-bg-hover: var(--amber-4);
-  --amber-bg-active: var(--amber-5);
-  --amber-bg-disabled: color-mix(in oklab, var(--amber-2) 50%, transparent);
+  --amber-bg: #fff;
+  --amber-bg-page: var(--amber-2);
+  --amber-bg-elevate: #fff;
+  --amber-bg-secondary: var(--amber-a3);
 
-  --amber-border: var(--amber-6);
-  --amber-border-subtle: var(--amber-7);
-  --amber-border-muted: color-mix(in oklab, var(--amber-border) 50%, transparent);
+  --amber-bg-hover: var(--amber-a2);
+  --amber-bg-active: var(--amber-a3);
+  --amber-bg-disabled: var(--amber-a1);
+
+  --amber-border: var(--amber-a5);
+  --amber-border-subtle: var(--amber-a5);
+  --amber-border-muted: var(--amber-a3);
 }
 
 .dark {
-  --amber-border: var(--amber-8);
-  --amber-border-subtle: var(--amber-7);
+  --amber-subtle-bg: var(--amber-a5);
+  --amber-subtle-bg-hover: var(--amber-a6);
+  --amber-subtle-bg-active: var(--amber-a7);
+  --amber-subtle-bg-disabled: var(--amber-a4);
+
+  --amber-bg: var(--amber-2);
+  --amber-bg-page: var(--amber-1);
+  --amber-bg-elevate: var(--amber-2);
+  --amber-bg-secondary: var(--amber-a3);
+
+  --amber-bg-hover: var(--amber-a3);
+  --amber-bg-active: var(--amber-a4);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='amber-'] {
   --tone-contrast: var(--amber-contrast);
+
+  --tone-contrast-bg: var(--amber-contrast-bg);
+  --tone-contrast-bg-hover: var(--amber-contrast-bg-hover);
+  --tone-contrast-bg-active: var(--amber-contrast-bg-active);
+  --tone-contrast-bg-disabled: var(--amber-contrast-bg-disabled);
+  --tone-contrast-fg: var(--amber-contrast-fg);
+  --tone-contrast-fg-subtle: var(--amber-contrast-fg-subtle);
+  --tone-contrast-fg-muted: var(--amber-contrast-fg-muted);
+  --tone-contrast-border: var(--amber-contrast-border);
+  --tone-contrast-border-subtle: var(--amber-contrast-border-subtle);
+  --tone-contrast-border-muted: var(--amber-contrast-border-muted);
 
   --tone-strong-bg: var(--amber-strong-bg);
   --tone-strong-bg-hover: var(--amber-strong-bg-hover);
@@ -63,6 +95,7 @@
   --tone-fg-muted: var(--amber-fg-muted);
   --tone-bg: var(--amber-bg);
   --tone-bg-secondary: var(--amber-bg-secondary);
+  --tone-bg-elevate: var(--amber-bg-elevate);
   --tone-bg-hover: var(--amber-bg-hover);
   --tone-bg-active: var(--amber-bg-active);
   --tone-bg-disabled: var(--amber-bg-disabled);

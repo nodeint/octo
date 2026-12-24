@@ -4,55 +4,79 @@
  * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
  */
 @import "@radix-ui/colors/sand.css";
+@import "@radix-ui/colors/sand-alpha.css";
 @import "@radix-ui/colors/sand-dark.css";
+@import "@radix-ui/colors/sand-dark-alpha.css";
 
 :root,
 .dark {
-  --sand-contrast: #fff;
+  --sand-contrast: var(--white-a12);
 
-  --sand-strong-bg: var(--sand-9);
-  --sand-strong-bg-hover: var(--sand-10);
-  --sand-strong-bg-disabled: color-mix(in oklab, var(--sand-9) 50%, transparent);
-  --sand-strong-fg: var(--sand-contrast);
-  --sand-strong-fg-subtle: color-mix(in oklab, var(--sand-contrast) 80%, transparent);
-  --sand-strong-fg-muted: color-mix(in oklab, var(--sand-contrast) 50%, transparent);
+  --sand-contrast-bg: var(--sand-a12);
+  --sand-contrast-bg-disabled: var(--sand-a11);
+  --sand-contrast-fg: var(--sand-1);
+  --sand-contrast-fg-subtle: var(--sand-2);
+  --sand-contrast-fg-muted: var(--sand-3);
 
-  --sand-subtle-bg: var(--sand-3);
-  --sand-subtle-bg-hover: var(--sand-4);
-  --sand-subtle-bg-active: var(--sand-5);
-  --sand-subtle-bg-disabled: color-mix(in oklab, var(--sand-subtle-bg) 50%, transparent);
+  --sand-strong-bg: var(--sand-a9);
+  --sand-strong-bg-hover: var(--sand-a10);
+  --sand-strong-bg-disabled: var(--sand-a6);
+  --sand-strong-fg: var(--white-a12);
+  --sand-strong-fg-subtle: var(--white-a11);
+  --sand-strong-fg-muted: var(--white-a8);
 
-  --sand-fg: var(--sand-12);
-  --sand-fg-subtle: color-mix(in oklab, var(--sand-fg) 80%, transparent);
-  --sand-fg-muted: color-mix(in oklab, var(--sand-fg) 60%, transparent);
-  --sand-bg: var(--sand-1);
+  --sand-subtle-bg: var(--sand-a3);
+  --sand-subtle-bg-hover: var(--sand-a4);
+  --sand-subtle-bg-active: var(--sand-a4);
+  --sand-subtle-bg-disabled: var(--sand-a2);
+
+  --sand-fg: var(--sand-a12);
+  --sand-fg-subtle: var(--sand-a11);
+  --sand-fg-muted: var(--sand-a10);
+  
+  --sand-bg: #fff;
   --sand-bg-page: var(--sand-2);
-  --sand-bg-elevate: var(--sand-1);
-  --sand-bg-secondary: var(--sand-3);
-  --sand-bg-hover: var(--sand-4);
-  --sand-bg-active: var(--sand-5);
-  --sand-bg-disabled: color-mix(in oklab, var(--sand-bg-secondary) 50%, transparent);
+  --sand-bg-elevate: #fff;
+  --sand-bg-secondary: var(--sand-a3);
 
-  --sand-border: var(--sand-6);
-  --sand-border-subtle: var(--sand-7);
-  --sand-border-muted: color-mix(in oklab, var(--sand-border) 50%, transparent);
+  --sand-bg-hover: var(--sand-a2);
+  --sand-bg-active: var(--sand-a3);
+  --sand-bg-disabled: var(--sand-a1);
+
+  --sand-border: var(--sand-a5);
+  --sand-border-subtle: var(--sand-a5);
+  --sand-border-muted: var(--sand-a3);
 }
 
 .dark {
+  --sand-subtle-bg: var(--sand-a5);
+  --sand-subtle-bg-hover: var(--sand-a6);
+  --sand-subtle-bg-active: var(--sand-a7);
+  --sand-subtle-bg-disabled: var(--sand-a4);
+
   --sand-bg: var(--sand-2);
   --sand-bg-page: var(--sand-1);
-  --sand-bg-elevate: var(--sand-3);
-  --sand-bg-secondary: var(--sand-5);
-  --sand-bg-hover: var(--sand-6);
-  --sand-bg-active: var(--sand-7);
+  --sand-bg-elevate: var(--sand-2);
+  --sand-bg-secondary: var(--sand-a3);
 
-  --sand-border: var(--sand-8);
-  --sand-border-subtle: var(--sand-7);
+  --sand-bg-hover: var(--sand-a3);
+  --sand-bg-active: var(--sand-a4);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='sand-'] {
   --tone-contrast: var(--sand-contrast);
+
+  --tone-contrast-bg: var(--sand-contrast-bg);
+  --tone-contrast-bg-hover: var(--sand-contrast-bg-hover);
+  --tone-contrast-bg-active: var(--sand-contrast-bg-active);
+  --tone-contrast-bg-disabled: var(--sand-contrast-bg-disabled);
+  --tone-contrast-fg: var(--sand-contrast-fg);
+  --tone-contrast-fg-subtle: var(--sand-contrast-fg-subtle);
+  --tone-contrast-fg-muted: var(--sand-contrast-fg-muted);
+  --tone-contrast-border: var(--sand-contrast-border);
+  --tone-contrast-border-subtle: var(--sand-contrast-border-subtle);
+  --tone-contrast-border-muted: var(--sand-contrast-border-muted);
 
   --tone-strong-bg: var(--sand-strong-bg);
   --tone-strong-bg-hover: var(--sand-strong-bg-hover);

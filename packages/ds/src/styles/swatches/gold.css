@@ -4,46 +4,79 @@
  * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
  */
 @import "@radix-ui/colors/gold.css";
+@import "@radix-ui/colors/gold-alpha.css";
 @import "@radix-ui/colors/gold-dark.css";
+@import "@radix-ui/colors/gold-dark-alpha.css";
 
 :root,
 .dark {
-  --gold-contrast: #fff;
+  --gold-contrast: var(--white-a12);
 
-  --gold-strong-bg: var(--gold-9);
-  --gold-strong-bg-hover: var(--gold-10);
-  --gold-strong-bg-disabled: color-mix(in oklab, var(--gold-9) 50%, transparent);
-  --gold-strong-fg: var(--gold-contrast);
-  --gold-strong-fg-subtle: color-mix(in oklab, var(--gold-contrast) 80%, transparent);
-  --gold-strong-fg-muted: color-mix(in oklab, var(--gold-contrast) 50%, transparent);
+  --gold-contrast-bg: var(--gold-a12);
+  --gold-contrast-bg-disabled: var(--gold-a11);
+  --gold-contrast-fg: var(--gold-1);
+  --gold-contrast-fg-subtle: var(--gold-2);
+  --gold-contrast-fg-muted: var(--gold-3);
 
-  --gold-subtle-bg: var(--gold-3);
-  --gold-subtle-bg-hover: var(--gold-4);
-  --gold-subtle-bg-active: var(--gold-5);
-  --gold-subtle-bg-disabled: color-mix(in oklab, var(--gold-subtle-bg) 50%, transparent);
+  --gold-strong-bg: var(--gold-a9);
+  --gold-strong-bg-hover: var(--gold-a10);
+  --gold-strong-bg-disabled: var(--gold-a6);
+  --gold-strong-fg: var(--white-a12);
+  --gold-strong-fg-subtle: var(--white-a11);
+  --gold-strong-fg-muted: var(--white-a8);
 
-  --gold-fg: var(--gold-11);
-  --gold-fg-subtle: color-mix(in oklab, var(--gold-fg) 80%, transparent);
-  --gold-fg-muted: color-mix(in oklab, var(--gold-fg) 60%, transparent);
-  --gold-bg: var(--gold-1);
-  --gold-bg-secondary: var(--gold-2);
-  --gold-bg-hover: var(--gold-4);
-  --gold-bg-active: var(--gold-5);
-  --gold-bg-disabled: color-mix(in oklab, var(--gold-2) 50%, transparent);
+  --gold-subtle-bg: var(--gold-a3);
+  --gold-subtle-bg-hover: var(--gold-a4);
+  --gold-subtle-bg-active: var(--gold-a4);
+  --gold-subtle-bg-disabled: var(--gold-a2);
 
-  --gold-border: var(--gold-6);
-  --gold-border-subtle: var(--gold-7);
-  --gold-border-muted: color-mix(in oklab, var(--gold-border) 50%, transparent);
+  --gold-fg: var(--gold-a11);
+  --gold-fg-subtle: var(--gold-a11);
+  --gold-fg-muted: var(--gold-a10);
+  
+  --gold-bg: #fff;
+  --gold-bg-page: var(--gold-2);
+  --gold-bg-elevate: #fff;
+  --gold-bg-secondary: var(--gold-a3);
+
+  --gold-bg-hover: var(--gold-a2);
+  --gold-bg-active: var(--gold-a3);
+  --gold-bg-disabled: var(--gold-a1);
+
+  --gold-border: var(--gold-a5);
+  --gold-border-subtle: var(--gold-a5);
+  --gold-border-muted: var(--gold-a3);
 }
 
 .dark {
-  --gold-border: var(--gold-8);
-  --gold-border-subtle: var(--gold-7);
+  --gold-subtle-bg: var(--gold-a5);
+  --gold-subtle-bg-hover: var(--gold-a6);
+  --gold-subtle-bg-active: var(--gold-a7);
+  --gold-subtle-bg-disabled: var(--gold-a4);
+
+  --gold-bg: var(--gold-2);
+  --gold-bg-page: var(--gold-1);
+  --gold-bg-elevate: var(--gold-2);
+  --gold-bg-secondary: var(--gold-a3);
+
+  --gold-bg-hover: var(--gold-a3);
+  --gold-bg-active: var(--gold-a4);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='gold-'] {
   --tone-contrast: var(--gold-contrast);
+
+  --tone-contrast-bg: var(--gold-contrast-bg);
+  --tone-contrast-bg-hover: var(--gold-contrast-bg-hover);
+  --tone-contrast-bg-active: var(--gold-contrast-bg-active);
+  --tone-contrast-bg-disabled: var(--gold-contrast-bg-disabled);
+  --tone-contrast-fg: var(--gold-contrast-fg);
+  --tone-contrast-fg-subtle: var(--gold-contrast-fg-subtle);
+  --tone-contrast-fg-muted: var(--gold-contrast-fg-muted);
+  --tone-contrast-border: var(--gold-contrast-border);
+  --tone-contrast-border-subtle: var(--gold-contrast-border-subtle);
+  --tone-contrast-border-muted: var(--gold-contrast-border-muted);
 
   --tone-strong-bg: var(--gold-strong-bg);
   --tone-strong-bg-hover: var(--gold-strong-bg-hover);
@@ -62,6 +95,7 @@
   --tone-fg-muted: var(--gold-fg-muted);
   --tone-bg: var(--gold-bg);
   --tone-bg-secondary: var(--gold-bg-secondary);
+  --tone-bg-elevate: var(--gold-bg-elevate);
   --tone-bg-hover: var(--gold-bg-hover);
   --tone-bg-active: var(--gold-bg-active);
   --tone-bg-disabled: var(--gold-bg-disabled);

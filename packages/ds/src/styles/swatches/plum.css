@@ -4,46 +4,79 @@
  * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
  */
 @import "@radix-ui/colors/plum.css";
+@import "@radix-ui/colors/plum-alpha.css";
 @import "@radix-ui/colors/plum-dark.css";
+@import "@radix-ui/colors/plum-dark-alpha.css";
 
 :root,
 .dark {
-  --plum-contrast: #fff;
+  --plum-contrast: var(--white-a12);
 
-  --plum-strong-bg: var(--plum-9);
-  --plum-strong-bg-hover: var(--plum-10);
-  --plum-strong-bg-disabled: color-mix(in oklab, var(--plum-9) 50%, transparent);
-  --plum-strong-fg: var(--plum-contrast);
-  --plum-strong-fg-subtle: color-mix(in oklab, var(--plum-contrast) 80%, transparent);
-  --plum-strong-fg-muted: color-mix(in oklab, var(--plum-contrast) 50%, transparent);
+  --plum-contrast-bg: var(--plum-a12);
+  --plum-contrast-bg-disabled: var(--plum-a11);
+  --plum-contrast-fg: var(--plum-1);
+  --plum-contrast-fg-subtle: var(--plum-2);
+  --plum-contrast-fg-muted: var(--plum-3);
 
-  --plum-subtle-bg: var(--plum-3);
-  --plum-subtle-bg-hover: var(--plum-4);
-  --plum-subtle-bg-active: var(--plum-5);
-  --plum-subtle-bg-disabled: color-mix(in oklab, var(--plum-subtle-bg) 50%, transparent);
+  --plum-strong-bg: var(--plum-a9);
+  --plum-strong-bg-hover: var(--plum-a10);
+  --plum-strong-bg-disabled: var(--plum-a6);
+  --plum-strong-fg: var(--white-a12);
+  --plum-strong-fg-subtle: var(--white-a11);
+  --plum-strong-fg-muted: var(--white-a8);
 
-  --plum-fg: var(--plum-11);
-  --plum-fg-subtle: color-mix(in oklab, var(--plum-fg) 80%, transparent);
-  --plum-fg-muted: color-mix(in oklab, var(--plum-fg) 60%, transparent);
-  --plum-bg: var(--plum-1);
-  --plum-bg-secondary: var(--plum-2);
-  --plum-bg-hover: var(--plum-4);
-  --plum-bg-active: var(--plum-5);
-  --plum-bg-disabled: color-mix(in oklab, var(--plum-2) 50%, transparent);
+  --plum-subtle-bg: var(--plum-a3);
+  --plum-subtle-bg-hover: var(--plum-a4);
+  --plum-subtle-bg-active: var(--plum-a4);
+  --plum-subtle-bg-disabled: var(--plum-a2);
 
-  --plum-border: var(--plum-6);
-  --plum-border-subtle: var(--plum-7);
-  --plum-border-muted: color-mix(in oklab, var(--plum-border) 50%, transparent);
+  --plum-fg: var(--plum-a11);
+  --plum-fg-subtle: var(--plum-a11);
+  --plum-fg-muted: var(--plum-a10);
+  
+  --plum-bg: #fff;
+  --plum-bg-page: var(--plum-2);
+  --plum-bg-elevate: #fff;
+  --plum-bg-secondary: var(--plum-a3);
+
+  --plum-bg-hover: var(--plum-a2);
+  --plum-bg-active: var(--plum-a3);
+  --plum-bg-disabled: var(--plum-a1);
+
+  --plum-border: var(--plum-a5);
+  --plum-border-subtle: var(--plum-a5);
+  --plum-border-muted: var(--plum-a3);
 }
 
 .dark {
-  --plum-border: var(--plum-8);
-  --plum-border-subtle: var(--plum-7);
+  --plum-subtle-bg: var(--plum-a5);
+  --plum-subtle-bg-hover: var(--plum-a6);
+  --plum-subtle-bg-active: var(--plum-a7);
+  --plum-subtle-bg-disabled: var(--plum-a4);
+
+  --plum-bg: var(--plum-2);
+  --plum-bg-page: var(--plum-1);
+  --plum-bg-elevate: var(--plum-2);
+  --plum-bg-secondary: var(--plum-a3);
+
+  --plum-bg-hover: var(--plum-a3);
+  --plum-bg-active: var(--plum-a4);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='plum-'] {
   --tone-contrast: var(--plum-contrast);
+
+  --tone-contrast-bg: var(--plum-contrast-bg);
+  --tone-contrast-bg-hover: var(--plum-contrast-bg-hover);
+  --tone-contrast-bg-active: var(--plum-contrast-bg-active);
+  --tone-contrast-bg-disabled: var(--plum-contrast-bg-disabled);
+  --tone-contrast-fg: var(--plum-contrast-fg);
+  --tone-contrast-fg-subtle: var(--plum-contrast-fg-subtle);
+  --tone-contrast-fg-muted: var(--plum-contrast-fg-muted);
+  --tone-contrast-border: var(--plum-contrast-border);
+  --tone-contrast-border-subtle: var(--plum-contrast-border-subtle);
+  --tone-contrast-border-muted: var(--plum-contrast-border-muted);
 
   --tone-strong-bg: var(--plum-strong-bg);
   --tone-strong-bg-hover: var(--plum-strong-bg-hover);
@@ -62,6 +95,7 @@
   --tone-fg-muted: var(--plum-fg-muted);
   --tone-bg: var(--plum-bg);
   --tone-bg-secondary: var(--plum-bg-secondary);
+  --tone-bg-elevate: var(--plum-bg-elevate);
   --tone-bg-hover: var(--plum-bg-hover);
   --tone-bg-active: var(--plum-bg-active);
   --tone-bg-disabled: var(--plum-bg-disabled);

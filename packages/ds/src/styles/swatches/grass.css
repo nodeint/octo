@@ -4,46 +4,79 @@
  * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
  */
 @import "@radix-ui/colors/grass.css";
+@import "@radix-ui/colors/grass-alpha.css";
 @import "@radix-ui/colors/grass-dark.css";
+@import "@radix-ui/colors/grass-dark-alpha.css";
 
 :root,
 .dark {
-  --grass-contrast: #fff;
+  --grass-contrast: var(--white-a12);
 
-  --grass-strong-bg: var(--grass-9);
-  --grass-strong-bg-hover: var(--grass-10);
-  --grass-strong-bg-disabled: color-mix(in oklab, var(--grass-9) 50%, transparent);
-  --grass-strong-fg: var(--grass-contrast);
-  --grass-strong-fg-subtle: color-mix(in oklab, var(--grass-contrast) 80%, transparent);
-  --grass-strong-fg-muted: color-mix(in oklab, var(--grass-contrast) 50%, transparent);
+  --grass-contrast-bg: var(--grass-a12);
+  --grass-contrast-bg-disabled: var(--grass-a11);
+  --grass-contrast-fg: var(--grass-1);
+  --grass-contrast-fg-subtle: var(--grass-2);
+  --grass-contrast-fg-muted: var(--grass-3);
 
-  --grass-subtle-bg: var(--grass-3);
-  --grass-subtle-bg-hover: var(--grass-4);
-  --grass-subtle-bg-active: var(--grass-5);
-  --grass-subtle-bg-disabled: color-mix(in oklab, var(--grass-subtle-bg) 50%, transparent);
+  --grass-strong-bg: var(--grass-a9);
+  --grass-strong-bg-hover: var(--grass-a10);
+  --grass-strong-bg-disabled: var(--grass-a6);
+  --grass-strong-fg: var(--white-a12);
+  --grass-strong-fg-subtle: var(--white-a11);
+  --grass-strong-fg-muted: var(--white-a8);
 
-  --grass-fg: var(--grass-11);
-  --grass-fg-subtle: color-mix(in oklab, var(--grass-fg) 80%, transparent);
-  --grass-fg-muted: color-mix(in oklab, var(--grass-fg) 60%, transparent);
-  --grass-bg: var(--grass-1);
-  --grass-bg-secondary: var(--grass-2);
-  --grass-bg-hover: var(--grass-4);
-  --grass-bg-active: var(--grass-5);
-  --grass-bg-disabled: color-mix(in oklab, var(--grass-2) 50%, transparent);
+  --grass-subtle-bg: var(--grass-a3);
+  --grass-subtle-bg-hover: var(--grass-a4);
+  --grass-subtle-bg-active: var(--grass-a4);
+  --grass-subtle-bg-disabled: var(--grass-a2);
 
-  --grass-border: var(--grass-6);
-  --grass-border-subtle: var(--grass-7);
-  --grass-border-muted: color-mix(in oklab, var(--grass-border) 50%, transparent);
+  --grass-fg: var(--grass-a11);
+  --grass-fg-subtle: var(--grass-a11);
+  --grass-fg-muted: var(--grass-a10);
+  
+  --grass-bg: #fff;
+  --grass-bg-page: var(--grass-2);
+  --grass-bg-elevate: #fff;
+  --grass-bg-secondary: var(--grass-a3);
+
+  --grass-bg-hover: var(--grass-a2);
+  --grass-bg-active: var(--grass-a3);
+  --grass-bg-disabled: var(--grass-a1);
+
+  --grass-border: var(--grass-a5);
+  --grass-border-subtle: var(--grass-a5);
+  --grass-border-muted: var(--grass-a3);
 }
 
 .dark {
-  --grass-border: var(--grass-8);
-  --grass-border-subtle: var(--grass-7);
+  --grass-subtle-bg: var(--grass-a5);
+  --grass-subtle-bg-hover: var(--grass-a6);
+  --grass-subtle-bg-active: var(--grass-a7);
+  --grass-subtle-bg-disabled: var(--grass-a4);
+
+  --grass-bg: var(--grass-2);
+  --grass-bg-page: var(--grass-1);
+  --grass-bg-elevate: var(--grass-2);
+  --grass-bg-secondary: var(--grass-a3);
+
+  --grass-bg-hover: var(--grass-a3);
+  --grass-bg-active: var(--grass-a4);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='grass-'] {
   --tone-contrast: var(--grass-contrast);
+
+  --tone-contrast-bg: var(--grass-contrast-bg);
+  --tone-contrast-bg-hover: var(--grass-contrast-bg-hover);
+  --tone-contrast-bg-active: var(--grass-contrast-bg-active);
+  --tone-contrast-bg-disabled: var(--grass-contrast-bg-disabled);
+  --tone-contrast-fg: var(--grass-contrast-fg);
+  --tone-contrast-fg-subtle: var(--grass-contrast-fg-subtle);
+  --tone-contrast-fg-muted: var(--grass-contrast-fg-muted);
+  --tone-contrast-border: var(--grass-contrast-border);
+  --tone-contrast-border-subtle: var(--grass-contrast-border-subtle);
+  --tone-contrast-border-muted: var(--grass-contrast-border-muted);
 
   --tone-strong-bg: var(--grass-strong-bg);
   --tone-strong-bg-hover: var(--grass-strong-bg-hover);
@@ -62,6 +95,7 @@
   --tone-fg-muted: var(--grass-fg-muted);
   --tone-bg: var(--grass-bg);
   --tone-bg-secondary: var(--grass-bg-secondary);
+  --tone-bg-elevate: var(--grass-bg-elevate);
   --tone-bg-hover: var(--grass-bg-hover);
   --tone-bg-active: var(--grass-bg-active);
   --tone-bg-disabled: var(--grass-bg-disabled);

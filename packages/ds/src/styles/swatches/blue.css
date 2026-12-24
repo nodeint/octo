@@ -4,46 +4,79 @@
  * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
  */
 @import "@radix-ui/colors/blue.css";
+@import "@radix-ui/colors/blue-alpha.css";
 @import "@radix-ui/colors/blue-dark.css";
+@import "@radix-ui/colors/blue-dark-alpha.css";
 
 :root,
 .dark {
-  --blue-contrast: #fff;
+  --blue-contrast: var(--white-a12);
 
-  --blue-strong-bg: var(--blue-9);
-  --blue-strong-bg-hover: var(--blue-10);
-  --blue-strong-bg-disabled: color-mix(in oklab, var(--blue-9) 50%, transparent);
-  --blue-strong-fg: var(--blue-contrast);
-  --blue-strong-fg-subtle: color-mix(in oklab, var(--blue-contrast) 80%, transparent);
-  --blue-strong-fg-muted: color-mix(in oklab, var(--blue-contrast) 50%, transparent);
+  --blue-contrast-bg: var(--blue-a12);
+  --blue-contrast-bg-disabled: var(--blue-a11);
+  --blue-contrast-fg: var(--blue-1);
+  --blue-contrast-fg-subtle: var(--blue-2);
+  --blue-contrast-fg-muted: var(--blue-3);
 
-  --blue-subtle-bg: var(--blue-3);
-  --blue-subtle-bg-hover: var(--blue-4);
-  --blue-subtle-bg-active: var(--blue-5);
-  --blue-subtle-bg-disabled: color-mix(in oklab, var(--blue-subtle-bg) 50%, transparent);
+  --blue-strong-bg: var(--blue-a9);
+  --blue-strong-bg-hover: var(--blue-a10);
+  --blue-strong-bg-disabled: var(--blue-a6);
+  --blue-strong-fg: var(--white-a12);
+  --blue-strong-fg-subtle: var(--white-a11);
+  --blue-strong-fg-muted: var(--white-a8);
 
-  --blue-fg: var(--blue-11);
-  --blue-fg-subtle: color-mix(in oklab, var(--blue-fg) 80%, transparent);
-  --blue-fg-muted: color-mix(in oklab, var(--blue-fg) 60%, transparent);
-  --blue-bg: var(--blue-1);
-  --blue-bg-secondary: var(--blue-2);
-  --blue-bg-hover: var(--blue-4);
-  --blue-bg-active: var(--blue-5);
-  --blue-bg-disabled: color-mix(in oklab, var(--blue-2) 50%, transparent);
+  --blue-subtle-bg: var(--blue-a3);
+  --blue-subtle-bg-hover: var(--blue-a4);
+  --blue-subtle-bg-active: var(--blue-a4);
+  --blue-subtle-bg-disabled: var(--blue-a2);
 
-  --blue-border: var(--blue-6);
-  --blue-border-subtle: var(--blue-7);
-  --blue-border-muted: color-mix(in oklab, var(--blue-border) 50%, transparent);
+  --blue-fg: var(--blue-a11);
+  --blue-fg-subtle: var(--blue-a11);
+  --blue-fg-muted: var(--blue-a10);
+  
+  --blue-bg: #fff;
+  --blue-bg-page: var(--blue-2);
+  --blue-bg-elevate: #fff;
+  --blue-bg-secondary: var(--blue-a3);
+
+  --blue-bg-hover: var(--blue-a2);
+  --blue-bg-active: var(--blue-a3);
+  --blue-bg-disabled: var(--blue-a1);
+
+  --blue-border: var(--blue-a5);
+  --blue-border-subtle: var(--blue-a5);
+  --blue-border-muted: var(--blue-a3);
 }
 
 .dark {
-  --blue-border: var(--blue-8);
-  --blue-border-subtle: var(--blue-7);
+  --blue-subtle-bg: var(--blue-a5);
+  --blue-subtle-bg-hover: var(--blue-a6);
+  --blue-subtle-bg-active: var(--blue-a7);
+  --blue-subtle-bg-disabled: var(--blue-a4);
+
+  --blue-bg: var(--blue-2);
+  --blue-bg-page: var(--blue-1);
+  --blue-bg-elevate: var(--blue-2);
+  --blue-bg-secondary: var(--blue-a3);
+
+  --blue-bg-hover: var(--blue-a3);
+  --blue-bg-active: var(--blue-a4);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='blue-'] {
   --tone-contrast: var(--blue-contrast);
+
+  --tone-contrast-bg: var(--blue-contrast-bg);
+  --tone-contrast-bg-hover: var(--blue-contrast-bg-hover);
+  --tone-contrast-bg-active: var(--blue-contrast-bg-active);
+  --tone-contrast-bg-disabled: var(--blue-contrast-bg-disabled);
+  --tone-contrast-fg: var(--blue-contrast-fg);
+  --tone-contrast-fg-subtle: var(--blue-contrast-fg-subtle);
+  --tone-contrast-fg-muted: var(--blue-contrast-fg-muted);
+  --tone-contrast-border: var(--blue-contrast-border);
+  --tone-contrast-border-subtle: var(--blue-contrast-border-subtle);
+  --tone-contrast-border-muted: var(--blue-contrast-border-muted);
 
   --tone-strong-bg: var(--blue-strong-bg);
   --tone-strong-bg-hover: var(--blue-strong-bg-hover);
@@ -62,6 +95,7 @@
   --tone-fg-muted: var(--blue-fg-muted);
   --tone-bg: var(--blue-bg);
   --tone-bg-secondary: var(--blue-bg-secondary);
+  --tone-bg-elevate: var(--blue-bg-elevate);
   --tone-bg-hover: var(--blue-bg-hover);
   --tone-bg-active: var(--blue-bg-active);
   --tone-bg-disabled: var(--blue-bg-disabled);

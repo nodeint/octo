@@ -4,46 +4,79 @@
  * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
  */
 @import "@radix-ui/colors/red.css";
+@import "@radix-ui/colors/red-alpha.css";
 @import "@radix-ui/colors/red-dark.css";
+@import "@radix-ui/colors/red-dark-alpha.css";
 
 :root,
 .dark {
-  --red-contrast: #fff;
+  --red-contrast: var(--white-a12);
 
-  --red-strong-bg: var(--red-9);
-  --red-strong-bg-hover: var(--red-10);
-  --red-strong-bg-disabled: color-mix(in oklab, var(--red-9) 50%, transparent);
-  --red-strong-fg: var(--red-contrast);
-  --red-strong-fg-subtle: color-mix(in oklab, var(--red-contrast) 80%, transparent);
-  --red-strong-fg-muted: color-mix(in oklab, var(--red-contrast) 50%, transparent);
+  --red-contrast-bg: var(--red-a12);
+  --red-contrast-bg-disabled: var(--red-a11);
+  --red-contrast-fg: var(--red-1);
+  --red-contrast-fg-subtle: var(--red-2);
+  --red-contrast-fg-muted: var(--red-3);
 
-  --red-subtle-bg: var(--red-4);
-  --red-subtle-bg-hover: var(--red-5);
-  --red-subtle-bg-active: var(--red-6);
-  --red-subtle-bg-disabled: color-mix(in oklab, var(--red-subtle-bg) 50%, transparent);
+  --red-strong-bg: var(--red-a9);
+  --red-strong-bg-hover: var(--red-a10);
+  --red-strong-bg-disabled: var(--red-a6);
+  --red-strong-fg: var(--white-a12);
+  --red-strong-fg-subtle: var(--white-a11);
+  --red-strong-fg-muted: var(--white-a8);
 
-  --red-fg: var(--red-10);
-  --red-fg-subtle: color-mix(in oklab, var(--red-fg) 80%, transparent);
-  --red-fg-muted: color-mix(in oklab, var(--red-fg) 60%, transparent);
-  --red-bg: var(--red-1);
-  --red-bg-secondary: var(--red-2);
-  --red-bg-hover: var(--red-4);
-  --red-bg-active: var(--red-5);
-  --red-bg-disabled: color-mix(in oklab, var(--red-2) 50%, transparent);
+  --red-subtle-bg: var(--red-a3);
+  --red-subtle-bg-hover: var(--red-a4);
+  --red-subtle-bg-active: var(--red-a4);
+  --red-subtle-bg-disabled: var(--red-a2);
 
-  --red-border: var(--red-6);
-  --red-border-subtle: var(--red-7);
-  --red-border-muted: color-mix(in oklab, var(--red-border) 50%, transparent);
+  --red-fg: var(--red-a11);
+  --red-fg-subtle: var(--red-a11);
+  --red-fg-muted: var(--red-a10);
+  
+  --red-bg: #fff;
+  --red-bg-page: var(--red-2);
+  --red-bg-elevate: #fff;
+  --red-bg-secondary: var(--red-a3);
+
+  --red-bg-hover: var(--red-a2);
+  --red-bg-active: var(--red-a3);
+  --red-bg-disabled: var(--red-a1);
+
+  --red-border: var(--red-a5);
+  --red-border-subtle: var(--red-a5);
+  --red-border-muted: var(--red-a3);
 }
 
 .dark {
-  --red-border: var(--red-8);
-  --red-border-subtle: var(--red-7);
+  --red-subtle-bg: var(--red-a5);
+  --red-subtle-bg-hover: var(--red-a6);
+  --red-subtle-bg-active: var(--red-a7);
+  --red-subtle-bg-disabled: var(--red-a4);
+
+  --red-bg: var(--red-2);
+  --red-bg-page: var(--red-1);
+  --red-bg-elevate: var(--red-2);
+  --red-bg-secondary: var(--red-a3);
+
+  --red-bg-hover: var(--red-a3);
+  --red-bg-active: var(--red-a4);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='red-'] {
   --tone-contrast: var(--red-contrast);
+
+  --tone-contrast-bg: var(--red-contrast-bg);
+  --tone-contrast-bg-hover: var(--red-contrast-bg-hover);
+  --tone-contrast-bg-active: var(--red-contrast-bg-active);
+  --tone-contrast-bg-disabled: var(--red-contrast-bg-disabled);
+  --tone-contrast-fg: var(--red-contrast-fg);
+  --tone-contrast-fg-subtle: var(--red-contrast-fg-subtle);
+  --tone-contrast-fg-muted: var(--red-contrast-fg-muted);
+  --tone-contrast-border: var(--red-contrast-border);
+  --tone-contrast-border-subtle: var(--red-contrast-border-subtle);
+  --tone-contrast-border-muted: var(--red-contrast-border-muted);
 
   --tone-strong-bg: var(--red-strong-bg);
   --tone-strong-bg-hover: var(--red-strong-bg-hover);
@@ -62,6 +95,7 @@
   --tone-fg-muted: var(--red-fg-muted);
   --tone-bg: var(--red-bg);
   --tone-bg-secondary: var(--red-bg-secondary);
+  --tone-bg-elevate: var(--red-bg-elevate);
   --tone-bg-hover: var(--red-bg-hover);
   --tone-bg-active: var(--red-bg-active);
   --tone-bg-disabled: var(--red-bg-disabled);

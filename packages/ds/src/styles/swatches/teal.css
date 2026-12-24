@@ -4,48 +4,79 @@
  * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
  */
 @import "@radix-ui/colors/teal.css";
-@import "@radix-ui/colors/teal-dark.css";
 @import "@radix-ui/colors/teal-alpha.css";
+@import "@radix-ui/colors/teal-dark.css";
 @import "@radix-ui/colors/teal-dark-alpha.css";
 
 :root,
 .dark {
   --teal-contrast: var(--white-a12);
 
+  --teal-contrast-bg: var(--teal-a12);
+  --teal-contrast-bg-disabled: var(--teal-a11);
+  --teal-contrast-fg: var(--teal-1);
+  --teal-contrast-fg-subtle: var(--teal-2);
+  --teal-contrast-fg-muted: var(--teal-3);
+
   --teal-strong-bg: var(--teal-a9);
   --teal-strong-bg-hover: var(--teal-a10);
-  --teal-strong-bg-disabled: var(--teal-a8);
+  --teal-strong-bg-disabled: var(--teal-a6);
   --teal-strong-fg: var(--white-a12);
   --teal-strong-fg-subtle: var(--white-a11);
-  --teal-strong-fg-muted: var(--white-a10);
+  --teal-strong-fg-muted: var(--white-a8);
 
-  --teal-subtle-bg: var(--teal-3);
-  --teal-subtle-bg-hover: var(--teal-4);
-  --teal-subtle-bg-active: var(--teal-5);
-  --teal-subtle-bg-disabled: color-mix(in oklab, var(--teal-subtle-bg) 50%, transparent);
+  --teal-subtle-bg: var(--teal-a3);
+  --teal-subtle-bg-hover: var(--teal-a4);
+  --teal-subtle-bg-active: var(--teal-a4);
+  --teal-subtle-bg-disabled: var(--teal-a2);
 
-  --teal-fg: var(--teal-11);
-  --teal-fg-subtle: color-mix(in oklab, var(--teal-fg) 80%, transparent);
-  --teal-fg-muted: color-mix(in oklab, var(--teal-fg) 60%, transparent);
-  --teal-bg: var(--teal-1);
-  --teal-bg-secondary: var(--teal-2);
-  --teal-bg-hover: var(--teal-4);
-  --teal-bg-active: var(--teal-5);
-  --teal-bg-disabled: color-mix(in oklab, var(--teal-2) 50%, transparent);
+  --teal-fg: var(--teal-a11);
+  --teal-fg-subtle: var(--teal-a11);
+  --teal-fg-muted: var(--teal-a10);
+  
+  --teal-bg: #fff;
+  --teal-bg-page: var(--teal-2);
+  --teal-bg-elevate: #fff;
+  --teal-bg-secondary: var(--teal-a3);
 
-  --teal-border: var(--teal-6);
-  --teal-border-subtle: var(--teal-7);
-  --teal-border-muted: color-mix(in oklab, var(--teal-border) 50%, transparent);
+  --teal-bg-hover: var(--teal-a2);
+  --teal-bg-active: var(--teal-a3);
+  --teal-bg-disabled: var(--teal-a1);
+
+  --teal-border: var(--teal-a5);
+  --teal-border-subtle: var(--teal-a5);
+  --teal-border-muted: var(--teal-a3);
 }
 
 .dark {
-  --teal-border: var(--teal-8);
-  --teal-border-subtle: var(--teal-7);
+  --teal-subtle-bg: var(--teal-a5);
+  --teal-subtle-bg-hover: var(--teal-a6);
+  --teal-subtle-bg-active: var(--teal-a7);
+  --teal-subtle-bg-disabled: var(--teal-a4);
+
+  --teal-bg: var(--teal-2);
+  --teal-bg-page: var(--teal-1);
+  --teal-bg-elevate: var(--teal-2);
+  --teal-bg-secondary: var(--teal-a3);
+
+  --teal-bg-hover: var(--teal-a3);
+  --teal-bg-active: var(--teal-a4);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='teal-'] {
   --tone-contrast: var(--teal-contrast);
+
+  --tone-contrast-bg: var(--teal-contrast-bg);
+  --tone-contrast-bg-hover: var(--teal-contrast-bg-hover);
+  --tone-contrast-bg-active: var(--teal-contrast-bg-active);
+  --tone-contrast-bg-disabled: var(--teal-contrast-bg-disabled);
+  --tone-contrast-fg: var(--teal-contrast-fg);
+  --tone-contrast-fg-subtle: var(--teal-contrast-fg-subtle);
+  --tone-contrast-fg-muted: var(--teal-contrast-fg-muted);
+  --tone-contrast-border: var(--teal-contrast-border);
+  --tone-contrast-border-subtle: var(--teal-contrast-border-subtle);
+  --tone-contrast-border-muted: var(--teal-contrast-border-muted);
 
   --tone-strong-bg: var(--teal-strong-bg);
   --tone-strong-bg-hover: var(--teal-strong-bg-hover);
@@ -64,6 +95,7 @@
   --tone-fg-muted: var(--teal-fg-muted);
   --tone-bg: var(--teal-bg);
   --tone-bg-secondary: var(--teal-bg-secondary);
+  --tone-bg-elevate: var(--teal-bg-elevate);
   --tone-bg-hover: var(--teal-bg-hover);
   --tone-bg-active: var(--teal-bg-active);
   --tone-bg-disabled: var(--teal-bg-disabled);

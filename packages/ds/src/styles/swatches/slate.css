@@ -4,55 +4,79 @@
  * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
  */
 @import "@radix-ui/colors/slate.css";
+@import "@radix-ui/colors/slate-alpha.css";
 @import "@radix-ui/colors/slate-dark.css";
+@import "@radix-ui/colors/slate-dark-alpha.css";
 
 :root,
 .dark {
-  --slate-contrast: #fff;
+  --slate-contrast: var(--white-a12);
 
-  --slate-strong-bg: var(--slate-9);
-  --slate-strong-bg-hover: var(--slate-10);
-  --slate-strong-bg-disabled: color-mix(in oklab, var(--slate-9) 50%, transparent);
-  --slate-strong-fg: var(--slate-contrast);
-  --slate-strong-fg-subtle: color-mix(in oklab, var(--slate-contrast) 80%, transparent);
-  --slate-strong-fg-muted: color-mix(in oklab, var(--slate-contrast) 50%, transparent);
+  --slate-contrast-bg: var(--slate-a12);
+  --slate-contrast-bg-disabled: var(--slate-a11);
+  --slate-contrast-fg: var(--slate-1);
+  --slate-contrast-fg-subtle: var(--slate-2);
+  --slate-contrast-fg-muted: var(--slate-3);
 
-  --slate-subtle-bg: var(--slate-3);
-  --slate-subtle-bg-hover: var(--slate-4);
-  --slate-subtle-bg-active: var(--slate-5);
-  --slate-subtle-bg-disabled: color-mix(in oklab, var(--slate-subtle-bg) 50%, transparent);
+  --slate-strong-bg: var(--slate-a9);
+  --slate-strong-bg-hover: var(--slate-a10);
+  --slate-strong-bg-disabled: var(--slate-a6);
+  --slate-strong-fg: var(--white-a12);
+  --slate-strong-fg-subtle: var(--white-a11);
+  --slate-strong-fg-muted: var(--white-a8);
 
-  --slate-fg: var(--slate-12);
-  --slate-fg-subtle: color-mix(in oklab, var(--slate-fg) 80%, transparent);
-  --slate-fg-muted: color-mix(in oklab, var(--slate-fg) 60%, transparent);
-  --slate-bg: var(--slate-1);
+  --slate-subtle-bg: var(--slate-a3);
+  --slate-subtle-bg-hover: var(--slate-a4);
+  --slate-subtle-bg-active: var(--slate-a4);
+  --slate-subtle-bg-disabled: var(--slate-a2);
+
+  --slate-fg: var(--slate-a12);
+  --slate-fg-subtle: var(--slate-a11);
+  --slate-fg-muted: var(--slate-a10);
+  
+  --slate-bg: #fff;
   --slate-bg-page: var(--slate-2);
-  --slate-bg-elevate: var(--slate-1);
-  --slate-bg-secondary: var(--slate-3);
-  --slate-bg-hover: var(--slate-4);
-  --slate-bg-active: var(--slate-5);
-  --slate-bg-disabled: color-mix(in oklab, var(--slate-bg-secondary) 50%, transparent);
+  --slate-bg-elevate: #fff;
+  --slate-bg-secondary: var(--slate-a3);
 
-  --slate-border: var(--slate-6);
-  --slate-border-subtle: var(--slate-7);
-  --slate-border-muted: color-mix(in oklab, var(--slate-border) 50%, transparent);
+  --slate-bg-hover: var(--slate-a2);
+  --slate-bg-active: var(--slate-a3);
+  --slate-bg-disabled: var(--slate-a1);
+
+  --slate-border: var(--slate-a5);
+  --slate-border-subtle: var(--slate-a5);
+  --slate-border-muted: var(--slate-a3);
 }
 
 .dark {
+  --slate-subtle-bg: var(--slate-a5);
+  --slate-subtle-bg-hover: var(--slate-a6);
+  --slate-subtle-bg-active: var(--slate-a7);
+  --slate-subtle-bg-disabled: var(--slate-a4);
+
   --slate-bg: var(--slate-2);
   --slate-bg-page: var(--slate-1);
-  --slate-bg-elevate: var(--slate-3);
-  --slate-bg-secondary: var(--slate-5);
-  --slate-bg-hover: var(--slate-4);
-  --slate-bg-active: var(--slate-5);
+  --slate-bg-elevate: var(--slate-2);
+  --slate-bg-secondary: var(--slate-a3);
 
-  --slate-border: var(--slate-8);
-  --slate-border-subtle: var(--slate-7);
+  --slate-bg-hover: var(--slate-a3);
+  --slate-bg-active: var(--slate-a4);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='slate-'] {
   --tone-contrast: var(--slate-contrast);
+
+  --tone-contrast-bg: var(--slate-contrast-bg);
+  --tone-contrast-bg-hover: var(--slate-contrast-bg-hover);
+  --tone-contrast-bg-active: var(--slate-contrast-bg-active);
+  --tone-contrast-bg-disabled: var(--slate-contrast-bg-disabled);
+  --tone-contrast-fg: var(--slate-contrast-fg);
+  --tone-contrast-fg-subtle: var(--slate-contrast-fg-subtle);
+  --tone-contrast-fg-muted: var(--slate-contrast-fg-muted);
+  --tone-contrast-border: var(--slate-contrast-border);
+  --tone-contrast-border-subtle: var(--slate-contrast-border-subtle);
+  --tone-contrast-border-muted: var(--slate-contrast-border-muted);
 
   --tone-strong-bg: var(--slate-strong-bg);
   --tone-strong-bg-hover: var(--slate-strong-bg-hover);

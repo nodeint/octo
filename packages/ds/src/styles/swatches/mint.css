@@ -4,46 +4,79 @@
  * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
  */
 @import "@radix-ui/colors/mint.css";
+@import "@radix-ui/colors/mint-alpha.css";
 @import "@radix-ui/colors/mint-dark.css";
+@import "@radix-ui/colors/mint-dark-alpha.css";
 
 :root,
 .dark {
-  --mint-contrast: #1c2024;
+  --mint-contrast: var(--black-a12);
 
-  --mint-strong-bg: var(--mint-9);
-  --mint-strong-bg-hover: var(--mint-10);
-  --mint-strong-bg-disabled: color-mix(in oklab, var(--mint-9) 50%, transparent);
-  --mint-strong-fg: var(--mint-contrast);
-  --mint-strong-fg-subtle: color-mix(in oklab, var(--mint-contrast) 80%, transparent);
-  --mint-strong-fg-muted: color-mix(in oklab, var(--mint-contrast) 50%, transparent);
+  --mint-contrast-bg: var(--mint-a12);
+  --mint-contrast-bg-disabled: var(--mint-a11);
+  --mint-contrast-fg: var(--mint-1);
+  --mint-contrast-fg-subtle: var(--mint-2);
+  --mint-contrast-fg-muted: var(--mint-3);
 
-  --mint-subtle-bg: var(--mint-3);
-  --mint-subtle-bg-hover: var(--mint-4);
-  --mint-subtle-bg-active: var(--mint-5);
-  --mint-subtle-bg-disabled: color-mix(in oklab, var(--mint-subtle-bg) 50%, transparent);
+  --mint-strong-bg: var(--mint-a9);
+  --mint-strong-bg-hover: var(--mint-a10);
+  --mint-strong-bg-disabled: var(--mint-a6);
+  --mint-strong-fg: var(--black-a12);
+  --mint-strong-fg-subtle: var(--black-a11);
+  --mint-strong-fg-muted: var(--black-a8);
 
-  --mint-fg: var(--mint-11);
-  --mint-fg-subtle: color-mix(in oklab, var(--mint-fg) 80%, transparent);
-  --mint-fg-muted: color-mix(in oklab, var(--mint-fg) 60%, transparent);
-  --mint-bg: var(--mint-1);
-  --mint-bg-secondary: var(--mint-2);
-  --mint-bg-hover: var(--mint-4);
-  --mint-bg-active: var(--mint-5);
-  --mint-bg-disabled: color-mix(in oklab, var(--mint-2) 50%, transparent);
+  --mint-subtle-bg: var(--mint-a3);
+  --mint-subtle-bg-hover: var(--mint-a4);
+  --mint-subtle-bg-active: var(--mint-a4);
+  --mint-subtle-bg-disabled: var(--mint-a2);
 
-  --mint-border: var(--mint-6);
-  --mint-border-subtle: var(--mint-7);
-  --mint-border-muted: color-mix(in oklab, var(--mint-border) 50%, transparent);
+  --mint-fg: var(--mint-a11);
+  --mint-fg-subtle: var(--mint-a11);
+  --mint-fg-muted: var(--mint-a10);
+  
+  --mint-bg: #fff;
+  --mint-bg-page: var(--mint-2);
+  --mint-bg-elevate: #fff;
+  --mint-bg-secondary: var(--mint-a3);
+
+  --mint-bg-hover: var(--mint-a2);
+  --mint-bg-active: var(--mint-a3);
+  --mint-bg-disabled: var(--mint-a1);
+
+  --mint-border: var(--mint-a5);
+  --mint-border-subtle: var(--mint-a5);
+  --mint-border-muted: var(--mint-a3);
 }
 
 .dark {
-  --mint-border: var(--mint-8);
-  --mint-border-subtle: var(--mint-7);
+  --mint-subtle-bg: var(--mint-a5);
+  --mint-subtle-bg-hover: var(--mint-a6);
+  --mint-subtle-bg-active: var(--mint-a7);
+  --mint-subtle-bg-disabled: var(--mint-a4);
+
+  --mint-bg: var(--mint-2);
+  --mint-bg-page: var(--mint-1);
+  --mint-bg-elevate: var(--mint-2);
+  --mint-bg-secondary: var(--mint-a3);
+
+  --mint-bg-hover: var(--mint-a3);
+  --mint-bg-active: var(--mint-a4);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='mint-'] {
   --tone-contrast: var(--mint-contrast);
+
+  --tone-contrast-bg: var(--mint-contrast-bg);
+  --tone-contrast-bg-hover: var(--mint-contrast-bg-hover);
+  --tone-contrast-bg-active: var(--mint-contrast-bg-active);
+  --tone-contrast-bg-disabled: var(--mint-contrast-bg-disabled);
+  --tone-contrast-fg: var(--mint-contrast-fg);
+  --tone-contrast-fg-subtle: var(--mint-contrast-fg-subtle);
+  --tone-contrast-fg-muted: var(--mint-contrast-fg-muted);
+  --tone-contrast-border: var(--mint-contrast-border);
+  --tone-contrast-border-subtle: var(--mint-contrast-border-subtle);
+  --tone-contrast-border-muted: var(--mint-contrast-border-muted);
 
   --tone-strong-bg: var(--mint-strong-bg);
   --tone-strong-bg-hover: var(--mint-strong-bg-hover);
@@ -62,6 +95,7 @@
   --tone-fg-muted: var(--mint-fg-muted);
   --tone-bg: var(--mint-bg);
   --tone-bg-secondary: var(--mint-bg-secondary);
+  --tone-bg-elevate: var(--mint-bg-elevate);
   --tone-bg-hover: var(--mint-bg-hover);
   --tone-bg-active: var(--mint-bg-active);
   --tone-bg-disabled: var(--mint-bg-disabled);

@@ -4,55 +4,79 @@
  * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
  */
 @import "@radix-ui/colors/olive.css";
+@import "@radix-ui/colors/olive-alpha.css";
 @import "@radix-ui/colors/olive-dark.css";
+@import "@radix-ui/colors/olive-dark-alpha.css";
 
 :root,
 .dark {
-  --olive-contrast: #fff;
+  --olive-contrast: var(--white-a12);
 
-  --olive-strong-bg: var(--olive-9);
-  --olive-strong-bg-hover: var(--olive-10);
-  --olive-strong-bg-disabled: color-mix(in oklab, var(--olive-9) 50%, transparent);
-  --olive-strong-fg: var(--olive-contrast);
-  --olive-strong-fg-subtle: color-mix(in oklab, var(--olive-contrast) 80%, transparent);
-  --olive-strong-fg-muted: color-mix(in oklab, var(--olive-contrast) 50%, transparent);
+  --olive-contrast-bg: var(--olive-a12);
+  --olive-contrast-bg-disabled: var(--olive-a11);
+  --olive-contrast-fg: var(--olive-1);
+  --olive-contrast-fg-subtle: var(--olive-2);
+  --olive-contrast-fg-muted: var(--olive-3);
 
-  --olive-subtle-bg: var(--olive-3);
-  --olive-subtle-bg-hover: var(--olive-4);
-  --olive-subtle-bg-active: var(--olive-5);
-  --olive-subtle-bg-disabled: color-mix(in oklab, var(--olive-subtle-bg) 50%, transparent);
+  --olive-strong-bg: var(--olive-a9);
+  --olive-strong-bg-hover: var(--olive-a10);
+  --olive-strong-bg-disabled: var(--olive-a6);
+  --olive-strong-fg: var(--white-a12);
+  --olive-strong-fg-subtle: var(--white-a11);
+  --olive-strong-fg-muted: var(--white-a8);
 
-  --olive-fg: var(--olive-12);
-  --olive-fg-subtle: color-mix(in oklab, var(--olive-fg) 80%, transparent);
-  --olive-fg-muted: color-mix(in oklab, var(--olive-fg) 60%, transparent);
-  --olive-bg: var(--olive-1);
+  --olive-subtle-bg: var(--olive-a3);
+  --olive-subtle-bg-hover: var(--olive-a4);
+  --olive-subtle-bg-active: var(--olive-a4);
+  --olive-subtle-bg-disabled: var(--olive-a2);
+
+  --olive-fg: var(--olive-a12);
+  --olive-fg-subtle: var(--olive-a11);
+  --olive-fg-muted: var(--olive-a10);
+  
+  --olive-bg: #fff;
   --olive-bg-page: var(--olive-2);
-  --olive-bg-elevate: var(--olive-1);
-  --olive-bg-secondary: var(--olive-3);
-  --olive-bg-hover: var(--olive-4);
-  --olive-bg-active: var(--olive-5);
-  --olive-bg-disabled: color-mix(in oklab, var(--olive-bg-secondary) 50%, transparent);
+  --olive-bg-elevate: #fff;
+  --olive-bg-secondary: var(--olive-a3);
 
-  --olive-border: var(--olive-6);
-  --olive-border-subtle: var(--olive-7);
-  --olive-border-muted: color-mix(in oklab, var(--olive-border) 50%, transparent);
+  --olive-bg-hover: var(--olive-a2);
+  --olive-bg-active: var(--olive-a3);
+  --olive-bg-disabled: var(--olive-a1);
+
+  --olive-border: var(--olive-a5);
+  --olive-border-subtle: var(--olive-a5);
+  --olive-border-muted: var(--olive-a3);
 }
 
 .dark {
+  --olive-subtle-bg: var(--olive-a5);
+  --olive-subtle-bg-hover: var(--olive-a6);
+  --olive-subtle-bg-active: var(--olive-a7);
+  --olive-subtle-bg-disabled: var(--olive-a4);
+
   --olive-bg: var(--olive-2);
   --olive-bg-page: var(--olive-1);
-  --olive-bg-elevate: var(--olive-3);
-  --olive-bg-secondary: var(--olive-5);
-  --olive-bg-hover: var(--olive-6);
-  --olive-bg-active: var(--olive-7);
+  --olive-bg-elevate: var(--olive-2);
+  --olive-bg-secondary: var(--olive-a3);
 
-  --olive-border: var(--olive-8);
-  --olive-border-subtle: var(--olive-7);
+  --olive-bg-hover: var(--olive-a3);
+  --olive-bg-active: var(--olive-a4);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='olive-'] {
   --tone-contrast: var(--olive-contrast);
+
+  --tone-contrast-bg: var(--olive-contrast-bg);
+  --tone-contrast-bg-hover: var(--olive-contrast-bg-hover);
+  --tone-contrast-bg-active: var(--olive-contrast-bg-active);
+  --tone-contrast-bg-disabled: var(--olive-contrast-bg-disabled);
+  --tone-contrast-fg: var(--olive-contrast-fg);
+  --tone-contrast-fg-subtle: var(--olive-contrast-fg-subtle);
+  --tone-contrast-fg-muted: var(--olive-contrast-fg-muted);
+  --tone-contrast-border: var(--olive-contrast-border);
+  --tone-contrast-border-subtle: var(--olive-contrast-border-subtle);
+  --tone-contrast-border-muted: var(--olive-contrast-border-muted);
 
   --tone-strong-bg: var(--olive-strong-bg);
   --tone-strong-bg-hover: var(--olive-strong-bg-hover);

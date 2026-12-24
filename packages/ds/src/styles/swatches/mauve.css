@@ -4,55 +4,79 @@
  * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
  */
 @import "@radix-ui/colors/mauve.css";
+@import "@radix-ui/colors/mauve-alpha.css";
 @import "@radix-ui/colors/mauve-dark.css";
+@import "@radix-ui/colors/mauve-dark-alpha.css";
 
 :root,
 .dark {
-  --mauve-contrast: #fff;
+  --mauve-contrast: var(--white-a12);
 
-  --mauve-strong-bg: var(--mauve-9);
-  --mauve-strong-bg-hover: var(--mauve-10);
-  --mauve-strong-bg-disabled: color-mix(in oklab, var(--mauve-9) 50%, transparent);
-  --mauve-strong-fg: var(--mauve-contrast);
-  --mauve-strong-fg-subtle: color-mix(in oklab, var(--mauve-contrast) 80%, transparent);
-  --mauve-strong-fg-muted: color-mix(in oklab, var(--mauve-contrast) 50%, transparent);
+  --mauve-contrast-bg: var(--mauve-a12);
+  --mauve-contrast-bg-disabled: var(--mauve-a11);
+  --mauve-contrast-fg: var(--mauve-1);
+  --mauve-contrast-fg-subtle: var(--mauve-2);
+  --mauve-contrast-fg-muted: var(--mauve-3);
 
-  --mauve-subtle-bg: var(--mauve-3);
-  --mauve-subtle-bg-hover: var(--mauve-4);
-  --mauve-subtle-bg-active: var(--mauve-5);
-  --mauve-subtle-bg-disabled: color-mix(in oklab, var(--mauve-subtle-bg) 50%, transparent);
+  --mauve-strong-bg: var(--mauve-a9);
+  --mauve-strong-bg-hover: var(--mauve-a10);
+  --mauve-strong-bg-disabled: var(--mauve-a6);
+  --mauve-strong-fg: var(--white-a12);
+  --mauve-strong-fg-subtle: var(--white-a11);
+  --mauve-strong-fg-muted: var(--white-a8);
 
-  --mauve-fg: var(--mauve-12);
-  --mauve-fg-subtle: color-mix(in oklab, var(--mauve-fg) 80%, transparent);
-  --mauve-fg-muted: color-mix(in oklab, var(--mauve-fg) 60%, transparent);
-  --mauve-bg: var(--mauve-1);
+  --mauve-subtle-bg: var(--mauve-a3);
+  --mauve-subtle-bg-hover: var(--mauve-a4);
+  --mauve-subtle-bg-active: var(--mauve-a4);
+  --mauve-subtle-bg-disabled: var(--mauve-a2);
+
+  --mauve-fg: var(--mauve-a12);
+  --mauve-fg-subtle: var(--mauve-a11);
+  --mauve-fg-muted: var(--mauve-a10);
+  
+  --mauve-bg: #fff;
   --mauve-bg-page: var(--mauve-2);
-  --mauve-bg-elevate: var(--mauve-1);
-  --mauve-bg-secondary: var(--mauve-3);
-  --mauve-bg-hover: var(--mauve-4);
-  --mauve-bg-active: var(--mauve-5);
-  --mauve-bg-disabled: color-mix(in oklab, var(--mauve-bg-secondary) 50%, transparent);
+  --mauve-bg-elevate: #fff;
+  --mauve-bg-secondary: var(--mauve-a3);
 
-  --mauve-border: var(--mauve-6);
-  --mauve-border-subtle: var(--mauve-7);
-  --mauve-border-muted: color-mix(in oklab, var(--mauve-border) 50%, transparent);
+  --mauve-bg-hover: var(--mauve-a2);
+  --mauve-bg-active: var(--mauve-a3);
+  --mauve-bg-disabled: var(--mauve-a1);
+
+  --mauve-border: var(--mauve-a5);
+  --mauve-border-subtle: var(--mauve-a5);
+  --mauve-border-muted: var(--mauve-a3);
 }
 
 .dark {
+  --mauve-subtle-bg: var(--mauve-a5);
+  --mauve-subtle-bg-hover: var(--mauve-a6);
+  --mauve-subtle-bg-active: var(--mauve-a7);
+  --mauve-subtle-bg-disabled: var(--mauve-a4);
+
   --mauve-bg: var(--mauve-2);
   --mauve-bg-page: var(--mauve-1);
-  --mauve-bg-elevate: var(--mauve-3);
-  --mauve-bg-secondary: var(--mauve-5);
-  --mauve-bg-hover: var(--mauve-6);
-  --mauve-bg-active: var(--mauve-7);
+  --mauve-bg-elevate: var(--mauve-2);
+  --mauve-bg-secondary: var(--mauve-a3);
 
-  --mauve-border: var(--mauve-8);
-  --mauve-border-subtle: var(--mauve-7);
+  --mauve-bg-hover: var(--mauve-a3);
+  --mauve-bg-active: var(--mauve-a4);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='mauve-'] {
   --tone-contrast: var(--mauve-contrast);
+
+  --tone-contrast-bg: var(--mauve-contrast-bg);
+  --tone-contrast-bg-hover: var(--mauve-contrast-bg-hover);
+  --tone-contrast-bg-active: var(--mauve-contrast-bg-active);
+  --tone-contrast-bg-disabled: var(--mauve-contrast-bg-disabled);
+  --tone-contrast-fg: var(--mauve-contrast-fg);
+  --tone-contrast-fg-subtle: var(--mauve-contrast-fg-subtle);
+  --tone-contrast-fg-muted: var(--mauve-contrast-fg-muted);
+  --tone-contrast-border: var(--mauve-contrast-border);
+  --tone-contrast-border-subtle: var(--mauve-contrast-border-subtle);
+  --tone-contrast-border-muted: var(--mauve-contrast-border-muted);
 
   --tone-strong-bg: var(--mauve-strong-bg);
   --tone-strong-bg-hover: var(--mauve-strong-bg-hover);

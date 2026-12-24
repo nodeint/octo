@@ -4,46 +4,79 @@
  * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
  */
 @import "@radix-ui/colors/orange.css";
+@import "@radix-ui/colors/orange-alpha.css";
 @import "@radix-ui/colors/orange-dark.css";
+@import "@radix-ui/colors/orange-dark-alpha.css";
 
 :root,
 .dark {
-  --orange-contrast: #fff;
+  --orange-contrast: var(--white-a12);
 
-  --orange-strong-bg: var(--orange-9);
-  --orange-strong-bg-hover: var(--orange-10);
-  --orange-strong-bg-disabled: color-mix(in oklab, var(--orange-9) 50%, transparent);
-  --orange-strong-fg: var(--orange-contrast);
-  --orange-strong-fg-subtle: color-mix(in oklab, var(--orange-contrast) 80%, transparent);
-  --orange-strong-fg-muted: color-mix(in oklab, var(--orange-contrast) 50%, transparent);
+  --orange-contrast-bg: var(--orange-a12);
+  --orange-contrast-bg-disabled: var(--orange-a11);
+  --orange-contrast-fg: var(--orange-1);
+  --orange-contrast-fg-subtle: var(--orange-2);
+  --orange-contrast-fg-muted: var(--orange-3);
 
-  --orange-subtle-bg: var(--orange-3);
-  --orange-subtle-bg-hover: var(--orange-4);
-  --orange-subtle-bg-active: var(--orange-5);
-  --orange-subtle-bg-disabled: color-mix(in oklab, var(--orange-subtle-bg) 50%, transparent);
+  --orange-strong-bg: var(--orange-a9);
+  --orange-strong-bg-hover: var(--orange-a10);
+  --orange-strong-bg-disabled: var(--orange-a6);
+  --orange-strong-fg: var(--white-a12);
+  --orange-strong-fg-subtle: var(--white-a11);
+  --orange-strong-fg-muted: var(--white-a8);
 
-  --orange-fg: var(--orange-11);
-  --orange-fg-subtle: color-mix(in oklab, var(--orange-fg) 80%, transparent);
-  --orange-fg-muted: color-mix(in oklab, var(--orange-fg) 60%, transparent);
-  --orange-bg: var(--orange-1);
-  --orange-bg-secondary: var(--orange-2);
-  --orange-bg-hover: var(--orange-4);
-  --orange-bg-active: var(--orange-5);
-  --orange-bg-disabled: color-mix(in oklab, var(--orange-2) 50%, transparent);
+  --orange-subtle-bg: var(--orange-a3);
+  --orange-subtle-bg-hover: var(--orange-a4);
+  --orange-subtle-bg-active: var(--orange-a4);
+  --orange-subtle-bg-disabled: var(--orange-a2);
 
-  --orange-border: var(--orange-6);
-  --orange-border-subtle: var(--orange-7);
-  --orange-border-muted: color-mix(in oklab, var(--orange-border) 50%, transparent);
+  --orange-fg: var(--orange-a11);
+  --orange-fg-subtle: var(--orange-a11);
+  --orange-fg-muted: var(--orange-a10);
+  
+  --orange-bg: #fff;
+  --orange-bg-page: var(--orange-2);
+  --orange-bg-elevate: #fff;
+  --orange-bg-secondary: var(--orange-a3);
+
+  --orange-bg-hover: var(--orange-a2);
+  --orange-bg-active: var(--orange-a3);
+  --orange-bg-disabled: var(--orange-a1);
+
+  --orange-border: var(--orange-a5);
+  --orange-border-subtle: var(--orange-a5);
+  --orange-border-muted: var(--orange-a3);
 }
 
 .dark {
-  --orange-border: var(--orange-8);
-  --orange-border-subtle: var(--orange-7);
+  --orange-subtle-bg: var(--orange-a5);
+  --orange-subtle-bg-hover: var(--orange-a6);
+  --orange-subtle-bg-active: var(--orange-a7);
+  --orange-subtle-bg-disabled: var(--orange-a4);
+
+  --orange-bg: var(--orange-2);
+  --orange-bg-page: var(--orange-1);
+  --orange-bg-elevate: var(--orange-2);
+  --orange-bg-secondary: var(--orange-a3);
+
+  --orange-bg-hover: var(--orange-a3);
+  --orange-bg-active: var(--orange-a4);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='orange-'] {
   --tone-contrast: var(--orange-contrast);
+
+  --tone-contrast-bg: var(--orange-contrast-bg);
+  --tone-contrast-bg-hover: var(--orange-contrast-bg-hover);
+  --tone-contrast-bg-active: var(--orange-contrast-bg-active);
+  --tone-contrast-bg-disabled: var(--orange-contrast-bg-disabled);
+  --tone-contrast-fg: var(--orange-contrast-fg);
+  --tone-contrast-fg-subtle: var(--orange-contrast-fg-subtle);
+  --tone-contrast-fg-muted: var(--orange-contrast-fg-muted);
+  --tone-contrast-border: var(--orange-contrast-border);
+  --tone-contrast-border-subtle: var(--orange-contrast-border-subtle);
+  --tone-contrast-border-muted: var(--orange-contrast-border-muted);
 
   --tone-strong-bg: var(--orange-strong-bg);
   --tone-strong-bg-hover: var(--orange-strong-bg-hover);
@@ -62,6 +95,7 @@
   --tone-fg-muted: var(--orange-fg-muted);
   --tone-bg: var(--orange-bg);
   --tone-bg-secondary: var(--orange-bg-secondary);
+  --tone-bg-elevate: var(--orange-bg-elevate);
   --tone-bg-hover: var(--orange-bg-hover);
   --tone-bg-active: var(--orange-bg-active);
   --tone-bg-disabled: var(--orange-bg-disabled);

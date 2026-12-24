@@ -4,46 +4,79 @@
  * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
  */
 @import "@radix-ui/colors/ruby.css";
+@import "@radix-ui/colors/ruby-alpha.css";
 @import "@radix-ui/colors/ruby-dark.css";
+@import "@radix-ui/colors/ruby-dark-alpha.css";
 
 :root,
 .dark {
-  --ruby-contrast: #fff;
+  --ruby-contrast: var(--white-a12);
 
-  --ruby-strong-bg: var(--ruby-9);
-  --ruby-strong-bg-hover: var(--ruby-10);
-  --ruby-strong-bg-disabled: color-mix(in oklab, var(--ruby-9) 50%, transparent);
-  --ruby-strong-fg: var(--ruby-contrast);
-  --ruby-strong-fg-subtle: color-mix(in oklab, var(--ruby-contrast) 80%, transparent);
-  --ruby-strong-fg-muted: color-mix(in oklab, var(--ruby-contrast) 50%, transparent);
+  --ruby-contrast-bg: var(--ruby-a12);
+  --ruby-contrast-bg-disabled: var(--ruby-a11);
+  --ruby-contrast-fg: var(--ruby-1);
+  --ruby-contrast-fg-subtle: var(--ruby-2);
+  --ruby-contrast-fg-muted: var(--ruby-3);
 
-  --ruby-subtle-bg: var(--ruby-3);
-  --ruby-subtle-bg-hover: var(--ruby-4);
-  --ruby-subtle-bg-active: var(--ruby-5);
-  --ruby-subtle-bg-disabled: color-mix(in oklab, var(--ruby-subtle-bg) 50%, transparent);
+  --ruby-strong-bg: var(--ruby-a9);
+  --ruby-strong-bg-hover: var(--ruby-a10);
+  --ruby-strong-bg-disabled: var(--ruby-a6);
+  --ruby-strong-fg: var(--white-a12);
+  --ruby-strong-fg-subtle: var(--white-a11);
+  --ruby-strong-fg-muted: var(--white-a8);
 
-  --ruby-fg: var(--ruby-11);
-  --ruby-fg-subtle: color-mix(in oklab, var(--ruby-fg) 80%, transparent);
-  --ruby-fg-muted: color-mix(in oklab, var(--ruby-fg) 60%, transparent);
-  --ruby-bg: var(--ruby-1);
-  --ruby-bg-secondary: var(--ruby-2);
-  --ruby-bg-hover: var(--ruby-4);
-  --ruby-bg-active: var(--ruby-5);
-  --ruby-bg-disabled: color-mix(in oklab, var(--ruby-2) 50%, transparent);
+  --ruby-subtle-bg: var(--ruby-a3);
+  --ruby-subtle-bg-hover: var(--ruby-a4);
+  --ruby-subtle-bg-active: var(--ruby-a4);
+  --ruby-subtle-bg-disabled: var(--ruby-a2);
 
-  --ruby-border: var(--ruby-6);
-  --ruby-border-subtle: var(--ruby-7);
-  --ruby-border-muted: color-mix(in oklab, var(--ruby-border) 50%, transparent);
+  --ruby-fg: var(--ruby-a11);
+  --ruby-fg-subtle: var(--ruby-a11);
+  --ruby-fg-muted: var(--ruby-a10);
+  
+  --ruby-bg: #fff;
+  --ruby-bg-page: var(--ruby-2);
+  --ruby-bg-elevate: #fff;
+  --ruby-bg-secondary: var(--ruby-a3);
+
+  --ruby-bg-hover: var(--ruby-a2);
+  --ruby-bg-active: var(--ruby-a3);
+  --ruby-bg-disabled: var(--ruby-a1);
+
+  --ruby-border: var(--ruby-a5);
+  --ruby-border-subtle: var(--ruby-a5);
+  --ruby-border-muted: var(--ruby-a3);
 }
 
 .dark {
-  --ruby-border: var(--ruby-8);
-  --ruby-border-subtle: var(--ruby-7);
+  --ruby-subtle-bg: var(--ruby-a5);
+  --ruby-subtle-bg-hover: var(--ruby-a6);
+  --ruby-subtle-bg-active: var(--ruby-a7);
+  --ruby-subtle-bg-disabled: var(--ruby-a4);
+
+  --ruby-bg: var(--ruby-2);
+  --ruby-bg-page: var(--ruby-1);
+  --ruby-bg-elevate: var(--ruby-2);
+  --ruby-bg-secondary: var(--ruby-a3);
+
+  --ruby-bg-hover: var(--ruby-a3);
+  --ruby-bg-active: var(--ruby-a4);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='ruby-'] {
   --tone-contrast: var(--ruby-contrast);
+
+  --tone-contrast-bg: var(--ruby-contrast-bg);
+  --tone-contrast-bg-hover: var(--ruby-contrast-bg-hover);
+  --tone-contrast-bg-active: var(--ruby-contrast-bg-active);
+  --tone-contrast-bg-disabled: var(--ruby-contrast-bg-disabled);
+  --tone-contrast-fg: var(--ruby-contrast-fg);
+  --tone-contrast-fg-subtle: var(--ruby-contrast-fg-subtle);
+  --tone-contrast-fg-muted: var(--ruby-contrast-fg-muted);
+  --tone-contrast-border: var(--ruby-contrast-border);
+  --tone-contrast-border-subtle: var(--ruby-contrast-border-subtle);
+  --tone-contrast-border-muted: var(--ruby-contrast-border-muted);
 
   --tone-strong-bg: var(--ruby-strong-bg);
   --tone-strong-bg-hover: var(--ruby-strong-bg-hover);
@@ -62,6 +95,7 @@
   --tone-fg-muted: var(--ruby-fg-muted);
   --tone-bg: var(--ruby-bg);
   --tone-bg-secondary: var(--ruby-bg-secondary);
+  --tone-bg-elevate: var(--ruby-bg-elevate);
   --tone-bg-hover: var(--ruby-bg-hover);
   --tone-bg-active: var(--ruby-bg-active);
   --tone-bg-disabled: var(--ruby-bg-disabled);

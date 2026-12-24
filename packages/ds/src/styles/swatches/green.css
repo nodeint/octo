@@ -4,46 +4,79 @@
  * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
  */
 @import "@radix-ui/colors/green.css";
+@import "@radix-ui/colors/green-alpha.css";
 @import "@radix-ui/colors/green-dark.css";
+@import "@radix-ui/colors/green-dark-alpha.css";
 
 :root,
 .dark {
-  --green-contrast: #fff;
+  --green-contrast: var(--white-a12);
 
-  --green-strong-bg: var(--green-9);
-  --green-strong-bg-hover: var(--green-10);
-  --green-strong-bg-disabled: color-mix(in oklab, var(--green-9) 50%, transparent);
-  --green-strong-fg: var(--green-contrast);
-  --green-strong-fg-subtle: color-mix(in oklab, var(--green-contrast) 80%, transparent);
-  --green-strong-fg-muted: color-mix(in oklab, var(--green-contrast) 50%, transparent);
+  --green-contrast-bg: var(--green-a12);
+  --green-contrast-bg-disabled: var(--green-a11);
+  --green-contrast-fg: var(--green-1);
+  --green-contrast-fg-subtle: var(--green-2);
+  --green-contrast-fg-muted: var(--green-3);
 
-  --green-subtle-bg: var(--green-3);
-  --green-subtle-bg-hover: var(--green-4);
-  --green-subtle-bg-active: var(--green-5);
-  --green-subtle-bg-disabled: color-mix(in oklab, var(--green-subtle-bg) 50%, transparent);
+  --green-strong-bg: var(--green-a9);
+  --green-strong-bg-hover: var(--green-a10);
+  --green-strong-bg-disabled: var(--green-a6);
+  --green-strong-fg: var(--white-a12);
+  --green-strong-fg-subtle: var(--white-a11);
+  --green-strong-fg-muted: var(--white-a8);
 
-  --green-fg: var(--green-11);
-  --green-fg-subtle: color-mix(in oklab, var(--green-fg) 80%, transparent);
-  --green-fg-muted: color-mix(in oklab, var(--green-fg) 60%, transparent);
-  --green-bg: var(--green-1);
-  --green-bg-secondary: var(--green-2);
-  --green-bg-hover: var(--green-4);
-  --green-bg-active: var(--green-5);
-  --green-bg-disabled: color-mix(in oklab, var(--green-2) 50%, transparent);
+  --green-subtle-bg: var(--green-a3);
+  --green-subtle-bg-hover: var(--green-a4);
+  --green-subtle-bg-active: var(--green-a4);
+  --green-subtle-bg-disabled: var(--green-a2);
 
-  --green-border: var(--green-6);
-  --green-border-subtle: var(--green-7);
-  --green-border-muted: color-mix(in oklab, var(--green-border) 50%, transparent);
+  --green-fg: var(--green-a11);
+  --green-fg-subtle: var(--green-a11);
+  --green-fg-muted: var(--green-a10);
+  
+  --green-bg: #fff;
+  --green-bg-page: var(--green-2);
+  --green-bg-elevate: #fff;
+  --green-bg-secondary: var(--green-a3);
+
+  --green-bg-hover: var(--green-a2);
+  --green-bg-active: var(--green-a3);
+  --green-bg-disabled: var(--green-a1);
+
+  --green-border: var(--green-a5);
+  --green-border-subtle: var(--green-a5);
+  --green-border-muted: var(--green-a3);
 }
 
 .dark {
-  --green-border: var(--green-8);
-  --green-border-subtle: var(--green-7);
+  --green-subtle-bg: var(--green-a5);
+  --green-subtle-bg-hover: var(--green-a6);
+  --green-subtle-bg-active: var(--green-a7);
+  --green-subtle-bg-disabled: var(--green-a4);
+
+  --green-bg: var(--green-2);
+  --green-bg-page: var(--green-1);
+  --green-bg-elevate: var(--green-2);
+  --green-bg-secondary: var(--green-a3);
+
+  --green-bg-hover: var(--green-a3);
+  --green-bg-active: var(--green-a4);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='green-'] {
   --tone-contrast: var(--green-contrast);
+
+  --tone-contrast-bg: var(--green-contrast-bg);
+  --tone-contrast-bg-hover: var(--green-contrast-bg-hover);
+  --tone-contrast-bg-active: var(--green-contrast-bg-active);
+  --tone-contrast-bg-disabled: var(--green-contrast-bg-disabled);
+  --tone-contrast-fg: var(--green-contrast-fg);
+  --tone-contrast-fg-subtle: var(--green-contrast-fg-subtle);
+  --tone-contrast-fg-muted: var(--green-contrast-fg-muted);
+  --tone-contrast-border: var(--green-contrast-border);
+  --tone-contrast-border-subtle: var(--green-contrast-border-subtle);
+  --tone-contrast-border-muted: var(--green-contrast-border-muted);
 
   --tone-strong-bg: var(--green-strong-bg);
   --tone-strong-bg-hover: var(--green-strong-bg-hover);
@@ -62,6 +95,7 @@
   --tone-fg-muted: var(--green-fg-muted);
   --tone-bg: var(--green-bg);
   --tone-bg-secondary: var(--green-bg-secondary);
+  --tone-bg-elevate: var(--green-bg-elevate);
   --tone-bg-hover: var(--green-bg-hover);
   --tone-bg-active: var(--green-bg-active);
   --tone-bg-disabled: var(--green-bg-disabled);

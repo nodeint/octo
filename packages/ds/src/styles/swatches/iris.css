@@ -4,46 +4,79 @@
  * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
  */
 @import "@radix-ui/colors/iris.css";
+@import "@radix-ui/colors/iris-alpha.css";
 @import "@radix-ui/colors/iris-dark.css";
+@import "@radix-ui/colors/iris-dark-alpha.css";
 
 :root,
 .dark {
-  --iris-contrast: #fff;
+  --iris-contrast: var(--white-a12);
 
-  --iris-strong-bg: var(--iris-9);
-  --iris-strong-bg-hover: var(--iris-10);
-  --iris-strong-bg-disabled: color-mix(in oklab, var(--iris-9) 50%, transparent);
-  --iris-strong-fg: var(--iris-contrast);
-  --iris-strong-fg-subtle: color-mix(in oklab, var(--iris-contrast) 80%, transparent);
-  --iris-strong-fg-muted: color-mix(in oklab, var(--iris-contrast) 50%, transparent);
+  --iris-contrast-bg: var(--iris-a12);
+  --iris-contrast-bg-disabled: var(--iris-a11);
+  --iris-contrast-fg: var(--iris-1);
+  --iris-contrast-fg-subtle: var(--iris-2);
+  --iris-contrast-fg-muted: var(--iris-3);
 
-  --iris-subtle-bg: var(--iris-3);
-  --iris-subtle-bg-hover: var(--iris-4);
-  --iris-subtle-bg-active: var(--iris-5);
-  --iris-subtle-bg-disabled: color-mix(in oklab, var(--iris-subtle-bg) 50%, transparent);
+  --iris-strong-bg: var(--iris-a9);
+  --iris-strong-bg-hover: var(--iris-a10);
+  --iris-strong-bg-disabled: var(--iris-a6);
+  --iris-strong-fg: var(--white-a12);
+  --iris-strong-fg-subtle: var(--white-a11);
+  --iris-strong-fg-muted: var(--white-a8);
 
-  --iris-fg: var(--iris-11);
-  --iris-fg-subtle: color-mix(in oklab, var(--iris-fg) 80%, transparent);
-  --iris-fg-muted: color-mix(in oklab, var(--iris-fg) 60%, transparent);
-  --iris-bg: var(--iris-1);
-  --iris-bg-secondary: var(--iris-2);
-  --iris-bg-hover: var(--iris-4);
-  --iris-bg-active: var(--iris-5);
-  --iris-bg-disabled: color-mix(in oklab, var(--iris-2) 50%, transparent);
+  --iris-subtle-bg: var(--iris-a3);
+  --iris-subtle-bg-hover: var(--iris-a4);
+  --iris-subtle-bg-active: var(--iris-a4);
+  --iris-subtle-bg-disabled: var(--iris-a2);
 
-  --iris-border: var(--iris-6);
-  --iris-border-subtle: var(--iris-7);
-  --iris-border-muted: color-mix(in oklab, var(--iris-border) 50%, transparent);
+  --iris-fg: var(--iris-a11);
+  --iris-fg-subtle: var(--iris-a11);
+  --iris-fg-muted: var(--iris-a10);
+  
+  --iris-bg: #fff;
+  --iris-bg-page: var(--iris-2);
+  --iris-bg-elevate: #fff;
+  --iris-bg-secondary: var(--iris-a3);
+
+  --iris-bg-hover: var(--iris-a2);
+  --iris-bg-active: var(--iris-a3);
+  --iris-bg-disabled: var(--iris-a1);
+
+  --iris-border: var(--iris-a5);
+  --iris-border-subtle: var(--iris-a5);
+  --iris-border-muted: var(--iris-a3);
 }
 
 .dark {
-  --iris-border: var(--iris-8);
-  --iris-border-subtle: var(--iris-7);
+  --iris-subtle-bg: var(--iris-a5);
+  --iris-subtle-bg-hover: var(--iris-a6);
+  --iris-subtle-bg-active: var(--iris-a7);
+  --iris-subtle-bg-disabled: var(--iris-a4);
+
+  --iris-bg: var(--iris-2);
+  --iris-bg-page: var(--iris-1);
+  --iris-bg-elevate: var(--iris-2);
+  --iris-bg-secondary: var(--iris-a3);
+
+  --iris-bg-hover: var(--iris-a3);
+  --iris-bg-active: var(--iris-a4);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='iris-'] {
   --tone-contrast: var(--iris-contrast);
+
+  --tone-contrast-bg: var(--iris-contrast-bg);
+  --tone-contrast-bg-hover: var(--iris-contrast-bg-hover);
+  --tone-contrast-bg-active: var(--iris-contrast-bg-active);
+  --tone-contrast-bg-disabled: var(--iris-contrast-bg-disabled);
+  --tone-contrast-fg: var(--iris-contrast-fg);
+  --tone-contrast-fg-subtle: var(--iris-contrast-fg-subtle);
+  --tone-contrast-fg-muted: var(--iris-contrast-fg-muted);
+  --tone-contrast-border: var(--iris-contrast-border);
+  --tone-contrast-border-subtle: var(--iris-contrast-border-subtle);
+  --tone-contrast-border-muted: var(--iris-contrast-border-muted);
 
   --tone-strong-bg: var(--iris-strong-bg);
   --tone-strong-bg-hover: var(--iris-strong-bg-hover);
@@ -62,6 +95,7 @@
   --tone-fg-muted: var(--iris-fg-muted);
   --tone-bg: var(--iris-bg);
   --tone-bg-secondary: var(--iris-bg-secondary);
+  --tone-bg-elevate: var(--iris-bg-elevate);
   --tone-bg-hover: var(--iris-bg-hover);
   --tone-bg-active: var(--iris-bg-active);
   --tone-bg-disabled: var(--iris-bg-disabled);

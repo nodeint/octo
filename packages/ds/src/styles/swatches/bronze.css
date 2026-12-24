@@ -4,46 +4,79 @@
  * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
  */
 @import "@radix-ui/colors/bronze.css";
+@import "@radix-ui/colors/bronze-alpha.css";
 @import "@radix-ui/colors/bronze-dark.css";
+@import "@radix-ui/colors/bronze-dark-alpha.css";
 
 :root,
 .dark {
-  --bronze-contrast: #fff;
+  --bronze-contrast: var(--white-a12);
 
-  --bronze-strong-bg: var(--bronze-9);
-  --bronze-strong-bg-hover: var(--bronze-10);
-  --bronze-strong-bg-disabled: color-mix(in oklab, var(--bronze-9) 50%, transparent);
-  --bronze-strong-fg: var(--bronze-contrast);
-  --bronze-strong-fg-subtle: color-mix(in oklab, var(--bronze-contrast) 80%, transparent);
-  --bronze-strong-fg-muted: color-mix(in oklab, var(--bronze-contrast) 50%, transparent);
+  --bronze-contrast-bg: var(--bronze-a12);
+  --bronze-contrast-bg-disabled: var(--bronze-a11);
+  --bronze-contrast-fg: var(--bronze-1);
+  --bronze-contrast-fg-subtle: var(--bronze-2);
+  --bronze-contrast-fg-muted: var(--bronze-3);
 
-  --bronze-subtle-bg: var(--bronze-3);
-  --bronze-subtle-bg-hover: var(--bronze-4);
-  --bronze-subtle-bg-active: var(--bronze-5);
-  --bronze-subtle-bg-disabled: color-mix(in oklab, var(--bronze-subtle-bg) 50%, transparent);
+  --bronze-strong-bg: var(--bronze-a9);
+  --bronze-strong-bg-hover: var(--bronze-a10);
+  --bronze-strong-bg-disabled: var(--bronze-a6);
+  --bronze-strong-fg: var(--white-a12);
+  --bronze-strong-fg-subtle: var(--white-a11);
+  --bronze-strong-fg-muted: var(--white-a8);
 
-  --bronze-fg: var(--bronze-11);
-  --bronze-fg-subtle: color-mix(in oklab, var(--bronze-fg) 80%, transparent);
-  --bronze-fg-muted: color-mix(in oklab, var(--bronze-fg) 60%, transparent);
-  --bronze-bg: var(--bronze-1);
-  --bronze-bg-secondary: var(--bronze-2);
-  --bronze-bg-hover: var(--bronze-4);
-  --bronze-bg-active: var(--bronze-5);
-  --bronze-bg-disabled: color-mix(in oklab, var(--bronze-2) 50%, transparent);
+  --bronze-subtle-bg: var(--bronze-a3);
+  --bronze-subtle-bg-hover: var(--bronze-a4);
+  --bronze-subtle-bg-active: var(--bronze-a4);
+  --bronze-subtle-bg-disabled: var(--bronze-a2);
 
-  --bronze-border: var(--bronze-6);
-  --bronze-border-subtle: var(--bronze-7);
-  --bronze-border-muted: color-mix(in oklab, var(--bronze-border) 50%, transparent);
+  --bronze-fg: var(--bronze-a11);
+  --bronze-fg-subtle: var(--bronze-a11);
+  --bronze-fg-muted: var(--bronze-a10);
+  
+  --bronze-bg: #fff;
+  --bronze-bg-page: var(--bronze-2);
+  --bronze-bg-elevate: #fff;
+  --bronze-bg-secondary: var(--bronze-a3);
+
+  --bronze-bg-hover: var(--bronze-a2);
+  --bronze-bg-active: var(--bronze-a3);
+  --bronze-bg-disabled: var(--bronze-a1);
+
+  --bronze-border: var(--bronze-a5);
+  --bronze-border-subtle: var(--bronze-a5);
+  --bronze-border-muted: var(--bronze-a3);
 }
 
 .dark {
-  --bronze-border: var(--bronze-8);
-  --bronze-border-subtle: var(--bronze-7);
+  --bronze-subtle-bg: var(--bronze-a5);
+  --bronze-subtle-bg-hover: var(--bronze-a6);
+  --bronze-subtle-bg-active: var(--bronze-a7);
+  --bronze-subtle-bg-disabled: var(--bronze-a4);
+
+  --bronze-bg: var(--bronze-2);
+  --bronze-bg-page: var(--bronze-1);
+  --bronze-bg-elevate: var(--bronze-2);
+  --bronze-bg-secondary: var(--bronze-a3);
+
+  --bronze-bg-hover: var(--bronze-a3);
+  --bronze-bg-active: var(--bronze-a4);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='bronze-'] {
   --tone-contrast: var(--bronze-contrast);
+
+  --tone-contrast-bg: var(--bronze-contrast-bg);
+  --tone-contrast-bg-hover: var(--bronze-contrast-bg-hover);
+  --tone-contrast-bg-active: var(--bronze-contrast-bg-active);
+  --tone-contrast-bg-disabled: var(--bronze-contrast-bg-disabled);
+  --tone-contrast-fg: var(--bronze-contrast-fg);
+  --tone-contrast-fg-subtle: var(--bronze-contrast-fg-subtle);
+  --tone-contrast-fg-muted: var(--bronze-contrast-fg-muted);
+  --tone-contrast-border: var(--bronze-contrast-border);
+  --tone-contrast-border-subtle: var(--bronze-contrast-border-subtle);
+  --tone-contrast-border-muted: var(--bronze-contrast-border-muted);
 
   --tone-strong-bg: var(--bronze-strong-bg);
   --tone-strong-bg-hover: var(--bronze-strong-bg-hover);
@@ -62,6 +95,7 @@
   --tone-fg-muted: var(--bronze-fg-muted);
   --tone-bg: var(--bronze-bg);
   --tone-bg-secondary: var(--bronze-bg-secondary);
+  --tone-bg-elevate: var(--bronze-bg-elevate);
   --tone-bg-hover: var(--bronze-bg-hover);
   --tone-bg-active: var(--bronze-bg-active);
   --tone-bg-disabled: var(--bronze-bg-disabled);

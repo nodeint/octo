@@ -4,47 +4,79 @@
  * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
  */
 @import "@radix-ui/colors/sky.css";
+@import "@radix-ui/colors/sky-alpha.css";
 @import "@radix-ui/colors/sky-dark.css";
+@import "@radix-ui/colors/sky-dark-alpha.css";
 
 :root,
 .dark {
-  --sky-contrast: #1c2024;
+  --sky-contrast: var(--black-a12);
 
-  --sky-strong-bg: var(--sky-9);
-  --sky-strong-bg-hover: var(--sky-10);
-  --sky-strong-bg-disabled: color-mix(in oklab, var(--sky-9) 50%, transparent);
-  --sky-strong-fg: var(--sky-contrast);
-  --sky-strong-fg-subtle: color-mix(in oklab, var(--sky-contrast) 80%, transparent);
-  --sky-strong-fg-muted: color-mix(in oklab, var(--sky-contrast) 50%, transparent);
+  --sky-contrast-bg: var(--sky-a12);
+  --sky-contrast-bg-disabled: var(--sky-a11);
+  --sky-contrast-fg: var(--sky-1);
+  --sky-contrast-fg-subtle: var(--sky-2);
+  --sky-contrast-fg-muted: var(--sky-3);
 
-  --sky-subtle-bg: var(--sky-3);
-  --sky-subtle-bg-hover: var(--sky-4);
-  --sky-subtle-bg-active: var(--sky-5);
-  --sky-subtle-bg-disabled: color-mix(in oklab, var(--sky-subtle-bg) 50%, transparent);
+  --sky-strong-bg: var(--sky-a9);
+  --sky-strong-bg-hover: var(--sky-a10);
+  --sky-strong-bg-disabled: var(--sky-a6);
+  --sky-strong-fg: var(--black-a12);
+  --sky-strong-fg-subtle: var(--black-a11);
+  --sky-strong-fg-muted: var(--black-a8);
 
-  --sky-fg: var(--sky-11);
-  --sky-fg-subtle: color-mix(in oklab, var(--sky-fg) 80%, transparent);
-  --sky-fg-muted: color-mix(in oklab, var(--sky-fg) 60%, transparent);
+  --sky-subtle-bg: var(--sky-a3);
+  --sky-subtle-bg-hover: var(--sky-a4);
+  --sky-subtle-bg-active: var(--sky-a4);
+  --sky-subtle-bg-disabled: var(--sky-a2);
 
-  --sky-bg: var(--sky-1);
-  --sky-bg-secondary: var(--sky-2);
-  --sky-bg-hover: var(--sky-4);
-  --sky-bg-active: var(--sky-5);
-  --sky-bg-disabled: color-mix(in oklab, var(--sky-2) 50%, transparent);
+  --sky-fg: var(--sky-a11);
+  --sky-fg-subtle: var(--sky-a11);
+  --sky-fg-muted: var(--sky-a10);
+  
+  --sky-bg: #fff;
+  --sky-bg-page: var(--sky-2);
+  --sky-bg-elevate: #fff;
+  --sky-bg-secondary: var(--sky-a3);
 
-  --sky-border: var(--sky-6);
-  --sky-border-subtle: var(--sky-7);
-  --sky-border-muted: color-mix(in oklab, var(--sky-border) 50%, transparent);
+  --sky-bg-hover: var(--sky-a2);
+  --sky-bg-active: var(--sky-a3);
+  --sky-bg-disabled: var(--sky-a1);
+
+  --sky-border: var(--sky-a5);
+  --sky-border-subtle: var(--sky-a5);
+  --sky-border-muted: var(--sky-a3);
 }
 
 .dark {
-  --sky-border: var(--sky-8);
-  --sky-border-subtle: var(--sky-7);
+  --sky-subtle-bg: var(--sky-a5);
+  --sky-subtle-bg-hover: var(--sky-a6);
+  --sky-subtle-bg-active: var(--sky-a7);
+  --sky-subtle-bg-disabled: var(--sky-a4);
+
+  --sky-bg: var(--sky-2);
+  --sky-bg-page: var(--sky-1);
+  --sky-bg-elevate: var(--sky-2);
+  --sky-bg-secondary: var(--sky-a3);
+
+  --sky-bg-hover: var(--sky-a3);
+  --sky-bg-active: var(--sky-a4);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='sky-'] {
   --tone-contrast: var(--sky-contrast);
+
+  --tone-contrast-bg: var(--sky-contrast-bg);
+  --tone-contrast-bg-hover: var(--sky-contrast-bg-hover);
+  --tone-contrast-bg-active: var(--sky-contrast-bg-active);
+  --tone-contrast-bg-disabled: var(--sky-contrast-bg-disabled);
+  --tone-contrast-fg: var(--sky-contrast-fg);
+  --tone-contrast-fg-subtle: var(--sky-contrast-fg-subtle);
+  --tone-contrast-fg-muted: var(--sky-contrast-fg-muted);
+  --tone-contrast-border: var(--sky-contrast-border);
+  --tone-contrast-border-subtle: var(--sky-contrast-border-subtle);
+  --tone-contrast-border-muted: var(--sky-contrast-border-muted);
 
   --tone-strong-bg: var(--sky-strong-bg);
   --tone-strong-bg-hover: var(--sky-strong-bg-hover);
@@ -63,6 +95,7 @@
   --tone-fg-muted: var(--sky-fg-muted);
   --tone-bg: var(--sky-bg);
   --tone-bg-secondary: var(--sky-bg-secondary);
+  --tone-bg-elevate: var(--sky-bg-elevate);
   --tone-bg-hover: var(--sky-bg-hover);
   --tone-bg-active: var(--sky-bg-active);
   --tone-bg-disabled: var(--sky-bg-disabled);

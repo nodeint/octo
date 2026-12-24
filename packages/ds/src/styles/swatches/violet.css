@@ -4,46 +4,79 @@
  * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
  */
 @import "@radix-ui/colors/violet.css";
+@import "@radix-ui/colors/violet-alpha.css";
 @import "@radix-ui/colors/violet-dark.css";
+@import "@radix-ui/colors/violet-dark-alpha.css";
 
 :root,
 .dark {
-  --violet-contrast: #fff;
+  --violet-contrast: var(--white-a12);
 
-  --violet-strong-bg: var(--violet-9);
-  --violet-strong-bg-hover: var(--violet-10);
-  --violet-strong-bg-disabled: color-mix(in oklab, var(--violet-9) 50%, transparent);
-  --violet-strong-fg: var(--violet-contrast);
-  --violet-strong-fg-subtle: color-mix(in oklab, var(--violet-contrast) 80%, transparent);
-  --violet-strong-fg-muted: color-mix(in oklab, var(--violet-contrast) 50%, transparent);
+  --violet-contrast-bg: var(--violet-a12);
+  --violet-contrast-bg-disabled: var(--violet-a11);
+  --violet-contrast-fg: var(--violet-1);
+  --violet-contrast-fg-subtle: var(--violet-2);
+  --violet-contrast-fg-muted: var(--violet-3);
 
-  --violet-subtle-bg: var(--violet-3);
-  --violet-subtle-bg-hover: var(--violet-4);
-  --violet-subtle-bg-active: var(--violet-5);
-  --violet-subtle-bg-disabled: color-mix(in oklab, var(--violet-subtle-bg) 50%, transparent);
+  --violet-strong-bg: var(--violet-a9);
+  --violet-strong-bg-hover: var(--violet-a10);
+  --violet-strong-bg-disabled: var(--violet-a6);
+  --violet-strong-fg: var(--white-a12);
+  --violet-strong-fg-subtle: var(--white-a11);
+  --violet-strong-fg-muted: var(--white-a8);
 
-  --violet-fg: var(--violet-11);
-  --violet-fg-subtle: color-mix(in oklab, var(--violet-fg) 80%, transparent);
-  --violet-fg-muted: color-mix(in oklab, var(--violet-fg) 60%, transparent);
-  --violet-bg: var(--violet-1);
-  --violet-bg-secondary: var(--violet-2);
-  --violet-bg-hover: var(--violet-4);
-  --violet-bg-active: var(--violet-5);
-  --violet-bg-disabled: color-mix(in oklab, var(--violet-2) 50%, transparent);
+  --violet-subtle-bg: var(--violet-a3);
+  --violet-subtle-bg-hover: var(--violet-a4);
+  --violet-subtle-bg-active: var(--violet-a4);
+  --violet-subtle-bg-disabled: var(--violet-a2);
 
-  --violet-border: var(--violet-6);
-  --violet-border-subtle: var(--violet-7);
-  --violet-border-muted: color-mix(in oklab, var(--violet-border) 50%, transparent);
+  --violet-fg: var(--violet-a11);
+  --violet-fg-subtle: var(--violet-a11);
+  --violet-fg-muted: var(--violet-a10);
+  
+  --violet-bg: #fff;
+  --violet-bg-page: var(--violet-2);
+  --violet-bg-elevate: #fff;
+  --violet-bg-secondary: var(--violet-a3);
+
+  --violet-bg-hover: var(--violet-a2);
+  --violet-bg-active: var(--violet-a3);
+  --violet-bg-disabled: var(--violet-a1);
+
+  --violet-border: var(--violet-a5);
+  --violet-border-subtle: var(--violet-a5);
+  --violet-border-muted: var(--violet-a3);
 }
 
 .dark {
-  --violet-border: var(--violet-8);
-  --violet-border-subtle: var(--violet-7);
+  --violet-subtle-bg: var(--violet-a5);
+  --violet-subtle-bg-hover: var(--violet-a6);
+  --violet-subtle-bg-active: var(--violet-a7);
+  --violet-subtle-bg-disabled: var(--violet-a4);
+
+  --violet-bg: var(--violet-2);
+  --violet-bg-page: var(--violet-1);
+  --violet-bg-elevate: var(--violet-2);
+  --violet-bg-secondary: var(--violet-a3);
+
+  --violet-bg-hover: var(--violet-a3);
+  --violet-bg-active: var(--violet-a4);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='violet-'] {
   --tone-contrast: var(--violet-contrast);
+
+  --tone-contrast-bg: var(--violet-contrast-bg);
+  --tone-contrast-bg-hover: var(--violet-contrast-bg-hover);
+  --tone-contrast-bg-active: var(--violet-contrast-bg-active);
+  --tone-contrast-bg-disabled: var(--violet-contrast-bg-disabled);
+  --tone-contrast-fg: var(--violet-contrast-fg);
+  --tone-contrast-fg-subtle: var(--violet-contrast-fg-subtle);
+  --tone-contrast-fg-muted: var(--violet-contrast-fg-muted);
+  --tone-contrast-border: var(--violet-contrast-border);
+  --tone-contrast-border-subtle: var(--violet-contrast-border-subtle);
+  --tone-contrast-border-muted: var(--violet-contrast-border-muted);
 
   --tone-strong-bg: var(--violet-strong-bg);
   --tone-strong-bg-hover: var(--violet-strong-bg-hover);
@@ -62,6 +95,7 @@
   --tone-fg-muted: var(--violet-fg-muted);
   --tone-bg: var(--violet-bg);
   --tone-bg-secondary: var(--violet-bg-secondary);
+  --tone-bg-elevate: var(--violet-bg-elevate);
   --tone-bg-hover: var(--violet-bg-hover);
   --tone-bg-active: var(--violet-bg-active);
   --tone-bg-disabled: var(--violet-bg-disabled);

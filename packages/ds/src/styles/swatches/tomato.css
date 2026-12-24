@@ -4,46 +4,79 @@
  * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
  */
 @import "@radix-ui/colors/tomato.css";
+@import "@radix-ui/colors/tomato-alpha.css";
 @import "@radix-ui/colors/tomato-dark.css";
+@import "@radix-ui/colors/tomato-dark-alpha.css";
 
 :root,
 .dark {
-  --tomato-contrast: #fff;
+  --tomato-contrast: var(--white-a12);
 
-  --tomato-strong-bg: var(--tomato-9);
-  --tomato-strong-bg-hover: var(--tomato-10);
-  --tomato-strong-bg-disabled: color-mix(in oklab, var(--tomato-9) 50%, transparent);
-  --tomato-strong-fg: var(--tomato-contrast);
-  --tomato-strong-fg-subtle: color-mix(in oklab, var(--tomato-contrast) 80%, transparent);
-  --tomato-strong-fg-muted: color-mix(in oklab, var(--tomato-contrast) 50%, transparent);
+  --tomato-contrast-bg: var(--tomato-a12);
+  --tomato-contrast-bg-disabled: var(--tomato-a11);
+  --tomato-contrast-fg: var(--tomato-1);
+  --tomato-contrast-fg-subtle: var(--tomato-2);
+  --tomato-contrast-fg-muted: var(--tomato-3);
 
-  --tomato-subtle-bg: var(--tomato-3);
-  --tomato-subtle-bg-hover: var(--tomato-4);
-  --tomato-subtle-bg-active: var(--tomato-5);
-  --tomato-subtle-bg-disabled: color-mix(in oklab, var(--tomato-subtle-bg) 50%, transparent);
+  --tomato-strong-bg: var(--tomato-a9);
+  --tomato-strong-bg-hover: var(--tomato-a10);
+  --tomato-strong-bg-disabled: var(--tomato-a6);
+  --tomato-strong-fg: var(--white-a12);
+  --tomato-strong-fg-subtle: var(--white-a11);
+  --tomato-strong-fg-muted: var(--white-a8);
 
-  --tomato-fg: var(--tomato-11);
-  --tomato-fg-subtle: color-mix(in oklab, var(--tomato-fg) 80%, transparent);
-  --tomato-fg-muted: color-mix(in oklab, var(--tomato-fg) 60%, transparent);
-  --tomato-bg: var(--tomato-1);
-  --tomato-bg-secondary: var(--tomato-2);
-  --tomato-bg-hover: var(--tomato-4);
-  --tomato-bg-active: var(--tomato-5);
-  --tomato-bg-disabled: color-mix(in oklab, var(--tomato-2) 50%, transparent);
+  --tomato-subtle-bg: var(--tomato-a3);
+  --tomato-subtle-bg-hover: var(--tomato-a4);
+  --tomato-subtle-bg-active: var(--tomato-a4);
+  --tomato-subtle-bg-disabled: var(--tomato-a2);
 
-  --tomato-border: var(--tomato-6);
-  --tomato-border-subtle: var(--tomato-7);
-  --tomato-border-muted: color-mix(in oklab, var(--tomato-border) 50%, transparent);
+  --tomato-fg: var(--tomato-a11);
+  --tomato-fg-subtle: var(--tomato-a11);
+  --tomato-fg-muted: var(--tomato-a10);
+  
+  --tomato-bg: #fff;
+  --tomato-bg-page: var(--tomato-2);
+  --tomato-bg-elevate: #fff;
+  --tomato-bg-secondary: var(--tomato-a3);
+
+  --tomato-bg-hover: var(--tomato-a2);
+  --tomato-bg-active: var(--tomato-a3);
+  --tomato-bg-disabled: var(--tomato-a1);
+
+  --tomato-border: var(--tomato-a5);
+  --tomato-border-subtle: var(--tomato-a5);
+  --tomato-border-muted: var(--tomato-a3);
 }
 
 .dark {
-  --tomato-border: var(--tomato-8);
-  --tomato-border-subtle: var(--tomato-7);
+  --tomato-subtle-bg: var(--tomato-a5);
+  --tomato-subtle-bg-hover: var(--tomato-a6);
+  --tomato-subtle-bg-active: var(--tomato-a7);
+  --tomato-subtle-bg-disabled: var(--tomato-a4);
+
+  --tomato-bg: var(--tomato-2);
+  --tomato-bg-page: var(--tomato-1);
+  --tomato-bg-elevate: var(--tomato-2);
+  --tomato-bg-secondary: var(--tomato-a3);
+
+  --tomato-bg-hover: var(--tomato-a3);
+  --tomato-bg-active: var(--tomato-a4);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='tomato-'] {
   --tone-contrast: var(--tomato-contrast);
+
+  --tone-contrast-bg: var(--tomato-contrast-bg);
+  --tone-contrast-bg-hover: var(--tomato-contrast-bg-hover);
+  --tone-contrast-bg-active: var(--tomato-contrast-bg-active);
+  --tone-contrast-bg-disabled: var(--tomato-contrast-bg-disabled);
+  --tone-contrast-fg: var(--tomato-contrast-fg);
+  --tone-contrast-fg-subtle: var(--tomato-contrast-fg-subtle);
+  --tone-contrast-fg-muted: var(--tomato-contrast-fg-muted);
+  --tone-contrast-border: var(--tomato-contrast-border);
+  --tone-contrast-border-subtle: var(--tomato-contrast-border-subtle);
+  --tone-contrast-border-muted: var(--tomato-contrast-border-muted);
 
   --tone-strong-bg: var(--tomato-strong-bg);
   --tone-strong-bg-hover: var(--tomato-strong-bg-hover);
@@ -62,6 +95,7 @@
   --tone-fg-muted: var(--tomato-fg-muted);
   --tone-bg: var(--tomato-bg);
   --tone-bg-secondary: var(--tomato-bg-secondary);
+  --tone-bg-elevate: var(--tomato-bg-elevate);
   --tone-bg-hover: var(--tomato-bg-hover);
   --tone-bg-active: var(--tomato-bg-active);
   --tone-bg-disabled: var(--tomato-bg-disabled);

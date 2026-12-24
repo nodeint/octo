@@ -4,46 +4,79 @@
  * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
  */
 @import "@radix-ui/colors/pink.css";
+@import "@radix-ui/colors/pink-alpha.css";
 @import "@radix-ui/colors/pink-dark.css";
+@import "@radix-ui/colors/pink-dark-alpha.css";
 
 :root,
 .dark {
-  --pink-contrast: #fff;
+  --pink-contrast: var(--white-a12);
 
-  --pink-strong-bg: var(--pink-9);
-  --pink-strong-bg-hover: var(--pink-10);
-  --pink-strong-bg-disabled: color-mix(in oklab, var(--pink-9) 50%, transparent);
-  --pink-strong-fg: var(--pink-contrast);
-  --pink-strong-fg-subtle: color-mix(in oklab, var(--pink-contrast) 80%, transparent);
-  --pink-strong-fg-muted: color-mix(in oklab, var(--pink-contrast) 50%, transparent);
+  --pink-contrast-bg: var(--pink-a12);
+  --pink-contrast-bg-disabled: var(--pink-a11);
+  --pink-contrast-fg: var(--pink-1);
+  --pink-contrast-fg-subtle: var(--pink-2);
+  --pink-contrast-fg-muted: var(--pink-3);
 
-  --pink-subtle-bg: var(--pink-3);
-  --pink-subtle-bg-hover: var(--pink-4);
-  --pink-subtle-bg-active: var(--pink-5);
-  --pink-subtle-bg-disabled: color-mix(in oklab, var(--pink-subtle-bg) 50%, transparent);
+  --pink-strong-bg: var(--pink-a9);
+  --pink-strong-bg-hover: var(--pink-a10);
+  --pink-strong-bg-disabled: var(--pink-a6);
+  --pink-strong-fg: var(--white-a12);
+  --pink-strong-fg-subtle: var(--white-a11);
+  --pink-strong-fg-muted: var(--white-a8);
 
-  --pink-fg: var(--pink-11);
-  --pink-fg-subtle: color-mix(in oklab, var(--pink-fg) 80%, transparent);
-  --pink-fg-muted: color-mix(in oklab, var(--pink-fg) 60%, transparent);
-  --pink-bg: var(--pink-1);
-  --pink-bg-secondary: var(--pink-2);
-  --pink-bg-hover: var(--pink-4);
-  --pink-bg-active: var(--pink-5);
-  --pink-bg-disabled: color-mix(in oklab, var(--pink-2) 50%, transparent);
+  --pink-subtle-bg: var(--pink-a3);
+  --pink-subtle-bg-hover: var(--pink-a4);
+  --pink-subtle-bg-active: var(--pink-a4);
+  --pink-subtle-bg-disabled: var(--pink-a2);
 
-  --pink-border: var(--pink-6);
-  --pink-border-subtle: var(--pink-7);
-  --pink-border-muted: color-mix(in oklab, var(--pink-border) 50%, transparent);
+  --pink-fg: var(--pink-a11);
+  --pink-fg-subtle: var(--pink-a11);
+  --pink-fg-muted: var(--pink-a10);
+  
+  --pink-bg: #fff;
+  --pink-bg-page: var(--pink-2);
+  --pink-bg-elevate: #fff;
+  --pink-bg-secondary: var(--pink-a3);
+
+  --pink-bg-hover: var(--pink-a2);
+  --pink-bg-active: var(--pink-a3);
+  --pink-bg-disabled: var(--pink-a1);
+
+  --pink-border: var(--pink-a5);
+  --pink-border-subtle: var(--pink-a5);
+  --pink-border-muted: var(--pink-a3);
 }
 
 .dark {
-  --pink-border: var(--pink-8);
-  --pink-border-subtle: var(--pink-7);
+  --pink-subtle-bg: var(--pink-a5);
+  --pink-subtle-bg-hover: var(--pink-a6);
+  --pink-subtle-bg-active: var(--pink-a7);
+  --pink-subtle-bg-disabled: var(--pink-a4);
+
+  --pink-bg: var(--pink-2);
+  --pink-bg-page: var(--pink-1);
+  --pink-bg-elevate: var(--pink-2);
+  --pink-bg-secondary: var(--pink-a3);
+
+  --pink-bg-hover: var(--pink-a3);
+  --pink-bg-active: var(--pink-a4);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='pink-'] {
   --tone-contrast: var(--pink-contrast);
+
+  --tone-contrast-bg: var(--pink-contrast-bg);
+  --tone-contrast-bg-hover: var(--pink-contrast-bg-hover);
+  --tone-contrast-bg-active: var(--pink-contrast-bg-active);
+  --tone-contrast-bg-disabled: var(--pink-contrast-bg-disabled);
+  --tone-contrast-fg: var(--pink-contrast-fg);
+  --tone-contrast-fg-subtle: var(--pink-contrast-fg-subtle);
+  --tone-contrast-fg-muted: var(--pink-contrast-fg-muted);
+  --tone-contrast-border: var(--pink-contrast-border);
+  --tone-contrast-border-subtle: var(--pink-contrast-border-subtle);
+  --tone-contrast-border-muted: var(--pink-contrast-border-muted);
 
   --tone-strong-bg: var(--pink-strong-bg);
   --tone-strong-bg-hover: var(--pink-strong-bg-hover);
@@ -62,6 +95,7 @@
   --tone-fg-muted: var(--pink-fg-muted);
   --tone-bg: var(--pink-bg);
   --tone-bg-secondary: var(--pink-bg-secondary);
+  --tone-bg-elevate: var(--pink-bg-elevate);
   --tone-bg-hover: var(--pink-bg-hover);
   --tone-bg-active: var(--pink-bg-active);
   --tone-bg-disabled: var(--pink-bg-disabled);

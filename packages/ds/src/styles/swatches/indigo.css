@@ -4,46 +4,79 @@
  * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
  */
 @import "@radix-ui/colors/indigo.css";
+@import "@radix-ui/colors/indigo-alpha.css";
 @import "@radix-ui/colors/indigo-dark.css";
+@import "@radix-ui/colors/indigo-dark-alpha.css";
 
 :root,
 .dark {
-  --indigo-contrast: #fff;
+  --indigo-contrast: var(--white-a12);
 
-  --indigo-strong-bg: var(--indigo-9);
-  --indigo-strong-bg-hover: var(--indigo-10);
-  --indigo-strong-bg-disabled: color-mix(in oklab, var(--indigo-9) 50%, transparent);
-  --indigo-strong-fg: var(--indigo-contrast);
-  --indigo-strong-fg-subtle: color-mix(in oklab, var(--indigo-contrast) 80%, transparent);
-  --indigo-strong-fg-muted: color-mix(in oklab, var(--indigo-contrast) 50%, transparent);
+  --indigo-contrast-bg: var(--indigo-a12);
+  --indigo-contrast-bg-disabled: var(--indigo-a11);
+  --indigo-contrast-fg: var(--indigo-1);
+  --indigo-contrast-fg-subtle: var(--indigo-2);
+  --indigo-contrast-fg-muted: var(--indigo-3);
 
-  --indigo-subtle-bg: var(--indigo-3);
-  --indigo-subtle-bg-hover: var(--indigo-4);
-  --indigo-subtle-bg-active: var(--indigo-5);
-  --indigo-subtle-bg-disabled: color-mix(in oklab, var(--indigo-subtle-bg) 50%, transparent);
+  --indigo-strong-bg: var(--indigo-a9);
+  --indigo-strong-bg-hover: var(--indigo-a10);
+  --indigo-strong-bg-disabled: var(--indigo-a6);
+  --indigo-strong-fg: var(--white-a12);
+  --indigo-strong-fg-subtle: var(--white-a11);
+  --indigo-strong-fg-muted: var(--white-a8);
 
-  --indigo-fg: var(--indigo-11);
-  --indigo-fg-subtle: color-mix(in oklab, var(--indigo-fg) 80%, transparent);
-  --indigo-fg-muted: color-mix(in oklab, var(--indigo-fg) 60%, transparent);
-  --indigo-bg: var(--indigo-1);
-  --indigo-bg-secondary: var(--indigo-2);
-  --indigo-bg-hover: var(--indigo-4);
-  --indigo-bg-active: var(--indigo-5);
-  --indigo-bg-disabled: color-mix(in oklab, var(--indigo-2) 50%, transparent);
+  --indigo-subtle-bg: var(--indigo-a3);
+  --indigo-subtle-bg-hover: var(--indigo-a4);
+  --indigo-subtle-bg-active: var(--indigo-a4);
+  --indigo-subtle-bg-disabled: var(--indigo-a2);
 
-  --indigo-border: var(--indigo-6);
-  --indigo-border-subtle: var(--indigo-7);
-  --indigo-border-muted: color-mix(in oklab, var(--indigo-border) 50%, transparent);
+  --indigo-fg: var(--indigo-a11);
+  --indigo-fg-subtle: var(--indigo-a11);
+  --indigo-fg-muted: var(--indigo-a10);
+  
+  --indigo-bg: #fff;
+  --indigo-bg-page: var(--indigo-2);
+  --indigo-bg-elevate: #fff;
+  --indigo-bg-secondary: var(--indigo-a3);
+
+  --indigo-bg-hover: var(--indigo-a2);
+  --indigo-bg-active: var(--indigo-a3);
+  --indigo-bg-disabled: var(--indigo-a1);
+
+  --indigo-border: var(--indigo-a5);
+  --indigo-border-subtle: var(--indigo-a5);
+  --indigo-border-muted: var(--indigo-a3);
 }
 
 .dark {
-  --indigo-border: var(--indigo-8);
-  --indigo-border-subtle: var(--indigo-7);
+  --indigo-subtle-bg: var(--indigo-a5);
+  --indigo-subtle-bg-hover: var(--indigo-a6);
+  --indigo-subtle-bg-active: var(--indigo-a7);
+  --indigo-subtle-bg-disabled: var(--indigo-a4);
+
+  --indigo-bg: var(--indigo-2);
+  --indigo-bg-page: var(--indigo-1);
+  --indigo-bg-elevate: var(--indigo-2);
+  --indigo-bg-secondary: var(--indigo-a3);
+
+  --indigo-bg-hover: var(--indigo-a3);
+  --indigo-bg-active: var(--indigo-a4);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='indigo-'] {
   --tone-contrast: var(--indigo-contrast);
+
+  --tone-contrast-bg: var(--indigo-contrast-bg);
+  --tone-contrast-bg-hover: var(--indigo-contrast-bg-hover);
+  --tone-contrast-bg-active: var(--indigo-contrast-bg-active);
+  --tone-contrast-bg-disabled: var(--indigo-contrast-bg-disabled);
+  --tone-contrast-fg: var(--indigo-contrast-fg);
+  --tone-contrast-fg-subtle: var(--indigo-contrast-fg-subtle);
+  --tone-contrast-fg-muted: var(--indigo-contrast-fg-muted);
+  --tone-contrast-border: var(--indigo-contrast-border);
+  --tone-contrast-border-subtle: var(--indigo-contrast-border-subtle);
+  --tone-contrast-border-muted: var(--indigo-contrast-border-muted);
 
   --tone-strong-bg: var(--indigo-strong-bg);
   --tone-strong-bg-hover: var(--indigo-strong-bg-hover);
@@ -62,6 +95,7 @@
   --tone-fg-muted: var(--indigo-fg-muted);
   --tone-bg: var(--indigo-bg);
   --tone-bg-secondary: var(--indigo-bg-secondary);
+  --tone-bg-elevate: var(--indigo-bg-elevate);
   --tone-bg-hover: var(--indigo-bg-hover);
   --tone-bg-active: var(--indigo-bg-active);
   --tone-bg-disabled: var(--indigo-bg-disabled);

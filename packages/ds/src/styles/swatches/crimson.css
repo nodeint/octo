@@ -4,46 +4,79 @@
  * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
  */
 @import "@radix-ui/colors/crimson.css";
+@import "@radix-ui/colors/crimson-alpha.css";
 @import "@radix-ui/colors/crimson-dark.css";
+@import "@radix-ui/colors/crimson-dark-alpha.css";
 
 :root,
 .dark {
-  --crimson-contrast: #fff;
+  --crimson-contrast: var(--white-a12);
 
-  --crimson-strong-bg: var(--crimson-9);
-  --crimson-strong-bg-hover: var(--crimson-10);
-  --crimson-strong-bg-disabled: color-mix(in oklab, var(--crimson-9) 50%, transparent);
-  --crimson-strong-fg: var(--crimson-contrast);
-  --crimson-strong-fg-subtle: color-mix(in oklab, var(--crimson-contrast) 80%, transparent);
-  --crimson-strong-fg-muted: color-mix(in oklab, var(--crimson-contrast) 50%, transparent);
+  --crimson-contrast-bg: var(--crimson-a12);
+  --crimson-contrast-bg-disabled: var(--crimson-a11);
+  --crimson-contrast-fg: var(--crimson-1);
+  --crimson-contrast-fg-subtle: var(--crimson-2);
+  --crimson-contrast-fg-muted: var(--crimson-3);
 
-  --crimson-subtle-bg: var(--crimson-3);
-  --crimson-subtle-bg-hover: var(--crimson-4);
-  --crimson-subtle-bg-active: var(--crimson-5);
-  --crimson-subtle-bg-disabled: color-mix(in oklab, var(--crimson-subtle-bg) 50%, transparent);
+  --crimson-strong-bg: var(--crimson-a9);
+  --crimson-strong-bg-hover: var(--crimson-a10);
+  --crimson-strong-bg-disabled: var(--crimson-a6);
+  --crimson-strong-fg: var(--white-a12);
+  --crimson-strong-fg-subtle: var(--white-a11);
+  --crimson-strong-fg-muted: var(--white-a8);
 
-  --crimson-fg: var(--crimson-11);
-  --crimson-fg-subtle: color-mix(in oklab, var(--crimson-fg) 80%, transparent);
-  --crimson-fg-muted: color-mix(in oklab, var(--crimson-fg) 60%, transparent);
-  --crimson-bg: var(--crimson-1);
-  --crimson-bg-secondary: var(--crimson-2);
-  --crimson-bg-hover: var(--crimson-4);
-  --crimson-bg-active: var(--crimson-5);
-  --crimson-bg-disabled: color-mix(in oklab, var(--crimson-2) 50%, transparent);
+  --crimson-subtle-bg: var(--crimson-a3);
+  --crimson-subtle-bg-hover: var(--crimson-a4);
+  --crimson-subtle-bg-active: var(--crimson-a4);
+  --crimson-subtle-bg-disabled: var(--crimson-a2);
 
-  --crimson-border: var(--crimson-6);
-  --crimson-border-subtle: var(--crimson-7);
-  --crimson-border-muted: color-mix(in oklab, var(--crimson-border) 50%, transparent);
+  --crimson-fg: var(--crimson-a11);
+  --crimson-fg-subtle: var(--crimson-a11);
+  --crimson-fg-muted: var(--crimson-a10);
+  
+  --crimson-bg: #fff;
+  --crimson-bg-page: var(--crimson-2);
+  --crimson-bg-elevate: #fff;
+  --crimson-bg-secondary: var(--crimson-a3);
+
+  --crimson-bg-hover: var(--crimson-a2);
+  --crimson-bg-active: var(--crimson-a3);
+  --crimson-bg-disabled: var(--crimson-a1);
+
+  --crimson-border: var(--crimson-a5);
+  --crimson-border-subtle: var(--crimson-a5);
+  --crimson-border-muted: var(--crimson-a3);
 }
 
 .dark {
-  --crimson-border: var(--crimson-8);
-  --crimson-border-subtle: var(--crimson-7);
+  --crimson-subtle-bg: var(--crimson-a5);
+  --crimson-subtle-bg-hover: var(--crimson-a6);
+  --crimson-subtle-bg-active: var(--crimson-a7);
+  --crimson-subtle-bg-disabled: var(--crimson-a4);
+
+  --crimson-bg: var(--crimson-2);
+  --crimson-bg-page: var(--crimson-1);
+  --crimson-bg-elevate: var(--crimson-2);
+  --crimson-bg-secondary: var(--crimson-a3);
+
+  --crimson-bg-hover: var(--crimson-a3);
+  --crimson-bg-active: var(--crimson-a4);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='crimson-'] {
   --tone-contrast: var(--crimson-contrast);
+
+  --tone-contrast-bg: var(--crimson-contrast-bg);
+  --tone-contrast-bg-hover: var(--crimson-contrast-bg-hover);
+  --tone-contrast-bg-active: var(--crimson-contrast-bg-active);
+  --tone-contrast-bg-disabled: var(--crimson-contrast-bg-disabled);
+  --tone-contrast-fg: var(--crimson-contrast-fg);
+  --tone-contrast-fg-subtle: var(--crimson-contrast-fg-subtle);
+  --tone-contrast-fg-muted: var(--crimson-contrast-fg-muted);
+  --tone-contrast-border: var(--crimson-contrast-border);
+  --tone-contrast-border-subtle: var(--crimson-contrast-border-subtle);
+  --tone-contrast-border-muted: var(--crimson-contrast-border-muted);
 
   --tone-strong-bg: var(--crimson-strong-bg);
   --tone-strong-bg-hover: var(--crimson-strong-bg-hover);
@@ -62,6 +95,7 @@
   --tone-fg-muted: var(--crimson-fg-muted);
   --tone-bg: var(--crimson-bg);
   --tone-bg-secondary: var(--crimson-bg-secondary);
+  --tone-bg-elevate: var(--crimson-bg-elevate);
   --tone-bg-hover: var(--crimson-bg-hover);
   --tone-bg-active: var(--crimson-bg-active);
   --tone-bg-disabled: var(--crimson-bg-disabled);

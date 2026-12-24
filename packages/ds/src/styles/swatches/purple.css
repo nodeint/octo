@@ -4,46 +4,79 @@
  * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
  */
 @import "@radix-ui/colors/purple.css";
+@import "@radix-ui/colors/purple-alpha.css";
 @import "@radix-ui/colors/purple-dark.css";
+@import "@radix-ui/colors/purple-dark-alpha.css";
 
 :root,
 .dark {
-  --purple-contrast: #fff;
+  --purple-contrast: var(--white-a12);
 
-  --purple-strong-bg: var(--purple-9);
-  --purple-strong-bg-hover: var(--purple-10);
-  --purple-strong-bg-disabled: color-mix(in oklab, var(--purple-9) 50%, transparent);
-  --purple-strong-fg: var(--purple-contrast);
-  --purple-strong-fg-subtle: color-mix(in oklab, var(--purple-contrast) 80%, transparent);
-  --purple-strong-fg-muted: color-mix(in oklab, var(--purple-contrast) 50%, transparent);
+  --purple-contrast-bg: var(--purple-a12);
+  --purple-contrast-bg-disabled: var(--purple-a11);
+  --purple-contrast-fg: var(--purple-1);
+  --purple-contrast-fg-subtle: var(--purple-2);
+  --purple-contrast-fg-muted: var(--purple-3);
 
-  --purple-subtle-bg: var(--purple-3);
-  --purple-subtle-bg-hover: var(--purple-4);
-  --purple-subtle-bg-active: var(--purple-5);
-  --purple-subtle-bg-disabled: color-mix(in oklab, var(--purple-subtle-bg) 50%, transparent);
+  --purple-strong-bg: var(--purple-a9);
+  --purple-strong-bg-hover: var(--purple-a10);
+  --purple-strong-bg-disabled: var(--purple-a6);
+  --purple-strong-fg: var(--white-a12);
+  --purple-strong-fg-subtle: var(--white-a11);
+  --purple-strong-fg-muted: var(--white-a8);
 
-  --purple-fg: var(--purple-11);
-  --purple-fg-subtle: color-mix(in oklab, var(--purple-fg) 80%, transparent);
-  --purple-fg-muted: color-mix(in oklab, var(--purple-fg) 60%, transparent);
-  --purple-bg: var(--purple-1);
-  --purple-bg-secondary: var(--purple-2);
-  --purple-bg-hover: var(--purple-4);
-  --purple-bg-active: var(--purple-5);
-  --purple-bg-disabled: color-mix(in oklab, var(--purple-2) 50%, transparent);
+  --purple-subtle-bg: var(--purple-a3);
+  --purple-subtle-bg-hover: var(--purple-a4);
+  --purple-subtle-bg-active: var(--purple-a4);
+  --purple-subtle-bg-disabled: var(--purple-a2);
 
-  --purple-border: var(--purple-6);
-  --purple-border-subtle: var(--purple-7);
-  --purple-border-muted: color-mix(in oklab, var(--purple-border) 50%, transparent);
+  --purple-fg: var(--purple-a11);
+  --purple-fg-subtle: var(--purple-a11);
+  --purple-fg-muted: var(--purple-a10);
+  
+  --purple-bg: #fff;
+  --purple-bg-page: var(--purple-2);
+  --purple-bg-elevate: #fff;
+  --purple-bg-secondary: var(--purple-a3);
+
+  --purple-bg-hover: var(--purple-a2);
+  --purple-bg-active: var(--purple-a3);
+  --purple-bg-disabled: var(--purple-a1);
+
+  --purple-border: var(--purple-a5);
+  --purple-border-subtle: var(--purple-a5);
+  --purple-border-muted: var(--purple-a3);
 }
 
 .dark {
-  --purple-border: var(--purple-8);
-  --purple-border-subtle: var(--purple-7);
+  --purple-subtle-bg: var(--purple-a5);
+  --purple-subtle-bg-hover: var(--purple-a6);
+  --purple-subtle-bg-active: var(--purple-a7);
+  --purple-subtle-bg-disabled: var(--purple-a4);
+
+  --purple-bg: var(--purple-2);
+  --purple-bg-page: var(--purple-1);
+  --purple-bg-elevate: var(--purple-2);
+  --purple-bg-secondary: var(--purple-a3);
+
+  --purple-bg-hover: var(--purple-a3);
+  --purple-bg-active: var(--purple-a4);
 }
 
 /* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-paint^='purple-'] {
   --tone-contrast: var(--purple-contrast);
+
+  --tone-contrast-bg: var(--purple-contrast-bg);
+  --tone-contrast-bg-hover: var(--purple-contrast-bg-hover);
+  --tone-contrast-bg-active: var(--purple-contrast-bg-active);
+  --tone-contrast-bg-disabled: var(--purple-contrast-bg-disabled);
+  --tone-contrast-fg: var(--purple-contrast-fg);
+  --tone-contrast-fg-subtle: var(--purple-contrast-fg-subtle);
+  --tone-contrast-fg-muted: var(--purple-contrast-fg-muted);
+  --tone-contrast-border: var(--purple-contrast-border);
+  --tone-contrast-border-subtle: var(--purple-contrast-border-subtle);
+  --tone-contrast-border-muted: var(--purple-contrast-border-muted);
 
   --tone-strong-bg: var(--purple-strong-bg);
   --tone-strong-bg-hover: var(--purple-strong-bg-hover);
@@ -62,6 +95,7 @@
   --tone-fg-muted: var(--purple-fg-muted);
   --tone-bg: var(--purple-bg);
   --tone-bg-secondary: var(--purple-bg-secondary);
+  --tone-bg-elevate: var(--purple-bg-elevate);
   --tone-bg-hover: var(--purple-bg-hover);
   --tone-bg-active: var(--purple-bg-active);
   --tone-bg-disabled: var(--purple-bg-disabled);
