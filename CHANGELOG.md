@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add `ColorSwatchPicker` to pick one color from a set of swatches.
 - **Breaking:** replace `data-appearance-layout` with separate axes: `data-appearance-space` (`compact`, `airy`),
   `data-appearance-surface-radius`, `data-appearance-action-radius` and `data-appearance-field-radius` (`small`,
   `large`), `data-appearance-shadow` (`flat`, `soft`) and the ring axes. To get a former layout, set `compact`,

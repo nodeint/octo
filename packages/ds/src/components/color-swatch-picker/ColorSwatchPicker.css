@@ -1,0 +1,52 @@
+/*
+ * Contract: [data-color-swatch-picker='root'] (react-aria sets data-layout), 'item', 'swatch' and 'mark'. An item is an
+ * [data-action='root'] (components/action/Action.css), which draws its size, radius, border, focus ring and touch target.
+ */
+@layer components {
+  [data-color-swatch-picker='root'] {
+    display: flex;
+    flex-wrap: wrap;
+    /* Room for the ring of two neighbors. */
+    gap: max(var(--control-gap-md), var(--ring-extent) * 2);
+
+    &[data-layout='stack'] {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  [data-color-swatch-picker='item'] {
+    /* A light checkerboard shows through a translucent color. It is the same in light and dark. */
+    &:has(> [data-color-swatch-picker='swatch'][data-translucent]) {
+      background-image:
+        repeating-conic-gradient(var(--black-a3) 0 25%, transparent 0 50%),
+        linear-gradient(white, white);
+      background-size: 0.5rem 0.5rem;
+    }
+
+    /* The fill hides the disabled paint of the action, so the whole swatch dims. */
+    &[data-disabled] {
+      opacity: var(--opacity-dim);
+    }
+  }
+
+  [data-color-swatch-picker='swatch'] {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  [data-color-swatch-picker='mark'] {
+    /* Positioned, so it paints over the fill; forced colors keep it, as they keep the fill. */
+    position: relative;
+    forced-color-adjust: none;
+
+    &[data-mark-tone='light'] {
+      color: var(--white-a12);
+    }
+
+    &[data-mark-tone='dark'] {
+      color: var(--black-a12);
+    }
+  }
+}

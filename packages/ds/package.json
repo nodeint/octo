@@ -33,6 +33,7 @@
     "./chart": "./src/components/chart/index.ts",
     "./checkbox": "./src/components/checkbox/index.ts",
     "./collapsible": "./src/components/collapsible/index.ts",
+    "./color-swatch-picker": "./src/components/color-swatch-picker/index.ts",
     "./combobox": "./src/components/combobox/index.ts",
     "./context-menu": "./src/components/context-menu/index.ts",
     "./data-grid": "./src/components/data-grid/index.ts",

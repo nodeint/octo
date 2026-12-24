@@ -17,6 +17,7 @@ export * from './components/card';
 export * from './components/chart';
 export * from './components/checkbox';
 export * from './components/collapsible';
+export * from './components/color-swatch-picker';
 export * from './components/combobox';
 export * from './components/context-menu';
 export * from './components/data-grid';

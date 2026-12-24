@@ -90,6 +90,7 @@ In the **Shape** column, `Single` is one component and `Compound` is a namespace
 | --- | --- | --- | --- |
 | [Calendar](references/calendar.md) | `calendar` | Compound | A grid of days to pick one date or a span of dates |
 | [Checkbox](references/checkbox.md) | `checkbox` | Compound | A checked, unchecked, or indeterminate choice |
+| [ColorSwatchPicker](references/color-swatch-picker.md) | `color-swatch-picker` | Compound | One color picked from a set of swatches |
 | [Combobox](references/combobox.md) | `combobox` | Compound | A single choice from a searchable list |
 | [DatePicker](references/date-picker.md) | `date-picker` | Compound | A typed date field with a calendar popup, for one date or a span of dates |
 | [Field](references/field.md) | `field` | Compound | A form control with its label, description, and error |
