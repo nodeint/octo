@@ -18,11 +18,11 @@
   --heading-size-lg: 2rem;
   --heading-size-xl: 2.5rem;
 
-  --font-weight-regular: 300;
-  --font-weight-medium: 400;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
 
-  --heading-weight-regular: 300;
-  --heading-weight-medium: 400;
+  --heading-weight-regular: 400;
+  --heading-weight-medium: 500;
 
   --leading-none: 1;
   --leading-tight: 1.25;
