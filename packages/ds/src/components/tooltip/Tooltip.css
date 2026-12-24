@@ -37,7 +37,7 @@
 
   /*
    * The arrow is a square turned 45°. Base UI sets one axis inline, to centre it on the anchor; each side sets the other
-   * so the tip juts out of the body by exactly --tooltip-arrow-reach, whatever the layout's spacing. The reach must not
+   * so the tip juts out of the body by exactly --tooltip-arrow-reach, whatever the space axis. The reach must not
    * exceed the popup's side offset, or the tip would run into the trigger. 0.2071 is (√2 − 1) / 2: how far the turned
    * square's tip lies beyond the edge of the unturned one.
    */

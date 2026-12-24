@@ -1,0 +1,27 @@
+/*
+ * Shadow axis: data-appearance-shadow = flat|soft | omit (default).
+ *   flat  a surface at rest is a hairline ring instead of a blur
+ *   soft  wide diffuse shadows with no ring
+ * Declared on a nested .dark too: shadow.css redeclares the elevation roles there.
+ */
+
+:root[data-appearance-shadow='flat'],
+:root[data-appearance-shadow='flat'] .dark {
+  --elevation-resting: 0 0 0 var(--ring-edge-width) var(--ring-edge);
+  --elevation-raised:
+    0 1px 2px 0 color-mix(in oklab, var(--shadow-color) var(--elevation-raised-a1), transparent);
+  --elevation-floating:
+    0 4px 10px -2px color-mix(in oklab, var(--shadow-color) var(--elevation-floating-a2), transparent);
+  --elevation-overlay:
+    0 12px 24px -6px color-mix(in oklab, var(--shadow-color) var(--elevation-overlay-a), transparent);
+  --switch-thumb-shadow: 0 0 0 1px color-mix(in oklab, var(--base-12) 25%, transparent);
+}
+
+:root[data-appearance-shadow='soft'],
+:root[data-appearance-shadow='soft'] .dark {
+  --elevation-resting: 0 2px 8px -2px color-mix(in oklab, var(--shadow-color) var(--elevation-floating-a2), transparent);
+  --elevation-raised: 0 6px 20px -4px color-mix(in oklab, var(--shadow-color) var(--elevation-floating-a2), transparent);
+  --elevation-floating: 0 12px 32px -8px color-mix(in oklab, var(--shadow-color) var(--elevation-overlay-a), transparent);
+  --elevation-overlay: 0 24px 64px -12px color-mix(in oklab, var(--shadow-color) var(--elevation-overlay-a), transparent);
+  --switch-thumb-shadow: 0 2px 6px -1px rgb(0 0 0 / 0.25), 0 0 0 0.5px rgb(0 0 0 / 0.06);
+}

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Breaking:** replace `data-appearance-layout` with six axes: `data-appearance-space` (`compact`, `airy`),
+  `data-appearance-surface-radius`, `data-appearance-action-radius` and `data-appearance-field-radius` (`small`,
+  `large`), `data-appearance-shadow` (`flat`, `soft`) and `data-appearance-ring` (`line`, `halo`). Set all six to get
+  a former layout: `compact` is `compact`, `small` for each radius, `flat`, `line`; `airy` is `airy`, `large` for each
+  radius, `soft`, `halo`. A `large` action radius now matches the field radius instead of making a pill; the action and field radius also
+  take `pill`.
 - Add the glass surface: `variant="glass"` on a surface component, or `emphasis="surface-glass"` to choose the tone.
   `Popover.Content` paints it by default.
 - Popups, menus and tooltips fade and slide out while their anchor is scrolled out of view.

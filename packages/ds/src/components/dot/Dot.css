@@ -1,6 +1,6 @@
 /*
  * A dot is a filled circle painted by the shared --paint-bg color. Its diameter is a quarter of the control of the
- * same size, so it follows the layout axis with the control scale.
+ * same size, so it follows the space axis with the control scale.
  */
 @layer components {
   [data-dot='root'] {

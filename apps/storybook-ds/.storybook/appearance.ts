@@ -9,7 +9,7 @@ export type AppearanceAxis = {
   readonly dataset: string | null;
   readonly options: readonly string[];
   /** Toolbar dropdown that lists the axis. */
-  readonly menu: 'appearance' | 'font';
+  readonly menu: 'appearance' | 'font' | 'layout';
 };
 
 export const APPEARANCE_AXES = [
@@ -91,11 +91,46 @@ export const APPEARANCE_AXES = [
     menu: 'appearance',
   },
   {
-    key: 'layout',
-    label: 'Layout',
-    dataset: 'appearanceLayout',
+    key: 'space',
+    label: 'Space',
+    dataset: 'appearanceSpace',
     options: [DEFAULT_OPTION, 'compact', 'airy'],
-    menu: 'appearance',
+    menu: 'layout',
+  },
+  {
+    key: 'surfaceRadius',
+    label: 'Surface radius',
+    dataset: 'appearanceSurfaceRadius',
+    options: [DEFAULT_OPTION, 'small', 'large'],
+    menu: 'layout',
+  },
+  {
+    key: 'actionRadius',
+    label: 'Action radius',
+    dataset: 'appearanceActionRadius',
+    options: [DEFAULT_OPTION, 'small', 'large', 'pill'],
+    menu: 'layout',
+  },
+  {
+    key: 'fieldRadius',
+    label: 'Field radius',
+    dataset: 'appearanceFieldRadius',
+    options: [DEFAULT_OPTION, 'small', 'large', 'pill'],
+    menu: 'layout',
+  },
+  {
+    key: 'shadow',
+    label: 'Shadow',
+    dataset: 'appearanceShadow',
+    options: [DEFAULT_OPTION, 'flat', 'soft'],
+    menu: 'layout',
+  },
+  {
+    key: 'ring',
+    label: 'Ring',
+    dataset: 'appearanceRing',
+    options: [DEFAULT_OPTION, 'line', 'halo'],
+    menu: 'layout',
   },
 ] as const satisfies readonly AppearanceAxis[];
 
@@ -111,5 +146,10 @@ export const INITIAL_APPEARANCE: Readonly<Record<string, string>> = {
   headingSize: DEFAULT_OPTION,
   monoFont: DEFAULT_OPTION,
   glass: DEFAULT_OPTION,
-  layout: DEFAULT_OPTION,
+  space: DEFAULT_OPTION,
+  surfaceRadius: DEFAULT_OPTION,
+  actionRadius: DEFAULT_OPTION,
+  fieldRadius: DEFAULT_OPTION,
+  shadow: DEFAULT_OPTION,
+  ring: DEFAULT_OPTION,
 };

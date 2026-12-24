@@ -27,6 +27,14 @@ function FontIcon(): React.JSX.Element {
   );
 }
 
+function LayoutIcon(): React.JSX.Element {
+  return (
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+      <path d="M2 2h10v10H2zM2 5.5h10M6 5.5V12" stroke="currentColor" strokeWidth="1.2" />
+    </svg>
+  );
+}
+
 function AppearanceMenu({ menu, title, icon }: MenuProps): React.JSX.Element {
   const axes = APPEARANCE_AXES.filter((axis) => axis.menu === menu);
   const [globals, updateGlobals] = useGlobals();
@@ -89,6 +97,7 @@ function AppearanceMenu({ menu, title, icon }: MenuProps): React.JSX.Element {
 const TOOLS: readonly MenuProps[] = [
   { menu: 'appearance', title: 'Appearance', icon: <AppearanceIcon /> },
   { menu: 'font', title: 'Font', icon: <FontIcon /> },
+  { menu: 'layout', title: 'Layout', icon: <LayoutIcon /> },
 ];
 
 for (const tool of TOOLS) {

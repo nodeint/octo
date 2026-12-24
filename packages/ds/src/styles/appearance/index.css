@@ -9,4 +9,7 @@
 @import "./primary.css";
 @import "./base.css";
 @import "./glass.css";
-@import "./layout.css";
+@import "./space.css";
+@import "./radius.css";
+@import "./shadow.css";
+@import "./ring.css";

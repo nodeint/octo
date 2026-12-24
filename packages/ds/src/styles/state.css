@@ -7,7 +7,7 @@
  *                                                100% is a solid stroke
  *   state-focus-halo, state-invalid-halo         the ring color
  *   state-focus-shadow, state-invalid-shadow     the box-shadow built from these; a component reads only these
- * An appearance rebinds the widths and strengths to give each layout its own ring.
+ * An appearance rebinds the widths and strengths (data-appearance-ring).
  * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own --ring.
  */
 :root,

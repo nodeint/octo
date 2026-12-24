@@ -1,6 +1,6 @@
 /*
  * Size axes: each rebinds one size scale declared in typography.css. Text only: spacing and control heights stay with
- * the layout axis.
+ * the space axis.
  *   data-appearance-size         = small|large | omit    body and control text
  *   data-appearance-heading-size = small|large | omit    titles
  *
