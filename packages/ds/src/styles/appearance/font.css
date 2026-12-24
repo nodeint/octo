@@ -1,17 +1,16 @@
 /*
- * Font axis: data-appearance-font picks a stack from the catalog in typography.css
- * and rebinds the live --font-sans declared in typography.css.
+ * Font axis: data-appearance-font rebinds the live --font-content declared in typography.css.
  *   data-appearance-font = system-ui|georgia|menlo | omit
  */
 
 :root[data-appearance-font='system-ui'] {
-  --font-sans: var(--font-stack-system-ui);
+  --font-content: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 :root[data-appearance-font='georgia'] {
-  --font-sans: var(--font-stack-georgia);
+  --font-content: ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
 }
 
 :root[data-appearance-font='menlo'] {
-  --font-sans: var(--font-stack-menlo);
+  --font-content: var(--font-mono);
 }
