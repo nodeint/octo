@@ -16,6 +16,7 @@ const JUSTIFICATIONS = ['flex-start', 'center', 'flex-end', 'space-between', 'sp
 /** The tone and emphasis each variant preset stands for (see `ACTION_PRESETS` in the design system). */
 const PRESET_AXES = {
   primary: 'primary / solid',
+  contrast: 'base / contrast',
   secondary: 'base / solid-subtle',
   outline: 'base / ghost + bordered',
   ghost: 'base / ghost',
@@ -25,7 +26,7 @@ const PRESET_AXES = {
 
 /** The tone and emphasis pairs `Button` accepts (`ActionAxes` in the design system). */
 const AXES_ALLOWED: Record<(typeof TONES)[number], readonly (typeof EMPHASES)[number][]> = {
-  base: ['solid-subtle', 'ghost', 'ghost-subtle'],
+  base: ['solid-subtle', 'ghost', 'ghost-subtle', 'contrast'],
   primary: ['solid'],
   destructive: ['solid-subtle'],
 };
@@ -118,7 +119,7 @@ export const Demo: Story = {
   parameters: {
     docs: { description: { story: 'The default action, with controls for its paint, size and shape.' } },
   },
-  args: { children: 'Button', variant: 'primary', size: 'md', shape: 'default', tone: 'base', emphasis: 'solid' },
+  args: { children: 'Button', variant: 'primary', size: 'md', shape: 'default' },
 };
 
 export const Variants: Story = {

@@ -39,9 +39,11 @@ function ScrollAreaDemo({
         {children}
       </ScrollArea.Viewport>
       {scrollbar === 'hidden' ? null : (
-        <ScrollArea.Scrollbar orientation={orientation}>
-          <ScrollArea.Thumb />
-        </ScrollArea.Scrollbar>
+        (orientation === 'both' ? (['vertical', 'horizontal'] as const) : [orientation]).map((axis) => (
+          <ScrollArea.Scrollbar key={axis} orientation={axis}>
+            <ScrollArea.Thumb />
+          </ScrollArea.Scrollbar>
+        ))
       )}
       <ScrollArea.Corner />
     </ScrollArea.Root>

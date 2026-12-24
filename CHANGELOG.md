@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Lighten the subtle and muted text of the colored swatches, so subtle text differs from the main text.
 - Add `ColorSwatchPicker` to pick one color from a set of swatches.
 - **Breaking:** replace `data-appearance-layout` with separate axes: `data-appearance-space` (`compact`, `airy`),
   `data-appearance-surface-radius`, `data-appearance-action-radius` and `data-appearance-field-radius` (`small`,
