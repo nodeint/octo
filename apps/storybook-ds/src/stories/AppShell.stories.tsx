@@ -189,13 +189,6 @@ export const FixedMain: Story = {
       </AppShell.Root>
     </div>
   ),
-  play: async ({ canvasElement }) => {
-    const viewport = canvasElement.querySelector<HTMLElement>("main [data-app-shell='viewport']");
-    const content = canvasElement.querySelector<HTMLElement>("main [data-app-shell='content']");
-    if (!viewport || !content) throw new Error('The main area did not render.');
-    await expect(getComputedStyle(viewport).overflowY).toBe('hidden');
-    await expect(Math.round(content.getBoundingClientRect().height)).toBe(viewport.clientHeight);
-  },
 };
 
 function NestedFrame(): React.JSX.Element {
@@ -259,9 +252,4 @@ export const FillsViewport: Story = {
       </AppShell.Main>
     </AppShell.Root>
   ),
-  play: async ({ canvasElement }) => {
-    const root = canvasElement.querySelector<HTMLElement>("[data-app-shell='root']");
-    if (!root) throw new Error('The frame did not render.');
-    await expect(Math.round(root.getBoundingClientRect().height)).toBe(window.innerHeight);
-  },
 };

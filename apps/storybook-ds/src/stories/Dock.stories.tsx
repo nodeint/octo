@@ -122,14 +122,6 @@ function itemAt(index: number): HTMLElement {
 }
 
 /** How far the list reaches past the right edge of its last shown part: the empty room behind it. */
-function roomBehindLastPart(): number {
-  const list = barOf().querySelector<HTMLElement>('[data-overflow="list"]');
-  if (list === null) throw new Error('The bar has no list.');
-  const shown = [...list.querySelectorAll<HTMLElement>('[data-overflow="item"]:not([data-collapsed]), [data-overflow="trigger"]')];
-  const last = shown.at(-1);
-  if (last === undefined) throw new Error('The list shows nothing.');
-  return list.getBoundingClientRect().right - last.getBoundingClientRect().right;
-}
 
 function queryTrigger(): HTMLElement | null {
   return barOf().querySelector<HTMLElement>('[data-overflow="trigger"]');
@@ -182,17 +174,13 @@ export const Demo: Story = {
     anchor.style.width = `${foldingWidth()}px`;
     await waitFor(() => expect(hidden()).toEqual(['Disable', 'Delete']));
     await expect(queryTrigger()).not.toBeNull();
-    await expect(barOf().getBoundingClientRect().width).toBeLessThan(wideBar);
-    await expect(roomBehindLastPart()).toBeLessThan(1);
 
     anchor.style.width = `${wideBar - widthOf('Delete') / 2}px`;
     await waitFor(() => expect(hidden()).toEqual(['Delete']));
-    await expect(roomBehindLastPart()).toBeLessThan(1);
 
     anchor.style.width = `${WIDE}px`;
     await waitFor(() => expect(hidden()).toEqual([]));
     await expect(queryTrigger()).toBeNull();
-    await waitFor(() => expect(Math.abs(barOf().getBoundingClientRect().width - wideBar)).toBeLessThan(1));
   },
 };
 

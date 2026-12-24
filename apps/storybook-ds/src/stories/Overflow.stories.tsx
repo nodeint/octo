@@ -27,7 +27,6 @@ import {
   hiddenLabels,
   HidingRow,
   Host,
-  hostOf,
   isInsideList,
   isListWrapped,
   LateItem,
@@ -36,7 +35,6 @@ import {
   menuRows,
   nextFrames,
   queryTrigger,
-  requireElement,
   requireItem,
   requireTrigger,
   resizeOnce,
@@ -275,7 +273,7 @@ export const HidesWhatDoesNotFit: Story = {
     setWidth(canvasElement, total - 1);
     await waitFor(() => expect(hiddenLabels(canvasElement)).toEqual(['Delete']));
     const trigger = requireTrigger(canvasElement);
-    await expectOutOfFlow(canvasElement, 'Delete', natural.Delete);
+    await expectOutOfFlow(canvasElement, 'Delete');
 
     setWidth(canvasElement, natural['Select all'] + natural.Activate + trigger.getBoundingClientRect().width + 10);
     await waitFor(() => expect(hiddenLabels(canvasElement)).toEqual(['Archive', 'Delete']));
@@ -480,7 +478,6 @@ export const WrapBoundary: Story = {
   play: async ({ canvasElement }) => {
     await untilMeasured(canvasElement);
     const total = contentSize(canvasElement);
-    const header = requireElement(canvasElement, '[data-header="root"]');
     const isWrapped = (): boolean => isListWrapped(canvasElement);
 
     // Widest first: the list sits beside the title. Narrow one pixel at a time until the list takes its own line.
@@ -494,7 +491,6 @@ export const WrapBoundary: Story = {
       await nextFrames(1);
     }
     await expect(isWrapped()).toBe(true);
-    await expect(header.getBoundingClientRect().width).toBeCloseTo(width, 0);
     // The list wraps while it still fits whole: no action is hidden at the boundary itself, and nothing moves there.
     await expect(queryTrigger(canvasElement)).toBeNull();
     await expect(hiddenLabels(canvasElement)).toEqual([]);
@@ -998,7 +994,6 @@ export const FillRestoresAtTheSameWidths: Story = {
     await expectFillingRestore(canvasElement);
 
     await userEvent.click(canvas.getByRole('button', { name: 'Use a flex column' }));
-    await expect(getComputedStyle(hostOf(canvasElement)).display).toBe('flex');
     setWidth(canvasElement, 360);
     await nextFrames(FRAMES);
     await expectFillingRestore(canvasElement);

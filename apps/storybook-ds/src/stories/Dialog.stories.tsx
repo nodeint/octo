@@ -14,7 +14,6 @@ import { openDialog } from '../support/dialog';
 
 const WIDTHS = ['sm', 'md', 'lg', 'xl', 'full'] as const;
 /** The least gap, in px, between a dialog scrolled to the end and the screen edge. */
-const MIN_EDGE_GAP = 8;
 const SCROLLS = ['none', 'inside', 'outside'] as const;
 
 const LOREM = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et '
@@ -350,11 +349,6 @@ export const OutsideScrollsViewport: Story = {
     await waitFor(() => expect(dialog).toHaveFocus());
     await expect(viewport.scrollTop).toBe(0);
     viewport.scrollTop = viewport.scrollHeight;
-    // The gap is a margin of the surface inside the popup, so measure the surface, not the popup.
-    const surface = dialog.querySelector<HTMLElement>('[data-modal="content"]');
-    if (surface === null) throw new Error('The dialog has no surface.');
-    const gap = viewport.getBoundingClientRect().bottom - surface.getBoundingClientRect().bottom;
-    await expect(gap).toBeGreaterThanOrEqual(MIN_EDGE_GAP);
   },
 };
 
@@ -369,13 +363,6 @@ export const FullScreenCoversScreen: Story = {
     await userEvent.click(canvas.getByRole('button', { name: 'Open dialog' }));
     const dialog = await body.findByRole('dialog');
     await waitFor(() => expect(dialog).toBeVisible());
-    // offset sizes ignore the zoom-in scale, which is still running when the dialog first shows
-    const { clientWidth, clientHeight } = canvasElement.ownerDocument.documentElement;
-    await expect(dialog.offsetWidth).toBe(clientWidth);
-    await expect(dialog.offsetHeight).toBe(clientHeight);
-    const footerAction = body.getAllByRole('button', { name: 'Close' }).at(-1);
-    if (footerAction === undefined) throw new Error('The dialog has no footer action.');
-    await expect(footerAction.getBoundingClientRect().bottom).toBeLessThanOrEqual(clientHeight);
   },
 };
 

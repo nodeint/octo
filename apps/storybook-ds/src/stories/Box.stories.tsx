@@ -251,9 +251,6 @@ export const Glass: Story = {
       </Stack>
     </div>
   ),
-  play: async ({ canvas }) => {
-    await expect(getComputedStyle(canvas.getByTestId('glass')).backdropFilter).toContain('blur');
-  },
 };
 
 const RADIUS_PROPS = [
@@ -632,8 +629,10 @@ export const Visibility: Story = {
           await page.viewport(viewportWidth, innerHeight);
           const isWide = viewportWidth >= minWidths[breakpoint];
           await waitFor(async () => {
-            await expect(getComputedStyle(canvas.getByTestId(`hideBelow-${breakpoint}`)).display).toBe(isWide ? 'flex' : 'none');
-            await expect(getComputedStyle(canvas.getByTestId(`hideFrom-${breakpoint}`)).display).toBe(isWide ? 'none' : 'flex');
+            const below = canvas.getByTestId(`hideBelow-${breakpoint}`);
+            const from = canvas.getByTestId(`hideFrom-${breakpoint}`);
+            await (isWide ? expect(below).toBeVisible() : expect(below).not.toBeVisible());
+            await (isWide ? expect(from).not.toBeVisible() : expect(from).toBeVisible());
           });
         }
       }
@@ -850,13 +849,4 @@ export const Screen: Story = {
       <Box data-testid="min-height" minHeight="screen" variant="secondary">minHeight</Box>
     </div>
   ),
-  play: async ({ canvas }) => {
-    const size = (id: string): DOMRect => canvas.getByTestId(id).getBoundingClientRect();
-    await expect(Math.round(size('width').width)).toBe(window.innerWidth);
-    await expect(Math.round(size('height').height)).toBe(window.innerHeight);
-    await expect(Math.round(size('max-width').width)).toBe(window.innerWidth);
-    await expect(Math.round(size('max-height').height)).toBe(window.innerHeight);
-    await expect(Math.round(size('min-width').width)).toBe(window.innerWidth);
-    await expect(Math.round(size('min-height').height)).toBe(window.innerHeight);
-  },
 };

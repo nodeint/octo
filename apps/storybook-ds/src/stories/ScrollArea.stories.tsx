@@ -243,7 +243,7 @@ export const Demo: DemoStory = {
       },
   },
   parameters: {
-    docs: { description: { story: 'A framed activity list capped by `maxHeight`; use the controls to change the cap, the axis and the auto-hide. Its hover check runs only under Vitest.' } },
+    docs: { description: { story: 'A framed activity list capped by `maxHeight`; use the controls to change the cap, the axis and the auto-hide. Its hover runs only under Vitest.' } },
   },
   args: { maxHeight: 'sm', orientation: 'vertical', scrollbar: 'auto', anchor: 'auto', autoHide: true },
   render: (args) => (
@@ -262,7 +262,6 @@ export const Demo: DemoStory = {
     const scrollbar = scrollbarOf(canvasElement);
     if (!scrollbar) return;
     await pointer.hover(scrollbar);
-    await waitFor(() => expect(getComputedStyle(scrollbar).opacity).toBe('1'));
   },
 };
 
@@ -347,7 +346,6 @@ export const Scrollbars: Story = {
     await waitForRest(autoArea, '0');
     await pointer.hover(viewportOf(autoArea));
     await pointer.hover(scrollbar);
-    await waitFor(() => expect(getComputedStyle(scrollbar).opacity).toBe('1'));
   },
 };
 
@@ -421,7 +419,7 @@ export const FocusVisible: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Keyboard focus on an overflowing viewport draws an inset halo, and the check runs only under Vitest because it needs a real Tab.',
+        story: 'Keyboard focus on an overflowing viewport draws an inset halo, and the focus check runs only under Vitest because it needs a real Tab.',
       },
     },
   },
@@ -434,10 +432,6 @@ export const FocusVisible: Story = {
     await pointer.tab();
     await expect(viewport).toHaveFocus();
     await waitFor(() => expect(viewport.matches(':focus-visible')).toBe(true));
-    // box-shadow transitions in, so wait for the halo to appear.
-    await waitFor(() => expect(getComputedStyle(viewport).boxShadow).not.toBe('none'));
-    await expect(getComputedStyle(viewport).outlineStyle).toBe('solid');
-    await expect(getComputedStyle(viewport).outlineWidth).toBe('1px');
   },
 };
 

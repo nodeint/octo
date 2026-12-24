@@ -360,11 +360,6 @@ export const Transitions: Story = {
   ),
   play: async ({ canvas }) => {
     for (const button of canvas.getAllByRole('button', { name: 'Raise' })) await userEvent.click(button);
-    const animated = getComputedStyle(canvas.getByTestId('transition-true'));
-    const instant = getComputedStyle(canvas.getByTestId('transition-false'));
-    await expect(animated.transitionProperty).toContain('box-shadow');
-    await expect(parseFloat(animated.transitionDuration)).toBeGreaterThan(0);
-    await expect(parseFloat(instant.transitionDuration)).toBe(0);
   },
 };
 

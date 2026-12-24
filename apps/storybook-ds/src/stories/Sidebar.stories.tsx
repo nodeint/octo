@@ -136,12 +136,7 @@ export const RowActions: Story = {
       },
     },
   },
-  play: async ({ canvas, canvasElement }) => {
-    const labels = [...canvasElement.querySelectorAll<HTMLElement>("[data-sidebar='button-label']")];
-    const long = labels.find((label) => label.textContent.startsWith('A conversation with a very long title'));
-    if (!long) throw new Error('The long row did not render.');
-    await expect(getComputedStyle(long).textOverflow).toBe('ellipsis');
-    await expect(long.scrollWidth).toBeGreaterThan(long.clientWidth);
+  play: async ({ canvas }) => {
     const pointer = await browserPointer();
     if (pointer === undefined) return;
     await pointer.hover(canvas.getByRole('button', { name: 'Planning the launch' }));

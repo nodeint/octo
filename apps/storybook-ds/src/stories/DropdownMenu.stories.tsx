@@ -7,7 +7,6 @@ import { expect, userEvent, waitFor, within } from 'storybook/test';
 
 import { Matrix } from '../support/matrix';
 import { DropdownMenuSurface, MenuItemIcon } from '../support/menu';
-import { browserPointer } from '../support/pointer';
 
 const VARIANTS = ['primary', 'outline', 'secondary', 'ghost', 'subtle', 'destructive'] as const satisfies readonly ActionVariant[];
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const satisfies readonly Button.Size[];
@@ -370,34 +369,6 @@ export const OpensOnClick: Story = {
       <DropdownMenu.Trigger {...args} />
       <DropdownMenuSurface>
         <DropdownMenu.Item>Profile</DropdownMenu.Item>
-      </DropdownMenuSurface>
-    </DropdownMenu.Root>
-  ),
-};
-
-export const HoverPaintsItem: Story = {
-  tags: ['!autodocs'],
-  parameters: {
-    docs: { description: { story: 'Hovering an item fills it. The check runs only under Vitest, which has a real pointer.' } },
-  },
-  play: async ({ canvasElement }) => {
-    const pointer = await browserPointer();
-    if (pointer === undefined) return;
-    const body = within(canvasElement.ownerDocument.body);
-    await userEvent.click(within(canvasElement).getByRole('button', { name: 'Open' }));
-    const items = [await body.findByRole('menuitem', { name: 'ghost' }), body.getByRole('menuitem', { name: 'destructive' })];
-    for (const item of items) {
-      const rest = getComputedStyle(item).backgroundColor;
-      await pointer.hover(item);
-      await waitFor(() => expect(getComputedStyle(item).backgroundColor).not.toBe(rest));
-    }
-  },
-  render: (args) => (
-    <DropdownMenu.Root>
-      <DropdownMenu.Trigger {...args} />
-      <DropdownMenuSurface>
-        <DropdownMenu.Item variant="ghost">ghost</DropdownMenu.Item>
-        <DropdownMenu.Item variant="destructive">destructive</DropdownMenu.Item>
       </DropdownMenuSurface>
     </DropdownMenu.Root>
   ),

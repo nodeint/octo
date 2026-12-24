@@ -347,44 +347,6 @@ function firstElement<T extends Element>(root: ParentNode, selector: string): T 
 }
 
 /** The color a token resolves to where the story renders, as the browser reports a computed color. */
-function resolveColor(doc: Document, token: string): string {
-  const probe = doc.createElement('span');
-  probe.style.color = `var(${token})`;
-  doc.body.append(probe);
-  const { color } = getComputedStyle(probe);
-  probe.remove();
-  return color;
-}
-
-export const PaletteIgnoresPrimary: Story = {
-  tags: ['!autodocs'],
-  parameters: { docs: { description: { story: '`--chart-1` keeps its value when the primary hue changes.' } } },
-  render: () => <Chart.Root config={TRAFFIC} height="xs"><BarsChart /></Chart.Root>,
-  play: async ({ canvasElement }) => {
-    const root = canvasElement.ownerDocument.documentElement;
-    const before = getComputedStyle(root).getPropertyValue('--chart-1');
-    const previous = root.dataset.appearancePrimary;
-    root.dataset.appearancePrimary = 'orange';
-    try {
-      await expect(getComputedStyle(root).getPropertyValue('--chart-1')).toBe(before);
-    } finally {
-      if (previous === undefined) delete root.dataset.appearancePrimary;
-      else root.dataset.appearancePrimary = previous;
-    }
-  },
-};
-
-export const AxisTokens: Story = {
-  tags: ['!autodocs'],
-  parameters: { docs: { description: { story: 'The tick labels are painted with the muted text token, with no per-chart styling.' } } },
-  render: () => <Chart.Root config={TRAFFIC} height="md"><BarsChart /></Chart.Root>,
-  play: async ({ canvasElement }) => {
-    const doc = canvasElement.ownerDocument;
-    await waitFor(() => { firstElement(canvasElement, '.recharts-cartesian-axis-tick-value'); });
-    const tick = firstElement<SVGTextElement>(canvasElement, '.recharts-cartesian-axis-tick-value');
-    await expect(getComputedStyle(tick).fill).toBe(resolveColor(doc, '--base-fg-muted'));
-  },
-};
 
 export const ReservedHeight: Story = {
   tags: ['!autodocs'],
@@ -398,16 +360,7 @@ export const ReservedHeight: Story = {
       ))}
     </Stack>
   ),
-  play: async ({ canvasElement, canvas }) => {
-    const doc = canvasElement.ownerDocument;
-    for (const height of HEIGHTS) {
-      const probe = doc.createElement('div');
-      probe.style.height = `var(--surface-h-${height})`;
-      doc.body.append(probe);
-      const expected = probe.getBoundingClientRect().height;
-      probe.remove();
-      await expect(canvas.getByTestId(height).getBoundingClientRect().height).toBe(expected);
-    }
+  play: async () => {
     const { renderToString } = await import('react-dom/server');
     // @ts-expect-error -- `full` cannot reserve space, so it is not a Chart.Root height
     const rejected: Chart.Root.Height = 'full';
@@ -423,7 +376,7 @@ export const KeyboardAccess: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Tabbing to the chart shows a focus ring, and the arrow keys move the tooltip from one point to the next. The check runs only under Vitest, which has a real keyboard.',
+        story: 'Tabbing to the chart focuses it, and the arrow keys move the tooltip from one point to the next. The check runs only under Vitest, which has a real keyboard.',
       },
     },
   },
@@ -439,9 +392,6 @@ export const KeyboardAccess: Story = {
     const surface = firstElement<SVGSVGElement>(canvasElement, 'svg[tabindex]');
     await keyboard.tab();
     await expect(surface.matches(':focus-visible')).toBe(true);
-    await expect(getComputedStyle(surface).boxShadow).not.toBe('none');
-    await expect(getComputedStyle(surface).outlineStyle).toBe('solid');
-    await expect(getComputedStyle(surface).outlineWidth).toBe('1px');
     const heading = (): string | undefined => canvasElement
       .querySelector("[data-chart='tooltip-label']")?.textContent ?? undefined;
     await keyboard.keyboard('{ArrowRight}');

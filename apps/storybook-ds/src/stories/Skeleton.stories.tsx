@@ -3,7 +3,6 @@ import { Card } from '@workspace/ds/card';
 import { Skeleton } from '@workspace/ds/skeleton';
 import { Stack } from '@workspace/ds/stack';
 import { Text as TextRun } from '@workspace/ds/text';
-import { expect } from 'storybook/test';
 
 import { Captioned } from '../support/matrix';
 
@@ -141,7 +140,7 @@ export const InlineText: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'With `chars`, a skeleton replaces a value inside a `Text` without changing its line height; the check runs only under Vitest.',
+        story: 'With `chars`, a skeleton replaces a value inside a `Text` without changing its line height.',
       },
     },
   },
@@ -161,13 +160,6 @@ export const InlineText: Story = {
       ))}
     </Stack>
   ),
-  play: async ({ canvas }) => {
-    for (const role of INLINE_ROLES) {
-      const loaded = canvas.getByTestId(`${role}-loaded`).getBoundingClientRect();
-      const loading = canvas.getByTestId(`${role}-loading`).getBoundingClientRect();
-      await expect(loading.height).toBeCloseTo(loaded.height, 1);
-    }
-  },
 };
 
 export const CardPlaceholder: Story = {

@@ -60,6 +60,9 @@ Shared helpers live in `apps/storybook-ds/src/support/`; layout and the docs pag
    A visual story may carry a `play` check and stay on the docs page.
    Pointer-dependent checks use `browserPointer()` from `support/pointer`.
    Their description says the check runs only under Vitest.
+   A `play` asserts behavior (events, focus, attributes, what shows or hides, scrolling), never appearance:
+   no assertion on computed colors, borders, rings, fonts, spacing, or pixel sizes and positions.
+   The screenshot covers appearance. Read a size only when it is the one way to see that an interaction worked.
    A story that leaves a portal popup open (dialog, alert dialog) opens it in `play` with `openDialog()` from
    `support/dialog` and sets `parameters.screenshot`. `'dialog'` captures only the open dialog; `'page'` captures the
    whole page with its scrim, for a check against the viewport. Without it the image holds only the trigger.
@@ -78,7 +81,7 @@ Shared helpers live in `apps/storybook-ds/src/support/`; layout and the docs pag
     and the baseline hashes unchanged, so the run created or rewrote nothing.
     On the committed tree, the same status output is empty.
 12. **preservation**: A rename, merge, or split keeps every concept the old stories showed, and every `play`
-    assertion. The pull request carries an old ID to new ID mapping.
+    assertion that rule 7 allows. The pull request carries an old ID to new ID mapping.
 
 ## Skeleton
 

@@ -3,11 +3,10 @@ import { LinkButton } from '@workspace/ds/link-button';
 import { Stack } from '@workspace/ds/stack';
 import { Text } from '@workspace/ds/text';
 import * as React from 'react';
-import { expect, waitFor } from 'storybook/test';
+import { expect } from 'storybook/test';
 
 import { ArrowIcon } from '../support/icons';
 import { Matrix } from '../support/matrix';
-import { browserPointer } from '../support/pointer';
 import { SEMANTIC_TONES, SWATCH_TONES } from '../support/tones';
 
 const TONES = [...SEMANTIC_TONES, ...SWATCH_TONES] as const;
@@ -71,28 +70,6 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** The computed color of a paint slot (`--paint-fg-hover`, ...) as the element sees it. */
-function slotColor(element: HTMLElement, slot: string): string {
-  const probe = document.createElement('span');
-  probe.style.color = getComputedStyle(element).getPropertyValue(slot);
-  document.body.append(probe);
-  const { color } = getComputedStyle(probe);
-  probe.remove();
-  return color;
-}
-
-function bg(element: HTMLElement): string {
-  return getComputedStyle(element).backgroundColor;
-}
-
-async function expectNoFillNoBorder(element: HTMLElement): Promise<void> {
-  const style = getComputedStyle(element);
-  await expect(['rgba(0, 0, 0, 0)', 'transparent']).toContain(bg(element));
-  for (const side of ['Top', 'Right', 'Bottom', 'Left'] as const) {
-    await expect(style[`border${side}Width`]).toBe('0px');
-  }
-}
-
 export const Demo: Story = {
   parameters: {
     docs: { description: { story: 'The default link: primary tone, `ghost` emphasis, underlined on hover.' } },
@@ -129,24 +106,6 @@ export const Underlines: Story = {
       ))}
     </Stack>
   ),
-};
-
-export const UnderlineOnHover: Story = {
-  parameters: {
-    docs: { description: { story: 'The underline appears on hover, and the hover part of the check runs only under Vitest because it needs a real browser pointer.' } },
-  },
-  args: { children: 'Hover me', href: '#', underline: 'hover' },
-  play: async ({ canvas }) => {
-    const pointer = await browserPointer();
-    const link = canvas.getByRole('link', { name: 'Hover me' });
-    await expect(getComputedStyle(link).textDecorationLine).toBe('none');
-    await expect(getComputedStyle(link).textUnderlineOffset).toBe('4px');
-    if (!pointer) return;
-    await pointer.hover(link);
-    await waitFor(() => expect(getComputedStyle(link).textDecorationLine).toBe('underline'));
-    await pointer.unhover(link);
-    await waitFor(() => expect(getComputedStyle(link).textDecorationLine).toBe('none'));
-  },
 };
 
 export const WithIcon: Story = {
@@ -210,7 +169,6 @@ export const InlineInText: Story = {
     for (const name of ['terms of service', 'privacy policy']) {
       const link = canvas.getByRole('link', { name });
       await expect(paragraph).toContainElement(link);
-      await expect(getComputedStyle(link).fontSize).toBe(getComputedStyle(paragraph).fontSize);
     }
   },
 };
@@ -220,55 +178,4 @@ export const LongLabel: Story = {
     docs: { description: { story: 'A long label wraps like any inline link; a link with an icon stays on one line.' } },
   },
   render: () => <LinkButton href="#">A label that is much longer than a typical link</LinkButton>,
-};
-
-/** Hover and active with a real browser pointer: the text follows the paint slots and no fill or border appears. */
-async function checkPointerStates(
-  pointer: NonNullable<Awaited<ReturnType<typeof browserPointer>>>,
-  link: HTMLElement,
-  shouldChangeOnHover: boolean,
-): Promise<void> {
-  const restColor = getComputedStyle(link).color;
-
-  const hoverColor = slotColor(link, '--paint-fg-hover');
-  await pointer.hover(link);
-  await waitFor(() => expect(getComputedStyle(link).color).toBe(hoverColor));
-  await expectNoFillNoBorder(link);
-  if (shouldChangeOnHover) await expect(hoverColor).not.toBe(restColor);
-
-  const activeColor = slotColor(link, '--paint-fg-active');
-  await pointer.pointer({ target: link, keys: '[MouseLeft>]' });
-  await waitFor(() => expect(getComputedStyle(link).color).toBe(activeColor));
-  await expectNoFillNoBorder(link);
-  await pointer.pointer({ keys: '[/MouseLeft]' });
-  await pointer.unhover(link);
-}
-
-export const NoFillNoBorder: Story = {
-  tags: ['!autodocs'],
-  parameters: {
-    docs: { description: { story: 'No state adds a background or a border, and the hover, active and focus parts of the check run only under Vitest because they need a real pointer.' } },
-  },
-  render: () => (
-    <Stack orientation="horizontal" gap="lg">
-      <LinkButton href="#" emphasis="ghost" tone="primary" onClick={(event) => event.preventDefault()}>Ghost</LinkButton>
-      <LinkButton href="#" emphasis="ghost-subtle" tone="primary" onClick={(event) => event.preventDefault()}>Subtle</LinkButton>
-    </Stack>
-  ),
-  play: async ({ canvas }) => {
-    for (const name of ['Ghost', 'Subtle']) {
-      await expectNoFillNoBorder(canvas.getByRole('link', { name }));
-    }
-
-    const pointer = await browserPointer();
-    if (!pointer) return;
-    for (const name of ['Ghost', 'Subtle']) {
-      await checkPointerStates(pointer, canvas.getByRole('link', { name }), name === 'Subtle');
-    }
-    // Keyboard focus on a link the pointer passes: a real Shift+Tab continues backward from the last clicked link.
-    await pointer.tab({ shift: true });
-    const focused = document.activeElement;
-    await expect(focused).toBeInstanceOf(HTMLAnchorElement);
-    if (focused instanceof HTMLElement) await expectNoFillNoBorder(focused);
-  },
 };

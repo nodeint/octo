@@ -3,7 +3,6 @@ import { Bubble } from '@workspace/ds/bubble';
 import { Button } from '@workspace/ds/button';
 import { Stack } from '@workspace/ds/stack';
 import * as React from 'react';
-import { expect } from 'storybook/test';
 
 /*
  * Deviations from https://ui.shadcn.com/docs/components/base/bubble:
@@ -199,21 +198,6 @@ export const ReplacedElement: Story = {
       </Bubble.Root>
     </Stack>
   ),
-  play: async ({ canvas }) => {
-    const button = getComputedStyle(canvas.getByRole('button'));
-    const plain = getComputedStyle(canvas.getByText('The default element.'));
-    const primary = getComputedStyle(canvas.getByText('A primary bubble.'));
-    await expect(button.display).toBe('flex');
-    await expect(button.flexDirection).toBe('column');
-    await expect(button.backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
-    await expect(button.backgroundColor).toBe(plain.backgroundColor);
-    await expect(button.backgroundColor).not.toBe(primary.backgroundColor);
-    await expect(button.color).toBe(plain.color);
-    await expect(button.paddingInlineStart).toBe(plain.paddingInlineStart);
-    await expect(button.paddingInlineStart).not.toBe('0px');
-    await expect(button.borderTopLeftRadius).toBe(plain.borderTopLeftRadius);
-    await expect(button.borderTopLeftRadius).not.toBe('0px');
-  },
 };
 
 export const Playground: Story = {

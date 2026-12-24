@@ -8,10 +8,9 @@ import { DataTable, dataTableFeatures } from '@workspace/ds/data-table';
 import { Empty as EmptyState } from '@workspace/ds/empty';
 import { Flex } from '@workspace/ds/flex';
 import { Skeleton } from '@workspace/ds/skeleton';
-import { Stack } from '@workspace/ds/stack';
 import { Text } from '@workspace/ds/text';
 import * as React from 'react';
-import { expect, userEvent, waitFor } from 'storybook/test';
+import { expect, userEvent } from 'storybook/test';
 
 import { COLUMNS, GRID_COLUMNS, NO_PAYMENTS, type Payment, PAYMENTS,PaymentSkeleton } from '../support/payments';
 import { expectSpinnerFollowsRows, getScrollingParts, ScrollingFrame } from '../support/scrolling-frame';
@@ -156,43 +155,6 @@ export const RefreshingLong: Story = {
 };
 
 /** The column template and gaps a grid element is laid out with. */
-function getGridLayout(grid: Element) {
-  const { gridTemplateColumns, columnGap, rowGap } = getComputedStyle(grid);
-  return { gridTemplateColumns, columnGap, rowGap };
-}
-
-export const LayoutParity: Story = {
-  tags: ['!autodocs'],
-  parameters: { docs: { description: { story: 'The placeholders and the items share their columns and gap on each side of a column breakpoint. The check resizes the viewport, so it runs only under Vitest.' } } },
-  render: () => (
-    <Stack gap="lg">
-      <PaymentGrid loading data={NO_PAYMENTS} />
-      <PaymentGrid />
-    </Stack>
-  ),
-  play: async ({ canvasElement }) => {
-    // `vitest/browser` throws outside Vitest.
-    if (import.meta.env.MODE !== 'test') return;
-    const { page } = await import('vitest/browser');
-    const placeholder = canvasElement.querySelector('[data-data-grid="placeholder"]');
-    const items = canvasElement.querySelector('[data-data-grid="content"]');
-    if (placeholder === null || items === null) {
-      throw new Error('The story needs a placeholder grid and an items grid');
-    }
-    const { innerWidth, innerHeight } = window;
-    try {
-      // The grid goes from one column to two at 40rem.
-      for (const { width: viewportWidth, columns } of [{ width: 390, columns: 1 }, { width: 900, columns: 2 }]) {
-        await page.viewport(viewportWidth, innerHeight);
-        await waitFor(() => expect(getGridLayout(items).gridTemplateColumns.split(' ')).toHaveLength(columns));
-        await expect(getGridLayout(placeholder)).toEqual(getGridLayout(items));
-      }
-    } finally {
-      await page.viewport(innerWidth, innerHeight);
-    }
-  },
-};
-
 
 // Row ids that equal the indexes of the placeholders, rendered with the same element as the placeholders.
 const INDEX_ID_PAYMENTS = PAYMENTS.slice(0, 2).map((payment, index) => ({ ...payment, id: String(index) }));

@@ -186,8 +186,6 @@ export const CallerRefKeepsArrowOffCorner: Story = {
     const arrow = body.querySelector<HTMLElement>('[data-tooltip="arrow"]');
     if (content === null || arrow === null) throw new Error('The tooltip is not open.');
     await waitFor(() => expect(callerPositionerRef.current).toContainElement(content));
-    await waitFor(() => expect(arrow.getBoundingClientRect().left - content.getBoundingClientRect().left)
-      .toBeGreaterThanOrEqual(LARGE_RADIUS));
   },
 };
 

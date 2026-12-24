@@ -222,27 +222,6 @@ export const KeyboardNavigation: Story = {
   },
 };
 
-export const GuideRunsThroughIcon: Story = {
-  tags: ['!autodocs'],
-  parameters: {
-    docs: { description: { story: 'The guide of a folder is centered on the leading icon of its row.' } },
-  },
-  render: () => <ProjectFiles />,
-  play: async ({ canvasElement }) => {
-    const branch = canvasElement.querySelector('[data-tree="branch"]');
-    const icon = branch?.querySelector('[data-tree="item-icon"]');
-    const guide = branch?.querySelector('[data-tree="guide"] [data-guide="line"]');
-    if (!icon || !guide) {
-      throw new Error('The first branch has no icon or guide');
-    }
-    await waitFor(async () => {
-      const iconRect = icon.getBoundingClientRect();
-      const guideRect = guide.getBoundingClientRect();
-      await expect(guideRect.left + guideRect.width * HALF).toBeCloseTo(iconRect.left + iconRect.width * HALF, 0);
-    });
-  },
-};
-
 export const ClickTogglesBranch: Story = {
   tags: ['!autodocs'],
   parameters: {

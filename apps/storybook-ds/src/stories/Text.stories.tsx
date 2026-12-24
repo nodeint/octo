@@ -33,9 +33,6 @@ const OVERFLOW_COPY: Partial<Record<(typeof OVERFLOWS)[number], string>> = {
   break: 'Averyveryveryveryverylongunbrokentokenthatdoesnotfitinthebox',
 };
 
-const CLAMP_LINES = 2;
-const PRE_LINES = 3;
-const LINE_TOLERANCE = 1;
 
 const meta = {
   title: 'Components/Text',
@@ -95,24 +92,6 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /** The computed color of a CSS color value, resolved the way the browser paints it. */
-function resolveColor(value: string): string {
-  const probe = document.createElement('span');
-  probe.style.color = value;
-  document.body.append(probe);
-  const { color } = getComputedStyle(probe);
-  probe.remove();
-  return color;
-}
-
-/** The computed size or weight that a `--role-*` token resolves to, measured on a probe in the same context. */
-function resolveToken(element: HTMLElement, property: 'font-size' | 'font-weight', token: string): string {
-  const probe = document.createElement('span');
-  probe.style.setProperty(property, `var(${token})`);
-  element.append(probe);
-  const value = getComputedStyle(probe).getPropertyValue(property);
-  probe.remove();
-  return value;
-}
 
 export const Demo: Story = {
   parameters: { docs: { description: { story: 'Text with the body role and controls for its role, alignment and overflow, where the check asserts the rendered element.' } } },
@@ -127,7 +106,7 @@ export const Demo: Story = {
 };
 
 export const Roles: Story = {
-  parameters: { docs: { description: { story: 'Every type role, grouped by use, where the check compares each role with its tokens.' } } },
+  parameters: { docs: { description: { story: 'Every type role, grouped by use.' } } },
   render: () => (
     <Stack gap="xl">
       {ROLE_GROUPS.map((group) => (
@@ -140,15 +119,6 @@ export const Roles: Story = {
       ))}
     </Stack>
   ),
-  play: async ({ canvas }) => {
-    for (const role of ROLES) {
-      const text = canvas.getByTestId(`role-${role}`);
-      const style = getComputedStyle(text);
-      const sizeToken = role === 'field' && matchMedia('(pointer: coarse)').matches ? 'field-size-coarse' : `${role}-size`;
-      await expect(style.fontSize).toBe(resolveToken(text, 'font-size', `--role-${sizeToken}`));
-      await expect(style.fontWeight).toBe(resolveToken(text, 'font-weight', `--role-${role}-weight`));
-    }
-  },
 };
 
 export const Alignments: Story = {
@@ -166,17 +136,10 @@ export const Alignments: Story = {
       ))}
     </Stack>
   ),
-  play: async ({ canvas }) => {
-    for (const dir of ['ltr', 'rtl']) {
-      for (const align of ALIGNS) {
-        await expect(getComputedStyle(canvas.getByTestId(`align-${dir}-${align}`)).textAlign).toBe(align);
-      }
-    }
-  },
 };
 
 export const LineHeights: Story = {
-  parameters: { docs: { description: { story: 'Every `lineHeight` step on the same wrapping paragraph, where the check compares each with its ratio.' } } },
+  parameters: { docs: { description: { story: 'Every `lineHeight` step on the same wrapping paragraph.' } } },
   render: () => (
     <Stack gap="lg">
       {LINE_HEIGHT_STEPS.map((step) => (
@@ -189,12 +152,6 @@ export const LineHeights: Story = {
       ))}
     </Stack>
   ),
-  play: async ({ canvas }) => {
-    for (const step of LINE_HEIGHT_STEPS) {
-      const style = getComputedStyle(canvas.getByTestId(`line-height-${step}`));
-      await expect(parseFloat(style.lineHeight)).toBeCloseTo(parseFloat(style.fontSize) * LINE_HEIGHTS[step], 1);
-    }
-  },
 };
 
 export const Overflows: Story = {
@@ -214,30 +171,6 @@ export const Overflows: Story = {
       ))}
     </Stack>
   ),
-  play: async ({ canvas }) => {
-    const get = (mode: string): HTMLElement => canvas.getByTestId(`overflow-${mode}`);
-
-    const truncate = get('truncate');
-    await expect(getComputedStyle(truncate).textOverflow).toBe('ellipsis');
-    await expect(getComputedStyle(truncate).whiteSpace).toBe('nowrap');
-    await expect(truncate.scrollWidth).toBeGreaterThan(truncate.clientWidth);
-
-    const clamp3 = get('clamp-3');
-    await expect(clamp3.scrollHeight).toBeGreaterThan(clamp3.clientHeight);
-
-    const clamp = get('clamp-2');
-    const lineHeight = parseFloat(getComputedStyle(clamp).lineHeight);
-    await expect(clamp.clientHeight).toBeLessThanOrEqual(lineHeight * CLAMP_LINES + LINE_TOLERANCE);
-    await expect(clamp.clientHeight).toBeGreaterThan(lineHeight * (CLAMP_LINES - 1));
-
-    await expect(getComputedStyle(get('pre')).whiteSpace).toBe('pre-wrap');
-    await expect(get('pre').clientHeight).toBeGreaterThan(parseFloat(getComputedStyle(get('pre')).lineHeight) * (PRE_LINES - 1));
-
-    const broken = get('break');
-    await expect(broken.scrollWidth).toBeLessThanOrEqual(broken.clientWidth);
-
-    await expect(getComputedStyle(get('no-wrap')).whiteSpace).toBe('nowrap');
-  },
 };
 
 export const Italic: Story = {
@@ -252,7 +185,6 @@ export const Italic: Story = {
   play: async ({ canvas }) => {
     const text = canvas.getByText('Italic text');
     await expect(text).toHaveAttribute('data-italic');
-    await expect(getComputedStyle(text).fontStyle).toBe('italic');
   },
 };
 
@@ -279,14 +211,6 @@ export const Numeric: Story = {
       ))}
     </Stack>
   ),
-  play: async ({ canvas }) => {
-    for (const figure of FIGURES) {
-      await expect(getComputedStyle(canvas.getByTestId(`num-${figure}`)).fontVariantNumeric).toBe('tabular-nums');
-      await expect(getComputedStyle(canvas.getByTestId(`plain-${figure}`)).fontVariantNumeric).not.toBe('tabular-nums');
-    }
-    const equal = canvas.getByTestId('num-1,111.11').getBoundingClientRect().width;
-    await expect(canvas.getByTestId('num-8,888.88').getBoundingClientRect().width).toBeCloseTo(equal, 1);
-  },
 };
 
 export const Colors: Story = {
@@ -299,24 +223,13 @@ export const Colors: Story = {
       <Text variant="caption" data-testid="color-caption">Caption is subtle</Text>
     </Stack>
   ),
-  play: async ({ canvas }) => {
-    const slot = (id: string, name: string): string =>
-      resolveColor(getComputedStyle(canvas.getByTestId(id)).getPropertyValue(name));
-    const color = (id: string): string => getComputedStyle(canvas.getByTestId(id)).color;
-    await expect(color('color-label-sm')).toBe(slot('color-label-sm', '--paint-fg-muted'));
-    await expect(color('color-description')).toBe(slot('color-description', '--paint-fg-subtle'));
-    await expect(color('color-caption')).toBe(slot('color-caption', '--paint-fg-subtle'));
-    const parent = canvas.getByTestId('color-body').parentElement;
-    await expect(parent).not.toBeNull();
-    await expect(color('color-body')).toBe(parent ? getComputedStyle(parent).color : '');
-  },
 };
 
 const TONES = ['base', 'primary', 'destructive', 'success', 'warning', 'info'] as const;
 const TONE_LEVELS = ['strong', 'subtle', 'muted'] as const;
 
 export const Tones: Story = {
-  parameters: { docs: { description: { story: 'Every `tone` at every `emphasis`, where the check compares each color with the tone slot it reads.' } } },
+  parameters: { docs: { description: { story: 'Every `tone` at every `emphasis`.' } } },
   render: () => (
     <Stack gap="sm">
       {TONES.map((tone) => (
@@ -330,18 +243,14 @@ export const Tones: Story = {
     </Stack>
   ),
   play: async ({ canvas }) => {
-    const slotName = { strong: '--tone-fg', subtle: '--tone-fg-subtle', muted: '--tone-fg-muted' } as const;
     for (const tone of TONES) {
       for (const level of TONE_LEVELS) {
         const text = canvas.getByTestId(`tone-${tone}-${level}`);
         await expect(text).toHaveAttribute('data-paint', `${tone}-ghost`);
-        const style = getComputedStyle(text);
-        await expect(style.color).toBe(resolveColor(style.getPropertyValue(slotName[level])));
       }
     }
     const levelOnly = canvas.getByTestId('level-only');
     await expect(levelOnly).not.toHaveAttribute('data-paint');
-    await expect(getComputedStyle(levelOnly).color).toBe(resolveColor(getComputedStyle(levelOnly).getPropertyValue('--paint-fg-muted')));
   },
 };
 
@@ -352,11 +261,6 @@ export const Inherit: Story = {
       <Text data-testid="inherit-text">Without a variant the text inherits</Text>
     </div>
   ),
-  play: async ({ canvas }) => {
-    const style = getComputedStyle(canvas.getByTestId('inherit-text'));
-    await expect(style.fontSize).toBe('22px');
-    await expect(style.color).toBe('rgb(200, 30, 60)');
-  },
 };
 
 const ELEMENTS = [

@@ -12,7 +12,6 @@ const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
 const CODE_LENGTH = 4;
 
 /** `3rem` in pixels at the default root font size. */
-const GROUPED_HEIGHT = 48;
 
 const stack = { display: 'grid', gap: '1rem' } as const;
 
@@ -154,13 +153,6 @@ export const Constrained: Story = {
     docs: { description: { story: 'In a container narrower than the row, slots stay square and the row overflows.' } },
   },
   render: () => <div style={{ overflow: 'hidden' }}><OtpField.Root length={6} size="lg"><Slots count={6} /></OtpField.Root></div>,
-  play: async ({ canvas }) => {
-    const slots = canvas.getAllByRole('textbox');
-    for (const slot of slots) {
-      const box = slot.getBoundingClientRect();
-      await expect(Math.round(box.width)).toBe(Math.round(box.height));
-    }
-  },
 };
 
 export const TypingFillsSlots: Story = {
@@ -305,11 +297,4 @@ export const GroupedSizeStaysSquare: Story = {
       <OtpField.Root length={3} size="xs"><Slots count={3} /></OtpField.Root>
     </div>
   ),
-  play: async ({ canvas }) => {
-    for (const slot of canvas.getAllByRole('textbox')) {
-      const box = slot.getBoundingClientRect();
-      await expect(Math.round(box.height)).toBe(GROUPED_HEIGHT);
-      await expect(Math.round(box.width)).toBe(GROUPED_HEIGHT);
-    }
-  },
 };

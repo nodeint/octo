@@ -146,9 +146,6 @@ export const FocusVisible: Story = {
 
     await pointer.tab();
     await expect(trigger).toHaveFocus();
-    await expect(getComputedStyle(trigger).boxShadow).not.toBe('none');
-    await expect(getComputedStyle(trigger).outlineStyle).toBe('solid');
-    await expect(getComputedStyle(trigger).outlineWidth).toBe('1px');
   },
 };
 

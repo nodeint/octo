@@ -4,10 +4,9 @@ import { Badge } from '@workspace/ds/badge';
 import { Button } from '@workspace/ds/button';
 import { List } from '@workspace/ds/list';
 import { Separator } from '@workspace/ds/separator';
-import { expect, fn, userEvent, waitFor } from 'storybook/test';
+import { expect, fn, userEvent } from 'storybook/test';
 
 import { Matrix } from '../support/matrix';
-import { browserPointer } from '../support/pointer';
 
 const SIZES = ['sm', 'md', 'lg'] as const;
 /** The button that fills the addon of each row size: one control step below the row. */
@@ -189,47 +188,6 @@ export const Focus: Story = {
   ),
 };
 
-export const RevealOnHover: Story = {
-  parameters: {
-    storyWidth: 'md',
-    docs: {
-      description: {
-        story: 'An addon with `revealOnHover` stays hidden until its row is hovered or holds focus, or its menu is open. The check runs only under Vitest, which has a real pointer.',
-      },
-    },
-  },
-  play: async ({ canvas }) => {
-    const pointer = await browserPointer();
-    if (pointer === undefined) return;
-    const action = canvas.getByRole('button', { name: 'More options for Starred' });
-    const addonOpacity = (): string => {
-      const addon = action.closest('[data-list="item-addon"]');
-      if (addon === null) throw new Error('The action is not in a List.ItemAddon.');
-      return getComputedStyle(addon).opacity;
-    };
-    await expect(addonOpacity()).toBe('0');
-    await pointer.hover(canvas.getByRole('button', { name: 'Starred' }));
-    await waitFor(() => expect(addonOpacity()).toBe('1'));
-  },
-  render: () => (
-    <List.Root>
-      {PAGES.map((page) => (
-        <List.Item key={page.title}>
-          <List.Icon name={page.icon} />
-          <List.ItemContent>
-            <List.ItemTitle><List.ItemTrigger>{page.title}</List.ItemTrigger></List.ItemTitle>
-          </List.ItemContent>
-          <List.ItemAddon revealOnHover>
-            <Button shape="icon" size="sm" variant="ghost" aria-label={`More options for ${page.title}`}>
-              <List.Icon name="more-horizontal" />
-            </Button>
-          </List.ItemAddon>
-        </List.Item>
-      ))}
-    </List.Root>
-  ),
-};
-
 export const Addons: Story = {
   parameters: {
     storyWidth: 'lg',
@@ -403,26 +361,6 @@ export const ClickRunsHandler: Story = {
     <List.Root>
       <CommandRow {...args} icon="folder">Open</CommandRow>
       <CommandRow icon="key-round" disabled onClick={args.onClick}>Locked</CommandRow>
-    </List.Root>
-  ),
-};
-
-export const HoverPaintsRow: Story = {
-  tags: ['!autodocs'],
-  parameters: {
-    docs: { description: { story: 'Hovering a row fills that row only. The check runs only under Vitest, which has a real pointer.' } },
-  },
-  play: async ({ canvas }) => {
-    const pointer = await browserPointer();
-    if (pointer === undefined) return;
-    const row = canvas.getByRole('button', { name: 'Starred' });
-    const rest = getComputedStyle(row).backgroundColor;
-    await pointer.hover(row);
-    await waitFor(() => expect(getComputedStyle(row).backgroundColor).not.toBe(rest));
-  },
-  render: () => (
-    <List.Root>
-      <PageRows />
     </List.Root>
   ),
 };

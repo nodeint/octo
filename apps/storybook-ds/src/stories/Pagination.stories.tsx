@@ -6,7 +6,7 @@ import { Text } from '@workspace/ds/text';
 import { useState } from 'react';
 import { expect, fn, screen, userEvent, waitFor } from 'storybook/test';
 
-import { Host, hostOf, nextFrames, requireElement, resizeOnce } from '../support/overflow';
+import { Host, nextFrames, requireElement, resizeOnce } from '../support/overflow';
 
 /* eslint-disable no-magic-numbers -- story data: page numbers, sizes and counts are the content */
 const WIDE_WIDTH = 580;
@@ -67,17 +67,10 @@ async function untilRow(canvasElement: HTMLElement, row: readonly string[]): Pro
 }
 
 /** `Controls` ends where the row ends, and the row does not overflow. */
-async function expectControlsAtEnd(canvasElement: HTMLElement): Promise<void> {
-  const row = requireElement(canvasElement, '[data-pagination="root"]').getBoundingClientRect();
-  const controls = requireElement(canvasElement, '[data-pagination="controls"]').getBoundingClientRect();
-  await expect(controls.right).toBeCloseTo(row.right, 0);
-  await expect(controls.left).toBeGreaterThanOrEqual(row.left);
-}
 
 async function expectRowAt(canvasElement: HTMLElement, width: number, row: readonly string[]): Promise<void> {
   await resizeOnce(canvasElement, width);
   await untilRow(canvasElement, row);
-  await expectControlsAtEnd(canvasElement);
 }
 
 /** What is in the row at each width, visited in order, each in the first frame that can see it. */
@@ -115,8 +108,6 @@ async function expectCardsViewRows(canvasElement: HTMLElement): Promise<void> {
   await expectRowAt(canvasElement, MEDIUM_WIDTH + inset, MEDIUM_ROW);
   await expectRowAt(canvasElement, NARROW_WIDTH + inset, NARROW_ROW);
   await expectRowAt(canvasElement, 360, NARROW_ROW);
-  const host = hostOf(canvasElement);
-  await expect(host.scrollWidth).toBe(host.clientWidth);
 }
 
 function pageSizeTrigger(canvasElement: HTMLElement): HTMLElement {
@@ -267,7 +258,6 @@ export const WideRow: Story = {
   render: () => <Bar width={WIDE_WIDTH} />,
   play: async ({ canvasElement }) => {
     await untilRow(canvasElement, WIDE_ROW);
-    await expectControlsAtEnd(canvasElement);
   },
 };
 
@@ -278,7 +268,6 @@ export const MediumRow: Story = {
   render: () => <Bar width={MEDIUM_WIDTH} />,
   play: async ({ canvas, canvasElement }) => {
     await untilRow(canvasElement, MEDIUM_ROW);
-    await expectControlsAtEnd(canvasElement);
     await expect(canvas.queryByRole('button', { name: 'Items per page' })).toBeNull();
     await expect(canvasElement.querySelector('[data-overflow="trigger"]')).toBeNull();
   },
@@ -291,7 +280,6 @@ export const NarrowRow: Story = {
   render: () => <Bar width={NARROW_WIDTH} />,
   play: async ({ canvasElement }) => {
     await untilRow(canvasElement, NARROW_ROW);
-    await expectControlsAtEnd(canvasElement);
   },
 };
 
@@ -302,7 +290,6 @@ export const ControlsOnlyRow: Story = {
   render: () => <Bar width={CONTROLS_ONLY_WIDTH} />,
   play: async ({ canvasElement }) => {
     await untilRow(canvasElement, CONTROLS_ONLY_ROW);
-    await expectControlsAtEnd(canvasElement);
   },
 };
 
