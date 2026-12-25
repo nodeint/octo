@@ -263,3 +263,36 @@ export const FocusedCombobox: Story = {
   },
   render: WithSelectAndCombobox.render,
 };
+
+/** A strip whose field fails validation, between two buttons so the ring's edges show against neighbors. */
+function InvalidStrip(args: React.ComponentProps<typeof Toolbar.Root>): React.JSX.Element {
+  return (
+    <Toolbar.Root {...args}>
+      <Toolbar.Button shape="icon" aria-label="Filter">
+        <Icon name="list-filter" />
+      </Toolbar.Button>
+      <Combobox.Root items={DOMAINS}>
+        <ComboboxField placeholder="Search domains" aria-label="Domain" aria-invalid="true" />
+      </Combobox.Root>
+      <Toolbar.Button shape="icon" aria-label="Settings">
+        <Icon name="settings" />
+      </Toolbar.Button>
+    </Toolbar.Root>
+  );
+}
+
+export const InvalidCombobox: Story = {
+  parameters: { docs: { description: { story: 'An invalid field in the strip draws an inset line and halo around its whole group.' } } },
+  render: (args) => <InvalidStrip {...args} />,
+};
+
+export const FocusedInvalidCombobox: Story = {
+  tags: ['!autodocs'],
+  parameters: { docs: { description: { story: 'A focused invalid field in the strip keeps one ring, in the invalid color.' } } },
+  play: async ({ canvas }) => {
+    await userEvent.tab();
+    await userEvent.tab();
+    await expect(canvas.getByRole('combobox', { name: 'Domain' })).toHaveFocus();
+  },
+  render: (args) => <InvalidStrip {...args} />,
+};

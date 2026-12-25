@@ -221,8 +221,23 @@ async function captureScreenshot(context: Parameters<NonNullable<Preview['afterE
   }
 }
 
+/**
+ * The day the committed screenshots show as today. A calendar marks the current date, so tests pin it;
+ * the Storybook a person opens keeps the real date.
+ */
+const SCREENSHOT_TODAY = '2026-12-24T12:00:00';
+
+const pinToday: NonNullable<Preview['beforeEach']> = async () => {
+  if (import.meta.env.MODE !== 'test') return undefined;
+  const { vi } = await import('vitest');
+  // Without fake timers this replaces `Date` only; timers and animation frames keep running.
+  vi.setSystemTime(new Date(SCREENSHOT_TODAY));
+  return () => { vi.useRealTimers(); };
+};
+
 const preview: Preview = {
   decorators: [withAppearance, withIconPack, storyLayoutDecorator],
+  beforeEach: pinToday,
   afterEach: matchScreenshot,
   initialGlobals: INITIAL_APPEARANCE,
   parameters: { layout: 'centered', docs: { container: ThemedDocsContainer, page: ComponentDocsPage } },

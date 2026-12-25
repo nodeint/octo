@@ -133,6 +133,17 @@ function requireTrigger(): HTMLElement {
   return trigger;
 }
 
+/**
+ * Takes the bar out of layout and puts it back, so it paints from scratch. After a fold and unfold Chromium can keep
+ * a label a subpixel off, depending on the timing of the run, and the screenshot would differ between runs.
+ */
+async function repaint(bar: HTMLElement): Promise<void> {
+  bar.style.setProperty('display', 'none');
+  await new Promise((resolve) => { requestAnimationFrame(resolve); });
+  await new Promise((resolve) => { requestAnimationFrame(resolve); });
+  bar.style.removeProperty('display');
+}
+
 /** The anchor width at which both actions fold: the bar minus Delete and half of Disable. */
 function foldingWidth(): number {
   return barOf().getBoundingClientRect().width - widthOf('Delete') - widthOf('Disable') / 2;
@@ -181,6 +192,7 @@ export const Demo: Story = {
     anchor.style.width = `${WIDE}px`;
     await waitFor(() => expect(hidden()).toEqual([]));
     await expect(queryTrigger()).toBeNull();
+    await repaint(barOf());
   },
 };
 
