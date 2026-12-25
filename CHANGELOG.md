@@ -4,6 +4,10 @@
 
 - Add `ControlGroup` to lay out related controls as `segmented`, `grouped` or `separated`, with `Section` and
   `Separator`. It sizes its items and leaves their colors to them.
+- **Breaking:** build `ButtonGroup` and `Toolbar` on `ControlGroup`. On them, `data-group` and `data-group-size` are
+  now `data-control-group` and `data-control-group-size`, `data-group-variant` is now `data-variant`, and `Toolbar`
+  no longer renders a `Stack`, so it has no `data-stack` attributes. The items between the two ends are always square;
+  before, their corners depended on the order the stylesheets loaded in.
 - `Toggle` and `Toolbar.Toggle` take any action variant as `variant`. `Toggle` also takes `pressedVariant` to paint the
   pressed toggle differently. The default `variant` of `Toggle` is now `subtle`.
 - `Header.Action` no longer adds a gap between its actions, and an `Action` with `aria-expanded="true"` is no longer

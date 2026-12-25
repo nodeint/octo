@@ -1,46 +1,31 @@
 /*
- * A strip of toolbar items. The strip owns the paint and the one border; the items inside draw none.
- *   - data-paint on the root sets the fill and the border color (--paint-*), and the colors the fields read
- *     (--group-field-*, styles/recipes/group.css). An item keeps its own paint. data-group-size sets their height.
- *   - An item has no border. Neighbors meet edge to edge; a `ToolbarSeparator` is the only line between two. Only the
- *     first and last item are rounded, with the strip's corner, so a ring drawn on them follows the strip's shape.
- *   - The strip's border is drawn over the items by ::after, so the strip is exactly the height of one control.
- *   - Focus and invalid are the control ring (edge in the state color, halo outside) on the item, the same for a button,
- *     a field and an input-group. The item is raised above the strip's border, so the ring is whole on every side, and
- *     nothing changes size or position.
+ * A strip of toolbar items. ControlGroup lays it out as `grouped` (control-group/ControlGroup.css): the frame, the item
+ * corners, the focus and invalid rings and the separator. This sheet adds what belongs to the toolbar.
+ *   - data-paint on the root sets the fill and the border color (--paint-*), and the strip hands its colors to the
+ *     fields (--group-field-*). An item keeps its own paint.
+ *   - An input group in the strip takes the same ring as the other items, drawn on the group.
  * A `ToolbarGroup` only collects items. The strip is horizontal only.
  */
 @layer components {
   [data-toolbar='root'] {
-    /* The strip paints itself only; an item keeps its own paint (ghost by default), the consumer passes a variant. */
-    --group-action-bg: initial;
-    --group-action-fg: initial;
-    --group-action-border: initial;
-    --group-action-bg-hover: initial;
-    --group-action-fg-hover: initial;
-    --group-action-border-hover: initial;
-    --group-action-fg-active: initial;
-    --group-action-border-active: initial;
-    --group-action-bg-active: initial;
-    --group-action-bg-disabled: initial;
-    --group-action-border-disabled: initial;
+    --group-field-bg: var(--paint-bg);
+    --group-field-fg: var(--paint-fg);
+    --group-field-border: var(--paint-border);
+    --group-field-bg-hover: var(--paint-bg-hover);
+    --group-field-fg-hover: var(--paint-fg-hover);
+    --group-field-border-hover: var(--paint-border-hover);
+    --group-field-bg-focus: var(--paint-bg-hover);
+    --group-field-fg-focus: var(--paint-fg-hover);
+    --group-field-border-focus: var(--paint-border-hover);
+    --group-field-fg-active: var(--paint-fg-active);
+    --group-field-border-active: var(--paint-border-active);
+    --group-field-bg-active: var(--paint-bg-active);
+    --group-field-bg-disabled: var(--paint-bg-disabled);
+    --group-field-border-disabled: var(--paint-border-disabled);
 
-    position: relative;
-    width: fit-content;
-    border-radius: var(--group-radius);
-    background-color: var(--paint-bg);
-    color: var(--paint-fg);
-
-    /* The strip's border, over the items. A focused item is raised above it, so its ring covers the edge. */
-    &::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      border: var(--field-border-width) solid var(--paint-border);
-      border-radius: inherit;
-      pointer-events: none;
-    }
+    /* The strip draws its border and invalid line at the width of a field's, and its separators in its own color. */
+    --control-group-border-width: var(--field-border-width);
+    --control-group-separator: var(--paint-border);
 
     &[data-disabled] {
       pointer-events: none;
@@ -53,29 +38,12 @@
   }
 
   /*
-   * The item match is repeated to outrank the Action rules, which load after this sheet (the folder entry imports this sheet before its components).
-   * Items: no border, no corner and no ring of their own. An input-group would otherwise draw the ring tokens that its
-   * parent strip sets while a sibling holds focus, so the shadow and outline are set here, not inherited.
+   * An input group draws no ring at rest: it would take the ring tokens the strip sets while a sibling holds focus.
+   * The attribute is repeated to outrank its own sheet, which loads after this one.
    */
-  :is([data-toolbar='root'], [data-toolbar='group']) > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-input-group='root']):is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-input-group='root']) {
-    border-width: 0;
-    border-radius: 0;
+  :is([data-toolbar='root'], [data-toolbar='group']) > [data-input-group='root'][data-input-group='root'] {
     box-shadow: none;
     outline: none;
-  }
-
-  /* The two ends of the strip take its corner, whether or not a group holds them. */
-  [data-toolbar='root'] > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-input-group='root']):first-child,
-  [data-toolbar='root'] > [data-toolbar='group']:first-child > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-input-group='root']):first-child {
-    border-start-start-radius: var(--group-radius);
-    border-end-start-radius: var(--group-radius);
-  }
-
-  /* The last item is the one with no item after it: a menu leaves hidden guard elements after its trigger, so `:last-child` would miss it. */
-  [data-toolbar='root'] > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-input-group='root']):not(:has(~ :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-input-group='root']))),
-  [data-toolbar='root'] > [data-toolbar='group']:last-child > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-input-group='root']):not(:has(~ :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-input-group='root']))) {
-    border-start-end-radius: var(--group-radius);
-    border-end-end-radius: var(--group-radius);
   }
 
   /* A trigger keeps its width; the input takes the squeeze. */
@@ -84,10 +52,9 @@
   }
 
   /*
-   * Focus and invalid: the control ring on the item. With no border to recolor, invalid draws an inset line of the
-   * border width. The item is raised so the ring covers the strip's border.
+   * Focus and invalid on an input group: the control ring on the group, as ControlGroup draws it on the other items.
+   * With no border to recolor, invalid draws an inset line of the border width.
    */
-  :is([data-toolbar='root'], [data-toolbar='group']) > :is([data-action='root'], [data-action='box'], [data-field-control='root']):focus-visible,
   :is([data-toolbar='root'], [data-toolbar='group']) > [data-input-group='root']:has(:focus-visible) {
     position: relative;
     z-index: var(--z-raised);
@@ -97,15 +64,10 @@
   }
 
   /* After focus on purpose: invalid paint wins while focused, so there is one ring. */
-  :is([data-toolbar='root'], [data-toolbar='group']) > :is([data-action='root'], [data-action='box'], [data-field-control='root'])[aria-invalid='true'],
   :is([data-toolbar='root'], [data-toolbar='group']) > [data-input-group='root']:has([aria-invalid='true']) {
     position: relative;
     z-index: var(--z-raised);
     box-shadow: inset 0 0 0 var(--field-border-width) var(--state-invalid-border), var(--state-invalid-shadow);
-  }
-
-  :is([data-toolbar='root'], [data-toolbar='group']) > :is([data-action='root'], [data-action='box'], [data-field-control='root'])[aria-invalid='true']:focus-visible,
-  :is([data-toolbar='root'], [data-toolbar='group']) > [data-input-group='root']:has([aria-invalid='true']) {
     outline-color: var(--state-invalid-border);
   }
 
@@ -129,21 +91,6 @@
     &:hover {
       color: var(--paint-fg);
       text-decoration-line: underline;
-    }
-  }
-
-  /*
-   * The separator is a line of its own between two items, taking its own width. By default it stops short of the
-   * strip's top and bottom edge, so it reads as a divider; `bleed` runs it the full height.
-   */
-  :is([data-toolbar='root'], [data-toolbar='group']) > [data-toolbar='separator'] {
-    --separator-color: var(--paint-border);
-
-    align-self: stretch;
-    margin-block: calc(var(--group-height) / 4);
-
-    &[data-bleed] {
-      margin-block: 0;
     }
   }
 }

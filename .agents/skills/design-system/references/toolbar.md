@@ -19,22 +19,23 @@ Source: `packages/ds/src/components/toolbar/Toolbar.tsx`.
 
 | Part | Renders | Notes |
 | --- | --- | --- |
-| `Root` | [`Stack`](stack.md), horizontal, no gap | The strip; `render` replaces it |
-| `Group` | [`Stack`](stack.md), horizontal, no gap | A set of items |
+| `Root` | [`ControlGroup.Root`](control-group.md), `grouped` | The strip; `render` replaces the element |
+| `Group` | [`ControlGroup.Section`](control-group.md) | A set of items |
 | `Button` | [`Action.Root`](action.md) as `button` | A command; also the trigger of a [`Tooltip`](tooltip.md) or menu through `render` |
 | `Toggle` | [`Action.Root`](action.md) as `button` | A two-state item with `aria-pressed` |
 | `Text` | [`Text`](text.md) as `span` | Static text, such as a selection count |
 | `Link` | Base UI toolbar link | A link in the strip's focus order |
 | `Input` | Base UI toolbar input | A text field in the strip's focus order |
-| `Separator` | Base UI toolbar separator | A vertical line |
+| `Separator` | [`ControlGroup.Separator`](control-group.md) as the Base UI toolbar separator | A vertical line |
 | `Menu` | `Toolbar.Group` | A row that folds the buttons that do not fit into a menu |
 | `MenuTrigger` | `Toolbar.Button` as a menu trigger | Shown only while a button is folded |
 | `MenuContent` | A [`DropdownMenu`](dropdown-menu.md) popup | Holds the `MenuButton`s |
 | `MenuButton` | A [`DropdownMenu`](dropdown-menu.md) item | The row for the `Button` of the same `value` |
 
-- `Root` has `data-toolbar="root"`, `data-group="root"`, `data-paint`, and `data-group-size`. The other parts have
-  `data-toolbar` set to `group`, `button`, `toggle`, `text`, `link`, or `separator`; `Input` has
-  `data-field-control="root"`.
+- `Root` has `data-toolbar="root"`, `data-control-group="root"`, `data-control-group-variant="grouped"`,
+  `data-control-group-size`, `data-paint`, and `data-bordered`. The other parts have `data-toolbar` set to `group`,
+  `button`, `toggle`, `text`, `link`, or `separator`; `Input` has `data-field-control="root"`. `Group` also has
+  `data-control-group="section"`, and `Separator` `data-control-group="separator"`.
 - The strip paints only itself: its fill, text color, and the one border, from `data-paint`. It is `base` with
   `surface` emphasis. Set `variant` to paint it as an action preset, or `tone` with `emphasis`, not both.
 - An item keeps its own paint and draws no border, unlike [`ButtonGroup`](button-group.md), which recolors its buttons.

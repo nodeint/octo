@@ -9,14 +9,14 @@ import {
   withDefaultVariant,
 } from '../../lib/action';
 import type { MenuItemPaint } from '../../lib/menu-item';
-import { paintName, type SurfaceEmphasis, type SurfaceTone } from '../../lib/paint';
+import type { SurfaceEmphasis, SurfaceTone } from '../../lib/paint';
 import { Action } from '../action';
 import { Button as ButtonBase } from '../button';
-import { ButtonGroup } from '../button-group';
+import type { ButtonGroup } from '../button-group';
+import { ControlGroup } from '../control-group';
 import { DropdownMenu } from '../dropdown-menu';
 import { Icon } from '../icon';
 import { Overflow } from '../overflow';
-import { Stack } from '../stack';
 import { Text as TextBase } from '../text';
 import { Toggle as ToggleBase } from '../toggle';
 
@@ -31,6 +31,20 @@ const ToolbarPaintContext = React.createContext<ToolbarPaint>({ variant: undefin
 
 /** Set inside `Menu`: a `Button` there takes part in the overflow. */
 const MenuContext = React.createContext(false);
+
+/** The `render` prop of a toolbar part: an element, or a function of the props and the part's state. */
+type PartRender<State> =
+  | React.ReactElement
+  | ((props: React.HTMLAttributes<HTMLElement>, state: State) => React.ReactElement)
+  | undefined
+
+/** `ControlGroup` renders the element of a toolbar part; a render function keeps the toolbar state of that part. */
+function withPartState<State>(
+  render: PartRender<State>,
+  state: State,
+): React.ReactElement | ((props: React.HTMLAttributes<HTMLElement>) => React.ReactElement) | undefined {
+  return typeof render === 'function' ? (props) => render(props, state) : render;
+}
 
 /**
  * A horizontal strip; vertical is not supported.
@@ -57,11 +71,18 @@ function Root({
     <ToolbarPaintContext value={value}>
       <ToolbarPrimitive.Root
         data-toolbar="root"
-        data-paint={paintName(paint)}
-        data-group-size={size}
-        data-group="root"
         className={className}
-        render={render ?? <Stack orientation="horizontal" gap="0" />}
+        render={(props, state) => (
+          <ControlGroup.Root
+            {...props}
+            variant="grouped"
+            size={size}
+            tone={paint.tone}
+            emphasis={paint.emphasis}
+            bordered
+            render={withPartState(render, state)}
+          />
+        )}
         {...props}
       />
     </ToolbarPaintContext>
@@ -95,7 +116,7 @@ function Group({ className, render, ...props }: Group.Props): React.JSX.Element 
     <ToolbarPrimitive.Group
       data-toolbar="group"
       className={className}
-      render={render ?? <Stack orientation="horizontal" gap="0" />}
+      render={(partProps, state) => <ControlGroup.Section {...partProps} render={withPartState(render, state)} />}
       {...props}
     />
   );
@@ -359,14 +380,15 @@ namespace Input {
   export type Props = ToolbarPrimitive.Input.Props;
 }
 
-function Separator({ className, bleed = false, ...props }: Separator.Props): React.JSX.Element {
+function Separator({ className, bleed = false, render, ...props }: Separator.Props): React.JSX.Element {
   return (
     <ToolbarPrimitive.Separator
       data-toolbar="separator"
-      data-bleed={bleed ? '' : undefined}
       orientation="vertical"
-      data-separator="root"
       className={className}
+      render={(partProps, state) => (
+        <ControlGroup.Separator {...partProps} bleed={bleed} render={withPartState(render, state)} />
+      )}
       {...props}
     />
   );

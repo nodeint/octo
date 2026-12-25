@@ -1,51 +1,48 @@
 /*
- * A strip of buttons joined edge to edge. The group owns the paint and the one border; the items inside draw none, as in
- * a toolbar.
- *   - data-paint on the root sets the fill and the border color (--paint-*), and the colors the items read
- *     (--group-action-*, styles/recipes/group.css). Only a bordered group (outline) draws a border.
- *   - An item has no border. Neighbors meet edge to edge; a `ButtonGroupSeparator` is the only line between two. Only the
- *     first and last item are rounded, with the group's corner, so a ring drawn on them follows the group's shape.
- *   - The group's border is drawn over the items by ::after, so the group is exactly the height of one control.
- *   - Focus and invalid are the control ring (edge in the state color, halo outside) on the item. The item is raised
- *     above the group's border, so the ring is whole on every side, and nothing changes size or position.
+ * A strip of buttons joined edge to edge. ControlGroup lays it out as `grouped` (control-group/ControlGroup.css); this
+ * sheet adds what belongs to the button group.
+ *   - data-paint on the root sets the fill and the border color (--paint-*). The group hands the same paint to its
+ *     buttons and fields (--group-action-*, --group-field-*), over their own. Only identity slots are handed down: focus,
+ *     invalid, ring and placeholder stay with the item. Only a bordered group (outline) draws a border.
  * A group that holds another group has a gap and paints nothing itself: each nested group is its own strip.
  */
 @layer components {
   [data-button-group='root'] {
-    /* Items join, so none is spaced (a group that holds another group sets its own gap below). */
-    --group-gap: 0;
-    --button-group-radius: var(--group-radius, var(--action-radius-md));
+    --group-action-bg: var(--paint-bg);
+    --group-action-fg: var(--paint-fg);
+    --group-action-border: var(--paint-border);
+    --group-action-bg-hover: var(--paint-bg-hover);
+    --group-action-fg-hover: var(--paint-fg-hover);
+    --group-action-border-hover: var(--paint-border-hover);
+    --group-action-fg-active: var(--paint-fg-active);
+    --group-action-border-active: var(--paint-border-active);
+    --group-action-bg-active: var(--paint-bg-active);
     --group-action-fg-disabled: var(--paint-fg-disabled);
-    --button-group-separator: var(--base-border);
+    --group-action-bg-disabled: var(--paint-bg-disabled);
+    --group-action-border-disabled: var(--paint-border-disabled);
 
-    position: relative;
-    display: flex;
-    align-items: stretch;
-    width: fit-content;
-    border-radius: var(--button-group-radius);
-    background-color: var(--paint-bg);
-    color: var(--paint-fg);
+    --group-field-bg: var(--paint-bg);
+    --group-field-fg: var(--paint-fg);
+    --group-field-border: var(--paint-border);
+    --group-field-bg-hover: var(--paint-bg-hover);
+    --group-field-fg-hover: var(--paint-fg-hover);
+    --group-field-border-hover: var(--paint-border-hover);
+    --group-field-bg-focus: var(--paint-bg-hover);
+    --group-field-fg-focus: var(--paint-fg-hover);
+    --group-field-border-focus: var(--paint-border-hover);
+    --group-field-fg-active: var(--paint-fg-active);
+    --group-field-border-active: var(--paint-border-active);
+    --group-field-bg-active: var(--paint-bg-active);
+    --group-field-bg-disabled: var(--paint-bg-disabled);
+    --group-field-border-disabled: var(--paint-border-disabled);
 
-    /* The group's border, over the items. A focused item is raised above it, so its ring covers the edge. */
-    &[data-bordered]::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      border: var(--action-border-width) solid var(--paint-border);
-      border-radius: inherit;
-      pointer-events: none;
-    }
-
-    &[data-orientation='vertical'] {
-      flex-direction: column;
-    }
+    --control-group-separator: var(--base-border);
 
     /* A solid fill takes the strong muted text on its disabled fill. */
-    &[data-group-variant='primary'] {
+    &[data-variant='primary'] {
       --group-action-fg-disabled: var(--tone-strong-fg-muted);
       /* The divider on a solid fill reads as the muted text on it, not the neutral border. */
-      --button-group-separator: var(--tone-strong-fg-muted);
+      --control-group-separator: var(--tone-strong-fg-muted);
     }
 
     &:has(> [data-button-group='root']) {
@@ -58,90 +55,9 @@
     }
   }
 
-  /*
-   * Items: no border, no corner and no ring of their own. The edge between neighbors is the fill change or a separator.
-   * A nested group is not an item: it is a strip of its own.
-   */
-  [data-button-group='root'] > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-group='root']):not([data-button-group='root']) {
-    border-width: 0;
-    border-radius: 0;
+  /* An input group draws no ring of its own in the strip: it would take the ring tokens of the group around it. */
+  [data-button-group='root'] > [data-input-group='root'] {
     box-shadow: none;
     outline: none;
-  }
-
-  /*
-   * The two ends of the group take its corner. The last item is the one with no item or separator after it, not `:last-child`:
-   * an open popup trigger gets an unmarked sibling (Base UI), which would leave the real last item square.
-   */
-  [data-button-group='root'][data-orientation='horizontal']
-    > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-group='root']):not([data-button-group='root']):first-child {
-    border-start-start-radius: var(--button-group-radius);
-    border-end-start-radius: var(--button-group-radius);
-  }
-
-  [data-button-group='root'][data-orientation='horizontal']
-    > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-group='root']):not([data-button-group='root']):not(:has(~ :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-group='root'], [data-button-group='separator']))) {
-    border-start-end-radius: var(--button-group-radius);
-    border-end-end-radius: var(--button-group-radius);
-  }
-
-  [data-button-group='root'][data-orientation='vertical']
-    > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-group='root']):not([data-button-group='root']):first-child {
-    border-start-start-radius: var(--button-group-radius);
-    border-start-end-radius: var(--button-group-radius);
-  }
-
-  [data-button-group='root'][data-orientation='vertical']
-    > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-group='root']):not([data-button-group='root']):not(:has(~ :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-group='root'], [data-button-group='separator']))) {
-    border-end-start-radius: var(--button-group-radius);
-    border-end-end-radius: var(--button-group-radius);
-  }
-
-  /*
-   * Focus and invalid: the control ring on the item. With no border to recolor, invalid draws an inset line of the
-   * border width. The item is raised so the ring covers the group's border.
-   */
-  [data-button-group='root'] > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-group='root']):not([data-button-group='root']):focus-visible {
-    position: relative;
-    z-index: var(--z-raised);
-    box-shadow: var(--state-focus-shadow);
-    outline: var(--state-focus-outline);
-    outline-offset: var(--ring-outline-offset);
-  }
-
-  /* After focus on purpose: invalid paint wins while focused, so there is one ring. */
-  [data-button-group='root'] > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-group='root']):not([data-button-group='root'])[aria-invalid='true'] {
-    position: relative;
-    z-index: var(--z-raised);
-    box-shadow: inset 0 0 0 var(--action-border-width) var(--state-invalid-border), var(--state-invalid-shadow);
-  }
-
-  [data-button-group='root'] > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-group='root']):not([data-button-group='root'])[aria-invalid='true']:focus-visible {
-    outline-color: var(--state-invalid-border);
-  }
-
-  /*
-   * The separator is a line of its own between two items, taking its own width. It stops short of the group's edge, so it
-   * reads as a divider; `bleed` runs it to the edge.
-   */
-  [data-button-group='separator'][data-separator='root'] {
-    position: relative;
-    align-self: stretch;
-    --separator-color: var(--button-group-separator, var(--base-border));
-  }
-
-  [data-button-group='separator'][data-separator='root'][data-orientation='horizontal'] {
-    width: auto;
-    margin-inline: calc(var(--group-height, var(--control-h-md)) / 4);
-  }
-
-  [data-button-group='separator'][data-separator='root'][data-orientation='vertical'] {
-    height: auto;
-    margin-block: calc(var(--group-height, var(--control-h-md)) / 4);
-  }
-
-  /* `bleed` runs the line the full length of the group. */
-  [data-button-group='separator'][data-separator='root'][data-bleed] {
-    margin: 0;
   }
 }

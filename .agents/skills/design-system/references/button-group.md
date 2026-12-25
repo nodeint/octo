@@ -17,16 +17,17 @@ Source: `packages/ds/src/components/button-group/ButtonGroup.tsx`.
 
 | Part | Renders | Notes |
 | --- | --- | --- |
-| `Root` | `div` with `role="group"` | Owns the paint and the one border |
-| `Separator` | [`Separator`](separator.md) | A line between two items |
+| `Root` | [`ControlGroup.Root`](control-group.md), `grouped`: a `div` with `role="group"` | Owns the paint and the one border |
+| `Separator` | [`ControlGroup.Separator`](control-group.md) | A line between two items |
 
-- `Root` has `data-button-group="root"` and `data-group="root"`. `data-orientation`, `data-group-variant`,
-  `data-paint`, `data-group-size`, and, for `outline`, `data-bordered` carry the props.
+- `Root` has `data-button-group="root"`, `data-control-group="root"`, and `data-control-group-variant="grouped"`.
+  `data-orientation`, `data-variant`, `data-paint`, `data-control-group-size`, and, for `outline`, `data-bordered`
+  carry the props.
 - The buttons inside take the identity colors of the group over their own variant. Focus and invalid paint stay with
   the child.
 - A `size` on the group sizes every button inside, and a button cannot override it. Without `size`, each button
   keeps its own.
-- `Separator` has `data-button-group="separator"`, and `data-bleed` when `bleed` is set. It is vertical by default.
+- `Separator` has `data-button-group="separator"`, `data-control-group="separator"`, and `data-bleed` when `bleed` is set. It is vertical by default.
   In a vertical group, set `orientation="horizontal"` on it.
 - Give the group an `aria-label` that names what the actions do together.
 

@@ -1,36 +1,32 @@
-import type { PaintName } from '../../lib/paint';
-import { Separator as SeparatorBase } from '../separator';
+import type { SurfaceEmphasis, SurfaceTone } from '../../lib/paint';
+import { ControlGroup } from '../control-group';
+import type { Separator as SeparatorBase } from '../separator';
 
 type Orientation = 'horizontal' | 'vertical'
 type Variant = 'outline' | 'secondary' | 'primary'
 type Size = 'xs' | 'sm' | 'md' | 'lg'
 
-const VARIANT_PAINT: Record<Variant, { paint: PaintName, bordered: boolean }> = {
-  outline: { paint: 'base-ghost', bordered: true },
-  secondary: { paint: 'base-solid-subtle', bordered: false },
-  primary: { paint: 'primary-solid', bordered: false },
+const VARIANT_PAINT: Record<Variant, { tone: SurfaceTone, emphasis: SurfaceEmphasis, bordered: boolean }> = {
+  outline: { tone: 'base', emphasis: 'ghost', bordered: true },
+  secondary: { tone: 'base', emphasis: 'solid-subtle', bordered: false },
+  primary: { tone: 'primary', emphasis: 'solid', bordered: false },
 };
 
 /** A strip of buttons joined edge to edge. The group owns the paint and the one border. */
 function Root({
-  className,
   orientation = 'horizontal',
   variant = 'outline',
   size,
   ...props
 }: Root.Props): React.JSX.Element {
-  const paint = VARIANT_PAINT[variant];
   return (
-    <div
-      role="group"
-      data-orientation={orientation}
-      data-group-variant={variant}
-      data-paint={paint.paint}
-      data-bordered={paint.bordered ? '' : undefined}
-      data-group-size={size}
-      data-group="root"
+    <ControlGroup.Root
+      variant="grouped"
+      orientation={orientation}
+      size={size}
+      {...VARIANT_PAINT[variant]}
+      data-variant={variant}
       data-button-group="root"
-      className={className}
       {...props}
     />
   );
@@ -55,21 +51,8 @@ namespace Root {
 }
 
 /** A line between two items of the group. It stops short of the group's edge unless `bleed` is set. */
-function Separator({
-  className,
-  orientation = 'vertical',
-  bleed = false,
-  ...props
-}: Separator.Props): React.JSX.Element {
-  return (
-    <SeparatorBase
-      data-button-group="separator"
-      data-bleed={bleed ? '' : undefined}
-      orientation={orientation}
-      className={className}
-      {...props}
-    />
-  );
+function Separator(props: Separator.Props): React.JSX.Element {
+  return <ControlGroup.Separator data-button-group="separator" {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `ButtonGroup.Separator.Props`

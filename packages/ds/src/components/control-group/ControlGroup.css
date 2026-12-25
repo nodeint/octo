@@ -26,6 +26,7 @@
     --group-action-fg-active: initial;
     --group-action-border-active: initial;
     --group-action-bg-active: initial;
+    --group-action-fg-disabled: initial;
     --group-action-bg-disabled: initial;
     --group-action-border-disabled: initial;
     --group-field-bg: initial;
@@ -50,6 +51,8 @@
     --group-focus-outline: initial;
     --group-invalid-border: initial;
     --group-invalid-shadow: initial;
+    --control-group-separator: initial;
+    --control-group-border-width: initial;
 
     --group-gap: 0;
     --group-px: calc((var(--group-height) - var(--group-item-height)) / 2);
@@ -189,7 +192,7 @@
     position: absolute;
     inset: 0;
     z-index: 1;
-    border: var(--action-border-width) solid var(--base-border);
+    border: var(--control-group-border-width, var(--action-border-width)) solid var(--base-border);
     border-radius: inherit;
     pointer-events: none;
   }
@@ -262,7 +265,9 @@
     & > [data-control-group='section'] > :is([data-action='root'], [data-action='box'], [data-field-control='root'])[aria-invalid='true'] {
       position: relative;
       z-index: var(--z-raised);
-      box-shadow: inset 0 0 0 var(--action-border-width) var(--state-invalid-border), var(--state-invalid-shadow);
+      box-shadow:
+        inset 0 0 0 var(--control-group-border-width, var(--action-border-width)) var(--state-invalid-border),
+        var(--state-invalid-shadow);
     }
 
     & > :is([data-action='root'], [data-action='box'], [data-field-control='root'])[aria-invalid='true']:focus-visible,
