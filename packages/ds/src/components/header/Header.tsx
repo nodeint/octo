@@ -108,7 +108,6 @@ function Action({ className, ...props }: Action.Props): React.JSX.Element {
       className={className}
       orientation="horizontal"
       alignSelf='start'
-      gap="sm"
       {...props}
     />
   );

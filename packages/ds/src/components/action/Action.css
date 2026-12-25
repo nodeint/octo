@@ -144,7 +144,6 @@
         color: var(--group-action-fg-active, var(--paint-fg-active));
       }
 
-      &[aria-expanded='true'],
       &[aria-pressed='true'],
       &[data-pressed],
       &[data-active] {
