@@ -2,7 +2,7 @@ import { posix } from 'node:path';
 
 const TEST_FILE = /^(?<base>.+?)(?:\.integration)?\.test\.[cm]?[jt]sx?$/;
 const PACKAGE_TEST_DIR = /^packages\/[^/]+\/test\//;
-const PACKAGE_SRC = /^packages\/[^/]+\/src\//;
+const WORKSPACE_SRC = /^(?:packages|apps)\/[^/]+\/src\//;
 const SCRIPTS = /^scripts\//;
 
 /**
@@ -26,11 +26,11 @@ export function findLayoutViolations(files) {
       continue;
     }
 
-    const inPackageSrc = PACKAGE_SRC.test(file);
-    if (!inPackageSrc && !SCRIPTS.test(file)) continue;
+    const inWorkspaceSrc = WORKSPACE_SRC.test(file);
+    if (!inWorkspaceSrc && !SCRIPTS.test(file)) continue;
 
     const dir = posix.dirname(file);
-    const candidates = inPackageSrc
+    const candidates = inWorkspaceSrc
       ? [`${base}.ts`, `${base}.tsx`]
       : [`${base}.mjs`];
     if (!candidates.some((name) => known.has(posix.join(dir, name)))) {

@@ -3,7 +3,8 @@
 ## Unreleased
 
 - Add appearance settings to the admin template: a right sidebar that changes the mode, primary and base color,
-  radius, density, font and text size, and keeps the choice in the browser.
+  radius, density, font and text size, and keeps the choice in the browser. Tabs for color, type, shape, effects and
+  focus ring cover every appearance axis, with previews and a reset per tab. The sidebar is resizable.
 - `ThemeProvider` now also stores and applies the appearance (`appearance`, `setAppearance` and `resetAppearance` on
   `useTheme`), `ThemeScript` applies it before the first paint, and `@workspace/ds/appearance` lists the axes.
 - Lighten the subtle and muted text of the colored swatches, so subtle text differs from the main text.

@@ -28,7 +28,7 @@ Paths are `packages/<name>`; names are `@workspace/<name>`.
 ## Testing
 
 Tests use Vitest with explicit imports (`import { expect, test } from 'vitest'`; no globals).
-Package tests sit beside the source file they test (`src/foo.ts` → `src/foo.test.ts`).
+Package and app tests sit beside the source file they test (`src/foo.ts` → `src/foo.test.ts`).
 Tests that use built packages as a consumer would live in the `e2e` package as `src/*.specs.ts`,
 so they never match unit test globs.
 `pnpm test:layout` fails on a test without a sibling source file or kept in a separate `test/` directory.

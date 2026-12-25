@@ -33,3 +33,9 @@ test('reports a script test without a sibling script', () => {
 test('ignores e2e specs', () => {
   expect(findLayoutViolations(['e2e/src/smoke.specs.ts'])).toEqual([]);
 });
+
+test('reports an app test without a sibling source file', () => {
+  expect(findLayoutViolations(['apps/a/src/x.test.ts'])).toEqual([
+    'apps/a/src/x.test.ts: orphan test, no sibling x.ts or x.tsx',
+  ]);
+});

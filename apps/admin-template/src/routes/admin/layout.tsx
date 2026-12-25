@@ -42,7 +42,7 @@ export function shouldRevalidate(args: ShouldRevalidateFunctionArgs): boolean {
 export default function AdminLayout({ loaderData }: Route.ComponentProps): React.ReactElement {
   // The provider of the right sidebar is the outer one, so the header reads its state above the left provider.
   return (
-    <Sidebar.Provider defaultMode="hidden" collapsedMode="hidden" mobileBelow="lg">
+    <Sidebar.Provider defaultWidth={320} minWidth={256} defaultMode="hidden" collapsedMode="hidden" mobileBelow="lg">
       <AdminFrame loaderData={loaderData} />
     </Sidebar.Provider>
   );
