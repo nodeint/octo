@@ -37,6 +37,7 @@
     "./color-swatch-picker": "./src/components/color-swatch-picker/index.ts",
     "./combobox": "./src/components/combobox/index.ts",
     "./context-menu": "./src/components/context-menu/index.ts",
+    "./control-group": "./src/components/control-group/index.ts",
     "./data-grid": "./src/components/data-grid/index.ts",
     "./data-table": "./src/components/data-table/index.ts",
     "./date-picker": "./src/components/date-picker/index.ts",

@@ -1,0 +1,333 @@
+/*
+ * A group of controls: size, layout, item corners, frame, separator and ring tokens. It sets no color on an item.
+ * Items read --group-* with their own token as the fallback (action/Action.css, styles/recipes/field-control.css) and
+ * never name a group.
+ *   --group-action-*   buttons and toggles: height, px, gap, icon, radius
+ *   --group-field-*    inputs, select triggers, comboboxes: height, px, gap, radius
+ *   --group-item-*     one step below the group, for what sits inside a group's own border (addons, kbd, chips)
+ *   --group-height, --group-radius, --group-gap, --group-px   the row, the frame's corner, the space between items
+ * Variants:
+ *   segmented   a filled frame; items keep their border and take the frame's corner, one step tighter inside
+ *   grouped     one frame; items draw no border, and only the two ends are rounded
+ *   separated   no frame; items stand apart and keep their own look
+ *
+ * Tokens and frame defaults are inside :where(), so a component built on the group wins in either import order.
+ * The `data-group` selectors match roots on the group recipe (styles/recipes/group.css), which nest in these groups.
+ */
+@layer components {
+  /* A root takes no paint or ring from a group around it. Sizes are inherited: a nested group without one keeps them. */
+  :where([data-control-group='root']) {
+    --group-action-bg: initial;
+    --group-action-fg: initial;
+    --group-action-border: initial;
+    --group-action-bg-hover: initial;
+    --group-action-fg-hover: initial;
+    --group-action-border-hover: initial;
+    --group-action-fg-active: initial;
+    --group-action-border-active: initial;
+    --group-action-bg-active: initial;
+    --group-action-bg-disabled: initial;
+    --group-action-border-disabled: initial;
+    --group-field-bg: initial;
+    --group-field-fg: initial;
+    --group-field-border: initial;
+    --group-field-bg-hover: initial;
+    --group-field-fg-hover: initial;
+    --group-field-border-hover: initial;
+    --group-field-bg-focus: initial;
+    --group-field-fg-focus: initial;
+    --group-field-border-focus: initial;
+    --group-field-fg-active: initial;
+    --group-field-border-active: initial;
+    --group-field-bg-active: initial;
+    --group-field-bg-disabled: initial;
+    --group-field-border-disabled: initial;
+    --group-field-border-width: initial;
+    --group-field-shadow-focus: initial;
+    --group-field-shadow-invalid: initial;
+    --group-field-outline-focus: initial;
+    --group-focus-shadow: initial;
+    --group-focus-outline: initial;
+    --group-invalid-border: initial;
+    --group-invalid-shadow: initial;
+
+    --group-gap: 0;
+    --group-px: calc((var(--group-height) - var(--group-item-height)) / 2);
+    --group-item-radius: max(0px, calc(var(--group-radius) - var(--group-px)));
+
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    width: fit-content;
+    gap: var(--group-gap);
+    border-radius: var(--group-radius, var(--action-radius-md));
+  }
+
+  :where([data-control-group='root'][data-control-group-size='xs']) {
+    --group-height: var(--control-h-xs);
+    --group-radius: var(--field-radius-xs);
+
+    --group-field-height: var(--control-h-xs);
+    --group-field-px: var(--field-inset-xs);
+    --group-field-gap: var(--control-gap-xs);
+    --group-field-radius: var(--field-radius-xs);
+    --group-action-height: var(--control-h-xs);
+    --group-action-px: var(--action-inset-xs);
+    --group-action-gap: var(--control-gap-xs);
+    --group-action-icon: var(--icon-xs);
+    --group-action-radius: var(--action-radius-xs);
+    --group-item-height: var(--control-h-xs);
+    --group-item-px: var(--action-inset-xs);
+    --group-item-gap: var(--control-gap-xs);
+    --group-item-icon: var(--icon-xs);
+  }
+
+  :where([data-control-group='root'][data-control-group-size='sm']) {
+    --group-height: var(--control-h-sm);
+    --group-radius: var(--field-radius-sm);
+
+    --group-field-height: var(--control-h-sm);
+    --group-field-px: var(--field-inset-sm);
+    --group-field-gap: var(--control-gap-sm);
+    --group-field-radius: var(--field-radius-sm);
+    --group-action-height: var(--control-h-sm);
+    --group-action-px: var(--action-inset-sm);
+    --group-action-gap: var(--control-gap-sm);
+    --group-action-icon: var(--icon-sm);
+    --group-action-radius: var(--action-radius-sm);
+    --group-item-height: var(--control-h-xs);
+    --group-item-px: var(--action-inset-xs);
+    --group-item-gap: var(--control-gap-xs);
+    --group-item-icon: var(--icon-xs);
+  }
+
+  :where([data-control-group='root'][data-control-group-size='md']) {
+    --group-height: var(--control-h-md);
+    --group-radius: var(--field-radius-md);
+
+    --group-field-height: var(--control-h-md);
+    --group-field-px: var(--field-inset-md);
+    --group-field-gap: var(--control-gap-md);
+    --group-field-radius: var(--field-radius-md);
+    --group-action-height: var(--control-h-md);
+    --group-action-px: var(--action-inset-md);
+    --group-action-gap: var(--control-gap-md);
+    --group-action-icon: var(--icon-md);
+    --group-action-radius: var(--action-radius-md);
+    --group-item-height: var(--control-h-sm);
+    --group-item-px: var(--action-inset-xs);
+    --group-item-gap: var(--control-gap-xs);
+    --group-item-icon: var(--icon-sm);
+  }
+
+  :where([data-control-group='root'][data-control-group-size='lg']) {
+    --group-height: var(--control-h-lg);
+    --group-radius: var(--field-radius-lg);
+
+    --group-field-height: var(--control-h-lg);
+    --group-field-px: var(--field-inset-lg);
+    --group-field-gap: var(--control-gap-lg);
+    --group-field-radius: var(--field-radius-lg);
+    --group-action-height: var(--control-h-lg);
+    --group-action-px: var(--action-inset-lg);
+    --group-action-gap: var(--control-gap-lg);
+    --group-action-icon: var(--icon-md);
+    --group-action-radius: var(--action-radius-lg);
+    --group-item-height: var(--control-h-md);
+    --group-item-px: var(--action-inset-sm);
+    --group-item-gap: var(--control-gap-sm);
+    --group-item-icon: var(--icon-md);
+  }
+
+  :where([data-control-group='root'][data-control-group-variant='segmented']) {
+    --group-action-radius: var(--group-radius, var(--action-radius-md));
+
+    background-color: var(--base-bg-secondary);
+  }
+
+  :where([data-control-group='root'][data-control-group-variant='segmented'][data-control-group-size='xs']) {
+    --group-action-px: var(--action-inset-xs);
+    --group-action-gap: var(--control-gap-xs);
+  }
+
+  :where([data-control-group='root'][data-control-group-variant='segmented'][data-control-group-size='sm']) {
+    --group-action-px: var(--action-inset-xs);
+    --group-action-gap: var(--control-gap-xs);
+  }
+
+  :where([data-control-group='root'][data-control-group-variant='segmented'][data-control-group-size='md']) {
+    --group-action-px: var(--action-inset-sm);
+    --group-action-gap: var(--control-gap-sm);
+  }
+
+  :where([data-control-group='root'][data-control-group-variant='segmented'][data-control-group-size='lg']) {
+    --group-action-px: var(--action-inset-md);
+    --group-action-gap: var(--control-gap-md);
+  }
+
+  :where([data-control-group='root'][data-control-group-variant='separated']) {
+    --group-gap: var(--space-xs);
+  }
+
+  :where([data-control-group='root'][data-control-group-variant='separated'][data-orientation='horizontal']) {
+    align-items: center;
+  }
+
+  :where([data-control-group='root'][data-orientation='vertical']) {
+    flex-direction: column;
+  }
+
+  /* The frame's paint. */
+  :where([data-control-group='root'][data-paint]) {
+    background-color: var(--paint-bg);
+    color: var(--paint-fg);
+  }
+
+  /* The frame's border is drawn over the items, so the group is exactly the height of one control. */
+  :where([data-control-group='root'][data-bordered])::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border: var(--action-border-width) solid var(--base-border);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  :where([data-control-group='root'][data-bordered][data-paint])::after {
+    border-color: var(--paint-border);
+  }
+
+  /*
+   * Ring tokens: a group that paints a box draws one ring for the field it holds, on itself. Invalid is read before
+   * focus, so there is one ring while a field is both.
+   */
+  :where([data-control-group='root']:has(> :focus-visible)) {
+    --group-focus-shadow: var(--state-focus-shadow);
+    --group-focus-outline: var(--state-focus-outline);
+  }
+
+  :where([data-control-group='root']:has([aria-invalid='true'])) {
+    --group-invalid-border: var(--state-invalid-border);
+    --group-invalid-shadow: var(--state-invalid-shadow);
+  }
+
+  :where([data-control-group='section']) {
+    display: flex;
+    flex-direction: inherit;
+    align-items: inherit;
+    gap: inherit;
+    border-radius: inherit;
+  }
+
+  /* A focused item is raised above its neighbors and the frame's border, so its ring is whole. */
+  [data-control-group='root'] {
+    & > :is([data-action='root'], [data-action='box'], [data-field-control='root']):focus-visible,
+    & > [data-control-group='section'] > :is([data-action='root'], [data-action='box'], [data-field-control='root']):focus-visible,
+    & > :is([data-control-group='root']:not([data-control-group-variant='grouped']), [data-group='root']:not([data-button-group='root'], [data-toolbar='root'])):has(:focus-visible),
+    & > [data-control-group='section'] > :is([data-control-group='root']:not([data-control-group-variant='grouped']), [data-group='root']:not([data-button-group='root'], [data-toolbar='root'])):has(:focus-visible) {
+      position: relative;
+      z-index: var(--z-raised);
+    }
+  }
+
+  /*
+   * grouped items: no border and no corner, and a control draws no ring at rest. These selectors outrank the size,
+   * adaptive and pill radius rules of an action by specificity. A nested grouped root is not an item: it is a strip of
+   * its own.
+   */
+  [data-control-group='root'][data-control-group-variant='grouped'] {
+    & > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped']), [data-group='root']:not([data-button-group='root'], [data-toolbar='root'])),
+    & > [data-control-group='section'] > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped']), [data-group='root']:not([data-button-group='root'], [data-toolbar='root'])) {
+      border-width: 0;
+      border-radius: 0;
+    }
+
+    & > :is([data-action='root'], [data-action='box'], [data-field-control='root']),
+    & > [data-control-group='section'] > :is([data-action='root'], [data-action='box'], [data-field-control='root']) {
+      box-shadow: none;
+      outline: none;
+    }
+
+    /* Focus and invalid: the control ring. With no border to recolor, invalid draws an inset line of its width. */
+    & > :is([data-action='root'], [data-action='box'], [data-field-control='root']):focus-visible,
+    & > [data-control-group='section'] > :is([data-action='root'], [data-action='box'], [data-field-control='root']):focus-visible {
+      box-shadow: var(--state-focus-shadow);
+      outline: var(--state-focus-outline);
+      outline-offset: var(--ring-outline-offset);
+    }
+
+    /* After focus on purpose: invalid paint wins while focused, so there is one ring. */
+    & > :is([data-action='root'], [data-action='box'], [data-field-control='root'])[aria-invalid='true'],
+    & > [data-control-group='section'] > :is([data-action='root'], [data-action='box'], [data-field-control='root'])[aria-invalid='true'] {
+      position: relative;
+      z-index: var(--z-raised);
+      box-shadow: inset 0 0 0 var(--action-border-width) var(--state-invalid-border), var(--state-invalid-shadow);
+    }
+
+    & > :is([data-action='root'], [data-action='box'], [data-field-control='root'])[aria-invalid='true']:focus-visible,
+    & > [data-control-group='section'] > :is([data-action='root'], [data-action='box'], [data-field-control='root'])[aria-invalid='true']:focus-visible {
+      outline-color: var(--state-invalid-border);
+    }
+
+    & > :is([data-control-group='root']:not([data-control-group-variant='grouped']), [data-group='root']:not([data-button-group='root'], [data-toolbar='root'])):has([aria-invalid='true']),
+    & > [data-control-group='section'] > :is([data-control-group='root']:not([data-control-group-variant='grouped']), [data-group='root']:not([data-button-group='root'], [data-toolbar='root'])):has([aria-invalid='true']) {
+      position: relative;
+      z-index: var(--z-raised);
+    }
+
+    /*
+     * The two ends take the frame's corner. The last item is the one with no item or separator after it, not
+     * `:last-child`: an open popup trigger gets unmarked siblings (Base UI).
+     */
+    &[data-orientation='horizontal'] {
+      & > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped']), [data-group='root']:not([data-button-group='root'], [data-toolbar='root'])):first-child,
+      & > [data-control-group='section']:first-child > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped']), [data-group='root']:not([data-button-group='root'], [data-toolbar='root'])):first-child {
+        border-start-start-radius: inherit;
+        border-end-start-radius: inherit;
+      }
+
+      & > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped']), [data-group='root']:not([data-button-group='root'], [data-toolbar='root'])):not(:has(~ :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped']), [data-group='root']:not([data-button-group='root'], [data-toolbar='root']), [data-control-group='separator'], [data-control-group='section']))),
+      & > [data-control-group='section']:not(:has(~ :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped']), [data-group='root']:not([data-button-group='root'], [data-toolbar='root']), [data-control-group='separator'], [data-control-group='section']))) > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped']), [data-group='root']:not([data-button-group='root'], [data-toolbar='root'])):not(:has(~ :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped']), [data-group='root']:not([data-button-group='root'], [data-toolbar='root']), [data-control-group='separator']))) {
+        border-start-end-radius: inherit;
+        border-end-end-radius: inherit;
+      }
+    }
+
+    &[data-orientation='vertical'] {
+      & > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped']), [data-group='root']:not([data-button-group='root'], [data-toolbar='root'])):first-child,
+      & > [data-control-group='section']:first-child > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped']), [data-group='root']:not([data-button-group='root'], [data-toolbar='root'])):first-child {
+        border-start-start-radius: inherit;
+        border-start-end-radius: inherit;
+      }
+
+      & > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped']), [data-group='root']:not([data-button-group='root'], [data-toolbar='root'])):not(:has(~ :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped']), [data-group='root']:not([data-button-group='root'], [data-toolbar='root']), [data-control-group='separator'], [data-control-group='section']))),
+      & > [data-control-group='section']:not(:has(~ :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped']), [data-group='root']:not([data-button-group='root'], [data-toolbar='root']), [data-control-group='separator'], [data-control-group='section']))) > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped']), [data-group='root']:not([data-button-group='root'], [data-toolbar='root'])):not(:has(~ :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped']), [data-group='root']:not([data-button-group='root'], [data-toolbar='root']), [data-control-group='separator']))) {
+        border-end-start-radius: inherit;
+        border-end-end-radius: inherit;
+      }
+    }
+  }
+
+  /* The separator is a line of its own between two items, taking its own width. `bleed` runs it to the edges. */
+  [data-control-group='separator'][data-separator='root'] {
+    --separator-color: var(--control-group-separator, var(--base-border));
+
+    position: relative;
+    align-self: stretch;
+
+    &[data-orientation='horizontal'] {
+      width: auto;
+      margin-inline: calc(var(--group-height, var(--control-h-md)) / 4);
+    }
+
+    &[data-orientation='vertical'] {
+      height: auto;
+      margin-block: calc(var(--group-height, var(--control-h-md)) / 4);
+    }
+
+    &[data-bleed] {
+      margin: 0;
+    }
+  }
+}

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add `ControlGroup` to lay out related controls as `segmented`, `grouped` or `separated`, with `Section` and
+  `Separator`. It sizes its items and leaves their colors to them.
 - `Toggle` and `Toolbar.Toggle` take any action variant as `variant`. `Toggle` also takes `pressedVariant` to paint the
   pressed toggle differently. The default `variant` of `Toggle` is now `subtle`.
 - `Header.Action` no longer adds a gap between its actions, and an `Action` with `aria-expanded="true"` is no longer

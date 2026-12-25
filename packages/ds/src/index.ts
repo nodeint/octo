@@ -20,6 +20,7 @@ export * from './components/collapsible';
 export * from './components/color-swatch-picker';
 export * from './components/combobox';
 export * from './components/context-menu';
+export * from './components/control-group';
 export * from './components/data-grid';
 export * from './components/data-table';
 export * from './components/date-picker';

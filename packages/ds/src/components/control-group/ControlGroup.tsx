@@ -1,0 +1,117 @@
+import { mergeProps } from '@base-ui/react/merge-props';
+import { useRender } from '@base-ui/react/use-render';
+import type * as React from 'react';
+
+import { paintName, type SurfaceEmphasis, type SurfaceTone } from '../../lib/paint';
+import { Separator as SeparatorBase } from '../separator';
+
+/** How the items of a group are laid out. */
+type Variant = 'segmented' | 'grouped' | 'separated'
+type Orientation = 'horizontal' | 'vertical'
+type Size = 'xs' | 'sm' | 'md' | 'lg'
+
+/** The surface of a group's own frame: a tone and an emphasis, or neither. */
+type FramePaint =
+  | { tone: SurfaceTone, emphasis: SurfaceEmphasis }
+  | { tone?: never, emphasis?: never }
+
+/**
+ * A `separated` group has no frame, so it takes no frame prop. Without one, `variant` takes any layout, so a value
+ * typed as `Variant` is accepted.
+ */
+type Frame =
+  | ({ variant: 'segmented' | 'grouped', bordered?: boolean } & FramePaint)
+  | { variant: Variant, tone?: never, emphasis?: never, bordered?: never }
+
+/**
+ * A group of controls: their layout, size, corners and separators. It sets no color on an item.
+ * It holds no selection; take that from `ToggleGroup` or `Tabs`.
+ */
+function Root({
+  className,
+  variant,
+  size,
+  orientation = 'horizontal',
+  tone,
+  emphasis,
+  bordered = false,
+  render,
+  ...props
+}: Root.Props): React.JSX.Element {
+  return useRender({
+    defaultTagName: 'div',
+    render,
+    props: mergeProps<'div'>(
+      {
+        'role': 'group',
+        'className': className,
+        'data-control-group': 'root',
+        'data-control-group-variant': variant,
+        'data-control-group-size': size,
+        'data-orientation': orientation,
+        'data-paint': tone === undefined ? undefined : paintName({ tone, emphasis }),
+        'data-bordered': bordered ? '' : undefined,
+      } as React.ComponentProps<'div'>,
+      props,
+    ),
+  });
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `ControlGroup.Root.Props`
+namespace Root {
+  export type Props = useRender.ComponentProps<'div'> & {
+    /** One step of the control scale. The items inside take it. Without it each keeps its own size. */
+    size?: Size
+    /** The axis the items run along. Default `horizontal`. */
+    orientation?: Orientation
+  } & Frame;
+}
+
+/** Collects items inside a `grouped` root without breaking the join. */
+function Section({ className, render, ...props }: Section.Props): React.JSX.Element {
+  return useRender({
+    defaultTagName: 'div',
+    render,
+    props: mergeProps<'div'>(
+      {
+        'className': className,
+        'data-control-group': 'section',
+      } as React.ComponentProps<'div'>,
+      props,
+    ),
+  });
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `ControlGroup.Section.Props`
+namespace Section {
+  export type Props = useRender.ComponentProps<'div'>;
+}
+
+/** A line between two items. It stops short of the group's edge unless `bleed` is set. */
+function Separator({
+  className,
+  orientation = 'vertical',
+  bleed = false,
+  ...props
+}: Separator.Props): React.JSX.Element {
+  return (
+    <SeparatorBase
+      data-control-group="separator"
+      data-bleed={bleed ? '' : undefined}
+      orientation={orientation}
+      className={className}
+      {...props}
+    />
+  );
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `ControlGroup.Separator.Props`
+namespace Separator {
+  export type Props = SeparatorBase.Props & {
+    /** Runs the line the full length of the group. Off by default: the line stops short of the group's edge. */
+    bleed?: boolean
+  };
+}
+
+export type { Orientation, Size, Variant };
+export { Root, Section, Separator };

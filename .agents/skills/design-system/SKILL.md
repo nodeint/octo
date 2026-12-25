@@ -75,6 +75,7 @@ In the **Shape** column, `Single` is one component and `Compound` is a namespace
 | [Action](references/action.md) | `action` | Compound | A custom row or card that acts as a control |
 | [Button](references/button.md) | `button` | Single | A command |
 | [ButtonGroup](references/button-group.md) | `button-group` | Compound | Related actions joined edge to edge |
+| [ControlGroup](references/control-group.md) | `control-group` | Compound | Size, corners and separators for related controls |
 | [LinkButton](references/link-button.md) | `link-button` | Single | Navigation with quiet button paint |
 | [LightModeMenu](references/light-mode-menu.md) | `light-mode-menu` | Single | A menu to pick light, dark or system mode; UI only, it stores nothing |
 | [LightModeToggle](references/light-mode-toggle.md) | `light-mode-toggle` | Single | A button that flips between light and dark; UI only, it stores nothing |
