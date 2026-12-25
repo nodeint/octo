@@ -7,7 +7,7 @@
    * data-action-justify aligns the contents along the main axis. The default is center.
    *
    * Color comes only from the variant (styles/variants/),
-   * or from a group's data-group-variant (styles/recipes/group.css), which wins for the identity slots.
+   * or from the --group-action-* colors of a group around it, which win for the identity slots.
    */
   :is([data-action='root'], [data-action='box']) {
     display: inline-flex;

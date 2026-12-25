@@ -1,27 +1,41 @@
 /*
- * The group sizes and paints its toggles through --group-action-* (styles/recipes/group.css, and the
- * shared variants in styles/recipes/group.css) and never names a toggle. A toggle's own data-action-size
- * and data-variant are the fallback when it sits outside a group.
+ * Toggles that share a value. ControlGroup lays them out (control-group/ControlGroup.css) in the layout the group picks;
+ * this sheet adds what belongs to the toggle group.
+ *   - data-paint on the root sets the colors (--paint-*), and the group hands them to its toggles (--group-action-*),
+ *     over their own variant. A toggle's own data-variant is the fallback when it sits outside a group.
+ *   - Only `outline` draws a border: on each toggle when they stand apart (`separated`), otherwise on the frame.
  */
 @layer components {
   [data-toggle-group='root'] {
-    width: fit-content;
-    background: transparent;
-    border-radius: var(--group-action-radius, var(--action-radius-md));
-  }
+    --group-action-bg: var(--paint-bg);
+    --group-action-fg: var(--paint-fg);
+    --group-action-bg-hover: var(--paint-bg-hover);
+    --group-action-fg-hover: var(--paint-fg-hover);
+    --group-action-fg-active: var(--paint-fg-active);
+    --group-action-bg-active: var(--paint-bg-active);
+    --group-action-bg-disabled: var(--paint-bg-disabled);
 
-  /*
-   * Border: only a bordered group (outline) draws one, in the paint's border color at every state, so hover keeps it.
-   * The other variants have transparent edges: the gap between neighbors is their divider.
-   */
-  [data-toggle-group='root'] {
     --group-action-border: transparent;
     --group-action-border-hover: transparent;
     --group-action-border-active: transparent;
     --group-action-border-disabled: transparent;
+
+    /* The paint is for the toggles. The group fills nothing itself. */
+    background-color: transparent;
   }
 
-  [data-toggle-group='root'][data-bordered] {
+  /* A segmented group keeps the default fill of its frame, whatever its colors. */
+  [data-toggle-group='root'][data-control-group-variant='segmented'] {
+    background-color: var(--base-bg-secondary);
+  }
+
+  /* Without a frame, the group takes the corner of its toggles. */
+  [data-toggle-group='root'][data-control-group-variant='separated'] {
+    border-radius: var(--group-action-radius, var(--action-radius-md));
+  }
+
+  /* The border keeps the paint's color at every state, so hover keeps it. */
+  [data-toggle-group='root'][data-control-group-variant='separated'][data-variant='outline'] {
     --group-action-border: var(--paint-border);
     --group-action-border-hover: var(--paint-border-hover);
     --group-action-border-active: var(--paint-border-hover);
@@ -29,22 +43,13 @@
   }
 
   [data-toggle-group='root'][data-wrap] {
+    flex-wrap: wrap;
     width: auto;
     min-width: 0;
   }
 
-  /* A vertical group is a list of rows. Its items fill the width and grow with a sample line. */
+  /* A vertical group is a list of rows. */
   [data-toggle-group='root'][data-orientation='vertical'] {
-    --group-action-width: 100%;
-    --group-action-min-width: 0;
-    --group-action-row-height: auto;
-    --group-action-justify: flex-start;
-    --group-action-text-align: start;
     width: 100%;
-  }
-
-  /* A focused toggle is raised above its neighbors so its ring shows. */
-  [data-toggle-group='root'] > [data-toggle='root']:is(:focus, :focus-visible) {
-    z-index: var(--z-raised);
   }
 }

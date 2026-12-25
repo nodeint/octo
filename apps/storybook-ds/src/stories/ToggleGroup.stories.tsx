@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Field } from '@workspace/ds/field';
+import { Flex } from '@workspace/ds/flex';
 import { Icon } from '@workspace/ds/icon';
 import { Toggle } from '@workspace/ds/toggle';
 import { ToggleGroup } from '@workspace/ds/toggle-group';
@@ -11,6 +12,7 @@ import { Matrix } from '../support/matrix';
 const VARIANTS = ['ghost', 'outline', 'secondary'] as const;
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
 const ORIENTATIONS = ['horizontal', 'vertical'] as const;
+const LAYOUTS = ['separated', 'segmented', 'grouped'] as const;
 
 /* The icon catalog has no bold, italic or underline glyph, so these use the closest names: pencil, type, minus. */
 const FORMATS = [
@@ -53,6 +55,7 @@ const meta = {
   argTypes: {
     variant: { control: 'inline-radio', options: VARIANTS, description: 'Sets the fill, text and border of the toggles inside, over their own variant. Default `ghost`.' },
     size: { control: 'inline-radio', options: SIZES, description: 'One step of the control scale. The toggles inside take it and cannot override it.' },
+    layout: { control: 'inline-radio', options: LAYOUTS, description: 'Stands the toggles apart, puts them in a filled frame, or joins them. Default `separated`.' },
     orientation: { control: 'inline-radio', options: ORIENTATIONS, description: 'The direction the toggles lay out in. Default `horizontal`.' },
     wrap: { control: 'boolean', description: 'Toggles wrap onto the next line, and the group can shrink below its content width.' },
     multiple: { control: 'boolean', description: 'Allow more than one toggle to be pressed at once.' },
@@ -72,6 +75,7 @@ const meta = {
           '',
           '- Each `Toggle` inside needs a unique `value`.',
           '- The group `variant` and `size` override those of its toggles.',
+          '- `layout` stands the toggles apart or frames them. With a frame, `outline` draws its border on the frame.',
         ].join('\n'),
       },
     },
@@ -129,6 +133,30 @@ export const Orientations: Story = {
         <ToggleGroup variant="outline" orientation={orientation} multiple defaultValue={['bold', 'italic']} aria-label={orientation}>
           <FormatToggles prefix={orientation} />
         </ToggleGroup>
+      )}
+    </Matrix>
+  ),
+};
+
+export const Layouts: Story = {
+  parameters: { docs: { description: { story: 'Every `layout` in every `variant`, horizontal and vertical, with the first toggle pressed.' } } },
+  render: () => (
+    <Matrix rows={VARIANTS} columns={LAYOUTS}>
+      {(variant, layout) => (
+        <Flex gap="md" align="flex-start">
+          {ORIENTATIONS.map((orientation) => (
+            <ToggleGroup
+              key={orientation}
+              variant={variant}
+              layout={layout}
+              orientation={orientation}
+              defaultValue={['bold']}
+              aria-label={`${variant} ${layout} ${orientation}`}
+            >
+              <FormatToggles prefix={`${variant} ${layout} ${orientation}`} />
+            </ToggleGroup>
+          ))}
+        </Flex>
       )}
     </Matrix>
   ),

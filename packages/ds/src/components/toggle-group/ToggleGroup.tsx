@@ -3,7 +3,7 @@
 import { ToggleGroup as ToggleGroupPrimitive } from '@base-ui/react/toggle-group';
 
 import { type GroupVariant, resolveGroupPaint } from '../../lib/group-paint';
-import { Stack } from '../stack';
+import { ControlGroup } from '../control-group';
 import { Toggle } from '../toggle';
 
 type ToggleGroupVariant = GroupVariant
@@ -19,34 +19,43 @@ type ToggleGroupProps<Value extends string = string> = ToggleGroupPrimitive.Prop
    * Without it each keeps its own.
    */
   size?: Toggle.Size
+  /**
+   * How the toggles are laid out, as `variant` on `ControlGroup.Root`: `separated` stands them apart, `segmented` puts
+   * them in a filled frame and `grouped` joins them. Defaults to `separated`.
+   */
+  layout?: ControlGroup.Variant
   orientation?: 'horizontal' | 'vertical'
   /** Toggles wrap onto the next line, and the group can shrink below its content width. */
   wrap?: boolean
 }
 
 function ToggleGroup<Value extends string = string>({
-  className,
   variant = 'ghost',
   size,
+  layout = 'separated',
   orientation = 'horizontal',
   wrap = false,
-  render,
   ...props
 }: ToggleGroup.Props<Value>): React.JSX.Element {
   const paint = resolveGroupPaint(variant);
+  // Only a group with a frame takes `bordered`. Without a frame, the toggles draw the border (ToggleGroup.css).
+  const frame = layout === 'separated'
+    ? { variant: layout }
+    : { variant: layout, bordered: paint.bordered };
   return (
-    <ToggleGroupPrimitive
-      data-group-variant={variant}
-      data-paint={paint.paint}
-      data-bordered={paint.bordered ? '' : undefined}
-      data-group-size={size}
-      data-orientation={orientation}
-      data-wrap={wrap ? '' : undefined}
-      data-group="root"
-      data-toggle-group="root"
-      className={className}
-      render={render ?? <Stack gap="xs" orientation={orientation} wrap={wrap} />}
-      {...props}
+    <ControlGroup.Root
+      {...frame}
+      size={size}
+      orientation={orientation}
+      render={(
+        <ToggleGroupPrimitive
+          data-toggle-group="root"
+          data-variant={variant}
+          data-paint={paint.paint}
+          data-wrap={wrap ? '' : undefined}
+          {...props}
+        />
+      )}
     />
   );
 }

@@ -12,7 +12,6 @@
  *   separated   no frame; items stand apart and keep their own look
  *
  * Tokens and frame defaults are inside :where(), so a component built on the group wins in either import order.
- * The `data-group` selectors match roots on the group recipe (styles/recipes/group.css), which nest in these groups.
  */
 @layer components {
   /* A root takes no paint or ring from a group around it. Sizes are inherited: a nested group without one keeps them. */
@@ -227,8 +226,8 @@
   [data-control-group='root'] {
     & > :is([data-action='root'], [data-action='box'], [data-field-control='root']):focus-visible,
     & > [data-control-group='section'] > :is([data-action='root'], [data-action='box'], [data-field-control='root']):focus-visible,
-    & > :is([data-control-group='root']:not([data-control-group-variant='grouped']), [data-group='root']:not([data-button-group='root'], [data-toolbar='root'])):has(:focus-visible),
-    & > [data-control-group='section'] > :is([data-control-group='root']:not([data-control-group-variant='grouped']), [data-group='root']:not([data-button-group='root'], [data-toolbar='root'])):has(:focus-visible) {
+    & > [data-control-group='root']:not([data-control-group-variant='grouped']):has(:focus-visible),
+    & > [data-control-group='section'] > [data-control-group='root']:not([data-control-group-variant='grouped']):has(:focus-visible) {
       position: relative;
       z-index: var(--z-raised);
     }
@@ -240,8 +239,8 @@
    * its own.
    */
   [data-control-group='root'][data-control-group-variant='grouped'] {
-    & > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped']), [data-group='root']:not([data-button-group='root'], [data-toolbar='root'])),
-    & > [data-control-group='section'] > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped']), [data-group='root']:not([data-button-group='root'], [data-toolbar='root'])) {
+    & > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped'])),
+    & > [data-control-group='section'] > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped'])) {
       border-width: 0;
       border-radius: 0;
     }
@@ -275,8 +274,8 @@
       outline-color: var(--state-invalid-border);
     }
 
-    & > :is([data-control-group='root']:not([data-control-group-variant='grouped']), [data-group='root']:not([data-button-group='root'], [data-toolbar='root'])):has([aria-invalid='true']),
-    & > [data-control-group='section'] > :is([data-control-group='root']:not([data-control-group-variant='grouped']), [data-group='root']:not([data-button-group='root'], [data-toolbar='root'])):has([aria-invalid='true']) {
+    & > [data-control-group='root']:not([data-control-group-variant='grouped']):has([aria-invalid='true']),
+    & > [data-control-group='section'] > [data-control-group='root']:not([data-control-group-variant='grouped']):has([aria-invalid='true']) {
       position: relative;
       z-index: var(--z-raised);
     }
@@ -286,28 +285,28 @@
      * `:last-child`: an open popup trigger gets unmarked siblings (Base UI).
      */
     &[data-orientation='horizontal'] {
-      & > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped']), [data-group='root']:not([data-button-group='root'], [data-toolbar='root'])):first-child,
-      & > [data-control-group='section']:first-child > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped']), [data-group='root']:not([data-button-group='root'], [data-toolbar='root'])):first-child {
+      & > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped'])):first-child,
+      & > [data-control-group='section']:first-child > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped'])):first-child {
         border-start-start-radius: inherit;
         border-end-start-radius: inherit;
       }
 
-      & > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped']), [data-group='root']:not([data-button-group='root'], [data-toolbar='root'])):not(:has(~ :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped']), [data-group='root']:not([data-button-group='root'], [data-toolbar='root']), [data-control-group='separator'], [data-control-group='section']))),
-      & > [data-control-group='section']:not(:has(~ :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped']), [data-group='root']:not([data-button-group='root'], [data-toolbar='root']), [data-control-group='separator'], [data-control-group='section']))) > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped']), [data-group='root']:not([data-button-group='root'], [data-toolbar='root'])):not(:has(~ :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped']), [data-group='root']:not([data-button-group='root'], [data-toolbar='root']), [data-control-group='separator']))) {
+      & > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped'])):not(:has(~ :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped']), [data-control-group='separator'], [data-control-group='section']))),
+      & > [data-control-group='section']:not(:has(~ :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped']), [data-control-group='separator'], [data-control-group='section']))) > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped'])):not(:has(~ :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped']), [data-control-group='separator']))) {
         border-start-end-radius: inherit;
         border-end-end-radius: inherit;
       }
     }
 
     &[data-orientation='vertical'] {
-      & > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped']), [data-group='root']:not([data-button-group='root'], [data-toolbar='root'])):first-child,
-      & > [data-control-group='section']:first-child > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped']), [data-group='root']:not([data-button-group='root'], [data-toolbar='root'])):first-child {
+      & > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped'])):first-child,
+      & > [data-control-group='section']:first-child > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped'])):first-child {
         border-start-start-radius: inherit;
         border-start-end-radius: inherit;
       }
 
-      & > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped']), [data-group='root']:not([data-button-group='root'], [data-toolbar='root'])):not(:has(~ :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped']), [data-group='root']:not([data-button-group='root'], [data-toolbar='root']), [data-control-group='separator'], [data-control-group='section']))),
-      & > [data-control-group='section']:not(:has(~ :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped']), [data-group='root']:not([data-button-group='root'], [data-toolbar='root']), [data-control-group='separator'], [data-control-group='section']))) > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped']), [data-group='root']:not([data-button-group='root'], [data-toolbar='root'])):not(:has(~ :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped']), [data-group='root']:not([data-button-group='root'], [data-toolbar='root']), [data-control-group='separator']))) {
+      & > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped'])):not(:has(~ :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped']), [data-control-group='separator'], [data-control-group='section']))),
+      & > [data-control-group='section']:not(:has(~ :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped']), [data-control-group='separator'], [data-control-group='section']))) > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped'])):not(:has(~ :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped']), [data-control-group='separator']))) {
         border-end-start-radius: inherit;
         border-end-end-radius: inherit;
       }

@@ -1,7 +1,7 @@
 /**
  * Paint of a group: a group's `variant` is a preset name for one paint.
- * The group root carries `data-paint`, and styles/recipes/group.css hands the resulting
- * --paint-* slots to the actions and fields inside as --group-*. The CSS sets live in styles/variants/.
+ * The group root carries `data-paint`, and the group's own stylesheet hands the resulting
+ * --paint-* slots to the actions or fields inside as --group-*. The CSS sets live in styles/theme/paint.css.
  */
 import type { PaintName } from './paint';
 
