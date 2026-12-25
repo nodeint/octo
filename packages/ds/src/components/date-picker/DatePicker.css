@@ -3,7 +3,7 @@
  * 'input', 'segment', 'separator', 'addon', 'trigger', 'popup', 'content', 'presets', 'preset'. The group is also an
  * [data-input-group='root'] (components/input-group/InputGroup.css), which paints the border, the fill and the size;
  * this file lays out its inputs and draws the focus and invalid ring for a segment, which sits deeper than the
- * direct child the group recipe reads. react-aria sets data-focused, data-invalid, data-disabled, data-placeholder,
+ * direct child ControlGroup reads. react-aria sets data-focused, data-invalid, data-disabled, data-placeholder,
  * data-focus-visible and data-type on the parts.
  */
 @layer components {
@@ -15,7 +15,7 @@
   [data-date-picker='group'] {
     padding-inline-start: var(--group-action-px);
 
-    &:has([data-date-picker='segment']:focus):not([data-group-variant='ghost']) {
+    &:has([data-date-picker='segment']:focus):not([data-variant='ghost']) {
       --group-focus-shadow: var(--state-focus-shadow);
       --group-focus-outline: var(--state-focus-outline);
     }

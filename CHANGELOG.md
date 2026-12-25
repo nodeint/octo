@@ -8,6 +8,8 @@
   now `data-control-group` and `data-control-group-size`, `data-group-variant` is now `data-variant`, and `Toolbar`
   no longer renders a `Stack`, so it has no `data-stack` attributes. The items between the two ends are always square;
   before, their corners depended on the order the stylesheets loaded in.
+- **Breaking:** build `InputGroup`, `Tabs.List` and `Tabs.ListFrame` on `ControlGroup`, with the same attribute renames
+  as `ButtonGroup`. A `Kbd` inside a tab is one step smaller.
 - `Toggle` and `Toolbar.Toggle` take any action variant as `variant`. `Toggle` also takes `pressedVariant` to paint the
   pressed toggle differently. The default `variant` of `Toggle` is now `subtle`.
 - `Header.Action` no longer adds a gap between its actions, and an `Action` with `aria-expanded="true"` is no longer

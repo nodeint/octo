@@ -25,8 +25,9 @@ Source: `packages/ds/src/components/tabs/Tabs.tsx`.
 
 - Each part has `data-tabs` set to `root`, `list`, `list-frame`, `indicator`, `tab`, or `panel`.
 - `Root` and `Tab` follow the Base UI state attributes, such as `data-orientation` and `data-active`.
-- `List` adds `data-variant`, `data-track`, `data-line-side`, `data-full-width`, and `data-group-size`.
-  The list is as tall as its tabs.
+- `List` adds `data-variant`, `data-track`, `data-line-side`, and `data-full-width`. The list is as tall as its tabs.
+- `List` and `ListFrame` are `segmented` [`ControlGroup`](control-group.md) roots and carry its `data-control-group`
+  attributes. `ListFrame` has no `role`.
 - `Tab` takes the action size of its list, so `size` is set on the `List`, not on a tab.
 - Put a `Tabs.Indicator` first in a `List`, so it sits behind the tabs.
 - A `Tab` and a `Panel` match by `value`. A `Tab` takes `disabled`; a disabled first tab is not selected at first.

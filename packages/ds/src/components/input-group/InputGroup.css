@@ -1,6 +1,8 @@
 /*
+ * The root is a `segmented` ControlGroup (control-group/ControlGroup.css): the size tokens, the corner and the ring
+ * tokens come from it. This sheet paints the group's own border and fill.
  * DOM contract:
- * - root data-input-group=root, data-group-variant=field|outline|ghost, data-disabled
+ * - root data-input-group=root, data-variant=field|outline|ghost, data-disabled
  * - addon data-input-group=addon, data-align=inline-start|inline-end|block-start|block-end
  * - fields: direct children with the field-control class. The group paints the border, fill and focus and hands its
  *   fields tokens (--group-field-*) that turn their own paint off and pass the group's size and addon insets.
@@ -11,7 +13,7 @@
  */
 @layer components {
   [data-input-group='root'] {
-    /* Tokens for the fields inside: no paint of their own and a flexing width. Size comes from data-group-size (styles/recipes/group.css). */
+    /* Tokens for the fields inside: no paint of their own and a flexing width. Size comes from the group's size. */
     --group-field-bg: transparent;
     /* The group paints hover and focus fill on itself (field variant, below); a field inside never fills on its own. */
     --group-field-bg-hover: transparent;
@@ -28,11 +30,9 @@
     --group-field-resize: none;
     --group-field-radius: 0;
     /*
-     * The group takes field tokens from data-group-size, and its fields draw no corner of their own.
-     * The components layer comes after the recipes layer (styles/index.css), so these win over the size and emphasis rules
-     * in styles/recipes/group.css that set the same tokens, whatever their specificity.
-     * `initial` makes a token invalid, which sends var() to the child's own fallback: this also keeps an
-     * input-group inside a button-group from taking that group's action size.
+     * The group takes field tokens from its size, and its fields draw no corner of their own.
+     * `initial` on a control group root makes the inherited paint tokens invalid, so an input group inside another
+     * group keeps its own: addon buttons paint their own variant.
      * Addon buttons take the group's item step (--group-item-*), one below the group's own, so they fit inside its border.
      * A button's own size prop no longer changes its height, padding, gap, icon or radius.
      */
@@ -41,18 +41,7 @@
     --group-action-gap: var(--group-item-gap);
     --group-action-icon: var(--group-item-icon);
     --group-action-radius: var(--group-item-radius);
-    /* Action color roles are reset: the shared set assigns them on this root, and addon buttons keep their own variant. */
-    --group-action-bg: initial;
-    --group-action-fg: initial;
-    --group-action-border: initial;
-    --group-action-bg-hover: initial;
-    --group-action-fg-hover: initial;
-    --group-action-border-hover: initial;
-    --group-action-fg-active: initial;
-    --group-action-border-active: initial;
-    --group-action-bg-active: initial;
-    --group-action-bg-disabled: initial;
-    --group-action-border-disabled: initial;
+    --group-gap: var(--control-gap-sm);
 
     /* Fields and addons sit flush: their insets come from the field and addon tokens, not a gap. */
     position: relative;
@@ -62,7 +51,7 @@
     min-width: 0;
     gap: var(--group-gap);
     height: var(--group-field-height);
-    /* The ring tokens come from the group recipe (styles/recipes/group.css); invalid wins over focus. */
+    /* The ring tokens come from ControlGroup; invalid wins over focus. */
     border: var(--field-border-width) solid var(--group-invalid-border, var(--input-group-border));
     border-radius: var(--group-radius);
     background-color: var(--input-group-bg);
@@ -71,18 +60,28 @@
     outline: var(--group-focus-outline, none);
     outline-color: var(--group-invalid-border, var(--ring-color));
     outline-offset: var(--ring-outline-offset);
-    /* Color comes from data-group-variant (below). Focus and invalid halos come from the group's own data-paint. */
+    /* Color comes from data-variant (below). Focus and invalid halos come from the group's own data-paint. */
     transition-property: color, background-color, border-color, box-shadow;
     transition-duration: var(--default-transition-duration);
     transition-timing-function: var(--default-transition-timing-function);
 
+    /* The colors its fields read for text and states. Border, fill and disabled paint are zeroed above. */
+    &[data-paint] {
+      --group-field-fg: var(--paint-fg);
+      --group-field-fg-hover: var(--paint-fg-hover);
+      --group-field-border-hover: var(--paint-border-hover);
+      --group-field-fg-focus: var(--paint-fg-hover);
+      --group-field-border-focus: var(--paint-border-hover);
+      --group-field-fg-active: var(--paint-fg-active);
+      --group-field-border-active: var(--paint-border-active);
+      --group-field-bg-active: var(--paint-bg-active);
+    }
+
     /*
-     * Group variants: data-group-variant sets the group's own border and fill (--input-group-*). The colors its fields
-     * read for text and states come from the shared set (styles/recipes/group.css), except in `field`,
-     * which has no shared set and keeps its own. Border, fill and disabled paint are not passed down:
-     * the group zeroes them for its fields above.
+     * Group variants: data-variant sets the group's own border and fill (--input-group-*). The colors its fields
+     * read come from the paint (above), except in `field`, which has no paint and keeps its own.
      */
-    &[data-group-variant='outline'] {
+    &[data-variant='outline'] {
       --input-group-divider: var(--base-border);
       --input-group-bg: transparent;
       --input-group-border: var(--base-border);
@@ -90,16 +89,20 @@
       --input-group-border-disabled: var(--base-border);
     }
 
-    &[data-group-variant='ghost'] {
+    &[data-variant='ghost'] {
       --input-group-divider: var(--base-border);
       --input-group-bg: transparent;
       --input-group-border: transparent;
       --input-group-bg-disabled: transparent;
       --input-group-border-disabled: transparent;
+
+      /* No border or fill, so no focus ring either: the surface around the group frames the field. */
+      --group-focus-shadow: initial;
+      --group-focus-outline: initial;
     }
 
     /* field: paints like a standalone Input or Select (styles/recipes/field-control.css), so a group sits level with them. */
-    &[data-group-variant='field'] {
+    &[data-variant='field'] {
       --input-group-divider: var(--base-border);
       --input-group-bg: var(--field-bg);
       --input-group-border: var(--base-border);
@@ -112,7 +115,7 @@
       --group-field-border-active: var(--base-border);
       --group-field-bg-active: var(--field-bg);
 
-      /* Hover and focus fill, as a bare Input has them. The focus border and halo come from the group recipe's ring tokens. Focus comes last and wins. */
+      /* Hover and focus fill, as a bare Input has them. The focus border and halo come from the group's ring tokens. Focus comes last and wins. */
       &:hover:not([data-disabled], :has(> [data-field-control='root']:disabled)) {
         background-color: var(--field-bg-hover);
       }

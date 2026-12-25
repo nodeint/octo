@@ -22,7 +22,8 @@ Source: `packages/ds/src/components/input-group/InputGroup.tsx`.
 | `Button` | [`Button`](button.md) | A button inside an addon; `ghost` unless `variant` is set |
 | `Text` | `<span>` | A short text such as `$` or `https://` |
 
-- `Root` sets `data-input-group="root"`, `data-group-variant`, `data-group-size`, and `data-field-width`.
+- `Root` is a `segmented` [`ControlGroup`](control-group.md). It sets `data-input-group="root"`, `data-variant`,
+  `data-field-width`, and the `data-control-group` attributes.
 - `Addon`, `Button`, and `Text` set `data-input-group` to `addon`, `button`, or `text`.
   `Addon` also sets `data-align`.
 - Put an [`Input`](input.md) or [`Textarea`](textarea.md) directly in `Root`. It draws no border of its own and takes

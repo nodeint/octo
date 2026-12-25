@@ -4,15 +4,13 @@ import { Tabs as TabsPrimitive } from '@base-ui/react/tabs';
 import { createContext, use } from 'react';
 
 import { Action } from '../action';
+import { ControlGroup } from '../control-group';
 import { Scrollable } from '../scrollable';
 
 type ListVariant = 'default' | 'line' | 'filled'
 type LineSide = 'start' | 'end'
 type ListSize = 'sm' | 'md'
 type Orientation = 'horizontal' | 'vertical'
-
-/** The group step of a list: one above its triggers, which take the group's item step (styles/recipes/group.css). */
-const GROUP_SIZE: Record<ListSize, 'md' | 'lg'> = { sm: 'md', md: 'lg' };
 
 /** Lets a trigger pick the action size, and with it the label font, that matches its list. */
 const ListSizeContext = createContext<ListSize>('md');
@@ -63,10 +61,16 @@ function List({
       data-track={track}
       data-line-side={lineSide}
       data-full-width={fullWidth}
-      data-group-size={GROUP_SIZE[size]}
-      data-group="root"
       className={className}
-      render={render ?? <div />}
+      render={(listProps, state) => (
+        <ControlGroup.Root
+          {...listProps}
+          variant="segmented"
+          size={size}
+          orientation={state.orientation}
+          render={typeof render === 'function' ? (domProps) => render(domProps, state) : render}
+        />
+      )}
       {...props}
     >
       <ListSizeContext value={size}>
@@ -107,19 +111,27 @@ function ListFrame({
   ...props
 }: ListFrame.Props): React.JSX.Element {
   const rootOrientation = use(OrientationContext);
+  const frameOrientation = orientation ?? rootOrientation;
 
   return (
-    <Scrollable.Root
-      orientation={orientation ?? rootOrientation}
-      revealAttribute="aria-selected"
-      data-tabs="list-frame"
-      data-variant={variant}
-      data-track={track}
-      data-line-side={lineSide}
-      data-group-size={GROUP_SIZE[size]}
-      data-group="root"
-      className={className}
-      {...props}
+    <ControlGroup.Root
+      variant="segmented"
+      size={size}
+      orientation={frameOrientation}
+      // The frame only holds the list, which is the `tablist`: it is not a group of its own.
+      role={undefined}
+      render={(
+        <Scrollable.Root
+          orientation={frameOrientation}
+          revealAttribute="aria-selected"
+          data-tabs="list-frame"
+          data-variant={variant}
+          data-track={track}
+          data-line-side={lineSide}
+          className={className}
+          {...props}
+        />
+      )}
     />
   );
 }
