@@ -23,6 +23,7 @@ Source: `packages/ds/src/components/toggle/Toggle.tsx`.
 - It takes the props of the Base UI toggle: `pressed`, `defaultPressed`, `onPressedChange`, `value`, and `disabled`.
 - Inside a [`ToggleGroup`](toggle-group.md), the group sets the paint and the size, and the toggle's own props are the
   fallback.
+- `pressedVariant` replaces `variant` or `emphasis` while pressed. It has no visible effect inside a `ToggleGroup`.
 
 ## Examples
 
@@ -45,14 +46,23 @@ A controlled toggle with text:
 </Toggle>
 ```
 
+A toggle that turns primary while pressed:
+
+```tsx
+<Toggle variant="outline" pressedVariant="primary">
+  Pinned
+</Toggle>
+```
+
 ## API reference
 
 `Toggle.Props` is the Base UI toggle props plus the props below. Every prop is optional.
 
 | Prop | Values | Default | Notes |
 | --- | --- | --- | --- |
-| `variant` | `ghost`, `outline` | `ghost` | `outline` draws a border |
+| `variant` | `primary`, `contrast`, `secondary`, `outline`, `ghost`, `subtle`, `destructive` | `subtle` | An action preset |
 | `emphasis` | `ghost` | unset | Replaces `variant` |
+| `pressedVariant` | `primary`, `contrast`, `secondary`, `outline`, `ghost`, `subtle`, `destructive` | unset | An action preset for the pressed toggle |
 | `size` | `xs`, `sm`, `md`, `lg` | `md` | Height, padding, gap, radius, and text step |
 | `shape` | `default`, `icon` | `default` | `icon` is a square of the control height |
 | `fillIcon` | `boolean` | `false` | Fill the glyph while pressed |

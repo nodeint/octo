@@ -2,7 +2,7 @@
 
 import { Toggle as TogglePrimitive } from '@base-ui/react/toggle';
 
-import { resolveToggleVariant, type TogglePaint } from '../../lib/action';
+import type { ActionVariant, TogglePaint } from '../../lib/action';
 import { Action } from '../action';
 
 type ToggleSize = 'xs' | 'sm' | 'md' | 'lg'
@@ -10,6 +10,11 @@ type ToggleSize = 'xs' | 'sm' | 'md' | 'lg'
 type ToggleShape = 'default' | 'icon'
 
 type ToggleProps = TogglePrimitive.Props & TogglePaint & {
+  /**
+   * The action preset that paints the toggle while pressed, over `variant` or `emphasis`.
+   * Without it the pressed toggle keeps their preset. A `ToggleGroup` paints over it.
+   */
+  pressedVariant?: ActionVariant
   size?: ToggleSize
   shape?: ToggleShape
   /** Fill the glyph while pressed. A stroke icon stays an outline. */
@@ -21,6 +26,7 @@ function Toggle({
   style,
   variant,
   emphasis,
+  pressedVariant,
   size = 'md',
   shape = 'default',
   fillIcon = false,
@@ -28,14 +34,23 @@ function Toggle({
   ...props
 }: Toggle.Props): React.JSX.Element {
   return (
-    <Action.Root<'button'>
-      data-toggle="root"
-      variant={resolveToggleVariant({ variant, emphasis }, 'ghost')}
-      size={size}
-      shape={shape}
-      data-fill-icon={fillIcon ? '' : undefined}
-      render={<TogglePrimitive className={className} style={style} render={render} />}
+    <TogglePrimitive
       {...props}
+      className={className}
+      style={style}
+      // Only Base UI knows whether the toggle is pressed (uncontrolled or group value), so it renders the Action.
+      render={(toggleProps, state) => (
+        <Action.Root<'button'>
+          data-toggle="root"
+          variant={(state.pressed ? pressedVariant : undefined) ?? variant ?? emphasis ?? 'subtle'}
+          size={size}
+          shape={shape}
+          data-fill-icon={fillIcon ? '' : undefined}
+          {...toggleProps}
+          // `Action` renders a `div` without one.
+          render={typeof render === 'function' ? (actionProps) => render(actionProps, state) : render ?? <button />}
+        />
+      )}
     />
   );
 }

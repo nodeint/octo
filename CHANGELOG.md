@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `Toggle` and `Toolbar.Toggle` take any action variant as `variant`. `Toggle` also takes `pressedVariant` to paint the
+  pressed toggle differently. The default `variant` of `Toggle` is now `subtle`.
 - `Header.Action` no longer adds a gap between its actions, and an `Action` with `aria-expanded="true"` is no longer
   painted as active.
 - Add appearance settings to the admin template: a right sidebar that changes the mode, primary and base color,

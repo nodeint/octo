@@ -16,7 +16,6 @@ type ActionVariant =
   | 'ghost'
   | 'subtle'
   | 'destructive'
-type ToggleVariant = 'ghost' | 'outline'
 type ToggleEmphasis = 'ghost'
 
 /** The tone and emphasis pairs that `Button` and the controls built on it expose. */
@@ -36,7 +35,7 @@ type ApprovedActionPaint =
   | ({ variant?: never } & ActionAxes)
 
 type TogglePaint =
-  | { variant?: ToggleVariant, emphasis?: never }
+  | { variant?: ActionVariant, emphasis?: never }
   | { variant?: never, emphasis: ToggleEmphasis }
 
 const ACTION_PRESETS: Record<ActionVariant, Preset<ActionTone, ActionEmphasis>> = {
@@ -57,14 +56,6 @@ function resolveActionPaint(
   return resolvePreset(ACTION_PRESETS, paint, fallback);
 }
 
-/** The action variant of a toggle: `outline` draws its border, everything else is `ghost`. */
-function resolveToggleVariant(
-  { variant, emphasis }: { variant?: ToggleVariant, emphasis?: ToggleEmphasis },
-  fallback: ToggleVariant,
-): ActionVariant {
-  return emphasis === undefined && (variant ?? fallback) === 'outline' ? 'outline' : 'ghost';
-}
-
 /** Apply a forwarder's default preset unless the caller chose a preset or an axis pair. */
 function withDefaultVariant<P extends { variant?: ActionVariant, tone?: ActionTone }>(
   props: P,
@@ -75,7 +66,6 @@ function withDefaultVariant<P extends { variant?: ActionVariant, tone?: ActionTo
 
 export {
   resolveActionPaint,
-  resolveToggleVariant,
   withDefaultVariant,
 };
 export type {
@@ -87,5 +77,4 @@ export type {
   ApprovedActionPaint,
   ToggleEmphasis,
   TogglePaint,
-  ToggleVariant,
 };

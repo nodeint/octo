@@ -5,7 +5,7 @@ import { expect, userEvent } from 'storybook/test';
 
 import { Matrix } from '../support/matrix';
 
-const VARIANTS = ['ghost', 'outline'] as const;
+const VARIANTS = ['primary', 'contrast', 'secondary', 'outline', 'ghost', 'subtle', 'destructive'] as const;
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
 const SHAPES = ['default', 'icon'] as const;
 
@@ -14,8 +14,9 @@ const meta = {
   component: Toggle,
   tags: ['autodocs'],
   argTypes: {
-    variant: { control: 'inline-radio', options: VARIANTS, description: 'The paint of the toggle. `outline` draws a border and fills with accent while pressed. Default `ghost`.' },
+    variant: { control: 'select', options: VARIANTS, description: 'The action preset that paints the toggle. Default `subtle`.' },
     emphasis: { control: false, description: 'Another way to set the paint: `ghost`. Pass it or `variant`, never both.' },
+    pressedVariant: { control: 'select', options: VARIANTS, description: 'The paint while pressed, over `variant` or `emphasis`. A `ToggleGroup` paints over it. Unset by default.' },
     size: { control: 'inline-radio', options: SIZES, description: 'One step of the control scale. Default `md`.' },
     shape: { control: 'inline-radio', options: SHAPES, description: '`icon` is a square toggle that holds only a glyph. Default `default`.' },
     fillIcon: { control: 'boolean', description: 'Fill the glyph while pressed. A stroke icon stays an outline otherwise.' },
@@ -58,11 +59,24 @@ export const Demo: Story = {
 };
 
 export const Variants: Story = {
-  parameters: { docs: { description: { story: 'Both variants, off and pressed.' } } },
+  parameters: { docs: { description: { story: 'Every variant, off and pressed.' } } },
   render: () => (
     <Matrix rows={['off', 'pressed']} columns={VARIANTS}>
       {(row, variant) => (
         <Toggle variant={variant} defaultPressed={row === 'pressed'} aria-label={`${variant} ${row}`}>
+          Italic
+        </Toggle>
+      )}
+    </Matrix>
+  ),
+};
+
+export const PressedVariants: Story = {
+  parameters: { docs: { description: { story: 'With `pressedVariant` an outline toggle takes another paint while pressed.' } } },
+  render: () => (
+    <Matrix rows={['off', 'pressed']} columns={VARIANTS}>
+      {(row, pressedVariant) => (
+        <Toggle variant="outline" pressedVariant={pressedVariant} defaultPressed={row === 'pressed'} aria-label={`${pressedVariant} ${row}`}>
           Italic
         </Toggle>
       )}
@@ -108,7 +122,7 @@ export const FillIcon: Story = {
 };
 
 export const States: Story = {
-  parameters: { docs: { description: { story: 'Disabled toggles, off and pressed, in both variants.' } } },
+  parameters: { docs: { description: { story: 'Disabled toggles, off and pressed, in every variant.' } } },
   render: () => (
     <Matrix rows={['off', 'pressed']} columns={VARIANTS}>
       {(row, variant) => (
@@ -142,5 +156,16 @@ export const ClickTogglesPressed: Story = {
     await expect(toggle).toHaveAttribute('aria-pressed', 'true');
     await userEvent.click(toggle);
     await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  },
+};
+
+export const ClickAppliesPressedVariant: Story = {
+  tags: ['!autodocs'],
+  parameters: { docs: { description: { story: 'An uncontrolled toggle stays pressed after a click and shows its `pressedVariant`.' } } },
+  args: { 'aria-label': 'Toggle pin', children: 'Pinned', pressedVariant: 'primary' },
+  play: async ({ canvas }) => {
+    const toggle = canvas.getByRole('button', { name: 'Toggle pin' });
+    await userEvent.click(toggle);
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
   },
 };

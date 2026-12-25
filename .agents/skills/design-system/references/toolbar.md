@@ -41,7 +41,7 @@ Source: `packages/ds/src/components/toolbar/Toolbar.tsx`.
   The strip's paint reaches only the fields: `Input` reads its `--group-field-*` colors.
 - A `variant` on the strip is also the default `variant` of `Button`, `MenuTrigger`, and `MenuButton`. An item that
   sets its own `variant`, `tone`, or `emphasis` keeps it. Without a strip `variant` they are `ghost`.
-- `Toggle` never reads the strip's `variant`: it is `ghost` unless it sets `variant="outline"`.
+- `Toggle` never reads the strip's `variant`: it is `ghost` unless it sets `variant`.
 - A `size` on the strip sizes every item, and an item cannot override it.
 - `Button` does not stay focusable while disabled.
 - An icon-only `Button` or `Toggle` needs `aria-label`.
@@ -159,7 +159,7 @@ and `size`, plus the props below.
 
 | Prop | Values | Default | Notes |
 | --- | --- | --- | --- |
-| `variant` | `ghost`, `outline` | `ghost` | `outline` draws a border |
+| `variant` | See [`Button`](button.md) | `ghost` | An action preset |
 | `emphasis` | `ghost` | unset | Replaces `variant` |
 | `size` | `xs`, `sm`, `md`, `lg` | `md` | Overridden by the strip's `size` |
 | `shape` | `default`, `icon` | `icon` | `icon` is a square |

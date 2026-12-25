@@ -5,7 +5,6 @@ import {
   type ActionVariant,
   type ApprovedActionPaint,
   resolveActionPaint,
-  resolveToggleVariant,
   type TogglePaint,
   withDefaultVariant,
 } from '../../lib/action';
@@ -288,7 +287,7 @@ function Toggle({
       type="button"
       data-toolbar="toggle"
       data-toggle="root"
-      variant={resolveToggleVariant({ variant, emphasis }, 'ghost')}
+      variant={variant ?? emphasis ?? 'ghost'}
       size={size}
       shape={shape}
       data-pressed={pressed ? 'true' : undefined}
