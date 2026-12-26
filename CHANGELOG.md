@@ -2,18 +2,18 @@
 
 ## Unreleased
 
-- Add `ControlGroup` to lay out related controls as `segmented`, `grouped` or `separated`, with `Section` and
+- Add `ControlGroup` to lay out related controls as `grouped` or `separated`, with `Section` and
   `Separator`. It sizes its items and leaves their colors to them.
 - **Breaking:** build `ButtonGroup` and `Toolbar` on `ControlGroup`. On them, `data-group` and `data-group-size` are
   now `data-control-group` and `data-control-group-size`, `data-group-variant` is now `data-variant`, and `Toolbar`
   no longer renders a `Stack`, so it has no `data-stack` attributes. The items between the two ends are always square;
   before, their corners depended on the order the stylesheets loaded in.
-- **Breaking:** build `InputGroup`, `Tabs.List` and `Tabs.ListFrame` on `ControlGroup`, with the same attribute renames
-  as `ButtonGroup`. A `Kbd` inside a tab is one step smaller.
+- `InputGroup`, `Tabs.List` and `Tabs.ListFrame` do not build on `ControlGroup`. They set their own `--group-*` tokens
+  and their own `data-*` attributes. A `Kbd` inside a tab is one step smaller.
 - **Breaking:** build `ToggleGroup` on `ControlGroup`, with the same attribute renames as `ButtonGroup`. It no longer
   renders a `Stack`, so it has no `data-stack` attributes, and it sets `data-bordered` only when `outline` draws on the
   frame. The group recipe is gone, so no component sets `data-group`, `data-group-size` or `data-group-variant`.
-- Add `layout` to `ToggleGroup`: `separated` (the default), `segmented` or `grouped`.
+- Add `layout` to `ToggleGroup`: `separated` (the default) or `grouped`.
 - `Toggle` and `Toolbar.Toggle` take any action variant as `variant`. `Toggle` also takes `pressedVariant` to paint the
   pressed toggle differently. The default `variant` of `Toggle` is now `subtle`.
 - `Header.Action` no longer adds a gap between its actions, and an `Action` with `aria-expanded="true"` is no longer

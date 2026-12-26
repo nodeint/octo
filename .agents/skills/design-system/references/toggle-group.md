@@ -24,8 +24,8 @@ choice.
   `data-bordered` is set when `outline` draws its border on the frame.
 - The toggles inside take the identity colors of the group over their own variant, as in
   [`ButtonGroup`](button-group.md). A `size` on the group sizes every toggle, and a toggle cannot override it.
-- With `separated`, `outline` draws a border on each toggle. With `segmented` or `grouped`, it draws one on the frame.
-- A `segmented` group keeps the default fill of the frame for every `variant`. A pressed toggle paints its own fill.
+- With `separated`, `outline` draws a border on each toggle. With `grouped`, it draws one on the frame.
+- A pressed toggle paints its own fill.
 - A vertical group is a list of rows: its toggles fill the width.
 - A wrapping group lets toggles flow onto the next line and can shrink below its content width.
 - A focused toggle is raised over its neighbors so its ring shows.
@@ -48,10 +48,10 @@ import { ToggleGroup } from '@workspace/ds/toggle-group';
 </ToggleGroup>
 ```
 
-One choice in a filled frame:
+One choice in a frame:
 
 ```tsx
-<ToggleGroup layout="segmented" size="sm" defaultValue={['list']} aria-label="View">
+<ToggleGroup layout="grouped" size="sm" defaultValue={['list']} aria-label="View">
   <Toggle value="list">List</Toggle>
   <Toggle value="grid">Grid</Toggle>
 </ToggleGroup>
@@ -74,7 +74,7 @@ Several options at once, with a border:
 | --- | --- | --- | --- |
 | `variant` | `outline`, `secondary`, `ghost` | `ghost` | `outline` draws a border; `secondary` is a subtle fill |
 | `size` | `xs`, `sm`, `md`, `lg` | unset | One step of the control scale for every toggle inside |
-| `layout` | `separated`, `segmented`, `grouped` | `separated` | Apart, in a filled frame, or joined |
+| `layout` | `separated`, `grouped` | `separated` | Apart, or joined in one frame |
 | `orientation` | `horizontal`, `vertical` | `horizontal` | The axis the toggles run along |
 | `wrap` | `boolean` | `false` | Toggles wrap onto the next line |
 | `divided` | `boolean` | `true` for `outline`, else `false` | A line between neighboring toggles; ignored on `separated` |

@@ -4,7 +4,6 @@ import { Tabs as TabsPrimitive } from '@base-ui/react/tabs';
 import { createContext, use } from 'react';
 
 import { Action } from '../action';
-import { ControlGroup } from '../control-group';
 import { Scrollable } from '../scrollable';
 
 type ListVariant = 'default' | 'line' | 'filled'
@@ -57,20 +56,13 @@ function List({
   return (
     <TabsPrimitive.List
       data-tabs="list"
+      data-tabs-size={size}
       data-variant={variant}
       data-track={track}
       data-line-side={lineSide}
       data-full-width={fullWidth}
       className={className}
-      render={(listProps, state) => (
-        <ControlGroup.Root
-          {...listProps}
-          variant="segmented"
-          size={size}
-          orientation={state.orientation}
-          render={typeof render === 'function' ? (domProps) => render(domProps, state) : render}
-        />
-      )}
+      render={render}
       {...props}
     >
       <ListSizeContext value={size}>
@@ -114,24 +106,16 @@ function ListFrame({
   const frameOrientation = orientation ?? rootOrientation;
 
   return (
-    <ControlGroup.Root
-      variant="segmented"
-      size={size}
+    <Scrollable.Root
       orientation={frameOrientation}
-      // The frame only holds the list, which is the `tablist`: it is not a group of its own.
-      role={undefined}
-      render={(
-        <Scrollable.Root
-          orientation={frameOrientation}
-          revealAttribute="aria-selected"
-          data-tabs="list-frame"
-          data-variant={variant}
-          data-track={track}
-          data-line-side={lineSide}
-          className={className}
-          {...props}
-        />
-      )}
+      revealAttribute="aria-selected"
+      data-tabs="list-frame"
+      data-tabs-size={size}
+      data-variant={variant}
+      data-track={track}
+      data-line-side={lineSide}
+      className={className}
+      {...props}
     />
   );
 }

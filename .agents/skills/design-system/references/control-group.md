@@ -24,7 +24,7 @@ Source: `packages/ds/src/components/control-group/ControlGroup.tsx`.
 - `Root` has `data-control-group="root"` and `data-control-group-variant`. `data-control-group-size`,
   `data-orientation`, `data-paint` and `data-bordered` carry the other props.
 - A `size` on the group sizes every item. Without `size`, each item keeps its own.
-- An item of a `grouped` root is a button, a toggle, a field, or a nested `segmented` or `separated` group. A nested
+- An item of a `grouped` root is a button, a toggle, a field, or a nested `separated` group. A nested
   `grouped` group keeps its own frame and corners.
 - `Section` has `data-control-group="section"`.
 - `Separator` has `data-control-group="separator"`, and `data-bleed` when `bleed` is set. It is vertical by default.
@@ -33,7 +33,6 @@ Source: `packages/ds/src/components/control-group/ControlGroup.tsx`.
 
 | Variant | Frame | Items |
 | --- | --- | --- |
-| `segmented` | Filled, flush with the items | Own border, the corner of the frame, padding one step tighter |
 | `grouped` | Border drawn over the items when `bordered` | No border; only the two ends are rounded |
 | `separated` | None | Stand apart, with their own border and corner |
 
@@ -72,7 +71,7 @@ Two sets of controls in one strip:
 
 | Prop | Values | Default | Notes |
 | --- | --- | --- | --- |
-| `variant` | `segmented`, `grouped`, `separated` | required | The layout |
+| `variant` | `grouped`, `separated` | required | The layout |
 | `size` | `xs`, `sm`, `md`, `lg` | unset | One step of the control scale; sets the height of the row |
 | `orientation` | `horizontal`, `vertical` | `horizontal` | The axis the items run along |
 | `tone` | a surface tone | unset | The paint of the frame; give it together with `emphasis`; not on `separated` |

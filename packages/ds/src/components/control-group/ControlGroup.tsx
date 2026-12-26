@@ -6,7 +6,7 @@ import { paintName, type SurfaceEmphasis, type SurfaceTone } from '../../lib/pai
 import { Separator as SeparatorBase } from '../separator';
 
 /** How the items of a group are laid out. */
-type Variant = 'segmented' | 'grouped' | 'separated'
+type Variant = 'grouped' | 'separated'
 type Orientation = 'horizontal' | 'vertical'
 type Size = 'xs' | 'sm' | 'md' | 'lg'
 
@@ -20,7 +20,7 @@ type FramePaint =
  * typed as `Variant` is accepted.
  */
 type Frame =
-  | ({ variant: 'segmented' | 'grouped', bordered?: boolean } & FramePaint)
+  | ({ variant: 'grouped', bordered?: boolean } & FramePaint)
   | { variant: Variant, tone?: never, emphasis?: never, bordered?: never }
 
 /**
@@ -67,7 +67,7 @@ namespace Root {
     /** The axis the items run along. Default `horizontal`. */
     orientation?: Orientation
     /**
-     * Draws a line between two neighboring items of a framed group (`segmented` or `grouped`). A separator between them
+     * Draws a line between two neighboring items of a `grouped` group. A separator between them
      * is the line, so no second one is drawn. Ignored by `separated`, whose items already stand apart.
      */
     divided?: boolean

@@ -24,11 +24,6 @@
     background-color: transparent;
   }
 
-  /* A segmented group keeps the default fill of its frame, whatever its colors. */
-  [data-toggle-group='root'][data-control-group-variant='segmented'] {
-    background-color: var(--base-bg-secondary);
-  }
-
   /* Without a frame, the group takes the corner of its toggles. */
   [data-toggle-group='root'][data-control-group-variant='separated'] {
     border-radius: var(--group-action-radius, var(--action-radius-md));
@@ -52,8 +47,7 @@
    * A framed group wider than its toggles (a wrapped group fills its container) shares the spare width between them.
    * In a fit-content group there is no spare width, so this changes nothing there.
    */
-  [data-toggle-group='root'][data-control-group-variant='grouped'] > [data-action='root'],
-  [data-toggle-group='root'][data-control-group-variant='segmented'] > [data-action='root'] {
+  [data-toggle-group='root'][data-control-group-variant='grouped'] > [data-action='root'] {
     flex-grow: 1;
   }
 

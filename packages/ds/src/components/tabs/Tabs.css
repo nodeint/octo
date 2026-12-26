@@ -2,8 +2,8 @@
  * Contract: [data-tabs='root'][data-orientation], [data-tabs='list'][data-variant], [data-tabs='tab'][data-active]; a scrollable list is
  * the viewport of a Scrollable ([data-tabs='list-frame']), which owns the fade and the arrows. The list takes
  * [data-scrollable='viewport'] from that Scrollable.Viewport.
- * The list and its frame are `segmented` ControlGroup roots (control-group/ControlGroup.css): the size tokens, the
- * corner and the default fill come from it.
+ * The list and its frame set the item step of their triggers themselves, by `data-tabs-size`, and paint the corner and
+ * the default fill. They build on no other component.
  * The trigger is an [data-action='root'] (see components/action/Action.css); this file only lays out the list and
  * styles the Base UI indicator, which sits behind the triggers and follows the active one.
  *
@@ -22,7 +22,56 @@
     }
   }
 
-  /* Only the segmented list has a fill: ControlGroup paints one on every segmented root. */
+  /*
+   * A list and its frame: the corner, the default fill, and the `--group-*` tokens their triggers read. Triggers take
+   * no action color from a group around the list, so the list resets them, and sets its own below.
+   * `:where()` keeps the base at zero specificity, so the rules that follow win.
+   */
+  :where([data-tabs='list'], [data-tabs='list-frame']) {
+    --group-action-bg: initial;
+    --group-action-fg: initial;
+    --group-action-border: initial;
+    --group-action-bg-hover: initial;
+    --group-action-fg-hover: initial;
+    --group-action-border-hover: initial;
+    --group-action-fg-active: initial;
+    --group-action-border-active: initial;
+    --group-action-bg-active: initial;
+    --group-action-fg-disabled: initial;
+    --group-action-bg-disabled: initial;
+    --group-action-border-disabled: initial;
+
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    width: fit-content;
+    gap: 0;
+    border-radius: var(--group-radius, var(--action-radius-md));
+    background-color: var(--base-bg-secondary);
+  }
+
+  /* The item step by `data-tabs-size`: the height and corner of the list, and the height, inset, gap, icon and corner of each trigger. */
+  :where([data-tabs='list'], [data-tabs='list-frame'])[data-tabs-size='sm'] {
+    --group-height: var(--control-h-sm);
+    --group-radius: var(--field-radius-sm);
+    --group-action-height: var(--control-h-sm);
+    --group-action-px: var(--action-inset-xs);
+    --group-action-gap: var(--control-gap-xs);
+    --group-action-icon: var(--icon-sm);
+    --group-action-radius: var(--group-radius);
+  }
+
+  :where([data-tabs='list'], [data-tabs='list-frame'])[data-tabs-size='md'] {
+    --group-height: var(--control-h-md);
+    --group-radius: var(--field-radius-md);
+    --group-action-height: var(--control-h-md);
+    --group-action-px: var(--action-inset-sm);
+    --group-action-gap: var(--control-gap-sm);
+    --group-action-icon: var(--icon-md);
+    --group-action-radius: var(--group-radius);
+  }
+
+  /* Only the default list keeps the fill of its frame: the other variants paint none. */
   [data-tabs='list'],
   [data-tabs='list-frame'] {
     &:not([data-variant='default']) {
@@ -62,7 +111,7 @@
       align-items: stretch;
     }
 
-    /* default: segmented. The trigger only colors its text, so every fill slot stays clear. */
+    /* default: the filled track. The trigger only colors its text, so every fill slot stays clear. */
     &[data-variant='default'] {
       --group-action-bg: transparent;
       --group-action-bg-active: transparent;
@@ -180,7 +229,7 @@
     /*
      * scrollable: the list is the viewport of a Scrollable frame ([data-tabs='list-frame'], below), which fades its ends and
      * draws the arrows. A scroll container clips the indicator at its edge, so a line list keeps the indicator inside
-     * it and the frame draws the track; the frame also keeps the corner and the segmented fill.
+     * it and the frame draws the track; the frame also keeps the corner and the default fill.
      */
     &[data-scrollable='viewport'] {
       background-color: transparent;
@@ -234,6 +283,13 @@
     }
   }
 
+  /* A focused trigger, and a list that holds one, are raised above their neighbors so the focus ring is whole. */
+  [data-tabs='list'] > [data-tabs='tab']:focus-visible,
+  [data-tabs='list-frame'] > [data-tabs='list']:has(:focus-visible) {
+    position: relative;
+    z-index: var(--z-raised);
+  }
+
   [data-tabs='indicator'] {
     position: absolute;
     z-index: -1;
@@ -249,7 +305,7 @@
   }
 
   /*
-   * Frame of a scrollable list: a Scrollable (components/scrollable) that keeps what must not fade (the segmented
+   * Frame of a scrollable list: a Scrollable (components/scrollable) that keeps what must not fade (the default
    * fill, the corner, the line track) while the list inside it scrolls and fades. Its size and arrows are Scrollable's;
    * this sets the arrow step to the height of a trigger and paints what is Tabs'.
    */

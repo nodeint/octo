@@ -13,7 +13,7 @@ import { Captioned, Matrix } from '../support/matrix';
 import { DropdownMenuSurface } from '../support/menu';
 import { browserPointer } from '../support/pointer';
 
-const VARIANTS = ['segmented', 'grouped', 'separated'] as const satisfies readonly ControlGroup.Variant[];
+const VARIANTS = ['grouped', 'separated'] as const satisfies readonly ControlGroup.Variant[];
 const ORIENTATIONS = ['horizontal', 'vertical'] as const satisfies readonly ControlGroup.Orientation[];
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const satisfies readonly ControlGroup.Size[];
 const SIZE_COLUMNS = [...SIZES, 'unset'] as const;
@@ -172,10 +172,10 @@ export const Orientations: Story = {
 
 export const Frames: Story = {
   parameters: {
-    docs: { description: { story: 'A `segmented` or `grouped` group takes a tone with an emphasis and a border for its own frame. The items keep their paint.' } },
+    docs: { description: { story: 'A `grouped` group takes a tone with an emphasis and a border for its own frame. The items keep their paint.' } },
   },
   render: () => (
-    <Matrix rows={['segmented', 'grouped']} columns={FRAMES}>
+    <Matrix rows={['grouped']} columns={FRAMES}>
       {(variant, frame) => (
         <ControlGroup.Root variant={variant} {...FRAME_PROPS[frame]} aria-label={`${variant} ${frame} view`}>
           <Button variant="ghost">List</Button>
@@ -299,7 +299,7 @@ export const Invalid: Story = {
   },
   render: () => (
     <Stack align="start">
-      {(['segmented', 'grouped'] as const).map((variant) => (
+      {(['grouped'] as const).map((variant) => (
         <Captioned key={variant} caption={variant}>
           <ControlGroup.Root variant={variant} bordered aria-label={`${variant} import`}>
             <Input aria-label={`${variant} source`} aria-invalid="true" defaultValue="Missing" width="hug" />
@@ -393,7 +393,7 @@ export const ItemRadius: Story = {
 
 export const NestedGroups: Story = {
   parameters: {
-    docs: { description: { story: 'A nested `segmented` or `separated` group is an item of the `grouped` strip around it; a nested `grouped` group keeps its own frame and corners.' } },
+    docs: { description: { story: 'A nested `separated` group is an item of the `grouped` strip around it; a nested `grouped` group keeps its own frame and corners.' } },
   },
   render: () => (
     <Stack align="start">
@@ -450,9 +450,6 @@ export const FramePropContract: Story = {
   render: () => (
     <Stack align="start">
       <ControlGroup.Root variant="grouped" tone="primary" emphasis="surface" bordered aria-label="Grouped frame">
-        <Button>Save</Button>
-      </ControlGroup.Root>
-      <ControlGroup.Root variant="segmented" aria-label="Segmented frame">
         <Button>Save</Button>
       </ControlGroup.Root>
       <ControlGroup.Root variant="separated" aria-label="No frame">

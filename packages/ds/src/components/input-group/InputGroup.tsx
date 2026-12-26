@@ -5,7 +5,6 @@ import type { FieldWidth } from '../../lib/field-width';
 import { type GroupFieldVariant, resolveGroupPaint } from '../../lib/group-paint';
 import type { OmitFromUnion } from '../../lib/paint';
 import { Button as ButtonBase } from '../button';
-import { ControlGroup } from '../control-group';
 
 type AddonAlign = 'inline-start' | 'inline-end' | 'block-start' | 'block-end'
 type Variant = Exclude<GroupFieldVariant, 'secondary'>
@@ -33,13 +32,13 @@ function Root({
 }: Root.Props): React.JSX.Element {
   const paint = resolveGroupPaint(variant);
   return (
-    <ControlGroup.Root
-      variant="segmented"
-      size={size}
+    <div
+      role="group"
+      data-input-group="root"
+      data-input-group-size={size}
       data-variant={variant}
       data-field-width={width}
       data-paint={paint.paint}
-      data-input-group="root"
       className={className}
       {...props}
     />
