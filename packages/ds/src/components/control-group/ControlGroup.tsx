@@ -35,6 +35,7 @@ function Root({
   tone,
   emphasis,
   bordered = false,
+  divided = false,
   render,
   ...props
 }: Root.Props): React.JSX.Element {
@@ -51,6 +52,7 @@ function Root({
         'data-orientation': orientation,
         'data-paint': tone === undefined ? undefined : paintName({ tone, emphasis }),
         'data-bordered': bordered ? '' : undefined,
+        'data-divided': divided ? '' : undefined,
       } as React.ComponentProps<'div'>,
       props,
     ),
@@ -64,6 +66,11 @@ namespace Root {
     size?: Size
     /** The axis the items run along. Default `horizontal`. */
     orientation?: Orientation
+    /**
+     * Draws a line between two neighboring items of a framed group (`segmented` or `grouped`). A separator between them
+     * is the line, so no second one is drawn. Ignored by `separated`, whose items already stand apart.
+     */
+    divided?: boolean
   } & Frame;
 }
 

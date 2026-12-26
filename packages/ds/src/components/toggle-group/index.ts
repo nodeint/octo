@@ -1,3 +1,3 @@
 import './ToggleGroup.css';
 
-export { ToggleGroup } from './ToggleGroup';
+export { ToggleGroup, ToggleGroupSeparator } from './ToggleGroup';

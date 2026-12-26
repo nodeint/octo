@@ -31,6 +31,7 @@ choice.
 - A focused toggle is raised over its neighbors so its ring shows.
 - It takes the props of the Base UI toggle group: `value`, `defaultValue`, `onValueChange`, `multiple`, `disabled`,
   and `loopFocus`.
+- `ToggleGroupSeparator` is a line between two toggles. It takes the props of [`ControlGroup.Separator`](control-group.md).
 - Give the group an `aria-label`. An icon-only toggle needs its own `aria-label`.
 
 ## Examples
@@ -76,5 +77,8 @@ Several options at once, with a border:
 | `layout` | `separated`, `segmented`, `grouped` | `separated` | Apart, in a filled frame, or joined |
 | `orientation` | `horizontal`, `vertical` | `horizontal` | The axis the toggles run along |
 | `wrap` | `boolean` | `false` | Toggles wrap onto the next line |
+| `divided` | `boolean` | `true` for `outline`, else `false` | A line between neighboring toggles; ignored on `separated` |
 
-The value type is exported as `ToggleGroup.Variant`.
+`ToggleGroupSeparator.Props` is `ControlGroup.Separator.Props`.
+
+The value type is exported as `ToggleGroup.Variant`. The module exports `ToggleGroup` and `ToggleGroupSeparator`.

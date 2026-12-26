@@ -313,6 +313,22 @@
     }
   }
 
+  /*
+   * divided: a line between two neighboring items of a framed group. It is drawn by the item that has another item
+   * right after it, so a separator between two items is the only line there, and the last item has none. Items that
+   * draw their own border keep it: the line is the item's inline end edge (its bottom edge when vertical).
+   */
+  [data-control-group='root'][data-divided]:not([data-control-group-variant='separated']) {
+    & > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']):has(+ :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root'])) {
+      border-inline-end: var(--control-group-border-width, var(--action-border-width)) solid var(--control-group-separator, var(--base-border));
+    }
+
+    &[data-orientation='vertical'] > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']):has(+ :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root'])) {
+      border-inline-end: 0;
+      border-bottom: var(--control-group-border-width, var(--action-border-width)) solid var(--control-group-separator, var(--base-border));
+    }
+  }
+
   /* The separator is a line of its own between two items, taking its own width. `bleed` runs it to the edges. */
   [data-control-group='separator'][data-separator='root'] {
     --separator-color: var(--control-group-separator, var(--base-border));

@@ -48,6 +48,15 @@
     min-width: 0;
   }
 
+  /*
+   * A framed group wider than its toggles (a wrapped group fills its container) shares the spare width between them.
+   * In a fit-content group there is no spare width, so this changes nothing there.
+   */
+  [data-toggle-group='root'][data-control-group-variant='grouped'] > [data-action='root'],
+  [data-toggle-group='root'][data-control-group-variant='segmented'] > [data-action='root'] {
+    flex-grow: 1;
+  }
+
   /* A vertical group is a list of rows. */
   [data-toggle-group='root'][data-orientation='vertical'] {
     width: 100%;

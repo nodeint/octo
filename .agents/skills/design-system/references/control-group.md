@@ -78,6 +78,7 @@ Two sets of controls in one strip:
 | `tone` | a surface tone | unset | The paint of the frame; give it together with `emphasis`; not on `separated` |
 | `emphasis` | a surface emphasis | unset | Give it together with `tone`; not on `separated` |
 | `bordered` | `boolean` | `false` | A border on the frame; not on `separated` |
+| `divided` | `boolean` | `false` | A line between neighboring items; items inside a `Section` get none; ignored on `separated` |
 
 ### ControlGroup.Section
 

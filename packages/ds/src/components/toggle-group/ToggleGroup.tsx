@@ -27,6 +27,11 @@ type ToggleGroupProps<Value extends string = string> = ToggleGroupPrimitive.Prop
   orientation?: 'horizontal' | 'vertical'
   /** Toggles wrap onto the next line, and the group can shrink below its content width. */
   wrap?: boolean
+  /**
+   * A line between neighboring toggles, as `divided` on `ControlGroup.Root`. Defaults to on for `outline`, whose
+   * toggles draw their own borders, and off otherwise. Ignored by `separated`.
+   */
+  divided?: boolean
 }
 
 function ToggleGroup<Value extends string = string>({
@@ -35,6 +40,7 @@ function ToggleGroup<Value extends string = string>({
   layout = 'separated',
   orientation = 'horizontal',
   wrap = false,
+  divided = variant === 'outline',
   ...props
 }: ToggleGroup.Props<Value>): React.JSX.Element {
   const paint = resolveGroupPaint(variant);
@@ -47,6 +53,7 @@ function ToggleGroup<Value extends string = string>({
       {...frame}
       size={size}
       orientation={orientation}
+      divided={divided}
       render={(
         <ToggleGroupPrimitive
           data-toggle-group="root"
@@ -60,10 +67,20 @@ function ToggleGroup<Value extends string = string>({
   );
 }
 
+/** A line between two toggles of the group. It stops short of the group's edge unless `bleed` is set. */
+function ToggleGroupSeparator(props: ToggleGroupSeparator.Props): React.JSX.Element {
+  return <ControlGroup.Separator data-toggle-group="separator" {...props} />;
+}
+
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: `ToggleGroup.Props`, `.Variant`
 namespace ToggleGroup {
   export type Props<Value extends string = string> = ToggleGroupProps<Value>;
   export type Variant = ToggleGroupVariant;
 }
 
-export { ToggleGroup };
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `ToggleGroupSeparator.Props`
+namespace ToggleGroupSeparator {
+  export type Props = ControlGroup.Separator.Props;
+}
+
+export { ToggleGroup, ToggleGroupSeparator };

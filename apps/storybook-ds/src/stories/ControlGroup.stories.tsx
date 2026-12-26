@@ -83,6 +83,10 @@ const meta = {
       control: 'boolean',
       description: 'Draws a border on the frame. Not for `separated`.',
     },
+    divided: {
+      control: 'boolean',
+      description: 'Draws a line between neighboring items. A separator between two items is the line there. Not for `separated`.',
+    },
     children: {
       control: false,
       description: 'Controls, with optional sections, separators and nested groups.',
@@ -182,6 +186,29 @@ export const Frames: Story = {
   ),
 };
 
+export const Dividers: Story = {
+  parameters: {
+    docs: { description: { story: 'With `divided`, a line runs between neighboring items of a `grouped` group in either orientation; without it the items have no line.' } },
+  },
+  render: () => (
+    <Matrix rows={ORIENTATIONS} columns={['divided off', 'divided on']}>
+      {(orientation, divided) => (
+        <ControlGroup.Root
+          variant="grouped"
+          bordered
+          orientation={orientation}
+          divided={divided === 'divided on'}
+          aria-label={`${orientation} ${divided}`}
+        >
+          <Button variant="ghost">Left</Button>
+          <Button variant="ghost">Center</Button>
+          <Button variant="ghost">Right</Button>
+        </ControlGroup.Root>
+      )}
+    </Matrix>
+  ),
+};
+
 export const SeparatorBleed: Story = {
   parameters: {
     docs: { description: { story: 'A separator stops short of the group edges by default and spans them when bleed is enabled.' } },
@@ -199,6 +226,31 @@ export const SeparatorBleed: Story = {
         </ControlGroup.Root>
       )}
     </Matrix>
+  ),
+};
+
+export const DividedSeparators: Story = {
+  parameters: {
+    docs: { description: { story: 'A separator between two items is the only line there, so a `divided` group with separators shows one line per gap; the separator with `bleed` runs to the edges.' } },
+  },
+  render: () => (
+    <Stack align="start">
+      <Captioned caption="separators between items">
+        <ControlGroup.Root variant="grouped" bordered divided aria-label="divided with separators">
+          <Button variant="ghost">Mute</Button>
+          <ControlGroup.Separator />
+          <Button variant="ghost">Solo</Button>
+          <Button variant="ghost">Record</Button>
+        </ControlGroup.Root>
+      </Captioned>
+      <Captioned caption="separator with bleed">
+        <ControlGroup.Root variant="grouped" bordered divided aria-label="divided with bleed separator">
+          <Button variant="ghost">Mute</Button>
+          <ControlGroup.Separator bleed />
+          <Button variant="ghost">Solo</Button>
+        </ControlGroup.Root>
+      </Captioned>
+    </Stack>
   ),
 };
 
