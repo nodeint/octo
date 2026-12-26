@@ -98,7 +98,7 @@ function DrawerContent({ user, onCommand }: { user: User, onCommand: UserDrawerP
       </Drawer.Header>
       <Drawer.Body>
         <Tabs.Root defaultValue="overview">
-          <Tabs.List variant="filled">
+          <Tabs.List fullWidth>
             <Tabs.Indicator />
             <Tabs.Tab value="overview">Overview</Tabs.Tab>
             <Tabs.Tab value="activity">Activity</Tabs.Tab>

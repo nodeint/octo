@@ -84,6 +84,15 @@
   --tab-indicator-thickness: 0.125rem;
   --tab-indicator-radius: var(--radius-full);
 
+  /*
+   * Tab paint: the track of a tab list and its selected tab. The selected tab is always the lighter of the two, in both modes.
+   * Solid steps, not alpha: an alpha fill changes with the surface under it. Measured in APCA (Lc, the README's measure):
+   * light base-1 on base-3 is Lc 8; dark base-6 on base-3 is Lc 7. A one-step dark pair (base-4 on base-3) is Lc 2, too faint
+   * to read as a fill, so dark takes three steps.
+   */
+  --tabs-track-bg: var(--base-3);
+  --tabs-selected-bg: var(--base-1);
+
   /* Textarea: minimum size */
   --textarea-min-height: 4rem; /* primer: --base-size-64 */
   --textarea-min-width: 4rem; /* primer: --base-size-64 */
@@ -105,6 +114,10 @@
 .dark {
   --dialog: var(--base-3);
   --popover: var(--base-3);
+
+  /* Tab */
+  --tabs-track-bg: var(--base-3);
+  --tabs-selected-bg: var(--base-6);
 
   /* Switch */
   --switch-thumb-checked-background: var(--primary-strong-fg);

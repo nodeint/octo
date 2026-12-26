@@ -12,8 +12,6 @@
  */
 @layer components {
   [data-tabs='root'] {
-    --tabs-active-bg: var(--base-bg-active);
-
     display: flex;
     gap: var(--control-gap-md);
 
@@ -47,7 +45,7 @@
     width: fit-content;
     gap: 0;
     border-radius: var(--group-radius, var(--action-radius-md));
-    background-color: var(--base-bg-secondary);
+    background-color: var(--tabs-track-bg);
   }
 
   /* The item step by `data-tabs-size`: the height and corner of the list, and the height, inset, gap, icon and corner of each trigger. */
@@ -115,9 +113,10 @@
     &[data-variant='default'] {
       --group-action-bg: transparent;
       --group-action-bg-active: transparent;
+      --tab-indicator-inset: var(--space-xs);
 
       [data-tabs='indicator'] {
-        border-radius: var(--group-radius);
+        border-radius: max(0px, calc(var(--group-radius) - var(--tab-indicator-inset)));
         box-shadow: var(--elevation-resting);
       }
     }
@@ -128,6 +127,7 @@
      */
     &[data-variant='filled'] {
       --group-action-bg-active: transparent;
+      --tab-indicator-inset: var(--space-xs);
 
       [data-tabs='root'][data-orientation='horizontal'] & {
         height: auto;
@@ -138,14 +138,14 @@
         &,
         &:hover,
         &:active {
-          background-color: var(--tabs-active-bg);
+          background-color: var(--tabs-selected-bg);
           border-color: transparent;
         }
       }
 
       [data-tabs='indicator'] {
-        border-radius: var(--group-radius);
-        background-color: var(--tabs-active-bg);
+        border-radius: max(0px, calc(var(--group-radius) - var(--tab-indicator-inset)));
+        background-color: var(--tabs-selected-bg);
       }
     }
 
@@ -290,14 +290,15 @@
     z-index: var(--z-raised);
   }
 
+  /* --tab-indicator-inset: how far a filled box stays inside its trigger on every side; a list sets it, the line variant keeps 0. */
   [data-tabs='indicator'] {
     position: absolute;
     z-index: -1;
-    left: var(--active-tab-left);
-    top: var(--active-tab-top);
-    width: var(--active-tab-width);
-    height: var(--active-tab-height);
-    background-color: var(--tabs-active-bg);
+    left: calc(var(--active-tab-left) + var(--tab-indicator-inset, 0px));
+    top: calc(var(--active-tab-top) + var(--tab-indicator-inset, 0px));
+    width: calc(var(--active-tab-width) - 2 * var(--tab-indicator-inset, 0px));
+    height: calc(var(--active-tab-height) - 2 * var(--tab-indicator-inset, 0px));
+    background-color: var(--tabs-selected-bg);
     border-radius: var(--tab-indicator-radius);
     transition-property: left, top, width, height;
     transition-duration: var(--default-transition-duration);
