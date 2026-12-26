@@ -43,7 +43,7 @@
   --purple-bg-active: var(--purple-a3);
   --purple-bg-disabled: var(--purple-a1);
 
-  --purple-border: var(--purple-a5);
+  --purple-border: var(--purple-5);
   --purple-border-subtle: var(--purple-a5);
   --purple-border-muted: var(--purple-a3);
 }

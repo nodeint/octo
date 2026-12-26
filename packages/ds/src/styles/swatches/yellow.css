@@ -43,7 +43,7 @@
   --yellow-bg-active: var(--yellow-a3);
   --yellow-bg-disabled: var(--yellow-a1);
 
-  --yellow-border: var(--yellow-a5);
+  --yellow-border: var(--yellow-5);
   --yellow-border-subtle: var(--yellow-a5);
   --yellow-border-muted: var(--yellow-a3);
 }

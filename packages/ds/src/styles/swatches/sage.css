@@ -43,7 +43,7 @@
   --sage-bg-active: var(--sage-a3);
   --sage-bg-disabled: var(--sage-a1);
 
-  --sage-border: var(--sage-a5);
+  --sage-border: var(--sage-5);
   --sage-border-subtle: var(--sage-a5);
   --sage-border-muted: var(--sage-a3);
 }

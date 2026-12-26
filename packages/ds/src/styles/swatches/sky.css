@@ -43,7 +43,7 @@
   --sky-bg-active: var(--sky-a3);
   --sky-bg-disabled: var(--sky-a1);
 
-  --sky-border: var(--sky-a5);
+  --sky-border: var(--sky-5);
   --sky-border-subtle: var(--sky-a5);
   --sky-border-muted: var(--sky-a3);
 }

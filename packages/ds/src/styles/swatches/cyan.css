@@ -43,7 +43,7 @@
   --cyan-bg-active: var(--cyan-a3);
   --cyan-bg-disabled: var(--cyan-a1);
 
-  --cyan-border: var(--cyan-a5);
+  --cyan-border: var(--cyan-5);
   --cyan-border-subtle: var(--cyan-a5);
   --cyan-border-muted: var(--cyan-a3);
 }

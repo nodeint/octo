@@ -43,7 +43,7 @@
   --jade-bg-active: var(--jade-a3);
   --jade-bg-disabled: var(--jade-a1);
 
-  --jade-border: var(--jade-a5);
+  --jade-border: var(--jade-5);
   --jade-border-subtle: var(--jade-a5);
   --jade-border-muted: var(--jade-a3);
 }

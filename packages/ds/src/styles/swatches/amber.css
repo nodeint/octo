@@ -43,7 +43,7 @@
   --amber-bg-active: var(--amber-a3);
   --amber-bg-disabled: var(--amber-a1);
 
-  --amber-border: var(--amber-a5);
+  --amber-border: var(--amber-5);
   --amber-border-subtle: var(--amber-a5);
   --amber-border-muted: var(--amber-a3);
 }

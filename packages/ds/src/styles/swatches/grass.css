@@ -43,7 +43,7 @@
   --grass-bg-active: var(--grass-a3);
   --grass-bg-disabled: var(--grass-a1);
 
-  --grass-border: var(--grass-a5);
+  --grass-border: var(--grass-5);
   --grass-border-subtle: var(--grass-a5);
   --grass-border-muted: var(--grass-a3);
 }

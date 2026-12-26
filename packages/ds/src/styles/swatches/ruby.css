@@ -43,7 +43,7 @@
   --ruby-bg-active: var(--ruby-a3);
   --ruby-bg-disabled: var(--ruby-a1);
 
-  --ruby-border: var(--ruby-a5);
+  --ruby-border: var(--ruby-5);
   --ruby-border-subtle: var(--ruby-a5);
   --ruby-border-muted: var(--ruby-a3);
 }

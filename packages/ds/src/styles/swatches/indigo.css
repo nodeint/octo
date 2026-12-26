@@ -43,7 +43,7 @@
   --indigo-bg-active: var(--indigo-a3);
   --indigo-bg-disabled: var(--indigo-a1);
 
-  --indigo-border: var(--indigo-a5);
+  --indigo-border: var(--indigo-5);
   --indigo-border-subtle: var(--indigo-a5);
   --indigo-border-muted: var(--indigo-a3);
 }

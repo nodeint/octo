@@ -41,7 +41,7 @@
   --gray-bg-active: var(--gray-a3);
   --gray-bg-disabled: var(--gray-a1);
 
-  --gray-border: var(--gray-a5);
+  --gray-border: var(--gray-5);
   --gray-border-subtle: var(--gray-a5);
   --gray-border-muted: var(--gray-a3);
 }

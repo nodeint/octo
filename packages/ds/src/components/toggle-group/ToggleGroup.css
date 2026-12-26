@@ -8,7 +8,7 @@
 @layer components {
   [data-toggle-group='root'] {
     --group-action-bg: var(--paint-bg);
-    --group-action-fg: var(--paint-fg);
+    --group-action-fg: var(--paint-fg-subtle);
     --group-action-bg-hover: var(--paint-bg-hover);
     --group-action-fg-hover: var(--paint-fg-hover);
     --group-action-fg-active: var(--paint-fg-active);

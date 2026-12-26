@@ -43,7 +43,7 @@
   --tomato-bg-active: var(--tomato-a3);
   --tomato-bg-disabled: var(--tomato-a1);
 
-  --tomato-border: var(--tomato-a5);
+  --tomato-border: var(--tomato-5);
   --tomato-border-subtle: var(--tomato-a5);
   --tomato-border-muted: var(--tomato-a3);
 }

@@ -43,7 +43,7 @@
   --red-bg-active: var(--red-a3);
   --red-bg-disabled: var(--red-a1);
 
-  --red-border: var(--red-a5);
+  --red-border: var(--red-5);
   --red-border-subtle: var(--red-a5);
   --red-border-muted: var(--red-a3);
 }

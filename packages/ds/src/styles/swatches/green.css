@@ -43,7 +43,7 @@
   --green-bg-active: var(--green-a3);
   --green-bg-disabled: var(--green-a1);
 
-  --green-border: var(--green-a5);
+  --green-border: var(--green-5);
   --green-border-subtle: var(--green-a5);
   --green-border-muted: var(--green-a3);
 }

@@ -43,7 +43,7 @@
   --brown-bg-active: var(--brown-a3);
   --brown-bg-disabled: var(--brown-a1);
 
-  --brown-border: var(--brown-a5);
+  --brown-border: var(--brown-5);
   --brown-border-subtle: var(--brown-a5);
   --brown-border-muted: var(--brown-a3);
 }

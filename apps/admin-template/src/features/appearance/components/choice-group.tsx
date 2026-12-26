@@ -18,6 +18,8 @@ export function ChoiceGroup<Value extends string>({
 }: ChoiceGroupProps<Value>): React.JSX.Element {
   return (
     <ToggleGroup<Value>
+      layout="grouped"
+      variant="outline"
       wrap
       value={value === null ? [] : [value]}
       onValueChange={(values) => {
@@ -29,7 +31,7 @@ export function ChoiceGroup<Value extends string>({
       {...props}
     >
       {options.map((option) => (
-        <Toggle key={option.value} value={option.value}>{option.label}</Toggle>
+        <Toggle key={option.value} value={option.value} variant='subtle'>{option.label}</Toggle>
       ))}
     </ToggleGroup>
   );

@@ -43,7 +43,7 @@
   --gold-bg-active: var(--gold-a3);
   --gold-bg-disabled: var(--gold-a1);
 
-  --gold-border: var(--gold-a5);
+  --gold-border: var(--gold-5);
   --gold-border-subtle: var(--gold-a5);
   --gold-border-muted: var(--gold-a3);
 }

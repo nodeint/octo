@@ -43,7 +43,7 @@
   --mint-bg-active: var(--mint-a3);
   --mint-bg-disabled: var(--mint-a1);
 
-  --mint-border: var(--mint-a5);
+  --mint-border: var(--mint-5);
   --mint-border-subtle: var(--mint-a5);
   --mint-border-muted: var(--mint-a3);
 }

@@ -43,7 +43,7 @@
   --blue-bg-active: var(--blue-a3);
   --blue-bg-disabled: var(--blue-a1);
 
-  --blue-border: var(--blue-a5);
+  --blue-border: var(--blue-5);
   --blue-border-subtle: var(--blue-a5);
   --blue-border-muted: var(--blue-a3);
 }

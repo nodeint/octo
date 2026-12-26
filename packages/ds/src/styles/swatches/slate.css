@@ -43,7 +43,7 @@
   --slate-bg-active: var(--slate-a3);
   --slate-bg-disabled: var(--slate-a1);
 
-  --slate-border: var(--slate-a5);
+  --slate-border: var(--slate-5);
   --slate-border-subtle: var(--slate-a5);
   --slate-border-muted: var(--slate-a3);
 }

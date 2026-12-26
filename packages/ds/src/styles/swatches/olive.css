@@ -43,7 +43,7 @@
   --olive-bg-active: var(--olive-a3);
   --olive-bg-disabled: var(--olive-a1);
 
-  --olive-border: var(--olive-a5);
+  --olive-border: var(--olive-5);
   --olive-border-subtle: var(--olive-a5);
   --olive-border-muted: var(--olive-a3);
 }

@@ -43,7 +43,7 @@
   --violet-bg-active: var(--violet-a3);
   --violet-bg-disabled: var(--violet-a1);
 
-  --violet-border: var(--violet-a5);
+  --violet-border: var(--violet-5);
   --violet-border-subtle: var(--violet-a5);
   --violet-border-muted: var(--violet-a3);
 }

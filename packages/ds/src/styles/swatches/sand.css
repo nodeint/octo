@@ -43,7 +43,7 @@
   --sand-bg-active: var(--sand-a3);
   --sand-bg-disabled: var(--sand-a1);
 
-  --sand-border: var(--sand-a5);
+  --sand-border: var(--sand-5);
   --sand-border-subtle: var(--sand-a5);
   --sand-border-muted: var(--sand-a3);
 }

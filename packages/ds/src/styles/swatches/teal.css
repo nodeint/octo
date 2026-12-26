@@ -43,7 +43,7 @@
   --teal-bg-active: var(--teal-a3);
   --teal-bg-disabled: var(--teal-a1);
 
-  --teal-border: var(--teal-a5);
+  --teal-border: var(--teal-5);
   --teal-border-subtle: var(--teal-a5);
   --teal-border-muted: var(--teal-a3);
 }

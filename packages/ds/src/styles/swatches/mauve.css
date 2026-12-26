@@ -43,7 +43,7 @@
   --mauve-bg-active: var(--mauve-a3);
   --mauve-bg-disabled: var(--mauve-a1);
 
-  --mauve-border: var(--mauve-a5);
+  --mauve-border: var(--mauve-5);
   --mauve-border-subtle: var(--mauve-a5);
   --mauve-border-muted: var(--mauve-a3);
 }

@@ -43,7 +43,7 @@
   --iris-bg-active: var(--iris-a3);
   --iris-bg-disabled: var(--iris-a1);
 
-  --iris-border: var(--iris-a5);
+  --iris-border: var(--iris-5);
   --iris-border-subtle: var(--iris-a5);
   --iris-border-muted: var(--iris-a3);
 }

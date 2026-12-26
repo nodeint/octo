@@ -43,7 +43,7 @@
   --bronze-bg-active: var(--bronze-a3);
   --bronze-bg-disabled: var(--bronze-a1);
 
-  --bronze-border: var(--bronze-a5);
+  --bronze-border: var(--bronze-5);
   --bronze-border-subtle: var(--bronze-a5);
   --bronze-border-muted: var(--bronze-a3);
 }

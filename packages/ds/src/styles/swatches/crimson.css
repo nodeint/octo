@@ -43,7 +43,7 @@
   --crimson-bg-active: var(--crimson-a3);
   --crimson-bg-disabled: var(--crimson-a1);
 
-  --crimson-border: var(--crimson-a5);
+  --crimson-border: var(--crimson-5);
   --crimson-border-subtle: var(--crimson-a5);
   --crimson-border-muted: var(--crimson-a3);
 }
