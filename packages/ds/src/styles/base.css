@@ -5,22 +5,7 @@
  */
 :root {
   --overlay: var(--black-a2);
-
   --placeholder: color-mix(in oklab, currentColor 50%, transparent);
-
-  /* Base paint: the default paint every element reads when no data-paint ancestor sets one. A data-paint block
-   * overrides these slots for its subtree, so a component never needs a data-paint of its own to resolve text color.
-   */
-  --paint-fg: var(--base-fg);
-  --paint-fg-subtle: var(--base-fg-subtle);
-  --paint-fg-muted: var(--base-fg-muted);
-
-  --paint-bg: var(--base-bg);
-  --paint-bg-hover: var(--base-bg-hover);
-  --paint-bg-active: var(--base-bg-active);
-  --paint-bg-disabled: var(--base-bg-disabled);
-
-  --paint-border: var(--base-border-subtle);
 }
 
 *,

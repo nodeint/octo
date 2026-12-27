@@ -86,7 +86,7 @@
   border-width: var(--group-field-border-width, var(--field-border-width));
   border-color: var(--group-field-border, var(--base-border));
   background-color: var(--group-field-bg, var(--field-bg));
-  color: var(--group-field-fg, currentcolor);
+  color: var(--group-field-fg, var(--field-fg));
   font-size: var(--role-field-size);
   line-height: var(--role-field-leading);
   letter-spacing: var(--role-field-tracking);
@@ -108,7 +108,7 @@
     }
 
     &:hover {
-      color: var(--group-field-fg-hover, currentcolor);
+      color: var(--group-field-fg-hover, var(--field-fg));
     }
 
     & svg {

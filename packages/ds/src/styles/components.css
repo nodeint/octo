@@ -109,6 +109,7 @@
   --field-bg-hover: transparent;
   --field-bg-focus: transparent;
   --field-bg-disabled: var(--base-bg-disabled);
+  --field-fg: var(--base-fg);
 }
 
 .dark {
