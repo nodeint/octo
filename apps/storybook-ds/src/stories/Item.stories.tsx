@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Avatar } from '@workspace/ds/avatar';
 import { Badge } from '@workspace/ds/badge';
 import { Banner } from '@workspace/ds/banner';
+import { Box } from '@workspace/ds/box';
 import { Button } from '@workspace/ds/button';
 import { Checkbox } from '@workspace/ds/checkbox';
 import { Field } from '@workspace/ds/field';
@@ -429,7 +430,7 @@ export const WithForm: Story = {
           <Item.Title>Billing contact</Item.Title>
           <Item.Description>We send receipts and renewal notices to this person.</Item.Description>
         </Stack>
-        <form id="item-billing-form" onSubmit={(event) => event.preventDefault()}>
+        <Box render={<form id="item-billing-form" onSubmit={(event) => event.preventDefault()} />}>
           <Field.Group>
             <Field.Root>
               <Field.Label htmlFor="item-billing-name">Name</Field.Label>
@@ -445,7 +446,7 @@ export const WithForm: Story = {
               <Button type="submit" form="item-billing-form">Save</Button>
             </Stack>
           </Field.Group>
-        </form>
+        </Box>
       </Item.Content>
     </Item.Root>
   ),

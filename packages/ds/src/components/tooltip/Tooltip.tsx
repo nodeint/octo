@@ -112,6 +112,7 @@ function Popup({ className, ...props }: Popup.Props): React.JSX.Element {
     <TooltipPrimitive.Popup
       data-tooltip="popup"
       data-popup="popup"
+      data-paint="base-ghost"
       className={className}
       {...props}
     />

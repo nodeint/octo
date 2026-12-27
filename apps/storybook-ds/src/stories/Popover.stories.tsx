@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Box } from '@workspace/ds/box';
 import { Button } from '@workspace/ds/button';
 import { Field } from '@workspace/ds/field';
 import { Input } from '@workspace/ds/input';
@@ -78,7 +79,7 @@ export const Basic: Story = {
 
 export const Align: Story = {
   render: (args) => (
-    <div style={{ display: 'flex', gap: '1.5rem' }}>
+    <Box style={{ display: 'flex', gap: '1.5rem' }}>
       {(['start', 'center', 'end'] as const).map((align) => (
         <Popover.Root key={align} {...args}>
           <Popover.Trigger render={<Button variant="outline" size="sm" />}>
@@ -89,7 +90,7 @@ export const Align: Story = {
           </Popover.Content></Popover.Popup></Popover.Positioner></Popover.Portal>
         </Popover.Root>
       ))}
-    </div>
+    </Box>
   ),
 };
 
@@ -153,7 +154,7 @@ const RTL_SIDES = [
 export const Rtl: Story = {
   name: 'RTL',
   render: (args) => (
-    <div dir="rtl" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.5rem' }}>
+    <Box dir="rtl" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.5rem' }}>
       {RTL_SIDES.map(([side, label]) => (
         <Popover.Root key={side} {...args}>
           <Popover.Trigger render={<Button variant="outline" />}>{label}</Popover.Trigger>
@@ -167,6 +168,6 @@ export const Rtl: Story = {
           </Popover.Content></Popover.Popup></Popover.Positioner></Popover.Portal>
         </Popover.Root>
       ))}
-    </div>
+    </Box>
   ),
 };

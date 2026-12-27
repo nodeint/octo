@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Box } from '@workspace/ds/box';
 import { Card } from '@workspace/ds/card';
 import { Skeleton } from '@workspace/ds/skeleton';
 import { Stack } from '@workspace/ds/stack';
@@ -213,11 +214,11 @@ export const TablePlaceholder: Story = {
 export const Rtl: Story = {
   parameters: { docs: { description: { story: 'Inside a `dir="rtl"` wrapper the avatar block sits on the right.' } } },
   render: () => (
-    <div dir="rtl">
+    <Box dir="rtl">
       <Stack orientation="horizontal" gap="lg">
         <Skeleton shape="circle" size="lg" />
         <Lines />
       </Stack>
-    </div>
+    </Box>
   ),
 };

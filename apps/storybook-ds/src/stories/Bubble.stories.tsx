@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Box } from '@workspace/ds/box';
 import { Bubble } from '@workspace/ds/bubble';
 import { Button } from '@workspace/ds/button';
 import { Stack } from '@workspace/ds/stack';
@@ -166,7 +167,7 @@ function Choices() {
           </Bubble.Root>
         ))}
       </Bubble.Group>
-      <div role="status">{picked === undefined ? 'Pick an option.' : `You clicked: ${picked}`}</div>
+      <Box role="status">{picked === undefined ? 'Pick an option.' : `You clicked: ${picked}`}</Box>
     </Stack>
   );
 }

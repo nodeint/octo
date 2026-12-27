@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Box } from '@workspace/ds/box';
 import { Button } from '@workspace/ds/button';
 import { Input } from '@workspace/ds/input';
 import { InputGroup } from '@workspace/ds/input-group';
@@ -131,11 +132,11 @@ export const InInputGroup: Story = {
 export const Rtl: Story = {
   parameters: { docs: { description: { story: 'Inside a `dir="rtl"` wrapper the spinner sits at the start, on the right.' } } },
   render: () => (
-    <div dir="rtl">
+    <Box dir="rtl">
       <Button disabled>
         <Spinner />
         جاري المعالجة...
       </Button>
-    </div>
+    </Box>
   ),
 };

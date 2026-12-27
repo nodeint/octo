@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Box } from '@workspace/ds/box';
 import { Button } from '@workspace/ds/button';
 import { Stack } from '@workspace/ds/stack';
 import { Table } from '@workspace/ds/table';
@@ -109,7 +110,7 @@ export const Composition: Story = {
 export const Rtl: Story = {
   parameters: { docs: { description: { story: 'In a right-to-left container the columns, caption and alignment mirror.' } } },
   render: () => (
-    <div dir="rtl">
+    <Box dir="rtl">
       <Table.Container>
 <Table.Root>
         <Table.Caption>قائمة بفواتيرك الأخيرة.</Table.Caption>
@@ -133,6 +134,6 @@ export const Rtl: Story = {
         </Table.Body>
       </Table.Root>
 </Table.Container>
-    </div>
+    </Box>
   ),
 };

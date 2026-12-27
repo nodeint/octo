@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Box } from '@workspace/ds/box';
 import { Button } from '@workspace/ds/button';
 import { Panel } from '@workspace/ds/panel';
 import { Stack } from '@workspace/ds/stack';
@@ -50,7 +51,7 @@ type Story = StoryObj<typeof meta>;
 const COVER = 'linear-gradient(135deg, var(--primary-strong-bg) 0%, var(--base-bg-secondary) 100%)';
 
 function Cover({ ratio = '16 / 9' }: { ratio?: string }): React.JSX.Element {
-  return <div style={{ aspectRatio: ratio, background: COVER }} />;
+  return <Box style={{ aspectRatio: ratio, background: COVER }} />;
 }
 
 function FavoriteAction(): React.JSX.Element {
@@ -203,7 +204,7 @@ export const HeaderMediaPlacements: Story = {
     },
   },
   render: (args) => (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 14rem)', gap: '1.5rem', alignItems: 'start' }}>
+    <Box style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 14rem)', gap: '1.5rem', alignItems: 'start' }}>
       {([
         ['beside title', <Panel.HeaderMedia key="a" size="lg">A</Panel.HeaderMedia>],
         ['above title', <Panel.HeaderMedia key="b" size="lg" placement="top">A</Panel.HeaderMedia>],
@@ -225,7 +226,7 @@ export const HeaderMediaPlacements: Story = {
           </Panel.Root>
         </Captioned>
       ))}
-    </div>
+    </Box>
   ),
 };
 
@@ -308,7 +309,7 @@ export const FigurePlacements: Story = {
     },
   },
   render: (args) => (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 14rem)', gap: '1.5rem', alignItems: 'start' }}>
+    <Box style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 14rem)', gap: '1.5rem', alignItems: 'start' }}>
       <Captioned caption='placement="leading"'>
         <Panel.Root {...args} >
           <MeetupHeader />
@@ -336,7 +337,7 @@ export const FigurePlacements: Story = {
           </Panel.Footer>
         </Panel.Root>
       </Captioned>
-    </div>
+    </Box>
   ),
 };
 

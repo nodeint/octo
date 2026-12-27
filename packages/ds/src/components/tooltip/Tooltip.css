@@ -58,4 +58,31 @@
   [data-tooltip='arrow'][data-side='left'] {
     right: calc(var(--tooltip-arrow-size) * 0.2071 - var(--tooltip-arrow-reach));
   }
+
+  /*
+   * The popup is translucent, so the part of the arrow inside the body would stack a second translucent layer and read
+   * brighter. Clip the arrow to its tip, the corner beyond the body edge (the tip reach times √2 along each leg), so
+   * only the part over the page is painted.
+   */
+  [data-tooltip='arrow'] {
+    --tooltip-arrow-clip: calc(var(--tooltip-arrow-reach) * 1.5);
+  }
+
+  [data-tooltip='arrow'][data-side='top'] {
+    clip-path: polygon(100% calc(100% - var(--tooltip-arrow-clip)), 100% 100%, calc(100% - var(--tooltip-arrow-clip)) 100%);
+  }
+
+  [data-tooltip='arrow'][data-side='bottom'] {
+    clip-path: polygon(0 0, var(--tooltip-arrow-clip) 0, 0 var(--tooltip-arrow-clip));
+  }
+
+  [data-tooltip='arrow'][data-side='inline-end'],
+  [data-tooltip='arrow'][data-side='right'] {
+    clip-path: polygon(0 100%, 0 calc(100% - var(--tooltip-arrow-clip)), var(--tooltip-arrow-clip) 100%);
+  }
+
+  [data-tooltip='arrow'][data-side='inline-start'],
+  [data-tooltip='arrow'][data-side='left'] {
+    clip-path: polygon(100% 0, calc(100% - var(--tooltip-arrow-clip)) 0, 100% var(--tooltip-arrow-clip));
+  }
 }

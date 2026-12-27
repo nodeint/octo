@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { MenuItemVariant, OmitFromUnion } from '@workspace/ds';
 import { Badge } from '@workspace/ds/badge';
+import { Box } from '@workspace/ds/box';
 import { Button } from '@workspace/ds/button';
 import { List } from '@workspace/ds/list';
 import { Separator } from '@workspace/ds/separator';
@@ -129,11 +130,11 @@ export const Sizes: Story = {
   render: () => (
     <Matrix rows={['list']} columns={SIZES}>
       {(_row, size) => (
-        <div style={{ width: size === 'lg' ? CELL_WIDTHS.described : CELL_WIDTHS.narrow }}>
+        <Box style={{ width: size === 'lg' ? CELL_WIDTHS.described : CELL_WIDTHS.narrow }}>
           <List.Root>
             <PageRows size={size} />
           </List.Root>
-        </div>
+        </Box>
       )}
     </Matrix>
   ),
@@ -200,7 +201,7 @@ export const Addons: Story = {
   render: () => (
     <Matrix rows={SIZES} columns={['Start', 'End', 'Both'] as const}>
       {(size, position) => (
-        <div style={{ width: CELL_WIDTHS.wide }}>
+        <Box style={{ width: CELL_WIDTHS.wide }}>
           <List.Root>
             {PAIR_OF_PAGES.map((page, index) => (
               <List.Item key={page.title} size={size} active={index === 0}>
@@ -218,7 +219,7 @@ export const Addons: Story = {
               </List.Item>
             ))}
           </List.Root>
-        </div>
+        </Box>
       )}
     </Matrix>
   ),

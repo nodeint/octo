@@ -130,7 +130,7 @@ export const Gaps: Story = {
       {ORIENTATIONS.map((orientation) => (
         <Stack key={orientation} gap="sm">
           <Text variant="caption">{orientation}</Text>
-          <div
+          <Box
             style={{
               display: 'flex',
               flexDirection: orientation === 'vertical' ? 'row' : 'column',
@@ -145,7 +145,7 @@ export const Gaps: Story = {
                 <Block width="2.5rem" />
               </Stack>
             ))}
-          </div>
+          </Box>
         </Stack>
       ))}
     </Stack>

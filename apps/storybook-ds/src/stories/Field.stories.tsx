@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Box } from '@workspace/ds/box';
 import { Button } from '@workspace/ds/button';
 import { Checkbox } from '@workspace/ds/checkbox';
 import { Field } from '@workspace/ds/field';
@@ -7,6 +8,7 @@ import { Label } from '@workspace/ds/label';
 import { RadioGroup } from '@workspace/ds/radio-group';
 import { Separator } from '@workspace/ds/separator';
 import { Stack } from '@workspace/ds/stack';
+import { Text } from '@workspace/ds/text';
 import { expect, userEvent } from 'storybook/test';
 
 import { Framed } from '../support/matrix';
@@ -227,7 +229,11 @@ function ErrorMessages({ messages }: { messages: string[] }): React.JSX.Element 
     <Field.Error>
       {unique.length === 1
         ? unique[0]
-        : <Field.ErrorList>{unique.map((message) => <li key={message}>{message}</li>)}</Field.ErrorList>}
+        : (
+          <Field.ErrorList>
+            {unique.map((message) => <Text key={message} render={<li />}>{message}</Text>)}
+          </Field.ErrorList>
+        )}
     </Field.Error>
   );
 }
@@ -480,7 +486,7 @@ export const Composition: Story = {
     docs: { description: { story: 'A complete form: sets, groups, descriptions, a separator and a row of actions.' } },
   },
   render: () => (
-    <form>
+    <Box render={<form />}>
       <Field.Group>
         <Field.Set>
           <Field.SetHeader>
@@ -515,7 +521,7 @@ export const Composition: Story = {
           <Button type="button" variant="outline">Cancel</Button>
         </Field.Root>
       </Field.Group>
-    </form>
+    </Box>
   ),
 };
 

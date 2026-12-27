@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Affix } from '@workspace/ds/affix';
+import { Box } from '@workspace/ds/box';
 import { Button } from '@workspace/ds/button';
 import { Text } from '@workspace/ds/text';
 import * as React from 'react';
@@ -59,20 +60,20 @@ const ROWS = Array.from({ length: 12 }, (_, index) => `Row ${index + 1}`);
 /** A fixed-height scroll container with a title row, the affixed action and focusable rows below it. */
 function Scroller({ children }: { children: React.ReactNode }): React.JSX.Element {
   return (
-    <div
+    <Box
       role="region"
       aria-label="Scrolling frame"
       tabIndex={0}
       style={{ height: '14rem', overflow: 'auto', border: '1px solid var(--base-border)', padding: '1rem' }}
     >
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+      <Box style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
         <Text>Users</Text>
         {children}
-      </div>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', alignItems: 'flex-end' }}>
+      </Box>
+      <Box style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', alignItems: 'flex-end' }}>
         {ROWS.map((row) => <Button key={row} variant="outline">{row}</Button>)}
-      </div>
-    </div>
+      </Box>
+    </Box>
   );
 }
 
@@ -124,22 +125,22 @@ const PARENT_PADDING = '20rem';
 /** A scroll container with room around one tall, positioned parent that holds the centered element. */
 function TallFrame({ children }: { children: React.ReactNode }): React.JSX.Element {
   return (
-    <div
+    <Box
       role="region"
       aria-label="Scrolling frame"
       tabIndex={0}
       style={{ height: '14rem', overflow: 'auto', border: '1px solid var(--base-border)' }}
     >
-      <div style={{ height: PARENT_PADDING }} />
-      <div
+      <Box style={{ height: PARENT_PADDING }} />
+      <Box
         data-testid="parent"
         style={{ position: 'relative', height: '40rem', border: '12px dashed var(--base-border)' }}
       >
         <Text>The rows of a long table</Text>
         {children}
-      </div>
-      <div style={{ height: PARENT_PADDING }} />
-    </div>
+      </Box>
+      <Box style={{ height: PARENT_PADDING }} />
+    </Box>
   );
 }
 
@@ -299,10 +300,10 @@ function Changing({ onChange }: { onChange: (isAffixed: boolean) => void }): Rea
   const [isOuter, setIsOuter] = React.useState(false);
   const target = React.useMemo(() => (isOuter ? () => outerRef.current : undefined), [isOuter]);
   return (
-    <div>
+    <Box>
       <Button onClick={() => { setOffsetTop('xs'); }}>Small offset</Button>
       <Button onClick={() => { setIsOuter(true); }}>Outer target</Button>
-      <div
+      <Box
         ref={outerRef}
         data-testid="outer"
         style={{ height: '20rem', overflow: 'auto', border: '1px solid var(--base-border)' }}
@@ -310,8 +311,8 @@ function Changing({ onChange }: { onChange: (isAffixed: boolean) => void }): Rea
         <Scroller>
           <Affix offsetTop={offsetTop} target={target} onChange={onChange}><Button>Add user</Button></Affix>
         </Scroller>
-      </div>
-    </div>
+      </Box>
+    </Box>
   );
 }
 

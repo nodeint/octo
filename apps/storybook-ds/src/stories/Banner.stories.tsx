@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Banner } from '@workspace/ds/banner';
+import { Box } from '@workspace/ds/box';
 import { Button } from '@workspace/ds/button';
 import { Icon } from '@workspace/ds/icon';
 import { Stack } from '@workspace/ds/stack';
@@ -54,9 +55,9 @@ const meta = {
   },
   decorators: [
     (Story) => (
-      <div style={{ width: '100%', maxWidth: 448 }}>
+      <Box style={{ width: '100%', maxWidth: 448 }}>
         <Story />
-      </div>
+      </Box>
     ),
   ],
 } satisfies Meta<typeof Banner.Root>;

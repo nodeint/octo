@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { FieldWidth } from '@workspace/ds';
+import { Box } from '@workspace/ds/box';
 import { Combobox } from '@workspace/ds/combobox';
 import { Field } from '@workspace/ds/field';
 import { Icon } from '@workspace/ds/icon';
@@ -215,7 +216,7 @@ function MultipleExample(): React.JSX.Element {
 export const Widths: Story = {
   parameters: { docs: { description: { story: '`width` on `Combobox.InputGroup` and `Combobox.Chips` sets the field; the popup keeps the field width.' } } },
   render: () => (
-    <div style={{ display: 'grid', gap: '1rem' }}>
+    <Box style={{ display: 'grid', gap: '1rem' }}>
       {WIDTHS.map((width) => (
         <Captioned key={width} caption={width}>
           <Combobox.Root items={FRAMEWORKS}>
@@ -224,7 +225,7 @@ export const Widths: Story = {
           </Combobox.Root>
         </Captioned>
       ))}
-    </div>
+    </Box>
   ),
 };
 
@@ -280,12 +281,12 @@ export const CustomItems: Story = {
         <Combobox.List>
           {(country: Country) => (
             <ComboboxOption key={country.code} value={country}>
-              <div>
+              <Box>
                 <Text style={{ whiteSpace: 'nowrap' }}>{country.label}</Text>
                 <Text variant="caption">
                   {country.continent} ({country.code})
                 </Text>
-              </div>
+              </Box>
             </ComboboxOption>
           )}
         </Combobox.List>
@@ -488,7 +489,7 @@ export const TriggerButtonTypes: Story = {
     await expect(types).toEqual(['button', 'submit', 'reset', 'button']);
   },
   render: () => (
-    <div style={{ display: 'flex', gap: '1rem' }}>
+    <Box style={{ display: 'flex', gap: '1rem' }}>
       {([undefined, 'submit', 'reset'] as const).map((type) => (
         <Combobox.Root key={String(type)} items={FRAMEWORKS}>
           <Combobox.Trigger type={type}>{type ?? 'default'}</Combobox.Trigger>
@@ -497,6 +498,6 @@ export const TriggerButtonTypes: Story = {
       <Combobox.Root items={FRAMEWORKS}>
         <Combobox.Trigger render={<button />}>custom</Combobox.Trigger>
       </Combobox.Root>
-    </div>
+    </Box>
   ),
 };

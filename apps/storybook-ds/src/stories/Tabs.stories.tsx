@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Box } from '@workspace/ds/box';
 import { Card } from '@workspace/ds/card';
 import { Icon } from '@workspace/ds/icon';
 import { Scrollable as ScrollableFrame } from '@workspace/ds/scrollable';
@@ -209,7 +210,7 @@ export const Scrollable: Story = {
   render: (args) => (
     <Stack gap="lg">
       {(['default', 'line', 'filled'] as const).map((variant) => (
-        <div key={variant} style={{ width: 280 }}>
+        <Box key={variant} style={{ width: 280 }}>
           <Tabs.Root defaultValue="t1" {...args}>
             <Tabs.ListFrame variant={variant}>
               <ScrollableFrame.Arrow edge="start"><Icon name="chevron-left" size="sm" /></ScrollableFrame.Arrow>
@@ -226,7 +227,7 @@ export const Scrollable: Story = {
               <ScrollableFrame.Arrow edge="end"><Icon name="chevron-right" size="sm" /></ScrollableFrame.Arrow>
             </Tabs.ListFrame>
           </Tabs.Root>
-        </div>
+        </Box>
       ))}
     </Stack>
   ),
@@ -301,7 +302,7 @@ export const Icons: Story = {
 export const Rtl: Story = {
   name: 'RTL',
   render: (args) => (
-    <div dir="rtl">
+    <Box dir="rtl">
       <Tabs.Root defaultValue="overview" {...args}>
         <Tabs.List>
           <Tabs.Indicator />
@@ -343,6 +344,6 @@ export const Rtl: Story = {
           </Card.Root>
         </Tabs.Panel>
       </Tabs.Root>
-    </div>
+    </Box>
   ),
 };

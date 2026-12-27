@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Box } from '@workspace/ds/box';
 import { Button } from '@workspace/ds/button';
 import { ControlGroup } from '@workspace/ds/control-group';
 import { DropdownMenu } from '@workspace/ds/dropdown-menu';
@@ -59,7 +60,7 @@ function ByVariant<Value extends string>({ variants, children }: {
   children: (value: Value) => React.ReactNode;
 }): React.JSX.Element {
   return (
-    <div
+    <Box
       style={{
         display: 'grid',
         gridTemplateColumns: 'max-content max-content',
@@ -75,7 +76,7 @@ function ByVariant<Value extends string>({ variants, children }: {
           {children(variant)}
         </React.Fragment>
       ))}
-    </div>
+    </Box>
   );
 }
 

@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { FieldWidth } from '@workspace/ds';
+import { Box } from '@workspace/ds/box';
 import { Button } from '@workspace/ds/button';
 import { Field } from '@workspace/ds/field';
 import { Textarea } from '@workspace/ds/textarea';
@@ -64,47 +65,47 @@ export const Demo: Story = {
 export const Sizes: Story = {
   parameters: { docs: { description: { story: 'Every `data-field-size`, smallest first; each has its own padding and type size. Default `md`.' } } },
   render: (args) => (
-    <div style={stack}>
+    <Box style={stack}>
       {SIZES.map((size) => (
         <Captioned key={size} caption={size}>
           <Textarea {...args} {...{ 'data-field-size': size }} aria-label={size} />
         </Captioned>
       ))}
-    </div>
+    </Box>
   ),
 };
 
 export const Widths: Story = {
   parameters: { docs: { description: { story: '`hug` fits the content, a step fixes the width, `full` fills the parent. Omitted, it fills the parent.' } } },
   render: () => (
-    <div style={stack}>
+    <Box style={stack}>
       {WIDTHS.map((width) => (
         <Captioned key={width} caption={width}>
           <Textarea placeholder="Type your message here." width={width} aria-label={width} />
         </Captioned>
       ))}
-    </div>
+    </Box>
   ),
 };
 
 export const Placeholder: Story = {
   parameters: { docs: { description: { story: 'An empty field shows the placeholder; a filled one shows its value.' } } },
   render: (args) => (
-    <div style={stack}>
+    <Box style={stack}>
       <Captioned caption="placeholder">
         <Textarea {...args} aria-label="placeholder" />
       </Captioned>
       <Captioned caption="value">
         <Textarea {...args} defaultValue="Thanks for the quick reply." aria-label="value" />
       </Captioned>
-    </div>
+    </Box>
   ),
 };
 
 export const Disabled: Story = {
   parameters: { docs: { description: { story: 'A disabled field next to an enabled one, empty and filled.' } } },
   render: (args) => (
-    <div style={stack}>
+    <Box style={stack}>
       <Captioned caption="disabled: false">
         <Textarea {...args} aria-label="enabled" />
       </Captioned>
@@ -114,35 +115,35 @@ export const Disabled: Story = {
       <Captioned caption="disabled: true, filled">
         <Textarea {...args} disabled defaultValue="Locked value" aria-label="disabled filled" />
       </Captioned>
-    </div>
+    </Box>
   ),
 };
 
 export const Invalid: Story = {
   parameters: { docs: { description: { story: '`aria-invalid` paints the invalid border and halo, also while focused.' } } },
   render: (args) => (
-    <div style={stack}>
+    <Box style={stack}>
       <Captioned caption="aria-invalid: false">
         <Textarea {...args} defaultValue="A valid message." aria-label="valid" />
       </Captioned>
       <Captioned caption="aria-invalid: true">
         <Textarea {...args} defaultValue="" aria-invalid aria-label="invalid" />
       </Captioned>
-    </div>
+    </Box>
   ),
 };
 
 export const ReadOnly: Story = {
   parameters: { docs: { description: { story: 'A read-only field looks like an enabled one but rejects edits.' } } },
   render: (args) => (
-    <div style={stack}>
+    <Box style={stack}>
       <Captioned caption="readOnly: false">
         <Textarea {...args} defaultValue="Editable" aria-label="editable" />
       </Captioned>
       <Captioned caption="readOnly: true">
         <Textarea {...args} readOnly defaultValue="Read only" aria-label="read only" />
       </Captioned>
-    </div>
+    </Box>
   ),
 };
 
@@ -162,10 +163,10 @@ export const WithField: Story = {
 export const WithAction: Story = {
   parameters: { docs: { description: { story: 'A field with an action below it, as in a message form.' } } },
   render: (args) => (
-    <div style={{ display: 'grid', gap: '0.5rem' }}>
+    <Box style={{ display: 'grid', gap: '0.5rem' }}>
       <Textarea {...args} aria-label="Message" />
       <Button variant="primary">Send message</Button>
-    </div>
+    </Box>
   ),
 };
 

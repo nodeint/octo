@@ -1,5 +1,6 @@
 import { type CalendarDate, getLocalTimeZone, isWeekend, parseDate, today } from '@internationalized/date';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Box } from '@workspace/ds/box';
 import { Button } from '@workspace/ds/button';
 import { Calendar } from '@workspace/ds/calendar';
 import { Popover } from '@workspace/ds/popover';
@@ -105,10 +106,10 @@ export const MultipleMonths: Story = {
         <Calendar.Heading />
         <Calendar.NextButton />
       </Calendar.Header>
-      <div style={{ display: 'flex', gap: '1.5rem' }}>
+      <Box style={{ display: 'flex', gap: '1.5rem' }}>
         <Calendar.Grid />
         <Calendar.Grid offset={{ months: 1 }} />
-      </div>
+      </Box>
     </Calendar.Root>
   ),
   parameters: { docs: { description: { story: 'Two grids side by side; the second takes `offset` to start one month later.' } } },
@@ -143,10 +144,10 @@ export const Controlled: Story = {
   render: () => {
     const [value, setValue] = React.useState<CalendarDate | null>(FIXED_DATE);
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+      <Box style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
         <Calendar.Root aria-label="Date" value={value} onChange={setValue} />
         <Text>Selected: {value ? value.toString() : 'none'}</Text>
-      </div>
+      </Box>
     );
   },
   parameters: { docs: { description: { story: 'The parent owns the date through `value` and `onChange`.' } } },
@@ -156,13 +157,13 @@ export const ControlledDateRange: Story = {
   render: () => {
     const [value, setValue] = React.useState<{ start: CalendarDate; end: CalendarDate } | null>(null);
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+      <Box style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
         <Calendar.RangeRoot aria-label="Dates" value={value} onChange={setValue}>
           <SelectHeader />
           <Calendar.Grid />
         </Calendar.RangeRoot>
         <Text>Selected: {value ? `${value.start.toString()} – ${value.end.toString()}` : 'none'}</Text>
-      </div>
+      </Box>
     );
   },
   parameters: { docs: { description: { story: 'The parent owns the range through `value` and `onChange`; the month and year selects work as in a single calendar.' } } },
@@ -172,10 +173,10 @@ export const RangeGroup: Story = {
   render: () => {
     const [value, setValue] = React.useState<RangeGroupValue | null>(FIXED_RANGE);
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+      <Box style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
         <Calendar.RangeGroup aria-label="Dates" value={value} onChange={setValue} />
         <Text>Selected: {value ? `${value.start.toString()} – ${value.end.toString()}` : 'none'}</Text>
-      </div>
+      </Box>
     );
   },
   parameters: {

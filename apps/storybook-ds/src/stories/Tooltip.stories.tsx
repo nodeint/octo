@@ -208,7 +208,7 @@ function ReplaceablePositioner(): React.JSX.Element {
         >
           <Tooltip.Popup>
             <Tooltip.Content style={{ borderRadius: LARGE_RADIUS }}>
-              <button type="button" onClick={() => setReplaced(true)}>Replace element</button>
+              <Button variant="outline" onClick={() => setReplaced(true)}>Replace element</Button>
               <Tooltip.Arrow />
             </Tooltip.Content>
           </Tooltip.Popup>

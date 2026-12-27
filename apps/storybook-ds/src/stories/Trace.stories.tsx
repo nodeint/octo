@@ -7,6 +7,7 @@ import { Float } from '@workspace/ds/float';
 import { Icon } from '@workspace/ds/icon';
 import { Spinner } from '@workspace/ds/spinner';
 import { Stack } from '@workspace/ds/stack';
+import { Text } from '@workspace/ds/text';
 import { Trace } from '@workspace/ds/trace';
 import * as React from 'react';
 
@@ -143,9 +144,9 @@ export const Collapsible: Story = {
       </Trace.CollapsibleTrigger>
       <Trace.CollapsibleContent>
         <CollapsibleParts.Guide>
-          <pre style={{ margin: 0, fontSize: '0.75rem', whiteSpace: 'pre-wrap' }}>
+          <Text variant="code" overflow="pre" render={<pre />} style={{ margin: 0 }}>
             {'$ node --version\nv24.18.0'}
-          </pre>
+          </Text>
         </CollapsibleParts.Guide>
       </Trace.CollapsibleContent>
     </Trace.Collapsible>
@@ -216,8 +217,7 @@ export const OpenStateStory: Story = {
 export const Link: Story = {
   render: () => (
     <Trace.Root>
-      <a href="#link">
-        <Trace.Line>
+      <Trace.Line render={<a href="#link" />}>
           <Trace.Icon>
             <Icon name="file-text" />
           </Trace.Icon>
@@ -226,25 +226,17 @@ export const Link: Story = {
             <Icon name="chevron-right" />
           </Trace.Icon>
         </Trace.Line>
-      </a>
-      <a
-        href="https://docs.astro.build/en/install-and-setup/"
-        target="_blank"
-        rel="noreferrer"
+      <Trace.Line
+        render={<a href="https://docs.astro.build/en/install-and-setup/" target="_blank" rel="noreferrer" aria-label="Install Astro | docs.astro.build (opens in a new tab)" />}
       >
-        <Trace.Line>
           <Trace.Icon>
             <Icon name="globe" />
           </Trace.Icon>
-          <Trace.Title>
-            Install Astro | docs.astro.build
-            <span className="sr-only"> (opens in a new tab)</span>
-          </Trace.Title>
+          <Trace.Title>Install Astro | docs.astro.build</Trace.Title>
           <Trace.Icon>
             <Icon name="external-link" />
           </Trace.Icon>
         </Trace.Line>
-      </a>
     </Trace.Root>
   ),
 };
@@ -293,25 +285,18 @@ export const DialogStory: Story = {
             <Dialog.Body>
               <Trace.Root>
                 {results.map((result) => (
-                  <a
+                  <Trace.Line
                     key={result.url}
-                    href={result.url}
-                    target="_blank"
-                    rel="noreferrer"
+                    render={<a href={result.url} target="_blank" rel="noreferrer" aria-label={`${result.title} (opens in a new tab)`} />}
                   >
-                    <Trace.Line>
                       <Trace.Icon>
                         <Icon name="globe" />
                       </Trace.Icon>
-                      <Trace.Title>
-                        {result.title}
-                        <span className="sr-only"> (opens in a new tab)</span>
-                      </Trace.Title>
+                      <Trace.Title>{result.title}</Trace.Title>
                       <Trace.Icon>
                         <Icon name="external-link" />
                       </Trace.Icon>
                     </Trace.Line>
-                  </a>
                 ))}
               </Trace.Root>
             </Dialog.Body>
@@ -349,12 +334,12 @@ export const DrawerStory: Story = {
             </Drawer.HeaderContent>
           </Drawer.Header>
           <Drawer.Body>
-            <ul style={{ fontFamily: 'monospace', fontSize: '0.75rem' }}>
-              <li>apps/v4/lib/docs.ts</li>
-              <li>apps/v4/lib/components.ts</li>
-              <li>apps/v4/next.config.mjs</li>
-              <li>apps/v4/package.json</li>
-            </ul>
+            <Stack render={<ul />} gap="xs" style={{ margin: 0, paddingInlineStart: 0 }}>
+              <Text variant="code" render={<li />}>apps/v4/lib/docs.ts</Text>
+              <Text variant="code" render={<li />}>apps/v4/lib/components.ts</Text>
+              <Text variant="code" render={<li />}>apps/v4/next.config.mjs</Text>
+              <Text variant="code" render={<li />}>apps/v4/package.json</Text>
+            </Stack>
           </Drawer.Body>
         </Drawer.Content>
         <Float placement="top-end" inside offset="sm" data-modal="close-button">

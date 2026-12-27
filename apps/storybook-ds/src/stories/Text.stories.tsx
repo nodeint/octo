@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Box } from '@workspace/ds/box';
+import { Input } from '@workspace/ds/input';
 import { Stack } from '@workspace/ds/stack';
 import { Text } from '@workspace/ds/text';
 import { expect } from 'storybook/test';
@@ -126,13 +128,13 @@ export const Alignments: Story = {
   render: () => (
     <Stack gap="lg">
       {(['ltr', 'rtl'] as const).map((dir) => (
-        <div key={dir} dir={dir} style={{ width: '16rem' }}>
+        <Box key={dir} dir={dir} style={{ width: '16rem' }}>
           {ALIGNS.map((align) => (
             <Text key={align} align={align} render={<p data-testid={`align-${dir}-${align}`} />}>
               {dir} {align}
             </Text>
           ))}
-        </div>
+        </Box>
       ))}
     </Stack>
   ),
@@ -143,12 +145,12 @@ export const LineHeights: Story = {
   render: () => (
     <Stack gap="lg">
       {LINE_HEIGHT_STEPS.map((step) => (
-        <div key={step} style={{ width: '20rem' }}>
+        <Box key={step} style={{ width: '20rem' }}>
           <Text variant="label-sm" render={<div />}>{step} ({LINE_HEIGHTS[step]})</Text>
           <Text variant="body" lineHeight={step} render={<p data-testid={`line-height-${step}`} />}>
             {LINE_HEIGHT_COPY}
           </Text>
-        </div>
+        </Box>
       ))}
     </Stack>
   ),
@@ -159,7 +161,7 @@ export const Overflows: Story = {
   render: () => (
     <Stack gap="lg" style={{ paddingInlineEnd: '12rem' }}>
       {OVERFLOWS.map((overflow) => (
-        <div key={overflow} style={{ width: '14rem' }}>
+        <Box key={overflow} style={{ width: '14rem' }}>
           <Text variant="label-sm" render={<div />}>{overflow}</Text>
           <Text
             overflow={overflow}
@@ -167,7 +169,7 @@ export const Overflows: Story = {
           >
             {OVERFLOW_COPY[overflow] ?? LONG}
           </Text>
-        </div>
+        </Box>
       ))}
     </Stack>
   ),
@@ -257,9 +259,9 @@ export const Tones: Story = {
 export const Inherit: Story = {
   parameters: { docs: { description: { story: 'Without a `variant` the text inherits its font size and color from the parent.' } } },
   render: () => (
-    <div data-testid="inherit-parent" style={{ fontSize: '22px', color: 'rgb(200, 30, 60)' }}>
+    <Box data-testid="inherit-parent" style={{ fontSize: '22px', color: 'rgb(200, 30, 60)' }}>
       <Text data-testid="inherit-text">Without a variant the text inherits</Text>
-    </div>
+    </Box>
   ),
 };
 
@@ -280,7 +282,7 @@ export const SemanticElements: Story = {
       <Text variant="label-sm" render={<h6 data-testid="el-h6" />}>Heading six</Text>
       <Text variant="body" render={<p data-testid="el-p" />}>A paragraph of body text.</Text>
       <Text variant="label" render={<label data-testid="el-label" htmlFor="el-label-input" />}>A label</Text>
-      <input id="el-label-input" style={{ border: '1px solid currentColor', borderRadius: '4px', padding: '0.25rem 0.5rem', width: '12rem' }} />
+      <Input id="el-label-input" width="sm" />
       <Text variant="code" render={<code data-testid="el-code" />}>const answer = 42;</Text>
     </Stack>
   ),

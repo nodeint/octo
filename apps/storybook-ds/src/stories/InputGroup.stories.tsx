@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { FieldWidth } from '@workspace/ds';
+import { Box } from '@workspace/ds/box';
 import { Icon } from '@workspace/ds/icon';
 import { Input } from '@workspace/ds/input';
 import { InputGroup } from '@workspace/ds/input-group';
@@ -76,7 +77,7 @@ export const Demo: Story = {
 export const Variants: Story = {
   parameters: { docs: { description: { story: 'Every variant, with an icon, a field and a button.' } } },
   render: (args) => (
-    <div style={stack}>
+    <Box style={stack}>
       {VARIANTS.map((variant) => (
         <Captioned key={variant} caption={variant}>
           <InputGroup.Root {...args} variant={variant}>
@@ -90,7 +91,7 @@ export const Variants: Story = {
           </InputGroup.Root>
         </Captioned>
       ))}
-    </div>
+    </Box>
   ),
 };
 
@@ -118,7 +119,7 @@ export const Sizes: Story = {
 export const Widths: Story = {
   parameters: { docs: { description: { story: 'The group takes the width; the input inside fills it.' } } },
   render: () => (
-    <div style={stack}>
+    <Box style={stack}>
       {WIDTHS.map((width) => (
         <Captioned key={width} caption={width}>
           <InputGroup.Root width={width}>
@@ -127,7 +128,7 @@ export const Widths: Story = {
           </InputGroup.Root>
         </Captioned>
       ))}
-    </div>
+    </Box>
   ),
 };
 
@@ -137,7 +138,7 @@ export const Addons: Story = {
     docs: { description: { story: 'Every `align` of an addon; a block addon stacks above or below the field.' } },
   },
   render: (args) => (
-    <div style={stack}>
+    <Box style={stack}>
       {ALIGNS.map((align) => (
         <Captioned key={align} caption={align}>
           <InputGroup.Root {...args}>
@@ -148,14 +149,14 @@ export const Addons: Story = {
           </InputGroup.Root>
         </Captioned>
       ))}
-    </div>
+    </Box>
   ),
 };
 
 export const Icons: Story = {
   parameters: { docs: { description: { story: 'Icon addons at the start, at the end, on both sides, and several in one addon.' } } },
   render: (args) => (
-    <div style={stack}>
+    <Box style={stack}>
       <InputGroup.Root {...args}>
         <Input placeholder="Search..." aria-label="Search" />
         <InputGroup.Addon>
@@ -178,14 +179,14 @@ export const Icons: Story = {
           <Icon name="info" />
         </InputGroup.Addon>
       </InputGroup.Root>
-    </div>
+    </Box>
   ),
 };
 
 export const Text: Story = {
   parameters: { docs: { description: { story: '`InputGroup.Text` in an addon gives a prefix or suffix: a currency, a scheme, a domain.' } } },
   render: (args) => (
-    <div style={stack}>
+    <Box style={stack}>
       <InputGroup.Root {...args}>
         <InputGroup.Addon>
           <InputGroup.Text>$</InputGroup.Text>
@@ -207,14 +208,14 @@ export const Text: Story = {
           <InputGroup.Text>@company.com</InputGroup.Text>
         </InputGroup.Addon>
       </InputGroup.Root>
-    </div>
+    </Box>
   ),
 };
 
 export const Buttons: Story = {
   parameters: { docs: { description: { story: '`InputGroup.Button` as an icon button, a labelled button, and a paint other than the default.' } } },
   render: (args) => (
-    <div style={stack}>
+    <Box style={stack}>
       <InputGroup.Root {...args}>
         <Input defaultValue="https://example.com/octo" readOnly aria-label="Link" />
         <InputGroup.Addon align="inline-end">
@@ -237,7 +238,7 @@ export const Buttons: Story = {
           </InputGroup.Button>
         </InputGroup.Addon>
       </InputGroup.Root>
-    </div>
+    </Box>
   ),
 };
 
@@ -286,7 +287,7 @@ export const MultiLineField: Story = {
 export const Disabled: Story = {
   parameters: { docs: { description: { story: 'A disabled field dims the whole group, its border and its addons.' } } },
   render: (args) => (
-    <div style={stack}>
+    <Box style={stack}>
       {VARIANTS.map((variant) => (
         <Captioned key={variant} caption={variant}>
           <InputGroup.Root {...args} variant={variant}>
@@ -297,7 +298,7 @@ export const Disabled: Story = {
           </InputGroup.Root>
         </Captioned>
       ))}
-    </div>
+    </Box>
   ),
 };
 
@@ -316,7 +317,7 @@ export const Invalid: Story = {
 export const Rtl: Story = {
   parameters: { docs: { description: { story: 'In a right-to-left context the start and end addons swap sides.' } } },
   render: (args) => (
-    <div dir="rtl">
+    <Box dir="rtl">
       <InputGroup.Root {...args}>
         <InputGroup.Addon>
           <Icon name="search" />
@@ -326,7 +327,7 @@ export const Rtl: Story = {
           <InputGroup.Text>١٢ نتيجة</InputGroup.Text>
         </InputGroup.Addon>
       </InputGroup.Root>
-    </div>
+    </Box>
   ),
 };
 

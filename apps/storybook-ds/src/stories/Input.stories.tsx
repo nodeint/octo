@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { FieldWidth } from '@workspace/ds';
+import { Box } from '@workspace/ds/box';
 import { Input } from '@workspace/ds/input';
+import { Label } from '@workspace/ds/label';
 import { expect, fn, userEvent } from 'storybook/test';
 
 import { Captioned } from '../support/matrix';
@@ -82,26 +84,26 @@ export const Demo: Story = {
 export const Sizes: Story = {
   parameters: { docs: { description: { story: 'Every `data-field-size`, smallest first; each has its own height, padding and radius. Default `md`.' } } },
   render: (args) => (
-    <div style={stack}>
+    <Box style={stack}>
       {SIZES.map((size) => (
         <Captioned key={size} caption={size}>
           <Input {...args} {...{ 'data-field-size': size }} aria-label={size} />
         </Captioned>
       ))}
-    </div>
+    </Box>
   ),
 };
 
 export const Widths: Story = {
   parameters: { docs: { description: { story: '`hug` fits the content, a step fixes the width, `full` fills the parent. Omitted, it fills the parent.' } } },
   render: () => (
-    <div style={stack}>
+    <Box style={stack}>
       {WIDTHS.map((width) => (
         <Captioned key={width} caption={width}>
           <Input placeholder="Enter text" width={width} aria-label={width} />
         </Captioned>
       ))}
-    </div>
+    </Box>
   ),
 };
 
@@ -110,34 +112,34 @@ export const Types: Story = {
     docs: { description: { story: 'Every `type` the field is used with; `file` shows the styled file button.' } },
   },
   render: (args) => (
-    <div style={stack}>
+    <Box style={stack}>
       {TYPES.map((type) => (
         <Captioned key={type} caption={type}>
           <Input {...args} type={type} defaultValue={TYPE_SAMPLES[type] || undefined} aria-label={type} />
         </Captioned>
       ))}
-    </div>
+    </Box>
   ),
 };
 
 export const Placeholder: Story = {
   parameters: { docs: { description: { story: 'An empty field shows the placeholder; a filled one shows its value.' } } },
   render: (args) => (
-    <div style={stack}>
+    <Box style={stack}>
       <Captioned caption="placeholder">
         <Input {...args} placeholder="name@example.com" aria-label="placeholder" />
       </Captioned>
       <Captioned caption="value">
         <Input {...args} defaultValue="jordan@example.com" aria-label="value" />
       </Captioned>
-    </div>
+    </Box>
   ),
 };
 
 export const Disabled: Story = {
   parameters: { docs: { description: { story: 'A disabled field next to an enabled one, empty and filled.' } } },
   render: (args) => (
-    <div style={stack}>
+    <Box style={stack}>
       <Captioned caption="disabled: false">
         <Input {...args} aria-label="enabled" />
       </Captioned>
@@ -147,35 +149,35 @@ export const Disabled: Story = {
       <Captioned caption="disabled: true, filled">
         <Input {...args} disabled defaultValue="Locked value" aria-label="disabled filled" />
       </Captioned>
-    </div>
+    </Box>
   ),
 };
 
 export const Invalid: Story = {
   parameters: { docs: { description: { story: '`aria-invalid` paints the invalid border and halo, also while focused.' } } },
   render: (args) => (
-    <div style={stack}>
+    <Box style={stack}>
       <Captioned caption="aria-invalid: false">
         <Input {...args} defaultValue="valid@example.com" aria-label="valid" />
       </Captioned>
       <Captioned caption="aria-invalid: true">
         <Input {...args} defaultValue="not-an-email" aria-invalid aria-label="invalid" />
       </Captioned>
-    </div>
+    </Box>
   ),
 };
 
 export const ReadOnly: Story = {
   parameters: { docs: { description: { story: 'A read-only field looks like an enabled one but rejects edits.' } } },
   render: (args) => (
-    <div style={stack}>
+    <Box style={stack}>
       <Captioned caption="readOnly: false">
         <Input {...args} defaultValue="Editable" aria-label="editable" />
       </Captioned>
       <Captioned caption="readOnly: true">
         <Input {...args} readOnly defaultValue="Read only" aria-label="read only" />
       </Captioned>
-    </div>
+    </Box>
   ),
 };
 
@@ -191,10 +193,10 @@ export const Focused: Story = {
 export const WithLabel: Story = {
   parameters: { docs: { description: { story: 'A native `label` and `htmlFor` name the field and focus it on click.' } } },
   render: (args) => (
-    <div style={{ display: 'grid', gap: '0.5rem' }}>
-      <label htmlFor="input-with-label">Username</label>
+    <Box style={{ display: 'grid', gap: '0.5rem' }}>
+      <Label htmlFor="input-with-label">Username</Label>
       <Input {...args} id="input-with-label" placeholder="Enter your username" />
-    </div>
+    </Box>
   ),
 };
 

@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Box } from '@workspace/ds/box';
+import { Button } from '@workspace/ds/button';
 import { Chart, type ChartConfig } from '@workspace/ds/chart';
 import { Stack } from '@workspace/ds/stack';
 import { Text } from '@workspace/ds/text';
@@ -218,16 +220,16 @@ export const Sectors: Story = {
 export const Palette: Story = {
   parameters: { docs: { description: { story: 'The five palette tokens in the order a chart uses them.' } } },
   render: () => (
-    <div style={{ display: 'flex', gap: '1rem' }}>
+    <Box style={{ display: 'flex', gap: '1rem' }}>
       {PALETTE_STEPS.map((step) => (
         <Stack key={step} gap="xs" align="center">
-          <div
+          <Box
             style={{ width: '3rem', height: '3rem', borderRadius: '0.5rem', background: `var(--chart-${step})` }}
           />
           <Text variant="caption">{`--chart-${step}`}</Text>
         </Stack>
       ))}
-    </div>
+    </Box>
   ),
 };
 
@@ -411,7 +413,7 @@ function Redraw(): React.JSX.Element {
   const [draws, setDraws] = React.useState(0);
   return (
     <Stack gap="xs">
-      <button type="button" onClick={() => { setDraws((count) => count + 1); }}>Draw chart</button>
+      <Button variant="outline" onClick={() => { setDraws((count) => count + 1); }}>Draw chart</Button>
       {draws === 0
         ? null
         : (

@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Action } from '@workspace/ds/action';
+import { Box } from '@workspace/ds/box';
+import { Text } from '@workspace/ds/text';
 
 import { Captioned, Framed, Matrix } from '../support/matrix';
 
@@ -57,7 +59,7 @@ export const Demo: Story = {
 export const Variants: Story = {
   parameters: { docs: { description: { story: 'Every button preset; `outline` draws its border, and unset is `primary`.' } } },
   render: () => (
-    <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+    <Box style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
       {VARIANTS.map((variant) => (
         <Captioned key={variant} caption={variant}>
           <Action.Root variant={variant} p="md" radius="md">Action</Action.Root>
@@ -66,27 +68,27 @@ export const Variants: Story = {
       <Captioned caption="unset">
         <Action.Root p="md" radius="md">Action</Action.Root>
       </Captioned>
-    </div>
+    </Box>
   ),
 };
 
 export const Sizes: Story = {
   parameters: { docs: { description: { story: 'Every size, smallest first; each sets height, inset, gap and radius together.' } } },
   render: () => (
-    <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'flex-end' }}>
+    <Box style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'flex-end' }}>
       {SIZES.map((size) => (
         <Captioned key={size} caption={size}>
           <Action.Root variant="secondary" size={size}>Action</Action.Root>
         </Captioned>
       ))}
-    </div>
+    </Box>
   ),
 };
 
 export const SizeOverrides: Story = {
   parameters: { docs: { description: { story: 'A box prop wins over its part of the size: here `px` and `radius` replace the `md` inset and radius.' } } },
   render: () => (
-    <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+    <Box style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
       <Captioned caption="md"><Action.Root variant="secondary" size="md">Action</Action.Root></Captioned>
       <Captioned caption="md, px lg, radius 0">
         <Action.Root variant="secondary" size="md" px="lg" radius="0">Action</Action.Root>
@@ -94,59 +96,59 @@ export const SizeOverrides: Story = {
       <Captioned caption="md, bordered">
         <Action.Root variant="secondary" size="md" bordered>Action</Action.Root>
       </Captioned>
-    </div>
+    </Box>
   ),
 };
 
 export const Paddings: Story = {
   parameters: { docs: { description: { story: 'Every padding step, read from `--action-inset-*`.' } } },
   render: () => (
-    <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+    <Box style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
       {PADDINGS.map((p) => (
         <Captioned key={p} caption={p}>
           <Action.Root variant="secondary" p={p} radius="md">Action</Action.Root>
         </Captioned>
       ))}
-    </div>
+    </Box>
   ),
 };
 
 export const Gaps: Story = {
   parameters: { docs: { description: { story: 'Every gap between children, read from `--control-gap-*`.' } } },
   render: () => (
-    <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+    <Box style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
       {GAPS.map((gap) => (
         <Captioned key={gap} caption={gap}>
-          <Action.Root variant="secondary" p="md" radius="md" gap={gap}><span>One</span><span>Two</span></Action.Root>
+          <Action.Root variant="secondary" p="md" radius="md" gap={gap}><Text>One</Text><Text>Two</Text></Action.Root>
         </Captioned>
       ))}
-    </div>
+    </Box>
   ),
 };
 
 export const Heights: Story = {
   parameters: { docs: { description: { story: 'Every height step, read from `--control-h-*`.' } } },
   render: () => (
-    <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'flex-end' }}>
+    <Box style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'flex-end' }}>
       {SIZES.map((height) => (
         <Captioned key={height} caption={height}>
           <Action.Root variant="secondary" px="md" radius="md" height={height}>Action</Action.Root>
         </Captioned>
       ))}
-    </div>
+    </Box>
   ),
 };
 
 export const Radii: Story = {
   parameters: { docs: { description: { story: 'Every corner radius: the steps read from `--action-radius-*`, and `pill`, which rounds the ends fully.' } } },
   render: () => (
-    <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+    <Box style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
       {RADII.map((radius) => (
         <Captioned key={radius} caption={radius}>
           <Action.Root variant="secondary" p="md" radius={radius}>Action</Action.Root>
         </Captioned>
       ))}
-    </div>
+    </Box>
   ),
 };
 
@@ -160,22 +162,22 @@ export const Flushes: Story = {
     },
   },
   render: () => (
-    <div style={{ display: 'grid', gap: '1rem' }}>
+    <Box style={{ display: 'grid', gap: '1rem' }}>
       {([undefined, ...FLUSHES] as const).map((flush) => (
         <Framed key={flush ?? 'unset'} caption={flush ?? 'unset'}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'auto auto', justifyContent: 'space-between', justifyItems: 'start', rowGap: '0.5rem' }}>
-            <span>Text start</span>
-            <span style={{ justifySelf: 'end' }}>Text end</span>
+          <Box style={{ display: 'grid', gridTemplateColumns: 'auto auto', justifyContent: 'space-between', justifyItems: 'start', rowGap: '0.5rem' }}>
+            <Text>Text start</Text>
+            <Text style={{ justifySelf: 'end' }}>Text end</Text>
             {flush === 'end'
-              ? <span />
+              ? <Text />
               : <Action.Root variant="secondary" size="md" flush={flush}>Action</Action.Root>}
             {flush !== 'start' && (
               <Action.Root variant="secondary" size="md" flush={flush} style={{ justifySelf: 'end' }}>Action</Action.Root>
             )}
-          </div>
+          </Box>
         </Framed>
       ))}
-    </div>
+    </Box>
   ),
 };
 
@@ -205,18 +207,18 @@ export const AlignSelves: Story = {
     docs: { description: { story: '`alignSelf` places one item on the cross axis of its flex container, over the container\'s alignment.' } },
   },
   render: () => (
-    <div style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start', height: '8rem' }}>
+    <Box style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start', height: '8rem' }}>
       {ALIGN_SELVES.map((alignSelf) => (
         <Action.Root key={alignSelf} alignSelf={alignSelf} variant="secondary" p="md" radius="md">{alignSelf}</Action.Root>
       ))}
-    </div>
+    </Box>
   ),
 };
 
 export const States: Story = {
   parameters: { docs: { description: { story: 'The rest, pressed (`aria-pressed`) and disabled (`aria-disabled`) states.' } } },
   render: () => (
-    <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+    <Box style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
       <Captioned caption="rest"><Action.Root variant="secondary" p="md" radius="md">Action</Action.Root></Captioned>
       <Captioned caption="pressed">
         <Action.Root variant="secondary" p="md" radius="md" aria-pressed="true">Action</Action.Root>
@@ -224,6 +226,6 @@ export const States: Story = {
       <Captioned caption="disabled">
         <Action.Root variant="secondary" p="md" radius="md" aria-disabled="true">Action</Action.Root>
       </Captioned>
-    </div>
+    </Box>
   ),
 };

@@ -45,7 +45,7 @@ function Sample({ label, children, ...props }: Box.Props & { label?: string }): 
   const hasPadding = PADDING_PROPS.some((name) => props[name] !== undefined);
   return (
     <Box {...(hasPadding ? {} : { p: 'md' })} {...props}>
-      {children ?? <span>{label}</span>}
+      {children ?? <Text>{label}</Text>}
     </Box>
   );
 }
@@ -163,7 +163,7 @@ export const ToneAndEmphasis: Story = {
               radius="sm"
               style={{ flex: 1, fontSize: '0.625rem' }}
             >
-              <span>{tone}<br />{emphasis}</span>
+              <Text>{tone}<br />{emphasis}</Text>
             </Sample>
           ))}
         </Stack>
@@ -182,7 +182,7 @@ function SwatchRow({ tone }: { tone: (typeof SWATCH_TONES)[number] }): React.JSX
     <Stack orientation="horizontal" gap="sm">
       {EMPHASES.map((emphasis) => (
         <Sample key={emphasis} tone={tone} emphasis={emphasis} radius="sm" style={{ flex: 1, fontSize: '0.5rem' }}>
-          <span>{tone}<br />{emphasis}</span>
+          <Text>{tone}<br />{emphasis}</Text>
         </Sample>
       ))}
     </Stack>
@@ -208,13 +208,13 @@ const GLASS_SHADOWS = ['none', 'overlay'] as const;
 /** Busy color blocks and text to sit behind glass, so its blur and fill show. */
 function GlassBackdrop(): React.JSX.Element {
   return (
-    <div aria-hidden="true" style={{ gridArea: '1 / 1', display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', overflow: 'hidden' }}>
+    <Box aria-hidden="true" style={{ gridArea: '1 / 1', display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', overflow: 'hidden' }}>
       {Array.from({ length: 48 }, (_, index) => (
         <Box key={index} tone={GLASS_BACKDROP_TONES[index % GLASS_BACKDROP_TONES.length]} emphasis="solid" p="sm">
           Backdrop
         </Box>
       ))}
-    </div>
+    </Box>
   );
 }
 
@@ -229,12 +229,12 @@ export const Glass: Story = {
     },
   },
   render: () => (
-    <div style={{ display: 'grid' }}>
+    <Box style={{ display: 'grid' }}>
       <GlassBackdrop />
       <Stack gap="md" style={{ gridArea: '1 / 1', position: 'relative', padding: '1.5rem' }}>
         <Box variant="glass" radius="md" p="lg" data-testid="glass">
           <Stack gap="xs">
-            <span>variant=&quot;glass&quot;</span>
+            <Text>variant=&quot;glass&quot;</Text>
             <Text variant="caption">Secondary text stays readable over the backdrop.</Text>
           </Stack>
         </Box>
@@ -249,7 +249,7 @@ export const Glass: Story = {
           ))}
         </Stack>
       </Stack>
-    </div>
+    </Box>
   ),
 };
 
@@ -268,7 +268,7 @@ export const Radii: Story = {
     },
   },
   render: () => (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 17rem)', gap: '1.5rem' }}>
+    <Box style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 17rem)', gap: '1.5rem' }}>
       {RADIUS_PROPS.map((prop) => (
         <Stack key={prop} gap="sm">
           <Stack orientation="horizontal" gap="sm" wrap>
@@ -289,7 +289,7 @@ export const Radii: Story = {
         </Stack>
         <Text variant="caption">combined props</Text>
       </Stack>
-    </div>
+    </Box>
   ),
 };
 export const Borders: Story = {
@@ -408,7 +408,7 @@ export const Paddings: Story = {
     },
   },
   render: () => (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 14rem)', gap: '1rem 1.5rem', alignItems: 'start' }}>
+    <Box style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 14rem)', gap: '1rem 1.5rem', alignItems: 'start' }}>
       <Captioned caption="p">
         <Stack gap="sm">
           {PADDING_STEPS.map((p) => <Sample key={p} p={p} bordered label={`p="${p}"`} />)}
@@ -419,7 +419,7 @@ export const Paddings: Story = {
           <Stack gap="sm">
             {[...PADDING_STEPS, '0'].map((step) => (
               <Box key={step} {...{ [prop]: step }} bordered style={{ minHeight: '1.5rem' }}>
-                <span>{`${prop}="${step}"`}</span>
+                <Text>{`${prop}="${step}"`}</Text>
               </Box>
             ))}
           </Stack>
@@ -432,7 +432,7 @@ export const Paddings: Story = {
           <Sample py="lg" pb="0" bordered label='py="lg" pb="0"' />
         </Stack>
       </Captioned>
-    </div>
+    </Box>
   ),
 };
 
@@ -487,16 +487,16 @@ export const Heights: Story = {
   render: () => (
     <Stack gap="xl">
       <Captioned caption="steps, shown at half size">
-        <div style={{ zoom: 0.5, display: 'flex', alignItems: 'flex-end', gap: '1rem' }}>
+        <Box style={{ zoom: 0.5, display: 'flex', alignItems: 'flex-end', gap: '1rem' }}>
           {HEIGHTS.map((height) => (
             <Sample key={height} height={height} width="xs" variant="secondary" radius="sm" label={`height="${height}"`} />
           ))}
-        </div>
+        </Box>
       </Captioned>
       <Captioned caption='height="full" inside a parent that is 8rem high'>
-        <div style={{ height: '8rem', width: '8rem' }}>
+        <Box style={{ height: '8rem', width: '8rem' }}>
           <Sample height="full" width="full" variant="secondary" radius="sm" label='height="full"' />
-        </div>
+        </Box>
       </Captioned>
     </Stack>
   ),
@@ -514,10 +514,10 @@ export const Zs: Story = {
     <Stack gap="xl">
       {ZS.map((z) => (
         <Captioned key={z} caption={`z="${z}" over a base sibling`}>
-          <div style={{ display: 'flex' }}>
+          <Box style={{ display: 'flex' }}>
             <Sample z={z} variant="secondary" radius="md" label={`z="${z}"`} />
             <Sample z="base" variant="primary" radius="md" label="base" style={{ marginInlineStart: '-1.5rem' }} />
-          </div>
+          </Box>
         </Captioned>
       ))}
     </Stack>
@@ -569,13 +569,13 @@ export const Overflows: Story = {
       {OVERFLOWS.map((overflow) => (
         <Captioned key={overflow} caption={`overflow="${overflow}"`}>
           <Box overflow={overflow} variant="outline" radius="md" height="xs" width="xs">
-            <div style={{ width: '10rem', height: '10rem', background: 'var(--surface-muted, #8884)' }}>{overflow}</div>
+            <Box style={{ width: '10rem', height: '10rem', background: 'var(--surface-muted, #8884)' }}>{overflow}</Box>
           </Box>
         </Captioned>
       ))}
       <Captioned caption='overflowX="hidden" overflowY="auto"'>
         <Box overflow="scroll" overflowX="hidden" overflowY="auto" variant="outline" radius="md" height="xs" width="xs">
-          <div style={{ width: '10rem', height: '10rem', background: 'var(--surface-muted, #8884)' }}>x hidden, y auto</div>
+          <Box style={{ width: '10rem', height: '10rem', background: 'var(--surface-muted, #8884)' }}>x hidden, y auto</Box>
         </Box>
       </Captioned>
     </Stack>
@@ -605,17 +605,17 @@ export const Visibility: Story = {
     },
   },
   render: () => (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 11rem)', gap: '1.5rem' }}>
+    <Box style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 11rem)', gap: '1.5rem' }}>
       {BREAKPOINTS.flatMap((breakpoint) => VISIBILITY_PROPS.map((prop) => (
         <Captioned key={`${prop}-${breakpoint}`} caption={`${prop}="${breakpoint}"`}>
-          <div style={{ minHeight: '3rem' }}>
+          <Box style={{ minHeight: '3rem' }}>
             <Flex {...{ [prop]: breakpoint }} data-testid={`${prop}-${breakpoint}`} variant="secondary" radius="sm" p="md">
               Shown
             </Flex>
-          </div>
+          </Box>
         </Captioned>
       )))}
-    </div>
+    </Box>
   ),
   play: async ({ canvas }) => {
     // `vitest/browser` throws outside Vitest.
@@ -658,7 +658,7 @@ export const Gaps: Story = {
       { caption: 'grid, gap="lg"', gap: 'lg' as const, display: 'grid' },
     ];
     return (
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 16rem)', gap: '1.5rem' }}>
+      <Box style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 16rem)', gap: '1.5rem' }}>
         {examples.map(({ caption, gap, display }) => (
           <Captioned key={caption} caption={caption}>
             <Box bordered radius="md" p="md" gap={gap} style={{ display, width: '100%' }}>
@@ -667,7 +667,7 @@ export const Gaps: Story = {
             </Box>
           </Captioned>
         ))}
-      </div>
+      </Box>
     );
   },
 };
@@ -728,7 +728,7 @@ export const InheritedInset: Story = {
           <Stack key={prop} orientation="horizontal" gap="sm">
             {(prop === 'p' ? [undefined, 'inset'] : ['0', 'inset']).map((step) => (
               <Box key={step ?? 'unset'} {...(step === undefined ? {} : { [prop]: step })} variant="secondary" style={{ flex: 1, minHeight: '1.5rem' }}>
-                <span>{step === undefined ? `${prop} unset` : `${prop}="${step}"`}</span>
+                <Text>{step === undefined ? `${prop} unset` : `${prop}="${step}"`}</Text>
               </Box>
             ))}
           </Stack>
@@ -767,10 +767,10 @@ export const FlexItems: Story = {
     <Stack gap="lg">
       {(['grow', '1', '2', '3', '4'] as const).map((flex) => (
         <Captioned key={flex} caption={`flex="${flex}" beside a flex="1" box`}>
-          <div style={{ display: 'flex', gap: '0.5rem', width: '100%' }}>
+          <Box style={{ display: 'flex', gap: '0.5rem', width: '100%' }}>
             <Sample flex={flex} variant="secondary" radius="sm" label={flex} />
             <Sample flex="1" variant="secondary" radius="sm" label="1" />
-          </div>
+          </Box>
         </Captioned>
       ))}
     </Stack>
@@ -782,11 +782,11 @@ export const AlignSelves: Story = {
     docs: { description: { story: '`alignSelf` places one item on the cross axis of its flex container, over the container\'s alignment.' } },
   },
   render: () => (
-    <div style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start', height: '8rem' }}>
+    <Box style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start', height: '8rem' }}>
       {ALIGN_SELVES.map((alignSelf) => (
         <Box key={alignSelf} alignSelf={alignSelf} variant="secondary" radius="sm" p="md">{alignSelf}</Box>
       ))}
-    </div>
+    </Box>
   ),
 };
 
@@ -823,11 +823,11 @@ export const Composition: Story = {
     <Box bordered radius="md" shadow="raised" p="xl" style={{ overflow: 'hidden' }}>
       <Stack>
         <Box bleed="top" variant="secondary" px="inset" py="md">
-          <strong>Panel title</strong>
+          <Text render={<strong />}>Panel title</Text>
         </Box>
-        <p style={{ margin: 0 }}>Body content sits inside the container padding.</p>
+        <Text render={<p />} style={{ margin: 0 }}>Body content sits inside the container padding.</Text>
         <Box bleed="bottom" bordered="top" px="inset" py="md">
-          <span>Footer</span>
+          <Text>Footer</Text>
         </Box>
       </Stack>
     </Box>
@@ -840,13 +840,13 @@ export const Screen: Story = {
     docs: { description: { story: '`screen` sizes a box to the viewport on each of `width`, `height`, their `max` and their `min`.' } },
   },
   render: () => (
-    <div style={{ height: '6rem', overflow: 'hidden' }}>
+    <Box style={{ height: '6rem', overflow: 'hidden' }}>
       <Box data-testid="width" width="screen" variant="secondary">width</Box>
       <Box data-testid="height" height="screen" variant="secondary">height</Box>
       <Box data-testid="max-width" style={{ width: '300vw' }} maxWidth="screen" variant="secondary">maxWidth</Box>
       <Box data-testid="max-height" style={{ height: '300dvh' }} maxHeight="screen" variant="secondary">maxHeight</Box>
       <Box data-testid="min-width" minWidth="screen" variant="secondary">minWidth</Box>
       <Box data-testid="min-height" minHeight="screen" variant="secondary">minHeight</Box>
-    </div>
+    </Box>
   ),
 };

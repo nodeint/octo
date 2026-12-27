@@ -5,6 +5,7 @@ import { Input } from '@workspace/ds/input';
 import { InputGroup } from '@workspace/ds/input-group';
 import { Kbd } from '@workspace/ds/kbd';
 import { Stack } from '@workspace/ds/stack';
+import { Text } from '@workspace/ds/text';
 import { Tooltip } from '@workspace/ds/tooltip';
 
 const meta = {
@@ -47,7 +48,7 @@ export const Group: Story = {
       </Kbd.Group>
       <Kbd.Group>
         <Kbd.Root>Ctrl</Kbd.Root>
-        <span>+</span>
+        <Text>+</Text>
         <Kbd.Root>B</Kbd.Root>
       </Kbd.Group>
     </Stack>
@@ -119,7 +120,7 @@ export const Rtl: Story = {
       </Kbd.Group>
       <Kbd.Group>
         <Kbd.Root>Ctrl</Kbd.Root>
-        <span>+</span>
+        <Text>+</Text>
         <Kbd.Root>B</Kbd.Root>
       </Kbd.Group>
     </Stack>

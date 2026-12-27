@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { ActionVariant, Button, MenuItemVariant } from '@workspace/ds';
+import { Box } from '@workspace/ds/box';
 import { DropdownMenu } from '@workspace/ds/dropdown-menu';
 import { Icon } from '@workspace/ds/icon';
 import { List } from '@workspace/ds/list';
@@ -382,7 +383,7 @@ export const TriggerButtonTypes: Story = {
     await expect(types).toEqual(['button', 'submit', 'reset', 'button']);
   },
   render: () => (
-    <div style={{ display: 'flex', gap: '1rem' }}>
+    <Box style={{ display: 'flex', gap: '1rem' }}>
       {([undefined, 'submit', 'reset'] as const).map((type) => (
         <DropdownMenu.Root key={String(type)}>
           <DropdownMenu.Trigger type={type}>{type ?? 'default'}</DropdownMenu.Trigger>
@@ -391,6 +392,6 @@ export const TriggerButtonTypes: Story = {
       <DropdownMenu.Root>
         <DropdownMenu.Trigger render={<button />}>custom</DropdownMenu.Trigger>
       </DropdownMenu.Root>
-    </div>
+    </Box>
   ),
 };

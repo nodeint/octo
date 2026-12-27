@@ -133,12 +133,12 @@ export const Inside: Story = {
 export const RightToLeft: Story = {
   parameters: { docs: { description: { story: 'In right-to-left text `end` is the left edge.' } } },
   render: () => (
-    <div dir="rtl">
+    <Box dir="rtl">
       <Frame>
         <Float placement="top-end">
           <Badge tone="destructive" emphasis="solid">3</Badge>
         </Float>
       </Frame>
-    </div>
+    </Box>
   ),
 };

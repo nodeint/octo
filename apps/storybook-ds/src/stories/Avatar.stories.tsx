@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Avatar } from '@workspace/ds/avatar';
+import { Box } from '@workspace/ds/box';
 import { Stack } from '@workspace/ds/stack';
 
 import { PlusIcon } from '../support/icons';
@@ -194,7 +195,7 @@ export const Groups: Story = {
 export const Rtl: Story = {
   parameters: { docs: { description: { story: 'In a right-to-left container the group overlaps toward the start edge.' } } },
   render: () => (
-    <div dir="rtl">
+    <Box dir="rtl">
       <Stack orientation="horizontal" gap="2xl">
         <Person person={PEOPLE[0]} />
         <Avatar.Root>
@@ -207,6 +208,6 @@ export const Rtl: Story = {
           <Avatar.GroupCount>+3</Avatar.GroupCount>
         </Avatar.Group>
       </Stack>
-    </div>
+    </Box>
   ),
 };

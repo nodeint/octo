@@ -1,9 +1,11 @@
 import { type CalendarDate, parseDate } from '@internationalized/date';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Action } from '@workspace/ds/action';
+import { Box } from '@workspace/ds/box';
 import { Calendar } from '@workspace/ds/calendar';
 import { DatePicker } from '@workspace/ds/date-picker';
 import { Field } from '@workspace/ds/field';
+import { Text } from '@workspace/ds/text';
 import * as React from 'react';
 import { expect, screen, userEvent, waitFor, within } from 'storybook/test';
 
@@ -162,10 +164,10 @@ export const Controlled: Story = {
   render: () => {
     const [value, setValue] = React.useState<typeof FIXED_DATE | null>(FIXED_DATE);
     return (
-      <div>
+      <Box>
         <DatePicker.Root aria-label="Date" value={value} onChange={setValue} />
-        <p>{value ? value.toString() : 'No date'}</p>
-      </div>
+        <Text render={<p />}>{value ? value.toString() : 'No date'}</Text>
+      </Box>
     );
   },
 };

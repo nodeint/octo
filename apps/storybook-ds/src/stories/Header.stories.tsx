@@ -1,8 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Box } from '@workspace/ds/box';
 import { Button } from '@workspace/ds/button';
 import { Card } from '@workspace/ds/card';
 import { Header } from '@workspace/ds/header';
 import { Stack } from '@workspace/ds/stack';
+import { Text } from '@workspace/ds/text';
 
 import { Framed } from '../support/matrix';
 
@@ -158,7 +160,7 @@ export const FillMedia: Story = {
     docs: { description: { story: 'Fill media spans the header width above the title, with and without actions and with the default or no gap.' } },
   },
   render: () => (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 14rem)', gap: '1.5rem' }}>
+    <Box style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 14rem)', gap: '1.5rem' }}>
       {GAPS.flatMap((gap) => ACTIONS.map((actions) => (
         <Framed key={`${gap}-${actions}`} caption={`${gap}, ${actions}`}>
           <Header.Root gap={gap === 'no gap' ? '0' : undefined} style={{ width: '100%' }}>
@@ -171,7 +173,7 @@ export const FillMedia: Story = {
           </Header.Root>
         </Framed>
       )))}
-    </div>
+    </Box>
   ),
 };
 export const GapOverride: Story = {
@@ -191,10 +193,10 @@ export const GapOverride: Story = {
 export const TextOutsideHeader: Story = {
   parameters: { docs: { description: { story: 'The title and description keep their type set outside a header.' } } },
   render: () => (
-    <div>
+    <Box>
       <Header.Title>Title outside a header</Header.Title>
       <Header.Description>{LONG_TEXT}</Header.Description>
-    </div>
+    </Box>
   ),
 };
 
@@ -231,7 +233,7 @@ export const NestedInSmallCard: Story = {
         </Card.HeaderContent>
       </Card.Header>
       <Card.Content>
-        <p>The header keeps the medium type inside a small card header.</p>
+        <Text render={<p />}>The header keeps the medium type inside a small card header.</Text>
       </Card.Content>
     </Card.Root>
   ),

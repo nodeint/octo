@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Box } from '@workspace/ds/box';
 import { Button } from '@workspace/ds/button';
 import { Drawer } from '@workspace/ds/drawer';
 import { Field } from '@workspace/ds/field';
@@ -285,9 +286,9 @@ export const ScrollContent: Story = {
 export const Rtl: Story = {
   parameters: { screenshot: 'page', docs: { description: { story: 'A drawer inside a right-to-left tree, opened.' } } },
   render: () => (
-    <div dir="rtl">
+    <Box dir="rtl">
       <Profile side="left" dir="rtl" />
-    </div>
+    </Box>
   ),
   play: openProfile,
 };

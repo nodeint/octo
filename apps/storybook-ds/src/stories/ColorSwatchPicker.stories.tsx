@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Box } from '@workspace/ds/box';
+import { Button } from '@workspace/ds/button';
 import { ColorSwatchPicker } from '@workspace/ds/color-swatch-picker';
 import { Stack } from '@workspace/ds/stack';
 import { Text } from '@workspace/ds/text';
@@ -132,7 +134,7 @@ export const Layouts: Story = {
 export const Selected: Story = {
   parameters: { docs: { description: { story: 'The check is white or black, whichever contrasts with the color.' } } },
   render: () => (
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
+    <Box style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
       {CONTRAST_COLORS.map(({ caption, color }) => (
         <Captioned key={color} caption={caption}>
           <ColorSwatchPicker.Root aria-label={caption} defaultValue={color}>
@@ -140,7 +142,7 @@ export const Selected: Story = {
           </ColorSwatchPicker.Root>
         </Captioned>
       ))}
-    </div>
+    </Box>
   ),
 };
 
@@ -250,7 +252,7 @@ function ControlledPicker(): React.JSX.Element {
         {swatches()}
       </ColorSwatchPicker.Root>
       <Text>{value}</Text>
-      <button type="button" onClick={() => { setValue('#FFC53DFF'); }}>Set amber</button>
+      <Button variant="outline" onClick={() => { setValue('#FFC53DFF'); }}>Set amber</Button>
     </Stack>
   );
 }
@@ -262,7 +264,10 @@ export const ControlledValue: Story = {
   play: async ({ canvas }) => {
     await userEvent.click(canvas.getByRole('option', { name: 'Tomato' }));
     await expect(canvas.getByText('#E54D2EFF')).toBeInTheDocument();
-    await userEvent.click(canvas.getByRole('button', { name: 'Set amber' }));
+    const setAmber = canvas.getByRole('button', { name: 'Set amber' });
+    await userEvent.click(setAmber);
+    // Drop focus so the focus ring does not depend on the input mode of the stories that ran before.
+    setAmber.blur();
     await expect(canvas.getByRole('option', { name: 'Amber' })).toHaveAttribute('aria-selected', 'true');
     await expect(canvas.getByRole('option', { name: 'Tomato' })).toHaveAttribute('aria-selected', 'false');
   },

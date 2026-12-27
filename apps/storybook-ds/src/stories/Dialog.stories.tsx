@@ -7,6 +7,7 @@ import { Icon } from '@workspace/ds/icon';
 import { Input } from '@workspace/ds/input';
 import { Panel } from '@workspace/ds/panel';
 import { Stack } from '@workspace/ds/stack';
+import { Text } from '@workspace/ds/text';
 import * as React from 'react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 
@@ -250,7 +251,7 @@ function LongDialog({ scroll, width, popupRef }: {
   width?: (typeof WIDTHS)[number];
   popupRef?: React.Ref<HTMLDivElement>;
 }): React.JSX.Element {
-  const paragraphs = PARAGRAPHS.map((paragraph) => <p key={paragraph.id}>{paragraph.text}</p>);
+  const paragraphs = PARAGRAPHS.map((paragraph) => <Text key={paragraph.id} render={<p />}>{paragraph.text}</Text>);
   return (
     <Dialog.Root>
       <Dialog.Trigger render={<Button variant="outline">Open dialog</Button>} />

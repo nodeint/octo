@@ -6,6 +6,7 @@ import { Icon } from '@workspace/ds/icon';
 import { List } from '@workspace/ds/list';
 import { Overflow } from '@workspace/ds/overflow';
 import { Stack } from '@workspace/ds/stack';
+import { Text } from '@workspace/ds/text';
 import { Toolbar } from '@workspace/ds/toolbar';
 import * as React from 'react';
 import { expect, screen, spyOn, userEvent, waitFor } from 'storybook/test';
@@ -549,7 +550,7 @@ function ShrinkingContent(): React.JSX.Element {
         <Overflow.List render={<Stack orientation="horizontal" gap="0" />}>
           <Overflow.Item value="pinned" render={sizedButton(120)}>Pinned</Overflow.Item>
           <Overflow.Item value="grows" collapse={['menu']} render={<Button variant="outline" />}>
-            <span style={{ display: 'inline-block', width: size }} />
+            <Text style={{ display: 'inline-block', width: size }} />
           </Overflow.Item>
           <ActionsMenu trigger={HEADER_TRIGGER} rows={[]} />
         </Overflow.List>

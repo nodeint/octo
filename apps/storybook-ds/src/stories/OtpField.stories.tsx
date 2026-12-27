@@ -1,7 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { OtpField as OtpFieldApi } from '@workspace/ds';
+import { Box } from '@workspace/ds/box';
 import { Field } from '@workspace/ds/field';
 import { OtpField } from '@workspace/ds/otp-field';
+import { Text } from '@workspace/ds/text';
 import { createRef } from 'react';
 import { expect, fn, userEvent } from 'storybook/test';
 
@@ -101,40 +103,40 @@ export const Demo: Story = {
 export const Sizes: Story = {
   parameters: { docs: { description: { story: 'Every size, smallest first; each slot is as tall as a field of that size.' } } },
   render: () => (
-    <div style={stack}>
+    <Box style={stack}>
       {SIZES.map((size) => (
         <Captioned key={size} caption={size}><Grouped size={size} defaultValue="123" /></Captioned>
       ))}
-    </div>
+    </Box>
   ),
 };
 
 export const Grouping: Story = {
   parameters: { docs: { description: { story: 'Groups keep slots side by side; the separator draws a dash between them.' } } },
   render: () => (
-    <div style={stack}>
+    <Box style={stack}>
       <Captioned caption="ungrouped"><OtpField.Root length={CODE_LENGTH}><Slots count={CODE_LENGTH} /></OtpField.Root></Captioned>
       <Captioned caption="grouped"><Grouped defaultValue="123456" /></Captioned>
-    </div>
+    </Box>
   ),
 };
 
 export const Filling: Story = {
   parameters: { docs: { description: { story: 'An empty, a partly filled and a complete code.' } } },
   render: () => (
-    <div style={stack}>
+    <Box style={stack}>
       <Captioned caption="empty"><Grouped /></Captioned>
       <Captioned caption="partial"><Grouped defaultValue="12" /></Captioned>
       <Captioned caption="complete"><Grouped defaultValue="123456" /></Captioned>
       <Captioned caption="masked"><Grouped defaultValue="123456" mask /></Captioned>
-    </div>
+    </Box>
   ),
 };
 
 export const States: Story = {
   parameters: { docs: { description: { story: 'Invalid, disabled and read-only fields. Invalid and disabled inside `Field.Root` paint every slot.' } } },
   render: () => (
-    <div style={stack}>
+    <Box style={stack}>
       <Captioned caption="invalid">
         <Field.Root invalid><Field.Label>Code</Field.Label><Grouped defaultValue="123" /></Field.Root>
       </Captioned>
@@ -143,7 +145,7 @@ export const States: Story = {
       </Captioned>
       <Captioned caption="disabled (root)"><Grouped defaultValue="123" disabled /></Captioned>
       <Captioned caption="read-only"><Grouped defaultValue="123456" readOnly /></Captioned>
-    </div>
+    </Box>
   ),
 };
 
@@ -152,7 +154,7 @@ export const Constrained: Story = {
     storyWidth: 'sm',
     docs: { description: { story: 'In a container narrower than the row, slots stay square and the row overflows.' } },
   },
-  render: () => <div style={{ overflow: 'hidden' }}><OtpField.Root length={6} size="lg"><Slots count={6} /></OtpField.Root></div>,
+  render: () => <Box style={{ overflow: 'hidden' }}><OtpField.Root length={6} size="lg"><Slots count={6} /></OtpField.Root></Box>,
 };
 
 export const TypingFillsSlots: Story = {
@@ -213,13 +215,13 @@ export const SlotLabelledBy: Story = {
   tags: ['!autodocs'],
   parameters: { docs: { description: { story: 'An own `aria-labelledby` on a later slot wins over the automatic name.' } } },
   render: () => (
-    <div>
-      <span id="otp-custom-name">Backup digit</span>
+    <Box>
+      <Text id="otp-custom-name">Backup digit</Text>
       <OtpField.Root length={2}>
         <OtpField.Input aria-label="First" />
         <OtpField.Input aria-labelledby="otp-custom-name" />
       </OtpField.Root>
-    </div>
+    </Box>
   ),
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('textbox', { name: 'Backup digit' })).toBeInTheDocument();
@@ -292,9 +294,9 @@ export const GroupedSizeStaysSquare: Story = {
   tags: ['!autodocs'],
   parameters: { docs: { description: { story: 'A slot inside a control group that sets its own field height stays square at that height.' } } },
   render: () => (
-    <div className="otp-grouped">
+    <Box className="otp-grouped">
       <style>{'.otp-grouped { --group-field-height: 3rem; }'}</style>
       <OtpField.Root length={3} size="xs"><Slots count={3} /></OtpField.Root>
-    </div>
+    </Box>
   ),
 };

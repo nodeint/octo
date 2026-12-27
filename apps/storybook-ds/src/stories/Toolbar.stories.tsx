@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Box } from '@workspace/ds/box';
 import { Combobox } from '@workspace/ds/combobox';
 import { Icon } from '@workspace/ds/icon';
 import { Select } from '@workspace/ds/select';
@@ -105,7 +106,7 @@ export const WithMenu: Story = {
     await expect(body.getByRole('menuitem', { name: 'Delete' })).toBeVisible();
   },
   render: () => (
-    <div style={{ width: 220 }}>
+    <Box style={{ width: 220 }}>
       <Toolbar.Root variant="contrast" aria-label="Selection" style={{ maxWidth: '100%' }}>
         <Toolbar.Text>3 selected</Toolbar.Text>
         <Toolbar.Menu>
@@ -118,7 +119,7 @@ export const WithMenu: Story = {
           </Toolbar.MenuContent>
         </Toolbar.Menu>
       </Toolbar.Root>
-    </div>
+    </Box>
   ),
 };
 

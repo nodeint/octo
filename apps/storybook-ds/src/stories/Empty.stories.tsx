@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Avatar } from '@workspace/ds/avatar';
+import { Box } from '@workspace/ds/box';
 import { Button } from '@workspace/ds/button';
 import { Empty } from '@workspace/ds/empty';
 import { Icon } from '@workspace/ds/icon';
@@ -61,10 +62,10 @@ export const Demo: Story = {
         </Empty.Description>
       </Empty.Header>
       <Empty.Content>
-        <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'center' }}>
+        <Box style={{ display: 'flex', gap: '0.5rem', justifyContent: 'center' }}>
           <Button>Create Project</Button>
           <Button variant="outline">Import Project</Button>
-        </div>
+        </Box>
       </Empty.Content>
       <LinkButton href="#learn-more">
         Learn More <Icon name="external-link" />
@@ -94,7 +95,7 @@ export const Frames: Story = {
 export const MediaSizes: Story = {
   parameters: { docs: { description: { story: 'A bare `Media` leaves the glyph unframed; `size="md"` frames it in a tile.' } } },
   render: () => (
-    <div style={{ display: 'grid', gap: '1.5rem' }}>
+    <Box style={{ display: 'grid', gap: '1.5rem' }}>
       <Captioned caption="Media, bare">
         <Empty.Root>
           <Empty.Media>
@@ -117,7 +118,7 @@ export const MediaSizes: Story = {
           </Empty.Header>
         </Empty.Root>
       </Captioned>
-    </div>
+    </Box>
   ),
 };
 
@@ -197,7 +198,7 @@ export const InInputGroup: Story = {
           </InputGroup.Addon>
         </InputGroup.Root>
         <Empty.Description>
-          Need help? <a href="#support">Contact support</a>
+          Need help? <LinkButton href="#support">Contact support</LinkButton>
         </Empty.Description>
       </Empty.Content>
     </Empty.Root>
@@ -216,10 +217,10 @@ export const Rtl: Story = {
         <Empty.Description>لم تقم بإنشاء أي مشاريع بعد. ابدأ بإنشاء مشروعك الأول.</Empty.Description>
       </Empty.Header>
       <Empty.Content>
-        <div style={{ display: 'flex', gap: '0.5rem', justifyContent: 'center' }}>
+        <Box style={{ display: 'flex', gap: '0.5rem', justifyContent: 'center' }}>
           <Button>إنشاء مشروع</Button>
           <Button variant="outline">استيراد مشروع</Button>
-        </div>
+        </Box>
       </Empty.Content>
     </Empty.Root>
   ),

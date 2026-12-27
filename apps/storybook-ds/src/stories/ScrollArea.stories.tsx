@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Box } from '@workspace/ds/box';
+import { Button } from '@workspace/ds/button';
 import { ScrollArea } from '@workspace/ds/scroll-area';
 import { Stack } from '@workspace/ds/stack';
 import { Text } from '@workspace/ds/text';
@@ -102,7 +103,7 @@ function Frame({ children }: { children: React.ReactNode }): React.JSX.Element {
 }
 
 function Grid2({ children }: { children: React.ReactNode }): React.JSX.Element {
-  return <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '1.5rem', alignItems: 'start' }}>{children}</div>;
+  return <Box style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '1.5rem', alignItems: 'start' }}>{children}</Box>;
 }
 
 async function scrollToMiddle(viewport: HTMLElement, axis: 'vertical' | 'horizontal'): Promise<void> {
@@ -170,14 +171,14 @@ async function waitForThumbSettled(root: HTMLElement): Promise<void> {
 function Anchored({ anchor }: { anchor: 'auto' | 'none' }): React.JSX.Element {
   const [prepended, setPrepended] = React.useState(0);
   return (
-    <div data-testid={`anchor-${anchor}`}>
-      <button type="button" hidden data-testid={`prepend-${anchor}`} onClick={() => setPrepended(PREPENDED_ROWS)} />
+    <Box data-testid={`anchor-${anchor}`}>
+      <Button hidden data-testid={`prepend-${anchor}`} onClick={() => setPrepended(PREPENDED_ROWS)} />
       <Frame>
         <ScrollAreaDemo maxHeight="sm" anchor={anchor} autoHide={false}>
           <ActivityList count={ANCHOR_ROWS + prepended} first={-prepended} />
         </ScrollAreaDemo>
       </Frame>
-    </div>
+    </Box>
   );
 }
 
@@ -324,11 +325,11 @@ export const Scrollbars: Story = {
   render: () => (
     <Grid2>
       {SCROLLBARS.map((scrollbar) => (
-        <div key={scrollbar} data-testid={`scrollbar-${scrollbar}`}>
+        <Box key={scrollbar} data-testid={`scrollbar-${scrollbar}`}>
           <Captioned caption={scrollbar}>
             <Frame><ScrollAreaDemo maxHeight="sm" scrollbar={scrollbar}><ActivityList /></ScrollAreaDemo></Frame>
           </Captioned>
-        </div>
+        </Box>
       ))}
     </Grid2>
   ),
@@ -359,11 +360,11 @@ export const AutoHide: Story = {
   render: () => (
     <Grid2>
       {[true, false].map((autoHide) => (
-        <div key={String(autoHide)} data-testid={`auto-hide-${autoHide}`}>
+        <Box key={String(autoHide)} data-testid={`auto-hide-${autoHide}`}>
           <Captioned caption={`autoHide={${autoHide}}`}>
             <Frame><ScrollAreaDemo maxHeight="sm" autoHide={autoHide}><ActivityList /></ScrollAreaDemo></Frame>
           </Captioned>
-        </div>
+        </Box>
       ))}
     </Grid2>
   ),

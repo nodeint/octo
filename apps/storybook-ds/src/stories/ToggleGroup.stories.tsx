@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Field } from '@workspace/ds/field';
 import { Flex } from '@workspace/ds/flex';
 import { Icon } from '@workspace/ds/icon';
+import { Text } from '@workspace/ds/text';
 import { Toggle } from '@workspace/ds/toggle';
 import { ToggleGroup } from '@workspace/ds/toggle-group';
 import * as React from 'react';
@@ -194,13 +195,13 @@ function FontWeightSelector(args: React.ComponentProps<typeof ToggleGroup>): Rea
             aria-label={item.label}
             style={{ flexDirection: 'column', justifyContent: 'center', width: '4rem', height: '4rem' }}
           >
-            <span style={{ fontSize: '1.5rem', lineHeight: 1, fontWeight: item.weight }}>Aa</span>
-            <span style={{ fontSize: '0.75rem', color: 'var(--paint-fg-subtle)' }}>{item.label}</span>
+            <Text style={{ fontSize: '1.5rem', lineHeight: 1, fontWeight: item.weight }}>Aa</Text>
+            <Text style={{ fontSize: '0.75rem', color: 'var(--paint-fg-subtle)' }}>{item.label}</Text>
           </Toggle>
         ))}
       </ToggleGroup>
       <Field.Description>
-        Use <code>font-{fontWeight}</code> to set the font weight.
+        Use <Text variant="code" render={<code />}>font-{fontWeight}</Text> to set the font weight.
       </Field.Description>
     </Field.Root>
   );

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Box } from '@workspace/ds/box';
 import { Breadcrumb } from '@workspace/ds/breadcrumb';
 import { Button } from '@workspace/ds/button';
 import { DropdownMenu } from '@workspace/ds/dropdown-menu';
@@ -108,9 +109,8 @@ export const WithDropdown: Story = {
         <Breadcrumb.Separator/>
         <Breadcrumb.Item>
           <DropdownMenu.Root>
-            <DropdownMenu.Trigger render={<Button size="sm" shape="icon" variant="subtle" />}>
+            <DropdownMenu.Trigger render={<Button size="sm" shape="icon" variant="subtle" aria-label="Toggle menu" />}>
               <Breadcrumb.Ellipsis><Icon name="more-horizontal" /></Breadcrumb.Ellipsis>
-              <span className="sr-only">Toggle menu</span>
             </DropdownMenu.Trigger>
             <DropdownMenuSurface align="start">
                 <DropdownMenu.Item>Documentation</DropdownMenu.Item>
@@ -180,7 +180,7 @@ export const CustomLink: Story = {
 export const Rtl: Story = {
   parameters: { docs: { description: { story: 'Under `dir="rtl"` the items run right to left.' } } },
   render: (args) => (
-    <div dir="rtl">
+    <Box dir="rtl">
       <Breadcrumb.Root {...args}>
         <Breadcrumb.List>
           <Breadcrumb.Item>
@@ -196,6 +196,6 @@ export const Rtl: Story = {
           </Breadcrumb.Item>
         </Breadcrumb.List>
       </Breadcrumb.Root>
-    </div>
+    </Box>
   ),
 };

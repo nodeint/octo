@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { AppShell } from '@workspace/ds/app-shell';
+import { Box } from '@workspace/ds/box';
 import { Card } from '@workspace/ds/card';
 import { Flex } from '@workspace/ds/flex';
 import { Grid } from '@workspace/ds/grid';
@@ -53,7 +54,7 @@ export const Demo: Story = {
   parameters: { docs: { description: { story: 'A basic admin layout: a sidebar on the left, a header with its trigger, and a main area that scrolls on its own.' } } },
   render: (args) => (
     <Sidebar.Provider>
-      <div style={{ height: '34rem' }}>
+      <Box style={{ height: '34rem' }}>
         <AppShell.Root {...args} fit="parent">
           <AppShell.Header>
             <SidebarToggle />
@@ -64,7 +65,7 @@ export const Demo: Story = {
             <AppShell.Main><Content /></AppShell.Main>
           </AppShell.Body>
         </AppShell.Root>
-      </div>
+      </Box>
     </Sidebar.Provider>
   ),
 };
@@ -73,7 +74,7 @@ export const HeaderBesideSidebar: Story = {
   parameters: { docs: { description: { story: 'An `AppShell.Page` holds the header and the main area beside the sidebar, so the sidebar runs the full height of the frame.' } } },
   render: (args) => (
     <Sidebar.Provider>
-      <div style={{ height: '34rem' }}>
+      <Box style={{ height: '34rem' }}>
         <AppShell.Root {...args} fit="parent">
           <AppShell.Body>
             <AdminSidebar />
@@ -86,7 +87,7 @@ export const HeaderBesideSidebar: Story = {
             </AppShell.Page>
           </AppShell.Body>
         </AppShell.Root>
-      </div>
+      </Box>
     </Sidebar.Provider>
   ),
 };
@@ -95,7 +96,7 @@ export const TwoSidebars: Story = {
   parameters: { docs: { description: { story: 'A left and a right sidebar, each under its own provider, so each keeps its own state.' } } },
   render: () => (
     <Sidebar.Provider>
-      <div style={{ height: '34rem' }}>
+      <Box style={{ height: '34rem' }}>
         <AppShell.Root fit="parent">
           <AppShell.Header>
             <SidebarToggle />
@@ -109,7 +110,7 @@ export const TwoSidebars: Story = {
             </Sidebar.Provider>
           </AppShell.Body>
         </AppShell.Root>
-      </div>
+      </Box>
     </Sidebar.Provider>
   ),
 };
@@ -117,21 +118,21 @@ export const TwoSidebars: Story = {
 export const Centered: Story = {
   parameters: { docs: { description: { story: 'With no header or sidebar, `align="center"` puts one block in the middle of the area, as a sign-in page does.' } } },
   render: (args) => (
-    <div style={{ height: '24rem' }}>
+    <Box style={{ height: '24rem' }}>
       <AppShell.Root {...args} fit="parent" emphasis="surface-secondary">
         <AppShell.Main align="center" padding="lg" gap="xl">
           <Text variant="title-sm">Acme Inc.</Text>
           <Card.Root><Text variant="label">Sign in</Text></Card.Root>
         </AppShell.Main>
       </AppShell.Root>
-    </div>
+    </Box>
   ),
 };
 
 export const ConstrainedContent: Story = {
   parameters: { docs: { description: { story: '`maxWidth` caps the content and centers it in a wide area, with `padding` around it.' } } },
   render: (args) => (
-    <div style={{ height: '24rem' }}>
+    <Box style={{ height: '24rem' }}>
       <AppShell.Root {...args} fit="parent">
         <AppShell.Header>
           <Text variant="label">Settings</Text>
@@ -144,14 +145,14 @@ export const ConstrainedContent: Story = {
           </Stack>
         </AppShell.Main>
       </AppShell.Root>
-    </div>
+    </Box>
   ),
 };
 
 export const ScrollingMain: Story = {
   parameters: { docs: { description: { story: 'Content taller than the frame scrolls inside the main area, and the header stays put.' } } },
   render: (args) => (
-    <div style={{ height: '24rem' }}>
+    <Box style={{ height: '24rem' }}>
       <AppShell.Root {...args} fit="parent">
         <AppShell.Header>
           <Text variant="label">Dashboard</Text>
@@ -162,7 +163,7 @@ export const ScrollingMain: Story = {
           </AppShell.Main>
         </AppShell.Body>
       </AppShell.Root>
-    </div>
+    </Box>
   ),
   play: async ({ canvasElement }) => {
     const viewport = canvasElement.querySelector<HTMLElement>("main [data-scroll-area='viewport']");
@@ -176,7 +177,7 @@ export const ScrollingMain: Story = {
 export const FixedMain: Story = {
   parameters: { docs: { description: { story: '`scroll="none"` keeps the main area from scrolling: content taller than the frame is clipped to the frame, for a page that scrolls a part of itself.' } } },
   render: (args) => (
-    <div style={{ height: '24rem' }}>
+    <Box style={{ height: '24rem' }}>
       <AppShell.Root {...args} fit="parent">
         <AppShell.Header>
           <Text variant="label">Dashboard</Text>
@@ -187,14 +188,14 @@ export const FixedMain: Story = {
           </AppShell.Main>
         </AppShell.Body>
       </AppShell.Root>
-    </div>
+    </Box>
   ),
 };
 
 function NestedFrame(): React.JSX.Element {
   return (
     <Sidebar.Provider defaultMode="icon">
-      <div style={{ height: '34rem' }}>
+      <Box style={{ height: '34rem' }}>
         <AppShell.Root fit="parent">
           <AppShell.Header>
             <SidebarToggle />
@@ -223,7 +224,7 @@ function NestedFrame(): React.JSX.Element {
             </AppShell.Main>
           </AppShell.Body>
         </AppShell.Root>
-      </div>
+      </Box>
     </Sidebar.Provider>
   );
 }

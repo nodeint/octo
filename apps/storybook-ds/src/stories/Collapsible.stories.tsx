@@ -53,14 +53,14 @@ type Story = StoryObj<typeof meta>;
 function DeploymentMetadata(): React.JSX.Element {
   return (
     <Grid<'dl'> render={<dl />} columns={2} gap="md" p="md" radius="sm" variant="subtle" style={{ margin: 0 }}>
-      <div>
+      <Box>
         <Text<'dt'> render={<dt />} variant="caption">Environment</Text>
         <Text<'dd'> render={<dd />} variant="label" style={{ margin: 0 }}>Production</Text>
-      </div>
-      <div>
+      </Box>
+      <Box>
         <Text<'dt'> render={<dt />} variant="caption">Region</Text>
         <Text<'dd'> render={<dd />} variant="label" style={{ margin: 0 }}>Singapore</Text>
-      </div>
+      </Box>
     </Grid>
   );
 }
@@ -115,7 +115,7 @@ export const OpenStates: Story = {
                   <Text variant="label">Build settings</Text>
                 </Collapsible.Trigger>
                 <Collapsible.Panel><Box pt="xs">
-                  <Box pt="sm"><Text variant="description">Build command <code>pnpm build</code></Text></Box>
+                  <Box pt="sm"><Text variant="description">Build command <Text variant="code" render={<code />}>pnpm build</Text></Text></Box>
                 </Box></Collapsible.Panel>
               </Collapsible.Root>
             </Framed>
@@ -282,7 +282,7 @@ export const HiddenUntilFound: Story = {
           <Collapsible.Icon />
         </Collapsible.Trigger>
         <Collapsible.Panel hiddenUntilFound><Box pt="xs">
-          <Box pt="sm"><Text variant="description">Deployment ID <code>DEP-2140</code></Text></Box>
+          <Box pt="sm"><Text variant="description">Deployment ID <Text variant="code" render={<code />}>DEP-2140</Text></Text></Box>
         </Box></Collapsible.Panel>
       </Collapsible.Root>
     </Box>

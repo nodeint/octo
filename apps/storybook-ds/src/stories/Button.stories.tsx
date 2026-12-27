@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Box } from '@workspace/ds/box';
 import { Button } from '@workspace/ds/button';
+import { Text } from '@workspace/ds/text';
 import * as React from 'react';
 import { expect, fn, userEvent } from 'storybook/test';
 
@@ -127,13 +129,13 @@ export const Variants: Story = {
     docs: { description: { story: 'Each variant is a preset; the caption names the tone and emphasis it stands for.' } },
   },
   render: () => (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, max-content)', gap: '1.5rem 2rem', justifyItems: 'start' }}>
+    <Box style={{ display: 'grid', gridTemplateColumns: 'repeat(3, max-content)', gap: '1.5rem 2rem', justifyItems: 'start' }}>
       {VARIANTS.map((variant) => (
         <Captioned key={variant} caption={PRESET_AXES[variant]}>
           <Button variant={variant}>{variant}</Button>
         </Captioned>
       ))}
-    </div>
+    </Box>
   ),
 };
 
@@ -141,7 +143,7 @@ function ToneButton({ tone, emphasis }: {
   tone: (typeof TONES)[number];
   emphasis: (typeof EMPHASES)[number];
 }): React.JSX.Element {
-  if (!AXES_ALLOWED[tone].includes(emphasis)) return <span aria-hidden="true">–</span>;
+  if (!AXES_ALLOWED[tone].includes(emphasis)) return <Text aria-hidden="true">–</Text>;
   if (tone === 'primary') return <Button tone="primary" emphasis="solid">Button</Button>;
   if (tone === 'destructive') return <Button tone="destructive" emphasis="solid-subtle">Button</Button>;
   return <Button tone="base" emphasis={emphasis === 'solid' ? 'ghost' : emphasis}>Button</Button>;
@@ -196,16 +198,16 @@ export const FlexItems: Story = {
     docs: { description: { story: '`flex` sizes an action inside a flex container: `grow` from its content, or a weight from 1 to 4 of the free space.' } },
   },
   render: () => (
-    <div style={{ display: 'grid', gap: '0.75rem', width: '100%' }}>
+    <Box style={{ display: 'grid', gap: '0.75rem', width: '100%' }}>
       {(['grow', '1', '2', '3', '4'] as const).map((flex) => (
         <Captioned key={flex} caption={`flex="${flex}" beside a flex="1" action`}>
-          <div style={{ display: 'flex', gap: '0.5rem', width: '100%' }}>
+          <Box style={{ display: 'flex', gap: '0.5rem', width: '100%' }}>
             <Button flex={flex}>{flex}</Button>
             <Button flex="1" variant="outline">1</Button>
-          </div>
+          </Box>
         </Captioned>
       ))}
-    </div>
+    </Box>
   ),
 };
 
@@ -215,7 +217,7 @@ export const Justifications: Story = {
     docs: { description: { story: 'Compare how each value distributes extra space around the label and icon.' } },
   },
   render: () => (
-    <div style={{ display: 'grid', gap: '0.75rem' }}>
+    <Box style={{ display: 'grid', gap: '0.75rem' }}>
       {JUSTIFICATIONS.map((justify) => (
         <Captioned key={justify} caption={justify}>
           <Button variant="outline" justify={justify} style={{ justifySelf: 'stretch' }}>
@@ -224,7 +226,7 @@ export const Justifications: Story = {
           </Button>
         </Captioned>
       ))}
-    </div>
+    </Box>
   ),
 };
 
@@ -378,9 +380,9 @@ export const DoesNotSubmitForm: Story = {
   },
   args: { children: 'Inside a form' },
   render: (args) => (
-    <form onSubmit={(event) => event.preventDefault()}>
+    <Box render={<form onSubmit={(event) => event.preventDefault()} />}>
       <Button {...args} />
-    </form>
+    </Box>
   ),
   play: async ({ canvas, canvasElement }) => {
     const submitted = fn();

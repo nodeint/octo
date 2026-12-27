@@ -85,13 +85,13 @@ export const Demo: Story = {
     },
   },
   render: (args) => (
-    <div style={{ display: 'flex', width: '100%' }}>
+    <Box style={{ display: 'flex', width: '100%' }}>
       <Flex {...args}>
         <Block style={{ flex: 1 }} />
         <Block style={{ flex: 1 }} />
         <Block style={{ flex: 1 }} />
       </Flex>
-    </div>
+    </Box>
   ),
 };
 export const Directions: Story = {
@@ -196,10 +196,10 @@ export const ItemSizing: Story = {
         ['basis="20rem" shrink={0}', { basis: '20rem', shrink: 0 }],
       ] as const).map(([caption, sizing]) => (
         <Captioned key={caption} caption={caption}>
-          <div style={{ display: 'flex', gap: '0.5rem', width: '100%' }}>
+          <Box style={{ display: 'flex', gap: '0.5rem', width: '100%' }}>
             <Flex {...sizing}><Block style={{ flex: 1 }}>item</Block></Flex>
             <Flex grow={1}><Block style={{ flex: 1 }}>grow=1</Block></Flex>
-          </div>
+          </Box>
         </Captioned>
       ))}
     </Stack>

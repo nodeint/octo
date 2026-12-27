@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Box } from '@workspace/ds/box';
 import { Stack } from '@workspace/ds/stack';
 import { TextButton } from '@workspace/ds/text-button';
 import { expect, fn, userEvent } from 'storybook/test';
@@ -167,7 +168,7 @@ export const Justifications: Story = {
     docs: { description: { story: 'Compare how each value distributes extra space around the label and icon; the default is `flex-start`.' } },
   },
   render: () => (
-    <div style={{ display: 'grid', gap: '0.75rem' }}>
+    <Box style={{ display: 'grid', gap: '0.75rem' }}>
       {JUSTIFICATIONS.map((justify) => (
         <Captioned key={justify} caption={justify}>
           <TextButton justify={justify} style={{ justifySelf: 'stretch' }}>
@@ -175,7 +176,7 @@ export const Justifications: Story = {
           </TextButton>
         </Captioned>
       ))}
-    </div>
+    </Box>
   ),
   play: async ({ canvas }) => {
     const [first] = canvas.getAllByRole('button');

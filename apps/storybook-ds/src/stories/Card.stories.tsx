@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '@workspace/ds/button';
 import { Card } from '@workspace/ds/card';
 import { LinkButton } from '@workspace/ds/link-button';
+import { Media } from '@workspace/ds/media';
 import { Stack } from '@workspace/ds/stack';
 import { Text } from '@workspace/ds/text';
 import * as React from 'react';
@@ -47,8 +48,6 @@ function FavoriteAction(): React.JSX.Element {
     </Button>
   );
 }
-
-const COVER = 'linear-gradient(135deg, var(--primary-strong-bg) 0%, var(--base-bg-secondary) 100%)';
 
 export const Demo: Story = {
   parameters: { docs: { description: { story: 'A sign-in card with a header action, content and a footer, with a control for its size.' } } },
@@ -96,10 +95,10 @@ export const Sizes: Story = {
             </Card.HeaderAction>
           </Card.Header>
           <Card.Content>
-            <p>Card Content</p>
+            <Text render={<p />}>Card Content</Text>
           </Card.Content>
           <Card.Footer>
-            <p>Card Footer</p>
+            <Text render={<p />}>Card Footer</Text>
           </Card.Footer>
         </Card.Root>
       </Captioned>
@@ -120,7 +119,7 @@ export const Sizes: Story = {
               ].map((text) => (
                 <Stack orientation="horizontal" key={text} gap="md">
                   <CheckIcon />
-                  <span>{text}</span>
+                  <Text>{text}</Text>
                 </Stack>
               ))}
             </Stack>
@@ -146,7 +145,7 @@ export const WithFooterActions: Story = {
         </Card.HeaderContent>
       </Card.Header>
       <Card.Content>
-        <p>All deployments and settings for this project will be permanently removed.</p>
+        <Text render={<p />}>All deployments and settings for this project will be permanently removed.</Text>
       </Card.Content>
       <Card.Footer>
         <Stack orientation="horizontal" gap="md">
@@ -163,7 +162,7 @@ export const WithMedia: Story = {
   render: (args) => (
     <Card.Root {...args}>
       <Card.Media>
-        <div style={{ aspectRatio: '16 / 9', background: COVER }} />
+        <Media size="fill" ratio="16:9" variant="primary" />
       </Card.Media>
       <Card.Header>
         <Card.HeaderContent>
@@ -210,7 +209,7 @@ export const MediaAtEnd: Story = {
         </Card.HeaderContent>
       </Card.Header>
       <Card.Media>
-        <div style={{ aspectRatio: '16 / 9', background: COVER }} />
+        <Media size="fill" ratio="16:9" variant="primary" />
       </Card.Media>
     </Card.Root>
   ),
@@ -221,7 +220,7 @@ export const MediaWithAction: Story = {
   render: (args) => (
     <Card.Root {...args}>
       <Card.Media>
-        <div style={{ aspectRatio: '16 / 9', background: COVER }} />
+        <Media size="fill" ratio="16:9" variant="primary" />
         <Card.MediaAction>
           <Button size="sm" variant="secondary">Featured</Button>
         </Card.MediaAction>
@@ -241,7 +240,7 @@ export const MediaFavoriteOnHover: Story = {
   render: (args) => (
     <Card.Root {...args}>
       <Card.Media>
-        <div style={{ aspectRatio: '16 / 9', background: COVER }} />
+        <Media size="fill" ratio="16:9" variant="primary" />
         <Card.MediaAction data-reveal="hover-keep-pressed">
           <FavoriteAction />
         </Card.MediaAction>
@@ -275,7 +274,7 @@ export const ContentOnly: Story = {
   render: (args) => (
     <Card.Root {...args}>
       <Card.Content>
-        <p>Content only.</p>
+        <Text render={<p />}>Content only.</Text>
       </Card.Content>
     </Card.Root>
   ),
@@ -295,7 +294,9 @@ export const LongContent: Story = {
         </Card.HeaderContent>
       </Card.Header>
       <Card.Content>
-        <p>Content that is also long enough to wrap, so the whole card grows taller and stays inside its width.</p>
+        <Text render={<p />}>
+          Content that is also long enough to wrap, so the whole card grows taller and stays inside its width.
+        </Text>
       </Card.Content>
     </Card.Root>
   ),
