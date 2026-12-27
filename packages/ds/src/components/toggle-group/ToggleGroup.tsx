@@ -23,7 +23,7 @@ type ToggleGroupProps<Value extends string = string> = ToggleGroupPrimitive.Prop
    * How the toggles are laid out, as `variant` on `ControlGroup.Root`: `separated` stands them apart and `grouped`
    * joins them in one frame. Defaults to `separated`.
    */
-  layout?: ControlGroup.Variant
+  layout?: Extract<ControlGroup.Variant, 'grouped' | 'separated'>
   orientation?: 'horizontal' | 'vertical'
   /** Toggles wrap onto the next line, and the group can shrink below its content width. */
   wrap?: boolean

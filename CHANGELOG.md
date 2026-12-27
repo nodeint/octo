@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Add `ControlGroup` to lay out related controls as `grouped` or `separated`, with `Section` and
+- Add `ControlGroup` to lay out related controls as `grouped`, `inset` or `separated`, with `Section` and
   `Separator`. It sizes its items and leaves their colors to them.
 - **Breaking:** build `ButtonGroup` and `Toolbar` on `ControlGroup`. On them, `data-group` and `data-group-size` are
   now `data-control-group` and `data-control-group-size`, `data-group-variant` is now `data-variant`, and `Toolbar`

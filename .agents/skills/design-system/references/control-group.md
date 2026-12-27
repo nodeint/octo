@@ -20,6 +20,7 @@ Source: `packages/ds/src/components/control-group/ControlGroup.tsx`.
 | `Root` | `div` with `role="group"` | Owns the size, the layout and its own frame |
 | `Section` | `div` | Collects items inside a `grouped` root without breaking the join |
 | `Separator` | [`Separator`](separator.md) | A line between two items |
+| `Text` | `span` | A label beside the items, at their height and inset |
 
 - `Root` has `data-control-group="root"` and `data-control-group-variant`. `data-control-group-size`,
   `data-orientation`, `data-paint` and `data-bordered` carry the other props.
@@ -27,6 +28,7 @@ Source: `packages/ds/src/components/control-group/ControlGroup.tsx`.
 - An item of a `grouped` root is a button, a toggle, a field, or a nested `separated` group. A nested
   `grouped` group keeps its own frame and corners.
 - `Section` has `data-control-group="section"`.
+- `Text` has `data-control-group="text"`. It takes the height and inset of the group's items.
 - `Separator` has `data-control-group="separator"`, and `data-bleed` when `bleed` is set. It is vertical by default.
   In a vertical group, set `orientation="horizontal"` on it.
 - Give the group an `aria-label` that names what the controls do together.
@@ -34,6 +36,7 @@ Source: `packages/ds/src/components/control-group/ControlGroup.tsx`.
 | Variant | Frame | Items |
 | --- | --- | --- |
 | `grouped` | Border drawn over the items when `bordered` | No border; only the two ends are rounded |
+| `inset` | Border drawn over the frame when `bordered`, with padding | Keep their own border and corner; sit inside the frame with a gap |
 | `separated` | None | Stand apart, with their own border and corner |
 
 ## Examples
@@ -47,6 +50,17 @@ import { ControlGroup } from '@workspace/ds/control-group';
   <Button variant="ghost">Previous</Button>
   <ControlGroup.Separator />
   <Button variant="ghost">Next</Button>
+</ControlGroup.Root>
+```
+
+A floating bar whose items keep their own look and sit inside one frame:
+
+```tsx
+<ControlGroup.Root variant="inset" size="sm" tone="base" emphasis="surface" bordered aria-label="Selection">
+  <ControlGroup.Text>1 selected</ControlGroup.Text>
+  <Button variant="secondary">Select all</Button>
+  <Button variant="ghost">Download</Button>
+  <Button tone="destructive" emphasis="ghost">Delete</Button>
 </ControlGroup.Root>
 ```
 
@@ -71,7 +85,7 @@ Two sets of controls in one strip:
 
 | Prop | Values | Default | Notes |
 | --- | --- | --- | --- |
-| `variant` | `grouped`, `separated` | required | The layout |
+| `variant` | `grouped`, `inset`, `separated` | required | The layout |
 | `size` | `xs`, `sm`, `md`, `lg` | unset | One step of the control scale; sets the height of the row |
 | `orientation` | `horizontal`, `vertical` | `horizontal` | The axis the items run along |
 | `tone` | a surface tone | unset | The paint of the frame; give it together with `emphasis`; not on `separated` |
@@ -82,6 +96,10 @@ Two sets of controls in one strip:
 ### ControlGroup.Section
 
 `ControlGroup.Section.Props` is the props of a `div` and `render`.
+
+### ControlGroup.Text
+
+`ControlGroup.Text.Props` is the props of a `span` and `render`. It takes no prop of its own.
 
 ### ControlGroup.Separator
 

@@ -8,6 +8,7 @@
  *   --group-height, --group-radius, --group-gap, --group-px   the row, the frame's corner, the space between items
  * Variants:
  *   grouped     one frame; items draw no border, and only the two ends are rounded
+ *   inset       one frame; items keep their own look and sit inside it, spaced and padded
  *   separated   no frame; items stand apart and keep their own look
  *
  * Tokens and frame defaults are inside :where(), so a component built on the group wins in either import order.
@@ -144,7 +145,32 @@
     --group-gap: var(--space-xs);
   }
 
-  :where([data-control-group='root'][data-control-group-variant='separated'][data-orientation='horizontal']) {
+  /*
+   * The items sit inside the frame, so the frame is one control tall: the padding is the space above and below them.
+   * Items take the item step (--group-item-*), one below the group's own, as addon buttons do in an input group.
+   * Text takes it too, through the action tokens it reads.
+   */
+  :where([data-control-group='root'][data-control-group-variant='inset']) {
+    --group-gap: var(--space-xs);
+    /* Unsized, the item step is unknown: a space keeps the items off the frame's edge. */
+    padding: var(--group-px, var(--space-xs));
+  }
+
+  /* Only a sized inset has an item step to hand its items; unsized, they keep their own size. */
+  :where([data-control-group='root'][data-control-group-variant='inset'][data-control-group-size]) {
+    --group-action-height: var(--group-item-height);
+    --group-action-px: var(--group-item-px);
+    --group-action-gap: var(--group-item-gap);
+    --group-action-icon: var(--group-item-icon);
+    --group-action-radius: var(--group-item-radius);
+    --group-field-height: var(--group-item-height);
+    --group-field-px: var(--group-item-px);
+    --group-field-gap: var(--group-item-gap);
+    --group-field-radius: var(--group-item-radius);
+  }
+
+  :where([data-control-group='root'][data-control-group-variant='separated'][data-orientation='horizontal']),
+  :where([data-control-group='root'][data-control-group-variant='inset'][data-orientation='horizontal']) {
     align-items: center;
   }
 
@@ -300,6 +326,20 @@
       border-inline-end: 0;
       border-bottom: var(--control-group-border-width, var(--action-border-width)) solid var(--control-group-separator, var(--base-border));
     }
+  }
+
+  /*
+   * Text beside the items: the height, inset and gap of an action in the group, so it lines up with them on the
+   * center line. It keeps the font of its frame, as an action without a size does.
+   */
+  [data-control-group='text'] {
+    display: inline-flex;
+    align-items: center;
+    height: var(--group-action-height, var(--control-h-md));
+    padding-inline: var(--group-action-px, var(--action-inset-md));
+    gap: var(--group-action-gap, var(--control-gap-md));
+    white-space: nowrap;
+    color: inherit;
   }
 
   /* The separator is a line of its own between two items, taking its own width. `bleed` runs it to the edges. */

@@ -6,7 +6,7 @@ import { paintName, type SurfaceEmphasis, type SurfaceTone } from '../../lib/pai
 import { Separator as SeparatorBase } from '../separator';
 
 /** How the items of a group are laid out. */
-type Variant = 'grouped' | 'separated'
+type Variant = 'grouped' | 'inset' | 'separated'
 type Orientation = 'horizontal' | 'vertical'
 type Size = 'xs' | 'sm' | 'md' | 'lg'
 
@@ -16,11 +16,11 @@ type FramePaint =
   | { tone?: never, emphasis?: never }
 
 /**
- * A `separated` group has no frame, so it takes no frame prop. Without one, `variant` takes any layout, so a value
- * typed as `Variant` is accepted.
+ * A `separated` group has no frame, so it takes no frame prop. `grouped` and `inset` both have one. Without a frame
+ * prop, `variant` takes any layout, so a value typed as `Variant` is accepted.
  */
 type Frame =
-  | ({ variant: 'grouped', bordered?: boolean } & FramePaint)
+  | ({ variant: 'grouped' | 'inset', bordered?: boolean } & FramePaint)
   | { variant: Variant, tone?: never, emphasis?: never, bordered?: never }
 
 /**
@@ -120,5 +120,25 @@ namespace Separator {
   };
 }
 
+/** A label beside the items. It takes the height and inset of an item, so it lines up with them. */
+function Text({ className, render, ...props }: Text.Props): React.JSX.Element {
+  return useRender({
+    defaultTagName: 'span',
+    render,
+    props: mergeProps<'span'>(
+      {
+        className,
+        'data-control-group': 'text',
+      } as React.ComponentProps<'span'>,
+      props,
+    ),
+  });
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `ControlGroup.Text.Props`
+namespace Text {
+  export type Props = useRender.ComponentProps<'span'>;
+}
+
 export type { Orientation, Size, Variant };
-export { Root, Section, Separator };
+export { Root, Section, Separator, Text };
