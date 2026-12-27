@@ -55,7 +55,7 @@
 
     &[data-type='literal'] {
       margin-inline-start: 0;
-      color: var(--paint-fg-muted);
+      color: var(--group-field-fg-subtle);
     }
 
     &[data-focused] {
@@ -70,7 +70,7 @@
 
   [data-date-picker='separator'] {
     padding-inline: var(--group-gap, var(--control-gap-xs));
-    color: var(--paint-fg-muted);
+    color: var(--group-field-fg-subtle);
     user-select: none;
   }
 

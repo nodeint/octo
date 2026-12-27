@@ -86,7 +86,6 @@
     line-height: var(--role-label-sm-leading);
     letter-spacing: var(--role-label-sm-tracking);
     font-weight: var(--role-label-sm-weight);
-    color: var(--paint-fg-muted);
   }
 
   [data-text='root'][data-variant='description'] {
@@ -94,7 +93,6 @@
     line-height: var(--role-description-leading);
     letter-spacing: var(--role-description-tracking);
     font-weight: var(--role-description-weight);
-    color: var(--paint-fg-subtle);
   }
 
   [data-text='root'][data-variant='caption'] {
@@ -102,7 +100,6 @@
     line-height: var(--role-caption-leading);
     letter-spacing: var(--role-caption-tracking);
     font-weight: var(--role-caption-weight);
-    color: var(--paint-fg-subtle);
   }
 
   [data-text='root'][data-variant='code'] {

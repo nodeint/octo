@@ -17,7 +17,7 @@ Source: `packages/ds/src/components/text/Text.tsx`.
 
 - `variant`, `align`, `overflow`, `italic`, and `numeric` become `data-*` state read by `Text.css`.
 - `emphasis` becomes `data-emphasis`, `lineHeight` becomes `data-line-height`, and `tone` becomes `data-paint`.
-- `label-sm` is muted, `description` and `caption` are subtle; the other roles keep the inherited color.
+- A role sets a default `emphasis`: `label-sm` is muted, `description` and `caption` are subtle. An explicit `emphasis` overrides it. The other roles set no emphasis and keep the inherited color.
 - `render` swaps the element: `<p />`, `<h1 />` to `<h6 />`, `<label />`, or `<code />`.
   The native props of that element are typed through `Text<'label'>`.
 - The `overflow` modes `truncate`, `clamp-*`, and `no-wrap` need a bounded width.
@@ -67,7 +67,7 @@ Every prop is optional.
 | --- | --- | --- |
 | `variant` | `display`, `title-lg`, `title-md`, `title-sm`, `subtitle`, `body-lg`, `body`, `body-sm`, `label`, `action`, `action-sm`, `label-sm`, `description`, `caption`, `code`, `field` | The type role; unset inherits |
 | `align` | `start`, `center`, `end` | Follows the writing direction |
-| `tone` | `base`, `primary`, `destructive`, `success`, `warning`, `info`, or a swatch color such as `blue` | The color family; unset keeps the inherited or role color |
+| `tone` | `base`, `primary`, `destructive`, `success`, `warning`, `info`, or a swatch color such as `blue` | The color family; defaults to `base` |
 | `emphasis` | `strong`, `subtle`, `muted` | The color level; `strong` is the main text color |
 | `lineHeight` | `none`, `tight`, `snug`, `normal`, `relaxed` | Leading steps 1, 1.25, 1.375, 1.5, 1.625; unset keeps the role's leading |
 | `overflow` | `truncate`, `clamp-1`, `clamp-2`, `clamp-3`, `break`, `pre`, `no-wrap` | How long text behaves when it does not fit |

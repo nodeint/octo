@@ -33,6 +33,7 @@
     --group-action-border-disabled: initial;
     --group-field-bg: initial;
     --group-field-fg: initial;
+    --group-field-fg-subtle: initial;
     --group-field-border: initial;
     --group-field-bg-hover: initial;
     --group-field-fg-hover: initial;
@@ -187,6 +188,7 @@
     /* The colors its fields read for text and states. Border, fill and disabled paint are zeroed above. */
     &[data-paint] {
       --group-field-fg: var(--paint-fg);
+      --group-field-fg-subtle: var(--paint-fg-subtle);
       --group-field-fg-hover: var(--paint-fg-hover);
       --group-field-border-hover: var(--paint-border-hover);
       --group-field-fg-focus: var(--paint-fg-hover);
@@ -227,10 +229,11 @@
       --input-group-border: var(--base-border);
       --input-group-bg-disabled: var(--base-bg-disabled);
       --input-group-border-disabled: var(--base-border-muted);
-      --group-field-fg: currentcolor;
-      --group-field-fg-hover: currentcolor;
+      --group-field-fg: var(--field-fg);
+      --group-field-fg-subtle: var(--base-fg-subtle);
+      --group-field-fg-hover: var(--field-fg);
       --group-field-border-hover: var(--base-border);
-      --group-field-fg-active: currentcolor;
+      --group-field-fg-active: var(--field-fg);
       --group-field-border-active: var(--base-border);
       --group-field-bg-active: var(--field-bg);
 

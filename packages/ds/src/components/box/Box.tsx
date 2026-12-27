@@ -29,8 +29,8 @@ import type {
 } from '../../types';
 
 /**
- * Without `variant`, `tone` and `emphasis` the box is not painted. `variant` takes the paint of one preset pair;
- * `tone` with `emphasis` takes the paint of that pair.
+ * Without `variant`, `tone` and `emphasis` the box is not painted. `variant` takes the paint of one preset pair.
+ * Without `variant`, a missing axis takes its default: `tone` is `base`, `emphasis` is `surface`.
  */
 type BoxPaint = SurfacePaint
 
@@ -85,10 +85,13 @@ function resolveBoxPaint(
   input: BoxPaint,
   { bordered, shadow }: { bordered: BoxBordered | undefined, shadow: BoxShadow | undefined }
 ): { paint: string | undefined; edge: BoxBordered | undefined; shadow: BoxShadow | undefined } {
-  if (input.variant === undefined && input.tone === undefined) {
+  if (input.variant === undefined && input.tone === undefined && input.emphasis === undefined) {
     return { paint: undefined, edge: bordered, shadow };
   }
-  const resolved = resolveSurfacePaint(input, 'primary');
+  const axes = input.variant === undefined
+    ? { tone: input.tone ?? 'base', emphasis: input.emphasis ?? 'surface' } as const
+    : input;
+  const resolved = resolveSurfacePaint(axes, 'primary');
   return {
     paint: paintName(resolved),
     edge: bordered ?? (resolved.bordered ? true : undefined),

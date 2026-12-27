@@ -25,6 +25,13 @@ type TextRole =
 /** How strong the text color is within its tone: `strong` is the main text color. */
 type TextEmphasis = 'strong' | 'subtle' | 'muted';
 
+/** The emphasis a role sets when the caller passes none. Roles not listed keep the tone's `strong` level. */
+const VARIANT_EMPHASIS: Partial<Record<TextRole, TextEmphasis>> = {
+  'label-sm': 'muted',
+  'description': 'subtle',
+  'caption': 'subtle',
+};
+
 /** A step of the leading scale (`--leading-*`): 1, 1.25, 1.375, 1.5 and 1.625 in that order. */
 type TextLineHeight = 'none' | 'tight' | 'snug' | 'normal' | 'relaxed';
 
@@ -40,11 +47,10 @@ type TextProps<Element extends React.ElementType = 'span'> = useRender.Component
   variant?: TextRole;
   align?: TextAlignment;
   /**
-   * The color family of the text. Left unset, the text keeps the color it inherits (or its role's color).
-   * Without `emphasis` the text takes the tone's `strong` level.
+   * The color family of the text. Defaults to `base`. Without `emphasis` the text takes the tone's `strong` level.
    */
   tone?: SurfaceTone;
-  /** The color level within the tone, or within the inherited paint when `tone` is unset. */
+  /** The color level within the tone. */
   emphasis?: TextEmphasis;
   /** The line height step. Left unset, the text keeps the leading of its role. */
   lineHeight?: TextLineHeight;
@@ -60,7 +66,7 @@ function Text({
   className,
   variant,
   align,
-  tone,
+  tone = 'base',
   emphasis,
   lineHeight,
   overflow,
@@ -75,9 +81,9 @@ function Text({
       {
         'className': className,
         'data-text': 'root',
-        'data-emphasis': emphasis,
+        'data-emphasis': emphasis ?? (variant === undefined ? undefined : VARIANT_EMPHASIS[variant]),
         'data-line-height': lineHeight,
-        ...(tone === undefined ? {} : { 'data-paint': paintName({ tone, emphasis: 'ghost' }) }),
+        'data-paint': paintName({ tone, emphasis: 'ghost' }),
       } as React.ComponentProps<'span'>,
       props,
     ),

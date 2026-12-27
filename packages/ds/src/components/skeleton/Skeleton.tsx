@@ -65,6 +65,7 @@ function Skeleton({
       aria-hidden="true"
       radius={SHAPE_RADIUS[shape]}
       className={className}
+      emphasis="surface-secondary"
       {...painted}
     />
   );
