@@ -196,8 +196,8 @@ function FontWeightSelector(args: React.ComponentProps<typeof ToggleGroup>): Rea
             aria-label={item.label}
             height="auto"
           >
-            <Stack orientation='vertical' p="sm">
-              <Text variant="title-sm">Aa</Text>
+            <Stack orientation='vertical' py="sm">
+              <Text variant="title-sm" style={{fontWeight: item.weight}}>Aa</Text>
               <Text variant="description">{item.label}</Text>
             </Stack>
           </Toggle>

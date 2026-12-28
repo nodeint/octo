@@ -25,9 +25,7 @@ type ActionAxes =
   | { tone: 'destructive', emphasis: 'solid-subtle' | 'ghost' }
 
 /** What `Action` accepts: a preset, or any tone with any emphasis. */
-type ActionPaint =
-  | { variant?: ActionVariant, tone?: never, emphasis?: never }
-  | { variant?: never, tone: ActionTone, emphasis: ActionEmphasis }
+type ActionPaint = { variant?: ActionVariant, tone?: ActionTone, emphasis?: ActionEmphasis }
 
 /** What `Button` and the controls built on it accept: a preset, or one of the approved pairs. */
 type ApprovedActionPaint =
