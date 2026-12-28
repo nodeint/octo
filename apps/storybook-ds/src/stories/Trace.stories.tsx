@@ -144,7 +144,7 @@ export const Collapsible: Story = {
       </Trace.CollapsibleTrigger>
       <Trace.CollapsibleContent>
         <CollapsibleParts.Guide>
-          <Text variant="code" overflow="pre" render={<pre />} style={{ margin: 0 }}>
+          <Text variant="code" overflow="pre" render={<pre />}>
             {'$ node --version\nv24.18.0'}
           </Text>
         </CollapsibleParts.Guide>
@@ -172,11 +172,9 @@ export const OpenStateStory: Story = {
           </Trace.CollapsibleTrigger>
           <Trace.CollapsibleContent>
             <CollapsibleParts.Guide>
-              <pre
-                style={{ margin: 0, fontSize: '0.75rem', whiteSpace: 'pre-wrap' }}
-              >
+              <Text variant="code" overflow="pre" render={<pre />}>
                 {'$ node --version\nv24.18.0'}
-              </pre>
+              </Text>
             </CollapsibleParts.Guide>
           </Trace.CollapsibleContent>
         </Trace.Collapsible>
@@ -192,11 +190,9 @@ export const OpenStateStory: Story = {
           </Trace.CollapsibleTrigger>
           <Trace.CollapsibleContent>
             <CollapsibleParts.Guide>
-              <pre
-                style={{ margin: 0, fontSize: '0.75rem', whiteSpace: 'pre-wrap' }}
-              >
-                {'$ pnpm --version\n10.33.4'}
-              </pre>
+              <Text variant="code" overflow="pre" render={<pre />}>
+                {'$ node --version\nv24.18.0'}
+              </Text>
             </CollapsibleParts.Guide>
           </Trace.CollapsibleContent>
         </Trace.Collapsible>
@@ -218,25 +214,25 @@ export const Link: Story = {
   render: () => (
     <Trace.Root>
       <Trace.Line render={<a href="#link" />}>
-          <Trace.Icon>
-            <Icon name="file-text" />
-          </Trace.Icon>
-          <Trace.Title>Read apps/v4/lib/docs.ts</Trace.Title>
-          <Trace.Icon>
-            <Icon name="chevron-right" />
-          </Trace.Icon>
-        </Trace.Line>
+        <Trace.Icon>
+          <Icon name="file-text" />
+        </Trace.Icon>
+        <Trace.Title>Read apps/v4/lib/docs.ts</Trace.Title>
+        <Trace.Icon>
+          <Icon name="chevron-right" />
+        </Trace.Icon>
+      </Trace.Line>
       <Trace.Line
         render={<a href="https://docs.astro.build/en/install-and-setup/" target="_blank" rel="noreferrer" aria-label="Install Astro | docs.astro.build (opens in a new tab)" />}
       >
-          <Trace.Icon>
-            <Icon name="globe" />
-          </Trace.Icon>
-          <Trace.Title>Install Astro | docs.astro.build</Trace.Title>
-          <Trace.Icon>
-            <Icon name="external-link" />
-          </Trace.Icon>
-        </Trace.Line>
+        <Trace.Icon>
+          <Icon name="globe" />
+        </Trace.Icon>
+        <Trace.Title>Install Astro | docs.astro.build</Trace.Title>
+        <Trace.Icon>
+          <Icon name="external-link" />
+        </Trace.Icon>
+      </Trace.Line>
     </Trace.Root>
   ),
 };
@@ -289,14 +285,14 @@ export const DialogStory: Story = {
                     key={result.url}
                     render={<a href={result.url} target="_blank" rel="noreferrer" aria-label={`${result.title} (opens in a new tab)`} />}
                   >
-                      <Trace.Icon>
-                        <Icon name="globe" />
-                      </Trace.Icon>
-                      <Trace.Title>{result.title}</Trace.Title>
-                      <Trace.Icon>
-                        <Icon name="external-link" />
-                      </Trace.Icon>
-                    </Trace.Line>
+                    <Trace.Icon>
+                      <Icon name="globe" />
+                    </Trace.Icon>
+                    <Trace.Title>{result.title}</Trace.Title>
+                    <Trace.Icon>
+                      <Icon name="external-link" />
+                    </Trace.Icon>
+                  </Trace.Line>
                 ))}
               </Trace.Root>
             </Dialog.Body>
@@ -342,9 +338,9 @@ export const DrawerStory: Story = {
             </Stack>
           </Drawer.Body>
         </Drawer.Content>
-        <Float placement="top-end" inside offset="sm" data-modal="close-button">
-          <Drawer.CloseButton><Icon name="x" /></Drawer.CloseButton>
-        </Float></Drawer.Popup></Drawer.Viewport></Drawer.Portal>
+          <Float placement="top-end" inside offset="sm" data-modal="close-button">
+            <Drawer.CloseButton><Icon name="x" /></Drawer.CloseButton>
+          </Float></Drawer.Popup></Drawer.Viewport></Drawer.Portal>
       </Drawer.Root>
     </Trace.Root>
   ),

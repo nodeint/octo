@@ -714,7 +714,7 @@
  * color; unpainted, the color falls back to --base-border.
  */
 [data-box-bordered] {
-  --box-border-color: var(--paint-border);
+  --box-border-color: var(--paint-border, var(--base-border));
   border: 0 var(--box-border-type, solid) var(--box-border-color);
 
   &[data-box-bordered='all'] {
@@ -752,7 +752,7 @@
  * The width and type are not inherited, so the box resolves them into --box-divided-* for its children to read.
  */
 [data-box-divided] {
-  --box-divided-color: var(--paint-border);
+  --box-divided-color: var(--paint-border, var(--base-border));
   --box-divided-type: var(--box-border-type, solid);
   --box-divided-width: var(--box-border-width, var(--box-border-width-default));
 

@@ -47,7 +47,8 @@ type TextProps<Element extends React.ElementType = 'span'> = useRender.Component
   variant?: TextRole;
   align?: TextAlignment;
   /**
-   * The color family of the text. Defaults to `base`. Without `emphasis` the text takes the tone's `strong` level.
+   * The color family of the text. Left unset, the text inherits its color.
+   * Without `emphasis` the text takes the tone's `strong` level.
    */
   tone?: SurfaceTone;
   /** The color level within the tone. */
@@ -66,7 +67,7 @@ function Text({
   className,
   variant,
   align,
-  tone = 'base',
+  tone,
   emphasis,
   lineHeight,
   overflow,
@@ -83,7 +84,7 @@ function Text({
         'data-text': 'root',
         'data-emphasis': emphasis ?? (variant === undefined ? undefined : VARIANT_EMPHASIS[variant]),
         'data-line-height': lineHeight,
-        'data-paint': paintName({ tone, emphasis: 'ghost' }),
+        'data-paint': tone === undefined ? undefined : paintName({ tone, emphasis: 'ghost' }),
       } as React.ComponentProps<'span'>,
       props,
     ),

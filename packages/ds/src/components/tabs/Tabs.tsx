@@ -6,7 +6,7 @@ import { createContext, use } from 'react';
 import { Action } from '../action';
 import { Scrollable } from '../scrollable';
 
-type ListVariant = 'default' | 'line' | 'filled'
+type ListVariant = 'default' | 'line'
 type LineSide = 'start' | 'end'
 type ListSize = 'sm' | 'md'
 type Orientation = 'horizontal' | 'vertical'

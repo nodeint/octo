@@ -89,7 +89,11 @@ namespace Content {
 function Title({ ...props }: Title.Props): React.JSX.Element {
   const { state } = React.useContext(StateContext);
   const isBusy = state === 'uploading' || state === 'processing';
-  return <Item.Title data-attachment="title" data-shimmer={isBusy ? '' : undefined} {...props} />;
+  return <Item.Title
+    data-attachment="title"
+    data-shimmer={isBusy ? '' : undefined}
+    {...props}
+  />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Attachment.Title.Props`
@@ -98,13 +102,9 @@ namespace Title {
 }
 
 function Description({ ...props }: Description.Props): React.JSX.Element {
-  const { state } = React.useContext(StateContext);
   return (
-    <Text<'p'>
+    <Item.Description
       data-attachment="description"
-      render={<p />}
-      variant="description"
-      tone={state === 'error' ? 'destructive' : undefined}
       overflow="clamp-3"
       {...props}
     />

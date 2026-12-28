@@ -122,34 +122,6 @@
     }
 
     /*
-     * filled: no frame; the indicator is a filled box behind the active trigger.
-     * The trigger and the indicator keep the corner every variant shares, so the box matches `default`'s.
-     */
-    &[data-variant='filled'] {
-      --group-action-bg-active: transparent;
-      --tab-indicator-inset: var(--space-xs);
-
-      [data-tabs='root'][data-orientation='horizontal'] & {
-        height: auto;
-      }
-
-      /* The indicator sits behind the triggers, so the active trigger stays clear at rest, hover and press. */
-      [data-tabs='tab'][data-active] {
-        &,
-        &:hover,
-        &:active {
-          background-color: var(--tabs-selected-bg);
-          border-color: transparent;
-        }
-      }
-
-      [data-tabs='indicator'] {
-        border-radius: max(0px, calc(var(--group-radius) - var(--tab-indicator-inset)));
-        background-color: var(--tabs-selected-bg);
-      }
-    }
-
-    /*
      * line: underline. A track runs under the list and the indicator lies on it, a gap below the trigger.
      * The trigger takes no fill on hover, like the other variants.
      * The track is drawn only when data-track is not "false"; the indicator stays either way.
@@ -290,7 +262,7 @@
     z-index: var(--z-raised);
   }
 
-  /* --tab-indicator-inset: how far a filled box stays inside its trigger on every side; a list sets it, the line variant keeps 0. */
+  /* --tab-indicator-inset: how far the indicator box stays inside its trigger on every side; a list sets it, the line variant keeps 0. */
   [data-tabs='indicator'] {
     position: absolute;
     z-index: -1;

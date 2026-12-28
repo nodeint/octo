@@ -121,7 +121,8 @@ namespace Content {
 }
 
 function Title({ className, ...props }: Title.Props): React.JSX.Element {
-  return <Header.Title data-banner="title" className={className} {...props} />;
+  const tone = React.use(ToneContext);
+  return <Header.Title data-banner="title" tone={tone} className={className} {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Banner.Title.Props`
@@ -130,7 +131,8 @@ namespace Title {
 }
 
 function Description({ className, ...props }: Description.Props): React.JSX.Element {
-  return <Header.Description data-banner="description" className={className} {...props} />;
+  const tone = React.use(ToneContext);
+  return <Header.Description data-banner="description" tone={tone} className={className} {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Banner.Description.Props`

@@ -239,14 +239,14 @@
    * its own.
    */
   [data-control-group='root'][data-control-group-variant='grouped'] {
-    & > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped'])),
-    & > [data-control-group='section'] > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-variant='grouped'])) {
+    & > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-input-group='root'], [data-control-group='root']:not([data-control-group-variant='grouped'])),
+    & > [data-control-group='section'] > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-input-group='root'], [data-control-group='root']:not([data-control-group-variant='grouped'])) {
       border-width: 0;
       border-radius: 0;
     }
 
-    & > :is([data-action='root'], [data-action='box'], [data-field-control='root']),
-    & > [data-control-group='section'] > :is([data-action='root'], [data-action='box'], [data-field-control='root']) {
+    & > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-input-group='root']),
+    & > [data-control-group='section'] > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-input-group='root']) {
       box-shadow: none;
       outline: none;
     }
@@ -257,6 +257,26 @@
       box-shadow: var(--state-focus-shadow);
       outline: var(--state-focus-outline);
       outline-offset: var(--ring-outline-offset);
+    }
+
+    /* An input group is an item too: its ring is drawn on the group while a field inside it has focus or is invalid. */
+    & > [data-input-group='root']:has(:focus-visible),
+    & > [data-control-group='section'] > [data-input-group='root']:has(:focus-visible) {
+      position: relative;
+      z-index: var(--z-raised);
+      box-shadow: var(--state-focus-shadow);
+      outline: var(--state-focus-outline);
+      outline-offset: var(--ring-outline-offset);
+    }
+
+    & > [data-input-group='root']:has([aria-invalid='true']),
+    & > [data-control-group='section'] > [data-input-group='root']:has([aria-invalid='true']) {
+      position: relative;
+      z-index: var(--z-raised);
+      box-shadow:
+        inset 0 0 0 var(--control-group-border-width, var(--action-border-width)) var(--state-invalid-border),
+        var(--state-invalid-shadow);
+      outline-color: var(--state-invalid-border);
     }
 
     /* After focus on purpose: invalid paint wins while focused, so there is one ring. */

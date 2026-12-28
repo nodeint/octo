@@ -11,7 +11,13 @@ type ButtonShape = 'default' | 'icon';
  */
 type ButtonRadius = 'adaptive' | 'pill';
 
-type ButtonProps = ButtonPrimitive.Props & ApprovedActionPaint & Pick<Action.Root.Props<'button'>, 'flush' | 'flex' | 'justify'> & {
+/** The layout props of `Action`, except the ones a button owns: its paint, size, shape, radius and border. */
+type ButtonActionProps = Omit<
+  Action.Root.Props<'button'>,
+  'variant' | 'tone' | 'emphasis' | 'size' | 'shape' | 'radius' | 'bordered' | 'render' | 'className' | 'style'
+>;
+
+type ButtonProps = ButtonPrimitive.Props & ApprovedActionPaint & ButtonActionProps & {
   /**
    * The control height, inline padding, gap, radius, icon size and text step (font size and line height).
    * Default `md`.

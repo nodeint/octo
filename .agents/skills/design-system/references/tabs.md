@@ -117,7 +117,7 @@ import { Scrollable } from '@workspace/ds/scrollable';
 
 | Prop | Values | Default | Notes |
 | --- | --- | --- | --- |
-| `variant` | `default`, `line`, `filled` | `default` | The paint of the list and its indicator |
+| `variant` | `default`, `line` | `default` | The paint of the list and its indicator |
 | `size` | `sm`, `md` | `md` | The size of the tabs; the list is as tall as they are |
 | `track` | `boolean` | `true` | Whether the `line` variant draws the line under the indicator; ignored by others |
 | `lineSide` | `start`, `end` | `end` | The side of a vertical `line` list that holds the line |

@@ -231,7 +231,7 @@ function Description({ ...props }: Description.Props): React.JSX.Element {
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Item.Description.Props`
 namespace Description {
-  export type Props = React.ComponentProps<'p'>;
+  export type Props = React.ComponentProps<typeof Text<'p'>>;
 }
 
 function Actions({ ...props }: Actions.Props): React.JSX.Element {

@@ -6,6 +6,10 @@
 :root {
   --overlay: var(--black-a2);
   --placeholder: color-mix(in oklab, currentColor 50%, transparent);
+
+  --paint-fg: var(--base-fg);
+  --paint-fg-subtle: var(--base-fg-subtle);
+  --paint-fg-muted: var(--base-fg-muted);
 }
 
 *,

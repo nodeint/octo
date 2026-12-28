@@ -132,7 +132,7 @@ function Title({ render, ...props }: Title.Props): React.JSX.Element {
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Header.Title.Props`
 namespace Title {
-  export type Props = useRender.ComponentProps<'div'>;
+  export type Props = useRender.ComponentProps<'div'> & Pick<Text.Props, 'tone' | 'emphasis'>;
 }
 
 function Description({ render, ...props }: Description.Props): React.JSX.Element {
@@ -151,7 +151,7 @@ function Description({ render, ...props }: Description.Props): React.JSX.Element
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Header.Description.Props`
 namespace Description {
-  export type Props = useRender.ComponentProps<'div'>;
+  export type Props = useRender.ComponentProps<'div'> & Pick<Text.Props, 'tone' | 'emphasis'>;
 }
 
 export { Action, Content, Description, Icon, Media, Root, Title };

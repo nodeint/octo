@@ -59,7 +59,7 @@ export const InButton: Story = {
   parameters: { docs: { description: { story: 'A key cap inside a `Button` shows the shortcut that runs it.' } } },
   render: () => (
     <Button variant="outline">
-      Accept <Kbd.Root>⏎</Kbd.Root>
+      Accept <Kbd.Root size="xs">⏎</Kbd.Root>
     </Button>
   ),
 };
@@ -96,8 +96,8 @@ export const InTooltip: Story = {
             <Tooltip.Content>
               Print Document{' '}
               <Kbd.Group>
-                <Kbd.Root>Ctrl</Kbd.Root>
-                <Kbd.Root>P</Kbd.Root>
+                <Kbd.Root variant="contrast">Ctrl</Kbd.Root>
+                <Kbd.Root variant="contrast">P</Kbd.Root>
               </Kbd.Group>
               <Tooltip.Arrow />
             </Tooltip.Content>

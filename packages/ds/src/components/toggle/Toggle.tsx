@@ -9,7 +9,13 @@ type ToggleSize = 'xs' | 'sm' | 'md' | 'lg'
 /** `icon` is a square toggle that holds only a glyph. */
 type ToggleShape = 'default' | 'icon'
 
-type ToggleProps = TogglePrimitive.Props & TogglePaint & {
+/** The layout props of `Action`, except the ones a toggle owns: its paint, size, shape and render. */
+type ToggleActionProps = Omit<
+  Action.Root.Props<'button'>,
+  'variant' | 'tone' | 'emphasis' | 'size' | 'shape' | 'render' | 'className' | 'style'
+>;
+
+type ToggleProps = TogglePrimitive.Props & TogglePaint & ToggleActionProps & {
   /**
    * The action preset that paints the toggle while pressed, over `variant` or `emphasis`.
    * Without it the pressed toggle keeps their preset. A `ToggleGroup` paints over it.
@@ -31,16 +37,29 @@ function Toggle({
   shape = 'default',
   fillIcon = false,
   render,
-  ...props
+  // The state and behavior that Base UI owns; everything else is an `Action` prop.
+  pressed,
+  defaultPressed,
+  onPressedChange,
+  disabled,
+  value,
+  nativeButton,
+  ...actionProps
 }: Toggle.Props): React.JSX.Element {
   return (
     <TogglePrimitive
-      {...props}
+      pressed={pressed}
+      defaultPressed={defaultPressed}
+      onPressedChange={onPressedChange}
+      disabled={disabled}
+      value={value}
+      nativeButton={nativeButton}
       className={className}
       style={style}
       // Only Base UI knows whether the toggle is pressed (uncontrolled or group value), so it renders the Action.
       render={(toggleProps, state) => (
         <Action.Root<'button'>
+          {...actionProps}
           data-toggle="root"
           variant={(state.pressed ? pressedVariant : undefined) ?? variant ?? emphasis ?? 'subtle'}
           size={size}

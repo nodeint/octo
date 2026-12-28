@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Stack } from '@workspace/ds';
 import { Field } from '@workspace/ds/field';
 import { Flex } from '@workspace/ds/flex';
 import { Icon } from '@workspace/ds/icon';
@@ -193,10 +194,12 @@ function FontWeightSelector(args: React.ComponentProps<typeof ToggleGroup>): Rea
             key={item.value}
             value={item.value}
             aria-label={item.label}
-            style={{ flexDirection: 'column', justifyContent: 'center', width: '4rem', height: '4rem' }}
+            height="auto"
           >
-            <Text style={{ fontSize: '1.5rem', lineHeight: 1, fontWeight: item.weight }}>Aa</Text>
-            <Text style={{ fontSize: '0.75rem', color: 'var(--paint-fg-subtle)' }}>{item.label}</Text>
+            <Stack orientation='vertical' p="sm">
+              <Text variant="title-sm">Aa</Text>
+              <Text variant="description">{item.label}</Text>
+            </Stack>
           </Toggle>
         ))}
       </ToggleGroup>
