@@ -181,8 +181,8 @@
 
   /* The frame's paint. */
   :where([data-control-group='root'][data-paint]) {
-    background-color: var(--paint-bg);
-    color: var(--paint-fg);
+    background-color: var(--bg);
+    color: var(--fg);
   }
 
   /* The frame's border is drawn over the items, so the group is exactly the height of one control. */
@@ -197,7 +197,7 @@
   }
 
   :where([data-control-group='root'][data-bordered][data-paint])::after {
-    border-color: var(--paint-border);
+    border-color: var(--border);
   }
 
   /*

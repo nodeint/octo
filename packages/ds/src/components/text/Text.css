@@ -151,15 +151,15 @@
   }
 
   [data-text='root'][data-emphasis='strong'] {
-    color: var(--paint-fg, var(--tone-fg));
+    color: var(--fg, var(--tone-fg));
   }
 
   [data-text='root'][data-emphasis='subtle'] {
-    color: var(--paint-fg-subtle, var(--tone-fg-subtle));
+    color: var(--fg-subtle, var(--tone-fg-subtle));
   }
 
   [data-text='root'][data-emphasis='muted'] {
-    color: var(--paint-fg-muted, var(--tone-fg-muted));
+    color: var(--fg-muted, var(--tone-fg-muted));
   }
 
   [data-text='root'][data-align='start'] {

@@ -1,23 +1,32 @@
 #!/usr/bin/env node
-// Reorders `--paint-*` declarations inside every rule block of the given CSS files.
+// Reorders `--*` declarations inside every rule block of the given CSS files.
 // Usage: node scripts/sort-paint-tokens.mjs [--check] <file.css>...
 
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const ORDER = [
-  '--paint-bg',
-  '--paint-bg-hover',
-  '--paint-bg-active',
-  '--paint-bg-disabled',
-  '--paint-fg',
-  '--paint-fg-subtle',
-  '--paint-fg-muted',
-  '--paint-fg-hover',
-  '--paint-fg-active',
-  '--paint-border',
-  '--paint-border-hover',
-  '--paint-border-disabled',
+  '--bg',
+  '--bg-hover',
+  '--bg-active',
+  '--bg-disabled',
+  '--fg',
+  '--fg-subtle',
+  '--fg-muted',
+  '--fg-hover',
+  '--fg-active',
+  '--border',
+  '--border-hover',
+  '--border-disabled',
 ];
+
+const PAINT = new Set([
+  ...ORDER,
+  '--fg-disabled',
+  '--border-active',
+  '--backdrop',
+  '--highlight',
+  '--shadow-invalid',
+]);
 
 const rank = (name) => {
   const index = ORDER.indexOf(name);
@@ -33,8 +42,8 @@ function sortBlock(lines) {
     name: DECLARATION.exec(line)?.[1],
   }));
 
-  // Only reorder blocks made purely of `--paint-*` declarations.
-  if (!indexed.every((entry) => entry.name?.startsWith('--paint-'))) {
+  // Only reorder blocks made purely of paint token declarations.
+  if (!indexed.every((entry) => PAINT.has(entry.name))) {
     return lines;
   }
 

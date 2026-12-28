@@ -22,9 +22,9 @@
     transition-property: color, background-color, border-color, box-shadow, transform, translate, opacity;
     transition-duration: var(--default-transition-duration);
     transition-timing-function: var(--default-transition-timing-function);
-    background-color: var(--group-action-bg, var(--paint-bg));
+    background-color: var(--group-action-bg, var(--bg));
     border-color: var(--group-action-border, var(--action-border-color, transparent));
-    color: var(--group-action-fg, var(--paint-fg));
+    color: var(--group-action-fg, var(--fg));
     font-size: var(--action-font-size);
     line-height: var(--action-leading);
     letter-spacing: var(--action-tracking);
@@ -54,9 +54,9 @@
 
     /* bordered: the border is always laid out (transparent) so size never changes; this only gives it the paint's color. */
     &[data-bordered] {
-      --action-border-color: var(--paint-border);
-      --action-border-color-hover: var(--paint-border-hover);
-      --action-border-color-disabled: var(--paint-border-disabled);
+      --action-border-color: var(--border);
+      --action-border-color-hover: var(--border-hover);
+      --action-border-color-disabled: var(--border-disabled);
     }
 
     /* The box recipe's border shorthand resets the color; an Action keeps the group's and the paint's. */
@@ -133,23 +133,23 @@
       }
 
       &:hover {
-        background-color: var(--group-action-bg-hover, var(--paint-bg-hover));
+        background-color: var(--group-action-bg-hover, var(--bg-hover));
         border-color: var(--group-action-border-hover, var(--action-border-color-hover, transparent));
-        color: var(--group-action-fg-hover, var(--paint-fg-hover));
+        color: var(--group-action-fg-hover, var(--fg-hover));
       }
 
       &:active {
-        background-color: var(--group-action-bg-active, var(--paint-bg-active));
+        background-color: var(--group-action-bg-active, var(--bg-active));
         border-color: var(--group-action-border-active, var(--action-border-color-hover, transparent));
-        color: var(--group-action-fg-active, var(--paint-fg-active));
+        color: var(--group-action-fg-active, var(--fg-active));
       }
 
       &[aria-pressed='true'],
       &[data-pressed],
       &[data-active] {
-        background-color: var(--group-action-bg-active, var(--paint-bg-active));
+        background-color: var(--group-action-bg-active, var(--bg-active));
         border-color: var(--group-action-border-active, var(--action-border-color-hover, transparent));
-        color: var(--group-action-fg-active, var(--paint-fg-active));
+        color: var(--group-action-fg-active, var(--fg-active));
       }
 
       /* Focus: the outline plus a soft halo, matching input. */
@@ -162,9 +162,9 @@
       &:disabled,
       &[aria-disabled='true'] {
         pointer-events: none;
-        background-color: var(--group-action-bg-disabled, var(--paint-bg-disabled));
+        background-color: var(--group-action-bg-disabled, var(--bg-disabled));
         border-color: var(--group-action-border-disabled, var(--action-border-color-disabled, transparent));
-        color: var(--group-action-fg-disabled, var(--paint-fg-disabled));
+        color: var(--group-action-fg-disabled, var(--fg-disabled));
       }
     }
 

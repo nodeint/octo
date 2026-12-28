@@ -7,9 +7,15 @@
   --overlay: var(--black-a2);
   --placeholder: color-mix(in oklab, currentColor 50%, transparent);
 
-  --paint-fg: var(--base-fg);
-  --paint-fg-subtle: var(--base-fg-subtle);
-  --paint-fg-muted: var(--base-fg-muted);
+  --fg: var(--base-fg);
+  --fg-subtle: var(--base-fg-subtle);
+  --fg-muted: var(--base-fg-muted);
+
+  --shadow-invalid: var(--state-invalid-shadow);
+
+  /* Only surface-glass sets these; reset here so a painted child of a glass surface does not inherit them. */
+  --backdrop: none;
+  --highlight: 0 0 #0000;
 }
 
 *,
@@ -25,7 +31,7 @@ html {
 
 body {
   background-color: var(--base-bg);
-  color: var(--paint-fg);
+  color: var(--fg);
   font-size: var(--role-body-size);
   line-height: var(--role-body-leading);
   letter-spacing: var(--role-body-tracking);

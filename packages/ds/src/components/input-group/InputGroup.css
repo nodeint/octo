@@ -187,15 +187,15 @@
 
     /* The colors its fields read for text and states. Border, fill and disabled paint are zeroed above. */
     &[data-paint] {
-      --group-field-fg: var(--paint-fg);
-      --group-field-fg-subtle: var(--paint-fg-subtle);
-      --group-field-fg-hover: var(--paint-fg-hover);
-      --group-field-border-hover: var(--paint-border-hover);
-      --group-field-fg-focus: var(--paint-fg-hover);
-      --group-field-border-focus: var(--paint-border-hover);
-      --group-field-fg-active: var(--paint-fg-active);
-      --group-field-border-active: var(--paint-border-active);
-      --group-field-bg-active: var(--paint-bg-active);
+      --group-field-fg: var(--fg);
+      --group-field-fg-subtle: var(--fg-subtle);
+      --group-field-fg-hover: var(--fg-hover);
+      --group-field-border-hover: var(--border-hover);
+      --group-field-fg-focus: var(--fg-hover);
+      --group-field-border-focus: var(--border-hover);
+      --group-field-fg-active: var(--fg-active);
+      --group-field-border-active: var(--border-active);
+      --group-field-bg-active: var(--bg-active);
     }
 
     /*
@@ -265,7 +265,7 @@
     &:has(> [data-field-control='root']:disabled) {
       border-color: var(--input-group-border-disabled);
       background-color: var(--input-group-bg-disabled);
-      color: var(--paint-fg-muted);
+      color: var(--fg-muted);
     }
 
     /*
@@ -293,7 +293,7 @@
     line-height: var(--role-label-leading);
     letter-spacing: var(--role-label-tracking);
     font-weight: var(--role-label-weight);
-    color: var(--paint-fg-muted);
+    color: var(--fg-muted);
     user-select: none;
 
     /* a direct-child button or kbd tucks toward the edge */
@@ -346,6 +346,6 @@
     line-height: var(--role-description-leading);
     letter-spacing: var(--role-description-tracking);
     font-weight: var(--role-description-weight);
-    color: var(--paint-fg-subtle);
+    color: var(--fg-subtle);
   }
 }

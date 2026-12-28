@@ -90,18 +90,18 @@
 [data-box='root'] {
   box-shadow: var(--box-elevation, 0 0 #0000);
   &[data-paint] {
-    --box-border-color: var(--paint-border);
+    --box-border-color: var(--border);
   }
 
   /* An action paints itself (styles of components/action/Action.css), with its hover and group colors. */
   &[data-paint]:not(:is([data-action='root'], [data-action='box'])) {
-    color: var(--paint-fg);
-    background-color: var(--paint-bg);
+    color: var(--fg);
+    background-color: var(--bg);
     border-color: var(--box-border-color);
     /* Only the glass emphasis sets these two (styles/theme/paint.css). */
-    box-shadow: var(--paint-highlight, 0 0 #0000), var(--box-elevation, 0 0 #0000);
-    -webkit-backdrop-filter: var(--paint-backdrop, none);
-    backdrop-filter: var(--paint-backdrop, none);
+    box-shadow: var(--highlight, 0 0 #0000), var(--box-elevation, 0 0 #0000);
+    -webkit-backdrop-filter: var(--backdrop, none);
+    backdrop-filter: var(--backdrop, none);
   }
 }
 
@@ -714,7 +714,7 @@
  * color; unpainted, the color falls back to --base-border.
  */
 [data-box-bordered] {
-  --box-border-color: var(--paint-border, var(--base-border));
+  --box-border-color: var(--border, var(--base-border));
   border: 0 var(--box-border-type, solid) var(--box-border-color);
 
   &[data-box-bordered='all'] {
@@ -752,7 +752,7 @@
  * The width and type are not inherited, so the box resolves them into --box-divided-* for its children to read.
  */
 [data-box-divided] {
-  --box-divided-color: var(--paint-border, var(--base-border));
+  --box-divided-color: var(--border, var(--base-border));
   --box-divided-type: var(--box-border-type, solid);
   --box-divided-width: var(--box-border-width, var(--box-border-width-default));
 

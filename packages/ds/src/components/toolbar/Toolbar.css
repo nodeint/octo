@@ -1,35 +1,35 @@
 /*
  * A strip of toolbar items. ControlGroup lays it out as `grouped` (control-group/ControlGroup.css): the frame, the item
  * corners, the focus and invalid rings and the separator. This sheet adds what belongs to the toolbar.
- *   - data-paint on the root sets the fill and the border color (--paint-*), and the strip hands its colors to the
+ *   - data-paint on the root sets the fill and the border color (paint tokens), and the strip hands its colors to the
  *     fields (--group-field-*). An item keeps its own paint.
  *   - An input group in the strip takes the same ring as the other items, drawn on the group.
  * A `ToolbarGroup` only collects items. The strip is horizontal only.
  */
 @layer components {
   [data-toolbar='root'] {
-    --group-field-bg: var(--paint-bg);
-    --group-field-fg: var(--paint-fg);
-    --group-field-border: var(--paint-border);
-    --group-field-bg-hover: var(--paint-bg-hover);
-    --group-field-fg-hover: var(--paint-fg-hover);
-    --group-field-border-hover: var(--paint-border-hover);
-    --group-field-bg-focus: var(--paint-bg-hover);
-    --group-field-fg-focus: var(--paint-fg-hover);
-    --group-field-border-focus: var(--paint-border-hover);
-    --group-field-fg-active: var(--paint-fg-active);
-    --group-field-border-active: var(--paint-border-active);
-    --group-field-bg-active: var(--paint-bg-active);
-    --group-field-bg-disabled: var(--paint-bg-disabled);
-    --group-field-border-disabled: var(--paint-border-disabled);
+    --group-field-bg: var(--bg);
+    --group-field-fg: var(--fg);
+    --group-field-border: var(--border);
+    --group-field-bg-hover: var(--bg-hover);
+    --group-field-fg-hover: var(--fg-hover);
+    --group-field-border-hover: var(--border-hover);
+    --group-field-bg-focus: var(--bg-hover);
+    --group-field-fg-focus: var(--fg-hover);
+    --group-field-border-focus: var(--border-hover);
+    --group-field-fg-active: var(--fg-active);
+    --group-field-border-active: var(--border-active);
+    --group-field-bg-active: var(--bg-active);
+    --group-field-bg-disabled: var(--bg-disabled);
+    --group-field-border-disabled: var(--border-disabled);
 
     /* The strip draws its border and invalid line at the width of a field's, and its separators in its own color. */
     --control-group-border-width: var(--field-border-width);
-    --control-group-separator: var(--paint-border);
+    --control-group-separator: var(--border);
 
     &[data-disabled] {
       pointer-events: none;
-      color: var(--paint-fg-muted);
+      color: var(--fg-muted);
     }
   }
 
@@ -85,11 +85,11 @@
     font-size: var(--role-description-size);
     line-height: var(--role-description-leading);
     letter-spacing: var(--role-description-tracking);
-    color: var(--paint-fg-subtle);
+    color: var(--fg-subtle);
     text-underline-offset: 4px;
 
     &:hover {
-      color: var(--paint-fg);
+      color: var(--fg);
       text-decoration-line: underline;
     }
   }

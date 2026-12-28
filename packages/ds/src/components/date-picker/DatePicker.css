@@ -59,12 +59,12 @@
     }
 
     &[data-focused] {
-      background-color: var(--paint-bg-active);
-      color: var(--paint-fg-active);
+      background-color: var(--bg-active);
+      color: var(--fg-active);
     }
 
     &[data-disabled] {
-      color: var(--paint-fg-muted);
+      color: var(--fg-muted);
     }
   }
 
