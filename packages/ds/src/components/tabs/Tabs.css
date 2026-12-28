@@ -1,5 +1,5 @@
 /*
- * Contract: [data-tabs='root'][data-orientation], [data-tabs='list'][data-variant], [data-tabs='tab'][data-active]; a scrollable list is
+ * Contract: [data-tabs='root'][data-orientation], [data-tabs='list'][data-layout], [data-tabs='tab'][data-active]; a scrollable list is
  * the viewport of a Scrollable ([data-tabs='list-frame']), which owns the fade and the arrows. The list takes
  * [data-scrollable='viewport'] from that Scrollable.Viewport.
  * The list and its frame set the item step of their triggers themselves, by `data-tabs-size`, and paint the corner and
@@ -72,7 +72,7 @@
   /* Only the default list keeps the fill of its frame: the other variants paint none. */
   [data-tabs='list'],
   [data-tabs='list-frame'] {
-    &:not([data-variant='default']) {
+    &:not([data-layout='default']) {
       background-color: transparent;
     }
   }
@@ -110,7 +110,7 @@
     }
 
     /* default: the filled track. The trigger only colors its text, so every fill slot stays clear. */
-    &[data-variant='default'] {
+    &[data-layout='default'] {
       --group-action-bg: transparent;
       --group-action-bg-active: transparent;
       --tab-indicator-inset: var(--space-xs);
@@ -126,7 +126,7 @@
      * The trigger takes no fill on hover, like the other variants.
      * The track is drawn only when data-track is not "false"; the indicator stays either way.
      */
-    &[data-variant='line'] {
+    &[data-layout='line'] {
       /* The active tab has no fill: the indicator is the underline alone. */
       --group-action-bg-active: transparent;
 
@@ -222,7 +222,7 @@
     }
 
     /* The indicator lies on the list's edge as it was before the halo room, so it moves in by that room. */
-    [data-tabs='root'][data-orientation='horizontal'] &[data-scrollable='viewport'][data-variant='line'] [data-tabs='indicator'] {
+    [data-tabs='root'][data-orientation='horizontal'] &[data-scrollable='viewport'][data-layout='line'] [data-tabs='indicator'] {
       bottom: var(--tabs-halo);
     }
 
@@ -232,7 +232,7 @@
     }
 
     /* Vertical line: the track moves to the frame; the indicator lies on the list's own edge. */
-    [data-tabs='root'][data-orientation='vertical'] &[data-scrollable='viewport'][data-variant='line'] {
+    [data-tabs='root'][data-orientation='vertical'] &[data-scrollable='viewport'][data-layout='line'] {
       border-inline-width: 0;
 
       &[data-line-side='end'] [data-tabs='indicator'] {
@@ -292,7 +292,7 @@
      * edge, half an indicator thickness from the frame's edge.
      * It comes before the list in the tree, so the indicator paints over it.
      */
-    &[data-variant='line'] {
+    &[data-layout='line'] {
       border-radius: 0;
 
       &:not([data-track='false'])::before {

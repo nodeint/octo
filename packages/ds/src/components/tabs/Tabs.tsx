@@ -57,7 +57,7 @@ function List({
     <TabsPrimitive.List
       data-tabs="list"
       data-tabs-size={size}
-      data-variant={layout}
+      data-layout={layout}
       data-track={track}
       data-line-side={lineSide}
       data-full-width={fullWidth}
@@ -111,7 +111,7 @@ function ListFrame({
       revealAttribute="aria-selected"
       data-tabs="list-frame"
       data-tabs-size={size}
-      data-variant={layout}
+      data-layout={layout}
       data-track={track}
       data-line-side={lineSide}
       className={className}
