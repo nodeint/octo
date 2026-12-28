@@ -6,7 +6,7 @@ import { createContext, use } from 'react';
 import { Action } from '../action';
 import { Scrollable } from '../scrollable';
 
-type ListVariant = 'default' | 'line'
+type ListLayout = 'default' | 'line'
 type LineSide = 'start' | 'end'
 type ListSize = 'sm' | 'md'
 type Orientation = 'horizontal' | 'vertical'
@@ -39,12 +39,12 @@ namespace Root {
 /**
  * The row or column of tabs. Put a `Tabs.Indicator` first in it, so it sits behind the triggers.
  * To scroll a list that overflows, render it as the viewport of a `Tabs.ListFrame`:
- * `<Tabs.ListFrame><Scrollable.Viewport render={<Tabs.List />} /></Tabs.ListFrame>`, with the same `variant`, `size`,
+ * `<Tabs.ListFrame><Scrollable.Viewport render={<Tabs.List />} /></Tabs.ListFrame>`, with the same `layout`, `size`,
  * `track` and `lineSide` on both.
  */
 function List({
   className,
-  variant = 'default',
+  layout = 'default',
   size = 'md',
   track = true,
   lineSide = 'end',
@@ -57,7 +57,7 @@ function List({
     <TabsPrimitive.List
       data-tabs="list"
       data-tabs-size={size}
-      data-variant={variant}
+      data-variant={layout}
       data-track={track}
       data-line-side={lineSide}
       data-full-width={fullWidth}
@@ -75,10 +75,10 @@ function List({
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Tabs.List.Props`
 namespace List {
   export type Props = TabsPrimitive.List.Props & {
-    variant?: ListVariant
+    layout?: ListLayout
     /** The size of the triggers; the list is as tall as they are. Default `md`. */
     size?: ListSize
-    /** Whether the `line` variant draws its track, the line under the indicator. Ignored by others. Default `true`. */
+    /** Whether the `line` layout draws its track, the line under the indicator. Ignored by others. Default `true`. */
     track?: boolean
     /** Which side of a vertical `line` list the line sits on, in the writing direction. Default `end`. */
     lineSide?: LineSide
@@ -95,7 +95,7 @@ namespace List {
  */
 function ListFrame({
   className,
-  variant = 'default',
+  layout = 'default',
   size = 'md',
   track = true,
   lineSide = 'end',
@@ -111,7 +111,7 @@ function ListFrame({
       revealAttribute="aria-selected"
       data-tabs="list-frame"
       data-tabs-size={size}
-      data-variant={variant}
+      data-variant={layout}
       data-track={track}
       data-line-side={lineSide}
       className={className}
@@ -123,8 +123,8 @@ function ListFrame({
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Tabs.ListFrame.Props`
 namespace ListFrame {
   export type Props = Scrollable.Root.Props & {
-    /** The same `variant` as the list inside. */
-    variant?: ListVariant
+    /** The same `layout` as the list inside. */
+    layout?: ListLayout
     /** The same `size` as the list inside. */
     size?: ListSize
     /** The same `track` as the list inside. */
@@ -193,5 +193,5 @@ namespace Panel {
   export type Props = TabsPrimitive.Panel.Props;
 }
 
-export type { LineSide, ListSize, ListVariant };
+export type { LineSide, ListLayout, ListSize };
 export { Indicator, List, ListFrame, Panel, Root, Tab };

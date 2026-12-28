@@ -28,7 +28,7 @@ export function DashboardFrame({ tab, controls, children }: DashboardFrameProps)
       <DashboardHeader controls={controls} />
       <Tabs.Root value={tab}>
         <Stack gap="lg">
-          <Tabs.List variant="line" aria-label="Dashboard">
+          <Tabs.List layout="line" aria-label="Dashboard">
             <Tabs.Indicator />
             <Tabs.Tab value="overview" render={<Link to={TAB_PATHS.overview} />}>Overview</Tabs.Tab>
             <Tabs.Tab value="operations" render={<Link to={TAB_PATHS.operations} />}>Operations</Tabs.Tab>

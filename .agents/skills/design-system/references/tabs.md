@@ -66,7 +66,7 @@ A small list with an underline, as a vertical column:
 
 ```tsx
 <Tabs.Root defaultValue="account" orientation="vertical">
-  <Tabs.List variant="line" size="sm" lineSide="start">
+  <Tabs.List layout="line" size="sm" lineSide="start">
     <Tabs.Indicator />
     <Tabs.Tab value="account">Account</Tabs.Tab>
     <Tabs.Tab value="password">Password</Tabs.Tab>
@@ -74,18 +74,18 @@ A small list with an underline, as a vertical column:
 </Tabs.Root>
 ```
 
-A list that scrolls, with arrows at its ends. The frame and the list share `variant`, `size`, `track`, and `lineSide`:
+A list that scrolls, with arrows at its ends. The frame and the list share `layout`, `size`, `track`, and `lineSide`:
 
 ```tsx
 import { Icon } from '@workspace/ds/icon';
 import { Scrollable } from '@workspace/ds/scrollable';
 
 <Tabs.Root defaultValue="t1">
-  <Tabs.ListFrame variant="line">
+  <Tabs.ListFrame layout="line">
     <Scrollable.Arrow edge="start"><Icon name="chevron-left" size="sm" /></Scrollable.Arrow>
     <Scrollable.Viewport
       render={(
-        <Tabs.List variant="line">
+        <Tabs.List layout="line">
           <Tabs.Indicator />
           {sections.map((section) => (
             <Tabs.Tab key={section.id} value={section.id}>{section.name}</Tabs.Tab>
@@ -117,9 +117,9 @@ import { Scrollable } from '@workspace/ds/scrollable';
 
 | Prop | Values | Default | Notes |
 | --- | --- | --- | --- |
-| `variant` | `default`, `line` | `default` | The paint of the list and its indicator |
+| `layout` | `default`, `line` | `default` | The paint of the list and its indicator |
 | `size` | `sm`, `md` | `md` | The size of the tabs; the list is as tall as they are |
-| `track` | `boolean` | `true` | Whether the `line` variant draws the line under the indicator; ignored by others |
+| `track` | `boolean` | `true` | Whether the `line` layout draws the line under the indicator; ignored by others |
 | `lineSide` | `start`, `end` | `end` | The side of a vertical `line` list that holds the line |
 | `fullWidth` | `boolean` | `false` | Stretches the list and shares the width evenly among the tabs |
 | `activateOnFocus` | `boolean` | `false` | Selects a tab as arrow keys focus it |
@@ -131,7 +131,7 @@ import { Scrollable } from '@workspace/ds/scrollable';
 
 | Prop | Values | Default | Notes |
 | --- | --- | --- | --- |
-| `variant`, `size`, `track`, `lineSide` | As `Tabs.List` | As `Tabs.List` | Match the list inside |
+| `layout`, `size`, `track`, `lineSide` | As `Tabs.List` | As `Tabs.List` | Match the list inside |
 | `orientation` | `horizontal`, `vertical` | The `Root` one | The axis that scrolls |
 
 `ListFrame` sets `revealAttribute="aria-selected"`, so the selected tab scrolls into view.
@@ -144,4 +144,4 @@ import { Scrollable } from '@workspace/ds/scrollable';
 | `Tabs.Tab` | Base UI `Tabs.Tab.Props`; `value` is required, `disabled` is optional |
 | `Tabs.Panel` | Base UI `Tabs.Panel.Props`; `value` is required, `keepMounted` keeps a hidden panel in the DOM |
 
-The value types are exported as `ListVariant`, `ListSize`, and `LineSide`.
+The value types are exported as `ListLayout`, `ListSize`, and `LineSide`.

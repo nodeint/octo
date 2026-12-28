@@ -105,7 +105,7 @@ export const Line: Story = {
     <Stack gap="lg">
       {(['sm', 'md'] as const).map((size) => (
         <Tabs.Root key={size} defaultValue="overview" {...args}>
-          <Tabs.List variant="line" size={size}>
+          <Tabs.List layout="line" size={size}>
             <Tabs.Indicator />
             <Tabs.Tab value="overview">Overview</Tabs.Tab>
             <Tabs.Tab value="analytics">Analytics</Tabs.Tab>
@@ -144,7 +144,7 @@ export const LineVertical: Story = {
         { track: false, lineSide: 'start' },
       ] as const).map(({ track, lineSide }) => (
         <Tabs.Root key={`${track}-${lineSide}`} defaultValue="account" orientation="vertical" {...args}>
-          <Tabs.List variant="line" track={track} lineSide={lineSide}>
+          <Tabs.List layout="line" track={track} lineSide={lineSide}>
             <Tabs.Indicator />
             <Tabs.Tab value="account">Account</Tabs.Tab>
             <Tabs.Tab value="password">Password</Tabs.Tab>
@@ -159,7 +159,7 @@ export const LineVertical: Story = {
 export const LineWithoutTrack: Story = {
   render: (args) => (
     <Tabs.Root defaultValue="overview" {...args}>
-      <Tabs.List variant="line" track={false}>
+      <Tabs.List layout="line" track={false}>
         <Tabs.Indicator />
         <Tabs.Tab value="overview">Overview</Tabs.Tab>
         <Tabs.Tab value="analytics">Analytics</Tabs.Tab>
@@ -173,9 +173,9 @@ export const FullWidth: Story = {
   parameters: { docs: { description: { story: '`fullWidth` stretches the list and shares the width evenly between triggers, for every variant.' } } },
   render: (args) => (
     <Stack gap="lg">
-      {(['default', 'line'] as const).map((variant) => (
-        <Tabs.Root key={variant} defaultValue="overview" {...args}>
-          <Tabs.List variant={variant} fullWidth>
+      {(['default', 'line'] as const).map((layout) => (
+        <Tabs.Root key={layout} defaultValue="overview" {...args}>
+          <Tabs.List layout={layout} fullWidth>
             <Tabs.Indicator />
             <Tabs.Tab value="overview">Overview</Tabs.Tab>
             <Tabs.Tab value="analytics">Analytics</Tabs.Tab>
@@ -191,14 +191,14 @@ export const Scrollable: Story = {
   parameters: { docs: { description: { story: '`scrollable` keeps triggers on one row and scrolls the list when they overflow.' } } },
   render: (args) => (
     <Stack gap="lg">
-      {(['default', 'line'] as const).map((variant) => (
-        <Box key={variant} style={{ width: 280 }}>
+      {(['default', 'line'] as const).map((layout) => (
+        <Box key={layout} style={{ width: 280 }}>
           <Tabs.Root defaultValue="t1" {...args}>
-            <Tabs.ListFrame variant={variant}>
+            <Tabs.ListFrame layout={layout}>
               <ScrollableFrame.Arrow edge="start"><Icon name="chevron-left" size="sm" /></ScrollableFrame.Arrow>
               <ScrollableFrame.Viewport
                 render={(
-                  <Tabs.List variant={variant}>
+                  <Tabs.List layout={layout}>
                     <Tabs.Indicator />
                     {Array.from({ length: 8 }, (_, i) => (
                       <Tabs.Tab key={i} value={`t${i + 1}`}>{`Section ${i + 1}`}</Tabs.Tab>
@@ -219,13 +219,13 @@ export const ScrollableVertical: Story = {
   parameters: { docs: { description: { story: 'A vertical `scrollable` list scrolls inside a `Tabs` with a fixed height, with arrows at the hidden ends.' } } },
   render: (args) => (
     <Stack orientation="horizontal" gap="2xl" align="start">
-      {(['default', 'line'] as const).map((variant) => (
-        <Tabs.Root key={variant} defaultValue="t1" orientation="vertical" style={{ height: 160 }} {...args}>
-          <Tabs.ListFrame variant={variant}>
+      {(['default', 'line'] as const).map((layout) => (
+        <Tabs.Root key={layout} defaultValue="t1" orientation="vertical" style={{ height: 160 }} {...args}>
+          <Tabs.ListFrame layout={layout}>
             <ScrollableFrame.Arrow edge="start"><Icon name="chevron-up" size="sm" /></ScrollableFrame.Arrow>
             <ScrollableFrame.Viewport
               render={(
-                <Tabs.List variant={variant}>
+                <Tabs.List layout={layout}>
                   <Tabs.Indicator />
                   {Array.from({ length: 8 }, (_, i) => (
                     <Tabs.Tab key={i} value={`t${i + 1}`}>{`Section ${i + 1}`}</Tabs.Tab>
@@ -244,9 +244,9 @@ export const ScrollableVertical: Story = {
 export const Disabled: Story = {
   render: (args) => (
     <Stack orientation="horizontal" gap="2xl" align="start">
-      {(['default', 'line'] as const).map((variant) => (
-        <Tabs.Root key={variant} defaultValue="home" {...args}>
-          <Tabs.List variant={variant}>
+      {(['default', 'line'] as const).map((layout) => (
+        <Tabs.Root key={layout} defaultValue="home" {...args}>
+          <Tabs.List layout={layout}>
             <Tabs.Indicator />
             <Tabs.Tab value="home">Home</Tabs.Tab>
             <Tabs.Tab value="settings" disabled>
@@ -262,9 +262,9 @@ export const Disabled: Story = {
 export const Icons: Story = {
   render: (args) => (
     <Stack orientation="horizontal" gap="2xl" align="start">
-      {(['default', 'line'] as const).map((variant) => (
-        <Tabs.Root key={variant} defaultValue="preview" {...args}>
-          <Tabs.List variant={variant}>
+      {(['default', 'line'] as const).map((layout) => (
+        <Tabs.Root key={layout} defaultValue="preview" {...args}>
+          <Tabs.List layout={layout}>
             <Tabs.Indicator />
             <Tabs.Tab value="preview">
               <Icon name="app-window" />

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Breaking:** `Tabs.List` and `Tabs.ListFrame` take `layout` instead of `variant`, and the `ListVariant` type is now
+  `ListLayout`. The `data-variant` attribute is unchanged.
 - Add `ControlGroup` to lay out related controls as `grouped`, `inset` or `separated`, with `Section` and
   `Separator`. It sizes its items and leaves their colors to them.
 - **Breaking:** build `ButtonGroup` and `Toolbar` on `ControlGroup`. On them, `data-group` and `data-group-size` are

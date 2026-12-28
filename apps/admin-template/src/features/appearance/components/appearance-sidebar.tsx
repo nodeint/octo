@@ -38,11 +38,11 @@ export function AppearanceSidebar(): React.JSX.Element {
       <Sidebar.Content>
         <Tabs.Root value={groupId} onValueChange={setGroupId}>
           <Stack gap="lg">
-            <Tabs.ListFrame variant="line" size="sm">
+            <Tabs.ListFrame layout="line" size="sm">
               <Scrollable.Arrow edge="start"><Icon name="chevron-left" size="sm" /></Scrollable.Arrow>
               <Scrollable.Viewport
                 render={(
-                  <Tabs.List variant="line" size="sm">
+                  <Tabs.List layout="line" size="sm">
                     <Tabs.Indicator />
                     {GROUPS.map((group) => (
                       <Tabs.Tab key={group.id} value={group.id}>
