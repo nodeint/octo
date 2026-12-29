@@ -17,6 +17,7 @@
 
 /* Base */
 @import "./foundations.css" layer(base);
+@import "./reset.css" layer(base);
 @import "./global.css" layer(base);
 
 /* Theme */
