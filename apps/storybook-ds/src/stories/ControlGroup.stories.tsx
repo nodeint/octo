@@ -317,9 +317,7 @@ export const FocusVisible: Story = {
   play: async ({ canvas }) => {
     const pointer = await browserPointer();
     if (!pointer) return;
-    // Into the grouped row, where the group itself draws the ring of its item.
-    await pointer.tab();
-    await pointer.tab();
+    // Into the grouped row, where the group itself draws the ring of its item. It is the first focusable of the story.
     await pointer.tab();
     await expect(canvas.getByRole('button', { name: 'Previous grouped' })).toHaveFocus();
   },
@@ -531,6 +529,6 @@ export const FramePropContract: Story = {
     await expect(rejected).toHaveLength(REJECTED_CASES);
     await expect(canvas.getByRole('group', { name: 'Grouped frame' })).toHaveAttribute('data-tone', 'primary');
     await expect(canvas.getByRole('group', { name: 'Grouped frame' })).toHaveAttribute('data-emphasis', 'surface');
-    await expect(canvas.getByRole('group', { name: 'Segmented frame' })).not.toHaveAttribute('data-tone');
+    await expect(canvas.getByRole('group', { name: 'No frame' })).not.toHaveAttribute('data-tone');
   },
 };
