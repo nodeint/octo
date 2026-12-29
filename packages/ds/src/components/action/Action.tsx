@@ -4,7 +4,7 @@ import { useRender } from '@base-ui/react/use-render';
 import { type ActionPaint, resolveActionPaint, withDefaultVariant } from '../../lib/action';
 import { toBoxState } from '../../lib/box-state';
 import type { Material, SurfaceEmphasis, SurfaceTone } from '../../lib/paint';
-import type { BoxPaddingProps, BoxStyleProps } from '../../types';
+import type { BoxMarginProps, BoxPaddingProps, BoxStyleProps } from '../../types';
 import type { Box as BoxStyles } from '../box';
 import type { Flex } from '../flex';
 
@@ -45,6 +45,7 @@ type ActionBoxBaseProps<Element extends React.ElementType = 'div'> = useRender.C
   & ActionPaint
   & Omit<BoxStyleProps, 'radius' | 'divided'>
   & BoxPaddingProps<ActionPadding>
+  & BoxMarginProps
   & {
     /** The preset of height, inset, gap and radius. Without it the action takes no preset; the props below size it. */
     size?: ActionSize;
@@ -147,7 +148,7 @@ function renderAction({
   radius, radiusTop, radiusBottom, radiusStart, radiusEnd,
   radiusTopStart, radiusTopEnd, radiusBottomStart, radiusBottomEnd,
   shadow, z, position, top, bottom, overflow, overflowX, overflowY, flex, alignSelf, gap,
-  p, px, py, pt, pb, ps, pe, bordered, borderWidth, borderType,
+  p, px, py, pt, pb, ps, pe, m, mx, my, mt, mb, ms, me, bordered, borderWidth, borderType,
   className, render,
   ...props
 }: ActionProps & { interactive: boolean }): React.JSX.Element {
@@ -192,6 +193,13 @@ function renderAction({
       pb,
       ps,
       pe,
+      m,
+      mx,
+      my,
+      mt,
+      mb,
+      ms,
+      me,
       borderWidth,
       borderType,
     }),

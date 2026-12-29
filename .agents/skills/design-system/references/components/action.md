@@ -114,6 +114,7 @@ A pressable row with its own padding and a pill radius. A `div` needs the role a
 | `height` | `xs`, `sm`, `md`, `lg`, `full`, `auto` | A step of `--control-h-*`, 100%, or the height of the content |
 | `gap` | `0`, `xs`, `sm`, `md`, `lg` | A step of `--control-gap-*` |
 | `p`, `px`, `py`, `pt`, `pb`, `ps`, `pe` | `xxs`, `xs`, `sm`, `md`, `lg` | A step of `--action-inset-*` |
+| `m`, `mx`, `my`, `mt`, `mb`, `ms`, `me` | See [`Box`](box.md) margin | A step of `--space-*`, `0`, or `auto`; a margin prop on a side wins over `flush` on that side |
 
 The remaining [`Box`](box.md) props apply, except `divided`.
 The value types are exported as `Action.Size`, `Action.Shape`, `Action.Underline`, `Action.Flush`, `Action.Radius`,

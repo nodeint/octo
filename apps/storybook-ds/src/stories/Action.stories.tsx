@@ -12,8 +12,9 @@ const GAPS = ['0', ...SIZES] as const;
 const RADII = ['0', 'xs', 'sm', 'md', 'lg', 'pill'] as const;
 const FLUSHES = ['x', 'start', 'end'] as const;
 const ALIGN_SELVES = ['start', 'center', 'end', 'stretch', 'baseline'] as const;
+const MARGINS = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
 const HIDDEN = [
-  'tone', 'emphasis', 'px', 'py', 'pt', 'pb', 'ps', 'pe', 'bleed', 'borderWidth', 'borderType', 'radiusTop',
+  'tone', 'emphasis', 'px', 'py', 'pt', 'pb', 'ps', 'pe', 'm', 'mx', 'my', 'mt', 'mb', 'ms', 'me', 'bleed', 'borderWidth', 'borderType', 'radiusTop',
   'radiusBottom', 'radiusStart', 'radiusEnd', 'radiusTopStart', 'radiusTopEnd', 'radiusBottomStart',
   'radiusBottomEnd', 'shadow', 'z', 'position', 'overflow', 'overflowX', 'overflowY', 'flex', 'className', 'style',
   'render',
@@ -110,6 +111,32 @@ export const Paddings: Story = {
           <Action.Root variant="secondary" p={p} radius="md">Action</Action.Root>
         </Captioned>
       ))}
+    </Box>
+  ),
+};
+
+export const Margins: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story: 'Margin steps around the action, read from `--space-*`, as on `Box`. A margin prop on a side wins over `flush` on that side.',
+      },
+    },
+  },
+  render: () => (
+    <Box style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'flex-start' }}>
+      {MARGINS.map((m) => (
+        <Captioned key={m} caption={`m="${m}"`}>
+          <Box bordered>
+            <Action.Root variant="secondary" size="sm" m={m}>Action</Action.Root>
+          </Box>
+        </Captioned>
+      ))}
+      <Captioned caption='flush="x" ms="md"'>
+        <Box bordered>
+          <Action.Root variant="secondary" size="md" flush="x" ms="md">Action</Action.Root>
+        </Box>
+      </Captioned>
     </Box>
   ),
 };

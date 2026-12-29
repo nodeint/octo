@@ -14,6 +14,8 @@ import type {
   BoxDivided,
   BoxGap,
   BoxHeight,
+  BoxMargin,
+  BoxMarginProps,
   BoxOffset,
   BoxOverflow,
   BoxPadding,
@@ -39,6 +41,7 @@ type BoxBaseProps<Element extends React.ElementType = 'div'> = useRender.Compone
   & BoxPaint
   & BoxStyleProps
   & BoxPaddingProps
+  & BoxMarginProps
   & {
     /**
      * The width, a step of the `--surface-w-*` scale, `full`, or `screen` for the width of the viewport. Ignored while
@@ -110,6 +113,17 @@ function resolveBoxPaint(
   };
 }
 
+/**
+ * Takes the margin props out of the rest of the props, so they never reach the element as attributes.
+ * `margin` is the state the recipe reads; `rest` is what the element gets.
+ */
+function splitMargin<P extends BoxMarginProps>(
+  props: P
+): { margin: BoxMarginProps, rest: Omit<P, keyof BoxMarginProps> } {
+  const { m, mx, my, mt, mb, ms, me, ...rest } = props;
+  return { margin: { m, mx, my, mt, mb, ms, me }, rest };
+}
+
 function Box<Element extends React.ElementType = 'div'>(props: Box.Props<Element>): React.JSX.Element;
 function Box({
   variant,
@@ -148,15 +162,15 @@ function Box({
   bordered,
   borderWidth,
   borderType, divided,
-  className,
-  render,
+  className, render,
   ...props
 }: Box.Props): React.JSX.Element {
   return useRender({
     defaultTagName: 'div',
-    props: mergeProps<'div'>({ 'data-box': 'root', className } as React.ComponentProps<'div'>, props),
+    props: mergeProps<'div'>({ 'data-box': 'root', className } as React.ComponentProps<'div'>, splitMargin(props).rest),
     state: toBoxState({
       ...resolveBoxPaint({ variant, tone, emphasis, material }, { bordered, shadow }),
+      ...splitMargin(props).margin,
       bleed,
       width, height, maxWidth, maxHeight, minWidth, minHeight,
       radius,
@@ -204,6 +218,7 @@ namespace Box {
   export type BorderWidth = BoxBorderWidth;
   export type Divided = BoxDivided;
   export type Gap = BoxGap;
+  export type Margin = BoxMargin;
   export type Offset = BoxOffset;
   export type Overflow = BoxOverflow;
   export type Padding = BoxPadding;

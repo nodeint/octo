@@ -143,6 +143,276 @@
   }
 }
 
+/*
+ * margin: a step of the container scale (`--space-*`), `0`, or `auto`. It comes after `bleed`, so a margin prop wins
+ * on the side it names. An axis wins over `m`, and a side over its axis, in the order of the rules.
+ */
+[data-box-m] {
+  &[data-box-m='0'] {
+    margin: 0;
+  }
+
+  &[data-box-m='auto'] {
+    margin: auto;
+  }
+
+  &[data-box-m='xxs'] {
+    margin: var(--space-xxs);
+  }
+
+  &[data-box-m='xs'] {
+    margin: var(--space-xs);
+  }
+
+  &[data-box-m='sm'] {
+    margin: var(--space-sm);
+  }
+
+  &[data-box-m='md'] {
+    margin: var(--space-md);
+  }
+
+  &[data-box-m='lg'] {
+    margin: var(--space-lg);
+  }
+
+  &[data-box-m='xl'] {
+    margin: var(--space-xl);
+  }
+
+  &[data-box-m='2xl'] {
+    margin: var(--space-2xl);
+  }
+}
+
+[data-box-mx] {
+  &[data-box-mx='0'] {
+    margin-inline: 0;
+  }
+
+  &[data-box-mx='auto'] {
+    margin-inline: auto;
+  }
+
+  &[data-box-mx='xxs'] {
+    margin-inline: var(--space-xxs);
+  }
+
+  &[data-box-mx='xs'] {
+    margin-inline: var(--space-xs);
+  }
+
+  &[data-box-mx='sm'] {
+    margin-inline: var(--space-sm);
+  }
+
+  &[data-box-mx='md'] {
+    margin-inline: var(--space-md);
+  }
+
+  &[data-box-mx='lg'] {
+    margin-inline: var(--space-lg);
+  }
+
+  &[data-box-mx='xl'] {
+    margin-inline: var(--space-xl);
+  }
+
+  &[data-box-mx='2xl'] {
+    margin-inline: var(--space-2xl);
+  }
+}
+
+[data-box-my] {
+  &[data-box-my='0'] {
+    margin-block: 0;
+  }
+
+  &[data-box-my='auto'] {
+    margin-block: auto;
+  }
+
+  &[data-box-my='xxs'] {
+    margin-block: var(--space-xxs);
+  }
+
+  &[data-box-my='xs'] {
+    margin-block: var(--space-xs);
+  }
+
+  &[data-box-my='sm'] {
+    margin-block: var(--space-sm);
+  }
+
+  &[data-box-my='md'] {
+    margin-block: var(--space-md);
+  }
+
+  &[data-box-my='lg'] {
+    margin-block: var(--space-lg);
+  }
+
+  &[data-box-my='xl'] {
+    margin-block: var(--space-xl);
+  }
+
+  &[data-box-my='2xl'] {
+    margin-block: var(--space-2xl);
+  }
+}
+
+[data-box-mt] {
+  &[data-box-mt='0'] {
+    margin-block-start: 0;
+  }
+
+  &[data-box-mt='auto'] {
+    margin-block-start: auto;
+  }
+
+  &[data-box-mt='xxs'] {
+    margin-block-start: var(--space-xxs);
+  }
+
+  &[data-box-mt='xs'] {
+    margin-block-start: var(--space-xs);
+  }
+
+  &[data-box-mt='sm'] {
+    margin-block-start: var(--space-sm);
+  }
+
+  &[data-box-mt='md'] {
+    margin-block-start: var(--space-md);
+  }
+
+  &[data-box-mt='lg'] {
+    margin-block-start: var(--space-lg);
+  }
+
+  &[data-box-mt='xl'] {
+    margin-block-start: var(--space-xl);
+  }
+
+  &[data-box-mt='2xl'] {
+    margin-block-start: var(--space-2xl);
+  }
+}
+
+[data-box-mb] {
+  &[data-box-mb='0'] {
+    margin-block-end: 0;
+  }
+
+  &[data-box-mb='auto'] {
+    margin-block-end: auto;
+  }
+
+  &[data-box-mb='xxs'] {
+    margin-block-end: var(--space-xxs);
+  }
+
+  &[data-box-mb='xs'] {
+    margin-block-end: var(--space-xs);
+  }
+
+  &[data-box-mb='sm'] {
+    margin-block-end: var(--space-sm);
+  }
+
+  &[data-box-mb='md'] {
+    margin-block-end: var(--space-md);
+  }
+
+  &[data-box-mb='lg'] {
+    margin-block-end: var(--space-lg);
+  }
+
+  &[data-box-mb='xl'] {
+    margin-block-end: var(--space-xl);
+  }
+
+  &[data-box-mb='2xl'] {
+    margin-block-end: var(--space-2xl);
+  }
+}
+
+[data-box-ms] {
+  &[data-box-ms='0'] {
+    margin-inline-start: 0;
+  }
+
+  &[data-box-ms='auto'] {
+    margin-inline-start: auto;
+  }
+
+  &[data-box-ms='xxs'] {
+    margin-inline-start: var(--space-xxs);
+  }
+
+  &[data-box-ms='xs'] {
+    margin-inline-start: var(--space-xs);
+  }
+
+  &[data-box-ms='sm'] {
+    margin-inline-start: var(--space-sm);
+  }
+
+  &[data-box-ms='md'] {
+    margin-inline-start: var(--space-md);
+  }
+
+  &[data-box-ms='lg'] {
+    margin-inline-start: var(--space-lg);
+  }
+
+  &[data-box-ms='xl'] {
+    margin-inline-start: var(--space-xl);
+  }
+
+  &[data-box-ms='2xl'] {
+    margin-inline-start: var(--space-2xl);
+  }
+}
+
+[data-box-me] {
+  &[data-box-me='0'] {
+    margin-inline-end: 0;
+  }
+
+  &[data-box-me='auto'] {
+    margin-inline-end: auto;
+  }
+
+  &[data-box-me='xxs'] {
+    margin-inline-end: var(--space-xxs);
+  }
+
+  &[data-box-me='xs'] {
+    margin-inline-end: var(--space-xs);
+  }
+
+  &[data-box-me='sm'] {
+    margin-inline-end: var(--space-sm);
+  }
+
+  &[data-box-me='md'] {
+    margin-inline-end: var(--space-md);
+  }
+
+  &[data-box-me='lg'] {
+    margin-inline-end: var(--space-lg);
+  }
+
+  &[data-box-me='xl'] {
+    margin-inline-end: var(--space-xl);
+  }
+
+  &[data-box-me='2xl'] {
+    margin-inline-end: var(--space-2xl);
+  }
+}
+
 /* width: a step of the box size scale on that axis, `full` for 100% or `screen` for the viewport. */
 [data-box-width] {
   &[data-box-width='xs'] {

@@ -9,6 +9,7 @@ import { Captioned } from '../support/matrix';
 import { SEMANTIC_TONES, SWATCH_TONES } from '../support/tones';
 
 const PADDING_PROPS = ['p', 'px', 'py', 'pt', 'pb', 'ps', 'pe', 'bleed'] as const;
+const MARGINS = ['xxs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '0', 'auto'] as const satisfies readonly Box.Margin[];
 
 const RADII = ['0', 'xs', 'sm', 'md', 'lg'] as const;
 const PADDINGS = ['sm', 'md', 'lg', 'xl', '2xl'] as const;
@@ -104,6 +105,13 @@ const meta = {
     pb: { control: 'select', options: [undefined, ...PADDINGS, '0', 'inset'] , description: 'Bottom padding.' },
     ps: { control: 'select', options: [undefined, ...PADDINGS, '0', 'inset'] , description: 'Start padding.' },
     pe: { control: 'select', options: [undefined, ...PADDINGS, '0', 'inset'] , description: 'End padding.' },
+    m: { control: 'select', options: [undefined, ...MARGINS], description: 'Margin on every side, a step of `--space-*`, `0`, or `auto`.' },
+    mx: { control: 'select', options: [undefined, ...MARGINS], description: 'Inline margin. `auto` centers the box in its container.' },
+    my: { control: 'select', options: [undefined, ...MARGINS], description: 'Block margin.' },
+    mt: { control: 'select', options: [undefined, ...MARGINS], description: 'Top margin.' },
+    mb: { control: 'select', options: [undefined, ...MARGINS], description: 'Bottom margin.' },
+    ms: { control: 'select', options: [undefined, ...MARGINS], description: 'Start margin.' },
+    me: { control: 'select', options: [undefined, ...MARGINS], description: 'End margin.' },
     bleed: { control: 'inline-radio', options: [undefined, 'x', 'y', 'all', 'top', 'bottom', 'start', 'end'] , description: 'Cancels the container inset on a side or axis.' },
   },
   parameters: {
@@ -439,6 +447,48 @@ export const Paddings: Story = {
           <Sample px="xl" ps="0" bordered label='px="xl" ps="0"' />
           <Sample py="lg" pb="0" bordered label='py="lg" pb="0"' />
         </Stack>
+      </Captioned>
+    </Box>
+  ),
+};
+
+const MARGIN_STEPS = ['xxs', 'xs', 'sm', 'md', 'lg'] as const;
+const SIDE_MARGIN_PROPS = ['mx', 'my', 'mt', 'mb', 'ms', 'me'] as const;
+
+export const Margins: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story: '`m` sets every side at one step. Each axis and side prop takes the same steps plus `0`, and a side overrides its axis. `mx="auto"` centers the box in its container.',
+      },
+    },
+  },
+  render: () => (
+    <Box style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 14rem)', gap: '1rem 1.5rem', alignItems: 'start' }}>
+      <Captioned caption="m">
+        <Stack gap="sm">
+          {MARGIN_STEPS.map((m) => (
+            <Box key={m} bordered>
+              <Sample m={m} bordered label={`m="${m}"`} />
+            </Box>
+          ))}
+        </Stack>
+      </Captioned>
+      {SIDE_MARGIN_PROPS.map((prop) => (
+        <Captioned key={prop} caption={prop}>
+          <Stack gap="sm">
+            {[...MARGIN_STEPS, '0'].map((step) => (
+              <Box key={step} bordered>
+                <Sample {...{ [prop]: step }} bordered label={`${prop}="${step}"`} />
+              </Box>
+            ))}
+          </Stack>
+        </Captioned>
+      ))}
+      <Captioned caption="mx auto">
+        <Box bordered>
+          <Sample mx="auto" width="sm" bordered label='mx="auto"' />
+        </Box>
       </Captioned>
     </Box>
   ),

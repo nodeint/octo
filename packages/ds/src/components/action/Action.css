@@ -88,13 +88,14 @@
     /*
      * Flush: a margin that cancels the inline inset, so the content sits on the edge the action's box would have taken.
      * A side needs an inset of the action's own, from a size or a padding prop: without one the variable is inherited.
+     * A margin prop on the same side wins over the flush, so the rule skips that side.
      */
     &:not([data-shape='icon'], [data-shape='text']) {
-      &:is([data-action-flush='x'], [data-action-flush='start']):is([data-action-size], [data-box-p], [data-box-px], [data-box-ps]) {
+      &:is([data-action-flush='x'], [data-action-flush='start']):is([data-action-size], [data-box-p], [data-box-px], [data-box-ps]):not(:is([data-box-m], [data-box-mx], [data-box-ms])) {
         margin-inline-start: calc(var(--action-inset-start) * -1);
       }
 
-      &:is([data-action-flush='x'], [data-action-flush='end']):is([data-action-size], [data-box-p], [data-box-px], [data-box-pe]) {
+      &:is([data-action-flush='x'], [data-action-flush='end']):is([data-action-size], [data-box-p], [data-box-px], [data-box-pe]):not(:is([data-box-m], [data-box-mx], [data-box-me])) {
         margin-inline-end: calc(var(--action-inset-end) * -1);
       }
     }

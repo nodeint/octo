@@ -118,7 +118,7 @@ function Root({
       data-field="root"
       data-field-orientation={orientation}
       className={className}
-      render={render ?? <Stack width="full" orientation={orientation === 'horizontal' ? 'horizontal' : 'vertical'} />}
+      render={render ?? <Stack width="full" gap="sm" orientation={orientation === 'horizontal' ? 'horizontal' : 'vertical'} />}
       {...props}
     />
   );

@@ -113,7 +113,7 @@ export const WithSpinner: Story = {
 };
 
 export const AsLink: Story = {
-  parameters: { docs: { description: { story: '`render` swaps the span for an anchor, which gains the hover and focus paint.' } } },
+  parameters: { docs: { description: { story: '`render` swaps the span for an anchor. The badge keeps its paint and gains no hover or focus paint.' } } },
   render: () => (
     <Badge render={<a href="#link" />}>
       Open Link

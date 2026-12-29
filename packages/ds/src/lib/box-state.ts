@@ -1,8 +1,8 @@
-import type { BoxBleed, BoxBordered, BoxPaddingProps, BoxStyleProps, TextAlignment } from '../types';
+import type { BoxBleed, BoxBordered, BoxMarginProps, BoxPaddingProps, BoxStyleProps, TextAlignment } from '../types';
 import type { Material, SurfaceEmphasis, SurfaceTone } from './paint';
 import type { Breakpoint } from './responsive';
 
-type BoxStateInput = Omit<BoxStyleProps, 'bordered'> & BoxPaddingProps<string> & {
+type BoxStateInput = Omit<BoxStyleProps, 'bordered'> & BoxPaddingProps<string> & BoxMarginProps & {
   /** The `data-tone` of the box, if it is painted. */
   tone: SurfaceTone | undefined;
   /** The `data-emphasis` of the box, if it is painted. */
@@ -73,6 +73,13 @@ function toBoxState(input: BoxStateInput): Record<string, string | number | unde
     'box-pb': input.pb,
     'box-ps': input.ps,
     'box-pe': input.pe,
+    'box-m': input.m,
+    'box-mx': input.mx,
+    'box-my': input.my,
+    'box-mt': input.mt,
+    'box-mb': input.mb,
+    'box-ms': input.ms,
+    'box-me': input.me,
     'box-bordered': input.edge === true ? 'all' : input.edge || undefined,
     'box-border-width': input.borderWidth,
     'box-border-type': input.borderType,

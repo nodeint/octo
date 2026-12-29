@@ -164,6 +164,33 @@ type BoxPaddingProps<Step extends string = BoxPadding> = {
   pe?: BoxPaddingSide<Step>;
 };
 
+/**
+ * A margin step: the padding steps of the container scale (`--space-*`), `0`, or `auto` to center on the inline axis
+ * or push an item to the end of a flex line. Margins are never negative here: `bleed` and `flush` cancel a padding.
+ */
+type BoxMargin = BoxPadding | '0' | 'auto';
+
+/**
+ * The margin props. A side wins over its axis, and an axis wins over `m`, as the padding props do. A margin prop
+ * wins over `bleed` and `flush` on the same side.
+ */
+type BoxMarginProps = {
+  /** The margin on every side. */
+  m?: BoxMargin;
+  /** The inline axis, both start and end. Wins over `m`. */
+  mx?: BoxMargin;
+  /** The block axis, both top and bottom. Wins over `m`. */
+  my?: BoxMargin;
+  /** The block start side. Wins over `my` and `m`. */
+  mt?: BoxMargin;
+  /** The block end side. Wins over `my` and `m`. */
+  mb?: BoxMargin;
+  /** The inline start side. Wins over `mx` and `m`. */
+  ms?: BoxMargin;
+  /** The inline end side. Wins over `mx` and `m`. */
+  me?: BoxMargin;
+};
+
 export type {
   BoxAlignSelf,
   BoxBleed,
@@ -174,6 +201,8 @@ export type {
   BoxDivided,
   BoxGap,
   BoxHeight,
+  BoxMargin,
+  BoxMarginProps,
   BoxOffset,
   BoxOverflow,
   BoxPadding,

@@ -101,8 +101,11 @@ Every prop is optional. Value types are exported as `Box.<Name>`, such as `Box.P
 | `px`, `py`, `pt`, `pb`, `ps`, `pe` | Same as `p`, plus `0` | An axis or side wins over `p`; `0` clears it |
 | `bleed` | `x`, `y`, `all`, `top`, `bottom`, `start`, `end`, or an array of them | Cancels the container padding (`--inset-*`) on those sides |
 | `gap` | `0`, `xxs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`, `4xl` | Flex or grid box only |
+| `m` | `xxs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `0`, `auto` | Margin on every side, a step of `--space-*` |
+| `mx`, `my`, `mt`, `mb`, `ms`, `me` | Same as `m` | An axis or side wins over `m`; `auto` on the inline axis centers the box |
 
 `inset` pads with the padding of the surrounding container on that side, so a bleeding box keeps its content aligned.
+A margin prop wins over `bleed` on the same side. Margins are never negative: cancel a padding with `bleed`.
 
 ### Size
 
