@@ -45,7 +45,7 @@ Set two attributes on an element:
 - `data-tone="<theme>"`: one of `primary`, `base`, `destructive`, `info`, `success`, `warning`.
   Each theme file maps its roles onto the `--tone-*` slots for its own `data-tone`.
 - `data-emphasis="<emphasis>"`: one of `contrast`, `solid`, `solid-subtle`, `ghost`, `ghost-subtle`,
-  `surface`, `surface-elevate`, `surface-secondary`. The fill's translucency is the `material` axis (`solid`, `frost`, `glass`), see [glass.md](glass.md).
+  `surface`, `surface-elevate`, `surface-secondary`, `glass`. `glass` is a translucent surface, see [glass.md](glass.md).
 
 `theme/emphasis.css` reads only `--tone-*` slots. Each emphasis declares a bg, fg, and border token for
 rest, `-hover`, `-active`, and `-disabled`.

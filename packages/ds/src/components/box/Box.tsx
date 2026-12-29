@@ -2,7 +2,7 @@ import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 
 import { toBoxState } from '../../lib/box-state';
-import { type Material, resolveSurfacePaint, type SurfaceEmphasis, type SurfacePaint, type SurfaceTone } from '../../lib/paint';
+import { resolveSurfacePaint, type SurfaceEmphasis, type SurfacePaint, type SurfaceTone } from '../../lib/paint';
 import type { Breakpoint } from '../../lib/responsive';
 import type {
   BoxAlignSelf,
@@ -31,9 +31,8 @@ import type {
 } from '../../types';
 
 /**
- * Without `variant`, `tone`, `emphasis` and `material` the box is not painted. `variant` takes the paint of one preset
- * pair. Without `variant`, a missing axis takes its default: `tone` is `base`, `emphasis` is `surface`. `material`
- * is its own axis: `solid` (the default), `frost` or `glass`; beside `variant` it overrides the preset's material.
+ * Without `variant`, `tone` and `emphasis` the box is not painted. `variant` takes the paint of one preset pair.
+ * Without `variant`, a missing axis takes its default: `tone` is `base`, `emphasis` is `surface`.
  */
 type BoxPaint = SurfacePaint
 
@@ -84,30 +83,27 @@ type BoxBaseProps<Element extends React.ElementType = 'div'> = useRender.Compone
  */
 type BoxProps<Element extends React.ElementType = 'div'> = BoxBaseProps<Element>;
 
-/** The tone, emphasis, material, edge and shadow a box draws: its own `bordered` and `shadow`, else its paint. */
+/** The tone, emphasis, edge and shadow a box draws: its own `bordered` and `shadow`, else its paint. */
 function resolveBoxPaint(
   input: BoxPaint,
   { bordered, shadow }: { bordered: BoxBordered | undefined, shadow: BoxShadow | undefined }
 ): {
   tone: SurfaceTone | undefined
   emphasis: SurfaceEmphasis | undefined
-  material: Material | undefined
   edge: BoxBordered | undefined
   shadow: BoxShadow | undefined
 } {
-  const isUnpainted = input.variant === undefined && input.tone === undefined
-    && input.emphasis === undefined && input.material === undefined;
+  const isUnpainted = input.variant === undefined && input.tone === undefined && input.emphasis === undefined;
   if (isUnpainted) {
-    return { tone: undefined, emphasis: undefined, material: undefined, edge: bordered, shadow };
+    return { tone: undefined, emphasis: undefined, edge: bordered, shadow };
   }
   const axes = input.variant === undefined
-    ? { tone: input.tone ?? 'base', emphasis: input.emphasis ?? 'surface', material: input.material } as const
+    ? { tone: input.tone ?? 'base', emphasis: input.emphasis ?? 'surface' } as const
     : input;
   const resolved = resolveSurfacePaint(axes, 'primary');
   return {
     tone: resolved.tone,
     emphasis: resolved.emphasis,
-    material: resolved.material,
     edge: bordered ?? (resolved.bordered ? true : undefined),
     shadow: shadow ?? resolved.shadow,
   };
@@ -129,7 +125,6 @@ function Box({
   variant,
   tone,
   emphasis,
-  material,
   bleed,
   width, height, maxWidth, maxHeight, minWidth, minHeight,
   radius,
@@ -169,7 +164,7 @@ function Box({
     defaultTagName: 'div',
     props: mergeProps<'div'>({ 'data-box': 'root', className } as React.ComponentProps<'div'>, splitMargin(props).rest),
     state: toBoxState({
-      ...resolveBoxPaint({ variant, tone, emphasis, material }, { bordered, shadow }),
+      ...resolveBoxPaint({ variant, tone, emphasis }, { bordered, shadow }),
       ...splitMargin(props).margin,
       bleed,
       width, height, maxWidth, maxHeight, minWidth, minHeight,

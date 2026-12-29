@@ -4,7 +4,6 @@
  * The appearance/ files are imported after this axis so live maps win.
  */
 @import "./emphasis.css";
-@import "./material.css";
 @import "./base.css";
 @import "./primary.css";
 @import "./destructive.css";

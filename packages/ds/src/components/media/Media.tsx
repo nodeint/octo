@@ -40,10 +40,9 @@ function Media({
   variant,
   tone,
   emphasis,
-  material,
   ...props
 }: Media.Props): React.JSX.Element {
-  const paint = resolveSurfacePaint({ variant, tone, emphasis, material }, 'secondary');
+  const paint = resolveSurfacePaint({ variant, tone, emphasis }, 'secondary');
   return (
     <Box
       data-media="root"
@@ -54,7 +53,6 @@ function Media({
       data-media-opacity={opacity}
       tone={paint.tone}
       emphasis={paint.emphasis}
-      material={paint.material}
       bordered={bordered}
       alignSelf={alignSelf}
       className={className}

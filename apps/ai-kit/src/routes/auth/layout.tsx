@@ -1,21 +1,28 @@
+import { LightModeToggle, Stack } from '@workspace/ds';
 import { AppShell } from '@workspace/ds/app-shell';
-import { Box } from '@workspace/ds/box';
 import { Dot } from '@workspace/ds/dot';
 import { Flex } from '@workspace/ds/flex';
 import { Icon } from '@workspace/ds/icon';
 import { LinkButton } from '@workspace/ds/link-button';
+import { Media } from '@workspace/ds/media';
 import { Text } from '@workspace/ds/text';
+import { useTheme } from '@workspace/ds/theme-provider';
 import { Link, Outlet } from 'react-router';
 
 export default function AuthLayout(): React.ReactElement {
+  const { resolved, setMode } = useTheme();
+
   return (
     <AppShell.Root>
       <AppShell.Main align="center" padding="md" gap="xl">
         <Flex align="center" gap="sm" width="full">
-          <Box variant="contrast" radius="md" p="xs">
+          <Media tone="primary" emphasis="glass">
             <Icon name="sparkles" />
-          </Box>
-          <Text variant="title-sm">Mo AI</Text>
+          </Media>
+          <Text variant="title-sm">Octo UI</Text>
+          <Stack ms="auto">
+            <LightModeToggle value={resolved} onValueChange={setMode} />
+          </Stack>
         </Flex>
         <Outlet />
         <Flex align="center" justify="space-between" gap="md" width="full" wrap="wrap">

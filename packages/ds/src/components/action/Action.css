@@ -64,9 +64,9 @@
       border-color: var(--group-action-border, var(--action-border-color, transparent));
     }
 
-    /* A material draws its top highlight (styles/theme/material.css); a focus ring takes the shadow while focused. */
-    &[data-material] {
-      box-shadow: var(--highlight, 0 0 #0000);
+    /* The glass emphasis draws its top highlight (styles/theme/emphasis.css) over the elevation of the preset or shape; a focus ring takes the shadow while focused. */
+    &[data-emphasis='glass'] {
+      box-shadow: var(--highlight, 0 0 #0000), var(--box-elevation, 0 0 #0000);
     }
 
     /* The row shape. A group's --group-action-* values resize it. */

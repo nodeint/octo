@@ -1,42 +1,30 @@
 /*
- * Material tokens: one set for each translucent level, `frost` (a light control) and `glass` (a floating surface).
- * `solid` has no tokens: its fill is the emphasis's opaque fill. theme/material.css reads these per level.
- * data-appearance-glass (appearance/glass.css) rebinds the `glass` level only; `frost` is not on an axis.
+ * Glass tokens: the translucent fill of `emphasis="glass"`, a floating surface. theme/emphasis.css paints it, and
+ * data-appearance-glass (appearance/glass.css) rebinds these tokens per step.
  * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own values.
  */
 :root {
-  --material-glass-alpha: 50%;
-  --material-glass-filter: blur(40px) saturate(180%);
-  --material-glass-highlight: rgb(255 255 255 / 50%);
-
-  --material-frost-alpha: 80%;
-  --material-frost-filter: blur(12px) saturate(140%);
-  --material-frost-highlight: rgb(255 255 255 / 35%);
+  --glass-alpha: 30%;
+  --glass-filter: blur(40px) saturate(180%);
+  --glass-highlight: rgb(255 255 255 / 100%);
 
   --surface-overlay-filter: blur(8px);
 }
 
 .dark {
-  --material-glass-alpha: 80%;
-  --material-glass-filter: blur(20px) saturate(150%);
-  --material-glass-highlight: rgb(255 255 255 / 8%);
-
-  --material-frost-alpha: 90%;
-  --material-frost-filter: blur(8px) saturate(120%);
-  --material-frost-highlight: rgb(255 255 255 / 6%);
+  --glass-alpha: 80%;
+  --glass-filter: blur(20px) saturate(150%);
+  --glass-highlight: rgb(255 255 255 / 8%);
 }
 
 /*
- * Fallbacks: a solid fill and no blur, for both levels. !important in this layer beats the appearance layer, so no glass
- * step overrides them.
+ * Fallbacks: a solid fill and no blur. !important in this layer beats the appearance layer, so no glass step overrides them.
  */
 @media (prefers-reduced-transparency: reduce) {
   :root,
   .dark {
-    --material-glass-alpha: 100% !important;
-    --material-glass-filter: none !important;
-    --material-frost-alpha: 100% !important;
-    --material-frost-filter: none !important;
+    --glass-alpha: 100% !important;
+    --glass-filter: none !important;
     --surface-overlay-filter: none !important;
   }
 }
@@ -44,10 +32,8 @@
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   :root,
   .dark {
-    --material-glass-alpha: 100% !important;
-    --material-glass-filter: none !important;
-    --material-frost-alpha: 100% !important;
-    --material-frost-filter: none !important;
+    --glass-alpha: 100% !important;
+    --glass-filter: none !important;
     --surface-overlay-filter: none !important;
   }
 }

@@ -99,7 +99,7 @@
     color: var(--fg);
     background-color: color-mix(in oklab, var(--bg) var(--fill-alpha), transparent);
     border-color: var(--box-border-color);
-    /* A material sets --fill-alpha, --highlight and the backdrop (styles/theme/material.css); a solid fill has none. */
+    /* The glass emphasis sets --fill-alpha, --highlight and the backdrop (styles/theme/emphasis.css); other fills keep the reset. */
     box-shadow: var(--highlight, 0 0 #0000), var(--box-elevation, 0 0 #0000);
   }
 }

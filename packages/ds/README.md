@@ -40,16 +40,15 @@ chart.
 
 ## Glass
 
-The translucent fill is the `material` axis, separate from tone and emphasis. `styles/glass.css` declares the tokens of
-its two translucent levels, `frost` and `glass`; `styles/appearance/glass.css` steps the `glass` level through
-`data-appearance-glass`; `styles/theme/material.css` paints `data-material` on any tone and emphasis.
+The glass fill is `emphasis="glass"`, a surface fill that is translucent over the backdrop. `styles/glass.css` declares
+its tokens (`--glass-*`); `styles/appearance/glass.css` steps them through `data-appearance-glass`;
+`styles/theme/emphasis.css` paints `data-emphasis='glass'` on any tone.
 
-- `variant="glass"` is the standard look: `surface` emphasis, `material="glass"`, base tone, edge, and floating shadow.
-- `material="frost"` is a lighter, less blurred fill for a control; `material="solid"` (the default) is opaque.
-- To tint a material, pass `tone` with `emphasis`; `material` beside `variant` overrides the preset's material.
+- `variant="glass"` is the standard look: `emphasis="glass"`, base tone, edge, and floating shadow.
+- To tint the glass, pass `tone` with `emphasis="glass"`.
 - Use `glass` on a floating surface, not on a panel at rest, and do not nest one in another.
 - An ancestor with `opacity` below 1 stops the blur, so a popup around a glass panel does not fade (`recipes/popup.css`
-  selects `data-material='glass'`).
+  selects `data-emphasis='glass'`).
 - Write `-webkit-backdrop-filter` before `backdrop-filter`: the build keeps only the last one when the value is a `var()`.
 
 ## Ring

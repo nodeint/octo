@@ -2,12 +2,12 @@ import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 import { createContext, use } from 'react';
 
-import type { Material, SurfaceEmphasis, SurfacePaint, SurfaceTone } from '../../lib/paint';
+import type { SurfaceEmphasis, SurfacePaint, SurfaceTone } from '../../lib/paint';
 import { resolveSurfacePaint } from '../../lib/paint';
 
 type Align = 'start' | 'end';
 
-type Paint = { tone: SurfaceTone, emphasis: SurfaceEmphasis, material: Material | undefined, bordered: boolean };
+type Paint = { tone: SurfaceTone, emphasis: SurfaceEmphasis, bordered: boolean };
 
 const PaintContext = createContext<Paint>(resolveSurfacePaint({}, 'primary'));
 
@@ -17,12 +17,11 @@ function Root({
   variant,
   tone,
   emphasis,
-  material,
   align = 'start',
   render,
   ...props
 }: Root.Props): React.JSX.Element {
-  const paint = resolveSurfacePaint({ variant, tone, emphasis, material }, 'primary');
+  const paint = resolveSurfacePaint({ variant, tone, emphasis }, 'primary');
   const element = useRender({
     defaultTagName: 'div',
     props: mergeProps<'div'>({ 'data-bubble': 'root', className } as React.ComponentProps<'div'>, props),
@@ -53,7 +52,7 @@ function Content({ className, render, ...props }: Content.Props): React.JSX.Elem
     defaultTagName: 'div',
     props: mergeProps<'div'>({ 'data-bubble': 'content', className } as React.ComponentProps<'div'>, props),
     render,
-    state: { tone: paint.tone, emphasis: paint.emphasis, material: paint.material, bordered: paint.bordered ? 'true' : undefined },
+    state: { tone: paint.tone, emphasis: paint.emphasis, bordered: paint.bordered ? 'true' : undefined },
   });
 }
 

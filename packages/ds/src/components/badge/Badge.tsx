@@ -1,5 +1,5 @@
 import type { ActionEmphasis, ActionTone } from '../../lib/action';
-import { type Material, type Preset, resolvePreset } from '../../lib/paint';
+import { type Preset, resolvePreset } from '../../lib/paint';
 import { Action } from '../action';
 
 type BadgeVariant =
@@ -27,12 +27,12 @@ const BADGE_PRESETS: Record<BadgeVariant, Preset<ActionTone, ActionEmphasis>> = 
   success: { tone: 'success', emphasis: 'solid-subtle' },
   warning: { tone: 'warning', emphasis: 'solid-subtle' },
   info: { tone: 'info', emphasis: 'solid-subtle' },
-  glass: { tone: 'base', emphasis: 'surface', material: 'glass', bordered: true },
+  glass: { tone: 'base', emphasis: 'glass', bordered: true },
 };
 
 type BadgePaint =
-  | { variant?: BadgeVariant, tone?: ActionTone, emphasis?: ActionEmphasis, material?: Material }
-  | ({ variant?: BadgeVariant, material?: Material } & { tone: ActionTone, emphasis: ActionEmphasis });
+  | { variant?: BadgeVariant, tone?: ActionTone, emphasis?: ActionEmphasis }
+  | ({ variant?: BadgeVariant } & { tone: ActionTone, emphasis: ActionEmphasis });
 
 /** Control-h steps only: xs → control-xs · sm → control-sm · md → control-md · lg → control-lg. */
 type BadgeSize = 'xs' | 'sm' | 'md' | 'lg';
@@ -41,7 +41,7 @@ type BadgeSize = 'xs' | 'sm' | 'md' | 'lg';
  * Every `Action.Box` prop, typed for a `span`, except the paint and the size, which the badge takes with its own
  * names. `bordered` keeps the `Action.Box` type: a boolean or one side.
  */
-type BadgeProps = Omit<Action.Box.Props<'span'>, 'variant' | 'tone' | 'emphasis' | 'material' | 'size'>
+type BadgeProps = Omit<Action.Box.Props<'span'>, 'variant' | 'tone' | 'emphasis' | 'size'>
   & BadgePaint
   & {
     /** Default `sm` (compact status chrome). Use `md` to align with control-md rows. */
@@ -52,16 +52,14 @@ function Badge({
   variant,
   tone,
   emphasis,
-  material,
   size = 'xs',
   bordered,
   render,
   ...props
 }: Badge.Props): React.JSX.Element {
-  const paint = resolvePreset(BADGE_PRESETS, { variant, tone, emphasis, material }, 'outline');
+  const paint = resolvePreset(BADGE_PRESETS, { variant, tone, emphasis }, 'outline');
   return (
     <Action.Box<'span'>
-      radius="pill"
       overflow="hidden"
       {...props}
       render={render ?? <span />}
@@ -70,7 +68,6 @@ function Badge({
       size={size}
       tone={paint.tone}
       emphasis={paint.emphasis}
-      material={paint.material}
       bordered={bordered ?? paint.bordered}
     />
   );

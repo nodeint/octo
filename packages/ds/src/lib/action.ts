@@ -2,11 +2,11 @@
  * Paint of an action control (Action, Button, toggle, toolbar button, menu trigger): a tone and an emphasis, or a
  * preset name for one approved pair. The mechanism that resolves a preset is in paint.ts.
  */
-import { type Material, type Preset, type ResolvedPaint, resolvePreset, type SurfaceTone } from './paint';
+import { type Preset, type ResolvedPaint, resolvePreset, type SurfaceTone } from './paint';
 
 /** Every tone an action can be painted with; the curated components narrow it (see `ActionAxes`). */
 type ActionTone = SurfaceTone
-type ActionEmphasis = 'contrast' | 'solid' | 'solid-subtle' | 'surface' | 'ghost' | 'ghost-subtle'
+type ActionEmphasis = 'contrast' | 'solid' | 'solid-subtle' | 'surface' | 'glass' | 'ghost' | 'ghost-subtle'
 
 type ActionVariant =
   | 'primary'
@@ -26,7 +26,7 @@ type ActionAxes =
   | { tone: 'destructive', emphasis: 'solid-subtle' | 'ghost' }
 
 /** What `Action` accepts: a preset, or any tone with any emphasis. */
-type ActionPaint = { variant?: ActionVariant, tone?: ActionTone, emphasis?: ActionEmphasis, material?: Material }
+type ActionPaint = { variant?: ActionVariant, tone?: ActionTone, emphasis?: ActionEmphasis }
 
 /** What `Button` and the controls built on it accept: a preset, or one of the approved pairs. */
 type ApprovedActionPaint =
@@ -45,12 +45,12 @@ const ACTION_PRESETS: Record<ActionVariant, Preset<ActionTone, ActionEmphasis>> 
   ghost: { tone: 'base', emphasis: 'ghost' },
   subtle: { tone: 'base', emphasis: 'ghost-subtle' },
   destructive: { tone: 'destructive', emphasis: 'solid-subtle' },
-  glass: { tone: 'base', emphasis: 'surface', material: 'glass', bordered: true },
+  glass: { tone: 'base', emphasis: 'glass', bordered: true, shadow: 'floating' },
 };
 
 /** Resolve an action preset or axis pair; `fallback` is the component's default preset. */
 function resolveActionPaint(
-  paint: { variant?: ActionVariant, tone?: ActionTone, emphasis?: ActionEmphasis, material?: Material },
+  paint: { variant?: ActionVariant, tone?: ActionTone, emphasis?: ActionEmphasis },
   fallback: ActionVariant,
 ): ResolvedPaint<ActionTone, ActionEmphasis> {
   return resolvePreset(ACTION_PRESETS, paint, fallback);

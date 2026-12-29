@@ -22,7 +22,7 @@ export function meta(): Route.MetaDescriptors {
 
 export default function Login(): React.ReactElement {
   return (
-    <Box variant="glass" shadow="floating" radius="lg" p="xl" width="full" maxWidth="xl">
+    <Box variant="glass" radius="lg" p="xl" width="full" maxWidth="xl">
       <Stack gap="xl">
         <Stack gap="xs">
           <Text render={<h1 />} variant="title-lg">Welcome back.</Text>
@@ -30,12 +30,12 @@ export default function Login(): React.ReactElement {
         </Stack>
 
         <Stack gap="sm">
-          <Button variant="outline" size="lg">
+          <Button variant="glass" size="lg">
             <Icon name="key-round" />
             Continue with passkey
-            <Badge variant="outline" size="sm" ms="auto">Last used</Badge>
+            <Badge variant="secondary" size="sm" ms="auto" >Last used</Badge>
           </Button>
-          <Button variant="outline" size="lg">
+          <Button variant="glass" size="lg">
             <Icon name="shield-check" />
             Continue with work SSO
             <Box ms="auto">

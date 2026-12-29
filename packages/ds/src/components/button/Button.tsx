@@ -14,7 +14,7 @@ type ButtonRadius = 'adaptive' | 'pill';
 /** The layout props of `Action`, except the ones a button owns: its paint, size, shape, radius and border. */
 type ButtonActionProps = Omit<
   Action.Root.Props<'button'>,
-  'variant' | 'tone' | 'emphasis' | 'material' | 'size' | 'shape' | 'radius' | 'bordered' | 'render' | 'className' | 'style'
+  'variant' | 'tone' | 'emphasis' | 'size' | 'shape' | 'radius' | 'bordered' | 'render' | 'className' | 'style'
 >;
 
 type ButtonProps = ButtonPrimitive.Props & ApprovedActionPaint & ButtonActionProps & {

@@ -1,17 +1,22 @@
 /*
  * Shared paint emphasis. A theme (primary, destructive, ...) maps its roles onto the --tone-* slots for
  * [data-tone='<theme>'] in its own file; the element's data-emphasis='<emphasis>' then reads only --tone-* here.
- * Emphasis: contrast, solid, solid-subtle, ghost, ghost-subtle, surface, surface-elevate, surface-secondary.
- * The material of the fill (solid, frost, glass) is a separate axis: theme/material.css.
+ * Emphasis: contrast, solid, solid-subtle, ghost, ghost-subtle, surface, surface-elevate, surface-secondary, glass.
  *
  * Contract: every emphasis declares the full state set, bg, fg and border, each for rest, -hover, -active and -disabled
  * (12 tokens), the way contrast does. The rule below maps only the shared tokens that have no state.
+ */
+/*
+ * Every painted element resets the fill: a translucent emphasis sets these, and a child of a glass surface must not take
+ * its parent's alpha, highlight or backdrop, since custom properties inherit.
  */
 [data-tone] {
   --fg: var(--tone-fg);
   --fg-subtle: var(--tone-fg-subtle);
   --fg-muted: var(--tone-fg-muted);
   --border: var(--tone-border);
+  --fill-alpha: 100%;
+  --highlight: 0 0 #0000;
 }
 
 /* contrast: the inverse of the page, a light fill in the dark theme and a dark fill in the light theme. */
@@ -97,11 +102,13 @@
  *   surface            a panel or card that sits on the page
  *   surface-elevate    a popup or modal above the page
  *   surface-secondary  a band inside a surface, such as a header or footer
+ *   glass              the surface fill, translucent over the backdrop (see below)
  * A tone without its own elevate slot falls back to its background fill.
  */
 [data-emphasis='surface'],
 [data-emphasis='surface-elevate'],
-[data-emphasis='surface-secondary'] {
+[data-emphasis='surface-secondary'],
+[data-emphasis='glass'] {
   --bg-hover: var(--tone-bg-hover);
   --bg-active: var(--tone-bg-active);
   --bg-disabled: var(--tone-bg-disabled);
@@ -125,4 +132,16 @@
 
 [data-emphasis='surface-secondary'] {
   --bg: var(--tone-bg-secondary);
+}
+
+/*
+ * glass: the surface fill with a translucent alpha, a top highlight and a backdrop blur, for a floating surface. The
+ * values come from ../glass.css, and data-appearance-glass steps them.
+ */
+[data-emphasis='glass'] {
+  --bg: var(--tone-bg);
+  --fill-alpha: var(--glass-alpha);
+  --highlight: inset 0 1px 0 0 var(--glass-highlight);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
 }

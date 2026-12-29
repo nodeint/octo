@@ -26,7 +26,7 @@ Check a token's value and declaring file there; this reference states groups and
 | Shape | [shape.md](shape.md) | Radius sets and border width sets |
 | Typography | [typography.md](typography.md) | Font, scale, weight, and leading; knobs; text roles |
 | Elevation | [elevation.md](elevation.md) | Shadow roles and the shadow axis |
-| Glass | [glass.md](glass.md) | The material axis (solid, frost, glass) and the glass appearance axis |
+| Glass | [glass.md](glass.md) | The glass emphasis and the glass appearance axis |
 | State | [state.md](state.md) | Focus and invalid rings and the ring axes |
 | Motion | [motion.md](motion.md) | Durations, easings, z-index, and dim opacity |
 | Appearance | [appearance.md](appearance.md) | Every `data-appearance-*` axis and the groups it rebinds |
