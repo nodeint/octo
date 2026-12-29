@@ -109,7 +109,7 @@ Set `variant`, or `tone` with `emphasis`, not both.
 
 | Prop | Values | Default | Notes |
 | --- | --- | --- | --- |
-| `variant` | `primary`, `contrast`, `outline`, `secondary`, `ghost`, `subtle`, `destructive` | unset | Paints the strip; the default `variant` of `Button`, `MenuTrigger`, and `MenuButton` |
+| `variant` | `primary`, `contrast`, `outline`, `base`, `ghost`, `subtle`, `destructive` | unset | Paints the strip; the default `variant` of `Button`, `MenuTrigger`, and `MenuButton` |
 | `tone` | Any surface tone | `base` | The tone that paints the strip; not with `variant` |
 | `emphasis` | Any surface emphasis | `surface` | How the strip is painted; not with `variant` |
 | `size` | `xs`, `sm`, `md`, `lg` | `md` | One step of the control scale for every item |

@@ -120,7 +120,7 @@ function RevealStrip(): React.JSX.Element {
 
   return (
     <Stack gap="lg" align="start">
-      <Button variant="secondary" size="sm" onClick={() => setCurrent(REVEAL_TARGET)}>{`Select Item ${REVEAL_TARGET}`}</Button>
+      <Button variant="base" size="sm" onClick={() => setCurrent(REVEAL_TARGET)}>{`Select Item ${REVEAL_TARGET}`}</Button>
       <Scrollable.Root revealAttribute="aria-current" style={{ width: FRAME_WIDTH }}>
         <ArrowGlyph edge="start" orientation="horizontal" />
         <Scrollable.Viewport>

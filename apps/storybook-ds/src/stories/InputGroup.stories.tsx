@@ -227,7 +227,7 @@ export const Buttons: Story = {
       <InputGroup.Root {...args}>
         <Input placeholder="Type to search..." aria-label="Search" />
         <InputGroup.Addon align="inline-end">
-          <InputGroup.Button variant="secondary">Search</InputGroup.Button>
+          <InputGroup.Button variant="base">Search</InputGroup.Button>
         </InputGroup.Addon>
       </InputGroup.Root>
       <InputGroup.Root {...args}>

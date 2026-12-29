@@ -151,7 +151,7 @@ and the rest.
 
 | Prop | Values | Default | Notes |
 | --- | --- | --- | --- |
-| `variant` | See [`Button`](button.md) | `secondary` | An action preset |
+| `variant` | See [`Button`](button.md) | `base` | An action preset |
 | `tone`, `emphasis` | Approved pairs of [`Button`](button.md) | unset | Replace `variant` |
 | `size` | `xs`, `sm`, `md`, `lg` | `md` | The control size |
 | `shape` | `default`, `icon` | `default` | `icon` is a square of the control height |

@@ -153,7 +153,7 @@ type DayProps = {
 const DAY_PAINT = {
   selected: { variant: 'primary' },
   band: { tone: 'primary', emphasis: 'solid-subtle' },
-  today: { variant: 'secondary' },
+  today: { variant: 'base' },
   muted: { variant: 'subtle' },
   plain: { variant: 'ghost' },
 } as const;

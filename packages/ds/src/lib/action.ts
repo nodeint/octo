@@ -12,7 +12,7 @@ type ActionVariant =
   | 'primary'
   | 'contrast'
   | 'outline'
-  | 'secondary'
+  | 'base'
   | 'ghost'
   | 'subtle'
   | 'destructive'
@@ -40,7 +40,7 @@ type TogglePaint =
 const ACTION_PRESETS: Record<ActionVariant, Preset<ActionTone, ActionEmphasis>> = {
   primary: { tone: 'primary', emphasis: 'solid' },
   contrast: { tone: 'base', emphasis: 'contrast' },
-  secondary: { tone: 'base', emphasis: 'solid-subtle' },
+  base: { tone: 'base', emphasis: 'solid-subtle' },
   outline: { tone: 'base', emphasis: 'ghost', bordered: true },
   ghost: { tone: 'base', emphasis: 'ghost' },
   subtle: { tone: 'base', emphasis: 'ghost-subtle' },

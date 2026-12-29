@@ -5,7 +5,7 @@ import { expect, userEvent } from 'storybook/test';
 
 import { Matrix } from '../support/matrix';
 
-const VARIANTS = ['primary', 'contrast', 'secondary', 'outline', 'ghost', 'subtle', 'destructive'] as const;
+const VARIANTS = ['primary', 'contrast', 'base', 'outline', 'ghost', 'subtle', 'destructive'] as const;
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
 const SHAPES = ['default', 'icon'] as const;
 

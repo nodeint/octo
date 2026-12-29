@@ -2,7 +2,7 @@ import { Action } from '../action';
 import { Stack } from '../stack';
 
 function Root(props: Root.Props): React.JSX.Element {
-  return <Action.Box<'kbd'> render={<kbd />} data-kbd="root" size="sm" variant='secondary' {...props} />;
+  return <Action.Box<'kbd'> render={<kbd />} data-kbd="root" size="sm" variant='base' {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Kbd.Root.Props`

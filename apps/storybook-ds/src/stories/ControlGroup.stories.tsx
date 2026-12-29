@@ -39,7 +39,7 @@ const FRAME_PROPS: Record<(typeof FRAMES)[number], Pick<ControlGroup.Root.Props,
  * `inset` and `separated` keep their border.
  */
 function itemVariant(variant: ControlGroup.Variant): Button.Props['variant'] {
-  return variant === 'grouped' ? 'secondary' : 'outline';
+  return variant === 'grouped' ? 'base' : 'outline';
 }
 
 /** A group with its frame bordered, in the variants that have a frame. */
@@ -294,8 +294,8 @@ export const Disabled: Story = {
   },
   render: () => (
     <ControlGroup.Root variant="grouped" bordered aria-label="Edit history">
-      <Button variant="secondary">Undo</Button>
-      <Button variant="secondary" disabled>Redo</Button>
+      <Button variant="base">Undo</Button>
+      <Button variant="base" disabled>Redo</Button>
     </ControlGroup.Root>
   ),
 };
@@ -364,13 +364,13 @@ export const Sections: Story = {
       {(variant, orientation) => (
         <ControlGroup.Root variant={variant} orientation={orientation} bordered aria-label={`${orientation} formatting`}>
           <ControlGroup.Section aria-label="Style">
-            <Toggle variant="secondary">Bold</Toggle>
-            <Toggle variant="secondary">Italic</Toggle>
+            <Toggle variant="base">Bold</Toggle>
+            <Toggle variant="base">Italic</Toggle>
           </ControlGroup.Section>
           <ControlGroup.Separator orientation={orientation === 'horizontal' ? 'vertical' : 'horizontal'} />
           <ControlGroup.Section aria-label="History">
-            <Button variant="secondary">Undo</Button>
-            <Button variant="secondary">Redo</Button>
+            <Button variant="base">Undo</Button>
+            <Button variant="base">Redo</Button>
           </ControlGroup.Section>
         </ControlGroup.Root>
       )}
@@ -404,9 +404,9 @@ export const ItemRadius: Story = {
     <ByVariant variants={RADII}>
       {(radius) => (
         <ControlGroup.Root variant="grouped" size="sm" bordered aria-label={`${radius} zoom`}>
-          <Button variant="secondary" radius={radius}>Zoom out</Button>
-          <Button variant="secondary" radius={radius}>Reset</Button>
-          <Button variant="secondary" radius={radius}>Zoom in</Button>
+          <Button variant="base" radius={radius}>Zoom out</Button>
+          <Button variant="base" radius={radius}>Reset</Button>
+          <Button variant="base" radius={radius}>Zoom in</Button>
         </ControlGroup.Root>
       )}
     </ByVariant>
@@ -440,7 +440,7 @@ export const SelectionBar: Story = {
   render: () => (
     <ControlGroup.Root variant="inset" size="sm" tone="base" emphasis="surface" bordered aria-label="Selection">
       <ControlGroup.Text>1 selected</ControlGroup.Text>
-      <Button variant="secondary">Select all</Button>
+      <Button variant="base">Select all</Button>
       <Button variant="ghost">Download</Button>
       <Button variant="ghost">Move to</Button>
       <Button tone="destructive" emphasis="ghost">Delete</Button>

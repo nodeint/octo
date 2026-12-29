@@ -9,7 +9,7 @@ import type { Flex } from '../flex';
 
 type TextButtonUnderline = 'none' | 'hover' | 'always';
 type TextButtonEmphasis = 'ghost' | 'ghost-subtle';
-/** The presets that stay distinct with no fill and no border; `Button`'s `outline` and `secondary` read as `ghost`. */
+/** The presets that stay distinct with no fill and no border; `Button`'s `outline` and `base` read as `ghost`. */
 type TextButtonVariant = 'primary' | 'ghost' | 'subtle' | 'destructive' | 'info' | 'success' | 'warning';
 
 const TEXT_BUTTON_PRESETS: Record<TextButtonVariant, { tone: SurfaceTone, emphasis: TextButtonEmphasis }> = {

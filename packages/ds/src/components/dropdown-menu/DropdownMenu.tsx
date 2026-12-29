@@ -31,7 +31,7 @@ namespace Root {
 function Trigger({
   size = 'md',
   shape = 'default',
-  variant = 'secondary',
+  variant = 'base',
   tone,
   emphasis,
   flush,

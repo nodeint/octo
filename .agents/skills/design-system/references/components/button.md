@@ -29,7 +29,7 @@ so it never submits a form unless `type="submit"`.
 | --- | --- | --- | --- |
 | `primary` | `primary` | `solid` | The main action of a view |
 | `contrast` | `base` | `contrast` | A high-contrast alternative to primary |
-| `secondary` | `base` | `solid-subtle` | A supporting action |
+| `base` | `base` | `solid-subtle` | A supporting action |
 | `outline` | `base` | `ghost`, bordered | A bordered supporting action |
 | `ghost` | `base` | `ghost` | A low-emphasis action with no border |
 | `subtle` | `base` | `ghost-subtle` | The quietest action |

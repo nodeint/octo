@@ -58,7 +58,7 @@ A floating bar whose items keep their own look and sit inside one frame:
 ```tsx
 <ControlGroup.Root variant="inset" size="sm" tone="base" emphasis="surface" bordered aria-label="Selection">
   <ControlGroup.Text>1 selected</ControlGroup.Text>
-  <Button variant="secondary">Select all</Button>
+  <Button variant="base">Select all</Button>
   <Button variant="ghost">Download</Button>
   <Button tone="destructive" emphasis="ghost">Delete</Button>
 </ControlGroup.Root>

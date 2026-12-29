@@ -44,7 +44,7 @@ function Chip({ label, value }: { label: string; value: Span }): React.JSX.Eleme
   const { isActive, isDisabled, select } = DatePicker.usePreset(value, { closeOnSelect: false });
   return (
     <Action.Root<'button'>
-      variant={isActive ? 'secondary' : 'outline'}
+      variant={isActive ? 'base' : 'outline'}
       size="sm"
       render={<button type="button" />}
       aria-pressed={isActive}

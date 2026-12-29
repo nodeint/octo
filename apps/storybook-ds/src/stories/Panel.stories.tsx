@@ -380,7 +380,7 @@ export const FigureActions: Story = {
           <Panel.Figure>
             <Cover />
             <Panel.FigureAction>
-              <Button size="sm" variant="secondary">Featured</Button>
+              <Button size="sm" variant="base">Featured</Button>
             </Panel.FigureAction>
           </Panel.Figure>
           <Panel.Body>The action stays visible.</Panel.Body>

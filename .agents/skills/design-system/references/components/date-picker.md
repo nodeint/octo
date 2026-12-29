@@ -117,7 +117,7 @@ function Chip({ label, value }: { label: string; value: Span }) {
   const { isActive, isDisabled, select } = DatePicker.usePreset(value, { closeOnSelect: false });
   return (
     <Button
-      variant={isActive ? 'secondary' : 'outline'}
+      variant={isActive ? 'base' : 'outline'}
       size="sm"
       aria-pressed={isActive}
       disabled={isDisabled}

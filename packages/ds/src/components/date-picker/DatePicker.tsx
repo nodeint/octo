@@ -407,7 +407,7 @@ function Preset(
   return (
     <Action.Root<'button'>
       data-date-picker="preset"
-      variant={preset.isActive ? 'secondary' : 'ghost'}
+      variant={preset.isActive ? 'base' : 'ghost'}
       size="sm"
       justify="flex-start"
       data-active={preset.isActive ? '' : undefined}

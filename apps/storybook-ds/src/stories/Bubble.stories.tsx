@@ -157,7 +157,7 @@ function Choices() {
         {CHOICES.map((choice) => (
           <Bubble.Root key={choice} align="end">
             <Button
-              variant="secondary"
+              variant="base"
               onClick={() => {
                 setPicked(choice);
               }}

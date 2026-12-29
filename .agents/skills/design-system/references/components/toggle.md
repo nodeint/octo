@@ -60,9 +60,9 @@ A toggle that turns primary while pressed:
 
 | Prop | Values | Default | Notes |
 | --- | --- | --- | --- |
-| `variant` | `primary`, `contrast`, `secondary`, `outline`, `ghost`, `subtle`, `destructive` | `subtle` | An action preset |
+| `variant` | `primary`, `contrast`, `base`, `outline`, `ghost`, `subtle`, `destructive` | `subtle` | An action preset |
 | `emphasis` | `ghost` | unset | Replaces `variant` |
-| `pressedVariant` | `primary`, `contrast`, `secondary`, `outline`, `ghost`, `subtle`, `destructive` | unset | An action preset for the pressed toggle |
+| `pressedVariant` | `primary`, `contrast`, `base`, `outline`, `ghost`, `subtle`, `destructive` | unset | An action preset for the pressed toggle |
 | `size` | `xs`, `sm`, `md`, `lg` | `md` | Height, padding, gap, radius, and text step |
 | `shape` | `default`, `icon` | `default` | `icon` is a square of the control height |
 | `fillIcon` | `boolean` | `false` | Fill the glyph while pressed |

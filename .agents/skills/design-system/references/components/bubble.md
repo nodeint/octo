@@ -57,10 +57,10 @@ import { Button } from '@workspace/ds/button';
 
 <Bubble.Group>
   <Bubble.Root align="end">
-    <Button variant="secondary" onClick={resetPassword}>I forgot my password</Button>
+    <Button variant="base" onClick={resetPassword}>I forgot my password</Button>
   </Bubble.Root>
   <Bubble.Root align="end">
-    <Button variant="secondary" onClick={contactSupport}>Talk to a human</Button>
+    <Button variant="base" onClick={contactSupport}>Talk to a human</Button>
   </Bubble.Root>
 </Bubble.Group>
 ```

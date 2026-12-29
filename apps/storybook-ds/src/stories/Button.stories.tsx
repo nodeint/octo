@@ -9,7 +9,7 @@ import { PlusIcon } from '../support/icons';
 import { Captioned, Matrix } from '../support/matrix';
 import { browserPointer } from '../support/pointer';
 
-const VARIANTS = ['primary', 'contrast', 'secondary', 'outline', 'ghost', 'subtle', 'destructive'] as const;
+const VARIANTS = ['primary', 'contrast', 'base', 'outline', 'ghost', 'subtle', 'destructive'] as const;
 const TONES = ['base', 'primary', 'destructive'] as const;
 const EMPHASES = ['solid', 'solid-subtle', 'ghost', 'ghost-subtle', 'contrast'] as const;
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
@@ -19,7 +19,7 @@ const JUSTIFICATIONS = ['flex-start', 'center', 'flex-end', 'space-between', 'sp
 const PRESET_AXES = {
   primary: 'primary / solid',
   contrast: 'base / contrast',
-  secondary: 'base / solid-subtle',
+  base: 'base / solid-subtle',
   outline: 'base / ghost + bordered',
   ghost: 'base / ghost',
   subtle: 'base / ghost-subtle',

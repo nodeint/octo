@@ -222,7 +222,7 @@ export const MediaWithAction: Story = {
       <Card.Media>
         <Media size="fill" ratio="16:9" variant="primary" />
         <Card.MediaAction>
-          <Button size="sm" variant="secondary">Featured</Button>
+          <Button size="sm" variant="base">Featured</Button>
         </Card.MediaAction>
       </Card.Media>
       <Card.Header>
