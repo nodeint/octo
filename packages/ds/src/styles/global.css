@@ -1,6 +1,6 @@
 /*
- * Standard reset: removes browser default styling so components render the same everywhere.
- * Structural only; anything that reads a design token (colors, fonts, focus ring) lives in base.css.
+ * Base: the reset comes first (structure only), then page defaults that read design tokens.
+ * Order matters: the page defaults follow the reset so they override it.
  */
 
 *,
@@ -147,7 +147,7 @@ textarea,
 
 ::placeholder {
   opacity: 1;
-  color: color-mix(in oklab, currentColor 50%, transparent);
+  color: var(--placeholder);
 }
 
 textarea {
@@ -217,3 +217,28 @@ summary {
 [hidden]:where(:not([hidden='until-found'])) {
   display: none !important;
 }
+
+*,
+::before,
+::after {
+  border-color: var(--base-border-subtle);
+  outline-color: color-mix(in oklab, var(--ring-color) 50%, transparent);
+}
+
+html {
+  font-family: var(--font-content);
+}
+
+body {
+  background-color: var(--base-bg);
+  color: var(--fg);
+  font-size: var(--role-body-size);
+  line-height: var(--role-body-leading);
+  letter-spacing: var(--role-body-tracking);
+  font-weight: var(--role-body-weight);
+}
+
+button {
+  cursor: pointer;
+}
+

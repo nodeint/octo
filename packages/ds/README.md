@@ -4,7 +4,7 @@ Design system: tokens, variants, recipes, appearance axes, and base styles.
 Entry: `@workspace/ds/styles.css`. It declares the cascade layers; the consumer imports its component CSS into
 `components`.
 
-Folders: `theme/`, `layout/`, `variants/`, `recipes/`, `appearance/`, plus `reset.css`, `base.css`, `typography.css`,
+Folders: `theme/`, `layout/`, `variants/`, `recipes/`, `appearance/`, plus `global.css` (reset and page defaults), `typography.css`,
 `components.css`, `utilities.css`.
 
 ## Appearance
@@ -84,4 +84,4 @@ Component CSS selects a part of a component by a `data-<component>` attribute, n
 - Three things stay classes: the override classes in `utilities.css`, the `.dark` theme switch, and the `className`
   prop, which a consumer uses for its own layout. A component does not select its own `className`.
 
-`pnpm lint:css` enforces this with `octo/data-hook-selector` in component, recipe and `base.css` files.
+`pnpm lint:css` enforces this with `octo/data-hook-selector` in component, recipe and `global.css` files.

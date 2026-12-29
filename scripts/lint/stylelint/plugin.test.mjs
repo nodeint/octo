@@ -35,8 +35,8 @@ test('derives the theme axis of a swatches file on a POSIX path', () => {
   });
 });
 
-test('classifies base.css as a consumer', () => {
-  expect(classifyFile('/r/src/styles/base.css', path.posix)).toEqual({
+test('classifies global.css as a consumer', () => {
+  expect(classifyFile('/r/src/styles/global.css', path.posix)).toEqual({
     kind: 'consumer',
     stylesDir: '/r/src/styles',
   });

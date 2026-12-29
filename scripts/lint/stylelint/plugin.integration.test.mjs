@@ -106,8 +106,8 @@ test('errors on .dark in a component', async () => {
   ]);
 });
 
-test('errors on .dark in base.css', async () => {
-  expect(await lint('src/styles/base.css', '.dark .x { color: red; }')).toEqual([
+test('errors on .dark in global.css', async () => {
+  expect(await lint('src/styles/global.css', '.dark .x { color: red; }')).toEqual([
     expect.stringMatching(/^error: .*\.dark/),
   ]);
 });

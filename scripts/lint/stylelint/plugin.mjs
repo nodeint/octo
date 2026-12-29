@@ -1,12 +1,12 @@
 /**
  * Local Stylelint plugin for the `@workspace/ds` token axes.
  *
- * - `octo/token-tier`: a component, recipe, `base.css` or `utilities.css` must not read a raw color scale
+ * - `octo/token-tier`: a component, recipe, `global.css` or `utilities.css` must not read a raw color scale
  *   (`styles/swatches/` and the `--base-<n>` steps in `styles/theme/base.css`); it reads a theme role. A theme file
  *   (`styles/theme/`, `styles/swatches/`) reads only theme tokens, and `styles/dimension.css` (the layout axis) reads only layout tokens.
- * - `octo/no-theme-selector`: component, recipe, and `base.css` files must not select `.dark`.
+ * - `octo/no-theme-selector`: component, recipe, and `global.css` files must not select `.dark`.
  *   `utilities.css` may select it.
- * - `octo/data-hook-selector`: component, recipe, and `base.css` files must not select a class or `data-slot`;
+ * - `octo/data-hook-selector`: component, recipe, and `global.css` files must not select a class or `data-slot`;
  *   they select a part by its `data-<component>` attribute. `utilities.css` keeps its classes.
  *
  * A token's axis is the place of the file that declares it in `packages/ds`: `styles/theme/` and `styles/swatches/` are the theme axis, `styles/dimension.css` is the layout axis.
@@ -100,7 +100,7 @@ export function classifyFile(file, pathApi = path) {
       const source = AXIS_SOURCES.find(({ dirs, files }) =>
         (trail.length > 1 && dirs.includes(trail[0])) || (trail.length === 1 && files.includes(trail[0])));
       if (source) return { kind: 'token', axis: source.axis, stylesDir: current };
-      if (trail.length === 1 && trail[0] === 'base.css') return { kind: 'consumer', stylesDir: current };
+      if (trail.length === 1 && trail[0] === 'global.css') return { kind: 'consumer', stylesDir: current };
       if (trail.length === 1 && trail[0] === 'utilities.css') {
         return { kind: 'consumer', utilities: true, stylesDir: current };
       }
