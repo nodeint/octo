@@ -4,26 +4,26 @@
  * `off` paints the solid fill. Scrim blur does not follow the axis.
  */
 :root[data-appearance-glass='soft'] {
-  --surface-glass-alpha: 75%;
-  --surface-glass-filter: blur(24px) saturate(160%);
+  --material-glass-alpha: 75%;
+  --material-glass-filter: blur(24px) saturate(160%);
 }
 
 .dark[data-appearance-glass='soft'] {
-  --surface-glass-alpha: 90%;
-  --surface-glass-filter: blur(12px) saturate(130%);
+  --material-glass-alpha: 90%;
+  --material-glass-filter: blur(12px) saturate(130%);
 }
 
 :root[data-appearance-glass='strong'] {
-  --surface-glass-alpha: 35%;
-  --surface-glass-filter: blur(48px) saturate(200%);
+  --material-glass-alpha: 35%;
+  --material-glass-filter: blur(48px) saturate(200%);
 }
 
 .dark[data-appearance-glass='strong'] {
-  --surface-glass-alpha: 65%;
-  --surface-glass-filter: blur(28px) saturate(180%);
+  --material-glass-alpha: 65%;
+  --material-glass-filter: blur(28px) saturate(180%);
 }
 
 :root[data-appearance-glass='off'] {
-  --surface-glass-alpha: 100%;
-  --surface-glass-filter: none;
+  --material-glass-alpha: 100%;
+  --material-glass-filter: none;
 }

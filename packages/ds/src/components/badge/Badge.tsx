@@ -20,12 +20,13 @@ function Badge({
   variant,
   tone,
   emphasis,
+  material,
   size = 'xs',
   bordered,
   render,
   ...props
 }: Badge.Props): React.JSX.Element {
-  const paint = resolveSurfacePaint({ variant, tone, emphasis }, 'outline');
+  const paint = resolveSurfacePaint({ variant, tone, emphasis, material }, 'outline');
   return useRender({
     defaultTagName: 'span',
     props: mergeProps<'span'>(
@@ -42,6 +43,7 @@ function Badge({
       size,
       tone: paint.tone,
       emphasis: paint.emphasis,
+      material: paint.material,
       bordered: (bordered ?? paint.bordered) || undefined,
     },
   });

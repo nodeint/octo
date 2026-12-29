@@ -94,7 +94,8 @@ function Content({ className, width, ...props }: Content.Props): React.JSX.Eleme
       data-popup-width={width}
       size="md"
       tone="base"
-      emphasis="surface-glass"
+      emphasis="surface"
+      material="glass"
       shadow="floating"
       className={className}
       {...props}

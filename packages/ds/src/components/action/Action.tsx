@@ -3,7 +3,7 @@ import { useRender } from '@base-ui/react/use-render';
 
 import { type ActionPaint, resolveActionPaint, withDefaultVariant } from '../../lib/action';
 import { toBoxState } from '../../lib/box-state';
-import type { SurfaceEmphasis, SurfaceTone } from '../../lib/paint';
+import type { Material, SurfaceEmphasis, SurfaceTone } from '../../lib/paint';
 import type { BoxPaddingProps, BoxStyleProps } from '../../types';
 import type { Box as BoxStyles } from '../box';
 import type { Flex } from '../flex';
@@ -81,12 +81,15 @@ type ActionProps<Element extends React.ElementType = 'div'> = ActionBoxProps<Ele
 
 /** The tone, emphasis and border edge an action draws. Without `variant`, `tone` and `emphasis` it is `primary`. */
 function resolveActionBoxPaint(
-  input: { variant?: ActionPaint['variant'], tone?: ActionPaint['tone'], emphasis?: ActionPaint['emphasis'] },
+  input: ActionPaint,
   bordered: BoxStyles.Bordered | undefined
-): { paint: { tone: SurfaceTone, emphasis: SurfaceEmphasis }, edge: BoxStyles.Bordered | undefined } {
+): {
+  paint: { tone: SurfaceTone, emphasis: SurfaceEmphasis, material: Material | undefined }
+  edge: BoxStyles.Bordered | undefined
+} {
   const resolved = resolveActionPaint(input, 'primary');
   return {
-    paint: { tone: resolved.tone, emphasis: resolved.emphasis },
+    paint: { tone: resolved.tone, emphasis: resolved.emphasis, material: resolved.material },
     edge: bordered ?? (resolved.bordered ? true : undefined),
   };
 }
@@ -94,7 +97,7 @@ function resolveActionBoxPaint(
 type ActionOwn = {
   interactive: boolean
   className: string | undefined
-  paint: { tone: SurfaceTone, emphasis: SurfaceEmphasis }
+  paint: { tone: SurfaceTone, emphasis: SurfaceEmphasis, material: Material | undefined }
   edge: BoxStyles.Bordered | undefined
   size: ActionSize | undefined
   shape: ActionShape | undefined
@@ -112,6 +115,7 @@ function mergeActionProps(own: ActionOwn, props: React.ComponentProps<'div'>): R
   const owned = {
     'data-tone': own.paint.tone,
     'data-emphasis': own.paint.emphasis,
+    'data-material': own.paint.material,
     'data-bordered': own.edge ? true : undefined,
     'data-action-size': own.size,
     'data-shape': own.shape,
@@ -139,7 +143,7 @@ function mergeActionProps(own: ActionOwn, props: React.ComponentProps<'div'>): R
 /** The props, the paint and the layout that `Action` and `ActionBox` share; `interactive` is the only difference. */
 function renderAction({
   interactive,
-  variant, tone, emphasis, size, shape, justify, underline, flush, bleed, width, height,
+  variant, tone, emphasis, material, size, shape, justify, underline, flush, bleed, width, height,
   radius, radiusTop, radiusBottom, radiusStart, radiusEnd,
   radiusTopStart, radiusTopEnd, radiusBottomStart, radiusBottomEnd,
   shadow, z, position, top, bottom, overflow, overflowX, overflowY, flex, alignSelf, gap,
@@ -147,7 +151,7 @@ function renderAction({
   className, render,
   ...props
 }: ActionProps & { interactive: boolean }): React.JSX.Element {
-  const { paint, edge } = resolveActionBoxPaint({ variant, tone, emphasis }, bordered);
+  const { paint, edge } = resolveActionBoxPaint({ variant, tone, emphasis, material }, bordered);
   return useRender({
     defaultTagName: 'div',
     props: mergeActionProps(
@@ -157,6 +161,7 @@ function renderAction({
     state: toBoxState({
       tone: paint.tone,
       emphasis: paint.emphasis,
+      material: paint.material,
       edge,
       bleed,
       width,

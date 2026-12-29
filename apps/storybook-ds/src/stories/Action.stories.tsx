@@ -5,7 +5,7 @@ import { Text } from '@workspace/ds/text';
 
 import { Captioned, Framed, Matrix } from '../support/matrix';
 
-const VARIANTS = ['primary', 'secondary', 'outline', 'ghost', 'subtle', 'destructive'] as const;
+const VARIANTS = ['primary', 'secondary', 'outline', 'ghost', 'subtle', 'destructive', 'glass'] as const;
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
 const PADDINGS = ['xs', 'sm', 'md', 'lg'] as const;
 const GAPS = ['0', ...SIZES] as const;
@@ -31,6 +31,7 @@ const meta = {
     height: { control: 'select', options: SIZES, description: 'Height, a step of `--control-h-*`, or `full`.' },
     radius: { control: 'select', options: RADII, description: 'Corner radius, a step of `--action-radius-*`, or `pill` for fully rounded ends.' },
     bordered: { control: 'boolean', description: 'Draws the border in the paint\'s border color.' },
+    material: { control: 'inline-radio', options: [undefined, 'solid', 'frost', 'glass'], description: 'The translucent level of the fill. `glass` is the floating material; `frost` a lighter control. Beside `variant` it overrides the preset.' },
     flush: { control: 'select', options: FLUSHES, description: 'Pulls the action out by its inline padding on one side, or both with `x`.' },
     alignSelf: { control: 'select', options: [undefined, ...ALIGN_SELVES], description: 'The cross axis placement in a flex or grid container. See the `AlignSelves` story.' },
     ...Object.fromEntries(HIDDEN.map((name) => [name, { table: { disable: true } }])),

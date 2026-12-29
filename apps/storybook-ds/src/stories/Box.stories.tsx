@@ -24,6 +24,7 @@ const BREAKPOINTS = ['sm', 'md', 'lg'] as const;
 const VISIBILITY_PROPS = ['hideBelow', 'hideFrom'] as const;
 const ALIGN_SELVES = ['start', 'center', 'end', 'stretch', 'baseline'] as const;
 const EMPHASES = ['solid', 'solid-subtle', 'ghost', 'ghost-subtle'] as const;
+const MATERIALS = ['solid', 'frost', 'glass'] as const;
 const VARIANTS = [
   'primary',
   'secondary',
@@ -57,7 +58,8 @@ const meta = {
   argTypes: {
     variant: { control: 'select', options: [undefined, ...VARIANTS] , description: 'A preset tone and emphasis pair.' },
     tone: { control: 'select', options: [undefined, ...SEMANTIC_TONES, ...SWATCH_TONES] , description: 'Which colors. Pass it with `emphasis`.' },
-    emphasis: { control: 'select', options: [undefined, ...EMPHASES, 'surface-glass'] , description: 'How the colors are painted. Pass it with `tone`.' },
+    emphasis: { control: 'select', options: [undefined, ...EMPHASES] , description: 'How the colors are painted. Pass it with `tone`.' },
+    material: { control: 'inline-radio', options: [undefined, ...MATERIALS], description: 'The translucent level of the fill: `solid` (opaque), `frost` (a light control) or `glass` (a floating surface).' },
     width: { control: 'select', options: [undefined, ...SIZES] , description: 'A step of the `--surface-w-*` scale, `full`, or `screen` for the viewport width.' },
     height: { control: 'select', options: [undefined, ...HEIGHTS, 'full', 'screen'] , description: 'A step of the `--surface-h-*` scale, `full`, or `screen` for the viewport height.' },
     radius: { control: 'select', options: [undefined, ...RADII] , description: 'Rounds every corner.' },
@@ -204,6 +206,7 @@ export const SwatchTones: Story = {
 const GLASS_BACKDROP_TONES = ['blue', 'crimson', 'yellow', 'jade', 'violet', 'gray'] as const;
 const GLASS_TINTS = ['primary', 'info', 'warning', 'destructive'] as const;
 const GLASS_SHADOWS = ['none', 'overlay'] as const;
+const GLASS_MATERIALS = ['frost', 'glass'] as const;
 
 /** Busy color blocks and text to sit behind glass, so its blur and fill show. */
 function GlassBackdrop(): React.JSX.Element {
@@ -224,7 +227,7 @@ export const Glass: Story = {
     docs: {
       description: {
         story:
-          '`variant="glass"` is a translucent, blurred surface with its own edge and floating shadow, for a surface that floats over content. `shadow` overrides the elevation, and `tone` with `emphasis="surface-glass"` tints it.',
+          '`variant="glass"` is a translucent, blurred surface with its own edge and floating shadow, for a surface that floats over content. `shadow` overrides the elevation. `material` sets the level on its own: `frost` is a lighter blur for a control, and `tone` with `emphasis="surface"` tints either one.',
       },
     },
   },
@@ -245,7 +248,12 @@ export const Glass: Story = {
         </Stack>
         <Stack orientation="horizontal" gap="md">
           {GLASS_TINTS.map((tone) => (
-            <Sample key={tone} tone={tone} emphasis="surface-glass" bordered shadow="floating" radius="md" style={{ flex: 1 }} label={tone} />
+            <Sample key={tone} tone={tone} emphasis="surface" material="glass" bordered shadow="floating" radius="md" style={{ flex: 1 }} label={tone} />
+          ))}
+        </Stack>
+        <Stack orientation="horizontal" gap="md">
+          {GLASS_MATERIALS.map((material) => (
+            <Sample key={material} tone="base" emphasis="surface" material={material} bordered radius="md" style={{ flex: 1 }} label={`material="${material}"`} />
           ))}
         </Stack>
       </Stack>

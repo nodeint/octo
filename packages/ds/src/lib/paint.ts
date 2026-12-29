@@ -38,7 +38,13 @@ type SwatchTone =
   | 'olive'
   | 'sand'
 type SurfaceTone = 'base' | 'primary' | 'destructive' | 'success' | 'warning' | 'info' | SwatchTone
-type SurfaceEmphasis = 'solid' | 'solid-subtle' | 'ghost' | 'ghost-subtle' | 'surface' | 'surface-elevate' | 'surface-secondary' | 'surface-glass' | 'contrast';
+type SurfaceEmphasis = 'solid' | 'solid-subtle' | 'ghost' | 'ghost-subtle' | 'surface' | 'surface-elevate' | 'surface-secondary' | 'contrast';
+
+/**
+ * The material of the fill: how opaque it is and whether it blurs what is behind it. An axis of its own, beside tone
+ * and emphasis. `solid` is the opaque fill; `frost` is a light translucent control; `glass` is the floating material.
+ */
+type Material = 'solid' | 'frost' | 'glass';
 
 type SurfaceVariant =
   | 'primary'
@@ -56,9 +62,10 @@ type SurfaceVariant =
 /** The exposed tone and emphasis pairs: every emphasis takes every tone. */
 type SurfaceAxes = { tone: SurfaceTone, emphasis: SurfaceEmphasis }
 
+/** A material beside a `variant` overrides the preset's material; beside `tone` and `emphasis` it is the only one. */
 type SurfacePaint =
-  | { variant?: SurfaceVariant, tone?: SurfaceTone, emphasis?: SurfaceEmphasis }
-  | ({ variant?: SurfaceVariant } & SurfaceAxes)
+  | { variant?: SurfaceVariant, tone?: SurfaceTone, emphasis?: SurfaceEmphasis, material?: Material }
+  | ({ variant?: SurfaceVariant, material?: Material } & SurfaceAxes)
 
 const SURFACE_PRESETS: Record<SurfaceVariant, Preset<SurfaceTone, SurfaceEmphasis>> = {
   primary: { tone: 'primary', emphasis: 'solid' },
@@ -71,23 +78,25 @@ const SURFACE_PRESETS: Record<SurfaceVariant, Preset<SurfaceTone, SurfaceEmphasi
   success: { tone: 'success', emphasis: 'solid-subtle' },
   warning: { tone: 'warning', emphasis: 'solid-subtle' },
   info: { tone: 'info', emphasis: 'solid-subtle' },
-  glass: { tone: 'base', emphasis: 'surface-glass', bordered: true, shadow: 'floating' },
+  glass: { tone: 'base', emphasis: 'surface', material: 'glass', bordered: true, shadow: 'floating' },
 };
 
 /** Resolve a surface preset or axis pair; `fallback` is the component's default preset. */
 function resolveSurfacePaint(
-  paint: { variant?: SurfaceVariant, tone?: SurfaceTone, emphasis?: SurfaceEmphasis },
+  paint: { variant?: SurfaceVariant, tone?: SurfaceTone, emphasis?: SurfaceEmphasis, material?: Material },
   fallback: SurfaceVariant,
 ): ResolvedPaint<SurfaceTone, SurfaceEmphasis> {
   return resolvePreset(SURFACE_PRESETS, paint, fallback);
 }
 
-/** A preset: one approved tone and emphasis pair, whether it draws its border, and the shadow it casts. */
-type Preset<T, E> = { tone: T, emphasis: E, bordered?: true, shadow?: BoxShadow }
+/** A preset: an approved tone and emphasis pair, its material, whether it draws a border, and the shadow it casts. */
+type Preset<T, E> = { tone: T, emphasis: E, material?: Material, bordered?: true, shadow?: BoxShadow }
 
 interface ResolvedPaint<T = SurfaceTone, E = SurfaceEmphasis> {
   tone: T
   emphasis: E
+  /** The material of the fill: the one given, else the preset's. Undefined is `solid`. */
+  material: Material | undefined
   /** Whether the preset draws its border; the paint always carries the border color. */
   bordered: boolean
   /** The elevation of the preset, if it casts one; only Box draws it. */
@@ -97,18 +106,19 @@ interface ResolvedPaint<T = SurfaceTone, E = SurfaceEmphasis> {
 /** Resolve a preset name or a tone and emphasis pair; `fallback` is the component's default preset. */
 function resolvePreset<V extends string, T, E>(
   presets: Record<V, Preset<T, E>>,
-  { variant, tone, emphasis }: { variant?: V, tone?: T, emphasis?: E },
+  { variant, tone, emphasis, material }: { variant?: V, tone?: T, emphasis?: E, material?: Material },
   fallback: V,
 ): ResolvedPaint<T, E> {
   if (tone !== undefined && emphasis !== undefined) {
-    return { tone, emphasis, bordered: false };
+    return { tone, emphasis, material, bordered: false };
   }
   const preset = presets[variant ?? fallback];
-  return { ...preset, bordered: preset.bordered === true };
+  return { ...preset, material: material ?? preset.material, bordered: preset.bordered === true };
 }
 
 export { resolvePreset, resolveSurfacePaint };
 export type {
+  Material,
   OmitFromUnion,
   Preset,
   ResolvedPaint,

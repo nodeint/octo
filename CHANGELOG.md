@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Breaking:** the translucent fill is a `material` axis, not an emphasis. `emphasis="surface-glass"` is gone; pass
+  `emphasis="surface"` with `material="glass"` instead. `Box`, `Action` and `Panel` take `material`: `solid` (the default),
+  `frost` (a light translucent control) or `glass` (a floating surface). The `glass` variant of `Action` is new.
+- **Breaking:** the glass tokens are `--material-glass-*` (were `--surface-glass-*`), and `--material-frost-*` is new. The
+  edge and text-color tokens of glass are gone: a material sets only the fill alpha, the blur and the highlight.
 - **Breaking:** `data-paint` is gone. A painted element carries `data-tone` (the color family) and `data-emphasis`
   (how it is painted, such as `solid` or `ghost`) instead, and the swatch and theme stylesheets select `data-tone`.
   `Text` and `Icon` set `data-tone` only; `Text` keeps `data-emphasis` for its color level (`strong`, `subtle`, `muted`).

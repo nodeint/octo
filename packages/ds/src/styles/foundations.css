@@ -6,10 +6,6 @@
   --overlay: var(--black-a2);
   --placeholder: color-mix(in oklab, currentColor 50%, transparent);
 
-  /* Only surface-glass sets these; reset here so a painted child of a glass surface does not inherit them. */
-  --backdrop: none;
-  --highlight: 0 0 #0000;
-
   /* Text color */
   --fg: var(--base-fg);
   --fg-subtle: var(--base-fg-subtle);

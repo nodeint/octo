@@ -1,8 +1,8 @@
 /*
  * Shared paint emphasis. A theme (primary, destructive, ...) maps its roles onto the --tone-* slots for
  * [data-tone='<theme>'] in its own file; the element's data-emphasis='<emphasis>' then reads only --tone-* here.
- * Emphasis: contrast, solid, solid-subtle, ghost, ghost-subtle, surface, surface-elevate, surface-secondary,
- * surface-glass.
+ * Emphasis: contrast, solid, solid-subtle, ghost, ghost-subtle, surface, surface-elevate, surface-secondary.
+ * The material of the fill (solid, frost, glass) is a separate axis: theme/material.css.
  *
  * Contract: every emphasis declares the full state set, bg, fg and border, each for rest, -hover, -active and -disabled
  * (12 tokens), the way contrast does. The rule below maps only the shared tokens that have no state.
@@ -125,26 +125,4 @@
 
 [data-emphasis='surface-secondary'] {
   --bg: var(--tone-bg-secondary);
-}
-
-/*
- * surface-glass: a translucent, blurred fill for a floating surface, built from the tokens in ../glass.css.
- */
-[data-emphasis='surface-glass'] {
-  --bg: color-mix(in oklab, var(--tone-bg-elevate, var(--tone-bg)) var(--surface-glass-alpha), transparent);
-  --bg-hover: color-mix(in oklab, var(--tone-fg) 4%, var(--bg));
-  --bg-active: color-mix(in oklab, var(--tone-fg) 8%, var(--bg));
-  --bg-disabled: var(--bg);
-  --fg: var(--tone-fg);
-  --fg-subtle: color-mix(in oklab, var(--tone-fg) var(--surface-glass-fg-lift), var(--tone-fg-subtle));
-  --fg-muted: color-mix(in oklab, var(--tone-fg) var(--surface-glass-fg-lift), var(--tone-fg-muted));
-  --fg-hover: var(--tone-fg);
-  --fg-active: var(--tone-fg);
-  --fg-disabled: var(--tone-fg-muted);
-  --border: color-mix(in oklab, var(--tone-fg) var(--surface-glass-edge), transparent);
-  --border-hover: var(--border);
-  --border-active: var(--border);
-  --border-disabled: var(--tone-border-muted);
-  --backdrop: var(--surface-glass-filter);
-  --highlight: inset 0 1px 0 0 var(--surface-glass-highlight);
 }

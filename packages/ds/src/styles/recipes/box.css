@@ -97,12 +97,10 @@
   /* An action paints itself (styles of components/action/Action.css), with its hover and group colors. */
   &[data-tone]:not(:is([data-action='root'], [data-action='box'])) {
     color: var(--fg);
-    background-color: var(--bg);
+    background-color: color-mix(in oklab, var(--bg) var(--fill-alpha), transparent);
     border-color: var(--box-border-color);
-    /* Only the glass emphasis sets these two (styles/theme/emphasis.css). */
+    /* A material sets --fill-alpha, --highlight and the backdrop (styles/theme/material.css); a solid fill has none. */
     box-shadow: var(--highlight, 0 0 #0000), var(--box-elevation, 0 0 #0000);
-    -webkit-backdrop-filter: var(--backdrop, none);
-    backdrop-filter: var(--backdrop, none);
   }
 }
 

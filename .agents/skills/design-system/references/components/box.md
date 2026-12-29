@@ -75,9 +75,10 @@ Every prop is optional. Value types are exported as `Box.<Name>`, such as `Box.P
 
 | Prop | Values | Notes |
 | --- | --- | --- |
-| `variant` | `primary`, `contrast`, `secondary`, `destructive`, `outline`, `plain`, `subtle`, `success`, `warning`, `info` | A preset tone and emphasis pair |
+| `variant` | `primary`, `contrast`, `secondary`, `destructive`, `outline`, `plain`, `subtle`, `success`, `warning`, `info`, `glass` | A preset tone, emphasis and material |
 | `tone` | `base`, `primary`, `destructive`, `success`, `warning`, `info`, or a swatch color such as `blue` | Pass with `emphasis` |
 | `emphasis` | `solid`, `solid-subtle`, `ghost`, `ghost-subtle`, `surface`, `surface-elevate`, `surface-secondary`, `contrast` | Pass with `tone` |
+| `material` | `solid` (default), `frost`, `glass` | The translucent level of the fill. Beside `variant` it overrides the preset's material; see [glass.md](../tokens/glass.md) |
 
 ### Border, radius, and shadow
 

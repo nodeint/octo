@@ -1,36 +1,45 @@
 # Glass tokens
 
-One material for floating surfaces: popover, menu, floating toolbar. Do not use it on a panel at rest.
+The translucent fill is the `material` axis, separate from tone and emphasis. Two levels are translucent:
 
-Source: `packages/ds/src/styles/glass.css`, `packages/ds/src/styles/appearance/glass.css`,
-`packages/ds/src/styles/theme/emphasis.css` (`surface-glass`).
+| `material` | Use for |
+| :--- | :--- |
+| `solid` | The default. An opaque fill; no tokens here. |
+| `frost` | A light translucent control: a lighter blur, a more opaque fill |
+| `glass` | A floating surface: popover, menu, floating toolbar, a `variant="glass"` box |
+
+Source: `packages/ds/src/styles/glass.css` (tokens), `packages/ds/src/styles/theme/material.css` (the fill of each level),
+`packages/ds/src/styles/appearance/glass.css` (the `glass` steps).
 
 ## Tokens
 
+Each level has its own set, `--material-<level>-*`:
+
 | Token | Sets |
 | :--- | :--- |
-| `--surface-glass-alpha` | Opacity of the fill over the backdrop |
-| `--surface-glass-filter` | Backdrop blur and saturation |
-| `--surface-glass-highlight` | Top highlight |
-| `--surface-glass-edge` | Edge strength |
-| `--surface-glass-fg-lift` | How far the quiet text colors move toward the full text color, for readability on glass |
-| `--surface-overlay-filter` | Blur of a scrim. Not affected by the glass axis. |
+| `--material-<level>-alpha` | Opacity of the fill over the backdrop |
+| `--material-<level>-filter` | Backdrop blur and saturation |
+| `--material-<level>-highlight` | Top highlight |
+| `--surface-overlay-filter` | Blur of a scrim. Not affected by any material. |
 
-Light and dark declare different defaults.
+A material sets only these. Colors, including the edge and the text colors, stay with the emphasis.
 
-When `prefers-reduced-transparency` is set, or the browser has no `backdrop-filter`, the fill is solid and the blur is `none`.
+Levels: `glass`, `frost`. Light and dark declare different defaults.
+
+When `prefers-reduced-transparency` is set, or the browser has no `backdrop-filter`, both levels are solid and unblurred.
 
 ## Usage
 
-- Use `variant="glass"` for the standard look.
-- To tint it, pass `tone` with `emphasis="surface-glass"`. `tone` next to `variant` is ignored.
-- Do not nest a glass surface in another.
+- `variant="glass"` is the standard look: `surface` emphasis, `material="glass"`, base tone, edge, and floating shadow.
+- `material="frost"` on any box or action (`Box`, `Action`, `Panel`) for a light translucent control.
+- To tint a material, pass `tone` with `emphasis`. `material` beside `variant` overrides the preset's material.
+- Do not nest a translucent surface in another.
 - An ancestor with `opacity` below 1 stops the blur.
 - Write `-webkit-backdrop-filter` before `backdrop-filter`. The build keeps only the last one when the value is `var()`.
 
 ## Glass axis
 
-`data-appearance-glass` on `:root`:
+`data-appearance-glass` on `:root` rebinds the `glass` level only:
 
 | Value | Effect |
 | :--- | :--- |
@@ -39,4 +48,4 @@ When `prefers-reduced-transparency` is set, or the browser has no `backdrop-filt
 | `off` | Solid fill |
 | omitted | Default |
 
-The default does not guarantee text contrast over a high-contrast backdrop. Use `soft` there.
+`frost` has no appearance axis. The default does not guarantee text contrast over a high-contrast backdrop. Use `soft` there.

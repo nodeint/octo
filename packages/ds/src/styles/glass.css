@@ -1,37 +1,42 @@
 /*
- * Glass tokens: one material for floating surfaces (popover, menu, floating toolbar), never a panel at rest.
- * The `surface-glass` emphasis (theme/emphasis.css) reads them; data-appearance-glass (appearance/glass.css) rebinds the
- * alpha and the filter. The default shows the backdrop's color over
- * a pale page; it does not guarantee text contrast over a high-contrast backdrop, where the `soft` step reads better.
+ * Material tokens: one set for each translucent level, `frost` (a light control) and `glass` (a floating surface).
+ * `solid` has no tokens: its fill is the emphasis's opaque fill. theme/material.css reads these per level.
+ * data-appearance-glass (appearance/glass.css) rebinds the `glass` level only; `frost` is not on an axis.
  * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own values.
  */
 :root {
-  --surface-glass-alpha: 50%;
-  --surface-glass-filter: blur(40px) saturate(180%);
-  --surface-glass-highlight: rgb(255 255 255 / 50%);
-  --surface-glass-edge: 10%;
-  /* How far the quiet text colors move toward the full text color, to stay readable on glass. */
-  --surface-glass-fg-lift: 0%;
+  --material-glass-alpha: 50%;
+  --material-glass-filter: blur(40px) saturate(180%);
+  --material-glass-highlight: rgb(255 255 255 / 50%);
+
+  --material-frost-alpha: 80%;
+  --material-frost-filter: blur(12px) saturate(140%);
+  --material-frost-highlight: rgb(255 255 255 / 35%);
+
   --surface-overlay-filter: blur(8px);
 }
 
 .dark {
-  --surface-glass-alpha: 80%;
-  --surface-glass-filter: blur(20px) saturate(150%);
-  --surface-glass-highlight: rgb(255 255 255 / 8%);
-  --surface-glass-edge: 14%;
-  --surface-glass-fg-lift: 40%;
+  --material-glass-alpha: 80%;
+  --material-glass-filter: blur(20px) saturate(150%);
+  --material-glass-highlight: rgb(255 255 255 / 8%);
+
+  --material-frost-alpha: 90%;
+  --material-frost-filter: blur(8px) saturate(120%);
+  --material-frost-highlight: rgb(255 255 255 / 6%);
 }
 
 /*
- * Fallbacks: a solid fill and no blur. !important in this layer beats the appearance layer, so no glass step overrides
- * them.
+ * Fallbacks: a solid fill and no blur, for both levels. !important in this layer beats the appearance layer, so no glass
+ * step overrides them.
  */
 @media (prefers-reduced-transparency: reduce) {
   :root,
   .dark {
-    --surface-glass-alpha: 100% !important;
-    --surface-glass-filter: none !important;
+    --material-glass-alpha: 100% !important;
+    --material-glass-filter: none !important;
+    --material-frost-alpha: 100% !important;
+    --material-frost-filter: none !important;
     --surface-overlay-filter: none !important;
   }
 }
@@ -39,8 +44,10 @@
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   :root,
   .dark {
-    --surface-glass-alpha: 100% !important;
-    --surface-glass-filter: none !important;
+    --material-glass-alpha: 100% !important;
+    --material-glass-filter: none !important;
+    --material-frost-alpha: 100% !important;
+    --material-frost-filter: none !important;
     --surface-overlay-filter: none !important;
   }
 }
