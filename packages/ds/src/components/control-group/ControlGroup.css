@@ -181,7 +181,7 @@
 
   /* The frame's paint. */
   :where([data-control-group='root'][data-tone]) {
-    background-color: var(--bg);
+    background: var(--bg);
     color: var(--fg);
   }
 

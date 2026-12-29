@@ -29,7 +29,7 @@
     border: 0 solid var(--border);
     border-radius: var(--surface-radius-md);
     color: var(--fg);
-    background-color: color-mix(in oklab, var(--bg) var(--fill-alpha), transparent);
+    background: var(--bg);
     align-items: flex-start;
     width: fit-content;
     max-width: 100%;

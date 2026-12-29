@@ -59,7 +59,7 @@
     }
 
     &[data-focused] {
-      background-color: var(--bg-active);
+      background: var(--bg-active);
       color: var(--fg-active);
     }
 

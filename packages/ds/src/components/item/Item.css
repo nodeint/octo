@@ -10,7 +10,7 @@
     transition-timing-function: var(--default-transition-timing-function);
 
     &:has([data-item='trigger']:hover) {
-      background-color: var(--bg-hover, var(--base-bg-hover));
+      background: var(--bg-hover, var(--base-bg-hover));
     }
 
     &:has([data-item='trigger']:focus-visible) {

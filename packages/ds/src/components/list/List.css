@@ -10,7 +10,7 @@
 
   /* A row that folds a list (aria-expanded without a popup) opens in place, so it does not hold the pressed paint. */
   [data-list='item'][aria-expanded='true']:not([aria-haspopup], :hover, :active) {
-    background-color: var(--bg, transparent);
+    background: var(--bg, transparent);
     border-color: var(--action-border-color, transparent);
     color: var(--fg);
   }
@@ -166,7 +166,7 @@
 
   /* A row of a Base UI menu is highlighted by keyboard or pointer, which `:hover` does not cover. */
   [data-list='item'][data-highlighted] {
-    background-color: var(--bg-hover);
+    background: var(--bg-hover);
     color: var(--fg-hover);
   }
 
@@ -179,7 +179,7 @@
 
   [data-list='item'][data-disabled]:not([data-disabled='false']) {
     pointer-events: none;
-    background-color: var(--bg-disabled);
+    background: var(--bg-disabled);
     color: var(--fg-disabled);
   }
 }
