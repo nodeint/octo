@@ -53,7 +53,7 @@ export default function Login(): React.ReactElement {
         <Stack gap="lg">
           <Field.Root>
             <Field.Label htmlFor="login-email">Work email</Field.Label>
-            <InputGroup.Root size="lg">
+            <InputGroup.Root variant="field" size="lg">
               <InputGroup.Addon>
                 <Icon name="mail" />
               </InputGroup.Addon>

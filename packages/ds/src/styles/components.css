@@ -67,8 +67,8 @@
   --textarea-min-width: 4rem;
   --sidebar-width-icon: calc(var(--control-h-md) + 2 * var(--space-sm) + 1px);
   --field-bg: var(--base-bg);
-  --field-bg-hover: transparent;
-  --field-bg-focus: transparent;
+  --field-bg-hover: var(--base-bg);
+  --field-bg-focus: var(--base-bg);
   --field-bg-disabled: var(--base-bg-disabled);
   --field-fg: var(--base-fg);
 }

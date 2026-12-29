@@ -113,8 +113,7 @@
  */
 [data-emphasis='surface'],
 [data-emphasis='surface-elevate'],
-[data-emphasis='surface-secondary'],
-[data-emphasis='glass'] {
+[data-emphasis='surface-secondary'] {
   --bg-hover: var(--tone-bg-hover);
   --bg-active: var(--tone-bg-active);
   --bg-disabled: var(--tone-bg-disabled);
@@ -146,6 +145,7 @@
  */
 [data-emphasis='glass'] {
   --bg: var(--tone-glass-bg);
+  --bg-hover: var(--tone-glass-bg);
   --border: var(--tone-glass-border);
   --border-hover: var(--tone-glass-border);
   --border-active: var(--tone-glass-border);
