@@ -1,20 +1,17 @@
 /*
  * success semantic roles. Aliases the green swatch (swatches/green.css) slots directly; the steps and the contrast stay in the swatch.
- * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
+ * Its scheme values are light-dark() pairs, so a contrast scope flips them (theme/emphasis.css).
  */
-:root,
-.dark {
+:root {
   --success-strong-bg: var(--green-strong-bg);
   --success-strong-bg-hover: var(--green-strong-bg-hover);
   --success-strong-bg-disabled: var(--green-strong-bg-disabled);
   --success-strong-fg: var(--green-strong-fg);
   --success-strong-fg-muted: var(--green-strong-fg-muted);
-
   --success-subtle-bg: var(--green-subtle-bg);
   --success-subtle-bg-hover: var(--green-subtle-bg-hover);
   --success-subtle-bg-active: var(--green-subtle-bg-active);
   --success-subtle-bg-disabled: var(--green-subtle-bg-disabled);
-
   --success-fg: var(--green-fg);
   --success-fg-subtle: var(--green-fg-subtle);
   --success-fg-muted: var(--green-fg-muted);
@@ -23,7 +20,6 @@
   --success-bg-hover: var(--green-bg-hover);
   --success-bg-active: var(--green-bg-active);
   --success-bg-disabled: var(--green-bg-disabled);
-
   --success-border: var(--green-border);
   --success-border-subtle: var(--green-border-subtle);
   --success-border-muted: var(--green-border-muted);

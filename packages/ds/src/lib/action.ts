@@ -6,11 +6,10 @@ import { type Preset, type ResolvedPaint, resolvePreset, type SurfaceTone } from
 
 /** Every tone an action can be painted with; the curated components narrow it (see `ActionAxes`). */
 type ActionTone = SurfaceTone
-type ActionEmphasis = 'contrast' | 'solid' | 'solid-subtle' | 'surface' | 'glass' | 'ghost' | 'ghost-subtle'
+type ActionEmphasis = 'solid' | 'solid-subtle' | 'surface' | 'glass' | 'ghost' | 'ghost-subtle'
 
 type ActionVariant =
   | 'primary'
-  | 'contrast'
   | 'outline'
   | 'base'
   | 'ghost'
@@ -22,7 +21,7 @@ type ToggleEmphasis = 'ghost'
 /** The tone and emphasis pairs that `Button` and the controls built on it expose. */
 type ActionAxes =
   | { tone: 'primary', emphasis: 'solid' }
-  | { tone: 'base', emphasis: 'solid-subtle' | 'ghost' | 'ghost-subtle' | 'contrast' }
+  | { tone: 'base', emphasis: 'solid-subtle' | 'surface' | 'ghost' | 'ghost-subtle' }
   | { tone: 'destructive', emphasis: 'solid-subtle' | 'ghost' }
 
 /** What `Action` accepts: a preset, or any tone with any emphasis. */
@@ -39,7 +38,6 @@ type TogglePaint =
 
 const ACTION_PRESETS: Record<ActionVariant, Preset<ActionTone, ActionEmphasis>> = {
   primary: { tone: 'primary', emphasis: 'solid' },
-  contrast: { tone: 'base', emphasis: 'contrast' },
   base: { tone: 'base', emphasis: 'solid-subtle' },
   outline: { tone: 'base', emphasis: 'ghost', bordered: true },
   ghost: { tone: 'base', emphasis: 'ghost' },

@@ -1,82 +1,97 @@
 /*
  * violet semantic roles. Maps the Radix ladder --violet-1 … --violet-12 (@radix-ui/colors) onto surface, border, and text roles;
  * the steps are not redeclared here. --violet-contrast is the text on a solid (step 9) fill.
- * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
+ * Its scheme values are light-dark() pairs, so a contrast scope flips them (theme/emphasis.css).
  */
-@import "@radix-ui/colors/violet.css";
-@import "@radix-ui/colors/violet-alpha.css";
-@import "@radix-ui/colors/violet-dark.css";
-@import "@radix-ui/colors/violet-dark-alpha.css";
 
-:root,
-.dark {
+:root {
+  --violet-1: light-dark(#fdfcfe, #14121f);
+  --violet-2: light-dark(#faf8ff, #1b1525);
+  --violet-3: light-dark(#f4f0fe, #291f43);
+  --violet-4: light-dark(#ebe4ff, #33255b);
+  --violet-5: light-dark(#e1d9ff, #3c2e69);
+  --violet-6: light-dark(#d4cafe, #473876);
+  --violet-7: light-dark(#c2b5f5, #56468b);
+  --violet-8: light-dark(#aa99ec, #6958ad);
+  --violet-9: #6e56cf;
+  --violet-10: light-dark(#654dc4, #7d66d9);
+  --violet-11: light-dark(#6550b9, #baa7ff);
+  --violet-12: light-dark(#2f265f, #e2ddfe);
+  --violet-a1: light-dark(#5500aa03, #4422ff0f);
+  --violet-a2: light-dark(#4900ff07, #853ff916);
+  --violet-a3: light-dark(#4400ee0f, #8354fe36);
+  --violet-a4: light-dark(#4300ff1b, #7d51fd50);
+  --violet-a5: light-dark(#3600ff26, #845ffd5f);
+  --violet-a6: light-dark(#3100fb35, #8f6cfd6d);
+  --violet-a7: light-dark(#2d01dd4a, #9879ff83);
+  --violet-a8: light-dark(#2b00d066, #977dfea8);
+  --violet-a9: light-dark(#2400b7a9, #8668ffcc);
+  --violet-a10: light-dark(#2300abb2, #9176fed7);
+  --violet-a11: light-dark(#1f0099af, #baa7ff);
+  --violet-a12: light-dark(#0b0043d9, #e3defffe);
+}
+
+@supports (color: color(display-p3 1 1 1)) {
+  @media (color-gamut: p3) {
+    :root {
+      --violet-1: light-dark(color(display-p3 0.991 0.988 0.995), color(display-p3 0.077 0.071 0.118));
+      --violet-2: light-dark(color(display-p3 0.978 0.974 0.998), color(display-p3 0.101 0.084 0.141));
+      --violet-3: light-dark(color(display-p3 0.953 0.943 0.993), color(display-p3 0.154 0.123 0.256));
+      --violet-4: light-dark(color(display-p3 0.916 0.897 1), color(display-p3 0.191 0.148 0.345));
+      --violet-5: light-dark(color(display-p3 0.876 0.851 1), color(display-p3 0.226 0.182 0.396));
+      --violet-6: light-dark(color(display-p3 0.825 0.793 0.981), color(display-p3 0.269 0.223 0.449));
+      --violet-7: light-dark(color(display-p3 0.752 0.712 0.943), color(display-p3 0.326 0.277 0.53));
+      --violet-8: light-dark(color(display-p3 0.654 0.602 0.902), color(display-p3 0.399 0.346 0.656));
+      --violet-9: color(display-p3 0.417 0.341 0.784);
+      --violet-10: light-dark(color(display-p3 0.381 0.306 0.741), color(display-p3 0.477 0.402 0.823));
+      --violet-11: light-dark(color(display-p3 0.383 0.317 0.702), color(display-p3 0.72 0.65 1));
+      --violet-12: light-dark(color(display-p3 0.179 0.15 0.359), color(display-p3 0.883 0.867 0.986));
+      --violet-a1: light-dark(color(display-p3 0.349 0.024 0.675 / 0.012), color(display-p3 0.282 0.141 0.996 / 0.055));
+      --violet-a2: light-dark(color(display-p3 0.161 0.024 0.863 / 0.028), color(display-p3 0.51 0.263 1 / 0.08));
+      --violet-a3: light-dark(color(display-p3 0.204 0.004 0.871 / 0.059), color(display-p3 0.494 0.337 0.996 / 0.202));
+      --violet-a4: light-dark(color(display-p3 0.196 0.004 1 / 0.102), color(display-p3 0.49 0.345 1 / 0.299));
+      --violet-a5: light-dark(color(display-p3 0.165 0.008 1 / 0.15), color(display-p3 0.525 0.392 1 / 0.353));
+      --violet-a6: light-dark(color(display-p3 0.153 0.004 0.906 / 0.208), color(display-p3 0.569 0.455 1 / 0.408));
+      --violet-a7: light-dark(color(display-p3 0.141 0.004 0.796 / 0.287), color(display-p3 0.588 0.494 1 / 0.496));
+      --violet-a8: light-dark(color(display-p3 0.133 0.004 0.753 / 0.397), color(display-p3 0.596 0.51 1 / 0.631));
+      --violet-a9: light-dark(color(display-p3 0.114 0 0.675 / 0.659), color(display-p3 0.522 0.424 1 / 0.769));
+      --violet-a10: light-dark(color(display-p3 0.11 0 0.627 / 0.695), color(display-p3 0.576 0.482 1 / 0.811));
+      --violet-a11: light-dark(color(display-p3 0.383 0.317 0.702), color(display-p3 0.72 0.65 1));
+      --violet-a12: light-dark(color(display-p3 0.179 0.15 0.359), color(display-p3 0.883 0.867 0.986));
+    }
+  }
+}
+
+:root {
   --violet-contrast: var(--white-a12);
-
-  --violet-contrast-bg: var(--violet-a12);
-  --violet-contrast-bg-disabled: var(--violet-a11);
-  --violet-contrast-fg: var(--violet-1);
-  --violet-contrast-fg-subtle: var(--violet-2);
-  --violet-contrast-fg-muted: var(--violet-3);
-
   --violet-strong-bg: var(--violet-a9);
   --violet-strong-bg-hover: var(--violet-a10);
   --violet-strong-bg-disabled: var(--violet-a6);
   --violet-strong-fg: var(--white-a12);
   --violet-strong-fg-subtle: var(--white-a11);
   --violet-strong-fg-muted: var(--white-a8);
-
-  --violet-subtle-bg: var(--violet-a3);
-  --violet-subtle-bg-hover: var(--violet-a4);
-  --violet-subtle-bg-active: var(--violet-a4);
-  --violet-subtle-bg-disabled: var(--violet-a2);
-
+  --violet-subtle-bg: light-dark(var(--violet-a3), var(--violet-a5));
+  --violet-subtle-bg-hover: light-dark(var(--violet-a4), var(--violet-a6));
+  --violet-subtle-bg-active: light-dark(var(--violet-a4), var(--violet-a7));
+  --violet-subtle-bg-disabled: light-dark(var(--violet-a2), var(--violet-a4));
   --violet-fg: var(--violet-a11);
   --violet-fg-subtle: var(--violet-a10);
   --violet-fg-muted: var(--violet-a9);
-  
-  --violet-bg: #fff;
-  --violet-bg-page: var(--violet-2);
-  --violet-bg-elevate: #fff;
+  --violet-bg: light-dark(#fff, var(--violet-2));
+  --violet-bg-page: light-dark(var(--violet-2), var(--violet-1));
+  --violet-bg-elevate: light-dark(#fff, var(--violet-2));
   --violet-bg-secondary: var(--violet-a3);
-
-  --violet-bg-hover: var(--violet-a2);
-  --violet-bg-active: var(--violet-a3);
+  --violet-bg-hover: light-dark(var(--violet-a2), var(--violet-a3));
+  --violet-bg-active: light-dark(var(--violet-a3), var(--violet-a4));
   --violet-bg-disabled: var(--violet-a1);
-
   --violet-border: var(--violet-5);
   --violet-border-subtle: var(--violet-a5);
   --violet-border-muted: var(--violet-a3);
 }
 
-.dark {
-  --violet-subtle-bg: var(--violet-a5);
-  --violet-subtle-bg-hover: var(--violet-a6);
-  --violet-subtle-bg-active: var(--violet-a7);
-  --violet-subtle-bg-disabled: var(--violet-a4);
-
-  --violet-bg: var(--violet-2);
-  --violet-bg-page: var(--violet-1);
-  --violet-bg-elevate: var(--violet-2);
-  --violet-bg-secondary: var(--violet-a3);
-
-  --violet-bg-hover: var(--violet-a3);
-  --violet-bg-active: var(--violet-a4);
-}
-
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-tone='violet'] {
-  --tone-contrast: var(--violet-contrast);
 
-  --tone-contrast-bg: var(--violet-contrast-bg);
-  --tone-contrast-bg-hover: var(--violet-contrast-bg-hover);
-  --tone-contrast-bg-active: var(--violet-contrast-bg-active);
-  --tone-contrast-bg-disabled: var(--violet-contrast-bg-disabled);
-  --tone-contrast-fg: var(--violet-contrast-fg);
-  --tone-contrast-fg-subtle: var(--violet-contrast-fg-subtle);
-  --tone-contrast-fg-muted: var(--violet-contrast-fg-muted);
-  --tone-contrast-border: var(--violet-contrast-border);
-  --tone-contrast-border-subtle: var(--violet-contrast-border-subtle);
-  --tone-contrast-border-muted: var(--violet-contrast-border-muted);
 
   --tone-strong-bg: var(--violet-strong-bg);
   --tone-strong-bg-hover: var(--violet-strong-bg-hover);

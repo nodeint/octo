@@ -1,10 +1,10 @@
 /*
  * Shared paint emphasis. A theme (primary, destructive, ...) maps its roles onto the --tone-* slots for
  * [data-tone='<theme>'] in its own file; the element's data-emphasis='<emphasis>' then reads only --tone-* here.
- * Emphasis: contrast, solid, solid-subtle, ghost, ghost-subtle, surface, surface-elevate, surface-secondary, glass.
+ * Emphasis: solid, solid-subtle, ghost, ghost-subtle, surface, surface-elevate, surface-secondary, glass.
  *
  * Contract: every emphasis declares the full state set, bg, fg and border, each for rest, -hover, -active and -disabled
- * (12 tokens), the way contrast does. The rule below maps only the shared tokens that have no state.
+ * (12 tokens), the way solid does. The rule below maps only the shared tokens that have no state.
  */
 /*
  * Every painted element resets the fill: a translucent emphasis sets these, and a child of a glass surface must not take
@@ -19,20 +19,26 @@
   --highlight: 0 0 #0000;
 }
 
-/* contrast: the inverse of the page, a light fill in the dark theme and a dark fill in the light theme. */
-[data-emphasis='contrast'] {
-  --bg: var(--tone-contrast-bg);
-  --bg-hover: var(--tone-contrast-bg-hover, var(--bg));
-  --bg-active: var(--tone-contrast-bg-active, var(--bg));
-  --bg-disabled: var(--tone-contrast-bg-disabled, var(--bg));
-  --fg: var(--tone-contrast-fg);
-  --fg-hover: var(--tone-contrast-fg-hover, var(--fg));
-  --fg-active: var(--tone-contrast-fg-active, var(--fg));
-  --fg-disabled: var(--tone-contrast-fg-muted, var(--fg));
-  --border: var(--tone-contrast-border, var(--bg));
-  --border-hover: var(--tone-contrast-border-hover, var(--border));
-  --border-active: var(--tone-contrast-border-active, var(--border));
-  --border-disabled: var(--tone-contrast-border-disabled, var(--border));
+/*
+ * contrast (data-contrast, set by the `contrast` prop): the subtree flips its color-scheme against the page, so every
+ * light-dark() token reads the opposite scheme there, and the surface and text of the subtree invert. One nested contrast
+ * flips back; a deeper nest is not handled. The page scheme is the `.dark` class on the root, which theme.ts also
+ * sets with its color-scheme.
+ */
+:root:not(.dark) [data-contrast] {
+  color-scheme: dark;
+}
+
+.dark [data-contrast] {
+  color-scheme: light;
+}
+
+:root:not(.dark) [data-contrast] [data-contrast] {
+  color-scheme: light;
+}
+
+.dark [data-contrast] [data-contrast] {
+  color-scheme: dark;
 }
 
 [data-emphasis='solid'] {

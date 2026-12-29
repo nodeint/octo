@@ -1,5 +1,5 @@
 /*
- * Theme axis: color and elevation. The only axis with a `.dark` block.
+ * Theme axis: color and elevation. Its scheme values are light-dark() pairs, so the color-scheme picks the mode.
  * The swatches (swatches/) are imported before this axis, then the base scale and roles, then the effects built on them.
  * The appearance/ files are imported after this axis so live maps win.
  */

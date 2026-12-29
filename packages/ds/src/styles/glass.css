@@ -1,26 +1,19 @@
 /*
  * Glass tokens: the translucent fill of `emphasis="glass"`, a floating surface. theme/emphasis.css paints it, and
  * data-appearance-glass (appearance/glass.css) rebinds these tokens per step.
- * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own values.
+ * Its color values are light-dark() pairs, so a contrast scope flips them (theme/emphasis.css).
  */
 :root {
   --glass-alpha: 30%;
   --glass-filter: blur(40px) saturate(180%);
-  --glass-highlight: rgb(255 255 255 / 100%);
-
+  --glass-highlight: light-dark(rgb(255 255 255 / 100%), rgb(255 255 255 / 8%));
   --surface-overlay-filter: blur(8px);
-}
-
-.dark {
-  --glass-alpha: 80%;
-  --glass-filter: blur(20px) saturate(150%);
-  --glass-highlight: rgb(255 255 255 / 8%);
 }
 
 /*
  * Fallbacks: a solid fill and no blur. !important in this layer beats the appearance layer, so no glass step overrides them.
  */
-@media (prefers-reduced-transparency: reduce) {
+@media (prefers-reduced-transparency: reduce){
   :root,
   .dark {
     --glass-alpha: 100% !important;
@@ -29,11 +22,17 @@
   }
 }
 
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))){
   :root,
   .dark {
     --glass-alpha: 100% !important;
     --glass-filter: none !important;
     --surface-overlay-filter: none !important;
   }
+}
+
+/* Alpha and filter are not colors, so they follow the .dark class. */
+.dark {
+  --glass-alpha: 80%;
+  --glass-filter: blur(20px) saturate(150%);
 }

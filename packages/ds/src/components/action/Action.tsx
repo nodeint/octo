@@ -43,6 +43,10 @@ type ActionUnderline = 'none' | 'hover' | 'always';
 
 type ActionBoxBaseProps<Element extends React.ElementType = 'div'> = useRender.ComponentProps<Element>
   & ActionPaint
+  & {
+    /** Paints the action as the inverse of the page: a surface fill or text flips to the opposite color-scheme. */
+    contrast?: boolean;
+  }
   & Omit<BoxStyleProps, 'radius' | 'divided'>
   & BoxPaddingProps<ActionPadding>
   & BoxMarginProps
@@ -145,7 +149,7 @@ function mergeActionProps(own: ActionOwn, props: React.ComponentProps<'div'>): R
 /** The props, the paint and the layout that `Action` and `ActionBox` share; `interactive` is the only difference. */
 function renderAction({
   interactive,
-  variant, tone, emphasis, size, shape, justify, underline, flush, bleed, width, height,
+  variant, tone, emphasis, contrast, size, shape, justify, underline, flush, bleed, width, height,
   radius, radiusTop, radiusBottom, radiusStart, radiusEnd,
   radiusTopStart, radiusTopEnd, radiusBottomStart, radiusBottomEnd,
   shadow, z, position, top, bottom, overflow, overflowX, overflowY, flex, alignSelf, gap,
@@ -164,6 +168,7 @@ function renderAction({
     state: toBoxState({
       tone: paint.tone,
       emphasis: paint.emphasis,
+      contrast,
       edge,
       bleed,
       width,

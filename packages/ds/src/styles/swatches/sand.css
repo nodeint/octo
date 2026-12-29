@@ -1,82 +1,97 @@
 /*
  * sand semantic roles. Maps the Radix ladder --sand-1 … --sand-12 (@radix-ui/colors) onto surface, border, and text roles;
  * the steps are not redeclared here. --sand-contrast is the text on a solid (step 9) fill.
- * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
+ * Its scheme values are light-dark() pairs, so a contrast scope flips them (theme/emphasis.css).
  */
-@import "@radix-ui/colors/sand.css";
-@import "@radix-ui/colors/sand-alpha.css";
-@import "@radix-ui/colors/sand-dark.css";
-@import "@radix-ui/colors/sand-dark-alpha.css";
 
-:root,
-.dark {
+:root {
+  --sand-1: light-dark(#fdfdfc, #111110);
+  --sand-2: light-dark(#f9f9f8, #191918);
+  --sand-3: light-dark(#f1f0ef, #222221);
+  --sand-4: light-dark(#e9e8e6, #2a2a28);
+  --sand-5: light-dark(#e2e1de, #31312e);
+  --sand-6: light-dark(#dad9d6, #3b3a37);
+  --sand-7: light-dark(#cfceca, #494844);
+  --sand-8: light-dark(#bcbbb5, #62605b);
+  --sand-9: light-dark(#8d8d86, #6f6d66);
+  --sand-10: light-dark(#82827c, #7c7b74);
+  --sand-11: light-dark(#63635e, #b5b3ad);
+  --sand-12: light-dark(#21201c, #eeeeec);
+  --sand-a1: light-dark(#55550003, #00000000);
+  --sand-a2: light-dark(#25250007, #f4f4f309);
+  --sand-a3: light-dark(#20100010, #f6f6f513);
+  --sand-a4: light-dark(#1f150019, #fefef31b);
+  --sand-a5: light-dark(#1f180021, #fbfbeb23);
+  --sand-a6: light-dark(#19130029, #fffaed2d);
+  --sand-a7: light-dark(#19140035, #fffbed3c);
+  --sand-a8: light-dark(#1915014a, #fff9eb57);
+  --sand-a9: light-dark(#0f0f0079, #fffae965);
+  --sand-a10: light-dark(#0c0c0083, #fffdee73);
+  --sand-a11: light-dark(#080800a1, #fffcf4b0);
+  --sand-a12: light-dark(#060500e3, #fffffded);
+}
+
+@supports (color: color(display-p3 1 1 1)) {
+  @media (color-gamut: p3) {
+    :root {
+      --sand-1: light-dark(color(display-p3 0.992 0.992 0.989), color(display-p3 0.067 0.067 0.063));
+      --sand-2: light-dark(color(display-p3 0.977 0.977 0.973), color(display-p3 0.098 0.098 0.094));
+      --sand-3: light-dark(color(display-p3 0.943 0.942 0.936), color(display-p3 0.135 0.135 0.129));
+      --sand-4: light-dark(color(display-p3 0.913 0.912 0.903), color(display-p3 0.164 0.163 0.156));
+      --sand-5: light-dark(color(display-p3 0.885 0.883 0.873), color(display-p3 0.193 0.192 0.183));
+      --sand-6: light-dark(color(display-p3 0.854 0.852 0.839), color(display-p3 0.23 0.229 0.217));
+      --sand-7: light-dark(color(display-p3 0.813 0.81 0.794), color(display-p3 0.285 0.282 0.267));
+      --sand-8: light-dark(color(display-p3 0.738 0.734 0.713), color(display-p3 0.384 0.378 0.357));
+      --sand-9: light-dark(color(display-p3 0.553 0.553 0.528), color(display-p3 0.434 0.428 0.403));
+      --sand-10: light-dark(color(display-p3 0.511 0.511 0.488), color(display-p3 0.487 0.481 0.456));
+      --sand-11: light-dark(color(display-p3 0.388 0.388 0.37), color(display-p3 0.707 0.703 0.68));
+      --sand-12: light-dark(color(display-p3 0.129 0.126 0.111), color(display-p3 0.933 0.933 0.926));
+      --sand-a1: light-dark(color(display-p3 0.349 0.349 0.024 / 0.012), color(display-p3 0 0 0 / 0));
+      --sand-a2: light-dark(color(display-p3 0.161 0.161 0.024 / 0.028), color(display-p3 0.992 0.992 0.988 / 0.034));
+      --sand-a3: light-dark(color(display-p3 0.067 0.067 0.008 / 0.063), color(display-p3 0.996 0.996 0.992 / 0.072));
+      --sand-a4: light-dark(color(display-p3 0.129 0.129 0.012 / 0.099), color(display-p3 0.992 0.992 0.953 / 0.106));
+      --sand-a5: light-dark(color(display-p3 0.098 0.067 0.008 / 0.126), color(display-p3 1 1 0.965 / 0.135));
+      --sand-a6: light-dark(color(display-p3 0.102 0.075 0.004 / 0.161), color(display-p3 1 0.976 0.929 / 0.177));
+      --sand-a7: light-dark(color(display-p3 0.098 0.098 0.004 / 0.208), color(display-p3 1 0.984 0.929 / 0.236));
+      --sand-a8: light-dark(color(display-p3 0.086 0.075 0.004 / 0.287), color(display-p3 1 0.976 0.925 / 0.341));
+      --sand-a9: light-dark(color(display-p3 0.051 0.051 0.004 / 0.471), color(display-p3 1 0.98 0.925 / 0.395));
+      --sand-a10: light-dark(color(display-p3 0.047 0.047 0 / 0.514), color(display-p3 1 0.992 0.933 / 0.45));
+      --sand-a11: light-dark(color(display-p3 0.031 0.031 0 / 0.632), color(display-p3 1 0.996 0.961 / 0.685));
+      --sand-a12: light-dark(color(display-p3 0.024 0.02 0 / 0.891), color(display-p3 1 1 0.992 / 0.929));
+    }
+  }
+}
+
+:root {
   --sand-contrast: var(--white-a12);
-
-  --sand-contrast-bg: var(--sand-a12);
-  --sand-contrast-bg-disabled: var(--sand-a11);
-  --sand-contrast-fg: var(--sand-1);
-  --sand-contrast-fg-subtle: var(--sand-2);
-  --sand-contrast-fg-muted: var(--sand-3);
-
   --sand-strong-bg: var(--sand-a9);
   --sand-strong-bg-hover: var(--sand-a10);
   --sand-strong-bg-disabled: var(--sand-a6);
   --sand-strong-fg: var(--white-a12);
   --sand-strong-fg-subtle: var(--white-a11);
   --sand-strong-fg-muted: var(--white-a8);
-
-  --sand-subtle-bg: var(--sand-a3);
-  --sand-subtle-bg-hover: var(--sand-a4);
-  --sand-subtle-bg-active: var(--sand-a4);
-  --sand-subtle-bg-disabled: var(--sand-a2);
-
+  --sand-subtle-bg: light-dark(var(--sand-a3), var(--sand-a5));
+  --sand-subtle-bg-hover: light-dark(var(--sand-a4), var(--sand-a6));
+  --sand-subtle-bg-active: light-dark(var(--sand-a4), var(--sand-a7));
+  --sand-subtle-bg-disabled: light-dark(var(--sand-a2), var(--sand-a4));
   --sand-fg: var(--sand-a12);
   --sand-fg-subtle: var(--sand-a11);
   --sand-fg-muted: var(--sand-a10);
-  
-  --sand-bg: #fff;
-  --sand-bg-page: var(--sand-2);
-  --sand-bg-elevate: #fff;
+  --sand-bg: light-dark(#fff, var(--sand-2));
+  --sand-bg-page: light-dark(var(--sand-2), var(--sand-1));
+  --sand-bg-elevate: light-dark(#fff, var(--sand-2));
   --sand-bg-secondary: var(--sand-a3);
-
-  --sand-bg-hover: var(--sand-a2);
-  --sand-bg-active: var(--sand-a3);
+  --sand-bg-hover: light-dark(var(--sand-a2), var(--sand-a3));
+  --sand-bg-active: light-dark(var(--sand-a3), var(--sand-a4));
   --sand-bg-disabled: var(--sand-a1);
-
   --sand-border: var(--sand-5);
   --sand-border-subtle: var(--sand-a5);
   --sand-border-muted: var(--sand-a3);
 }
 
-.dark {
-  --sand-subtle-bg: var(--sand-a5);
-  --sand-subtle-bg-hover: var(--sand-a6);
-  --sand-subtle-bg-active: var(--sand-a7);
-  --sand-subtle-bg-disabled: var(--sand-a4);
-
-  --sand-bg: var(--sand-2);
-  --sand-bg-page: var(--sand-1);
-  --sand-bg-elevate: var(--sand-2);
-  --sand-bg-secondary: var(--sand-a3);
-
-  --sand-bg-hover: var(--sand-a3);
-  --sand-bg-active: var(--sand-a4);
-}
-
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-tone='sand'] {
-  --tone-contrast: var(--sand-contrast);
 
-  --tone-contrast-bg: var(--sand-contrast-bg);
-  --tone-contrast-bg-hover: var(--sand-contrast-bg-hover);
-  --tone-contrast-bg-active: var(--sand-contrast-bg-active);
-  --tone-contrast-bg-disabled: var(--sand-contrast-bg-disabled);
-  --tone-contrast-fg: var(--sand-contrast-fg);
-  --tone-contrast-fg-subtle: var(--sand-contrast-fg-subtle);
-  --tone-contrast-fg-muted: var(--sand-contrast-fg-muted);
-  --tone-contrast-border: var(--sand-contrast-border);
-  --tone-contrast-border-subtle: var(--sand-contrast-border-subtle);
-  --tone-contrast-border-muted: var(--sand-contrast-border-muted);
 
   --tone-strong-bg: var(--sand-strong-bg);
   --tone-strong-bg-hover: var(--sand-strong-bg-hover);

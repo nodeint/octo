@@ -109,7 +109,7 @@ const meta = {
     },
     emphasis: {
       control: 'select',
-      options: ['solid-subtle', 'surface', 'surface-secondary', 'contrast'],
+      options: ['solid-subtle', 'surface', 'surface-secondary'],
       description: 'The emphasis of the frame, given together with `tone`. Not for `separated`.',
     },
     bordered: {

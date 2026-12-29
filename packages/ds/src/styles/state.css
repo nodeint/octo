@@ -11,22 +11,18 @@
  *   state-focus-shadow, state-invalid-shadow     the box-shadow built from these
  * The outline also shows in forced-colors mode, which drops the shadow.
  * An appearance rebinds the ring-* tokens (data-appearance-ring-*, styles/appearance/ring.css).
- * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own colors.
+ * Its scheme values are light-dark() pairs, so a contrast scope flips them (theme/emphasis.css).
  */
-:root,
-.dark {
+:root {
   --ring-color: var(--primary-strong-bg);
   --state-invalid-border: var(--destructive-border);
-
   --ring-outline-width: 1px;
   --ring-outline-offset: -1px;
   --ring-halo-width: 0.1875rem;
   --ring-halo-strength: 40%;
   --ring-extent: max(var(--ring-halo-width), var(--ring-outline-offset) + var(--ring-outline-width));
-
   --state-focus-halo: color-mix(in oklab, var(--ring-color) var(--ring-halo-strength), transparent);
   --state-invalid-halo: color-mix(in oklab, var(--state-invalid-border) var(--ring-halo-strength), transparent);
-
   --state-focus-outline: var(--ring-outline-width) solid var(--ring-color);
   --state-focus-shadow: 0 0 0 var(--ring-halo-width) var(--state-focus-halo);
   --state-invalid-shadow: 0 0 0 var(--ring-halo-width) var(--state-invalid-halo);

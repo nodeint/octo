@@ -26,7 +26,7 @@ export function InlineForm({ actionPath, submitLabel, onClose, children }: Inlin
         {children(toErrors(fetcher.data))}
         <Stack orientation="horizontal" gap="sm" style={{ justifyContent: 'flex-end' }}>
           <Button variant="ghost" disabled={isSaving} onClick={onClose}>Cancel</Button>
-          <Button type="submit" variant="contrast" disabled={isSaving}>
+          <Button type="submit" tone="base" emphasis="surface" contrast disabled={isSaving}>
             {isSaving ? <Spinner /> : null}
             {submitLabel}
           </Button>

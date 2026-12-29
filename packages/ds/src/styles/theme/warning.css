@@ -1,20 +1,17 @@
 /*
  * warning semantic roles. Aliases the amber swatch (swatches/amber.css) slots directly; the steps and the contrast stay in the swatch.
- * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
+ * Its scheme values are light-dark() pairs, so a contrast scope flips them (theme/emphasis.css).
  */
-:root,
-.dark {
+:root {
   --warning-strong-bg: var(--amber-strong-bg);
   --warning-strong-bg-hover: var(--amber-strong-bg-hover);
   --warning-strong-bg-disabled: var(--amber-strong-bg-disabled);
   --warning-strong-fg: var(--amber-strong-fg);
   --warning-strong-fg-muted: var(--amber-strong-fg-muted);
-
   --warning-subtle-bg: var(--amber-subtle-bg);
   --warning-subtle-bg-hover: var(--amber-subtle-bg-hover);
   --warning-subtle-bg-active: var(--amber-subtle-bg-active);
   --warning-subtle-bg-disabled: var(--amber-subtle-bg-disabled);
-
   --warning-fg: var(--amber-fg);
   --warning-fg-subtle: var(--amber-fg-subtle);
   --warning-fg-muted: var(--amber-fg-muted);
@@ -23,7 +20,6 @@
   --warning-bg-hover: var(--amber-bg-hover);
   --warning-bg-active: var(--amber-bg-active);
   --warning-bg-disabled: var(--amber-bg-disabled);
-
   --warning-border: var(--amber-border);
   --warning-border-subtle: var(--amber-border-subtle);
   --warning-border-muted: var(--amber-border-muted);

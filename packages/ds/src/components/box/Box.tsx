@@ -34,7 +34,10 @@ import type {
  * Without `variant`, `tone` and `emphasis` the box is not painted. `variant` takes the paint of one preset pair.
  * Without `variant`, a missing axis takes its default: `tone` is `base`, `emphasis` is `surface`.
  */
-type BoxPaint = SurfacePaint
+type BoxPaint = SurfacePaint & {
+  /** Paints the box as the inverse of the page: a surface fill or text flips to the opposite color-scheme. */
+  contrast?: boolean;
+};
 
 type BoxBaseProps<Element extends React.ElementType = 'div'> = useRender.ComponentProps<Element>
   & BoxPaint
@@ -122,9 +125,7 @@ function splitMargin<P extends BoxMarginProps>(
 
 function Box<Element extends React.ElementType = 'div'>(props: Box.Props<Element>): React.JSX.Element;
 function Box({
-  variant,
-  tone,
-  emphasis,
+  variant, tone, emphasis, contrast,
   bleed,
   width, height, maxWidth, maxHeight, minWidth, minHeight,
   radius,
@@ -165,6 +166,7 @@ function Box({
     props: mergeProps<'div'>({ 'data-box': 'root', className } as React.ComponentProps<'div'>, splitMargin(props).rest),
     state: toBoxState({
       ...resolveBoxPaint({ variant, tone, emphasis }, { bordered, shadow }),
+      contrast,
       ...splitMargin(props).margin,
       bleed,
       width, height, maxWidth, maxHeight, minWidth, minHeight,

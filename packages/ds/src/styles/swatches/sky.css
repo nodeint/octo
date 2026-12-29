@@ -1,82 +1,97 @@
 /*
  * sky semantic roles. Maps the Radix ladder --sky-1 … --sky-12 (@radix-ui/colors) onto surface, border, and text roles;
  * the steps are not redeclared here. --sky-contrast is the text on a solid (step 9) fill.
- * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
+ * Its scheme values are light-dark() pairs, so a contrast scope flips them (theme/emphasis.css).
  */
-@import "@radix-ui/colors/sky.css";
-@import "@radix-ui/colors/sky-alpha.css";
-@import "@radix-ui/colors/sky-dark.css";
-@import "@radix-ui/colors/sky-dark-alpha.css";
 
-:root,
-.dark {
+:root {
+  --sky-1: light-dark(#f9feff, #0d141f);
+  --sky-2: light-dark(#f1fafd, #111a27);
+  --sky-3: light-dark(#e1f6fd, #112840);
+  --sky-4: light-dark(#d1f0fa, #113555);
+  --sky-5: light-dark(#bee7f5, #154467);
+  --sky-6: light-dark(#a9daed, #1b537b);
+  --sky-7: light-dark(#8dcae3, #1f6692);
+  --sky-8: light-dark(#60b3d7, #197cae);
+  --sky-9: #7ce2fe;
+  --sky-10: light-dark(#74daf8, #a8eeff);
+  --sky-11: light-dark(#00749e, #75c7f0);
+  --sky-12: light-dark(#1d3e56, #c2f3ff);
+  --sky-a1: light-dark(#00d5ff06, #0044ff0f);
+  --sky-a2: light-dark(#00a4db0e, #1171fb18);
+  --sky-a3: light-dark(#00b3ee1e, #1184fc33);
+  --sky-a4: light-dark(#00ace42e, #128fff49);
+  --sky-a5: light-dark(#00a1d841, #1c9dfd5d);
+  --sky-a6: light-dark(#0092ca56, #28a5ff72);
+  --sky-a7: light-dark(#0089c172, #2badfe8b);
+  --sky-a8: light-dark(#0085bf9f, #1db2fea9);
+  --sky-a9: light-dark(#00c7fe83, #7ce3fffe);
+  --sky-a10: light-dark(#00bcf38b, #a8eeff);
+  --sky-a11: light-dark(#00749e, #7cd3ffef);
+  --sky-a12: light-dark(#002540e2, #c2f3ff);
+}
+
+@supports (color: color(display-p3 1 1 1)) {
+  @media (color-gamut: p3) {
+    :root {
+      --sky-1: light-dark(color(display-p3 0.98 0.995 0.999), color(display-p3 0.056 0.078 0.116));
+      --sky-2: light-dark(color(display-p3 0.953 0.98 0.99), color(display-p3 0.075 0.101 0.149));
+      --sky-3: light-dark(color(display-p3 0.899 0.963 0.989), color(display-p3 0.089 0.154 0.244));
+      --sky-4: light-dark(color(display-p3 0.842 0.937 0.977), color(display-p3 0.106 0.207 0.323));
+      --sky-5: light-dark(color(display-p3 0.777 0.9 0.954), color(display-p3 0.135 0.261 0.394));
+      --sky-6: light-dark(color(display-p3 0.701 0.851 0.921), color(display-p3 0.17 0.322 0.469));
+      --sky-7: light-dark(color(display-p3 0.604 0.785 0.879), color(display-p3 0.205 0.394 0.557));
+      --sky-8: light-dark(color(display-p3 0.457 0.696 0.829), color(display-p3 0.232 0.48 0.665));
+      --sky-9: color(display-p3 0.585 0.877 0.983);
+      --sky-10: light-dark(color(display-p3 0.555 0.845 0.959), color(display-p3 0.718 0.925 0.991));
+      --sky-11: light-dark(color(display-p3 0.193 0.448 0.605), color(display-p3 0.536 0.772 0.924));
+      --sky-12: light-dark(color(display-p3 0.145 0.241 0.329), color(display-p3 0.799 0.947 0.993));
+      --sky-a1: light-dark(color(display-p3 0.02 0.804 1 / 0.02), color(display-p3 0 0.282 0.996 / 0.055));
+      --sky-a2: light-dark(color(display-p3 0.024 0.592 0.757 / 0.048), color(display-p3 0.157 0.467 0.992 / 0.089));
+      --sky-a3: light-dark(color(display-p3 0.004 0.655 0.886 / 0.102), color(display-p3 0.192 0.522 0.996 / 0.19));
+      --sky-a4: light-dark(color(display-p3 0.004 0.604 0.851 / 0.157), color(display-p3 0.212 0.584 1 / 0.274));
+      --sky-a5: light-dark(color(display-p3 0.004 0.565 0.792 / 0.224), color(display-p3 0.259 0.631 1 / 0.349));
+      --sky-a6: light-dark(color(display-p3 0.004 0.502 0.737 / 0.299), color(display-p3 0.302 0.655 1 / 0.433));
+      --sky-a7: light-dark(color(display-p3 0.004 0.459 0.694 / 0.397), color(display-p3 0.329 0.686 1 / 0.526));
+      --sky-a8: light-dark(color(display-p3 0 0.435 0.682 / 0.542), color(display-p3 0.325 0.71 1 / 0.643));
+      --sky-a9: light-dark(color(display-p3 0.004 0.71 0.965 / 0.416), color(display-p3 0.592 0.894 1 / 0.984));
+      --sky-a10: light-dark(color(display-p3 0.004 0.647 0.914 / 0.444), color(display-p3 0.722 0.933 1 / 0.992));
+      --sky-a11: light-dark(color(display-p3 0.193 0.448 0.605), color(display-p3 0.536 0.772 0.924));
+      --sky-a12: light-dark(color(display-p3 0.145 0.241 0.329), color(display-p3 0.799 0.947 0.993));
+    }
+  }
+}
+
+:root {
   --sky-contrast: var(--black-a12);
-
-  --sky-contrast-bg: var(--sky-a12);
-  --sky-contrast-bg-disabled: var(--sky-a11);
-  --sky-contrast-fg: var(--sky-1);
-  --sky-contrast-fg-subtle: var(--sky-2);
-  --sky-contrast-fg-muted: var(--sky-3);
-
   --sky-strong-bg: var(--sky-a9);
   --sky-strong-bg-hover: var(--sky-a10);
   --sky-strong-bg-disabled: var(--sky-a6);
   --sky-strong-fg: var(--black-a12);
   --sky-strong-fg-subtle: var(--black-a11);
   --sky-strong-fg-muted: var(--black-a8);
-
-  --sky-subtle-bg: var(--sky-a3);
-  --sky-subtle-bg-hover: var(--sky-a4);
-  --sky-subtle-bg-active: var(--sky-a4);
-  --sky-subtle-bg-disabled: var(--sky-a2);
-
+  --sky-subtle-bg: light-dark(var(--sky-a3), var(--sky-a5));
+  --sky-subtle-bg-hover: light-dark(var(--sky-a4), var(--sky-a6));
+  --sky-subtle-bg-active: light-dark(var(--sky-a4), var(--sky-a7));
+  --sky-subtle-bg-disabled: light-dark(var(--sky-a2), var(--sky-a4));
   --sky-fg: var(--sky-a11);
   --sky-fg-subtle: var(--sky-a10);
   --sky-fg-muted: var(--sky-a9);
-  
-  --sky-bg: #fff;
-  --sky-bg-page: var(--sky-2);
-  --sky-bg-elevate: #fff;
+  --sky-bg: light-dark(#fff, var(--sky-2));
+  --sky-bg-page: light-dark(var(--sky-2), var(--sky-1));
+  --sky-bg-elevate: light-dark(#fff, var(--sky-2));
   --sky-bg-secondary: var(--sky-a3);
-
-  --sky-bg-hover: var(--sky-a2);
-  --sky-bg-active: var(--sky-a3);
+  --sky-bg-hover: light-dark(var(--sky-a2), var(--sky-a3));
+  --sky-bg-active: light-dark(var(--sky-a3), var(--sky-a4));
   --sky-bg-disabled: var(--sky-a1);
-
   --sky-border: var(--sky-5);
   --sky-border-subtle: var(--sky-a5);
   --sky-border-muted: var(--sky-a3);
 }
 
-.dark {
-  --sky-subtle-bg: var(--sky-a5);
-  --sky-subtle-bg-hover: var(--sky-a6);
-  --sky-subtle-bg-active: var(--sky-a7);
-  --sky-subtle-bg-disabled: var(--sky-a4);
-
-  --sky-bg: var(--sky-2);
-  --sky-bg-page: var(--sky-1);
-  --sky-bg-elevate: var(--sky-2);
-  --sky-bg-secondary: var(--sky-a3);
-
-  --sky-bg-hover: var(--sky-a3);
-  --sky-bg-active: var(--sky-a4);
-}
-
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-tone='sky'] {
-  --tone-contrast: var(--sky-contrast);
 
-  --tone-contrast-bg: var(--sky-contrast-bg);
-  --tone-contrast-bg-hover: var(--sky-contrast-bg-hover);
-  --tone-contrast-bg-active: var(--sky-contrast-bg-active);
-  --tone-contrast-bg-disabled: var(--sky-contrast-bg-disabled);
-  --tone-contrast-fg: var(--sky-contrast-fg);
-  --tone-contrast-fg-subtle: var(--sky-contrast-fg-subtle);
-  --tone-contrast-fg-muted: var(--sky-contrast-fg-muted);
-  --tone-contrast-border: var(--sky-contrast-border);
-  --tone-contrast-border-subtle: var(--sky-contrast-border-subtle);
-  --tone-contrast-border-muted: var(--sky-contrast-border-muted);
 
   --tone-strong-bg: var(--sky-strong-bg);
   --tone-strong-bg-hover: var(--sky-strong-bg-hover);

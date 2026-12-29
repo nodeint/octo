@@ -1,82 +1,97 @@
 /*
  * cyan semantic roles. Maps the Radix ladder --cyan-1 … --cyan-12 (@radix-ui/colors) onto surface, border, and text roles;
  * the steps are not redeclared here. --cyan-contrast is the text on a solid (step 9) fill.
- * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
+ * Its scheme values are light-dark() pairs, so a contrast scope flips them (theme/emphasis.css).
  */
-@import "@radix-ui/colors/cyan.css";
-@import "@radix-ui/colors/cyan-alpha.css";
-@import "@radix-ui/colors/cyan-dark.css";
-@import "@radix-ui/colors/cyan-dark-alpha.css";
 
-:root,
-.dark {
+:root {
+  --cyan-1: light-dark(#fafdfe, #0b161a);
+  --cyan-2: light-dark(#f2fafb, #101b20);
+  --cyan-3: light-dark(#def7f9, #082c36);
+  --cyan-4: light-dark(#caf1f6, #003848);
+  --cyan-5: light-dark(#b5e9f0, #004558);
+  --cyan-6: light-dark(#9ddde7, #045468);
+  --cyan-7: light-dark(#7dcedc, #12677e);
+  --cyan-8: light-dark(#3db9cf, #11809c);
+  --cyan-9: #00a2c7;
+  --cyan-10: light-dark(#0797b9, #23afd0);
+  --cyan-11: light-dark(#107d98, #4ccce6);
+  --cyan-12: light-dark(#0d3c48, #b6ecf7);
+  --cyan-a1: light-dark(#0099cc05, #0091f70a);
+  --cyan-a2: light-dark(#009db10d, #02a7f211);
+  --cyan-a3: light-dark(#00c2d121, #00befd28);
+  --cyan-a4: light-dark(#00bcd435, #00baff3b);
+  --cyan-a5: light-dark(#01b4cc4a, #00befd4d);
+  --cyan-a6: light-dark(#00a7c162, #00c7fd5e);
+  --cyan-a7: light-dark(#009fbb82, #14cdff75);
+  --cyan-a8: light-dark(#00a3c0c2, #11cfff95);
+  --cyan-a9: light-dark(#00a2c7, #00cfffc3);
+  --cyan-a10: light-dark(#0094b7f8, #28d6ffcd);
+  --cyan-a11: light-dark(#007491ef, #52e1fee5);
+  --cyan-a12: light-dark(#00323ef2, #bbf3fef7);
+}
+
+@supports (color: color(display-p3 1 1 1)) {
+  @media (color-gamut: p3) {
+    :root {
+      --cyan-1: light-dark(color(display-p3 0.982 0.992 0.996), color(display-p3 0.053 0.085 0.098));
+      --cyan-2: light-dark(color(display-p3 0.955 0.981 0.984), color(display-p3 0.072 0.105 0.122));
+      --cyan-3: light-dark(color(display-p3 0.888 0.965 0.975), color(display-p3 0.073 0.168 0.209));
+      --cyan-4: light-dark(color(display-p3 0.821 0.941 0.959), color(display-p3 0.063 0.216 0.277));
+      --cyan-5: light-dark(color(display-p3 0.751 0.907 0.935), color(display-p3 0.091 0.267 0.336));
+      --cyan-6: light-dark(color(display-p3 0.671 0.862 0.9), color(display-p3 0.137 0.324 0.4));
+      --cyan-7: light-dark(color(display-p3 0.564 0.8 0.854), color(display-p3 0.186 0.398 0.484));
+      --cyan-8: light-dark(color(display-p3 0.388 0.715 0.798), color(display-p3 0.23 0.496 0.6));
+      --cyan-9: color(display-p3 0.282 0.627 0.765);
+      --cyan-10: light-dark(color(display-p3 0.264 0.583 0.71), color(display-p3 0.331 0.675 0.801));
+      --cyan-11: light-dark(color(display-p3 0.08 0.48 0.63), color(display-p3 0.446 0.79 0.887));
+      --cyan-12: light-dark(color(display-p3 0.108 0.232 0.277), color(display-p3 0.757 0.919 0.962));
+      --cyan-a1: light-dark(color(display-p3 0.02 0.608 0.804 / 0.02), color(display-p3 0 0.647 0.992 / 0.034));
+      --cyan-a2: light-dark(color(display-p3 0.02 0.557 0.647 / 0.044), color(display-p3 0.133 0.733 1 / 0.059));
+      --cyan-a3: light-dark(color(display-p3 0.004 0.694 0.796 / 0.114), color(display-p3 0.122 0.741 0.996 / 0.152));
+      --cyan-a4: light-dark(color(display-p3 0.004 0.678 0.784 / 0.181), color(display-p3 0.051 0.725 1 / 0.227));
+      --cyan-a5: light-dark(color(display-p3 0.004 0.624 0.733 / 0.248), color(display-p3 0.149 0.757 1 / 0.29));
+      --cyan-a6: light-dark(color(display-p3 0.004 0.584 0.706 / 0.33), color(display-p3 0.267 0.792 1 / 0.358));
+      --cyan-a7: light-dark(color(display-p3 0.004 0.541 0.667 / 0.436), color(display-p3 0.333 0.808 1 / 0.446));
+      --cyan-a8: light-dark(color(display-p3 0 0.533 0.667 / 0.612), color(display-p3 0.357 0.816 1 / 0.572));
+      --cyan-a9: light-dark(color(display-p3 0 0.482 0.675 / 0.718), color(display-p3 0.357 0.82 1 / 0.748));
+      --cyan-a10: light-dark(color(display-p3 0 0.435 0.608 / 0.738), color(display-p3 0.4 0.839 1 / 0.786));
+      --cyan-a11: light-dark(color(display-p3 0.08 0.48 0.63), color(display-p3 0.446 0.79 0.887));
+      --cyan-a12: light-dark(color(display-p3 0.108 0.232 0.277), color(display-p3 0.757 0.919 0.962));
+    }
+  }
+}
+
+:root {
   --cyan-contrast: var(--white-a12);
-
-  --cyan-contrast-bg: var(--cyan-a12);
-  --cyan-contrast-bg-disabled: var(--cyan-a11);
-  --cyan-contrast-fg: var(--cyan-1);
-  --cyan-contrast-fg-subtle: var(--cyan-2);
-  --cyan-contrast-fg-muted: var(--cyan-3);
-
   --cyan-strong-bg: var(--cyan-a9);
   --cyan-strong-bg-hover: var(--cyan-a10);
   --cyan-strong-bg-disabled: var(--cyan-a6);
   --cyan-strong-fg: var(--white-a12);
   --cyan-strong-fg-subtle: var(--white-a11);
   --cyan-strong-fg-muted: var(--white-a8);
-
-  --cyan-subtle-bg: var(--cyan-a3);
-  --cyan-subtle-bg-hover: var(--cyan-a4);
-  --cyan-subtle-bg-active: var(--cyan-a4);
-  --cyan-subtle-bg-disabled: var(--cyan-a2);
-
+  --cyan-subtle-bg: light-dark(var(--cyan-a3), var(--cyan-a5));
+  --cyan-subtle-bg-hover: light-dark(var(--cyan-a4), var(--cyan-a6));
+  --cyan-subtle-bg-active: light-dark(var(--cyan-a4), var(--cyan-a7));
+  --cyan-subtle-bg-disabled: light-dark(var(--cyan-a2), var(--cyan-a4));
   --cyan-fg: var(--cyan-a11);
   --cyan-fg-subtle: var(--cyan-a10);
   --cyan-fg-muted: var(--cyan-a9);
-  
-  --cyan-bg: #fff;
-  --cyan-bg-page: var(--cyan-2);
-  --cyan-bg-elevate: #fff;
+  --cyan-bg: light-dark(#fff, var(--cyan-2));
+  --cyan-bg-page: light-dark(var(--cyan-2), var(--cyan-1));
+  --cyan-bg-elevate: light-dark(#fff, var(--cyan-2));
   --cyan-bg-secondary: var(--cyan-a3);
-
-  --cyan-bg-hover: var(--cyan-a2);
-  --cyan-bg-active: var(--cyan-a3);
+  --cyan-bg-hover: light-dark(var(--cyan-a2), var(--cyan-a3));
+  --cyan-bg-active: light-dark(var(--cyan-a3), var(--cyan-a4));
   --cyan-bg-disabled: var(--cyan-a1);
-
   --cyan-border: var(--cyan-5);
   --cyan-border-subtle: var(--cyan-a5);
   --cyan-border-muted: var(--cyan-a3);
 }
 
-.dark {
-  --cyan-subtle-bg: var(--cyan-a5);
-  --cyan-subtle-bg-hover: var(--cyan-a6);
-  --cyan-subtle-bg-active: var(--cyan-a7);
-  --cyan-subtle-bg-disabled: var(--cyan-a4);
-
-  --cyan-bg: var(--cyan-2);
-  --cyan-bg-page: var(--cyan-1);
-  --cyan-bg-elevate: var(--cyan-2);
-  --cyan-bg-secondary: var(--cyan-a3);
-
-  --cyan-bg-hover: var(--cyan-a3);
-  --cyan-bg-active: var(--cyan-a4);
-}
-
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-tone='cyan'] {
-  --tone-contrast: var(--cyan-contrast);
 
-  --tone-contrast-bg: var(--cyan-contrast-bg);
-  --tone-contrast-bg-hover: var(--cyan-contrast-bg-hover);
-  --tone-contrast-bg-active: var(--cyan-contrast-bg-active);
-  --tone-contrast-bg-disabled: var(--cyan-contrast-bg-disabled);
-  --tone-contrast-fg: var(--cyan-contrast-fg);
-  --tone-contrast-fg-subtle: var(--cyan-contrast-fg-subtle);
-  --tone-contrast-fg-muted: var(--cyan-contrast-fg-muted);
-  --tone-contrast-border: var(--cyan-contrast-border);
-  --tone-contrast-border-subtle: var(--cyan-contrast-border-subtle);
-  --tone-contrast-border-muted: var(--cyan-contrast-border-muted);
 
   --tone-strong-bg: var(--cyan-strong-bg);
   --tone-strong-bg-hover: var(--cyan-strong-bg-hover);

@@ -9,16 +9,15 @@ import { PlusIcon } from '../support/icons';
 import { Captioned, Matrix } from '../support/matrix';
 import { browserPointer } from '../support/pointer';
 
-const VARIANTS = ['primary', 'contrast', 'base', 'outline', 'ghost', 'subtle', 'destructive'] as const;
+const VARIANTS = ['primary', 'base', 'outline', 'ghost', 'subtle', 'destructive'] as const;
 const TONES = ['base', 'primary', 'destructive'] as const;
-const EMPHASES = ['solid', 'solid-subtle', 'ghost', 'ghost-subtle', 'contrast'] as const;
+const EMPHASES = ['solid', 'solid-subtle', 'surface', 'ghost', 'ghost-subtle'] as const;
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
 const JUSTIFICATIONS = ['flex-start', 'center', 'flex-end', 'space-between', 'space-around', 'space-evenly'] as const;
 
 /** The tone and emphasis each variant preset stands for (see `ACTION_PRESETS` in the design system). */
 const PRESET_AXES = {
   primary: 'primary / solid',
-  contrast: 'base / contrast',
   base: 'base / solid-subtle',
   outline: 'base / ghost + bordered',
   ghost: 'base / ghost',
@@ -28,7 +27,7 @@ const PRESET_AXES = {
 
 /** The tone and emphasis pairs `Button` accepts (`ActionAxes` in the design system). */
 const AXES_ALLOWED: Record<(typeof TONES)[number], readonly (typeof EMPHASES)[number][]> = {
-  base: ['solid-subtle', 'ghost', 'ghost-subtle', 'contrast'],
+  base: ['solid-subtle', 'surface', 'ghost', 'ghost-subtle'],
   primary: ['solid'],
   destructive: ['solid-subtle'],
 };

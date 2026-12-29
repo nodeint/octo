@@ -23,11 +23,11 @@ import { Toggle as ToggleBase } from '../toggle';
 /** What the strip hands down to its items: the preset they take by default, and how a popup of the strip is painted. */
 type ToolbarPaint = Readonly<{
   variant: ActionVariant | undefined
-  /** `contrast` when the strip is, so a popup opened from it matches; otherwise the popup keeps its own surface. */
-  popupEmphasis: 'contrast' | undefined
+  /** Whether the strip is `contrast`, so a popup opened from it matches; otherwise the popup keeps its own surface. */
+  isContrast: boolean
 }>;
 
-const ToolbarPaintContext = React.createContext<ToolbarPaint>({ variant: undefined, popupEmphasis: undefined });
+const ToolbarPaintContext = React.createContext<ToolbarPaint>({ variant: undefined, isContrast: false });
 
 /** Set inside `Menu`: a `Button` there takes part in the overflow. */
 const MenuContext = React.createContext(false);
@@ -57,6 +57,7 @@ function Root({
   variant,
   tone = 'base',
   emphasis = 'surface',
+  contrast,
   size = 'md',
   render,
   ...props
@@ -64,8 +65,8 @@ function Root({
   const paint = variant === undefined
     ? { tone, emphasis }
     : resolveActionPaint({ variant }, 'ghost');
-  const popupEmphasis = paint.emphasis === 'contrast' ? 'contrast' : undefined;
-  const value = React.useMemo<ToolbarPaint>(() => ({ variant, popupEmphasis }), [variant, popupEmphasis]);
+  const isContrast = contrast === true;
+  const value = React.useMemo<ToolbarPaint>(() => ({ variant, isContrast }), [variant, isContrast]);
 
   return (
     <ToolbarPaintContext value={value}>
@@ -79,6 +80,7 @@ function Root({
             size={size}
             tone={paint.tone}
             emphasis={paint.emphasis}
+            contrast={contrast}
             bordered
             render={withPartState(render, state)}
           />
@@ -94,6 +96,8 @@ namespace Root {
   export type Props = Omit<ToolbarPrimitive.Root.Props, 'orientation'> & {
     /** One step of the control scale. The items inside take it and cannot override it. */
     size?: ButtonGroup.Size;
+    /** Paints the strip, its items and its popups as the inverse of the page. */
+    contrast?: boolean;
   } & (
     | {
       /** An action preset: paints the strip and is the default of the items inside. */
@@ -243,14 +247,14 @@ function MenuContent({
   sideOffset,
   ...props
 }: MenuContent.Props): React.JSX.Element {
-  const { popupEmphasis } = React.use(ToolbarPaintContext);
+  const { isContrast } = React.use(ToolbarPaintContext);
 
   return (
     <Overflow.Menu>
       <DropdownMenu.Portal>
         <DropdownMenu.Positioner side={side} align={align} sideOffset={sideOffset}>
           <DropdownMenu.Popup>
-            <DropdownMenu.Content emphasis={popupEmphasis} {...props} />
+            <DropdownMenu.Content contrast={isContrast} emphasis={isContrast ? 'surface' : undefined} {...props} />
           </DropdownMenu.Popup>
         </DropdownMenu.Positioner>
       </DropdownMenu.Portal>

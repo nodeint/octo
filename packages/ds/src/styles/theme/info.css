@@ -1,20 +1,17 @@
 /*
  * info semantic roles. Aliases the sky swatch (swatches/sky.css) slots directly; the steps and the contrast stay in the swatch.
- * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
+ * Its scheme values are light-dark() pairs, so a contrast scope flips them (theme/emphasis.css).
  */
-:root,
-.dark {
+:root {
   --info-strong-bg: var(--sky-strong-bg);
   --info-strong-bg-hover: var(--sky-strong-bg-hover);
   --info-strong-bg-disabled: var(--sky-strong-bg-disabled);
   --info-strong-fg: var(--sky-strong-fg);
   --info-strong-fg-muted: var(--sky-strong-fg-muted);
-
   --info-subtle-bg: var(--sky-subtle-bg);
   --info-subtle-bg-hover: var(--sky-subtle-bg-hover);
   --info-subtle-bg-active: var(--sky-subtle-bg-active);
   --info-subtle-bg-disabled: var(--sky-subtle-bg-disabled);
-
   --info-fg: var(--sky-fg);
   --info-fg-subtle: var(--sky-fg-subtle);
   --info-fg-muted: var(--sky-fg-muted);
@@ -23,7 +20,6 @@
   --info-bg-hover: var(--sky-bg-hover);
   --info-bg-active: var(--sky-bg-active);
   --info-bg-disabled: var(--sky-bg-disabled);
-
   --info-border: var(--sky-border);
   --info-border-subtle: var(--sky-border-subtle);
   --info-border-muted: var(--sky-border-muted);

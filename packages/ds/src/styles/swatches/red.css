@@ -1,82 +1,97 @@
 /*
  * red semantic roles. Maps the Radix ladder --red-1 … --red-12 (@radix-ui/colors) onto surface, border, and text roles;
  * the steps are not redeclared here. --red-contrast is the text on a solid (step 9) fill.
- * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
+ * Its scheme values are light-dark() pairs, so a contrast scope flips them (theme/emphasis.css).
  */
-@import "@radix-ui/colors/red.css";
-@import "@radix-ui/colors/red-alpha.css";
-@import "@radix-ui/colors/red-dark.css";
-@import "@radix-ui/colors/red-dark-alpha.css";
 
-:root,
-.dark {
+:root {
+  --red-1: light-dark(#fffcfc, #191111);
+  --red-2: light-dark(#fff7f7, #201314);
+  --red-3: light-dark(#feebec, #3b1219);
+  --red-4: light-dark(#ffdbdc, #500f1c);
+  --red-5: light-dark(#ffcdce, #611623);
+  --red-6: light-dark(#fdbdbe, #72232d);
+  --red-7: light-dark(#f4a9aa, #8c333a);
+  --red-8: light-dark(#eb8e90, #b54548);
+  --red-9: #e5484d;
+  --red-10: light-dark(#dc3e42, #ec5d5e);
+  --red-11: light-dark(#ce2c31, #ff9592);
+  --red-12: light-dark(#641723, #ffd1d9);
+  --red-a1: light-dark(#ff000003, #f4121209);
+  --red-a2: light-dark(#ff000008, #f22f3e11);
+  --red-a3: light-dark(#f3000d14, #ff173f2d);
+  --red-a4: light-dark(#ff000824, #fe0a3b44);
+  --red-a5: light-dark(#ff000632, #ff204756);
+  --red-a6: light-dark(#f8000442, #ff3e5668);
+  --red-a7: light-dark(#df000356, #ff536184);
+  --red-a8: light-dark(#d2000571, #ff5d61b0);
+  --red-a9: light-dark(#db0007b7, #fe4e54e4);
+  --red-a10: light-dark(#d10005c1, #ff6465eb);
+  --red-a11: light-dark(#c40006d3, #ff9592);
+  --red-a12: light-dark(#55000de8, #ffd1d9);
+}
+
+@supports (color: color(display-p3 1 1 1)) {
+  @media (color-gamut: p3) {
+    :root {
+      --red-1: light-dark(color(display-p3 0.998 0.989 0.988), color(display-p3 0.093 0.068 0.067));
+      --red-2: light-dark(color(display-p3 0.995 0.971 0.971), color(display-p3 0.118 0.077 0.079));
+      --red-3: light-dark(color(display-p3 0.985 0.925 0.925), color(display-p3 0.211 0.081 0.099));
+      --red-4: light-dark(color(display-p3 0.999 0.866 0.866), color(display-p3 0.287 0.079 0.113));
+      --red-5: light-dark(color(display-p3 0.984 0.812 0.811), color(display-p3 0.348 0.11 0.142));
+      --red-6: light-dark(color(display-p3 0.955 0.751 0.749), color(display-p3 0.414 0.16 0.183));
+      --red-7: light-dark(color(display-p3 0.915 0.675 0.672), color(display-p3 0.508 0.224 0.236));
+      --red-8: light-dark(color(display-p3 0.872 0.575 0.572), color(display-p3 0.659 0.298 0.297));
+      --red-9: color(display-p3 0.83 0.329 0.324);
+      --red-10: light-dark(color(display-p3 0.798 0.294 0.285), color(display-p3 0.861 0.403 0.387));
+      --red-11: light-dark(color(display-p3 0.744 0.234 0.222), color(display-p3 1 0.57 0.55));
+      --red-12: light-dark(color(display-p3 0.36 0.115 0.143), color(display-p3 0.971 0.826 0.852));
+      --red-a1: light-dark(color(display-p3 0.675 0.024 0.024 / 0.012), color(display-p3 0.984 0.071 0.071 / 0.03));
+      --red-a2: light-dark(color(display-p3 0.863 0.024 0.024 / 0.028), color(display-p3 0.996 0.282 0.282 / 0.055));
+      --red-a3: light-dark(color(display-p3 0.792 0.008 0.008 / 0.075), color(display-p3 1 0.169 0.271 / 0.156));
+      --red-a4: light-dark(color(display-p3 1 0.008 0.008 / 0.134), color(display-p3 1 0.118 0.267 / 0.236));
+      --red-a5: light-dark(color(display-p3 0.918 0.008 0.008 / 0.189), color(display-p3 1 0.212 0.314 / 0.303));
+      --red-a6: light-dark(color(display-p3 0.831 0.02 0.004 / 0.251), color(display-p3 1 0.318 0.38 / 0.374));
+      --red-a7: light-dark(color(display-p3 0.741 0.016 0.004 / 0.33), color(display-p3 1 0.4 0.424 / 0.475));
+      --red-a8: light-dark(color(display-p3 0.698 0.012 0.004 / 0.428), color(display-p3 1 0.431 0.431 / 0.635));
+      --red-a9: light-dark(color(display-p3 0.749 0.008 0 / 0.675), color(display-p3 1 0.388 0.384 / 0.82));
+      --red-a10: light-dark(color(display-p3 0.714 0.012 0 / 0.714), color(display-p3 1 0.463 0.447 / 0.853));
+      --red-a11: light-dark(color(display-p3 0.744 0.234 0.222), color(display-p3 1 0.57 0.55));
+      --red-a12: light-dark(color(display-p3 0.36 0.115 0.143), color(display-p3 0.971 0.826 0.852));
+    }
+  }
+}
+
+:root {
   --red-contrast: var(--white-a12);
-
-  --red-contrast-bg: var(--red-a12);
-  --red-contrast-bg-disabled: var(--red-a11);
-  --red-contrast-fg: var(--red-1);
-  --red-contrast-fg-subtle: var(--red-2);
-  --red-contrast-fg-muted: var(--red-3);
-
   --red-strong-bg: var(--red-a9);
   --red-strong-bg-hover: var(--red-a10);
   --red-strong-bg-disabled: var(--red-a6);
   --red-strong-fg: var(--white-a12);
   --red-strong-fg-subtle: var(--white-a11);
   --red-strong-fg-muted: var(--white-a8);
-
-  --red-subtle-bg: var(--red-a3);
-  --red-subtle-bg-hover: var(--red-a4);
-  --red-subtle-bg-active: var(--red-a4);
-  --red-subtle-bg-disabled: var(--red-a2);
-
+  --red-subtle-bg: light-dark(var(--red-a3), var(--red-a5));
+  --red-subtle-bg-hover: light-dark(var(--red-a4), var(--red-a6));
+  --red-subtle-bg-active: light-dark(var(--red-a4), var(--red-a7));
+  --red-subtle-bg-disabled: light-dark(var(--red-a2), var(--red-a4));
   --red-fg: var(--red-a11);
   --red-fg-subtle: var(--red-a10);
   --red-fg-muted: var(--red-a9);
-  
-  --red-bg: #fff;
-  --red-bg-page: var(--red-2);
-  --red-bg-elevate: #fff;
+  --red-bg: light-dark(#fff, var(--red-2));
+  --red-bg-page: light-dark(var(--red-2), var(--red-1));
+  --red-bg-elevate: light-dark(#fff, var(--red-2));
   --red-bg-secondary: var(--red-a3);
-
-  --red-bg-hover: var(--red-a2);
-  --red-bg-active: var(--red-a3);
+  --red-bg-hover: light-dark(var(--red-a2), var(--red-a3));
+  --red-bg-active: light-dark(var(--red-a3), var(--red-a4));
   --red-bg-disabled: var(--red-a1);
-
   --red-border: var(--red-5);
   --red-border-subtle: var(--red-a5);
   --red-border-muted: var(--red-a3);
 }
 
-.dark {
-  --red-subtle-bg: var(--red-a5);
-  --red-subtle-bg-hover: var(--red-a6);
-  --red-subtle-bg-active: var(--red-a7);
-  --red-subtle-bg-disabled: var(--red-a4);
-
-  --red-bg: var(--red-2);
-  --red-bg-page: var(--red-1);
-  --red-bg-elevate: var(--red-2);
-  --red-bg-secondary: var(--red-a3);
-
-  --red-bg-hover: var(--red-a3);
-  --red-bg-active: var(--red-a4);
-}
-
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-tone='red'] {
-  --tone-contrast: var(--red-contrast);
 
-  --tone-contrast-bg: var(--red-contrast-bg);
-  --tone-contrast-bg-hover: var(--red-contrast-bg-hover);
-  --tone-contrast-bg-active: var(--red-contrast-bg-active);
-  --tone-contrast-bg-disabled: var(--red-contrast-bg-disabled);
-  --tone-contrast-fg: var(--red-contrast-fg);
-  --tone-contrast-fg-subtle: var(--red-contrast-fg-subtle);
-  --tone-contrast-fg-muted: var(--red-contrast-fg-muted);
-  --tone-contrast-border: var(--red-contrast-border);
-  --tone-contrast-border-subtle: var(--red-contrast-border-subtle);
-  --tone-contrast-border-muted: var(--red-contrast-border-muted);
 
   --tone-strong-bg: var(--red-strong-bg);
   --tone-strong-bg-hover: var(--red-strong-bg-hover);

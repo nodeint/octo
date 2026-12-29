@@ -107,7 +107,7 @@ export const WithMenu: Story = {
   },
   render: () => (
     <Box style={{ width: 220 }}>
-      <Toolbar.Root variant="contrast" aria-label="Selection" style={{ maxWidth: '100%' }}>
+      <Toolbar.Root contrast aria-label="Selection" style={{ maxWidth: '100%' }}>
         <Toolbar.Text>3 selected</Toolbar.Text>
         <Toolbar.Menu>
           <Toolbar.Button value="disable"><Icon name="octagon-x" />Disable</Toolbar.Button>

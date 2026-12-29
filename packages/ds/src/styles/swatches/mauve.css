@@ -1,82 +1,97 @@
 /*
  * mauve semantic roles. Maps the Radix ladder --mauve-1 … --mauve-12 (@radix-ui/colors) onto surface, border, and text roles;
  * the steps are not redeclared here. --mauve-contrast is the text on a solid (step 9) fill.
- * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
+ * Its scheme values are light-dark() pairs, so a contrast scope flips them (theme/emphasis.css).
  */
-@import "@radix-ui/colors/mauve.css";
-@import "@radix-ui/colors/mauve-alpha.css";
-@import "@radix-ui/colors/mauve-dark.css";
-@import "@radix-ui/colors/mauve-dark-alpha.css";
 
-:root,
-.dark {
+:root {
+  --mauve-1: light-dark(#fdfcfd, #121113);
+  --mauve-2: light-dark(#faf9fb, #1a191b);
+  --mauve-3: light-dark(#f2eff3, #232225);
+  --mauve-4: light-dark(#eae7ec, #2b292d);
+  --mauve-5: light-dark(#e3dfe6, #323035);
+  --mauve-6: light-dark(#dbd8e0, #3c393f);
+  --mauve-7: light-dark(#d0cdd7, #49474e);
+  --mauve-8: light-dark(#bcbac7, #625f69);
+  --mauve-9: light-dark(#8e8c99, #6f6d78);
+  --mauve-10: light-dark(#84828e, #7c7a85);
+  --mauve-11: light-dark(#65636d, #b5b2bc);
+  --mauve-12: light-dark(#211f26, #eeeef0);
+  --mauve-a1: light-dark(#55005503, #00000000);
+  --mauve-a2: light-dark(#2b005506, #f5f4f609);
+  --mauve-a3: light-dark(#30004010, #ebeaf814);
+  --mauve-a4: light-dark(#20003618, #eee5f81d);
+  --mauve-a5: light-dark(#20003820, #efe6fe25);
+  --mauve-a6: light-dark(#14003527, #f1e6fd30);
+  --mauve-a7: light-dark(#10003332, #eee9ff40);
+  --mauve-a8: light-dark(#08003145, #eee7ff5d);
+  --mauve-a9: light-dark(#05001d73, #eae6fd6e);
+  --mauve-a10: light-dark(#0500197d, #ece9fd7c);
+  --mauve-a11: light-dark(#0400119c, #f5f1ffb7);
+  --mauve-a12: light-dark(#020008e0, #fdfdffef);
+}
+
+@supports (color: color(display-p3 1 1 1)) {
+  @media (color-gamut: p3) {
+    :root {
+      --mauve-1: light-dark(color(display-p3 0.991 0.988 0.992), color(display-p3 0.07 0.067 0.074));
+      --mauve-2: light-dark(color(display-p3 0.98 0.976 0.984), color(display-p3 0.101 0.098 0.105));
+      --mauve-3: light-dark(color(display-p3 0.946 0.938 0.952), color(display-p3 0.138 0.134 0.144));
+      --mauve-4: light-dark(color(display-p3 0.915 0.906 0.925), color(display-p3 0.167 0.161 0.175));
+      --mauve-5: light-dark(color(display-p3 0.886 0.876 0.901), color(display-p3 0.196 0.189 0.206));
+      --mauve-6: light-dark(color(display-p3 0.856 0.846 0.875), color(display-p3 0.232 0.225 0.245));
+      --mauve-7: light-dark(color(display-p3 0.814 0.804 0.84), color(display-p3 0.286 0.277 0.302));
+      --mauve-8: light-dark(color(display-p3 0.735 0.728 0.777), color(display-p3 0.383 0.373 0.408));
+      --mauve-9: light-dark(color(display-p3 0.555 0.549 0.596), color(display-p3 0.434 0.428 0.467));
+      --mauve-10: light-dark(color(display-p3 0.514 0.508 0.552), color(display-p3 0.487 0.48 0.519));
+      --mauve-11: light-dark(color(display-p3 0.395 0.388 0.424), color(display-p3 0.707 0.7 0.735));
+      --mauve-12: light-dark(color(display-p3 0.128 0.122 0.147), color(display-p3 0.933 0.933 0.94));
+      --mauve-a1: light-dark(color(display-p3 0.349 0.024 0.349 / 0.012), color(display-p3 0 0 0 / 0));
+      --mauve-a2: light-dark(color(display-p3 0.184 0.024 0.349 / 0.024), color(display-p3 0.996 0.992 1 / 0.034));
+      --mauve-a3: light-dark(color(display-p3 0.129 0.008 0.255 / 0.063), color(display-p3 0.937 0.933 0.992 / 0.077));
+      --mauve-a4: light-dark(color(display-p3 0.094 0.012 0.216 / 0.095), color(display-p3 0.957 0.918 0.996 / 0.111));
+      --mauve-a5: light-dark(color(display-p3 0.098 0.008 0.224 / 0.126), color(display-p3 0.937 0.906 0.996 / 0.145));
+      --mauve-a6: light-dark(color(display-p3 0.055 0.004 0.18 / 0.153), color(display-p3 0.953 0.925 0.996 / 0.183));
+      --mauve-a7: light-dark(color(display-p3 0.067 0.008 0.184 / 0.197), color(display-p3 0.945 0.929 1 / 0.246));
+      --mauve-a8: light-dark(color(display-p3 0.02 0.004 0.176 / 0.271), color(display-p3 0.937 0.918 1 / 0.361));
+      --mauve-a9: light-dark(color(display-p3 0.02 0.004 0.106 / 0.451), color(display-p3 0.933 0.918 1 / 0.424));
+      --mauve-a10: light-dark(color(display-p3 0.012 0.004 0.09 / 0.491), color(display-p3 0.941 0.925 1 / 0.479));
+      --mauve-a11: light-dark(color(display-p3 0.016 0 0.059 / 0.612), color(display-p3 0.965 0.961 1 / 0.712));
+      --mauve-a12: light-dark(color(display-p3 0.008 0 0.027 / 0.879), color(display-p3 0.992 0.992 1 / 0.937));
+    }
+  }
+}
+
+:root {
   --mauve-contrast: var(--white-a12);
-
-  --mauve-contrast-bg: var(--mauve-a12);
-  --mauve-contrast-bg-disabled: var(--mauve-a11);
-  --mauve-contrast-fg: var(--mauve-1);
-  --mauve-contrast-fg-subtle: var(--mauve-2);
-  --mauve-contrast-fg-muted: var(--mauve-3);
-
   --mauve-strong-bg: var(--mauve-a9);
   --mauve-strong-bg-hover: var(--mauve-a10);
   --mauve-strong-bg-disabled: var(--mauve-a6);
   --mauve-strong-fg: var(--white-a12);
   --mauve-strong-fg-subtle: var(--white-a11);
   --mauve-strong-fg-muted: var(--white-a8);
-
-  --mauve-subtle-bg: var(--mauve-a3);
-  --mauve-subtle-bg-hover: var(--mauve-a4);
-  --mauve-subtle-bg-active: var(--mauve-a4);
-  --mauve-subtle-bg-disabled: var(--mauve-a2);
-
+  --mauve-subtle-bg: light-dark(var(--mauve-a3), var(--mauve-a5));
+  --mauve-subtle-bg-hover: light-dark(var(--mauve-a4), var(--mauve-a6));
+  --mauve-subtle-bg-active: light-dark(var(--mauve-a4), var(--mauve-a7));
+  --mauve-subtle-bg-disabled: light-dark(var(--mauve-a2), var(--mauve-a4));
   --mauve-fg: var(--mauve-a12);
   --mauve-fg-subtle: var(--mauve-a11);
   --mauve-fg-muted: var(--mauve-a10);
-  
-  --mauve-bg: #fff;
-  --mauve-bg-page: var(--mauve-2);
-  --mauve-bg-elevate: #fff;
+  --mauve-bg: light-dark(#fff, var(--mauve-2));
+  --mauve-bg-page: light-dark(var(--mauve-2), var(--mauve-1));
+  --mauve-bg-elevate: light-dark(#fff, var(--mauve-2));
   --mauve-bg-secondary: var(--mauve-a3);
-
-  --mauve-bg-hover: var(--mauve-a2);
-  --mauve-bg-active: var(--mauve-a3);
+  --mauve-bg-hover: light-dark(var(--mauve-a2), var(--mauve-a3));
+  --mauve-bg-active: light-dark(var(--mauve-a3), var(--mauve-a4));
   --mauve-bg-disabled: var(--mauve-a1);
-
   --mauve-border: #fff;
   --mauve-border-subtle: #fff;
   --mauve-border-muted: var(--mauve-a3);
 }
 
-.dark {
-  --mauve-subtle-bg: var(--mauve-a5);
-  --mauve-subtle-bg-hover: var(--mauve-a6);
-  --mauve-subtle-bg-active: var(--mauve-a7);
-  --mauve-subtle-bg-disabled: var(--mauve-a4);
-
-  --mauve-bg: var(--mauve-2);
-  --mauve-bg-page: var(--mauve-1);
-  --mauve-bg-elevate: var(--mauve-2);
-  --mauve-bg-secondary: var(--mauve-a3);
-
-  --mauve-bg-hover: var(--mauve-a3);
-  --mauve-bg-active: var(--mauve-a4);
-}
-
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-tone='mauve'] {
-  --tone-contrast: var(--mauve-contrast);
 
-  --tone-contrast-bg: var(--mauve-contrast-bg);
-  --tone-contrast-bg-hover: var(--mauve-contrast-bg-hover);
-  --tone-contrast-bg-active: var(--mauve-contrast-bg-active);
-  --tone-contrast-bg-disabled: var(--mauve-contrast-bg-disabled);
-  --tone-contrast-fg: var(--mauve-contrast-fg);
-  --tone-contrast-fg-subtle: var(--mauve-contrast-fg-subtle);
-  --tone-contrast-fg-muted: var(--mauve-contrast-fg-muted);
-  --tone-contrast-border: var(--mauve-contrast-border);
-  --tone-contrast-border-subtle: var(--mauve-contrast-border-subtle);
-  --tone-contrast-border-muted: var(--mauve-contrast-border-muted);
 
   --tone-strong-bg: var(--mauve-strong-bg);
   --tone-strong-bg-hover: var(--mauve-strong-bg-hover);

@@ -1,82 +1,97 @@
 /*
  * crimson semantic roles. Maps the Radix ladder --crimson-1 … --crimson-12 (@radix-ui/colors) onto surface, border, and text roles;
  * the steps are not redeclared here. --crimson-contrast is the text on a solid (step 9) fill.
- * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
+ * Its scheme values are light-dark() pairs, so a contrast scope flips them (theme/emphasis.css).
  */
-@import "@radix-ui/colors/crimson.css";
-@import "@radix-ui/colors/crimson-alpha.css";
-@import "@radix-ui/colors/crimson-dark.css";
-@import "@radix-ui/colors/crimson-dark-alpha.css";
 
-:root,
-.dark {
+:root {
+  --crimson-1: light-dark(#fffcfd, #191114);
+  --crimson-2: light-dark(#fef7f9, #201318);
+  --crimson-3: light-dark(#ffe9f0, #381525);
+  --crimson-4: light-dark(#fedce7, #4d122f);
+  --crimson-5: light-dark(#facedd, #5c1839);
+  --crimson-6: light-dark(#f3bed1, #6d2545);
+  --crimson-7: light-dark(#eaacc3, #873356);
+  --crimson-8: light-dark(#e093b2, #b0436e);
+  --crimson-9: #e93d82;
+  --crimson-10: light-dark(#df3478, #ee518a);
+  --crimson-11: light-dark(#cb1d63, #ff92ad);
+  --crimson-12: light-dark(#621639, #fdd3e8);
+  --crimson-a1: light-dark(#ff005503, #f4126709);
+  --crimson-a2: light-dark(#e0004008, #f22f7a11);
+  --crimson-a3: light-dark(#ff005216, #fe2a8b2a);
+  --crimson-a4: light-dark(#f8005123, #fd158741);
+  --crimson-a5: light-dark(#e5004f31, #fd278f51);
+  --crimson-a6: light-dark(#d0004b41, #fe459763);
+  --crimson-a7: light-dark(#bf004753, #fd559b7f);
+  --crimson-a8: light-dark(#b6004a6c, #fe5b9bab);
+  --crimson-a9: light-dark(#e2005bc2, #fe418de8);
+  --crimson-a10: light-dark(#d70056cb, #ff5693ed);
+  --crimson-a11: light-dark(#c4004fe2, #ff92ad);
+  --crimson-a12: light-dark(#530026e9, #ffd5eafd);
+}
+
+@supports (color: color(display-p3 1 1 1)) {
+  @media (color-gamut: p3) {
+    :root {
+      --crimson-1: light-dark(color(display-p3 0.998 0.989 0.992), color(display-p3 0.093 0.068 0.078));
+      --crimson-2: light-dark(color(display-p3 0.991 0.969 0.976), color(display-p3 0.117 0.078 0.095));
+      --crimson-3: light-dark(color(display-p3 0.987 0.917 0.941), color(display-p3 0.203 0.091 0.143));
+      --crimson-4: light-dark(color(display-p3 0.975 0.866 0.904), color(display-p3 0.277 0.087 0.182));
+      --crimson-5: light-dark(color(display-p3 0.953 0.813 0.864), color(display-p3 0.332 0.115 0.22));
+      --crimson-6: light-dark(color(display-p3 0.921 0.755 0.817), color(display-p3 0.394 0.162 0.268));
+      --crimson-7: light-dark(color(display-p3 0.88 0.683 0.761), color(display-p3 0.489 0.222 0.336));
+      --crimson-8: light-dark(color(display-p3 0.834 0.592 0.694), color(display-p3 0.638 0.289 0.429));
+      --crimson-9: color(display-p3 0.843 0.298 0.507);
+      --crimson-10: light-dark(color(display-p3 0.807 0.266 0.468), color(display-p3 0.864 0.364 0.539));
+      --crimson-11: light-dark(color(display-p3 0.731 0.195 0.388), color(display-p3 1 0.56 0.66));
+      --crimson-12: light-dark(color(display-p3 0.352 0.111 0.221), color(display-p3 0.966 0.834 0.906));
+      --crimson-a1: light-dark(color(display-p3 0.675 0.024 0.349 / 0.012), color(display-p3 0.984 0.071 0.463 / 0.03));
+      --crimson-a2: light-dark(color(display-p3 0.757 0.02 0.267 / 0.032), color(display-p3 0.996 0.282 0.569 / 0.055));
+      --crimson-a3: light-dark(color(display-p3 0.859 0.008 0.294 / 0.083), color(display-p3 0.996 0.227 0.573 / 0.148));
+      --crimson-a4: light-dark(color(display-p3 0.827 0.008 0.298 / 0.134), color(display-p3 1 0.157 0.569 / 0.227));
+      --crimson-a5: light-dark(color(display-p3 0.753 0.008 0.275 / 0.189), color(display-p3 1 0.231 0.604 / 0.286));
+      --crimson-a6: light-dark(color(display-p3 0.682 0.004 0.247 / 0.244), color(display-p3 1 0.337 0.643 / 0.349));
+      --crimson-a7: light-dark(color(display-p3 0.62 0.004 0.251 / 0.318), color(display-p3 1 0.416 0.663 / 0.454));
+      --crimson-a8: light-dark(color(display-p3 0.6 0.004 0.251 / 0.408), color(display-p3 0.996 0.427 0.651 / 0.614));
+      --crimson-a9: light-dark(color(display-p3 0.776 0 0.298 / 0.702), color(display-p3 1 0.345 0.596 / 0.832));
+      --crimson-a10: light-dark(color(display-p3 0.737 0 0.275 / 0.734), color(display-p3 1 0.42 0.62 / 0.853));
+      --crimson-a11: light-dark(color(display-p3 0.731 0.195 0.388), color(display-p3 1 0.56 0.66));
+      --crimson-a12: light-dark(color(display-p3 0.352 0.111 0.221), color(display-p3 0.966 0.834 0.906));
+    }
+  }
+}
+
+:root {
   --crimson-contrast: var(--white-a12);
-
-  --crimson-contrast-bg: var(--crimson-a12);
-  --crimson-contrast-bg-disabled: var(--crimson-a11);
-  --crimson-contrast-fg: var(--crimson-1);
-  --crimson-contrast-fg-subtle: var(--crimson-2);
-  --crimson-contrast-fg-muted: var(--crimson-3);
-
   --crimson-strong-bg: var(--crimson-a9);
   --crimson-strong-bg-hover: var(--crimson-a10);
   --crimson-strong-bg-disabled: var(--crimson-a6);
   --crimson-strong-fg: var(--white-a12);
   --crimson-strong-fg-subtle: var(--white-a11);
   --crimson-strong-fg-muted: var(--white-a8);
-
-  --crimson-subtle-bg: var(--crimson-a3);
-  --crimson-subtle-bg-hover: var(--crimson-a4);
-  --crimson-subtle-bg-active: var(--crimson-a4);
-  --crimson-subtle-bg-disabled: var(--crimson-a2);
-
+  --crimson-subtle-bg: light-dark(var(--crimson-a3), var(--crimson-a5));
+  --crimson-subtle-bg-hover: light-dark(var(--crimson-a4), var(--crimson-a6));
+  --crimson-subtle-bg-active: light-dark(var(--crimson-a4), var(--crimson-a7));
+  --crimson-subtle-bg-disabled: light-dark(var(--crimson-a2), var(--crimson-a4));
   --crimson-fg: var(--crimson-a11);
   --crimson-fg-subtle: var(--crimson-a10);
   --crimson-fg-muted: var(--crimson-a9);
-  
-  --crimson-bg: #fff;
-  --crimson-bg-page: var(--crimson-2);
-  --crimson-bg-elevate: #fff;
+  --crimson-bg: light-dark(#fff, var(--crimson-2));
+  --crimson-bg-page: light-dark(var(--crimson-2), var(--crimson-1));
+  --crimson-bg-elevate: light-dark(#fff, var(--crimson-2));
   --crimson-bg-secondary: var(--crimson-a3);
-
-  --crimson-bg-hover: var(--crimson-a2);
-  --crimson-bg-active: var(--crimson-a3);
+  --crimson-bg-hover: light-dark(var(--crimson-a2), var(--crimson-a3));
+  --crimson-bg-active: light-dark(var(--crimson-a3), var(--crimson-a4));
   --crimson-bg-disabled: var(--crimson-a1);
-
   --crimson-border: var(--crimson-5);
   --crimson-border-subtle: var(--crimson-a5);
   --crimson-border-muted: var(--crimson-a3);
 }
 
-.dark {
-  --crimson-subtle-bg: var(--crimson-a5);
-  --crimson-subtle-bg-hover: var(--crimson-a6);
-  --crimson-subtle-bg-active: var(--crimson-a7);
-  --crimson-subtle-bg-disabled: var(--crimson-a4);
-
-  --crimson-bg: var(--crimson-2);
-  --crimson-bg-page: var(--crimson-1);
-  --crimson-bg-elevate: var(--crimson-2);
-  --crimson-bg-secondary: var(--crimson-a3);
-
-  --crimson-bg-hover: var(--crimson-a3);
-  --crimson-bg-active: var(--crimson-a4);
-}
-
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-tone='crimson'] {
-  --tone-contrast: var(--crimson-contrast);
 
-  --tone-contrast-bg: var(--crimson-contrast-bg);
-  --tone-contrast-bg-hover: var(--crimson-contrast-bg-hover);
-  --tone-contrast-bg-active: var(--crimson-contrast-bg-active);
-  --tone-contrast-bg-disabled: var(--crimson-contrast-bg-disabled);
-  --tone-contrast-fg: var(--crimson-contrast-fg);
-  --tone-contrast-fg-subtle: var(--crimson-contrast-fg-subtle);
-  --tone-contrast-fg-muted: var(--crimson-contrast-fg-muted);
-  --tone-contrast-border: var(--crimson-contrast-border);
-  --tone-contrast-border-subtle: var(--crimson-contrast-border-subtle);
-  --tone-contrast-border-muted: var(--crimson-contrast-border-muted);
 
   --tone-strong-bg: var(--crimson-strong-bg);
   --tone-strong-bg-hover: var(--crimson-strong-bg-hover);

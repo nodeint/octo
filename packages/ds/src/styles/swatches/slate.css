@@ -1,82 +1,97 @@
 /*
  * slate semantic roles. Maps the Radix ladder --slate-1 … --slate-12 (@radix-ui/colors) onto surface, border, and text roles;
  * the steps are not redeclared here. --slate-contrast is the text on a solid (step 9) fill.
- * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
+ * Its scheme values are light-dark() pairs, so a contrast scope flips them (theme/emphasis.css).
  */
-@import "@radix-ui/colors/slate.css";
-@import "@radix-ui/colors/slate-alpha.css";
-@import "@radix-ui/colors/slate-dark.css";
-@import "@radix-ui/colors/slate-dark-alpha.css";
 
-:root,
-.dark {
+:root {
+  --slate-1: light-dark(#fcfcfd, #111113);
+  --slate-2: light-dark(#f9f9fb, #18191b);
+  --slate-3: light-dark(#f0f0f3, #212225);
+  --slate-4: light-dark(#e8e8ec, #272a2d);
+  --slate-5: light-dark(#e0e1e6, #2e3135);
+  --slate-6: light-dark(#d9d9e0, #363a3f);
+  --slate-7: light-dark(#cdced6, #43484e);
+  --slate-8: light-dark(#b9bbc6, #5a6169);
+  --slate-9: light-dark(#8b8d98, #696e77);
+  --slate-10: light-dark(#80838d, #777b84);
+  --slate-11: light-dark(#60646c, #b0b4ba);
+  --slate-12: light-dark(#1c2024, #edeef0);
+  --slate-a1: light-dark(#00005503, #00000000);
+  --slate-a2: light-dark(#00005506, #d8f4f609);
+  --slate-a3: light-dark(#0000330f, #ddeaf814);
+  --slate-a4: light-dark(#00002d17, #d3edf81d);
+  --slate-a5: light-dark(#0009321f, #d9edfe25);
+  --slate-a6: light-dark(#00002f26, #d6ebfd30);
+  --slate-a7: light-dark(#00062e32, #d9edff40);
+  --slate-a8: light-dark(#00083046, #d9edff5d);
+  --slate-a9: light-dark(#00051d74, #dfebfd6d);
+  --slate-a10: light-dark(#00071b7f, #e5edfd7b);
+  --slate-a11: light-dark(#0007149f, #f1f7feb5);
+  --slate-a12: light-dark(#000509e3, #fcfdffef);
+}
+
+@supports (color: color(display-p3 1 1 1)) {
+  @media (color-gamut: p3) {
+    :root {
+      --slate-1: light-dark(color(display-p3 0.988 0.988 0.992), color(display-p3 0.067 0.067 0.074));
+      --slate-2: light-dark(color(display-p3 0.976 0.976 0.984), color(display-p3 0.095 0.098 0.105));
+      --slate-3: light-dark(color(display-p3 0.94 0.941 0.953), color(display-p3 0.13 0.135 0.145));
+      --slate-4: light-dark(color(display-p3 0.908 0.909 0.925), color(display-p3 0.156 0.163 0.176));
+      --slate-5: light-dark(color(display-p3 0.88 0.881 0.901), color(display-p3 0.183 0.191 0.206));
+      --slate-6: light-dark(color(display-p3 0.85 0.852 0.876), color(display-p3 0.215 0.226 0.244));
+      --slate-7: light-dark(color(display-p3 0.805 0.808 0.838), color(display-p3 0.265 0.28 0.302));
+      --slate-8: light-dark(color(display-p3 0.727 0.733 0.773), color(display-p3 0.357 0.381 0.409));
+      --slate-9: light-dark(color(display-p3 0.547 0.553 0.592), color(display-p3 0.415 0.431 0.463));
+      --slate-10: light-dark(color(display-p3 0.503 0.512 0.549), color(display-p3 0.469 0.483 0.514));
+      --slate-11: light-dark(color(display-p3 0.379 0.392 0.421), color(display-p3 0.692 0.704 0.728));
+      --slate-12: light-dark(color(display-p3 0.113 0.125 0.14), color(display-p3 0.93 0.933 0.94));
+      --slate-a1: light-dark(color(display-p3 0.024 0.024 0.349 / 0.012), color(display-p3 0 0 0 / 0));
+      --slate-a2: light-dark(color(display-p3 0.024 0.024 0.349 / 0.024), color(display-p3 0.875 0.992 1 / 0.034));
+      --slate-a3: light-dark(color(display-p3 0.004 0.004 0.204 / 0.059), color(display-p3 0.882 0.933 0.992 / 0.077));
+      --slate-a4: light-dark(color(display-p3 0.012 0.012 0.184 / 0.091), color(display-p3 0.882 0.953 0.996 / 0.111));
+      --slate-a5: light-dark(color(display-p3 0.004 0.039 0.2 / 0.122), color(display-p3 0.878 0.929 0.996 / 0.145));
+      --slate-a6: light-dark(color(display-p3 0.008 0.008 0.165 / 0.15), color(display-p3 0.882 0.949 0.996 / 0.183));
+      --slate-a7: light-dark(color(display-p3 0.008 0.027 0.184 / 0.197), color(display-p3 0.882 0.929 1 / 0.246));
+      --slate-a8: light-dark(color(display-p3 0.004 0.031 0.176 / 0.275), color(display-p3 0.871 0.937 1 / 0.361));
+      --slate-a9: light-dark(color(display-p3 0.004 0.02 0.106 / 0.455), color(display-p3 0.898 0.937 1 / 0.42));
+      --slate-a10: light-dark(color(display-p3 0.004 0.027 0.098 / 0.499), color(display-p3 0.918 0.945 1 / 0.475));
+      --slate-a11: light-dark(color(display-p3 0 0.02 0.063 / 0.62), color(display-p3 0.949 0.969 0.996 / 0.708));
+      --slate-a12: light-dark(color(display-p3 0 0.012 0.031 / 0.887), color(display-p3 0.988 0.992 1 / 0.937));
+    }
+  }
+}
+
+:root {
   --slate-contrast: var(--white-a12);
-
-  --slate-contrast-bg: var(--slate-a12);
-  --slate-contrast-bg-disabled: var(--slate-a11);
-  --slate-contrast-fg: var(--slate-1);
-  --slate-contrast-fg-subtle: var(--slate-2);
-  --slate-contrast-fg-muted: var(--slate-3);
-
   --slate-strong-bg: var(--slate-a9);
   --slate-strong-bg-hover: var(--slate-a10);
   --slate-strong-bg-disabled: var(--slate-a6);
   --slate-strong-fg: var(--white-a12);
   --slate-strong-fg-subtle: var(--white-a11);
   --slate-strong-fg-muted: var(--white-a8);
-
-  --slate-subtle-bg: var(--slate-a3);
-  --slate-subtle-bg-hover: var(--slate-a4);
-  --slate-subtle-bg-active: var(--slate-a4);
-  --slate-subtle-bg-disabled: var(--slate-a2);
-
+  --slate-subtle-bg: light-dark(var(--slate-a3), var(--slate-a5));
+  --slate-subtle-bg-hover: light-dark(var(--slate-a4), var(--slate-a6));
+  --slate-subtle-bg-active: light-dark(var(--slate-a4), var(--slate-a7));
+  --slate-subtle-bg-disabled: light-dark(var(--slate-a2), var(--slate-a4));
   --slate-fg: var(--slate-a12);
   --slate-fg-subtle: var(--slate-a11);
   --slate-fg-muted: var(--slate-a10);
-  
-  --slate-bg: #fff;
-  --slate-bg-page: var(--slate-2);
-  --slate-bg-elevate: #fff;
+  --slate-bg: light-dark(#fff, var(--slate-2));
+  --slate-bg-page: light-dark(var(--slate-2), var(--slate-1));
+  --slate-bg-elevate: light-dark(#fff, var(--slate-2));
   --slate-bg-secondary: var(--slate-a3);
-
-  --slate-bg-hover: var(--slate-a2);
-  --slate-bg-active: var(--slate-a3);
+  --slate-bg-hover: light-dark(var(--slate-a2), var(--slate-a3));
+  --slate-bg-active: light-dark(var(--slate-a3), var(--slate-a4));
   --slate-bg-disabled: var(--slate-a1);
-
   --slate-border: var(--slate-5);
   --slate-border-subtle: var(--slate-a5);
   --slate-border-muted: var(--slate-a3);
 }
 
-.dark {
-  --slate-subtle-bg: var(--slate-a5);
-  --slate-subtle-bg-hover: var(--slate-a6);
-  --slate-subtle-bg-active: var(--slate-a7);
-  --slate-subtle-bg-disabled: var(--slate-a4);
-
-  --slate-bg: var(--slate-2);
-  --slate-bg-page: var(--slate-1);
-  --slate-bg-elevate: var(--slate-2);
-  --slate-bg-secondary: var(--slate-a3);
-
-  --slate-bg-hover: var(--slate-a3);
-  --slate-bg-active: var(--slate-a4);
-}
-
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-tone='slate'] {
-  --tone-contrast: var(--slate-contrast);
 
-  --tone-contrast-bg: var(--slate-contrast-bg);
-  --tone-contrast-bg-hover: var(--slate-contrast-bg-hover);
-  --tone-contrast-bg-active: var(--slate-contrast-bg-active);
-  --tone-contrast-bg-disabled: var(--slate-contrast-bg-disabled);
-  --tone-contrast-fg: var(--slate-contrast-fg);
-  --tone-contrast-fg-subtle: var(--slate-contrast-fg-subtle);
-  --tone-contrast-fg-muted: var(--slate-contrast-fg-muted);
-  --tone-contrast-border: var(--slate-contrast-border);
-  --tone-contrast-border-subtle: var(--slate-contrast-border-subtle);
-  --tone-contrast-border-muted: var(--slate-contrast-border-muted);
 
   --tone-strong-bg: var(--slate-strong-bg);
   --tone-strong-bg-hover: var(--slate-strong-bg-hover);

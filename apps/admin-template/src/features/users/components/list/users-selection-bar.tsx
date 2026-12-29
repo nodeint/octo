@@ -16,7 +16,7 @@ export function UsersSelectionBar(
 ): React.JSX.Element {
   return (
     <Dock.Root open={selectedCount > 0}>
-      <Toolbar.Root aria-label="Selected users" size="lg" variant="contrast">
+      <Toolbar.Root aria-label="Selected users" size="lg" contrast>
         <Toolbar.Text>{`${selectedCount} selected`}</Toolbar.Text>
         <Toolbar.Button onClick={onSelectAll}>Select all</Toolbar.Button>
         <Toolbar.Separator bleed />

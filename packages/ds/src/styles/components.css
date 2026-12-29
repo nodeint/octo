@@ -18,87 +18,54 @@
  * Each part also owns its corner radius (--<part>-radius): a value of its own, or --radius-full (exact semicircle
  * ends). 
  */
-
 :root {
-  --popover: var(--base-1);
-
-  /* Switch: track and thumb, per switch size */
+  --popover: light-dark(var(--base-1), var(--base-3));
   --switch-track-height-md: 1.25rem;
   --switch-track-width-md: 2rem;
   --switch-thumb-size-md: 1rem;
   --switch-track-height-sm: 0.875rem;
   --switch-track-width-sm: 1.5rem;
-  --switch-thumb-size-sm: 0.625rem; /* 10: 2px inset in the 14px track */
+  --switch-thumb-size-sm: 0.625rem;
   --switch-thumb-inset: 0.125rem;
   --switch-thumb-shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 0 0 0.5px rgb(0 0 0 / 0.08);
   --switch-radius: var(--radius-full);
   --switch-thumb-radius: var(--radius-full);
-  --switch-thumb-checked-background: var(--base-bg);
-  --switch-thumb-unchecked-background: var(--base-bg);
-
-  /* Radio: the box and the dot inside a selected radio */
+  --switch-thumb-checked-background: light-dark(var(--base-bg), var(--primary-strong-fg));
+  --switch-thumb-unchecked-background: light-dark(var(--base-bg), var(--fg));
   --radio-size: 1rem;
-  --radio-dot-size: calc(var(--radio-size) / 2); /* half the radio box, 8 */
-
-  /* Checkbox: box size and corner radius */
+  --radio-dot-size: calc(var(--radio-size) / 2);
   --checkbox-size: 1.25rem;
   --checkbox-radius: 0.375rem;
-
-  /* Slider: track thickness, thumb size, and corner radii */
   --slider-thumb-size: 1rem;
-  --slider-track-height: 0.25rem; /* 4 */
+  --slider-track-height: 0.25rem;
   --slider-track-radius: var(--radius-full);
   --slider-indicator-radius: var(--radius-full);
   --slider-thumb-radius: var(--radius-full);
-  --slider-mark-offset: 0.5rem; /* gap between the track and the ticks */
+  --slider-mark-offset: 0.5rem;
   --slider-mark-tick-height: 0.375rem;
   --slider-thumb-border: var(--primary-border);
   --slider-thumb-border-width: 3px;
   --slider-thumb-bg: var(--primary-strong-fg);
   --slider-thumb-shadow: var(--elevation-raised);
-
-  /* Avatar: status badge size, and how far an avatar in a group overlaps the previous one */
   --avatar-badge-size: 0.75rem;
-
-  /* Scrollbar: thickness, edge inset, and thumb radius */
   --scrollbar-size: 0.625rem;
-  --scrollbar-inset: 1px; /* gap between the thumb and the track edge */
+  --scrollbar-inset: 1px;
   --scrollbar-thumb-radius: var(--radius-full);
   --scrollbar-thumb: var(--base-border);
-
-
-  /* Tooltip: its own padding (not a floating step) and the arrow */
   --tooltip-pad-y: var(--control-gap-sm);
   --tooltip-pad-x: var(--action-inset-xs);
   --tooltip-gap: var(--control-gap-sm);
   --tooltip-arrow-size: 0.625rem;
-  --tooltip-arrow-reach: 0.25rem; /* how far the tip juts out of the body; at most the popup's side offset */
+  --tooltip-arrow-reach: 0.25rem;
   --tooltip-arrow-radius: 0.1875rem;
-
-  /* Floating: how far a panel slides in from its anchor */
   --floating-slide-distance: 0.5rem;
-
-  /* Tab: the line indicator thickness */
   --tab-indicator-thickness: 0.125rem;
   --tab-indicator-radius: var(--radius-full);
-
-  /*
-   * Tab paint: the track of a tab list and its selected tab. The selected tab is always the lighter of the two, in both modes.
-   * Solid steps, not alpha: an alpha fill changes with the surface under it. Measured in APCA (Lc, the README's measure):
-   * light base-1 on base-3 is Lc 8; dark base-6 on base-3 is Lc 7. A one-step dark pair (base-4 on base-3) is Lc 2, too faint
-   * to read as a fill, so dark takes three steps.
-   */
   --tabs-track-bg: var(--base-3);
-  --tabs-selected-bg: var(--base-1);
-
-  /* Textarea: minimum size */
-  --textarea-min-height: 4rem; /* primer: --base-size-64 */
-  --textarea-min-width: 4rem; /* primer: --base-size-64 */
-
-  /* Sidebar: the icon rail. The expanded width is a value the sidebar sets itself (--sidebar-width), because the user resizes it */
-  --sidebar-width-icon: calc(var(--control-h-md) + 2 * var(--space-sm) + 1px); /* one control, the panel inset on both sides and the border */
-
-  /* Field: the paint of a text field (input, textarea, select and combobox trigger); read by field-control.css */
+  --tabs-selected-bg: light-dark(var(--base-1), var(--base-6));
+  --textarea-min-height: 4rem;
+  --textarea-min-width: 4rem;
+  --sidebar-width-icon: calc(var(--control-h-md) + 2 * var(--space-sm) + 1px);
   --field-bg: var(--base-bg);
   --field-bg-hover: transparent;
   --field-bg-focus: transparent;
@@ -106,17 +73,7 @@
   --field-fg: var(--base-fg);
 }
 
-.dark {
-  --popover: var(--base-3);
-
-  /* Tab */
-  --tabs-track-bg: var(--base-3);
-  --tabs-selected-bg: var(--base-6);
-
-  /* Switch */
-  --switch-thumb-checked-background: var(--primary-strong-fg);
-  --switch-thumb-unchecked-background: var(--fg);
-
-  /* Choice controls */
-  --choice-control-surface: var(--base-bg-secondary);
+/* Choice controls: the rest fill is none in light (recipes/choice-control.css falls back to transparent). */
+:root {
+  --choice-control-surface: light-dark(transparent, var(--base-bg-secondary));
 }

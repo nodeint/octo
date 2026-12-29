@@ -4,7 +4,6 @@ import { Action } from '../action';
 
 type BadgeVariant =
   | 'primary'
-  | 'contrast'
   | 'secondary'
   | 'destructive'
   | 'outline'
@@ -18,7 +17,6 @@ type BadgeVariant =
 /** The tone and emphasis pairs a badge paints; each is one an `Action.Box` paints. */
 const BADGE_PRESETS: Record<BadgeVariant, Preset<ActionTone, ActionEmphasis>> = {
   primary: { tone: 'primary', emphasis: 'solid' },
-  contrast: { tone: 'base', emphasis: 'contrast' },
   secondary: { tone: 'base', emphasis: 'solid-subtle' },
   destructive: { tone: 'destructive', emphasis: 'solid-subtle' },
   outline: { tone: 'base', emphasis: 'ghost', bordered: true },

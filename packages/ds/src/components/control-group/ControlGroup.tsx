@@ -34,6 +34,7 @@ function Root({
   orientation = 'horizontal',
   tone,
   emphasis,
+  contrast,
   bordered = false,
   divided = false,
   render,
@@ -52,6 +53,7 @@ function Root({
         'data-orientation': orientation,
         'data-tone': tone,
         'data-emphasis': tone === undefined ? undefined : emphasis,
+        'data-contrast': contrast ? '' : undefined,
         'data-bordered': bordered ? '' : undefined,
         'data-divided': divided ? '' : undefined,
       } as React.ComponentProps<'div'>,
@@ -72,6 +74,8 @@ namespace Root {
      * is the line, so no second one is drawn. Ignored by `separated`, whose items already stand apart.
      */
     divided?: boolean
+    /** Paints the group as the inverse of the page. Only a framed group has a surface to flip. */
+    contrast?: boolean
   } & Frame;
 }
 

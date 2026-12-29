@@ -1,82 +1,97 @@
 /*
  * jade semantic roles. Maps the Radix ladder --jade-1 … --jade-12 (@radix-ui/colors) onto surface, border, and text roles;
  * the steps are not redeclared here. --jade-contrast is the text on a solid (step 9) fill.
- * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
+ * Its scheme values are light-dark() pairs, so a contrast scope flips them (theme/emphasis.css).
  */
-@import "@radix-ui/colors/jade.css";
-@import "@radix-ui/colors/jade-alpha.css";
-@import "@radix-ui/colors/jade-dark.css";
-@import "@radix-ui/colors/jade-dark-alpha.css";
 
-:root,
-.dark {
+:root {
+  --jade-1: light-dark(#fbfefd, #0d1512);
+  --jade-2: light-dark(#f4fbf7, #121c18);
+  --jade-3: light-dark(#e6f7ed, #0f2e22);
+  --jade-4: light-dark(#d6f1e3, #0b3b2c);
+  --jade-5: light-dark(#c3e9d7, #114837);
+  --jade-6: light-dark(#acdec8, #1b5745);
+  --jade-7: light-dark(#8bceb6, #246854);
+  --jade-8: light-dark(#56ba9f, #2a7e68);
+  --jade-9: #29a383;
+  --jade-10: light-dark(#26997b, #27b08b);
+  --jade-11: light-dark(#208368, #1fd8a4);
+  --jade-12: light-dark(#1d3b31, #adf0d4);
+  --jade-a1: light-dark(#00c08004, #00de4505);
+  --jade-a2: light-dark(#00a3460b, #27fba60c);
+  --jade-a3: light-dark(#00ae4819, #02f99920);
+  --jade-a4: light-dark(#00a85129, #00ffaa2d);
+  --jade-a5: light-dark(#00a2553c, #11ffb63b);
+  --jade-a6: light-dark(#009a5753, #34ffc24b);
+  --jade-a7: light-dark(#00945f74, #45fdc75e);
+  --jade-a8: light-dark(#00976ea9, #48ffcf75);
+  --jade-a9: light-dark(#00916bd6, #38feca9d);
+  --jade-a10: light-dark(#008764d9, #31fec7ab);
+  --jade-a11: light-dark(#007152df, #21fec0d6);
+  --jade-a12: light-dark(#002217e2, #b8ffe1ef);
+}
+
+@supports (color: color(display-p3 1 1 1)) {
+  @media (color-gamut: p3) {
+    :root {
+      --jade-1: light-dark(color(display-p3 0.986 0.996 0.992), color(display-p3 0.059 0.083 0.071));
+      --jade-2: light-dark(color(display-p3 0.962 0.983 0.969), color(display-p3 0.078 0.11 0.094));
+      --jade-3: light-dark(color(display-p3 0.912 0.965 0.932), color(display-p3 0.091 0.176 0.138));
+      --jade-4: light-dark(color(display-p3 0.858 0.941 0.893), color(display-p3 0.102 0.228 0.177));
+      --jade-5: light-dark(color(display-p3 0.795 0.909 0.847), color(display-p3 0.133 0.279 0.221));
+      --jade-6: light-dark(color(display-p3 0.715 0.864 0.791), color(display-p3 0.174 0.334 0.273));
+      --jade-7: light-dark(color(display-p3 0.603 0.802 0.718), color(display-p3 0.219 0.402 0.335));
+      --jade-8: light-dark(color(display-p3 0.44 0.72 0.629), color(display-p3 0.263 0.488 0.411));
+      --jade-9: color(display-p3 0.319 0.63 0.521);
+      --jade-10: light-dark(color(display-p3 0.299 0.592 0.488), color(display-p3 0.338 0.68 0.555));
+      --jade-11: light-dark(color(display-p3 0.15 0.5 0.37), color(display-p3 0.4 0.835 0.656));
+      --jade-12: light-dark(color(display-p3 0.142 0.229 0.194), color(display-p3 0.734 0.934 0.838));
+      --jade-a1: light-dark(color(display-p3 0.024 0.757 0.514 / 0.016), color(display-p3 0 0.992 0.298 / 0.017));
+      --jade-a2: light-dark(color(display-p3 0.024 0.612 0.22 / 0.04), color(display-p3 0.318 0.988 0.651 / 0.047));
+      --jade-a3: light-dark(color(display-p3 0.012 0.596 0.235 / 0.087), color(display-p3 0.267 1 0.667 / 0.118));
+      --jade-a4: light-dark(color(display-p3 0.008 0.588 0.255 / 0.142), color(display-p3 0.275 0.996 0.702 / 0.173));
+      --jade-a5: light-dark(color(display-p3 0.004 0.561 0.251 / 0.204), color(display-p3 0.361 1 0.741 / 0.227));
+      --jade-a6: light-dark(color(display-p3 0.004 0.525 0.278 / 0.287), color(display-p3 0.439 1 0.796 / 0.286));
+      --jade-a7: light-dark(color(display-p3 0.004 0.506 0.29 / 0.397), color(display-p3 0.49 1 0.804 / 0.362));
+      --jade-a8: light-dark(color(display-p3 0 0.506 0.337 / 0.561), color(display-p3 0.506 1 0.835 / 0.45));
+      --jade-a9: light-dark(color(display-p3 0 0.459 0.298 / 0.683), color(display-p3 0.478 0.996 0.816 / 0.606));
+      --jade-a10: light-dark(color(display-p3 0 0.42 0.271 / 0.702), color(display-p3 0.478 1 0.816 / 0.656));
+      --jade-a11: light-dark(color(display-p3 0.15 0.5 0.37), color(display-p3 0.4 0.835 0.656));
+      --jade-a12: light-dark(color(display-p3 0.142 0.229 0.194), color(display-p3 0.734 0.934 0.838));
+    }
+  }
+}
+
+:root {
   --jade-contrast: var(--white-a12);
-
-  --jade-contrast-bg: var(--jade-a12);
-  --jade-contrast-bg-disabled: var(--jade-a11);
-  --jade-contrast-fg: var(--jade-1);
-  --jade-contrast-fg-subtle: var(--jade-2);
-  --jade-contrast-fg-muted: var(--jade-3);
-
   --jade-strong-bg: var(--jade-a9);
   --jade-strong-bg-hover: var(--jade-a10);
   --jade-strong-bg-disabled: var(--jade-a6);
   --jade-strong-fg: var(--white-a12);
   --jade-strong-fg-subtle: var(--white-a11);
   --jade-strong-fg-muted: var(--white-a8);
-
-  --jade-subtle-bg: var(--jade-a3);
-  --jade-subtle-bg-hover: var(--jade-a4);
-  --jade-subtle-bg-active: var(--jade-a4);
-  --jade-subtle-bg-disabled: var(--jade-a2);
-
+  --jade-subtle-bg: light-dark(var(--jade-a3), var(--jade-a5));
+  --jade-subtle-bg-hover: light-dark(var(--jade-a4), var(--jade-a6));
+  --jade-subtle-bg-active: light-dark(var(--jade-a4), var(--jade-a7));
+  --jade-subtle-bg-disabled: light-dark(var(--jade-a2), var(--jade-a4));
   --jade-fg: var(--jade-a11);
   --jade-fg-subtle: var(--jade-a10);
   --jade-fg-muted: var(--jade-a9);
-  
-  --jade-bg: #fff;
-  --jade-bg-page: var(--jade-2);
-  --jade-bg-elevate: #fff;
+  --jade-bg: light-dark(#fff, var(--jade-2));
+  --jade-bg-page: light-dark(var(--jade-2), var(--jade-1));
+  --jade-bg-elevate: light-dark(#fff, var(--jade-2));
   --jade-bg-secondary: var(--jade-a3);
-
-  --jade-bg-hover: var(--jade-a2);
-  --jade-bg-active: var(--jade-a3);
+  --jade-bg-hover: light-dark(var(--jade-a2), var(--jade-a3));
+  --jade-bg-active: light-dark(var(--jade-a3), var(--jade-a4));
   --jade-bg-disabled: var(--jade-a1);
-
   --jade-border: var(--jade-5);
   --jade-border-subtle: var(--jade-a5);
   --jade-border-muted: var(--jade-a3);
 }
 
-.dark {
-  --jade-subtle-bg: var(--jade-a5);
-  --jade-subtle-bg-hover: var(--jade-a6);
-  --jade-subtle-bg-active: var(--jade-a7);
-  --jade-subtle-bg-disabled: var(--jade-a4);
-
-  --jade-bg: var(--jade-2);
-  --jade-bg-page: var(--jade-1);
-  --jade-bg-elevate: var(--jade-2);
-  --jade-bg-secondary: var(--jade-a3);
-
-  --jade-bg-hover: var(--jade-a3);
-  --jade-bg-active: var(--jade-a4);
-}
-
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-tone='jade'] {
-  --tone-contrast: var(--jade-contrast);
 
-  --tone-contrast-bg: var(--jade-contrast-bg);
-  --tone-contrast-bg-hover: var(--jade-contrast-bg-hover);
-  --tone-contrast-bg-active: var(--jade-contrast-bg-active);
-  --tone-contrast-bg-disabled: var(--jade-contrast-bg-disabled);
-  --tone-contrast-fg: var(--jade-contrast-fg);
-  --tone-contrast-fg-subtle: var(--jade-contrast-fg-subtle);
-  --tone-contrast-fg-muted: var(--jade-contrast-fg-muted);
-  --tone-contrast-border: var(--jade-contrast-border);
-  --tone-contrast-border-subtle: var(--jade-contrast-border-subtle);
-  --tone-contrast-border-muted: var(--jade-contrast-border-muted);
 
   --tone-strong-bg: var(--jade-strong-bg);
   --tone-strong-bg-hover: var(--jade-strong-bg-hover);

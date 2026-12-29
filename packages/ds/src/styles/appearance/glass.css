@@ -8,22 +8,22 @@
   --glass-filter: blur(24px) saturate(160%);
 }
 
-.dark[data-appearance-glass='soft'] {
-  --glass-alpha: 90%;
-  --glass-filter: blur(12px) saturate(130%);
-}
-
 :root[data-appearance-glass='strong'] {
   --glass-alpha: 35%;
   --glass-filter: blur(48px) saturate(200%);
 }
 
-.dark[data-appearance-glass='strong'] {
-  --glass-alpha: 65%;
-  --glass-filter: blur(28px) saturate(180%);
-}
-
 :root[data-appearance-glass='off'] {
   --glass-alpha: 100%;
   --glass-filter: none;
+}
+
+.dark[data-appearance-glass='soft'] {
+  --glass-alpha: 90%;
+  --glass-filter: blur(12px) saturate(130%);
+}
+
+.dark[data-appearance-glass='strong'] {
+  --glass-alpha: 65%;
+  --glass-filter: blur(28px) saturate(180%);
 }

@@ -4,10 +4,9 @@
  * Step roles: 1-2 background, 3-5 component fill, 6-8 border, 9-10 solid, 11-12 text.
  * --primary-contrast is the text on a solid (step 9) fill: Radix ships none, so it is declared per hue (white, or dark
  * on sky, mint, lime, yellow, and amber, whose step 9 is light). Contrast is judged by APCA (Lc), as Radix designs it.
- * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
+ * Its scheme values are light-dark() pairs, so a contrast scope flips them (theme/emphasis.css).
  */
-:root,
-.dark {
+:root {
   --primary-1: var(--teal-1);
   --primary-2: var(--teal-2);
   --primary-3: var(--teal-3);
@@ -21,18 +20,15 @@
   --primary-11: var(--teal-11);
   --primary-12: var(--teal-12);
   --primary-contrast: var(--teal-contrast);
-
   --primary-strong-bg: var(--teal-strong-bg);
   --primary-strong-bg-hover: var(--teal-strong-bg-hover);
   --primary-strong-bg-disabled: var(--teal-strong-bg-disabled);
   --primary-strong-fg: var(--teal-strong-fg);
   --primary-strong-fg-muted: var(--teal-strong-fg-muted);
-
   --primary-subtle-bg: var(--teal-subtle-bg);
   --primary-subtle-bg-hover: var(--teal-subtle-bg-hover);
   --primary-subtle-bg-active: var(--teal-subtle-bg-active);
   --primary-subtle-bg-disabled: var(--teal-subtle-bg-disabled);
-
   --primary-fg: var(--teal-fg);
   --primary-fg-subtle: var(--teal-fg-subtle);
   --primary-fg-muted: var(--teal-fg-muted);
@@ -41,7 +37,6 @@
   --primary-bg-hover: var(--teal-bg-hover);
   --primary-bg-active: var(--teal-bg-active);
   --primary-bg-disabled: var(--teal-bg-disabled);
-
   --primary-border: var(--teal-border);
   --primary-border-subtle: var(--teal-border-subtle);
   --primary-border-muted: var(--teal-border-muted);
@@ -49,7 +44,6 @@
 
 /* Tone: the shared paint emphasis (emphasis.css) reads these slots, so a theme only maps its own roles onto them. */
 [data-tone='primary'] {
-  --tone-contrast: var(--primary-contrast);
 
   --tone-strong-bg: var(--primary-strong-bg);
   --tone-strong-bg-hover: var(--primary-strong-bg-hover);

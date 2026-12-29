@@ -96,8 +96,8 @@ export const InTooltip: Story = {
             <Tooltip.Content>
               Print Document{' '}
               <Kbd.Group>
-                <Kbd.Root variant="contrast">Ctrl</Kbd.Root>
-                <Kbd.Root variant="contrast">P</Kbd.Root>
+                <Kbd.Root contrast>Ctrl</Kbd.Root>
+                <Kbd.Root contrast>P</Kbd.Root>
               </Kbd.Group>
               <Tooltip.Arrow />
             </Tooltip.Content>

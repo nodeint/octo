@@ -2,7 +2,7 @@
  * Shadow axis: data-appearance-shadow = flat|soft | omit (default).
  *   flat  a surface at rest is a hairline ring instead of a blur
  *   soft  wide diffuse shadows with no ring
- * Declared on a nested .dark too: shadow.css redeclares the elevation roles there.
+ * shadow.css declares the elevation roles as light-dark() pairs, so a contrast scope flips them too.
  */
 
 :root[data-appearance-shadow='flat'],

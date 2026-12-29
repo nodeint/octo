@@ -7,6 +7,8 @@ type BoxStateInput = Omit<BoxStyleProps, 'bordered'> & BoxPaddingProps<string> &
   tone: SurfaceTone | undefined;
   /** The `data-emphasis` of the box, if it is painted. */
   emphasis: SurfaceEmphasis | undefined;
+  /** Paints the box as the inverse of the page: its color-scheme flips (theme/emphasis.css). */
+  contrast?: boolean;
   /** The border edge the box draws, already resolved against its paint. */
   edge: BoxBordered | undefined;
   width?: string;
@@ -33,6 +35,7 @@ function toBoxState(input: BoxStateInput): Record<string, string | number | unde
   return {
     'tone': input.tone,
     'emphasis': input.emphasis,
+    'contrast': input.contrast ? 'true' : undefined,
     'box-bleed': joinBleed(input.bleed),
     'box-width': input.width,
     'box-height': input.height,

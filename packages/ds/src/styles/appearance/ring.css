@@ -4,7 +4,7 @@
  *   data-appearance-ring-halo    = none|thin|wide    the soft layer of focus and invalid; a thinner one is stronger
  *   data-appearance-ring-offset  = gap               the stroke stands off the control instead of lying on its edge
  *   data-appearance-ring-color   = neutral           the text color instead of primary; invalid stays destructive
- * Declared on a nested .dark too: state.css redeclares the ring there.
+ * state.css declares the ring as light-dark() pairs, so a contrast scope flips it too.
  */
 
 :root[data-appearance-ring-outline='thick'],

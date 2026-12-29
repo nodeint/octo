@@ -6,10 +6,9 @@
  *
  * Roles: a neutral surface has no fg of its own: text on it reads the fg-* ladder.
  * Only a solid emphasis fill keeps an on-fill pair: primary, primary-subtle, and the statuses.
- * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
+ * Its scheme values are light-dark() pairs, so a contrast scope flips them (theme/emphasis.css).
  */
-:root,
-.dark {
+:root {
   --base-1: var(--gray-1);
   --base-2: var(--gray-2);
   --base-3: var(--gray-3);
@@ -22,29 +21,15 @@
   --base-10: var(--gray-10);
   --base-11: var(--gray-11);
   --base-12: var(--gray-12);
-
-  --base-contrast-bg: var(--gray-contrast-bg);
-  --base-contrast-bg-hover: var(--gray-contrast-bg-hover);
-  --base-contrast-bg-active: var(--gray-contrast-bg-active);
-  --base-contrast-bg-disabled: var(--gray-contrast-bg-disabled);
-  --base-contrast-fg: var(--gray-contrast-fg);
-  --base-contrast-fg-subtle: var(--gray-contrast-fg-subtle);
-  --base-contrast-fg-muted: var(--gray-contrast-fg-muted);
-  --base-contrast-border: var(--gray-contrast-border);
-  --base-contrast-border-subtle: var(--gray-contrast-border-subtle);
-  --base-contrast-border-muted: var(--gray-contrast-border-muted);
-
   --base-strong-bg: var(--gray-strong-bg);
   --base-strong-bg-hover: var(--gray-strong-bg-hover);
   --base-strong-bg-disabled: var(--gray-strong-bg-disabled);
   --base-strong-fg: var(--gray-strong-fg);
   --base-strong-fg-muted: var(--gray-strong-fg-muted);
-
   --base-subtle-bg: var(--gray-subtle-bg);
   --base-subtle-bg-hover: var(--gray-subtle-bg-hover);
   --base-subtle-bg-active: var(--gray-subtle-bg-active);
   --base-subtle-bg-disabled: var(--gray-subtle-bg-disabled);
-
   --base-fg: var(--gray-fg);
   --base-fg-subtle: var(--gray-fg-subtle);
   --base-fg-muted: var(--gray-fg-muted);
@@ -55,7 +40,6 @@
   --base-bg-hover: var(--gray-bg-hover);
   --base-bg-active: var(--gray-bg-active);
   --base-bg-disabled: var(--gray-bg-disabled);
-
   --base-border: var(--gray-border);
   --base-border-subtle: var(--gray-border-subtle);
   --base-border-muted: var(--gray-border-muted);
@@ -63,16 +47,6 @@
 
 /* Tone: the shared paint emphasis (emphasis.css) reads these slots, so a theme only maps its own roles onto them. */
 [data-tone='base'] {
-  --tone-contrast-bg: var(--base-contrast-bg);
-  --tone-contrast-bg-hover: var(--base-contrast-bg-hover);
-  --tone-contrast-bg-active: var(--base-contrast-bg-active);
-  --tone-contrast-bg-disabled: var(--base-contrast-bg-disabled);
-  --tone-contrast-fg: var(--base-contrast-fg);
-  --tone-contrast-fg-subtle: var(--base-contrast-fg-subtle);
-  --tone-contrast-fg-muted: var(--base-contrast-fg-muted);
-  --tone-contrast-border: var(--base-contrast-border);
-  --tone-contrast-border-subtle: var(--base-contrast-border-subtle);
-  --tone-contrast-border-muted: var(--base-contrast-border-muted);
 
   --tone-strong-bg: var(--base-strong-bg);
   --tone-strong-bg-hover: var(--base-strong-bg-hover);

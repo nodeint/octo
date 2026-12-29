@@ -31,6 +31,9 @@ export function ActionCard(props: ActionCardProps): React.JSX.Element {
   const { actionPath, title, submitLabel, isDestructive = false, isBusy = false, onClose, children } = props;
   const fetcher = useAccountSubmit(onClose);
   const isSaving = fetcher.state !== 'idle';
+  const submitPaint = isDestructive
+    ? { variant: 'destructive' as const }
+    : { tone: 'base' as const, emphasis: 'surface' as const, contrast: true };
 
   return (
     <Stack<'form'> render={<fetcher.Form method="post" action={actionPath} />} gap="md">
@@ -38,7 +41,7 @@ export function ActionCard(props: ActionCardProps): React.JSX.Element {
       {children(toErrors(fetcher.data))}
       <Stack orientation="horizontal" gap="sm" style={{ justifyContent: 'flex-end' }}>
         <Button variant="ghost" disabled={isSaving} onClick={onClose}>Cancel</Button>
-        <Button type="submit" variant={isDestructive ? 'destructive' : 'contrast'} disabled={isSaving || isBusy}>
+        <Button type="submit" {...submitPaint} disabled={isSaving || isBusy}>
           {isSaving ? <Spinner /> : null}
           {submitLabel}
         </Button>

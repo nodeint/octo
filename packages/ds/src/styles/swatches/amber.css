@@ -1,82 +1,97 @@
 /*
  * amber semantic roles. Maps the Radix ladder --amber-1 … --amber-12 (@radix-ui/colors) onto surface, border, and text roles;
  * the steps are not redeclared here. --amber-contrast is the text on a solid (step 9) fill.
- * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
+ * Its scheme values are light-dark() pairs, so a contrast scope flips them (theme/emphasis.css).
  */
-@import "@radix-ui/colors/amber.css";
-@import "@radix-ui/colors/amber-alpha.css";
-@import "@radix-ui/colors/amber-dark.css";
-@import "@radix-ui/colors/amber-dark-alpha.css";
 
-:root,
-.dark {
+:root {
+  --amber-1: light-dark(#fefdfb, #16120c);
+  --amber-2: light-dark(#fefbe9, #1d180f);
+  --amber-3: light-dark(#fff7c2, #302008);
+  --amber-4: light-dark(#ffee9c, #3f2700);
+  --amber-5: light-dark(#fbe577, #4d3000);
+  --amber-6: light-dark(#f3d673, #5c3d05);
+  --amber-7: light-dark(#e9c162, #714f19);
+  --amber-8: light-dark(#e2a336, #8f6424);
+  --amber-9: #ffc53d;
+  --amber-10: light-dark(#ffba18, #ffd60a);
+  --amber-11: light-dark(#ab6400, #ffca16);
+  --amber-12: light-dark(#4f3422, #ffe7b3);
+  --amber-a1: light-dark(#c0800004, #e63c0006);
+  --amber-a2: light-dark(#f4d10016, #fd9b000d);
+  --amber-a3: light-dark(#ffde003d, #fa820022);
+  --amber-a4: light-dark(#ffd40063, #fc820032);
+  --amber-a5: light-dark(#f8cf0088, #fd8b0041);
+  --amber-a6: light-dark(#eab5008c, #fd9b0051);
+  --amber-a7: light-dark(#dc9b009d, #ffab2567);
+  --amber-a8: light-dark(#da8a00c9, #ffae3587);
+  --amber-a9: light-dark(#ffb300c2, #ffc53d);
+  --amber-a10: light-dark(#ffb300e7, #ffd60a);
+  --amber-a11: light-dark(#ab6400, #ffca16);
+  --amber-a12: light-dark(#341500dd, #ffe7b3);
+}
+
+@supports (color: color(display-p3 1 1 1)) {
+  @media (color-gamut: p3) {
+    :root {
+      --amber-1: light-dark(color(display-p3 0.995 0.992 0.985), color(display-p3 0.082 0.07 0.05));
+      --amber-2: light-dark(color(display-p3 0.994 0.986 0.921), color(display-p3 0.111 0.094 0.064));
+      --amber-3: light-dark(color(display-p3 0.994 0.969 0.782), color(display-p3 0.178 0.128 0.049));
+      --amber-4: light-dark(color(display-p3 0.989 0.937 0.65), color(display-p3 0.239 0.156 0));
+      --amber-5: light-dark(color(display-p3 0.97 0.902 0.527), color(display-p3 0.29 0.193 0));
+      --amber-6: light-dark(color(display-p3 0.936 0.844 0.506), color(display-p3 0.344 0.245 0.076));
+      --amber-7: light-dark(color(display-p3 0.89 0.762 0.443), color(display-p3 0.422 0.314 0.141));
+      --amber-8: light-dark(color(display-p3 0.85 0.65 0.3), color(display-p3 0.535 0.399 0.189));
+      --amber-9: color(display-p3 1 0.77 0.26);
+      --amber-10: light-dark(color(display-p3 0.959 0.741 0.274), color(display-p3 1 0.87 0.15));
+      --amber-11: light-dark(color(display-p3 0.64 0.4 0), color(display-p3 1 0.8 0.29));
+      --amber-12: light-dark(color(display-p3 0.294 0.208 0.145), color(display-p3 0.984 0.909 0.726));
+      --amber-a1: light-dark(color(display-p3 0.757 0.514 0.024 / 0.016), color(display-p3 0.992 0.298 0 / 0.017));
+      --amber-a2: light-dark(color(display-p3 0.902 0.804 0.008 / 0.079), color(display-p3 0.988 0.651 0 / 0.047));
+      --amber-a3: light-dark(color(display-p3 0.965 0.859 0.004 / 0.22), color(display-p3 1 0.6 0 / 0.118));
+      --amber-a4: light-dark(color(display-p3 0.969 0.82 0.004 / 0.35), color(display-p3 1 0.557 0 / 0.185));
+      --amber-a5: light-dark(color(display-p3 0.933 0.796 0.004 / 0.475), color(display-p3 1 0.592 0 / 0.24));
+      --amber-a6: light-dark(color(display-p3 0.875 0.682 0.004 / 0.495), color(display-p3 1 0.659 0.094 / 0.299));
+      --amber-a7: light-dark(color(display-p3 0.804 0.573 0 / 0.557), color(display-p3 1 0.714 0.263 / 0.383));
+      --amber-a8: light-dark(color(display-p3 0.788 0.502 0 / 0.699), color(display-p3 0.996 0.729 0.306 / 0.5));
+      --amber-a9: light-dark(color(display-p3 1 0.686 0 / 0.742), color(display-p3 1 0.769 0.259));
+      --amber-a10: light-dark(color(display-p3 0.945 0.643 0 / 0.726), color(display-p3 1 0.871 0.149));
+      --amber-a11: light-dark(color(display-p3 0.64 0.4 0), color(display-p3 1 0.8 0.29));
+      --amber-a12: light-dark(color(display-p3 0.294 0.208 0.145), color(display-p3 0.984 0.909 0.726));
+    }
+  }
+}
+
+:root {
   --amber-contrast: var(--black-a12);
-
-  --amber-contrast-bg: var(--amber-a12);
-  --amber-contrast-bg-disabled: var(--amber-a11);
-  --amber-contrast-fg: var(--amber-1);
-  --amber-contrast-fg-subtle: var(--amber-2);
-  --amber-contrast-fg-muted: var(--amber-3);
-
   --amber-strong-bg: var(--amber-a9);
   --amber-strong-bg-hover: var(--amber-a10);
   --amber-strong-bg-disabled: var(--amber-a6);
   --amber-strong-fg: var(--black-a12);
   --amber-strong-fg-subtle: var(--black-a11);
   --amber-strong-fg-muted: var(--black-a8);
-
-  --amber-subtle-bg: var(--amber-a3);
-  --amber-subtle-bg-hover: var(--amber-a4);
-  --amber-subtle-bg-active: var(--amber-a4);
-  --amber-subtle-bg-disabled: var(--amber-a2);
-
+  --amber-subtle-bg: light-dark(var(--amber-a3), var(--amber-a5));
+  --amber-subtle-bg-hover: light-dark(var(--amber-a4), var(--amber-a6));
+  --amber-subtle-bg-active: light-dark(var(--amber-a4), var(--amber-a7));
+  --amber-subtle-bg-disabled: light-dark(var(--amber-a2), var(--amber-a4));
   --amber-fg: var(--amber-a11);
   --amber-fg-subtle: var(--amber-a10);
   --amber-fg-muted: var(--amber-a9);
-  
-  --amber-bg: #fff;
-  --amber-bg-page: var(--amber-2);
-  --amber-bg-elevate: #fff;
+  --amber-bg: light-dark(#fff, var(--amber-2));
+  --amber-bg-page: light-dark(var(--amber-2), var(--amber-1));
+  --amber-bg-elevate: light-dark(#fff, var(--amber-2));
   --amber-bg-secondary: var(--amber-a3);
-
-  --amber-bg-hover: var(--amber-a2);
-  --amber-bg-active: var(--amber-a3);
+  --amber-bg-hover: light-dark(var(--amber-a2), var(--amber-a3));
+  --amber-bg-active: light-dark(var(--amber-a3), var(--amber-a4));
   --amber-bg-disabled: var(--amber-a1);
-
   --amber-border: var(--amber-5);
   --amber-border-subtle: var(--amber-a5);
   --amber-border-muted: var(--amber-a3);
 }
 
-.dark {
-  --amber-subtle-bg: var(--amber-a5);
-  --amber-subtle-bg-hover: var(--amber-a6);
-  --amber-subtle-bg-active: var(--amber-a7);
-  --amber-subtle-bg-disabled: var(--amber-a4);
-
-  --amber-bg: var(--amber-2);
-  --amber-bg-page: var(--amber-1);
-  --amber-bg-elevate: var(--amber-2);
-  --amber-bg-secondary: var(--amber-a3);
-
-  --amber-bg-hover: var(--amber-a3);
-  --amber-bg-active: var(--amber-a4);
-}
-
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-tone='amber'] {
-  --tone-contrast: var(--amber-contrast);
 
-  --tone-contrast-bg: var(--amber-contrast-bg);
-  --tone-contrast-bg-hover: var(--amber-contrast-bg-hover);
-  --tone-contrast-bg-active: var(--amber-contrast-bg-active);
-  --tone-contrast-bg-disabled: var(--amber-contrast-bg-disabled);
-  --tone-contrast-fg: var(--amber-contrast-fg);
-  --tone-contrast-fg-subtle: var(--amber-contrast-fg-subtle);
-  --tone-contrast-fg-muted: var(--amber-contrast-fg-muted);
-  --tone-contrast-border: var(--amber-contrast-border);
-  --tone-contrast-border-subtle: var(--amber-contrast-border-subtle);
-  --tone-contrast-border-muted: var(--amber-contrast-border-muted);
 
   --tone-strong-bg: var(--amber-strong-bg);
   --tone-strong-bg-hover: var(--amber-strong-bg-hover);

@@ -1,82 +1,97 @@
 /*
  * gold semantic roles. Maps the Radix ladder --gold-1 … --gold-12 (@radix-ui/colors) onto surface, border, and text roles;
  * the steps are not redeclared here. --gold-contrast is the text on a solid (step 9) fill.
- * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
+ * Its scheme values are light-dark() pairs, so a contrast scope flips them (theme/emphasis.css).
  */
-@import "@radix-ui/colors/gold.css";
-@import "@radix-ui/colors/gold-alpha.css";
-@import "@radix-ui/colors/gold-dark.css";
-@import "@radix-ui/colors/gold-dark-alpha.css";
 
-:root,
-.dark {
+:root {
+  --gold-1: light-dark(#fdfdfc, #121211);
+  --gold-2: light-dark(#faf9f2, #1b1a17);
+  --gold-3: light-dark(#f2f0e7, #24231f);
+  --gold-4: light-dark(#eae6db, #2d2b26);
+  --gold-5: light-dark(#e1dccf, #38352e);
+  --gold-6: light-dark(#d8d0bf, #444039);
+  --gold-7: light-dark(#cbc0aa, #544f46);
+  --gold-8: light-dark(#b9a88d, #696256);
+  --gold-9: #978365;
+  --gold-10: light-dark(#8c7a5e, #a39073);
+  --gold-11: light-dark(#71624b, #cbb99f);
+  --gold-12: light-dark(#3b352b, #e8e2d9);
+  --gold-a1: light-dark(#55550003, #91911102);
+  --gold-a2: light-dark(#9d8a000d, #f9e29d0b);
+  --gold-a3: light-dark(#75600018, #f8ecbb15);
+  --gold-a4: light-dark(#6b4e0024, #ffeec41e);
+  --gold-a5: light-dark(#60460030, #feecc22a);
+  --gold-a6: light-dark(#64440040, #feebcb37);
+  --gold-a7: light-dark(#63420055, #ffedcd48);
+  --gold-a8: light-dark(#633d0072, #fdeaca5f);
+  --gold-a9: light-dark(#5332009a, #ffdba690);
+  --gold-a10: light-dark(#492d00a1, #fedfb09d);
+  --gold-a11: light-dark(#362100b4, #fee7c6c8);
+  --gold-a12: light-dark(#130c00d4, #fef7ede7);
+}
+
+@supports (color: color(display-p3 1 1 1)) {
+  @media (color-gamut: p3) {
+    :root {
+      --gold-1: light-dark(color(display-p3 0.992 0.992 0.989), color(display-p3 0.071 0.071 0.067));
+      --gold-2: light-dark(color(display-p3 0.98 0.976 0.953), color(display-p3 0.104 0.101 0.09));
+      --gold-3: light-dark(color(display-p3 0.947 0.94 0.909), color(display-p3 0.141 0.136 0.122));
+      --gold-4: light-dark(color(display-p3 0.914 0.904 0.865), color(display-p3 0.177 0.17 0.152));
+      --gold-5: light-dark(color(display-p3 0.88 0.865 0.816), color(display-p3 0.217 0.207 0.185));
+      --gold-6: light-dark(color(display-p3 0.84 0.818 0.756), color(display-p3 0.265 0.252 0.225));
+      --gold-7: light-dark(color(display-p3 0.788 0.753 0.677), color(display-p3 0.327 0.31 0.277));
+      --gold-8: light-dark(color(display-p3 0.715 0.66 0.565), color(display-p3 0.407 0.384 0.342));
+      --gold-9: color(display-p3 0.579 0.517 0.41);
+      --gold-10: light-dark(color(display-p3 0.538 0.479 0.38), color(display-p3 0.628 0.566 0.463));
+      --gold-11: light-dark(color(display-p3 0.433 0.386 0.305), color(display-p3 0.784 0.728 0.635));
+      --gold-12: light-dark(color(display-p3 0.227 0.209 0.173), color(display-p3 0.906 0.887 0.855));
+      --gold-a1: light-dark(color(display-p3 0.349 0.349 0.024 / 0.012), color(display-p3 0.855 0.855 0.071 / 0.005));
+      --gold-a2: light-dark(color(display-p3 0.592 0.514 0.024 / 0.048), color(display-p3 0.98 0.89 0.616 / 0.043));
+      --gold-a3: light-dark(color(display-p3 0.4 0.357 0.012 / 0.091), color(display-p3 1 0.949 0.753 / 0.08));
+      --gold-a4: light-dark(color(display-p3 0.357 0.298 0.008 / 0.134), color(display-p3 1 0.933 0.8 / 0.118));
+      --gold-a5: light-dark(color(display-p3 0.345 0.282 0.004 / 0.185), color(display-p3 1 0.949 0.804 / 0.16));
+      --gold-a6: light-dark(color(display-p3 0.341 0.263 0.004 / 0.244), color(display-p3 1 0.925 0.8 / 0.215));
+      --gold-a7: light-dark(color(display-p3 0.345 0.235 0.004 / 0.322), color(display-p3 1 0.945 0.831 / 0.278));
+      --gold-a8: light-dark(color(display-p3 0.345 0.22 0.004 / 0.436), color(display-p3 1 0.937 0.82 / 0.366));
+      --gold-a9: light-dark(color(display-p3 0.286 0.18 0 / 0.589), color(display-p3 0.996 0.882 0.69 / 0.551));
+      --gold-a10: light-dark(color(display-p3 0.255 0.161 0 / 0.62), color(display-p3 1 0.894 0.725 / 0.601));
+      --gold-a11: light-dark(color(display-p3 0.433 0.386 0.305), color(display-p3 0.784 0.728 0.635));
+      --gold-a12: light-dark(color(display-p3 0.227 0.209 0.173), color(display-p3 0.906 0.887 0.855));
+    }
+  }
+}
+
+:root {
   --gold-contrast: var(--white-a12);
-
-  --gold-contrast-bg: var(--gold-a12);
-  --gold-contrast-bg-disabled: var(--gold-a11);
-  --gold-contrast-fg: var(--gold-1);
-  --gold-contrast-fg-subtle: var(--gold-2);
-  --gold-contrast-fg-muted: var(--gold-3);
-
   --gold-strong-bg: var(--gold-a9);
   --gold-strong-bg-hover: var(--gold-a10);
   --gold-strong-bg-disabled: var(--gold-a6);
   --gold-strong-fg: var(--white-a12);
   --gold-strong-fg-subtle: var(--white-a11);
   --gold-strong-fg-muted: var(--white-a8);
-
-  --gold-subtle-bg: var(--gold-a3);
-  --gold-subtle-bg-hover: var(--gold-a4);
-  --gold-subtle-bg-active: var(--gold-a4);
-  --gold-subtle-bg-disabled: var(--gold-a2);
-
+  --gold-subtle-bg: light-dark(var(--gold-a3), var(--gold-a5));
+  --gold-subtle-bg-hover: light-dark(var(--gold-a4), var(--gold-a6));
+  --gold-subtle-bg-active: light-dark(var(--gold-a4), var(--gold-a7));
+  --gold-subtle-bg-disabled: light-dark(var(--gold-a2), var(--gold-a4));
   --gold-fg: var(--gold-a11);
   --gold-fg-subtle: var(--gold-a10);
   --gold-fg-muted: var(--gold-a9);
-  
-  --gold-bg: #fff;
-  --gold-bg-page: var(--gold-2);
-  --gold-bg-elevate: #fff;
+  --gold-bg: light-dark(#fff, var(--gold-2));
+  --gold-bg-page: light-dark(var(--gold-2), var(--gold-1));
+  --gold-bg-elevate: light-dark(#fff, var(--gold-2));
   --gold-bg-secondary: var(--gold-a3);
-
-  --gold-bg-hover: var(--gold-a2);
-  --gold-bg-active: var(--gold-a3);
+  --gold-bg-hover: light-dark(var(--gold-a2), var(--gold-a3));
+  --gold-bg-active: light-dark(var(--gold-a3), var(--gold-a4));
   --gold-bg-disabled: var(--gold-a1);
-
   --gold-border: var(--gold-5);
   --gold-border-subtle: var(--gold-a5);
   --gold-border-muted: var(--gold-a3);
 }
 
-.dark {
-  --gold-subtle-bg: var(--gold-a5);
-  --gold-subtle-bg-hover: var(--gold-a6);
-  --gold-subtle-bg-active: var(--gold-a7);
-  --gold-subtle-bg-disabled: var(--gold-a4);
-
-  --gold-bg: var(--gold-2);
-  --gold-bg-page: var(--gold-1);
-  --gold-bg-elevate: var(--gold-2);
-  --gold-bg-secondary: var(--gold-a3);
-
-  --gold-bg-hover: var(--gold-a3);
-  --gold-bg-active: var(--gold-a4);
-}
-
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-tone='gold'] {
-  --tone-contrast: var(--gold-contrast);
 
-  --tone-contrast-bg: var(--gold-contrast-bg);
-  --tone-contrast-bg-hover: var(--gold-contrast-bg-hover);
-  --tone-contrast-bg-active: var(--gold-contrast-bg-active);
-  --tone-contrast-bg-disabled: var(--gold-contrast-bg-disabled);
-  --tone-contrast-fg: var(--gold-contrast-fg);
-  --tone-contrast-fg-subtle: var(--gold-contrast-fg-subtle);
-  --tone-contrast-fg-muted: var(--gold-contrast-fg-muted);
-  --tone-contrast-border: var(--gold-contrast-border);
-  --tone-contrast-border-subtle: var(--gold-contrast-border-subtle);
-  --tone-contrast-border-muted: var(--gold-contrast-border-muted);
 
   --tone-strong-bg: var(--gold-strong-bg);
   --tone-strong-bg-hover: var(--gold-strong-bg-hover);

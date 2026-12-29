@@ -1,82 +1,97 @@
 /*
  * grass semantic roles. Maps the Radix ladder --grass-1 … --grass-12 (@radix-ui/colors) onto surface, border, and text roles;
  * the steps are not redeclared here. --grass-contrast is the text on a solid (step 9) fill.
- * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
+ * Its scheme values are light-dark() pairs, so a contrast scope flips them (theme/emphasis.css).
  */
-@import "@radix-ui/colors/grass.css";
-@import "@radix-ui/colors/grass-alpha.css";
-@import "@radix-ui/colors/grass-dark.css";
-@import "@radix-ui/colors/grass-dark-alpha.css";
 
-:root,
-.dark {
+:root {
+  --grass-1: light-dark(#fbfefb, #0e1511);
+  --grass-2: light-dark(#f5fbf5, #141a15);
+  --grass-3: light-dark(#e9f6e9, #1b2a1e);
+  --grass-4: light-dark(#daf1db, #1d3a24);
+  --grass-5: light-dark(#c9e8ca, #25482d);
+  --grass-6: light-dark(#b2ddb5, #2d5736);
+  --grass-7: light-dark(#94ce9a, #366740);
+  --grass-8: light-dark(#65ba74, #3e7949);
+  --grass-9: #46a758;
+  --grass-10: light-dark(#3e9b4f, #53b365);
+  --grass-11: light-dark(#2a7e3b, #71d083);
+  --grass-12: light-dark(#203c25, #c2f0c2);
+  --grass-a1: light-dark(#00c00004, #00de1205);
+  --grass-a2: light-dark(#0099000a, #5ef7780a);
+  --grass-a3: light-dark(#00970016, #70fe8c1b);
+  --grass-a4: light-dark(#009f0725, #57ff802c);
+  --grass-a5: light-dark(#00930536, #68ff8b3b);
+  --grass-a6: light-dark(#008f0a4d, #71ff8f4b);
+  --grass-a7: light-dark(#018b0f6b, #77fd925d);
+  --grass-a8: light-dark(#008d199a, #77fd9070);
+  --grass-a9: light-dark(#008619b9, #65ff82a1);
+  --grass-a10: light-dark(#007b17c1, #72ff8dae);
+  --grass-a11: light-dark(#006514d5, #89ff9fcd);
+  --grass-a12: light-dark(#002006df, #ceffceef);
+}
+
+@supports (color: color(display-p3 1 1 1)) {
+  @media (color-gamut: p3) {
+    :root {
+      --grass-1: light-dark(color(display-p3 0.986 0.996 0.985), color(display-p3 0.062 0.083 0.067));
+      --grass-2: light-dark(color(display-p3 0.966 0.983 0.964), color(display-p3 0.083 0.103 0.085));
+      --grass-3: light-dark(color(display-p3 0.923 0.965 0.917), color(display-p3 0.118 0.163 0.122));
+      --grass-4: light-dark(color(display-p3 0.872 0.94 0.865), color(display-p3 0.142 0.225 0.15));
+      --grass-5: light-dark(color(display-p3 0.811 0.908 0.802), color(display-p3 0.178 0.279 0.186));
+      --grass-6: light-dark(color(display-p3 0.733 0.864 0.724), color(display-p3 0.217 0.337 0.224));
+      --grass-7: light-dark(color(display-p3 0.628 0.803 0.622), color(display-p3 0.258 0.4 0.264));
+      --grass-8: light-dark(color(display-p3 0.477 0.72 0.482), color(display-p3 0.302 0.47 0.305));
+      --grass-9: color(display-p3 0.38 0.647 0.378);
+      --grass-10: light-dark(color(display-p3 0.344 0.598 0.342), color(display-p3 0.426 0.694 0.426));
+      --grass-11: light-dark(color(display-p3 0.263 0.488 0.261), color(display-p3 0.535 0.807 0.542));
+      --grass-12: light-dark(color(display-p3 0.151 0.233 0.153), color(display-p3 0.797 0.936 0.776));
+      --grass-a1: light-dark(color(display-p3 0.024 0.757 0.024 / 0.016), color(display-p3 0 0.992 0.071 / 0.017));
+      --grass-a2: light-dark(color(display-p3 0.024 0.565 0.024 / 0.036), color(display-p3 0.482 0.996 0.584 / 0.038));
+      --grass-a3: light-dark(color(display-p3 0.059 0.576 0.008 / 0.083), color(display-p3 0.549 0.992 0.588 / 0.106));
+      --grass-a4: light-dark(color(display-p3 0.035 0.565 0.008 / 0.134), color(display-p3 0.51 0.996 0.557 / 0.169));
+      --grass-a5: light-dark(color(display-p3 0.047 0.545 0.008 / 0.197), color(display-p3 0.553 1 0.588 / 0.227));
+      --grass-a6: light-dark(color(display-p3 0.031 0.502 0.004 / 0.275), color(display-p3 0.584 1 0.608 / 0.29));
+      --grass-a7: light-dark(color(display-p3 0.012 0.482 0.004 / 0.377), color(display-p3 0.604 1 0.616 / 0.358));
+      --grass-a8: light-dark(color(display-p3 0 0.467 0.008 / 0.522), color(display-p3 0.608 1 0.62 / 0.433));
+      --grass-a9: light-dark(color(display-p3 0.008 0.435 0 / 0.624), color(display-p3 0.573 1 0.569 / 0.622));
+      --grass-a10: light-dark(color(display-p3 0.008 0.388 0 / 0.659), color(display-p3 0.6 0.996 0.6 / 0.673));
+      --grass-a11: light-dark(color(display-p3 0.263 0.488 0.261), color(display-p3 0.535 0.807 0.542));
+      --grass-a12: light-dark(color(display-p3 0.151 0.233 0.153), color(display-p3 0.797 0.936 0.776));
+    }
+  }
+}
+
+:root {
   --grass-contrast: var(--white-a12);
-
-  --grass-contrast-bg: var(--grass-a12);
-  --grass-contrast-bg-disabled: var(--grass-a11);
-  --grass-contrast-fg: var(--grass-1);
-  --grass-contrast-fg-subtle: var(--grass-2);
-  --grass-contrast-fg-muted: var(--grass-3);
-
   --grass-strong-bg: var(--grass-a9);
   --grass-strong-bg-hover: var(--grass-a10);
   --grass-strong-bg-disabled: var(--grass-a6);
   --grass-strong-fg: var(--white-a12);
   --grass-strong-fg-subtle: var(--white-a11);
   --grass-strong-fg-muted: var(--white-a8);
-
-  --grass-subtle-bg: var(--grass-a3);
-  --grass-subtle-bg-hover: var(--grass-a4);
-  --grass-subtle-bg-active: var(--grass-a4);
-  --grass-subtle-bg-disabled: var(--grass-a2);
-
+  --grass-subtle-bg: light-dark(var(--grass-a3), var(--grass-a5));
+  --grass-subtle-bg-hover: light-dark(var(--grass-a4), var(--grass-a6));
+  --grass-subtle-bg-active: light-dark(var(--grass-a4), var(--grass-a7));
+  --grass-subtle-bg-disabled: light-dark(var(--grass-a2), var(--grass-a4));
   --grass-fg: var(--grass-a11);
   --grass-fg-subtle: var(--grass-a10);
   --grass-fg-muted: var(--grass-a9);
-  
-  --grass-bg: #fff;
-  --grass-bg-page: var(--grass-2);
-  --grass-bg-elevate: #fff;
+  --grass-bg: light-dark(#fff, var(--grass-2));
+  --grass-bg-page: light-dark(var(--grass-2), var(--grass-1));
+  --grass-bg-elevate: light-dark(#fff, var(--grass-2));
   --grass-bg-secondary: var(--grass-a3);
-
-  --grass-bg-hover: var(--grass-a2);
-  --grass-bg-active: var(--grass-a3);
+  --grass-bg-hover: light-dark(var(--grass-a2), var(--grass-a3));
+  --grass-bg-active: light-dark(var(--grass-a3), var(--grass-a4));
   --grass-bg-disabled: var(--grass-a1);
-
   --grass-border: var(--grass-5);
   --grass-border-subtle: var(--grass-a5);
   --grass-border-muted: var(--grass-a3);
 }
 
-.dark {
-  --grass-subtle-bg: var(--grass-a5);
-  --grass-subtle-bg-hover: var(--grass-a6);
-  --grass-subtle-bg-active: var(--grass-a7);
-  --grass-subtle-bg-disabled: var(--grass-a4);
-
-  --grass-bg: var(--grass-2);
-  --grass-bg-page: var(--grass-1);
-  --grass-bg-elevate: var(--grass-2);
-  --grass-bg-secondary: var(--grass-a3);
-
-  --grass-bg-hover: var(--grass-a3);
-  --grass-bg-active: var(--grass-a4);
-}
-
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-tone='grass'] {
-  --tone-contrast: var(--grass-contrast);
 
-  --tone-contrast-bg: var(--grass-contrast-bg);
-  --tone-contrast-bg-hover: var(--grass-contrast-bg-hover);
-  --tone-contrast-bg-active: var(--grass-contrast-bg-active);
-  --tone-contrast-bg-disabled: var(--grass-contrast-bg-disabled);
-  --tone-contrast-fg: var(--grass-contrast-fg);
-  --tone-contrast-fg-subtle: var(--grass-contrast-fg-subtle);
-  --tone-contrast-fg-muted: var(--grass-contrast-fg-muted);
-  --tone-contrast-border: var(--grass-contrast-border);
-  --tone-contrast-border-subtle: var(--grass-contrast-border-subtle);
-  --tone-contrast-border-muted: var(--grass-contrast-border-muted);
 
   --tone-strong-bg: var(--grass-strong-bg);
   --tone-strong-bg-hover: var(--grass-strong-bg-hover);

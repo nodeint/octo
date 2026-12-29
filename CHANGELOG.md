@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- **Breaking:** `variant="contrast"` and `emphasis="contrast"` are gone. Add the `contrast` prop instead, on `Box`,
+  `Action`, `Button`, `Toolbar` and `ControlGroup`: it flips the element's color scheme against the page, so
+  `emphasis="surface"` with `contrast` paints the inverse of the page. `Button` accepts `tone="base" emphasis="surface"`.
+  `Toolbar` takes `contrast` in place of `variant="contrast"`.
+- **Breaking:** the color tokens are `light-dark()` values. A `.dark` class no longer switches them alone: the page sets
+  `color-scheme`, which `ThemeScript` and `applyStoredTheme` already do. The tokens need Chrome 123, Safari
+  17.5 or Firefox 120.
+- **Breaking:** the `--tone-contrast-*` and `--base-contrast-*` slots, and the `--<hue>-contrast-bg|fg|border`
+  steps, are gone.
+
 - **Breaking:** the translucent fill is the `glass` emphasis, `emphasis="glass"`, which takes any tone. `Box`, `Action`,
   `Badge`, `Bubble`, `Media` and `Button` no longer take a `material` prop, and the `frost` level is gone. The `glass`
   variant of `Action` is new.

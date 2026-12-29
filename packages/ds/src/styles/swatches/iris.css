@@ -1,82 +1,97 @@
 /*
  * iris semantic roles. Maps the Radix ladder --iris-1 … --iris-12 (@radix-ui/colors) onto surface, border, and text roles;
  * the steps are not redeclared here. --iris-contrast is the text on a solid (step 9) fill.
- * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
+ * Its scheme values are light-dark() pairs, so a contrast scope flips them (theme/emphasis.css).
  */
-@import "@radix-ui/colors/iris.css";
-@import "@radix-ui/colors/iris-alpha.css";
-@import "@radix-ui/colors/iris-dark.css";
-@import "@radix-ui/colors/iris-dark-alpha.css";
 
-:root,
-.dark {
+:root {
+  --iris-1: light-dark(#fdfdff, #13131e);
+  --iris-2: light-dark(#f8f8ff, #171625);
+  --iris-3: light-dark(#f0f1fe, #202248);
+  --iris-4: light-dark(#e6e7ff, #262a65);
+  --iris-5: light-dark(#dadcff, #303374);
+  --iris-6: light-dark(#cbcdff, #3d3e82);
+  --iris-7: light-dark(#b8baf8, #4a4a95);
+  --iris-8: light-dark(#9b9ef0, #5958b1);
+  --iris-9: #5b5bd6;
+  --iris-10: light-dark(#5151cd, #6e6ade);
+  --iris-11: light-dark(#5753c6, #b1a9ff);
+  --iris-12: light-dark(#272962, #e0dffe);
+  --iris-a1: light-dark(#0000ff02, #3636fe0e);
+  --iris-a2: light-dark(#0000ff07, #564bf916);
+  --iris-a3: light-dark(#0011ee0f, #525bff3b);
+  --iris-a4: light-dark(#000bff19, #4d58ff5a);
+  --iris-a5: light-dark(#000eff25, #5b62fd6b);
+  --iris-a6: light-dark(#000aff34, #6d6ffd7a);
+  --iris-a7: light-dark(#0008e647, #7777fe8e);
+  --iris-a8: light-dark(#0008d964, #7b7afeac);
+  --iris-a9: light-dark(#0000c0a4, #6a6afed4);
+  --iris-a10: light-dark(#0000b6ae, #7d79ffdc);
+  --iris-a11: light-dark(#0600abac, #b1a9ff);
+  --iris-a12: light-dark(#000246d8, #e1e0fffe);
+}
+
+@supports (color: color(display-p3 1 1 1)) {
+  @media (color-gamut: p3) {
+    :root {
+      --iris-1: light-dark(color(display-p3 0.992 0.992 0.999), color(display-p3 0.075 0.075 0.114));
+      --iris-2: light-dark(color(display-p3 0.972 0.973 0.998), color(display-p3 0.089 0.086 0.14));
+      --iris-3: light-dark(color(display-p3 0.943 0.945 0.992), color(display-p3 0.128 0.134 0.272));
+      --iris-4: light-dark(color(display-p3 0.902 0.906 1), color(display-p3 0.153 0.165 0.382));
+      --iris-5: light-dark(color(display-p3 0.857 0.861 1), color(display-p3 0.192 0.201 0.44));
+      --iris-6: light-dark(color(display-p3 0.799 0.805 0.987), color(display-p3 0.239 0.241 0.491));
+      --iris-7: light-dark(color(display-p3 0.721 0.727 0.955), color(display-p3 0.291 0.289 0.565));
+      --iris-8: light-dark(color(display-p3 0.61 0.619 0.918), color(display-p3 0.35 0.345 0.673));
+      --iris-9: color(display-p3 0.357 0.357 0.81);
+      --iris-10: light-dark(color(display-p3 0.318 0.318 0.774), color(display-p3 0.428 0.416 0.843));
+      --iris-11: light-dark(color(display-p3 0.337 0.326 0.748), color(display-p3 0.685 0.662 1));
+      --iris-12: light-dark(color(display-p3 0.154 0.161 0.371), color(display-p3 0.878 0.875 0.986));
+      --iris-a1: light-dark(color(display-p3 0.02 0.02 1 / 0.008), color(display-p3 0.224 0.224 0.992 / 0.051));
+      --iris-a2: light-dark(color(display-p3 0.024 0.024 0.863 / 0.028), color(display-p3 0.361 0.314 1 / 0.08));
+      --iris-a3: light-dark(color(display-p3 0.004 0.071 0.871 / 0.059), color(display-p3 0.357 0.373 1 / 0.219));
+      --iris-a4: light-dark(color(display-p3 0.012 0.051 1 / 0.099), color(display-p3 0.325 0.361 1 / 0.337));
+      --iris-a5: light-dark(color(display-p3 0.008 0.035 1 / 0.142), color(display-p3 0.38 0.4 1 / 0.4));
+      --iris-a6: light-dark(color(display-p3 0 0.02 0.941 / 0.2), color(display-p3 0.447 0.447 1 / 0.454));
+      --iris-a7: light-dark(color(display-p3 0.004 0.02 0.847 / 0.279), color(display-p3 0.486 0.486 1 / 0.534));
+      --iris-a8: light-dark(color(display-p3 0.004 0.024 0.788 / 0.389), color(display-p3 0.502 0.494 1 / 0.652));
+      --iris-a9: light-dark(color(display-p3 0 0 0.706 / 0.644), color(display-p3 0.431 0.431 1 / 0.799));
+      --iris-a10: light-dark(color(display-p3 0 0 0.667 / 0.683), color(display-p3 0.502 0.486 1 / 0.832));
+      --iris-a11: light-dark(color(display-p3 0.337 0.326 0.748), color(display-p3 0.685 0.662 1));
+      --iris-a12: light-dark(color(display-p3 0.154 0.161 0.371), color(display-p3 0.878 0.875 0.986));
+    }
+  }
+}
+
+:root {
   --iris-contrast: var(--white-a12);
-
-  --iris-contrast-bg: var(--iris-a12);
-  --iris-contrast-bg-disabled: var(--iris-a11);
-  --iris-contrast-fg: var(--iris-1);
-  --iris-contrast-fg-subtle: var(--iris-2);
-  --iris-contrast-fg-muted: var(--iris-3);
-
   --iris-strong-bg: var(--iris-a9);
   --iris-strong-bg-hover: var(--iris-a10);
   --iris-strong-bg-disabled: var(--iris-a6);
   --iris-strong-fg: var(--white-a12);
   --iris-strong-fg-subtle: var(--white-a11);
   --iris-strong-fg-muted: var(--white-a8);
-
-  --iris-subtle-bg: var(--iris-a3);
-  --iris-subtle-bg-hover: var(--iris-a4);
-  --iris-subtle-bg-active: var(--iris-a4);
-  --iris-subtle-bg-disabled: var(--iris-a2);
-
+  --iris-subtle-bg: light-dark(var(--iris-a3), var(--iris-a5));
+  --iris-subtle-bg-hover: light-dark(var(--iris-a4), var(--iris-a6));
+  --iris-subtle-bg-active: light-dark(var(--iris-a4), var(--iris-a7));
+  --iris-subtle-bg-disabled: light-dark(var(--iris-a2), var(--iris-a4));
   --iris-fg: var(--iris-a11);
   --iris-fg-subtle: var(--iris-a10);
   --iris-fg-muted: var(--iris-a9);
-  
-  --iris-bg: #fff;
-  --iris-bg-page: var(--iris-2);
-  --iris-bg-elevate: #fff;
+  --iris-bg: light-dark(#fff, var(--iris-2));
+  --iris-bg-page: light-dark(var(--iris-2), var(--iris-1));
+  --iris-bg-elevate: light-dark(#fff, var(--iris-2));
   --iris-bg-secondary: var(--iris-a3);
-
-  --iris-bg-hover: var(--iris-a2);
-  --iris-bg-active: var(--iris-a3);
+  --iris-bg-hover: light-dark(var(--iris-a2), var(--iris-a3));
+  --iris-bg-active: light-dark(var(--iris-a3), var(--iris-a4));
   --iris-bg-disabled: var(--iris-a1);
-
   --iris-border: var(--iris-5);
   --iris-border-subtle: var(--iris-a5);
   --iris-border-muted: var(--iris-a3);
 }
 
-.dark {
-  --iris-subtle-bg: var(--iris-a5);
-  --iris-subtle-bg-hover: var(--iris-a6);
-  --iris-subtle-bg-active: var(--iris-a7);
-  --iris-subtle-bg-disabled: var(--iris-a4);
-
-  --iris-bg: var(--iris-2);
-  --iris-bg-page: var(--iris-1);
-  --iris-bg-elevate: var(--iris-2);
-  --iris-bg-secondary: var(--iris-a3);
-
-  --iris-bg-hover: var(--iris-a3);
-  --iris-bg-active: var(--iris-a4);
-}
-
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-tone='iris'] {
-  --tone-contrast: var(--iris-contrast);
 
-  --tone-contrast-bg: var(--iris-contrast-bg);
-  --tone-contrast-bg-hover: var(--iris-contrast-bg-hover);
-  --tone-contrast-bg-active: var(--iris-contrast-bg-active);
-  --tone-contrast-bg-disabled: var(--iris-contrast-bg-disabled);
-  --tone-contrast-fg: var(--iris-contrast-fg);
-  --tone-contrast-fg-subtle: var(--iris-contrast-fg-subtle);
-  --tone-contrast-fg-muted: var(--iris-contrast-fg-muted);
-  --tone-contrast-border: var(--iris-contrast-border);
-  --tone-contrast-border-subtle: var(--iris-contrast-border-subtle);
-  --tone-contrast-border-muted: var(--iris-contrast-border-muted);
 
   --tone-strong-bg: var(--iris-strong-bg);
   --tone-strong-bg-hover: var(--iris-strong-bg-hover);

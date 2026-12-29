@@ -1,82 +1,97 @@
 /*
  * pink semantic roles. Maps the Radix ladder --pink-1 … --pink-12 (@radix-ui/colors) onto surface, border, and text roles;
  * the steps are not redeclared here. --pink-contrast is the text on a solid (step 9) fill.
- * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
+ * Its scheme values are light-dark() pairs, so a contrast scope flips them (theme/emphasis.css).
  */
-@import "@radix-ui/colors/pink.css";
-@import "@radix-ui/colors/pink-alpha.css";
-@import "@radix-ui/colors/pink-dark.css";
-@import "@radix-ui/colors/pink-dark-alpha.css";
 
-:root,
-.dark {
+:root {
+  --pink-1: light-dark(#fffcfe, #191117);
+  --pink-2: light-dark(#fef7fb, #21121d);
+  --pink-3: light-dark(#fee9f5, #37172f);
+  --pink-4: light-dark(#fbdcef, #4b143d);
+  --pink-5: light-dark(#f6cee7, #591c47);
+  --pink-6: light-dark(#efbfdd, #692955);
+  --pink-7: light-dark(#e7acd0, #833869);
+  --pink-8: light-dark(#dd93c2, #a84885);
+  --pink-9: #d6409f;
+  --pink-10: light-dark(#cf3897, #de51a8);
+  --pink-11: light-dark(#c2298a, #ff8dcc);
+  --pink-12: light-dark(#651249, #fdd1ea);
+  --pink-a1: light-dark(#ff00aa03, #f412bc09);
+  --pink-a2: light-dark(#e0008008, #f420bb12);
+  --pink-a3: light-dark(#f4008c16, #fe37cc29);
+  --pink-a4: light-dark(#e2008b23, #fc1ec43f);
+  --pink-a5: light-dark(#d1008331, #fd35c24e);
+  --pink-a6: light-dark(#c0007840, #fd51c75f);
+  --pink-a7: light-dark(#b6006f53, #fd62c87b);
+  --pink-a8: light-dark(#af006f6c, #ff68c8a2);
+  --pink-a9: light-dark(#c8007fbf, #fe49bcd4);
+  --pink-a10: light-dark(#c2007ac7, #ff5cc0dc);
+  --pink-a11: light-dark(#b60074d6, #ff8dcc);
+  --pink-a12: light-dark(#59003bed, #ffd3ecfd);
+}
+
+@supports (color: color(display-p3 1 1 1)) {
+  @media (color-gamut: p3) {
+    :root {
+      --pink-1: light-dark(color(display-p3 0.998 0.989 0.996), color(display-p3 0.093 0.068 0.089));
+      --pink-2: light-dark(color(display-p3 0.992 0.97 0.985), color(display-p3 0.121 0.073 0.11));
+      --pink-3: light-dark(color(display-p3 0.981 0.917 0.96), color(display-p3 0.198 0.098 0.179));
+      --pink-4: light-dark(color(display-p3 0.963 0.867 0.932), color(display-p3 0.271 0.095 0.231));
+      --pink-5: light-dark(color(display-p3 0.939 0.815 0.899), color(display-p3 0.32 0.127 0.273));
+      --pink-6: light-dark(color(display-p3 0.907 0.756 0.859), color(display-p3 0.382 0.177 0.326));
+      --pink-7: light-dark(color(display-p3 0.869 0.683 0.81), color(display-p3 0.477 0.238 0.405));
+      --pink-8: light-dark(color(display-p3 0.825 0.59 0.751), color(display-p3 0.612 0.304 0.51));
+      --pink-9: color(display-p3 0.775 0.297 0.61);
+      --pink-10: light-dark(color(display-p3 0.748 0.27 0.581), color(display-p3 0.808 0.356 0.645));
+      --pink-11: light-dark(color(display-p3 0.698 0.219 0.528), color(display-p3 1 0.535 0.78));
+      --pink-12: light-dark(color(display-p3 0.363 0.101 0.279), color(display-p3 0.964 0.826 0.912));
+      --pink-a1: light-dark(color(display-p3 0.675 0.024 0.675 / 0.012), color(display-p3 0.984 0.071 0.855 / 0.03));
+      --pink-a2: light-dark(color(display-p3 0.757 0.02 0.51 / 0.032), color(display-p3 1 0.2 0.8 / 0.059));
+      --pink-a3: light-dark(color(display-p3 0.765 0.008 0.529 / 0.083), color(display-p3 1 0.294 0.886 / 0.139));
+      --pink-a4: light-dark(color(display-p3 0.737 0.008 0.506 / 0.134), color(display-p3 1 0.192 0.82 / 0.219));
+      --pink-a5: light-dark(color(display-p3 0.663 0.004 0.451 / 0.185), color(display-p3 1 0.282 0.827 / 0.274));
+      --pink-a6: light-dark(color(display-p3 0.616 0.004 0.424 / 0.244), color(display-p3 1 0.396 0.835 / 0.337));
+      --pink-a7: light-dark(color(display-p3 0.596 0.004 0.412 / 0.318), color(display-p3 1 0.459 0.831 / 0.442));
+      --pink-a8: light-dark(color(display-p3 0.573 0.004 0.404 / 0.412), color(display-p3 1 0.478 0.827 / 0.585));
+      --pink-a9: light-dark(color(display-p3 0.682 0 0.447 / 0.702), color(display-p3 1 0.373 0.784 / 0.761));
+      --pink-a10: light-dark(color(display-p3 0.655 0 0.424 / 0.73), color(display-p3 1 0.435 0.792 / 0.795));
+      --pink-a11: light-dark(color(display-p3 0.698 0.219 0.528), color(display-p3 1 0.535 0.78));
+      --pink-a12: light-dark(color(display-p3 0.363 0.101 0.279), color(display-p3 0.964 0.826 0.912));
+    }
+  }
+}
+
+:root {
   --pink-contrast: var(--white-a12);
-
-  --pink-contrast-bg: var(--pink-a12);
-  --pink-contrast-bg-disabled: var(--pink-a11);
-  --pink-contrast-fg: var(--pink-1);
-  --pink-contrast-fg-subtle: var(--pink-2);
-  --pink-contrast-fg-muted: var(--pink-3);
-
   --pink-strong-bg: var(--pink-a9);
   --pink-strong-bg-hover: var(--pink-a10);
   --pink-strong-bg-disabled: var(--pink-a6);
   --pink-strong-fg: var(--white-a12);
   --pink-strong-fg-subtle: var(--white-a11);
   --pink-strong-fg-muted: var(--white-a8);
-
-  --pink-subtle-bg: var(--pink-a3);
-  --pink-subtle-bg-hover: var(--pink-a4);
-  --pink-subtle-bg-active: var(--pink-a4);
-  --pink-subtle-bg-disabled: var(--pink-a2);
-
+  --pink-subtle-bg: light-dark(var(--pink-a3), var(--pink-a5));
+  --pink-subtle-bg-hover: light-dark(var(--pink-a4), var(--pink-a6));
+  --pink-subtle-bg-active: light-dark(var(--pink-a4), var(--pink-a7));
+  --pink-subtle-bg-disabled: light-dark(var(--pink-a2), var(--pink-a4));
   --pink-fg: var(--pink-a11);
   --pink-fg-subtle: var(--pink-a10);
   --pink-fg-muted: var(--pink-a9);
-  
-  --pink-bg: #fff;
-  --pink-bg-page: var(--pink-2);
-  --pink-bg-elevate: #fff;
+  --pink-bg: light-dark(#fff, var(--pink-2));
+  --pink-bg-page: light-dark(var(--pink-2), var(--pink-1));
+  --pink-bg-elevate: light-dark(#fff, var(--pink-2));
   --pink-bg-secondary: var(--pink-a3);
-
-  --pink-bg-hover: var(--pink-a2);
-  --pink-bg-active: var(--pink-a3);
+  --pink-bg-hover: light-dark(var(--pink-a2), var(--pink-a3));
+  --pink-bg-active: light-dark(var(--pink-a3), var(--pink-a4));
   --pink-bg-disabled: var(--pink-a1);
-
   --pink-border: var(--pink-5);
   --pink-border-subtle: var(--pink-a5);
   --pink-border-muted: var(--pink-a3);
 }
 
-.dark {
-  --pink-subtle-bg: var(--pink-a5);
-  --pink-subtle-bg-hover: var(--pink-a6);
-  --pink-subtle-bg-active: var(--pink-a7);
-  --pink-subtle-bg-disabled: var(--pink-a4);
-
-  --pink-bg: var(--pink-2);
-  --pink-bg-page: var(--pink-1);
-  --pink-bg-elevate: var(--pink-2);
-  --pink-bg-secondary: var(--pink-a3);
-
-  --pink-bg-hover: var(--pink-a3);
-  --pink-bg-active: var(--pink-a4);
-}
-
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-tone='pink'] {
-  --tone-contrast: var(--pink-contrast);
 
-  --tone-contrast-bg: var(--pink-contrast-bg);
-  --tone-contrast-bg-hover: var(--pink-contrast-bg-hover);
-  --tone-contrast-bg-active: var(--pink-contrast-bg-active);
-  --tone-contrast-bg-disabled: var(--pink-contrast-bg-disabled);
-  --tone-contrast-fg: var(--pink-contrast-fg);
-  --tone-contrast-fg-subtle: var(--pink-contrast-fg-subtle);
-  --tone-contrast-fg-muted: var(--pink-contrast-fg-muted);
-  --tone-contrast-border: var(--pink-contrast-border);
-  --tone-contrast-border-subtle: var(--pink-contrast-border-subtle);
-  --tone-contrast-border-muted: var(--pink-contrast-border-muted);
 
   --tone-strong-bg: var(--pink-strong-bg);
   --tone-strong-bg-hover: var(--pink-strong-bg-hover);

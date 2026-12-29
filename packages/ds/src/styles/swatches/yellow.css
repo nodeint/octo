@@ -1,82 +1,97 @@
 /*
  * yellow semantic roles. Maps the Radix ladder --yellow-1 … --yellow-12 (@radix-ui/colors) onto surface, border, and text roles;
  * the steps are not redeclared here. --yellow-contrast is the text on a solid (step 9) fill.
- * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own steps.
+ * Its scheme values are light-dark() pairs, so a contrast scope flips them (theme/emphasis.css).
  */
-@import "@radix-ui/colors/yellow.css";
-@import "@radix-ui/colors/yellow-alpha.css";
-@import "@radix-ui/colors/yellow-dark.css";
-@import "@radix-ui/colors/yellow-dark-alpha.css";
 
-:root,
-.dark {
+:root {
+  --yellow-1: light-dark(#fdfdf9, #14120b);
+  --yellow-2: light-dark(#fefce9, #1b180f);
+  --yellow-3: light-dark(#fffab8, #2d2305);
+  --yellow-4: light-dark(#fff394, #362b00);
+  --yellow-5: light-dark(#ffe770, #433500);
+  --yellow-6: light-dark(#f3d768, #524202);
+  --yellow-7: light-dark(#e4c767, #665417);
+  --yellow-8: light-dark(#d5ae39, #836a21);
+  --yellow-9: #ffe629;
+  --yellow-10: light-dark(#ffdc00, #ffff57);
+  --yellow-11: light-dark(#9e6c00, #f5e147);
+  --yellow-12: light-dark(#473b1f, #f6eeb4);
+  --yellow-a1: light-dark(#aaaa0006, #d1510004);
+  --yellow-a2: light-dark(#f4dd0016, #f9b4000b);
+  --yellow-a3: light-dark(#ffee0047, #ffaa001e);
+  --yellow-a4: light-dark(#ffe3016b, #fdb70028);
+  --yellow-a5: light-dark(#ffd5008f, #febb0036);
+  --yellow-a6: light-dark(#ebbc0097, #fec40046);
+  --yellow-a7: light-dark(#d2a10098, #fdcb225c);
+  --yellow-a8: light-dark(#c99700c6, #fdca327b);
+  --yellow-a9: light-dark(#ffe100d6, #ffe629);
+  --yellow-a10: light-dark(#ffdc00, #ffff57);
+  --yellow-a11: light-dark(#9e6c00, #fee949f5);
+  --yellow-a12: light-dark(#2e2000e0, #fef6baf6);
+}
+
+@supports (color: color(display-p3 1 1 1)) {
+  @media (color-gamut: p3) {
+    :root {
+      --yellow-1: light-dark(color(display-p3 0.992 0.992 0.978), color(display-p3 0.078 0.069 0.047));
+      --yellow-2: light-dark(color(display-p3 0.995 0.99 0.922), color(display-p3 0.103 0.094 0.063));
+      --yellow-3: light-dark(color(display-p3 0.997 0.982 0.749), color(display-p3 0.168 0.137 0.039));
+      --yellow-4: light-dark(color(display-p3 0.992 0.953 0.627), color(display-p3 0.209 0.169 0));
+      --yellow-5: light-dark(color(display-p3 0.984 0.91 0.51), color(display-p3 0.255 0.209 0));
+      --yellow-6: light-dark(color(display-p3 0.934 0.847 0.474), color(display-p3 0.31 0.261 0.07));
+      --yellow-7: light-dark(color(display-p3 0.876 0.785 0.46), color(display-p3 0.389 0.331 0.135));
+      --yellow-8: light-dark(color(display-p3 0.811 0.689 0.313), color(display-p3 0.497 0.42 0.182));
+      --yellow-9: color(display-p3 1 0.92 0.22);
+      --yellow-10: light-dark(color(display-p3 0.977 0.868 0.291), color(display-p3 1 1 0.456));
+      --yellow-11: light-dark(color(display-p3 0.6 0.44 0), color(display-p3 0.948 0.885 0.392));
+      --yellow-12: light-dark(color(display-p3 0.271 0.233 0.137), color(display-p3 0.959 0.934 0.731));
+      --yellow-a1: light-dark(color(display-p3 0.675 0.675 0.024 / 0.024), color(display-p3 0.973 0.369 0 / 0.013));
+      --yellow-a2: light-dark(color(display-p3 0.953 0.855 0.008 / 0.079), color(display-p3 0.996 0.792 0 / 0.038));
+      --yellow-a3: light-dark(color(display-p3 0.988 0.925 0.004 / 0.251), color(display-p3 0.996 0.71 0 / 0.11));
+      --yellow-a4: light-dark(color(display-p3 0.98 0.875 0.004 / 0.373), color(display-p3 0.996 0.741 0 / 0.152));
+      --yellow-a5: light-dark(color(display-p3 0.969 0.816 0.004 / 0.491), color(display-p3 0.996 0.765 0 / 0.202));
+      --yellow-a6: light-dark(color(display-p3 0.875 0.71 0 / 0.526), color(display-p3 0.996 0.816 0.082 / 0.261));
+      --yellow-a7: light-dark(color(display-p3 0.769 0.604 0 / 0.542), color(display-p3 1 0.831 0.263 / 0.345));
+      --yellow-a8: light-dark(color(display-p3 0.725 0.549 0 / 0.687), color(display-p3 1 0.831 0.314 / 0.463));
+      --yellow-a9: light-dark(color(display-p3 1 0.898 0 / 0.781), color(display-p3 1 0.922 0.22));
+      --yellow-a10: light-dark(color(display-p3 0.969 0.812 0 / 0.71), color(display-p3 1 1 0.455));
+      --yellow-a11: light-dark(color(display-p3 0.6 0.44 0), color(display-p3 0.948 0.885 0.392));
+      --yellow-a12: light-dark(color(display-p3 0.271 0.233 0.137), color(display-p3 0.959 0.934 0.731));
+    }
+  }
+}
+
+:root {
   --yellow-contrast: var(--black-a12);
-
-  --yellow-contrast-bg: var(--yellow-a12);
-  --yellow-contrast-bg-disabled: var(--yellow-a11);
-  --yellow-contrast-fg: var(--yellow-1);
-  --yellow-contrast-fg-subtle: var(--yellow-2);
-  --yellow-contrast-fg-muted: var(--yellow-3);
-
   --yellow-strong-bg: var(--yellow-a9);
   --yellow-strong-bg-hover: var(--yellow-a10);
   --yellow-strong-bg-disabled: var(--yellow-a6);
   --yellow-strong-fg: var(--black-a12);
   --yellow-strong-fg-subtle: var(--black-a11);
   --yellow-strong-fg-muted: var(--black-a8);
-
-  --yellow-subtle-bg: var(--yellow-a3);
-  --yellow-subtle-bg-hover: var(--yellow-a4);
-  --yellow-subtle-bg-active: var(--yellow-a4);
-  --yellow-subtle-bg-disabled: var(--yellow-a2);
-
+  --yellow-subtle-bg: light-dark(var(--yellow-a3), var(--yellow-a5));
+  --yellow-subtle-bg-hover: light-dark(var(--yellow-a4), var(--yellow-a6));
+  --yellow-subtle-bg-active: light-dark(var(--yellow-a4), var(--yellow-a7));
+  --yellow-subtle-bg-disabled: light-dark(var(--yellow-a2), var(--yellow-a4));
   --yellow-fg: var(--yellow-a11);
   --yellow-fg-subtle: var(--yellow-a10);
   --yellow-fg-muted: var(--yellow-a9);
-  
-  --yellow-bg: #fff;
-  --yellow-bg-page: var(--yellow-2);
-  --yellow-bg-elevate: #fff;
+  --yellow-bg: light-dark(#fff, var(--yellow-2));
+  --yellow-bg-page: light-dark(var(--yellow-2), var(--yellow-1));
+  --yellow-bg-elevate: light-dark(#fff, var(--yellow-2));
   --yellow-bg-secondary: var(--yellow-a3);
-
-  --yellow-bg-hover: var(--yellow-a2);
-  --yellow-bg-active: var(--yellow-a3);
+  --yellow-bg-hover: light-dark(var(--yellow-a2), var(--yellow-a3));
+  --yellow-bg-active: light-dark(var(--yellow-a3), var(--yellow-a4));
   --yellow-bg-disabled: var(--yellow-a1);
-
   --yellow-border: var(--yellow-5);
   --yellow-border-subtle: var(--yellow-a5);
   --yellow-border-muted: var(--yellow-a3);
 }
 
-.dark {
-  --yellow-subtle-bg: var(--yellow-a5);
-  --yellow-subtle-bg-hover: var(--yellow-a6);
-  --yellow-subtle-bg-active: var(--yellow-a7);
-  --yellow-subtle-bg-disabled: var(--yellow-a4);
-
-  --yellow-bg: var(--yellow-2);
-  --yellow-bg-page: var(--yellow-1);
-  --yellow-bg-elevate: var(--yellow-2);
-  --yellow-bg-secondary: var(--yellow-a3);
-
-  --yellow-bg-hover: var(--yellow-a3);
-  --yellow-bg-active: var(--yellow-a4);
-}
-
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-tone='yellow'] {
-  --tone-contrast: var(--yellow-contrast);
 
-  --tone-contrast-bg: var(--yellow-contrast-bg);
-  --tone-contrast-bg-hover: var(--yellow-contrast-bg-hover);
-  --tone-contrast-bg-active: var(--yellow-contrast-bg-active);
-  --tone-contrast-bg-disabled: var(--yellow-contrast-bg-disabled);
-  --tone-contrast-fg: var(--yellow-contrast-fg);
-  --tone-contrast-fg-subtle: var(--yellow-contrast-fg-subtle);
-  --tone-contrast-fg-muted: var(--yellow-contrast-fg-muted);
-  --tone-contrast-border: var(--yellow-contrast-border);
-  --tone-contrast-border-subtle: var(--yellow-contrast-border-subtle);
-  --tone-contrast-border-muted: var(--yellow-contrast-border-muted);
 
   --tone-strong-bg: var(--yellow-strong-bg);
   --tone-strong-bg-hover: var(--yellow-strong-bg-hover);
