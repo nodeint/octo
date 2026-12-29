@@ -1,6 +1,6 @@
 ---
 name: design-system
-description: How to build UI with the `@workspace/ds` design system and which components it has. Use when choosing or composing a component, or checking whether one already exists.
+description: How to build UI with the `@workspace/ds` design system, which components and design tokens it has. Use when choosing or composing a component, choosing a color, size, or other token value, or checking whether one already exists.
 ---
 
 # Design system
@@ -21,6 +21,24 @@ Package rules, such as colors and styling hooks, live in [`packages/ds/README.md
 1. Find the component in the table below.
 2. Read its source in `packages/ds/src/components/<folder>/` for parts, props, and states.
 3. Read `apps/storybook-ds/src/stories/<Component>.stories.tsx` for usage. `Label` has no story file.
+
+## Tokens
+
+Use a design token for every color, size, radius, shadow, font, and motion value that one covers.
+Start at the group table in [`references/tokens/index.md`](references/tokens/index.md).
+
+| Group | File | Covers |
+| --- | --- | --- |
+| Color | [color.md](references/tokens/color.md) | Base, primary, and status roles; tone and emphasis; chart series |
+| Layout | [layout.md](references/tokens/layout.md) | Space, box, modal, popup, and control sizes; icon size; density |
+| Shape | [shape.md](references/tokens/shape.md) | Radius sets and border width sets |
+| Typography | [typography.md](references/tokens/typography.md) | Font, scale, weight, and leading; knobs; text roles |
+| Elevation | [elevation.md](references/tokens/elevation.md) | Shadow roles and the shadow axis |
+| Glass | [glass.md](references/tokens/glass.md) | Floating glass material and the glass axis |
+| State | [state.md](references/tokens/state.md) | Focus and invalid rings and the ring axes |
+| Motion | [motion.md](references/tokens/motion.md) | Durations, easings, z-index, and dim opacity |
+| Appearance | [appearance.md](references/tokens/appearance.md) | Every `data-appearance-*` axis and the groups it rebinds |
+| Control parts | [control-parts.md](references/tokens/control-parts.md) | Inner geometry and paint of individual controls: switch, slider, scrollbar, tooltip, tabs, field |
 
 ## Imports
 
