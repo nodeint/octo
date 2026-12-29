@@ -1,7 +1,7 @@
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 
-import { paintName, type SurfaceTone } from '../../lib/paint';
+import type { SurfaceTone } from '../../lib/paint';
 
 type DotTone = SurfaceTone;
 type DotSize = 'xs' | 'sm' | 'md' | 'lg';
@@ -35,7 +35,8 @@ function Dot({ className, tone = 'primary', size = 'md', render, ...props }: Dot
     render,
     state: {
       slot: 'dot',
-      paint: paintName({ tone, emphasis: 'solid' }),
+      tone,
+      emphasis: 'solid',
     },
   });
 }

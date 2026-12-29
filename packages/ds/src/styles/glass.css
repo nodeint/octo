@@ -1,6 +1,6 @@
 /*
  * Glass tokens: one material for floating surfaces (popover, menu, floating toolbar), never a panel at rest.
- * The `surface-glass` emphasis (theme/paint.css) reads them; data-appearance-glass (appearance/glass.css) rebinds the
+ * The `surface-glass` emphasis (theme/emphasis.css) reads them; data-appearance-glass (appearance/glass.css) rebinds the
  * alpha and the filter. The default shows the backdrop's color over
  * a pale page; it does not guarantee text contrast over a high-contrast backdrop, where the `soft` step reads better.
  * Declared on .dark too: a var() resolves where it is declared, so a nested .dark must resolve its own values.

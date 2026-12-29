@@ -29,8 +29,8 @@
   --info-border-muted: var(--sky-border-muted);
 }
 
-/* Tone: the shared paint emphasis (paint.css) reads these slots, so a theme only maps its own roles onto them. */
-[data-paint^='info-'] {
+/* Tone: the shared paint emphasis (emphasis.css) reads these slots, so a theme only maps its own roles onto them. */
+[data-tone='info'] {
   --tone-strong-bg: var(--info-strong-bg);
   --tone-strong-bg-hover: var(--info-strong-bg-hover);
   --tone-strong-bg-disabled: var(--info-strong-bg-disabled);

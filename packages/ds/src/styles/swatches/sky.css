@@ -63,8 +63,8 @@
   --sky-bg-active: var(--sky-a4);
 }
 
-/* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
-[data-paint^='sky-'] {
+/* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
+[data-tone='sky'] {
   --tone-contrast: var(--sky-contrast);
 
   --tone-contrast-bg: var(--sky-contrast-bg);

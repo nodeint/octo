@@ -58,7 +58,8 @@ function ToggleGroup<Value extends string = string>({
         <ToggleGroupPrimitive
           data-toggle-group="root"
           data-variant={variant}
-          data-paint={paint.paint}
+          data-tone={paint.tone}
+          data-emphasis={paint.emphasis}
           data-wrap={wrap ? '' : undefined}
           {...props}
         />

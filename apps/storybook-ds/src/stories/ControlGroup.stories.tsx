@@ -529,7 +529,8 @@ export const FramePropContract: Story = {
       {},
     ];
     await expect(rejected).toHaveLength(REJECTED_CASES);
-    await expect(canvas.getByRole('group', { name: 'Grouped frame' })).toHaveAttribute('data-paint', 'primary-surface');
-    await expect(canvas.getByRole('group', { name: 'Segmented frame' })).not.toHaveAttribute('data-paint');
+    await expect(canvas.getByRole('group', { name: 'Grouped frame' })).toHaveAttribute('data-tone', 'primary');
+    await expect(canvas.getByRole('group', { name: 'Grouped frame' })).toHaveAttribute('data-emphasis', 'surface');
+    await expect(canvas.getByRole('group', { name: 'Segmented frame' })).not.toHaveAttribute('data-tone');
   },
 };

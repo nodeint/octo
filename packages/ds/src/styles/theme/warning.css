@@ -29,8 +29,8 @@
   --warning-border-muted: var(--amber-border-muted);
 }
 
-/* Tone: the shared paint emphasis (paint.css) reads these slots, so a theme only maps its own roles onto them. */
-[data-paint^='warning-'] {
+/* Tone: the shared paint emphasis (emphasis.css) reads these slots, so a theme only maps its own roles onto them. */
+[data-tone='warning'] {
   --tone-strong-bg: var(--warning-strong-bg);
   --tone-strong-bg-hover: var(--warning-strong-bg-hover);
   --tone-strong-bg-disabled: var(--warning-strong-bg-disabled);

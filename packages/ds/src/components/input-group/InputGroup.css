@@ -180,13 +180,13 @@
     outline: var(--group-focus-outline, none);
     outline-color: var(--group-invalid-border, var(--ring-color));
     outline-offset: var(--ring-outline-offset);
-    /* Color comes from data-variant (below). Focus and invalid halos come from the group's own data-paint. */
+    /* Color comes from data-variant (below). Focus and invalid halos come from the group's own data-tone. */
     transition-property: color, background-color, border-color, box-shadow;
     transition-duration: var(--default-transition-duration);
     transition-timing-function: var(--default-transition-timing-function);
 
     /* The colors its fields read for text and states. Border, fill and disabled paint are zeroed above. */
-    &[data-paint] {
+    &[data-tone] {
       --group-field-fg: var(--fg);
       --group-field-fg-subtle: var(--fg-subtle);
       --group-field-fg-hover: var(--fg-hover);

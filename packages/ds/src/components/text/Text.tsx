@@ -1,7 +1,7 @@
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 
-import { paintName, type SurfaceTone } from '../../lib/paint';
+import type { SurfaceTone } from '../../lib/paint';
 import type { TextAlignment } from '../../types';
 
 type TextRole =
@@ -84,7 +84,6 @@ function Text({
         'data-text': 'root',
         'data-emphasis': emphasis ?? (variant === undefined ? undefined : VARIANT_EMPHASIS[variant]),
         'data-line-height': lineHeight,
-        'data-paint': tone === undefined ? undefined : paintName({ tone, emphasis: 'ghost' }),
       } as React.ComponentProps<'span'>,
       props,
     ),

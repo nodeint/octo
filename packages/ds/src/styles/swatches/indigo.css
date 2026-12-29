@@ -63,8 +63,8 @@
   --indigo-bg-active: var(--indigo-a4);
 }
 
-/* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
-[data-paint^='indigo-'] {
+/* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
+[data-tone='indigo'] {
   --tone-contrast: var(--indigo-contrast);
 
   --tone-contrast-bg: var(--indigo-contrast-bg);

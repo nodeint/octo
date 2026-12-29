@@ -145,7 +145,7 @@
     line-height: var(--leading-relaxed);
   }
 
-  /* Tone and level come after the roles so they win over a role's own color. A tone's slots exist only under its data-paint. */
+  /* Tone and level come after the roles so they win over a role's own color. A tone's slots exist only under its data-tone. */
   [data-text='root'][data-tone] {
     color: var(--tone-fg);
   }

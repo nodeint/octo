@@ -41,7 +41,7 @@ chart.
 ## Glass
 
 `styles/glass.css` declares the tokens of the one glass material, `styles/appearance/glass.css` their
-`data-appearance-glass` steps, and `styles/theme/paint.css` the `surface-glass` paint that reads them.
+`data-appearance-glass` steps, and `styles/theme/emphasis.css` the `surface-glass` paint that reads them.
 
 - `variant="glass"` is the standard look: base tone, edge, and floating shadow. To tint it, pass `tone` with
   `emphasis="surface-glass"`; `tone` beside `variant` is ignored.

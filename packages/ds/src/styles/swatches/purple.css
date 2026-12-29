@@ -63,8 +63,8 @@
   --purple-bg-active: var(--purple-a4);
 }
 
-/* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
-[data-paint^='purple-'] {
+/* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
+[data-tone='purple'] {
   --tone-contrast: var(--purple-contrast);
 
   --tone-contrast-bg: var(--purple-contrast-bg);

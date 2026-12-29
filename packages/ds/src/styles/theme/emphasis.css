@@ -1,13 +1,13 @@
 /*
  * Shared paint emphasis. A theme (primary, destructive, ...) maps its roles onto the --tone-* slots for
- * [data-paint^='<theme>-'] in its own file; data-paint='<theme>-<emphasis>' then reads only --tone-* here.
+ * [data-tone='<theme>'] in its own file; the element's data-emphasis='<emphasis>' then reads only --tone-* here.
  * Emphasis: contrast, solid, solid-subtle, ghost, ghost-subtle, surface, surface-elevate, surface-secondary,
  * surface-glass.
  *
  * Contract: every emphasis declares the full state set, bg, fg and border, each for rest, -hover, -active and -disabled
  * (12 tokens), the way contrast does. The rule below maps only the shared tokens that have no state.
  */
-[data-paint*='-'] {
+[data-tone] {
   --fg: var(--tone-fg);
   --fg-subtle: var(--tone-fg-subtle);
   --fg-muted: var(--tone-fg-muted);
@@ -15,7 +15,7 @@
 }
 
 /* contrast: the inverse of the page, a light fill in the dark theme and a dark fill in the light theme. */
-[data-paint$='-contrast'] {
+[data-emphasis='contrast'] {
   --bg: var(--tone-contrast-bg);
   --bg-hover: var(--tone-contrast-bg-hover, var(--bg));
   --bg-active: var(--tone-contrast-bg-active, var(--bg));
@@ -30,7 +30,7 @@
   --border-disabled: var(--tone-contrast-border-disabled, var(--border));
 }
 
-[data-paint$='-solid'] {
+[data-emphasis='solid'] {
   --bg: var(--tone-strong-bg);
   --bg-hover: var(--tone-strong-bg-hover);
   --bg-active: var(--tone-strong-bg);
@@ -45,7 +45,7 @@
   --border-disabled: var(--tone-border-muted);
 }
 
-[data-paint$='-solid-subtle'] {
+[data-emphasis='solid-subtle'] {
   --bg: var(--tone-subtle-bg);
   --bg-hover: var(--tone-subtle-bg-hover);
   --bg-active: var(--tone-subtle-bg-active);
@@ -61,7 +61,7 @@
 }
 
 /* ghost: plain with a background on hover and active. */
-[data-paint$='-ghost'] {
+[data-emphasis='ghost'] {
   --bg: transparent;
   --bg-hover: var(--tone-bg-hover);
   --bg-active: var(--tone-bg-active);
@@ -77,7 +77,7 @@
 }
 
 /* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
-[data-paint$='-ghost-subtle'] {
+[data-emphasis='ghost-subtle'] {
   --bg: transparent;
   --bg-hover: var(--tone-bg-hover);
   --bg-active: var(--tone-bg-active);
@@ -99,9 +99,9 @@
  *   surface-secondary  a band inside a surface, such as a header or footer
  * A tone without its own elevate slot falls back to its background fill.
  */
-[data-paint$='-surface'],
-[data-paint$='-surface-elevate'],
-[data-paint$='-surface-secondary'] {
+[data-emphasis='surface'],
+[data-emphasis='surface-elevate'],
+[data-emphasis='surface-secondary'] {
   --bg-hover: var(--tone-bg-hover);
   --bg-active: var(--tone-bg-active);
   --bg-disabled: var(--tone-bg-disabled);
@@ -115,22 +115,22 @@
   --border-disabled: var(--tone-border-muted);
 }
 
-[data-paint$='-surface'] {
+[data-emphasis='surface'] {
   --bg: var(--tone-bg);
 }
 
-[data-paint$='-surface-elevate'] {
+[data-emphasis='surface-elevate'] {
   --bg: var(--tone-bg-elevate, var(--tone-bg));
 }
 
-[data-paint$='-surface-secondary'] {
+[data-emphasis='surface-secondary'] {
   --bg: var(--tone-bg-secondary);
 }
 
 /*
  * surface-glass: a translucent, blurred fill for a floating surface, built from the tokens in ../glass.css.
  */
-[data-paint$='-surface-glass'] {
+[data-emphasis='surface-glass'] {
   --bg: color-mix(in oklab, var(--tone-bg-elevate, var(--tone-bg)) var(--surface-glass-alpha), transparent);
   --bg-hover: color-mix(in oklab, var(--tone-fg) 4%, var(--bg));
   --bg-active: color-mix(in oklab, var(--tone-fg) 8%, var(--bg));

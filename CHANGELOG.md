@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Breaking:** `data-paint` is gone. A painted element carries `data-tone` (the color family) and `data-emphasis`
+  (how it is painted, such as `solid` or `ghost`) instead, and the swatch and theme stylesheets select `data-tone`.
+  `Text` and `Icon` set `data-tone` only; `Text` keeps `data-emphasis` for its color level (`strong`, `subtle`, `muted`).
 - **Breaking:** `Tabs.List` and `Tabs.ListFrame` take `layout` instead of `variant`, and the `ListVariant` type is now
   `ListLayout`. The list and frame set `data-layout` instead of `data-variant`.
 - Add `ControlGroup` to lay out related controls as `grouped`, `inset` or `separated`, with `Section` and

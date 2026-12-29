@@ -3,7 +3,7 @@ import { useRender } from '@base-ui/react/use-render';
 
 import { type ActionPaint, resolveActionPaint, withDefaultVariant } from '../../lib/action';
 import { toBoxState } from '../../lib/box-state';
-import { paintName } from '../../lib/paint';
+import type { SurfaceEmphasis, SurfaceTone } from '../../lib/paint';
 import type { BoxPaddingProps, BoxStyleProps } from '../../types';
 import type { Box as BoxStyles } from '../box';
 import type { Flex } from '../flex';
@@ -79,19 +79,22 @@ type ActionBoxProps<Element extends React.ElementType = 'div'> = ActionBoxBasePr
 /** An `Action` takes the props of an `ActionBox`: it differs by behavior, not by input. */
 type ActionProps<Element extends React.ElementType = 'div'> = ActionBoxProps<Element>;
 
-/** The paint name and the border edge an action draws. Without `variant`, `tone` and `emphasis` it is `primary`. */
+/** The tone, emphasis and border edge an action draws. Without `variant`, `tone` and `emphasis` it is `primary`. */
 function resolveActionBoxPaint(
   input: { variant?: ActionPaint['variant'], tone?: ActionPaint['tone'], emphasis?: ActionPaint['emphasis'] },
   bordered: BoxStyles.Bordered | undefined
-): { paint: string, edge: BoxStyles.Bordered | undefined } {
+): { paint: { tone: SurfaceTone, emphasis: SurfaceEmphasis }, edge: BoxStyles.Bordered | undefined } {
   const resolved = resolveActionPaint(input, 'primary');
-  return { paint: paintName(resolved), edge: bordered ?? (resolved.bordered ? true : undefined) };
+  return {
+    paint: { tone: resolved.tone, emphasis: resolved.emphasis },
+    edge: bordered ?? (resolved.bordered ? true : undefined),
+  };
 }
 
 type ActionOwn = {
   interactive: boolean
   className: string | undefined
-  paint: string
+  paint: { tone: SurfaceTone, emphasis: SurfaceEmphasis }
   edge: BoxStyles.Bordered | undefined
   size: ActionSize | undefined
   shape: ActionShape | undefined
@@ -107,7 +110,8 @@ type ActionOwn = {
  */
 function mergeActionProps(own: ActionOwn, props: React.ComponentProps<'div'>): Record<string, unknown> {
   const owned = {
-    'data-paint': own.paint,
+    'data-tone': own.paint.tone,
+    'data-emphasis': own.paint.emphasis,
     'data-bordered': own.edge ? true : undefined,
     'data-action-size': own.size,
     'data-shape': own.shape,
@@ -151,7 +155,8 @@ function renderAction({
       props
     ),
     state: toBoxState({
-      paint,
+      tone: paint.tone,
+      emphasis: paint.emphasis,
       edge,
       bleed,
       width,

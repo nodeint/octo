@@ -2,7 +2,7 @@
  * DOM contract: the bubble is a transparent column, and data-bubble="content" is the painted box.
  * Anything else in the column (a show-more control) sits below the box.
  * The column layout, padding and radius are selected here by the part's own hook. The paint is the shared paint
- * colors, which data-paint (set from the Root) selects, so a render replacement looks the same as the default element.
+ * colors, which data-tone (set from the Root) selects, so a render replacement looks the same as the default element.
  */
 @layer components {
   [data-bubble='root'],

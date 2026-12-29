@@ -1,7 +1,7 @@
 /**
  * Paint: a tone (which colors) and an emphasis (how they are painted).
  * `variant` is a preset name for one approved pair. A caller passes `variant`, or `tone` with `emphasis`.
- * The CSS sets live in styles/variants/.
+ * An element carries them as `data-tone` and `data-emphasis`; the CSS sets live in styles/theme/.
  */
 
 import type { BoxShadow } from '../types';
@@ -107,25 +107,9 @@ function resolvePreset<V extends string, T, E>(
   return { ...preset, bordered: preset.bordered === true };
 }
 
-/**
- * Name of a paint: the value of `data-paint`, which picks one block in styles/variants/.
- * The name is `{tone}-{emphasis}` (`base-ghost`, `blue-surface`).
- * The type allows every pair; the blocks that exist are the ones in styles/variants/, one file per tone.
- */
-type PaintName = `${SurfaceTone}-${SurfaceEmphasis}`;
-
-/** Join a resolved tone and emphasis into the `data-paint` value. */
-function paintName(paint: {
-  tone: SurfaceTone
-  emphasis: SurfaceEmphasis
-}): PaintName {
-  return `${paint.tone}-${paint.emphasis}`;
-}
-
-export { paintName, resolvePreset, resolveSurfacePaint };
+export { resolvePreset, resolveSurfacePaint };
 export type {
   OmitFromUnion,
-  PaintName,
   Preset,
   ResolvedPaint,
   SurfaceAxes,

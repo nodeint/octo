@@ -63,8 +63,8 @@
   --green-bg-active: var(--green-a4);
 }
 
-/* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
-[data-paint^='green-'] {
+/* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
+[data-tone='green'] {
   --tone-contrast: var(--green-contrast);
 
   --tone-contrast-bg: var(--green-contrast-bg);

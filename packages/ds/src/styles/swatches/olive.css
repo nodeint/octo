@@ -63,8 +63,8 @@
   --olive-bg-active: var(--olive-a4);
 }
 
-/* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
-[data-paint^='olive-'] {
+/* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
+[data-tone='olive'] {
   --tone-contrast: var(--olive-contrast);
 
   --tone-contrast-bg: var(--olive-contrast-bg);

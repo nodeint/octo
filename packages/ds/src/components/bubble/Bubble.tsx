@@ -3,7 +3,7 @@ import { useRender } from '@base-ui/react/use-render';
 import { createContext, use } from 'react';
 
 import type { SurfaceEmphasis, SurfacePaint, SurfaceTone } from '../../lib/paint';
-import { paintName, resolveSurfacePaint } from '../../lib/paint';
+import { resolveSurfacePaint } from '../../lib/paint';
 
 type Align = 'start' | 'end';
 
@@ -42,8 +42,8 @@ namespace Root {
 }
 
 /**
- * The painted box. The paint comes from `Bubble.Root` and shows as `data-paint` and `data-bordered`; Bubble.css
- * lays it out, so a `render` replacement keeps all of it.
+ * The painted box. The paint comes from `Bubble.Root` and shows as `data-tone`, `data-emphasis` and
+ * `data-bordered`; Bubble.css lays it out, so a `render` replacement keeps all of it.
  */
 function Content({ className, render, ...props }: Content.Props): React.JSX.Element {
   const paint = use(PaintContext);
@@ -52,7 +52,7 @@ function Content({ className, render, ...props }: Content.Props): React.JSX.Elem
     defaultTagName: 'div',
     props: mergeProps<'div'>({ 'data-bubble': 'content', className } as React.ComponentProps<'div'>, props),
     render,
-    state: { paint: paintName(paint), bordered: paint.bordered ? 'true' : undefined },
+    state: { tone: paint.tone, emphasis: paint.emphasis, bordered: paint.bordered ? 'true' : undefined },
   });
 }
 

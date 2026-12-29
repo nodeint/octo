@@ -2,7 +2,7 @@ import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 
 import { toBoxState } from '../../lib/box-state';
-import { paintName, resolveSurfacePaint, type SurfacePaint } from '../../lib/paint';
+import { resolveSurfacePaint, type SurfaceEmphasis, type SurfacePaint, type SurfaceTone } from '../../lib/paint';
 import type { Breakpoint } from '../../lib/responsive';
 import type {
   BoxAlignSelf,
@@ -80,20 +80,26 @@ type BoxBaseProps<Element extends React.ElementType = 'div'> = useRender.Compone
  */
 type BoxProps<Element extends React.ElementType = 'div'> = BoxBaseProps<Element>;
 
-/** The paint name, border edge and shadow a box draws: its own `bordered` and `shadow`, else those of its paint. */
+/** The tone, emphasis, border edge and shadow a box draws: its own `bordered` and `shadow`, else those of its paint. */
 function resolveBoxPaint(
   input: BoxPaint,
   { bordered, shadow }: { bordered: BoxBordered | undefined, shadow: BoxShadow | undefined }
-): { paint: string | undefined; edge: BoxBordered | undefined; shadow: BoxShadow | undefined } {
+): {
+  tone: SurfaceTone | undefined
+  emphasis: SurfaceEmphasis | undefined
+  edge: BoxBordered | undefined
+  shadow: BoxShadow | undefined
+} {
   if (input.variant === undefined && input.tone === undefined && input.emphasis === undefined) {
-    return { paint: undefined, edge: bordered, shadow };
+    return { tone: undefined, emphasis: undefined, edge: bordered, shadow };
   }
   const axes = input.variant === undefined
     ? { tone: input.tone ?? 'base', emphasis: input.emphasis ?? 'surface' } as const
     : input;
   const resolved = resolveSurfacePaint(axes, 'primary');
   return {
-    paint: paintName(resolved),
+    tone: resolved.tone,
+    emphasis: resolved.emphasis,
     edge: bordered ?? (resolved.bordered ? true : undefined),
     shadow: shadow ?? resolved.shadow,
   };

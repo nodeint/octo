@@ -1,9 +1,12 @@
 import type { BoxBleed, BoxBordered, BoxPaddingProps, BoxStyleProps, TextAlignment } from '../types';
+import type { SurfaceEmphasis, SurfaceTone } from './paint';
 import type { Breakpoint } from './responsive';
 
 type BoxStateInput = Omit<BoxStyleProps, 'bordered'> & BoxPaddingProps<string> & {
-  /** The `data-paint` name, if the box is painted. */
-  paint: string | undefined;
+  /** The `data-tone` of the box, if it is painted. */
+  tone: SurfaceTone | undefined;
+  /** The `data-emphasis` of the box, if it is painted. */
+  emphasis: SurfaceEmphasis | undefined;
   /** The border edge the box draws, already resolved against its paint. */
   edge: BoxBordered | undefined;
   width?: string;
@@ -28,7 +31,8 @@ function joinBleed(bleed: BoxBleed | readonly BoxBleed[] | undefined): string | 
  */
 function toBoxState(input: BoxStateInput): Record<string, string | number | undefined> {
   return {
-    'paint': input.paint,
+    'tone': input.tone,
+    'emphasis': input.emphasis,
     'box-bleed': joinBleed(input.bleed),
     'box-width': input.width,
     'box-height': input.height,

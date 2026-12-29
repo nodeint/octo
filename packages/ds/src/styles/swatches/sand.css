@@ -63,8 +63,8 @@
   --sand-bg-active: var(--sand-a4);
 }
 
-/* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
-[data-paint^='sand-'] {
+/* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
+[data-tone='sand'] {
   --tone-contrast: var(--sand-contrast);
 
   --tone-contrast-bg: var(--sand-contrast-bg);

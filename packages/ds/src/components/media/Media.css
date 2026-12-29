@@ -73,7 +73,7 @@
   }
 
   /*
-   * A media tile is a Box: the Box paints it (data-paint) and draws its border (bordered). Only a component that
+   * A media tile is a Box: the Box paints it (data-tone) and draws its border (bordered). Only a component that
    * sets --media-background or --media-fg on its own root overrides the paint, by the rule after this one.
    */
   [data-media='root'] {
@@ -117,7 +117,7 @@
     }
   }
 
-  /* Beats the Box paint ([data-box='root'][data-paint]); a media that sets neither token keeps the paint. */
+  /* Beats the Box paint ([data-box='root'][data-tone]); a media that sets neither token keeps the paint. */
   [data-media='root'] {
     &[data-media-kind='image'] {
       border-color: transparent;

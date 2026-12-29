@@ -180,7 +180,7 @@
   }
 
   /* The frame's paint. */
-  :where([data-control-group='root'][data-paint]) {
+  :where([data-control-group='root'][data-tone]) {
     background-color: var(--bg);
     color: var(--fg);
   }
@@ -196,7 +196,7 @@
     pointer-events: none;
   }
 
-  :where([data-control-group='root'][data-bordered][data-paint])::after {
+  :where([data-control-group='root'][data-bordered][data-tone])::after {
     border-color: var(--border);
   }
 

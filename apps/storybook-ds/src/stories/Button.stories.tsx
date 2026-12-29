@@ -302,7 +302,8 @@ export const RenderSwap: Story = {
     const element = canvas.getByText('As a link');
     await expect(element.tagName).toBe('A');
     await expect(element).toHaveAttribute('data-action', 'root');
-    await expect(element).toHaveAttribute('data-paint', 'primary-solid');
+    await expect(element).toHaveAttribute('data-tone', 'primary');
+    await expect(element).toHaveAttribute('data-emphasis', 'solid');
   },
 };
 

@@ -1,7 +1,7 @@
 /*
  * A strip of toolbar items. ControlGroup lays it out as `grouped` (control-group/ControlGroup.css): the frame, the item
  * corners, the focus and invalid rings and the separator. This sheet adds what belongs to the toolbar.
- *   - data-paint on the root sets the fill and the border color (paint tokens), and the strip hands its colors to the
+ *   - data-tone on the root sets the fill and the border color (paint tokens), and the strip hands its colors to the
  *     fields (--group-field-*). An item keeps its own paint.
  *   - An input group in the strip takes the same ring as the other items, drawn on the group.
  * A `ToolbarGroup` only collects items. The strip is horizontal only.

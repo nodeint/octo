@@ -61,8 +61,8 @@
   --gray-bg-active: var(--gray-a4);
 }
 
-/* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
-[data-paint^='gray-'] {
+/* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
+[data-tone='gray'] {
   --tone-contrast-bg: var(--gray-contrast-bg);
   --tone-contrast-bg-hover: var(--gray-contrast-bg-hover);
   --tone-contrast-bg-active: var(--gray-contrast-bg-active);

@@ -4,7 +4,7 @@ import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 import type { ComponentType, ReactNode } from 'react';
 
-import { paintName, type SurfaceTone } from '../../lib/paint';
+import type { SurfaceTone } from '../../lib/paint';
 import type { Text } from '../text';
 import type { IconName } from './iconNames';
 import { type CoreIconPack, type IconExtra, type IconGlyph, type IconPack, IconProvider, useIconPack } from './IconProvider';
@@ -64,7 +64,7 @@ function iconPaintProps(
   return {
     'data-size': size,
     'data-emphasis': emphasis,
-    ...(tone === undefined ? {} : { 'data-paint': paintName({ tone, emphasis: 'ghost' }) }),
+    'data-tone': tone,
     'data-icon': 'root',
     className,
   };

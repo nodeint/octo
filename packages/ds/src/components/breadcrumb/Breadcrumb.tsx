@@ -115,7 +115,8 @@ namespace Page {
 function Separator({ className, children = <Icon name="chevron-right" />, ...props }: Separator.Props): React.JSX.Element {
   return (
     <li
-      data-paint="base-ghost-subtle"
+      data-tone="base"
+      data-emphasis="ghost-subtle"
       role="presentation"
       aria-hidden="true"
       data-breadcrumb="separator"

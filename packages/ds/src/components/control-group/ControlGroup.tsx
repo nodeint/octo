@@ -2,7 +2,7 @@ import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 import type * as React from 'react';
 
-import { paintName, type SurfaceEmphasis, type SurfaceTone } from '../../lib/paint';
+import type { SurfaceEmphasis, SurfaceTone } from '../../lib/paint';
 import { Separator as SeparatorBase } from '../separator';
 
 /** How the items of a group are laid out. */
@@ -50,7 +50,8 @@ function Root({
         'data-control-group-variant': variant,
         'data-control-group-size': size,
         'data-orientation': orientation,
-        'data-paint': tone === undefined ? undefined : paintName({ tone, emphasis }),
+        'data-tone': tone,
+        'data-emphasis': tone === undefined ? undefined : emphasis,
         'data-bordered': bordered ? '' : undefined,
         'data-divided': divided ? '' : undefined,
       } as React.ComponentProps<'div'>,

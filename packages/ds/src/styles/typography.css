@@ -63,9 +63,9 @@
    * A theme overrides these --role-* variables to restyle every text of that role at once.
    * Each role has size, weight, leading, tracking, and (titles, code) family.
    *   titles    display · title-lg · title-md · title-sm · subtitle   (heading family)
-   *   body      body-lg · body · body-sm · label                     (color from data-paint)
+   *   body      body-lg · body · body-sm · label                     (color from data-tone)
    *   action    action · action-sm                                    (text on a control: badge, toggle)
-   *   secondary label-sm · description · caption                      (size and weight only; color comes from data-paint)
+   *   secondary label-sm · description · caption                      (size and weight only; color comes from data-tone)
    *   code      code                                                  (monospace)
    *   field     field                                                 (text typed into an input)
    */

@@ -38,7 +38,8 @@ function Root({
       data-input-group-size={size}
       data-variant={variant}
       data-field-width={width}
-      data-paint={paint.paint}
+      data-tone={paint.tone}
+      data-emphasis={paint.emphasis}
       className={className}
       {...props}
     />

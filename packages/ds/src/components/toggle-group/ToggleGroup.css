@@ -1,7 +1,7 @@
 /*
  * Toggles that share a value. ControlGroup lays them out (control-group/ControlGroup.css) in the layout the group picks;
  * this sheet adds what belongs to the toggle group.
- *   - data-paint on the root sets the colors (paint tokens), and the group hands them to its toggles (--group-action-*),
+ *   - data-tone on the root sets the colors (paint tokens), and the group hands them to its toggles (--group-action-*),
  *     over their own variant. A toggle's own data-variant is the fallback when it sits outside a group.
  *   - Only `outline` draws a border: on each toggle when they stand apart (`separated`), otherwise on the frame.
  */

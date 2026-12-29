@@ -29,8 +29,8 @@
   --destructive-border-muted: var(--red-border-muted);
 }
 
-/* Tone: the shared paint emphasis (paint.css) reads these slots, so a theme only maps its own roles onto them. */
-[data-paint^='destructive-'] {
+/* Tone: the shared paint emphasis (emphasis.css) reads these slots, so a theme only maps its own roles onto them. */
+[data-tone='destructive'] {
   --tone-strong-bg: var(--destructive-strong-bg);
   --tone-strong-bg-hover: var(--destructive-strong-bg-hover);
   --tone-strong-bg-disabled: var(--destructive-strong-bg-disabled);

@@ -25,8 +25,8 @@
     height: var(--icon-size, var(--icon-xl));
   }
 
-  /* Tone and level mirror Text. A tone's slots exist only under its data-paint. */
-  [data-icon='root'][data-paint] {
+  /* Tone and level mirror Text. A tone's slots exist only under its data-tone. */
+  [data-icon='root'][data-tone] {
     color: var(--tone-fg);
   }
 

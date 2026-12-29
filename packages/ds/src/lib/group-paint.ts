@@ -1,28 +1,30 @@
 /**
  * Paint of a group: a group's `variant` is a preset name for one paint.
- * The group root carries `data-paint`, and the group's own stylesheet hands the resulting
- * paint slots to the actions or fields inside as --group-*. The CSS sets live in styles/theme/paint.css.
+ * The group root carries `data-tone` and `data-emphasis`, and the group's own stylesheet hands the resulting
+ * paint slots to the actions or fields inside as --group-*. The CSS sets live in styles/theme/emphasis.css.
  */
-import type { PaintName } from './paint';
+import type { SurfaceEmphasis, SurfaceTone } from './paint';
 
 type GroupVariant = 'outline' | 'secondary' | 'ghost'
 type GroupFieldVariant = GroupVariant | 'field'
 
 interface GroupPaint {
-  /** The `data-paint` value of the group root; none for `field`, which paints from the --field-* tokens. */
-  readonly paint?: PaintName
+  /** The `data-tone` of the group root; none for `field`, which paints from the --field-* tokens. */
+  readonly tone?: SurfaceTone
+  /** The `data-emphasis` of the group root; none for `field`. */
+  readonly emphasis?: SurfaceEmphasis
   /** The `data-bordered` flag of the group root. */
   readonly bordered: boolean
 }
 
 const GROUP_PRESETS: Record<GroupFieldVariant, GroupPaint> = {
-  outline: { paint: 'base-ghost', bordered: true },
-  secondary: { paint: 'base-solid-subtle', bordered: false },
-  ghost: { paint: 'base-ghost', bordered: false },
+  outline: { tone: 'base', emphasis: 'ghost', bordered: true },
+  secondary: { tone: 'base', emphasis: 'solid-subtle', bordered: false },
+  ghost: { tone: 'base', emphasis: 'ghost', bordered: false },
   field: { bordered: false },
 };
 
-/** Resolve a group variant preset to the `data-paint` value and `data-bordered` flag its root carries. */
+/** Resolve a group variant preset to the `data-tone`, `data-emphasis` and `data-bordered` its root carries. */
 function resolveGroupPaint(variant: GroupFieldVariant): Readonly<GroupPaint> {
   return GROUP_PRESETS[variant];
 }

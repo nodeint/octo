@@ -248,11 +248,12 @@ export const Tones: Story = {
     for (const tone of TONES) {
       for (const level of TONE_LEVELS) {
         const text = canvas.getByTestId(`tone-${tone}-${level}`);
-        await expect(text).toHaveAttribute('data-paint', `${tone}-ghost`);
+        await expect(text).toHaveAttribute('data-tone', tone);
+        await expect(text).toHaveAttribute('data-emphasis', level);
       }
     }
     const levelOnly = canvas.getByTestId('level-only');
-    await expect(levelOnly).not.toHaveAttribute('data-paint');
+    await expect(levelOnly).not.toHaveAttribute('data-tone');
   },
 };
 

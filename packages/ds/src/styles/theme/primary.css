@@ -47,8 +47,8 @@
   --primary-border-muted: var(--teal-border-muted);
 }
 
-/* Tone: the shared paint emphasis (paint.css) reads these slots, so a theme only maps its own roles onto them. */
-[data-paint^='primary-'] {
+/* Tone: the shared paint emphasis (emphasis.css) reads these slots, so a theme only maps its own roles onto them. */
+[data-tone='primary'] {
   --tone-contrast: var(--primary-contrast);
 
   --tone-strong-bg: var(--primary-strong-bg);

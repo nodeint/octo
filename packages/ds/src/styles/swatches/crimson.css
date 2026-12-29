@@ -63,8 +63,8 @@
   --crimson-bg-active: var(--crimson-a4);
 }
 
-/* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
-[data-paint^='crimson-'] {
+/* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
+[data-tone='crimson'] {
   --tone-contrast: var(--crimson-contrast);
 
   --tone-contrast-bg: var(--crimson-contrast-bg);

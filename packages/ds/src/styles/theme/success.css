@@ -29,8 +29,8 @@
   --success-border-muted: var(--green-border-muted);
 }
 
-/* Tone: the shared paint emphasis (paint.css) reads these slots, so a theme only maps its own roles onto them. */
-[data-paint^='success-'] {
+/* Tone: the shared paint emphasis (emphasis.css) reads these slots, so a theme only maps its own roles onto them. */
+[data-tone='success'] {
   --tone-strong-bg: var(--success-strong-bg);
   --tone-strong-bg-hover: var(--success-strong-bg-hover);
   --tone-strong-bg-disabled: var(--success-strong-bg-disabled);

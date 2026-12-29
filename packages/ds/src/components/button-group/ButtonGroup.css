@@ -1,7 +1,7 @@
 /*
  * A strip of buttons joined edge to edge. ControlGroup lays it out as `grouped` (control-group/ControlGroup.css); this
  * sheet adds what belongs to the button group.
- *   - data-paint on the root sets the fill and the border color (paint tokens). The group hands the same paint to its
+ *   - data-tone on the root sets the fill and the border color (paint tokens). The group hands the same paint to its
  *     buttons and fields (--group-action-*, --group-field-*), over their own. Only identity slots are handed down: focus,
  *     invalid, ring and placeholder stay with the item. Only a bordered group (outline) draws a border.
  * A group that holds another group has a gap and paints nothing itself: each nested group is its own strip.

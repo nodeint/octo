@@ -1,7 +1,7 @@
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 
-import { paintName, resolveSurfacePaint, type SurfacePaint, type SurfaceVariant } from '../../lib/paint';
+import { resolveSurfacePaint, type SurfacePaint, type SurfaceVariant } from '../../lib/paint';
 
 type BadgeVariant = SurfaceVariant;
 
@@ -36,11 +36,12 @@ function Badge({
       props
     ),
     render,
-    // Base UI maps state keys → data-* (data-size, data-paint)
+    // Base UI maps state keys → data-* (data-size, data-tone, data-emphasis)
     state: {
       slot: 'badge',
       size,
-      paint: paintName(paint),
+      tone: paint.tone,
+      emphasis: paint.emphasis,
       bordered: (bordered ?? paint.bordered) || undefined,
     },
   });

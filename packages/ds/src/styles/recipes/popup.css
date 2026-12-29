@@ -37,7 +37,7 @@
     translate var(--motion-duration-fast);
 }
 
-[data-popup='popup'] > [data-paint$='-surface-glass'] {
+[data-popup='popup'] > [data-emphasis='surface-glass'] {
   transition: opacity var(--motion-duration-fast);
 }
 
@@ -46,15 +46,15 @@
     translate: var(--overlay-x, 0) var(--overlay-y, 0);
   }
 
-  & > [data-popup='popup']:not(:has(> [data-paint$='-surface-glass'])),
-  & > [data-popup='popup'] > [data-paint$='-surface-glass'] {
+  & > [data-popup='popup']:not(:has(> [data-emphasis='surface-glass'])),
+  & > [data-popup='popup'] > [data-emphasis='surface-glass'] {
     opacity: 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   [data-popup='popup'],
-  [data-popup='popup'] > [data-paint$='-surface-glass'] {
+  [data-popup='popup'] > [data-emphasis='surface-glass'] {
     transition-duration: 1ms;
   }
 }
@@ -106,7 +106,7 @@
  * A glass panel cannot blur the page while an ancestor's opacity is below 1. So its popup only moves and scales, and
  * the panel fades itself.
  */
-[data-popup='popup']:has(> [data-paint$='-surface-glass']) {
+[data-popup='popup']:has(> [data-emphasis='surface-glass']) {
   &[data-open] {
     animation-name: overlay-slide-in-opaque;
   }
@@ -115,23 +115,23 @@
     animation-name: overlay-zoom-out-opaque;
   }
 
-  & > [data-paint$='-surface-glass'] {
+  & > [data-emphasis='surface-glass'] {
     animation-duration: var(--motion-duration-fast);
   }
 
-  &[data-open] > [data-paint$='-surface-glass'] {
+  &[data-open] > [data-emphasis='surface-glass'] {
     animation-name: overlay-fade-in;
     animation-timing-function: var(--ease-enter);
   }
 
-  &[data-closed] > [data-paint$='-surface-glass'] {
+  &[data-closed] > [data-emphasis='surface-glass'] {
     animation-name: overlay-fade-out;
     animation-timing-function: var(--ease-exit);
     animation-fill-mode: forwards;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    & > [data-paint$='-surface-glass'] {
+    & > [data-emphasis='surface-glass'] {
       animation-duration: 1ms;
     }
   }

@@ -63,8 +63,8 @@
   --orange-bg-active: var(--orange-a4);
 }
 
-/* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
-[data-paint^='orange-'] {
+/* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
+[data-tone='orange'] {
   --tone-contrast: var(--orange-contrast);
 
   --tone-contrast-bg: var(--orange-contrast-bg);

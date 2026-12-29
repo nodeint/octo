@@ -80,7 +80,8 @@ export const Demo: Story = {
     await expect(link.tagName).toBe('A');
     await expect(link).toHaveAttribute('href', '/docs');
     await expect(link).toHaveAttribute('data-link-button', 'root');
-    await expect(link).toHaveAttribute('data-paint', 'primary-ghost');
+    await expect(link).toHaveAttribute('data-tone', 'primary');
+    await expect(link).toHaveAttribute('data-emphasis', 'strong');
   },
 };
 
@@ -149,7 +150,8 @@ export const RenderSwap: Story = {
     await expect(element).toHaveAttribute('data-router-link');
     await expect(element).toHaveAttribute('href', '/x');
     await expect(element).toHaveAttribute('data-link-button', 'root');
-    await expect(element).toHaveAttribute('data-paint', 'primary-ghost');
+    await expect(element).toHaveAttribute('data-tone', 'primary');
+    await expect(element).toHaveAttribute('data-emphasis', 'strong');
   },
 };
 

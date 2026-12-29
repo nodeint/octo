@@ -61,8 +61,8 @@
   --base-border-muted: var(--gray-border-muted);
 }
 
-/* Tone: the shared paint emphasis (paint.css) reads these slots, so a theme only maps its own roles onto them. */
-[data-paint^='base-'] {
+/* Tone: the shared paint emphasis (emphasis.css) reads these slots, so a theme only maps its own roles onto them. */
+[data-tone='base'] {
   --tone-contrast-bg: var(--base-contrast-bg);
   --tone-contrast-bg-hover: var(--base-contrast-bg-hover);
   --tone-contrast-bg-active: var(--base-contrast-bg-active);

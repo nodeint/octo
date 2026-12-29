@@ -90,16 +90,16 @@
 
 [data-box='root'] {
   box-shadow: var(--box-elevation, 0 0 #0000);
-  &[data-paint] {
+  &[data-tone] {
     --box-border-color: var(--border);
   }
 
   /* An action paints itself (styles of components/action/Action.css), with its hover and group colors. */
-  &[data-paint]:not(:is([data-action='root'], [data-action='box'])) {
+  &[data-tone]:not(:is([data-action='root'], [data-action='box'])) {
     color: var(--fg);
     background-color: var(--bg);
     border-color: var(--box-border-color);
-    /* Only the glass emphasis sets these two (styles/theme/paint.css). */
+    /* Only the glass emphasis sets these two (styles/theme/emphasis.css). */
     box-shadow: var(--highlight, 0 0 #0000), var(--box-elevation, 0 0 #0000);
     -webkit-backdrop-filter: var(--backdrop, none);
     backdrop-filter: var(--backdrop, none);

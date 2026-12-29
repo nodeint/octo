@@ -63,8 +63,8 @@
   --violet-bg-active: var(--violet-a4);
 }
 
-/* Tone: the shared paint emphasis (theme/paint.css) reads these slots, so a swatch only maps its own roles onto them. */
-[data-paint^='violet-'] {
+/* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
+[data-tone='violet'] {
   --tone-contrast: var(--violet-contrast);
 
   --tone-contrast-bg: var(--violet-contrast-bg);
