@@ -138,6 +138,18 @@
     color: var(--placeholder);
   }
 
+  /*
+   * Browser autofill paints the field with a blue fill from a UA !important rule. UA !important beats author !important,
+   * so an override cannot win. Stretching the background transition to hours keeps the field at its own paint: the
+   * UA fill is the end state of a transition that never gets there.
+   */
+  &:autofill,
+  &:-webkit-autofill {
+    transition-property: color, background-color;
+    transition-duration: 600000s;
+    transition-timing-function: linear;
+  }
+
   /* Focus: the outline plus a soft halo, matching invalid. A group that draws the ring itself blanks both. */
   &:focus-visible {
     box-shadow: var(--group-field-shadow-focus, var(--state-focus-shadow));
