@@ -10,9 +10,8 @@
  *   tooltip    the padding and the arrow
  *   floating   how far a floating panel slides in from its anchor
  *   tab        the underline that marks the selected tab, and the active trigger's paint
- *   attachment the width of a vertical attachment
  *   sidebar    the width of a sidebar that shows only icons
- *   choice control surface, switch thumb, avatar blend: paint that differs between light and dark
+ *   choice control surface, switch thumb: paint that differs between light and dark
  * Where a part is the same size as a step of the control icon, space, or border scale, it reads that step.
  * The rest keep their own value: no step matches, or reading one would tie the part to the wrong scale.
  * Primer defines no size for these parts (only colors).
@@ -21,7 +20,6 @@
  */
 
 :root {
-  --dialog: var(--base-1);
   --popover: var(--base-1);
 
   /* Switch: track and thumb, per switch size */
@@ -97,10 +95,6 @@
   --textarea-min-height: 4rem; /* primer: --base-size-64 */
   --textarea-min-width: 4rem; /* primer: --base-size-64 */
 
-  /* Attachment: vertical width */
-  --attachment-vertical-width: var(--surface-w-xs);
-  --attachment-vertical-content-width: var(--surface-w-xs); /* a theme can widen the content case */
-
   /* Sidebar: the icon rail. The expanded width is a value the sidebar sets itself (--sidebar-width), because the user resizes it */
   --sidebar-width-icon: calc(var(--control-h-md) + 2 * var(--space-sm) + 1px); /* one control, the panel inset on both sides and the border */
 
@@ -113,7 +107,6 @@
 }
 
 .dark {
-  --dialog: var(--base-3);
   --popover: var(--base-3);
 
   /* Tab */
@@ -126,7 +119,4 @@
 
   /* Choice controls */
   --choice-control-surface: var(--base-bg-secondary);
-
-  /* Avatar */
-  --avatar-blend-mode: lighten;
 }
