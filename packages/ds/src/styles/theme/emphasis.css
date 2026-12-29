@@ -145,7 +145,11 @@
  * values come from ../glass.css, and data-appearance-glass steps them.
  */
 [data-emphasis='glass'] {
-  --bg: var(--tone-bg);
+  --bg: var(--tone-glass-bg);
+  --border: var(--tone-glass-border);
+  --border-hover: var(--tone-glass-border);
+  --border-active: var(--tone-glass-border);
+
   --fill-alpha: var(--glass-alpha);
   --highlight: inset 0 1px 0 0 var(--glass-highlight);
   -webkit-backdrop-filter: var(--glass-filter);

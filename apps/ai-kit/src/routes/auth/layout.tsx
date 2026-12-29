@@ -14,18 +14,18 @@ export default function AuthLayout(): React.ReactElement {
 
   return (
     <AppShell.Root>
+      <AppShell.Header emphasis='ghost' bordered={false}>
+        <Media tone="primary" emphasis="glass">
+          <Icon name="sparkles" />
+        </Media>
+        <Text variant="title-sm">Octo UI</Text>
+        <Stack ms="auto">
+          <LightModeToggle value={resolved} onValueChange={setMode} />
+        </Stack>
+      </AppShell.Header>
       <AppShell.Main align="center" padding="md" gap="xl">
-        <Flex align="center" gap="sm" width="full">
-          <Media tone="primary" emphasis="glass">
-            <Icon name="sparkles" />
-          </Media>
-          <Text variant="title-sm">Octo UI</Text>
-          <Stack ms="auto">
-            <LightModeToggle value={resolved} onValueChange={setMode} />
-          </Stack>
-        </Flex>
         <Outlet />
-        <Flex align="center" justify="space-between" gap="md" width="full" wrap="wrap">
+        <Flex align="center" justify="space-between" gap="md" width="full" maxWidth='2xl' wrap="wrap">
           <Flex align="center" gap="sm">
             <Dot tone="success" size="sm" />
             <Text variant="body-sm" emphasis="subtle">All systems normal</Text>

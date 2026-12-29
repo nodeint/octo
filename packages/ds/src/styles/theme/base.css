@@ -21,6 +21,10 @@
   --base-10: var(--gray-10);
   --base-11: var(--gray-11);
   --base-12: var(--gray-12);
+
+  --base-glass-bg: var(--gray-glass-bg);
+  --base-glass-border: var(--gray-glass-border);
+
   --base-strong-bg: var(--gray-strong-bg);
   --base-strong-bg-hover: var(--gray-strong-bg-hover);
   --base-strong-bg-disabled: var(--gray-strong-bg-disabled);
@@ -47,6 +51,8 @@
 
 /* Tone: the shared paint emphasis (emphasis.css) reads these slots, so a theme only maps its own roles onto them. */
 [data-tone='base'] {
+  --tone-glass-bg: var(--base-glass-bg);
+  --tone-glass-border: var(--base-glass-border);
 
   --tone-strong-bg: var(--base-strong-bg);
   --tone-strong-bg-hover: var(--base-strong-bg-hover);

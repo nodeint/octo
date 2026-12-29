@@ -22,7 +22,7 @@ export function meta(): Route.MetaDescriptors {
 
 export default function Login(): React.ReactElement {
   return (
-    <Box variant="glass" radius="lg" p="xl" width="full" maxWidth="xl">
+    <Box variant="glass" radius="lg" py="xl" px="2xl" width="full" maxWidth="2xl">
       <Stack gap="xl">
         <Stack gap="xs">
           <Text render={<h1 />} variant="title-lg">Welcome back.</Text>
@@ -80,10 +80,6 @@ export default function Login(): React.ReactElement {
                 </SensitiveInput.Toggle>
               </InputGroup.Addon>
             </SensitiveInput.Root>
-            <Flex align="center" gap="xs">
-              <Icon name="shield-check" />
-              <Text variant="body-sm" emphasis="subtle">Two-step verification is on for this account</Text>
-            </Flex>
           </Field.Root>
 
           <Field.Root orientation="horizontal">
