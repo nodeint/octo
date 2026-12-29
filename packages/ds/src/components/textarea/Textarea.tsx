@@ -14,6 +14,8 @@ function Textarea({ className, width, ...props }: Textarea.Props): React.JSX.Ele
       data-field-size="md"
       data-field-width={width}
       data-field-control="root"
+      data-tone="base"
+      data-emphasis="field"
       className={className}
       {...props}
     />

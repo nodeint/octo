@@ -30,6 +30,8 @@ function Input({ className, type, width, onChange, ...props }: Input.Props): Rea
       data-field-width={width}
       data-has-value={type === 'file' && hasFiles ? '' : undefined}
       data-field-control="root"
+      data-tone="base"
+      data-emphasis="field"
       className={className}
       onChange={handleChange}
       {...props}

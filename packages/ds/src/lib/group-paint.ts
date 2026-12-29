@@ -9,9 +9,9 @@ type GroupVariant = 'outline' | 'secondary' | 'ghost'
 type GroupFieldVariant = GroupVariant | 'field'
 
 interface GroupPaint {
-  /** The `data-tone` of the group root; none for `field`, which paints from the --field-* tokens. */
+  /** The `data-tone` of the group root. */
   readonly tone?: SurfaceTone
-  /** The `data-emphasis` of the group root; none for `field`. */
+  /** The `data-emphasis` of the group root; `field` paints the root from the field tokens of the emphasis. */
   readonly emphasis?: SurfaceEmphasis
   /** The `data-bordered` flag of the group root. */
   readonly bordered: boolean
@@ -21,7 +21,7 @@ const GROUP_PRESETS: Record<GroupFieldVariant, GroupPaint> = {
   outline: { tone: 'base', emphasis: 'ghost', bordered: true },
   secondary: { tone: 'base', emphasis: 'solid-subtle', bordered: false },
   ghost: { tone: 'base', emphasis: 'ghost', bordered: false },
-  field: { bordered: false },
+  field: { tone: 'base', emphasis: 'field', bordered: false },
 };
 
 /** Resolve a group variant preset to the `data-tone`, `data-emphasis` and `data-bordered` its root carries. */

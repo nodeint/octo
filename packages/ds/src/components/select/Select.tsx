@@ -58,6 +58,8 @@ function Trigger({ size, width = 'hug', ...props }: Trigger.Props): React.JSX.El
       data-field-size={size ?? rootSize}
       data-field-width={width}
       data-field-control="root"
+      data-tone="base"
+      data-emphasis="field"
       {...props}
     />
   );

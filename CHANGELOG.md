@@ -12,6 +12,9 @@
 - **Breaking:** the `--tone-contrast-*` and `--base-contrast-*` slots, and the `--<hue>-contrast-bg|fg|border`
   steps, are gone.
 
+- **Breaking:** the `--field-bg`, `--field-bg-hover`, `--field-bg-focus`, `--field-bg-disabled` and `--field-fg` paint
+  tokens are gone. A text field paints from the `field` emphasis, `data-tone="base" data-emphasis="field"`, which
+  `Input`, `Textarea`, `Select.Trigger`, `Toolbar.Input` and `OtpField.Input` set and `InputGroup` takes as its `field` variant.
 - **Breaking:** the translucent fill is the `glass` emphasis, `emphasis="glass"`, which takes any tone. `Box`, `Action`,
   `Badge`, `Bubble`, `Media` and `Button` no longer take a `material` prop, and the `frost` level is gone. The `glass`
   variant of `Action` is new.

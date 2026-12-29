@@ -10,8 +10,9 @@
  * `--group-field-*` lets a group override the size set, and `--group-field-flex`, `--group-field-padding-inline-*`
  * are set by the input group.
  *
- * Color is painted from the --field-* paint (components.css). It resolves on each element, so a field inside a
- * group still reads its group's --group-field-* first. The field reads these slots:
+ * Color is painted from the field emphasis (`data-tone="base" data-emphasis="field"`, theme/emphasis.css). Each field
+ * element carries both attributes, so it reads its own emphasis slots, and a field inside a group still reads its
+ * group's --group-field-* first. The field reads these slots:
  *   bg / fg / border                 at rest
  *   bg-hover, fg-hover               pointer hover; the select and combobox triggers read them
  *   bg-disabled, border-disabled, fg-disabled
@@ -84,9 +85,9 @@
   border-radius: var(--group-field-radius, var(--field-radius));
   border-style: solid;
   border-width: var(--group-field-border-width, var(--field-border-width));
-  border-color: var(--group-field-border, var(--base-border));
-  background-color: var(--group-field-bg, var(--field-bg));
-  color: var(--group-field-fg, var(--field-fg));
+  border-color: var(--group-field-border, var(--border));
+  background-color: var(--group-field-bg, var(--bg));
+  color: var(--group-field-fg, var(--fg));
   font-size: var(--role-field-size);
   line-height: var(--role-field-leading);
   letter-spacing: var(--role-field-tracking);
@@ -108,7 +109,7 @@
     }
 
     &:hover {
-      color: var(--group-field-fg-hover, var(--field-fg));
+      color: var(--group-field-fg-hover, var(--fg-hover));
     }
 
     & svg {
@@ -121,11 +122,11 @@
 
   /* A hovered <label> also puts :hover on the control it labels; the pointer is on the label, not the field, so skip the paint. */
   &:hover:not(:root:has(label:hover) *) {
-    background-color: var(--group-field-bg-hover, var(--field-bg-hover));
+    background-color: var(--group-field-bg-hover, var(--bg-hover));
   }
 
   &:focus {
-    background-color: var(--group-field-bg-focus, var(--field-bg-focus));
+    background-color: var(--group-field-bg-focus, var(--bg));
   }
 
   @media (pointer: coarse) {
@@ -170,9 +171,9 @@
 
   &:disabled,
   &[data-disabled] {
-    background-color: var(--group-field-bg-disabled, var(--field-bg-disabled));
+    background-color: var(--group-field-bg-disabled, var(--bg-disabled));
     pointer-events: none;
-    border-color: var(--group-field-border-disabled, var(--base-border-muted));
+    border-color: var(--group-field-border-disabled, var(--border-disabled));
     color: var(--fg-muted);
   }
 
@@ -217,7 +218,7 @@
     }
 
     &:hover:not(:disabled)::file-selector-button {
-      background-color: var(--field-bg-hover);
+      background-color: var(--bg-hover);
     }
 
     &:disabled::file-selector-button {

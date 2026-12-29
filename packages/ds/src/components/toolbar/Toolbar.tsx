@@ -373,6 +373,8 @@ function Input({ className, ...props }: Input.Props): React.JSX.Element {
   return (
     <ToolbarPrimitive.Input
       data-field-control="root"
+      data-tone="base"
+      data-emphasis="field"
       className={className}
       {...props}
     />

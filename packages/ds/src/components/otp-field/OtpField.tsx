@@ -62,6 +62,8 @@ function Input({ render, ...props }: Input.Props): React.JSX.Element {
       {...props}
       data-otp-field="input"
       data-field-control="root"
+      data-tone="base"
+      data-emphasis="field"
       render={renderSlot}
     />
   );

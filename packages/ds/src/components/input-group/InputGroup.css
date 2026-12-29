@@ -225,25 +225,25 @@
     /* field: paints like a standalone Input or Select (styles/recipes/field-control.css), so a group sits level with them. */
     &[data-variant='field'] {
       --input-group-divider: var(--base-border);
-      --input-group-bg: var(--field-bg);
+      --input-group-bg: var(--bg);
       --input-group-border: var(--base-border);
-      --input-group-bg-disabled: var(--base-bg-disabled);
+      --input-group-bg-disabled: var(--bg-disabled);
       --input-group-border-disabled: var(--base-border-muted);
-      --group-field-fg: var(--field-fg);
+      --group-field-fg: var(--fg);
       --group-field-fg-subtle: var(--base-fg-subtle);
-      --group-field-fg-hover: var(--field-fg);
+      --group-field-fg-hover: var(--fg-hover);
       --group-field-border-hover: var(--base-border);
-      --group-field-fg-active: var(--field-fg);
+      --group-field-fg-active: var(--fg-active);
       --group-field-border-active: var(--base-border);
-      --group-field-bg-active: var(--field-bg);
+      --group-field-bg-active: var(--bg-active);
 
       /* Hover and focus fill, as a bare Input has them. The focus border and halo come from the group's ring tokens. Focus comes last and wins. */
       &:hover:not([data-disabled], :has(> [data-field-control='root']:disabled)) {
-        background-color: var(--field-bg-hover);
+        background-color: var(--bg-hover);
       }
 
       &:has(> [data-field-control='root']:focus):not([data-disabled], :has(> [data-field-control='root']:disabled)) {
-        background-color: var(--field-bg-focus);
+        background-color: var(--bg);
       }
     }
 
