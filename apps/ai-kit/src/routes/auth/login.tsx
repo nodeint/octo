@@ -30,12 +30,12 @@ export default function Login(): React.ReactElement {
         </Stack>
 
         <Stack gap="sm">
-          <Button variant="glass" size="lg">
+          <Button variant="glass">
             <Icon name="key-round" />
             Continue with passkey
             <Badge variant="secondary" size="sm" ms="auto" >Last used</Badge>
           </Button>
-          <Button variant="glass" size="lg">
+          <Button variant="glass">
             <Icon name="shield-check" />
             Continue with work SSO
             <Box ms="auto">
@@ -53,7 +53,7 @@ export default function Login(): React.ReactElement {
         <Stack gap="lg">
           <Field.Root>
             <Field.Label htmlFor="login-email">Work email</Field.Label>
-            <InputGroup.Root variant="field" size="lg">
+            <InputGroup.Root variant="glass">
               <InputGroup.Addon>
                 <Icon name="mail" />
               </InputGroup.Addon>
@@ -69,11 +69,11 @@ export default function Login(): React.ReactElement {
               <Field.Label htmlFor="login-password">Password</Field.Label>
               <LinkButton render={<Link to="/auth/forgot-password" />}>Forgot password?</LinkButton>
             </Flex>
-            <SensitiveInput.Root size="lg">
+            <SensitiveInput.Root variant="glass">
               <InputGroup.Addon>
                 <Icon name="lock" />
               </InputGroup.Addon>
-              <SensitiveInput.Input id="login-password" name="password" autoComplete="current-password" required />
+              <SensitiveInput.Input id="login-password" name="password" autoComplete="current-password" placeholder="Password" required />
               <InputGroup.Addon align="inline-end">
                 <SensitiveInput.Toggle aria-label="Show password">
                   <Icon name="eye" />
@@ -87,13 +87,13 @@ export default function Login(): React.ReactElement {
             <Field.Label htmlFor="keep-signed-in">Keep me signed in on this device for 30 days</Field.Label>
           </Field.Root>
 
-          <Button type="submit" size="lg">
+          <Button type="submit" radius="pill">
             Sign in
             <Icon name="arrow-right" />
           </Button>
         </Stack>
 
-        <Text variant="body-sm" emphasis="subtle" align="center">
+        <Text emphasis="subtle" align="center">
           {'New to Mo? '}
           <LinkButton render={<Link to="/auth/register" />}>Create an account</LinkButton>
         </Text>

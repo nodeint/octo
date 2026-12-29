@@ -6,7 +6,7 @@
 import type { SurfaceEmphasis, SurfaceTone } from './paint';
 
 type GroupVariant = 'outline' | 'secondary' | 'ghost'
-type GroupFieldVariant = GroupVariant | 'field'
+type GroupFieldVariant = GroupVariant | 'field' | 'glass'
 
 interface GroupPaint {
   /** The `data-tone` of the group root. */
@@ -22,6 +22,7 @@ const GROUP_PRESETS: Record<GroupFieldVariant, GroupPaint> = {
   secondary: { tone: 'base', emphasis: 'solid-subtle', bordered: false },
   ghost: { tone: 'base', emphasis: 'ghost', bordered: false },
   field: { tone: 'base', emphasis: 'field', bordered: false },
+  glass: { tone: 'base', emphasis: 'glass', bordered: true },
 };
 
 /** Resolve a group variant preset to the `data-tone`, `data-emphasis` and `data-bordered` its root carries. */

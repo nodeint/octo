@@ -264,7 +264,7 @@ function SeparatorContent({ className, ...props }: SeparatorContent.Props): Reac
   return (
     <Text
       variant="body"
-      emphasis="muted"
+      emphasis="subtle"
       align="center"
       data-field="separator-content"
       className={className}

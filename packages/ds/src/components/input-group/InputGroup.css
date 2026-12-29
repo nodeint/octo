@@ -174,7 +174,7 @@
     /* The ring tokens come from ControlGroup; invalid wins over focus. */
     border: var(--field-border-width) solid var(--group-invalid-border, var(--input-group-border));
     border-radius: var(--group-radius);
-    background-color: var(--input-group-bg);
+    background: var(--input-group-bg);
     color: var(--group-field-fg);
     box-shadow: var(--group-invalid-shadow, var(--group-focus-shadow, none));
     outline: var(--group-focus-outline, none);
@@ -222,6 +222,21 @@
       --group-focus-outline: initial;
     }
 
+    /*
+     * glass: the root takes the glass emphasis (data-emphasis='glass' from the preset): its gradient fill is an image, its
+     * edge is the glass border and its blur is the emphasis's backdrop. The group keeps its ring and adds the top highlight.
+     * No floating shadow: a field sits in a form, not above the page.
+     */
+    &[data-variant='glass'] {
+      --input-group-divider: var(--base-border);
+      --input-group-bg: transparent;
+      --input-group-border: var(--border);
+      --input-group-bg-disabled: transparent;
+      --input-group-border-disabled: var(--border-disabled);
+      background: var(--bg);
+      box-shadow: var(--highlight), var(--group-invalid-shadow, var(--group-focus-shadow, 0 0 #0000));
+    }
+
     /* field: paints like a standalone Input or Select (styles/recipes/field-control.css), so a group sits level with them. */
     &[data-variant='field'] {
       --input-group-divider: var(--base-border);
@@ -239,11 +254,11 @@
 
       /* Hover and focus fill, as a bare Input has them. The focus border and halo come from the group's ring tokens. Focus comes last and wins. */
       &:hover:not([data-disabled], :has(> [data-field-control='root']:disabled)) {
-        background-color: var(--bg-hover);
+        background: var(--bg-hover);
       }
 
       &:has(> [data-field-control='root']:focus):not([data-disabled], :has(> [data-field-control='root']:disabled)) {
-        background-color: var(--bg);
+        background: var(--bg);
       }
     }
 
@@ -264,7 +279,7 @@
     &[data-disabled],
     &:has(> [data-field-control='root']:disabled) {
       border-color: var(--input-group-border-disabled);
-      background-color: var(--input-group-bg-disabled);
+      background: var(--input-group-bg-disabled);
       color: var(--fg-muted);
     }
 

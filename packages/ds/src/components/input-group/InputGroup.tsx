@@ -53,6 +53,8 @@ namespace Root {
      * Sets the border and fill of the group and the colors of its addons. Defaults to outline.
      * A direct Input or Textarea draws none of its own and takes the group's size.
      * `ghost` has no border or fill, and draws no focus ring: use it where the surrounding surface frames the field.
+     * `glass` is a translucent fill over the backdrop, with a top highlight and a blur: use it on a surface
+     * that already floats, not on a panel at rest.
      * The invalid ring stays.
      */
     variant?: Variant
