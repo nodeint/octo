@@ -22,7 +22,7 @@ const HIDDEN = [
 
 const meta = {
   title: 'Components/Control',
-  component: Control.Root,
+  component: Control.Action,
   tags: ['autodocs'],
   argTypes: {
     variant: { control: 'select', options: VARIANTS, description: 'The paint of one button preset. Default `primary`.' },
@@ -46,7 +46,7 @@ const meta = {
       },
     },
   },
-} satisfies Meta<typeof Control.Root>;
+} satisfies Meta<typeof Control.Action>;
 
 export default meta;
 
@@ -63,11 +63,11 @@ export const Variants: Story = {
     <Box style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
       {VARIANTS.map((variant) => (
         <Captioned key={variant} caption={variant}>
-          <Control.Root variant={variant} p="md" radius="md">Control</Control.Root>
+          <Control.Action variant={variant} p="md" radius="md">Control</Control.Action>
         </Captioned>
       ))}
       <Captioned caption="unset">
-        <Control.Root p="md" radius="md">Control</Control.Root>
+        <Control.Action p="md" radius="md">Control</Control.Action>
       </Captioned>
     </Box>
   ),
@@ -79,7 +79,7 @@ export const Sizes: Story = {
     <Box style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'flex-end' }}>
       {SIZES.map((size) => (
         <Captioned key={size} caption={size}>
-          <Control.Root variant="base" size={size}>Control</Control.Root>
+          <Control.Action variant="base" size={size}>Control</Control.Action>
         </Captioned>
       ))}
     </Box>
@@ -90,12 +90,12 @@ export const SizeOverrides: Story = {
   parameters: { docs: { description: { story: 'A box prop wins over its part of the size: here `px` and `radius` replace the `md` inset and radius.' } } },
   render: () => (
     <Box style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-      <Captioned caption="md"><Control.Root variant="base" size="md">Control</Control.Root></Captioned>
+      <Captioned caption="md"><Control.Action variant="base" size="md">Control</Control.Action></Captioned>
       <Captioned caption="md, px lg, radius 0">
-        <Control.Root variant="base" size="md" px="lg" radius="0">Control</Control.Root>
+        <Control.Action variant="base" size="md" px="lg" radius="0">Control</Control.Action>
       </Captioned>
       <Captioned caption="md, bordered">
-        <Control.Root variant="base" size="md" bordered>Control</Control.Root>
+        <Control.Action variant="base" size="md" bordered>Control</Control.Action>
       </Captioned>
     </Box>
   ),
@@ -107,7 +107,7 @@ export const Paddings: Story = {
     <Box style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
       {PADDINGS.map((p) => (
         <Captioned key={p} caption={p}>
-          <Control.Root variant="base" p={p} radius="md">Control</Control.Root>
+          <Control.Action variant="base" p={p} radius="md">Control</Control.Action>
         </Captioned>
       ))}
     </Box>
@@ -127,13 +127,13 @@ export const Margins: Story = {
       {MARGINS.map((m) => (
         <Captioned key={m} caption={`m="${m}"`}>
           <Box bordered>
-            <Control.Root variant="base" size="sm" m={m}>Control</Control.Root>
+            <Control.Action variant="base" size="sm" m={m}>Control</Control.Action>
           </Box>
         </Captioned>
       ))}
       <Captioned caption='flush="x" ms="md"'>
         <Box bordered>
-          <Control.Root variant="base" size="md" flush="x" ms="md">Control</Control.Root>
+          <Control.Action variant="base" size="md" flush="x" ms="md">Control</Control.Action>
         </Box>
       </Captioned>
     </Box>
@@ -146,7 +146,7 @@ export const Gaps: Story = {
     <Box style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
       {GAPS.map((gap) => (
         <Captioned key={gap} caption={gap}>
-          <Control.Root variant="base" p="md" radius="md" gap={gap}><Text>One</Text><Text>Two</Text></Control.Root>
+          <Control.Action variant="base" p="md" radius="md" gap={gap}><Text>One</Text><Text>Two</Text></Control.Action>
         </Captioned>
       ))}
     </Box>
@@ -159,7 +159,7 @@ export const Heights: Story = {
     <Box style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'flex-end' }}>
       {SIZES.map((height) => (
         <Captioned key={height} caption={height}>
-          <Control.Root variant="base" px="md" radius="md" height={height}>Control</Control.Root>
+          <Control.Action variant="base" px="md" radius="md" height={height}>Control</Control.Action>
         </Captioned>
       ))}
     </Box>
@@ -172,7 +172,7 @@ export const Radii: Story = {
     <Box style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
       {RADII.map((radius) => (
         <Captioned key={radius} caption={radius}>
-          <Control.Root variant="base" p="md" radius={radius}>Control</Control.Root>
+          <Control.Action variant="base" p="md" radius={radius}>Control</Control.Action>
         </Captioned>
       ))}
     </Box>
@@ -197,9 +197,9 @@ export const Flushes: Story = {
             <Text style={{ justifySelf: 'end' }}>Text end</Text>
             {flush === 'end'
               ? <Text />
-              : <Control.Root variant="base" size="md" flush={flush}>Control</Control.Root>}
+              : <Control.Action variant="base" size="md" flush={flush}>Control</Control.Action>}
             {flush !== 'start' && (
-              <Control.Root variant="base" size="md" flush={flush} style={{ justifySelf: 'end' }}>Control</Control.Root>
+              <Control.Action variant="base" size="md" flush={flush} style={{ justifySelf: 'end' }}>Control</Control.Action>
             )}
           </Box>
         </Framed>
@@ -216,14 +216,14 @@ export const Borders: Story = {
   render: () => (
     <Matrix rows={BORDER_ROWS} columns={BORDER_COLUMNS}>
       {(variant, bordered) => (
-        <Control.Root
+        <Control.Action
           variant={variant}
           bordered={bordered === 'unset' ? undefined : bordered === 'true'}
           p="md"
           radius="md"
         >
           Action
-        </Control.Root>
+        </Control.Action>
       )}
     </Matrix>
   ),
@@ -236,7 +236,7 @@ export const AlignSelves: Story = {
   render: () => (
     <Box style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start', height: '8rem' }}>
       {ALIGN_SELVES.map((alignSelf) => (
-        <Control.Root key={alignSelf} alignSelf={alignSelf} variant="base" p="md" radius="md">{alignSelf}</Control.Root>
+        <Control.Action key={alignSelf} alignSelf={alignSelf} variant="base" p="md" radius="md">{alignSelf}</Control.Action>
       ))}
     </Box>
   ),
@@ -246,12 +246,12 @@ export const States: Story = {
   parameters: { docs: { description: { story: 'The rest, pressed (`aria-pressed`) and disabled (`aria-disabled`) states.' } } },
   render: () => (
     <Box style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-      <Captioned caption="rest"><Control.Root variant="base" p="md" radius="md">Control</Control.Root></Captioned>
+      <Captioned caption="rest"><Control.Action variant="base" p="md" radius="md">Control</Control.Action></Captioned>
       <Captioned caption="pressed">
-        <Control.Root variant="base" p="md" radius="md" aria-pressed="true">Control</Control.Root>
+        <Control.Action variant="base" p="md" radius="md" aria-pressed="true">Control</Control.Action>
       </Captioned>
       <Captioned caption="disabled">
-        <Control.Root variant="base" p="md" radius="md" aria-disabled="true">Control</Control.Root>
+        <Control.Action variant="base" p="md" radius="md" aria-disabled="true">Control</Control.Action>
       </Captioned>
     </Box>
   ),

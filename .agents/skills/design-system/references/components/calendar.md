@@ -24,8 +24,8 @@ render the usual assembly: a `Header` with `PrevButton`, `Heading`, and `NextBut
 | `RangeGroup` | [`Stack`](stack.md) | Two `Root` calendars that share one range |
 | `Header` | `<header>` | A [`Flex`](flex.md) that spaces the buttons and the heading |
 | `Heading` | react-aria heading | A [`Text`](text.md) with `variant="label"`; names the grid |
-| `PrevButton` | [`Control.Root`](control.md) | A ghost icon button with a `chevron-left` icon |
-| `NextButton` | [`Control.Root`](control.md) | A ghost icon button with a `chevron-right` icon |
+| `PrevButton` | [`Control.Action`](control.md) | A ghost icon button with a `chevron-left` icon |
+| `NextButton` | [`Control.Action`](control.md) | A ghost icon button with a `chevron-right` icon |
 | `MonthSelect` | [`Select`](select.md) | Picks the month; use it in place of `Heading` |
 | `YearSelect` | [`Select`](select.md) | Picks the year; use it in place of `Heading` |
 | `Grid` | `<table>` | The days; without `children` it renders `GridHeader` and `GridBody` |

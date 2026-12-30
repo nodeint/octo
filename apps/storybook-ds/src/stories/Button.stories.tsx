@@ -300,7 +300,7 @@ export const RenderSwap: Story = {
   play: async ({ canvas }) => {
     const element = canvas.getByText('As a link');
     await expect(element.tagName).toBe('A');
-    await expect(element).toHaveAttribute('data-action', 'root');
+    await expect(element).toHaveAttribute('data-control', 'action');
     await expect(element).toHaveAttribute('data-tone', 'primary');
     await expect(element).toHaveAttribute('data-emphasis', 'solid');
   },
@@ -313,7 +313,7 @@ export const CustomClassName: Story = {
   render: () => <Button className="custom-class">Custom class</Button>,
   play: async ({ canvas }) => {
     const button = canvas.getByRole('button', { name: 'Custom class' });
-    await expect(button).toHaveAttribute('data-action', 'root');
+    await expect(button).toHaveAttribute('data-control', 'action');
     await expect(button).toHaveClass('custom-class');
   },
 };

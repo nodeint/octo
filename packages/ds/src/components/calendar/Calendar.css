@@ -1,6 +1,6 @@
 /*
  * Contract: [data-calendar='root'] (a `Calendar.RangeRoot` adds [data-calendar-mode='range']), 'header', 'heading', 'nav-button', 'grid', 'grid-header', 'header-cell',
- * 'grid-body', 'cell', 'range-group', 'month-heading'. The nav button is an [data-action='root'] (components/action/Control.css), so this file only
+ * 'grid-body', 'cell', 'range-group', 'month-heading'. The nav button is an [data-control='action'] (components/action/Control.css), so this file only
  * places it. The layout parts are DS components (Flex, Stack, Text) and the paint of a day is a Control. A cell is the focusable day: react-aria sets its state as data attributes (data-selected, data-today,
  * data-selection-start, data-selection-end, data-outside-month, data-disabled, data-unavailable, data-hovered,
  * data-pressed, data-focus-visible).
@@ -38,7 +38,7 @@
       opacity: var(--opacity-dim);
     }
 
-    &[data-focus-visible] > [data-action] {
+    &[data-focus-visible] > [data-control] {
       box-shadow: var(--state-focus-shadow);
       outline: var(--state-focus-outline);
       outline-offset: var(--ring-outline-offset);

@@ -257,14 +257,14 @@ namespace Separator {
 /** The button that opens the calendar. react-aria names it and wires it to the popup. */
 function Trigger({ className, children, ...props }: Trigger.Props): React.JSX.Element {
   return (
-    <Control.Root<'button'>
+    <Control.Action<'button'>
       variant="ghost"
       size="xs"
       shape="icon"
       render={<AriaButton data-date-picker="trigger" {...props} />}
     >
       {children ?? <Icon name="calendar" />}
-    </Control.Root>
+    </Control.Action>
   );
 }
 
@@ -403,7 +403,7 @@ function Preset(
   const preset = usePreset(value, { isDisabled, closeOnSelect, onSelect });
   // A plain button: react-aria's own Button would take the context of the trigger and open the popup again.
   return (
-    <Control.Root<'button'>
+    <Control.Action<'button'>
       data-date-picker="preset"
       variant={preset.isActive ? 'base' : 'ghost'}
       size="sm"
@@ -417,7 +417,7 @@ function Preset(
       {...props}
     >
       {typeof children === 'function' ? children(preset) : children}
-    </Control.Root>
+    </Control.Action>
   );
 }
 

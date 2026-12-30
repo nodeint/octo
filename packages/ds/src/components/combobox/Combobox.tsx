@@ -89,7 +89,7 @@ function Trigger({
   return (
     <ComboboxPrimitive.Trigger
       data-combobox="trigger"
-      render={render ?? <Control.Root<'button'> render={<button />} size={size} shape={shape} {...paint} />}
+      render={render ?? <Control.Action<'button'> render={<button />} size={size} shape={shape} {...paint} />}
       {...props}
       // The painted button needs its own default; Base UI keeps the one it adds to a custom `render`.
       {...(render === undefined && { type: props.type ?? 'button' })}

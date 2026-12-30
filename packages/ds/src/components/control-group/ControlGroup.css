@@ -208,8 +208,8 @@
 
   /* A focused item is raised above its neighbors and the frame's border, so its ring is whole. */
   [data-control-group='root'] {
-    & > :is([data-action='root'], [data-action='box'], [data-field-control='root']):focus-visible,
-    & > [data-control-group='section'] > :is([data-action='root'], [data-action='box'], [data-field-control='root']):focus-visible,
+    & > :is([data-control='action'], [data-control='box'], [data-field-control='root']):focus-visible,
+    & > [data-control-group='section'] > :is([data-control='action'], [data-control='box'], [data-field-control='root']):focus-visible,
     & > [data-control-group='root']:not([data-control-group-layout='grouped']):has(:focus-visible),
     & > [data-control-group='section'] > [data-control-group='root']:not([data-control-group-layout='grouped']):has(:focus-visible) {
       position: relative;
@@ -223,21 +223,21 @@
    * its own.
    */
   [data-control-group='root'][data-control-group-layout='grouped'] {
-    & > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-input-group='root'], [data-control-group='root']:not([data-control-group-layout='grouped'])),
-    & > [data-control-group='section'] > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-input-group='root'], [data-control-group='root']:not([data-control-group-layout='grouped'])) {
+    & > :is([data-control='action'], [data-control='box'], [data-field-control='root'], [data-input-group='root'], [data-control-group='root']:not([data-control-group-layout='grouped'])),
+    & > [data-control-group='section'] > :is([data-control='action'], [data-control='box'], [data-field-control='root'], [data-input-group='root'], [data-control-group='root']:not([data-control-group-layout='grouped'])) {
       border-width: 0;
       border-radius: 0;
     }
 
-    & > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-input-group='root']),
-    & > [data-control-group='section'] > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-input-group='root']) {
+    & > :is([data-control='action'], [data-control='box'], [data-field-control='root'], [data-input-group='root']),
+    & > [data-control-group='section'] > :is([data-control='action'], [data-control='box'], [data-field-control='root'], [data-input-group='root']) {
       box-shadow: none;
       outline: none;
     }
 
     /* Focus and invalid: the control ring. With no border to recolor, invalid draws an inset line of its width. */
-    & > :is([data-action='root'], [data-action='box'], [data-field-control='root']):focus-visible,
-    & > [data-control-group='section'] > :is([data-action='root'], [data-action='box'], [data-field-control='root']):focus-visible {
+    & > :is([data-control='action'], [data-control='box'], [data-field-control='root']):focus-visible,
+    & > [data-control-group='section'] > :is([data-control='action'], [data-control='box'], [data-field-control='root']):focus-visible {
       box-shadow: var(--state-focus-shadow);
       outline: var(--state-focus-outline);
       outline-offset: var(--ring-outline-offset);
@@ -264,8 +264,8 @@
     }
 
     /* After focus on purpose: invalid paint wins while focused, so there is one ring. */
-    & > :is([data-action='root'], [data-action='box'], [data-field-control='root'])[aria-invalid='true'],
-    & > [data-control-group='section'] > :is([data-action='root'], [data-action='box'], [data-field-control='root'])[aria-invalid='true'] {
+    & > :is([data-control='action'], [data-control='box'], [data-field-control='root'])[aria-invalid='true'],
+    & > [data-control-group='section'] > :is([data-control='action'], [data-control='box'], [data-field-control='root'])[aria-invalid='true'] {
       position: relative;
       z-index: var(--z-raised);
       box-shadow:
@@ -273,8 +273,8 @@
         var(--state-invalid-shadow);
     }
 
-    & > :is([data-action='root'], [data-action='box'], [data-field-control='root'])[aria-invalid='true']:focus-visible,
-    & > [data-control-group='section'] > :is([data-action='root'], [data-action='box'], [data-field-control='root'])[aria-invalid='true']:focus-visible {
+    & > :is([data-control='action'], [data-control='box'], [data-field-control='root'])[aria-invalid='true']:focus-visible,
+    & > [data-control-group='section'] > :is([data-control='action'], [data-control='box'], [data-field-control='root'])[aria-invalid='true']:focus-visible {
       outline-color: var(--state-invalid-border);
     }
 
@@ -289,28 +289,28 @@
      * `:last-child`: an open popup trigger gets unmarked siblings (Base UI).
      */
     &[data-orientation='horizontal'] {
-      & > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-layout='grouped'])):first-child,
-      & > [data-control-group='section']:first-child > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-layout='grouped'])):first-child {
+      & > :is([data-control='action'], [data-control='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-layout='grouped'])):first-child,
+      & > [data-control-group='section']:first-child > :is([data-control='action'], [data-control='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-layout='grouped'])):first-child {
         border-start-start-radius: inherit;
         border-end-start-radius: inherit;
       }
 
-      & > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-layout='grouped'])):not(:has(~ :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-layout='grouped']), [data-control-group='separator'], [data-control-group='section']))),
-      & > [data-control-group='section']:not(:has(~ :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-layout='grouped']), [data-control-group='separator'], [data-control-group='section']))) > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-layout='grouped'])):not(:has(~ :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-layout='grouped']), [data-control-group='separator']))) {
+      & > :is([data-control='action'], [data-control='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-layout='grouped'])):not(:has(~ :is([data-control='action'], [data-control='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-layout='grouped']), [data-control-group='separator'], [data-control-group='section']))),
+      & > [data-control-group='section']:not(:has(~ :is([data-control='action'], [data-control='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-layout='grouped']), [data-control-group='separator'], [data-control-group='section']))) > :is([data-control='action'], [data-control='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-layout='grouped'])):not(:has(~ :is([data-control='action'], [data-control='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-layout='grouped']), [data-control-group='separator']))) {
         border-start-end-radius: inherit;
         border-end-end-radius: inherit;
       }
     }
 
     &[data-orientation='vertical'] {
-      & > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-layout='grouped'])):first-child,
-      & > [data-control-group='section']:first-child > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-layout='grouped'])):first-child {
+      & > :is([data-control='action'], [data-control='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-layout='grouped'])):first-child,
+      & > [data-control-group='section']:first-child > :is([data-control='action'], [data-control='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-layout='grouped'])):first-child {
         border-start-start-radius: inherit;
         border-start-end-radius: inherit;
       }
 
-      & > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-layout='grouped'])):not(:has(~ :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-layout='grouped']), [data-control-group='separator'], [data-control-group='section']))),
-      & > [data-control-group='section']:not(:has(~ :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-layout='grouped']), [data-control-group='separator'], [data-control-group='section']))) > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-layout='grouped'])):not(:has(~ :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-layout='grouped']), [data-control-group='separator']))) {
+      & > :is([data-control='action'], [data-control='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-layout='grouped'])):not(:has(~ :is([data-control='action'], [data-control='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-layout='grouped']), [data-control-group='separator'], [data-control-group='section']))),
+      & > [data-control-group='section']:not(:has(~ :is([data-control='action'], [data-control='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-layout='grouped']), [data-control-group='separator'], [data-control-group='section']))) > :is([data-control='action'], [data-control='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-layout='grouped'])):not(:has(~ :is([data-control='action'], [data-control='box'], [data-field-control='root'], [data-control-group='root']:not([data-control-group-layout='grouped']), [data-control-group='separator']))) {
         border-end-start-radius: inherit;
         border-end-end-radius: inherit;
       }
@@ -323,11 +323,11 @@
    * draw their own border keep it: the line is the item's inline end edge (its bottom edge when vertical).
    */
   [data-control-group='root'][data-divided]:not([data-control-group-layout='separated']) {
-    & > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']):has(+ :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root'])) {
+    & > :is([data-control='action'], [data-control='box'], [data-field-control='root'], [data-control-group='root']):has(+ :is([data-control='action'], [data-control='box'], [data-field-control='root'], [data-control-group='root'])) {
       border-inline-end: var(--control-group-border-width, var(--control-border-width)) solid var(--control-group-separator, var(--base-border));
     }
 
-    &[data-orientation='vertical'] > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']):has(+ :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root'])) {
+    &[data-orientation='vertical'] > :is([data-control='action'], [data-control='box'], [data-field-control='root'], [data-control-group='root']):has(+ :is([data-control='action'], [data-control='box'], [data-field-control='root'], [data-control-group='root'])) {
       border-inline-end: 0;
       border-bottom: var(--control-group-border-width, var(--control-border-width)) solid var(--control-group-separator, var(--base-border));
     }

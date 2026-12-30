@@ -43,7 +43,7 @@ type Span = (today: CalendarDate) => { start: CalendarDate; end: CalendarDate };
 function Chip({ label, value }: { label: string; value: Span }): React.JSX.Element {
   const { isActive, isDisabled, select } = DatePicker.usePreset(value, { closeOnSelect: false });
   return (
-    <Control.Root<'button'>
+    <Control.Action<'button'>
       variant={isActive ? 'base' : 'outline'}
       size="sm"
       render={<button type="button" />}
@@ -52,7 +52,7 @@ function Chip({ label, value }: { label: string; value: Span }): React.JSX.Eleme
       onClick={select}
     >
       {label}
-    </Control.Root>
+    </Control.Action>
   );
 }
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const;

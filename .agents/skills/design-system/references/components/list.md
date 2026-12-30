@@ -26,12 +26,12 @@ Source: `packages/ds/src/components/list/List.tsx`.
 | `GroupHeader` | [`Control.Box`](control.md) | The row above a group; holds a `GroupLabel` |
 | `GroupLabel` | [`Text`](text.md) | The title of a group |
 | `GroupHeaderActions` | `div` addon | A trailing slot of the header for a button or an icon |
-| `Item` | [`Control.Root`](control.md) as `div` | A row with its own trailing buttons |
-| `ItemButton` | [`Control.Root`](control.md) as `button` | A row that is one button or link |
+| `Item` | [`Control.Action`](control.md) as `div` | A row with its own trailing buttons |
+| `ItemButton` | [`Control.Action`](control.md) as `button` | A row that is one button or link |
 | `ItemAddon` | `span` | A leading or trailing element: an icon, a badge, or a button |
 | `Icon` | [`Icon`](icon.md) | The leading glyph; takes the props of `Icon` |
 | `ItemContent` | [`Stack`](stack.md) as `span` | The text column between the addons |
-| `ItemTrigger` | [`Control.Root`](control.md) as `button` | The primary action of an `Item`, stretched over the row |
+| `ItemTrigger` | [`Control.Action`](control.md) as `button` | The primary action of an `Item`, stretched over the row |
 | `ItemTitle` | [`Text`](text.md) | The label; truncates on one line |
 | `ItemDescription` | [`Text`](text.md) | A quieter line under the title; clamps to one line |
 
@@ -100,7 +100,7 @@ A named group:
 
 ### Item and ItemButton
 
-`List.Item.Props` is `Control.Root.Props<'div'>`, and `List.ItemButton.Props` is `Control.Root.Props<'button'>`, both
+`List.Item.Props` is `Control.Action.Props<'div'>`, and `List.ItemButton.Props` is `Control.Action.Props<'button'>`, both
 without `variant`, `tone`, `emphasis`, `size`, and `shape`, plus the props below.
 
 | Prop | Values | Default | Notes |
@@ -121,7 +121,7 @@ without `variant`, `tone`, `emphasis`, `size`, and `shape`, plus the props below
 | `List.GroupLabel` | `Text.Props` |
 | `List.ItemAddon` | `useRender.ComponentProps<'span'>`, plus `align` and `revealOnHover` |
 | `List.Icon` | `Icon.Props` |
-| `List.ItemTrigger` | `Control.Root.Props<'button'>` without `variant`, `tone`, `emphasis`, `size`, `shape` |
+| `List.ItemTrigger` | `Control.Action.Props<'button'>` without `variant`, `tone`, `emphasis`, `size`, `shape` |
 | `List.ItemTitle`, `List.ItemDescription` | `React.ComponentProps<'span'>` |
 
 | Prop | Values | Default | Notes |

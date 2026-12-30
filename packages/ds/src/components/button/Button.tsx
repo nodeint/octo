@@ -13,7 +13,7 @@ type ButtonRadius = 'adaptive' | 'pill';
 
 /** The layout props of `Control`, except the ones a button owns: its paint, size, shape, radius and border. */
 type ButtonActionProps = Omit<
-  Control.Root.Props<'button'>,
+  Control.Action.Props<'button'>,
   'variant' | 'tone' | 'emphasis' | 'size' | 'shape' | 'radius' | 'bordered' | 'render' | 'className' | 'style'
 >;
 
@@ -54,7 +54,7 @@ function Button({
   ...props
 }: Button.Props): React.JSX.Element {
   return (
-    <Control.Root<'button'>
+    <Control.Action<'button'>
       data-button="root"
       size={size}
       shape={shape}

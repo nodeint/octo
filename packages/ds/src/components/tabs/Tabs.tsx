@@ -161,7 +161,7 @@ function Tab({ className, style, value, render, ...props }: Tab.Props): React.JS
   const tabValue: unknown = value;
 
   return (
-    <Control.Root<'button'>
+    <Control.Action<'button'>
       data-tabs="tab"
       variant="ghost"
       size={size}

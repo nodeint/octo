@@ -142,7 +142,7 @@ function ButtonAction({
   const { variant: stripVariant = 'ghost' } = React.use(ToolbarPaintContext);
 
   return (
-    <Control.Root<'button'>
+    <Control.Action<'button'>
       data-toolbar="button"
       size={size}
       shape={shape}
@@ -308,7 +308,7 @@ function Toggle({
   ...props
 }: Toggle.Props): React.JSX.Element {
   return (
-    <Control.Root<'button'>
+    <Control.Action<'button'>
       type="button"
       data-toolbar="toggle"
       data-toggle="root"

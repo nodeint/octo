@@ -1,7 +1,7 @@
 @layer components {
   /*
-   * Control: the layout and paint shared by the action controls (Control.Root, Control.Box, Button, Toggle); `[data-action-interactive]` adds what makes one pressable.
-   * Each sets `data-action="root"` beside its own hook, so no selector here names a specific control. The border, the default-shape
+   * Control: the layout and paint shared by the action controls (Control.Action, Control.Box, Button, Toggle); `[data-action-interactive]` adds what makes one pressable.
+   * Each sets `data-control="action"` beside its own hook, so no selector here names a specific control. The border, the default-shape
    * row size (height, inline padding, gap; the `text` shape has none of them) and the label font live here: the font reads
    * --action-font-* from the size set, and falls back to --role-action-*. Group-only hooks stay in Button.css and Toggle.css.
    * data-action-justify aligns the contents along the main axis. The default is center.
@@ -9,7 +9,7 @@
    * Color comes only from the variant (styles/variants/),
    * or from the --group-action-* colors of a group around it, which win for the identity slots.
    */
-  :is([data-action='root'], [data-action='box']) {
+  :is([data-control='action'], [data-control='box']) {
     display: inline-flex;
     flex-shrink: 0;
     align-items: center;
@@ -119,7 +119,7 @@
 
     /*
      * Interactive: what makes a Control pressable (the pointer, the touch target and the hover, pressed, focus and disabled
-     * paint). A Control.Box has the layout and paint above without it. :where() keeps the specificity of `:is([data-action='root'], [data-action='box'])`.
+     * paint). A Control.Box has the layout and paint above without it. :where() keeps the specificity of `:is([data-control='action'], [data-control='box'])`.
      */
     &:where([data-action-interactive]) {
       cursor: pointer;
@@ -302,7 +302,7 @@
    * takes the padding over from the rules above sets them too, to its step plus the border. `p` sets both sides,
    * `px` wins over it, and `ps` and `pe` win over `px`.
    */
-  :is([data-action='root'], [data-action='box']) {
+  :is([data-control='action'], [data-control='box']) {
     &[data-box-p='xxs'] {
       --control-inset-start: calc(var(--box-pad-xxs) + var(--control-border-width));
       --control-inset-end: calc(var(--box-pad-xxs) + var(--control-border-width));
@@ -435,11 +435,11 @@
    * height. `full` has no step and keeps the preset's value. `auto` sizes the action to its content
    * and keeps the preset's value too. The icon shape keeps its square.
    */
-  :is([data-action='root'], [data-action='box'])[data-box-height='auto'] {
+  :is([data-control='action'], [data-control='box'])[data-box-height='auto'] {
     height: auto;
   }
 
-  :is([data-action='root'], [data-action='box'])[data-box-height] {
+  :is([data-control='action'], [data-control='box'])[data-box-height] {
     &[data-box-height='xs'] {
       --control-height: var(--control-h-xs);
     }
@@ -463,7 +463,7 @@
    * itself, not --control-radius, because a custom property cannot read its own value. Without a Box radius it keeps
    * the step's radius. A group's radius still wins over it.
    */
-  :is([data-action='root'], [data-action='box'])[data-action-radius='adaptive'][data-action-size] {
+  :is([data-control='action'], [data-control='box'])[data-action-radius='adaptive'][data-action-size] {
     --control-inset-max: max(var(--inset-block-start), var(--inset-block-end), var(--inset-inline-start), var(--inset-inline-end));
 
     border-radius: var(
@@ -479,7 +479,7 @@
    * Pill radius: data-action-radius='pill' rounds the ends fully, whatever the height, so an icon-only action is a
    * circle. It sets border-radius itself and does not depend on a size; `:not([data-box-radius])` gives it the specificity to beat the size rule. A group's radius still wins over it.
    */
-  :is([data-action='root'], [data-action='box'])[data-action-radius='pill']:not([data-box-radius]) {
+  :is([data-control='action'], [data-control='box'])[data-action-radius='pill']:not([data-box-radius]) {
     border-radius: var(--group-action-radius, 9999px);
   }
 }

@@ -20,7 +20,7 @@ Source: `packages/ds/src/components/tabs/Tabs.tsx`.
 | `List` | `<div>` | The row or column of tabs |
 | `ListFrame` | `<div>` | A [`Scrollable.Root`](scrollable.md) for a list that scrolls |
 | `Indicator` | `<span>` | The mark behind the active tab |
-| `Tab` | `<button>` | An [`Control.Root`](control.md) with `variant="ghost"` |
+| `Tab` | `<button>` | An [`Control.Action`](control.md) with `variant="ghost"` |
 | `Panel` | `<div>` | The content of one tab |
 
 - Each part has `data-tabs` set to `root`, `list`, `list-frame`, `indicator`, `tab`, or `panel`.

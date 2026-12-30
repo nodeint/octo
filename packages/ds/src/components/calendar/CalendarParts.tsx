@@ -68,7 +68,7 @@ namespace NextButton {
 /** A ghost icon button that react-aria wires to the calendar: it moves the visible months and labels itself. */
 function NavButton({ className, style, ...props }: NavButton.Props): React.JSX.Element {
   return (
-    <Control.Root<'button'>
+    <Control.Action<'button'>
       data-calendar="nav-button"
       variant="ghost"
       size="sm"
@@ -162,7 +162,7 @@ const DAY_PAINT = {
 function Day({ children, kind, edge, isPressed }: DayProps): React.JSX.Element {
   const isSquared = kind === 'band';
   return (
-    <Control.Root<'span'>
+    <Control.Action<'span'>
       {...DAY_PAINT[kind]}
       render={<span data-pressed={isPressed ? '' : undefined} />}
       size="md"
@@ -172,7 +172,7 @@ function Day({ children, kind, edge, isPressed }: DayProps): React.JSX.Element {
       radiusStart={edge === 'end' ? '0' : undefined}
     >
       {children}
-    </Control.Root>
+    </Control.Action>
   );
 }
 

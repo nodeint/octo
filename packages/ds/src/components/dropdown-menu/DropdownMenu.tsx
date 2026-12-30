@@ -43,7 +43,7 @@ function Trigger({
   return (
     <MenuPrimitive.Trigger
       data-dropdown-menu="trigger"
-      render={render ?? <Control.Root<'button'> render={<button />} size={size} shape={shape} flush={flush} {...paint} />}
+      render={render ?? <Control.Action<'button'> render={<button />} size={size} shape={shape} flush={flush} {...paint} />}
       {...props}
       // The painted button needs its own default; Base UI keeps the one it adds to a custom `render`.
       {...(render === undefined && { type: props.type ?? 'button' })}

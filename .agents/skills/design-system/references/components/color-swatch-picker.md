@@ -18,7 +18,7 @@ Source: `packages/ds/src/components/color-swatch-picker/ColorSwatchPicker.tsx`.
 | Part | Renders | Notes |
 | --- | --- | --- |
 | `Root` | `<div role="listbox">` | Holds the value; named "Color swatches" without an `aria-label` |
-| `Item` | `<div role="option">` | One swatch, an [`Control.Root`](control.md) |
+| `Item` | `<div role="option">` | One swatch, an [`Control.Action`](control.md) |
 
 - Each element has `data-color-swatch-picker` set to `root`, `item`, `swatch` (the fill) or `mark` (the check).
 - `Root` sets `data-layout`. `Item` gets `data-selected`, `data-disabled` and `data-focus-visible`.

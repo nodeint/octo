@@ -72,7 +72,7 @@ function TextButton({
     ? TEXT_BUTTON_PRESETS[variant]
     : { tone: tone ?? 'primary', emphasis: emphasis ?? 'ghost' };
   return (
-    <Control.Root<'button'>
+    <Control.Action<'button'>
       data-text-button="root"
       tone={paint.tone}
       emphasis={paint.emphasis}

@@ -91,7 +91,7 @@ export const Demo: Story = {
     const button = canvas.getByRole('button', { name: 'Undo' });
     await expect(button.tagName).toBe('BUTTON');
     await expect(button).toHaveAttribute('type', 'button');
-    await expect(button).toHaveAttribute('data-action', 'root');
+    await expect(button).toHaveAttribute('data-control', 'action');
     await expect(button).toHaveAttribute('data-tone', 'primary');
     await expect(button).toHaveAttribute('data-emphasis', 'ghost');
     await userEvent.click(button);

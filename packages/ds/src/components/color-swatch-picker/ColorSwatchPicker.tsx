@@ -57,7 +57,7 @@ function Item({ colorName, ...props }: Item.Props): React.JSX.Element {
     <ItemPrimitive
       {...props}
       render={(domProps) => (
-        <Control.Root
+        <Control.Action
           {...domProps}
           data-color-swatch-picker="item"
           variant="outline"

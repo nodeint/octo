@@ -1,6 +1,6 @@
 /*
  * Contract: [data-color-swatch-picker='root'] (react-aria sets data-layout), 'item', 'swatch' and 'mark'. An item is an
- * [data-action='root'] (components/action/Control.css), which draws its size, radius, border, focus ring and touch target.
+ * [data-control='action'] (components/action/Control.css), which draws its size, radius, border, focus ring and touch target.
  */
 @layer components {
   [data-color-swatch-picker='root'] {

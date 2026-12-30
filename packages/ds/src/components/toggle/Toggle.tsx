@@ -11,7 +11,7 @@ type ToggleShape = 'default' | 'icon'
 
 /** The layout props of `Control`, except the ones a toggle owns: its paint, size, shape and render. */
 type ToggleActionProps = Omit<
-  Control.Root.Props<'button'>,
+  Control.Action.Props<'button'>,
   'variant' | 'tone' | 'emphasis' | 'size' | 'shape' | 'render' | 'className' | 'style'
 >;
 
@@ -58,7 +58,7 @@ function Toggle({
       style={style}
       // Only Base UI knows whether the toggle is pressed (uncontrolled or group value), so it renders the Control.
       render={(toggleProps, state) => (
-        <Control.Root<'button'>
+        <Control.Action<'button'>
           {...actionProps}
           data-toggle="root"
           variant={(state.pressed ? pressedVariant : undefined) ?? variant ?? emphasis ?? 'subtle'}

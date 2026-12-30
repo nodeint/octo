@@ -27,10 +27,10 @@ range) and a `Trigger`, then a `Popup` that holds the calendar.
 | `Input` | react-aria date input | One `Segment` per part of the date |
 | `Segment` | react-aria date segment | A ghost [`Control.Box`](control.md) for a part, plain text for a literal |
 | `Separator` | `<span>` | The dash between the start and end inputs; hidden from assistive technology |
-| `Trigger` | [`Control.Root`](control.md) | A ghost icon button with a `calendar` icon, at the end of the [`InputGroup.Root`](input-group.md) |
+| `Trigger` | [`Control.Action`](control.md) | A ghost icon button with a `calendar` icon, at the end of the [`InputGroup.Root`](input-group.md) |
 | `Popup` | [`Popover`](popover.md) | Holds a horizontal [`Popover.Content`](popover.md) with the calendar |
 | `Presets` | [`Stack`](stack.md) | A group of quick spans |
-| `Preset` | [`Control.Root`](control.md) | A button for one span |
+| `Preset` | [`Control.Action`](control.md) | A button for one span |
 
 - Each part has `data-date-picker` set to its name: `root`, `group`, `input`, `segment`, `separator`, `addon` (the
   wrapper of the trigger), `trigger`, `popup`, `content`, `presets`, `preset`.

@@ -136,7 +136,7 @@ function mergeActionProps(own: ActionOwn, props: React.ComponentProps<'div'>): R
     ...mergeProps<'div'>(
       {
         'className': own.className,
-        'data-action': own.interactive ? 'root' : 'box',
+        'data-control': own.interactive ? 'action' : 'box',
         'data-action-interactive': own.interactive ? '' : undefined,
         'data-box': 'root',
         'data-box-scale': 'action',
@@ -231,24 +231,25 @@ namespace Box {
 }
 
 /**
- * A `Control.Root` that a person can press. It takes the `data-action-interactive` attribute, so it has the pointer,
+ * A `Control.Action` that a person can press. It takes the `data-action-interactive` attribute, so it has the pointer,
  * the touch target and the hover, pressed, focus and disabled paint of a button.
  *
  * Accessibility contract: a `div` is neither focusable nor announced as pressable. The caller gives it
- * `role`, `tabIndex` and the key handlers, or swaps the element with `render` (`<Control.Root render={<a href />} />`).
+ * `role`, `tabIndex` and the key handlers, or swaps the element with `render`
+ * (`<Control.Action render={<a href />} />`).
  * Disable it with `aria-disabled`.
  */
-function Root<Element extends React.ElementType = 'div'>(props: Root.Props<Element>): React.JSX.Element;
-function Root(props: Root.Props): React.JSX.Element {
+function Action<Element extends React.ElementType = 'div'>(props: Action.Props<Element>): React.JSX.Element;
+function Action(props: Action.Props): React.JSX.Element {
   return renderAction({ ...props, interactive: true });
 }
 
-// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Control.Root.Props`
-namespace Root {
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Control.Action.Props`
+namespace Action {
   export type Props<Element extends React.ElementType = 'div'> = ActionProps<Element>;
 }
 
-export { Box, Root };
+export { Action, Box };
 export type {
   ActionFlush as Flush,
   ActionGap as Gap,

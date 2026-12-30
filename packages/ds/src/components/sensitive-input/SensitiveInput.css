@@ -9,7 +9,7 @@
   }
 
   /* The toggle sets aria-pressed while the value shows; the field keeps its own hover, with no pressed fill. */
-  [data-action='root'][data-sensitive-input='toggle'][aria-pressed='true']:not(:hover) {
+  [data-control='action'][data-sensitive-input='toggle'][aria-pressed='true']:not(:hover) {
     background-color: transparent;
   }
 }

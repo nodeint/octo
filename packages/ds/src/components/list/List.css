@@ -37,7 +37,7 @@
     }
   }
 
-  :is([data-action='root'], [data-action='box']):is([data-action-size], [data-box-height]:not([data-box-height='full'])) :is([data-list='item-addon'], [data-list='group-header-actions']) svg {
+  :is([data-control='action'], [data-control='box']):is([data-action-size], [data-box-height]:not([data-box-height='full'])) :is([data-list='item-addon'], [data-list='group-header-actions']) svg {
     --icon-size: var(--list-addon-icon);
     width: var(--icon-size);
     height: var(--icon-size);
@@ -50,7 +50,7 @@
    * `ps`, `pe`) wins, as over the size preset. The side is data-align when the addon has one; else its order: the first
    * child leads, one after a non-addon child trails. The icon-only and text shapes have no inset.
    */
-  :is([data-action='root'], [data-action='box'])[data-action-size]:not([data-shape='icon'], [data-shape='text']) {
+  :is([data-control='action'], [data-control='box'])[data-action-size]:not([data-shape='icon'], [data-shape='text']) {
     &:not([data-box-p], [data-box-px], [data-box-ps]):has(> :is([data-list='item-addon'], [data-list='group-header-actions'])[data-align='start']),
     &:not([data-box-p], [data-box-px], [data-box-ps]):has(> :is([data-list='item-addon'], [data-list='group-header-actions']):not([data-align]):first-child) {
       --control-inset-start: calc(var(--list-addon-padding) + var(--control-border-width));
@@ -92,7 +92,7 @@
    * A `height` step sets the addon too: one control step below it (xs keeps xs). It comes after the
    * sizes, so with both props the addon follows the height. It does not change the padding. `full` has no step.
    */
-  :is([data-action='root'], [data-action='box'])[data-box-height] {
+  :is([data-control='action'], [data-control='box'])[data-box-height] {
     &[data-box-height='xs'] {
       --list-addon-height: var(--control-h-xs);
       --list-addon-icon: var(--icon-xs);
@@ -142,9 +142,9 @@
 
   /*
    * The trigger stretches over the whole row, so a click anywhere on the row acts and trailing buttons stay above it.
-   * Keyed by `data-list` and `data-action`, which a render prop that merges props over the trigger does not replace.
+   * Keyed by `data-list` and `data-control`, which a render prop that merges props over the trigger does not replace.
    */
-  [data-list='item-trigger'][data-action='root']:not([data-list='item']) {
+  [data-list='item-trigger'][data-control='action']:not([data-list='item']) {
     outline: none;
     box-shadow: none;
 

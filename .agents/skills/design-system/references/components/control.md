@@ -7,7 +7,7 @@ Source: `packages/ds/src/components/action/Control.tsx`.
 
 ## Role
 
-- Use `Control.Root` for a custom row or card that a person presses and that `Button` cannot lay out.
+- Use `Control.Action` for a custom row or card that a person presses and that `Button` cannot lay out.
 - Use `Control.Box` for a label, a chip, or a status that must match the controls beside it but does nothing.
 - Use [`Button`](button.md) for a plain command, [`LinkButton`](link-button.md) for navigation, and
   [`Toggle`](toggle.md) for a two-state button. They are built on `Control`.
@@ -17,22 +17,22 @@ Source: `packages/ds/src/components/action/Control.tsx`.
 
 `Control` is a compound component with two parts. Both render a `div`, and `render` swaps the element.
 
-| Part | `data-action` | Notes |
+| Part | `data-control` | Notes |
 | --- | --- | --- |
-| `Root` | `root` | Pressable: pointer, touch target, and hover, pressed, focus, and disabled paint |
+| `Action` | `action` | Pressable: pointer, touch target, and hover, pressed, focus, and disabled paint |
 | `Box` | `box` | Not pressable; the default `variant` is `ghost` |
 
 - Both parts add `data-box="root"` and `data-box-scale="action"`, so the box props read the action scales:
   padding from `--control-inset-*`, gap from `--control-gap-*`, height from `--control-h-*`, and radius from
   `--control-radius-*`.
-- `Root` adds `data-action-interactive`.
+- `Action` adds `data-action-interactive`.
 - The paint, `size`, `shape`, `justify`, `underline`, `flush`, and the `adaptive` and `pill` radius become `data-*`
   attributes. They win over the same attributes in the props you pass.
-- Without `variant`, `tone`, and `emphasis`, `Root` is `primary`.
+- Without `variant`, `tone`, and `emphasis`, `Action` is `primary`.
 - Without `size` the action takes no preset: set the padding, height, and gap props yourself.
-- A `div` is neither focusable nor announced as pressable. Give `Root` a `role`, a `tabIndex`, and key handlers, or
+- A `div` is neither focusable nor announced as pressable. Give `Action` a `role`, a `tabIndex`, and key handlers, or
   swap the element with `render`.
-- Disable `Root` with `aria-disabled`.
+- Disable `Action` with `aria-disabled`.
 - `flush` needs a `size` or a padding prop. It does nothing on the `icon` and `text` shapes and is not for an action
   in a group.
 
@@ -43,7 +43,7 @@ A card row that acts like a button:
 ```tsx
 import { Control } from '@workspace/ds/action';
 
-<Control.Root
+<Control.Action
   variant="base"
   size="lg"
   role="button"
@@ -58,7 +58,7 @@ import { Control } from '@workspace/ds/action';
 >
   <Media><Icon name="calendar" /></Media>
   <Text>Open calendar</Text>
-</Control.Root>
+</Control.Action>
 ```
 
 A chip that matches the height of the buttons beside it:
@@ -73,7 +73,7 @@ A chip that matches the height of the buttons beside it:
 A pressable row with its own padding and a pill radius. A `div` needs the role and key handling by hand:
 
 ```tsx
-<Control.Root
+<Control.Action
   variant="outline"
   px="md"
   height="lg"
@@ -91,12 +91,12 @@ A pressable row with its own padding and a pill radius. A `div` needs the role a
 >
   <Text>Filter</Text>
   <Icon name="chevron-down" />
-</Control.Root>
+</Control.Action>
 ```
 
 ## API reference
 
-`Control.Root.Props<Element>` and `Control.Box.Props<Element>` are the same type: the props of `Element` (default
+`Control.Action.Props<Element>` and `Control.Box.Props<Element>` are the same type: the props of `Element` (default
 `div`), the `render` prop, the box props below, and the paint props. Every prop is optional.
 
 | Prop | Values | Notes |

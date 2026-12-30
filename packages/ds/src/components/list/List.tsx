@@ -114,7 +114,7 @@ type ItemOwnProps = MenuItemPaint & {
  */
 function Item({ active = false, size = 'md', className, ...props }: Item.Props): React.JSX.Element {
   return (
-    <Control.Root
+    <Control.Action
       size={size}
       width="full"
       justify="flex-start"
@@ -129,7 +129,7 @@ function Item({ active = false, size = 'md', className, ...props }: Item.Props):
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `List.Item.Props`
 namespace Item {
-  export type Props = Omit<Control.Root.Props<'div'>, 'variant' | 'tone' | 'emphasis' | 'size' | 'shape'> & ItemOwnProps;
+  export type Props = Omit<Control.Action.Props<'div'>, 'variant' | 'tone' | 'emphasis' | 'size' | 'shape'> & ItemOwnProps;
 }
 
 /**
@@ -144,7 +144,7 @@ namespace Item {
  */
 function ItemButton({ active = false, size = 'md', render, className, ...props }: ItemButton.Props): React.JSX.Element {
   return (
-    <Control.Root<'button'>
+    <Control.Action<'button'>
       size={size}
       width="full"
       justify="flex-start"
@@ -160,7 +160,7 @@ function ItemButton({ active = false, size = 'md', render, className, ...props }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `List.ItemButton.Props`
 namespace ItemButton {
-  export type Props = Omit<Control.Root.Props<'button'>, 'variant' | 'tone' | 'emphasis' | 'size' | 'shape'> & ItemOwnProps;
+  export type Props = Omit<Control.Action.Props<'button'>, 'variant' | 'tone' | 'emphasis' | 'size' | 'shape'> & ItemOwnProps;
 }
 
 /** The side of the row an addon sits on. */
@@ -241,7 +241,7 @@ namespace ItemContent {
  */
 function ItemTrigger({ render, className, ...props }: ItemTrigger.Props): React.JSX.Element {
   return (
-    <Control.Root<'button'>
+    <Control.Action<'button'>
       data-list="item-trigger"
       variant="subtle"
       shape="text"
@@ -254,7 +254,7 @@ function ItemTrigger({ render, className, ...props }: ItemTrigger.Props): React.
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `List.ItemTrigger.Props`
 namespace ItemTrigger {
-  export type Props = Omit<Control.Root.Props<'button'>, 'variant' | 'tone' | 'emphasis' | 'size' | 'shape'>;
+  export type Props = Omit<Control.Action.Props<'button'>, 'variant' | 'tone' | 'emphasis' | 'size' | 'shape'>;
 }
 
 /** The row's label. It truncates on one line. */

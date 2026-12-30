@@ -19,7 +19,7 @@ Source: `packages/ds/src/components/dropdown-menu/DropdownMenu.tsx`.
 | Part | Renders | Notes |
 | --- | --- | --- |
 | `Root` | No element | Holds the open state |
-| `Trigger` | [`Control.Root`](control.md) as `button` | A button with the action paint |
+| `Trigger` | [`Control.Action`](control.md) as `button` | A button with the action paint |
 | `Portal` | Base UI portal | Moves the popup to the end of the page |
 | `Positioner` | Base UI positioner | Places the popup against the trigger |
 | `Popup` | Base UI popup | The floating element |
