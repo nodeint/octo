@@ -36,6 +36,7 @@ const VARIANTS = [
   'warning',
   'info',
   'glass',
+  'field',
 ] as const;
 
 /**

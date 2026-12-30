@@ -17,13 +17,15 @@ Source: `packages/ds/src/components/input-group/InputGroup.tsx`.
 
 | Part | Renders | Notes |
 | --- | --- | --- |
-| `Root` | `<div role="group">` | Owns the border, the fill, and the focus ring |
-| `Addon` | `<div role="group">` | Holds icons, `Text`, or `Button` beside the field |
+| `Root` | `Flex` (`<div role="group">`) | Owns the border, the fill, and the focus ring |
+| `Addon` | `Flex` (`<div role="group">`) | Holds icons, `Text`, or `Button` beside the field |
 | `Button` | [`Button`](button.md) | A button inside an addon; `ghost` unless `variant` is set |
 | `Text` | `<span>` | A short text such as `$` or `https://` |
 
-- `Root` sets `data-input-group="root"`, `data-input-group-size`, `data-variant`, and `data-field-width`. It builds on no
-  other component; it sets the `--group-*` tokens its fields and addon buttons read.
+- `Root` sets `data-input-group="root"`, `data-input-group-size`, `data-variant`, and `data-field-width`. It sets the
+  `--group-*` tokens its fields and addon buttons read.
+- `Root` and `Addon` are `Flex`, so they take every `Box` prop. `variant` and `width` on `Root` keep the group's
+  meaning, so `Box`'s own `variant` and `width` are not passed through.
 - `Addon`, `Button`, and `Text` set `data-input-group` to `addon`, `button`, or `text`.
   `Addon` also sets `data-align`.
 - Put an [`Input`](input.md) or [`Textarea`](textarea.md) directly in `Root`. It draws no border of its own and takes
@@ -84,7 +86,8 @@ An icon-only clear button:
 
 ### InputGroup.Root
 
-`InputGroup.Root.Props` is the native `<div>` props without `width`, plus the props below.
+`InputGroup.Root.Props` is every `Box` prop except `variant` and `width`, plus the props below. A `tone` or `emphasis`
+prop replaces the paint that `variant` sets.
 
 | Prop | Values | Default | Notes |
 | --- | --- | --- | --- |
@@ -98,7 +101,7 @@ The invalid ring stays with every variant.
 
 | Part | Props |
 | --- | --- |
-| `InputGroup.Addon` | Native `<div>` props, plus `align`: `inline-start` (default), `inline-end`, `block-start`, `block-end` |
+| `InputGroup.Addon` | Every `Box` prop, plus `align`: `inline-start` (default), `inline-end`, `block-start`, `block-end`. An `onClick` you pass runs before the focus of the input |
 | `InputGroup.Button` | [`Button.Props`](button.md) without `size` and `type`, plus `size` (`xs` default, `sm`, `md`) and `type` (`button` default) |
 | `InputGroup.Text` | Native `<span>` props |
 

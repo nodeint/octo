@@ -165,7 +165,6 @@
 
     /* Fields and addons sit flush: their insets come from the field and addon tokens, not a gap. */
     position: relative;
-    display: flex;
     align-items: center;
     width: var(--field-width, 100%);
     min-width: 0;
@@ -298,10 +297,8 @@
     }
   }
 
+  /* The flex row (display, align, justify) comes from Flex, which the addon renders. */
   [data-input-group='addon'] {
-    display: flex;
-    align-items: center;
-    justify-content: center;
     gap: var(--group-gap);
     cursor: text;
     font-size: var(--role-label-size);
@@ -334,7 +331,6 @@
     &[data-align='block-start'] {
       order: -1;
       width: 100%;
-      justify-content: flex-start;
       padding-inline: var(--group-field-px);
       padding-block-start: var(--group-field-px);
     }
@@ -342,7 +338,6 @@
     &[data-align='block-end'] {
       order: 1;
       width: 100%;
-      justify-content: flex-start;
       padding-inline: var(--group-field-px);
       padding-block-end: var(--group-field-px);
     }

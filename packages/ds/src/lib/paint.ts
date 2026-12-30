@@ -51,6 +51,7 @@ type SurfaceVariant =
   | 'warning'
   | 'info'
   | 'glass'
+  | 'field'
 
 /** The exposed tone and emphasis pairs: every emphasis takes every tone. */
 type SurfaceAxes = { tone: SurfaceTone, emphasis: SurfaceEmphasis }
@@ -70,6 +71,7 @@ const SURFACE_PRESETS: Record<SurfaceVariant, Preset<SurfaceTone, SurfaceEmphasi
   warning: { tone: 'warning', emphasis: 'solid-subtle' },
   info: { tone: 'info', emphasis: 'solid-subtle' },
   glass: { tone: 'base', emphasis: 'glass', bordered: true, shadow: 'floating' },
+  field: { tone: 'base', emphasis: 'field', bordered: true },
 };
 
 /** Resolve a surface preset or axis pair; `fallback` is the component's default preset. */

@@ -13,6 +13,10 @@
   steps, are gone.
 
 - Add the `glass` variant to `InputGroup`, which paints the root with the glass emphasis.
+- Add the `field` variant to `Box`: a bordered surface painted with the field emphasis, as a text field is.
+- `InputGroup.Root` and `InputGroup.Addon` are now `Flex`, so they take every `Box` prop. `variant` and `width` on
+  `Root` keep the group's meaning. An `onClick` passed to `Addon` runs before the input is focused, so it no longer
+  replaces that.
 - **Breaking:** the `--field-bg`, `--field-bg-hover`, `--field-bg-focus`, `--field-bg-disabled` and `--field-fg` paint
   tokens are gone. A text field paints from the `field` emphasis, `data-tone="base" data-emphasis="field"`, which
   `Input`, `Textarea`, `Select.Trigger`, `Toolbar.Input` and `OtpField.Input` set and `InputGroup` takes as its `field` variant.

@@ -75,7 +75,7 @@ Every prop is optional. Value types are exported as `Box.<Name>`, such as `Box.P
 
 | Prop | Values | Notes |
 | --- | --- | --- |
-| `variant` | `primary`, `contrast`, `secondary`, `destructive`, `outline`, `plain`, `subtle`, `success`, `warning`, `info`, `glass` | A preset tone and emphasis |
+| `variant` | `primary`, `contrast`, `secondary`, `destructive`, `outline`, `plain`, `subtle`, `success`, `warning`, `info`, `glass`, `field` | A preset tone and emphasis; `field` paints a bordered text field surface |
 | `tone` | `base`, `primary`, `destructive`, `success`, `warning`, `info`, or a swatch color such as `blue` | Pass with `emphasis` |
 | `emphasis` | `solid`, `solid-subtle`, `ghost`, `ghost-subtle`, `surface`, `surface-elevate`, `surface-secondary`, `glass`, `contrast` | Pass with `tone` |
 

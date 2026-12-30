@@ -4,7 +4,9 @@ import { withDefaultVariant } from '../../lib/action';
 import type { FieldWidth } from '../../lib/field-width';
 import { type GroupFieldVariant, resolveGroupPaint } from '../../lib/group-paint';
 import type { OmitFromUnion } from '../../lib/paint';
+import { Box } from '../box';
 import { Button as ButtonBase } from '../button';
+import { Flex } from '../flex';
 
 type AddonAlign = 'inline-start' | 'inline-end' | 'block-start' | 'block-end'
 type Variant = Exclude<GroupFieldVariant, 'secondary'>
@@ -22,7 +24,11 @@ function focusGroupedInput(event: React.MouseEvent<HTMLDivElement>) {
   event.currentTarget.parentElement?.querySelector('input')?.focus();
 }
 
-/** A field with addons beside its input or textarea. The group owns the border, the fill and the focus ring. */
+/**
+ * A field with addons beside its input or textarea. The group owns the border, the fill and the focus ring.
+ * It is a `Flex`, so it lays out its fields and addons in a row, and takes every `Box` prop. A `tone` or `emphasis`
+ * prop replaces the paint of `variant`.
+ */
 function Root({
   className,
   variant = 'outline',
@@ -32,14 +38,14 @@ function Root({
 }: Root.Props): React.JSX.Element {
   const paint = resolveGroupPaint(variant);
   return (
-    <div
+    <Flex
       role="group"
       data-input-group="root"
       data-input-group-size={size}
       data-variant={variant}
       data-field-width={width}
-      data-tone={paint.tone}
-      data-emphasis={paint.emphasis}
+      tone={paint.tone}
+      emphasis={paint.emphasis}
       className={className}
       {...props}
     />
@@ -48,7 +54,8 @@ function Root({
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `InputGroup.Root.Props`
 namespace Root {
-  export type Props = Omit<React.ComponentProps<'div'>, 'width'> & {
+  /** Every `Box` prop, except `variant` and `width`, which the group reads as its own. */
+  export type Props = OmitFromUnion<Box.Props, 'variant' | 'width'> & {
     /**
      * Sets the border and fill of the group and the colors of its addons. Defaults to outline.
      * A direct Input or Textarea draws none of its own and takes the group's size.
@@ -65,18 +72,26 @@ namespace Root {
   };
 }
 
+/** An addon beside the field. A block addon stacks its content from the start; an inline one centers it. */
 function Addon({
   className,
   align = 'inline-start',
+  onClick,
   ...props
 }: Addon.Props): React.JSX.Element {
+  const isBlock = align === 'block-start' || align === 'block-end';
   return (
-    <div
+    <Flex
       role="group"
       data-input-group="addon"
       data-align={align}
+      align="center"
+      justify={isBlock ? 'flex-start' : 'center'}
       className={className}
-      onClick={focusGroupedInput}
+      onClick={(event: React.MouseEvent<HTMLDivElement>) => {
+        onClick?.(event);
+        focusGroupedInput(event);
+      }}
       {...props}
     />
   );
@@ -84,7 +99,7 @@ function Addon({
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `InputGroup.Addon.Props`
 namespace Addon {
-  export type Props = React.ComponentProps<'div'> & {
+  export type Props = Box.Props & {
     align?: AddonAlign
   };
 }
