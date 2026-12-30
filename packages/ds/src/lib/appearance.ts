@@ -124,15 +124,9 @@ const APPEARANCE_AXES = [
     values: ['small', 'large'],
   },
   {
-    key: 'actionRadius',
-    attribute: 'data-appearance-action-radius',
-    label: 'Action radius',
-    values: ['small', 'large', 'pill'],
-  },
-  {
-    key: 'fieldRadius',
-    attribute: 'data-appearance-field-radius',
-    label: 'Field radius',
+    key: 'controlRadius',
+    attribute: 'data-appearance-control-radius',
+    label: 'Control radius',
     values: ['small', 'large', 'pill'],
   },
   {

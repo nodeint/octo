@@ -44,16 +44,16 @@
     align-items: stretch;
     width: fit-content;
     gap: 0;
-    border-radius: var(--group-radius, var(--action-radius-md));
+    border-radius: var(--group-radius, var(--control-radius-md));
     background-color: var(--tabs-track-bg);
   }
 
   /* The item step by `data-tabs-size`: the height and corner of the list, and the height, inset, gap, icon and corner of each trigger. */
   :where([data-tabs='list'], [data-tabs='list-frame'])[data-tabs-size='sm'] {
     --group-height: var(--control-h-sm);
-    --group-radius: var(--field-radius-sm);
+    --group-radius: var(--control-radius-sm);
     --group-action-height: var(--control-h-sm);
-    --group-action-px: var(--action-inset-xs);
+    --group-action-px: var(--control-inset-xs);
     --group-action-gap: var(--control-gap-xs);
     --group-action-icon: var(--icon-sm);
     --group-action-radius: var(--group-radius);
@@ -61,9 +61,9 @@
 
   :where([data-tabs='list'], [data-tabs='list-frame'])[data-tabs-size='md'] {
     --group-height: var(--control-h-md);
-    --group-radius: var(--field-radius-md);
+    --group-radius: var(--control-radius-md);
     --group-action-height: var(--control-h-md);
-    --group-action-px: var(--action-inset-sm);
+    --group-action-px: var(--control-inset-sm);
     --group-action-gap: var(--control-gap-sm);
     --group-action-icon: var(--icon-md);
     --group-action-radius: var(--group-radius);

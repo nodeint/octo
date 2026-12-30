@@ -8,6 +8,6 @@ describe('findRadius', () => {
   });
 
   test('matches no preset for a mix of radii', () => {
-    expect(findRadius({ surfaceRadius: 'small', actionRadius: 'pill' })).toBeNull();
+    expect(findRadius({ surfaceRadius: 'small', controlRadius: 'pill' })).toBeNull();
   });
 });

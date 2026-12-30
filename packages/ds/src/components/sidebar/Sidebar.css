@@ -92,7 +92,7 @@
 
     /* A group header has a fixed height, so that height is its open size and the fold can animate from it. */
     & [data-sidebar='group-header'] {
-      --sidebar-fold-size: var(--action-height);
+      --sidebar-fold-size: var(--control-height);
     }
 
     /* A row keeps its layout and only its icon moves: the label is cut by the row, which the narrowing width shrinks. */
@@ -143,11 +143,11 @@
        * leads with an addon, such as an avatar, keeps the inset the List gives that addon: it already centers it.
        */
       & [data-sidebar='button'] {
-        width: var(--action-height);
-        margin-inline-start: calc((var(--sidebar-control) - var(--action-height)) / 2);
+        width: var(--control-height);
+        margin-inline-start: calc((var(--sidebar-control) - var(--control-height)) / 2);
 
         &:not(:has(> [data-list='item-addon']:first-child)) {
-          padding-inline-start: calc((var(--action-height) - var(--action-icon)) / 2 - var(--action-border-width));
+          padding-inline-start: calc((var(--control-height) - var(--control-icon)) / 2 - var(--control-border-width));
         }
       }
 

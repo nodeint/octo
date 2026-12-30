@@ -20,8 +20,7 @@ Source: `packages/ds/src/styles/appearance/`. The code list is `@workspace/ds/ap
 | `data-appearance-heading-size` | `small`, `large` | [Typography](typography.md) |
 | `data-appearance-space` | `compact`, `airy` | [Layout](layout.md) |
 | `data-appearance-surface-radius` | `small`, `large` | [Shape](shape.md) |
-| `data-appearance-action-radius` | `small`, `large`, `pill` | [Shape](shape.md) |
-| `data-appearance-field-radius` | `small`, `large`, `pill` | [Shape](shape.md) |
+| `data-appearance-control-radius` | `small`, `large`, `pill` | [Shape](shape.md) |
 | `data-appearance-shadow` | `flat`, `soft` | [Elevation](elevation.md) |
 | `data-appearance-glass` | `soft`, `strong`, `off` | [Glass](glass.md) |
 | `data-appearance-ring-outline` | `thick` | [State](state.md) |

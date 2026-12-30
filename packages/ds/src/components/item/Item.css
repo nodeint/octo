@@ -22,7 +22,7 @@
 
   /* The group does not clip its rows, so a focus halo can show. The first and last row round to the group's inner corner instead. */
   [data-item='group'] {
-    --item-group-inner-radius: max(0px, calc(var(--box-radius) - var(--field-border-width)));
+    --item-group-inner-radius: max(0px, calc(var(--box-radius) - var(--control-border-width)));
 
     & > [data-item='root']:first-child {
       border-start-start-radius: var(--item-group-inner-radius);

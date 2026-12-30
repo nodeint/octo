@@ -15,7 +15,7 @@
   }
 
   [data-tooltip='content']:has([data-kbd='root']) {
-    padding-inline-end: var(--action-inset-xs);
+    padding-inline-end: var(--control-inset-xs);
   }
 
   [data-tooltip='content'] [data-kbd='root'] {

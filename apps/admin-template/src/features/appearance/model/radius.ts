@@ -9,14 +9,14 @@ export const RADIUS_OPTIONS = [
   { value: 'pill', label: 'Pill' },
 ] as const satisfies readonly { value: Radius, label: string }[];
 
-type RadiusKey = Extract<AppearanceKey, 'surfaceRadius' | 'actionRadius' | 'fieldRadius'>;
+type RadiusKey = Extract<AppearanceKey, 'surfaceRadius' | 'controlRadius'>;
 
-/** The three radius axes each choice stands for. A surface has no `pill`, so it takes `large`. */
+/** The two radius axes each choice stands for. A surface has no `pill`, so it takes `large`. */
 const RADIUS_AXES: Readonly<Record<Radius, Readonly<Record<RadiusKey, string | undefined>>>> = {
-  small: { surfaceRadius: 'small', actionRadius: 'small', fieldRadius: 'small' },
-  default: { surfaceRadius: undefined, actionRadius: undefined, fieldRadius: undefined },
-  large: { surfaceRadius: 'large', actionRadius: 'large', fieldRadius: 'large' },
-  pill: { surfaceRadius: 'large', actionRadius: 'pill', fieldRadius: 'pill' },
+  small: { surfaceRadius: 'small', controlRadius: 'small' },
+  default: { surfaceRadius: undefined, controlRadius: undefined },
+  large: { surfaceRadius: 'large', controlRadius: 'large' },
+  pill: { surfaceRadius: 'large', controlRadius: 'pill' },
 };
 
 export function toRadiusChange(radius: Radius): Readonly<Record<RadiusKey, string | undefined>> {
@@ -28,8 +28,7 @@ export function findRadius(appearance: Appearance): Radius | null {
   const match = RADIUS_OPTIONS.find(({ value }) => {
     const axes = RADIUS_AXES[value];
     return appearance.surfaceRadius === axes.surfaceRadius
-      && appearance.actionRadius === axes.actionRadius
-      && appearance.fieldRadius === axes.fieldRadius;
+      && appearance.controlRadius === axes.controlRadius;
   });
   return match?.value ?? null;
 }

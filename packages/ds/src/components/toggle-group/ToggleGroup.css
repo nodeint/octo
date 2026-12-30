@@ -26,7 +26,7 @@
 
   /* Without a frame, the group takes the corner of its toggles. */
   [data-toggle-group='root'][data-control-group-layout='separated'] {
-    border-radius: var(--group-action-radius, var(--action-radius-md));
+    border-radius: var(--group-action-radius, var(--control-radius-md));
   }
 
   /* The border keeps the paint's color at every state, so hover keeps it. */

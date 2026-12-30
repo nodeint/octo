@@ -64,16 +64,11 @@
   --control-h-md: 2.25rem;
   --control-h-lg: 3rem;
 
-  --action-inset-xxs: var(--space-xxs);
-  --action-inset-xs: var(--space-sm);
-  --action-inset-sm: var(--space-sm);
-  --action-inset-md: var(--space-md);
-  --action-inset-lg: var(--space-lg);
-
-  --field-inset-xs: var(--space-xs);
-  --field-inset-sm: var(--space-sm);
-  --field-inset-md: var(--space-md);
-  --field-inset-lg: var(--space-lg);
+  --control-inset-xxs: var(--space-xxs);
+  --control-inset-xs: var(--space-sm);
+  --control-inset-sm: var(--space-sm);
+  --control-inset-md: var(--space-md);
+  --control-inset-lg: var(--space-lg);
 
   --control-gap-xs: 0.25rem;
   --control-gap-sm: 0.25rem;
@@ -92,8 +87,8 @@
   --icon-xl: 1.5rem;
 
   /*
-   * Radius: surface, field, and action share a default scale. An appearance can override each set independently.
-   * surface: cards, panes, menus, dialogs, list rows, media. field: single-line inputs. action: buttons, links, tabs.
+   * Radius: surface and control share a default scale. An appearance can override each set independently.
+   * surface: cards, panes, menus, dialogs, list rows, media. control: buttons, links, tabs, single-line inputs.
    * pill: half the control height. block: a multi-line field or a stack of actions.
    * Components read a set, never a raw value.
    */
@@ -115,25 +110,18 @@
   --surface-radius-md: var(--radius-md);
   --surface-radius-lg: var(--radius-lg);
 
-  --field-radius-xs: var(--radius-xs);
-  --field-radius-sm: var(--radius-sm);
-  --field-radius-md: var(--radius-md);
-  --field-radius-lg: var(--radius-lg);
-  --field-radius-block: var(--radius-lg);
-
-  --action-radius-xs: var(--radius-xs);
-  --action-radius-sm: var(--radius-sm);
-  --action-radius-md: var(--radius-md);
-  --action-radius-lg: var(--radius-lg);
-  --action-radius-block: var(--radius-lg);
+  --control-radius-xs: var(--radius-xs);
+  --control-radius-sm: var(--radius-sm);
+  --control-radius-md: var(--radius-md);
+  --control-radius-lg: var(--radius-lg);
+  --control-radius-block: var(--radius-lg);
 
   /*
-   * Border width: three sets, as with radius, so an appearance can weigh them apart. Components read a set, never a step.
-   * surface: boxes, panes, list rows, tables, modal rules, separators. field: inputs, choice controls, sliders, toolbars.
-   * action: buttons, badges, tabs. A `calc(padding - border)` reads the same set as the border it offsets.
+   * Border width: two sets. Components read a set, never a step.
+   * surface: boxes, panes, list rows, tables, modal rules, separators. control: buttons, badges, tabs, inputs, choice controls,
+   * sliders, toolbars. A `calc(padding - border)` reads the same set as the border it offsets.
    * A stronger line (Box `borderWidth="thick"`, a thick Separator) is twice its set.
    */
   --surface-border-width: 1px;
-  --field-border-width: 1px;
-  --action-border-width:  1px;
+  --control-border-width: 1px;
 }

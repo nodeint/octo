@@ -8,7 +8,7 @@
     align-items: center;
 
     /* The thumb sits --switch-thumb-inset from the outer edge on every side: the border already takes part of it. */
-    padding-inline: calc(var(--switch-thumb-inset) - var(--field-border-width));
+    padding-inline: calc(var(--switch-thumb-inset) - var(--control-border-width));
     border-radius: var(--switch-radius);
   }
 

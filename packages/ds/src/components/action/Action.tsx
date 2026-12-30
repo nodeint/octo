@@ -9,12 +9,12 @@ import type { Box as BoxStyles } from '../box';
 import type { Flex } from '../flex';
 
 /**
- * A size is a preset of height, inline inset, gap, radius and text step (`--action-*` in components/action/Action.css).
+ * A size is a preset of height, inline inset, gap, radius and text step (`--control-*` in components/action/Action.css).
  * A height, padding, gap or radius prop wins over the part of the preset it names.
  */
 type ActionSize = 'xs' | 'sm' | 'md' | 'lg';
 
-/** A step of the action inset scale (`--action-inset-*`). */
+/** A step of the action inset scale (`--control-inset-*`). */
 type ActionPadding = 'xxs' | 'xs' | 'sm' | 'md' | 'lg';
 
 /** A step of the control gap scale (`--control-gap-*`); `0` removes the gap. */
@@ -31,7 +31,7 @@ type ActionShape = 'default' | 'icon' | 'text';
 
 /**
  * `adaptive` rounds the action concentrically with the Box around it; `pill` rounds the ends fully, so an icon
- * action is a circle; else a step of `--action-radius-*`.
+ * action is a circle; else a step of `--control-radius-*`.
  */
 type ActionRadius = BoxStyles.Radius | 'adaptive' | 'pill';
 
@@ -214,8 +214,8 @@ function renderAction({
 }
 
 /**
- * A `div` laid out like a `Box` but sized from the control and action scales: padding reads `--action-inset-*`,
- * gap `--control-gap-*`, height `--control-h-*`, radius and border width `--action-*`. It paints like an
+ * A `div` laid out like a `Box` but sized from the control and action scales: padding reads `--control-inset-*`,
+ * gap `--control-gap-*`, height `--control-h-*`, radius and border width `--control-*`. It paints like an
  * `Action` but is not pressable: no pointer, touch target, hover, pressed, focus or disabled paint. Use it for a
  * label, a chip or a status that must match the controls beside it. Without `variant` or `tone` it is `ghost`.
  */

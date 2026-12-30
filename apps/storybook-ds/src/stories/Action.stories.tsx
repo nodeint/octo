@@ -27,10 +27,10 @@ const meta = {
   argTypes: {
     variant: { control: 'select', options: VARIANTS, description: 'The paint of one button preset. Default `primary`.' },
     size: { control: 'inline-radio', options: SIZES, description: 'A preset of height, inset, gap, radius and text step. A box prop wins over its part.' },
-    p: { control: 'select', options: PADDINGS, description: 'Padding on every side, a step of `--action-inset-*`.' },
+    p: { control: 'select', options: PADDINGS, description: 'Padding on every side, a step of `--control-inset-*`.' },
     gap: { control: 'select', options: GAPS, description: 'Space between children, a step of `--control-gap-*`.' },
     height: { control: 'select', options: SIZES, description: 'Height, a step of `--control-h-*`, or `full`.' },
-    radius: { control: 'select', options: RADII, description: 'Corner radius, a step of `--action-radius-*`, or `pill` for fully rounded ends.' },
+    radius: { control: 'select', options: RADII, description: 'Corner radius, a step of `--control-radius-*`, or `pill` for fully rounded ends.' },
     bordered: { control: 'boolean', description: 'Draws the border in the paint\'s border color.' },
     flush: { control: 'select', options: FLUSHES, description: 'Pulls the action out by its inline padding on one side, or both with `x`.' },
     alignSelf: { control: 'select', options: [undefined, ...ALIGN_SELVES], description: 'The cross axis placement in a flex or grid container. See the `AlignSelves` story.' },
@@ -102,7 +102,7 @@ export const SizeOverrides: Story = {
 };
 
 export const Paddings: Story = {
-  parameters: { docs: { description: { story: 'Every padding step, read from `--action-inset-*`.' } } },
+  parameters: { docs: { description: { story: 'Every padding step, read from `--control-inset-*`.' } } },
   render: () => (
     <Box style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
       {PADDINGS.map((p) => (
@@ -167,7 +167,7 @@ export const Heights: Story = {
 };
 
 export const Radii: Story = {
-  parameters: { docs: { description: { story: 'Every corner radius: the steps read from `--action-radius-*`, and `pill`, which rounds the ends fully.' } } },
+  parameters: { docs: { description: { story: 'Every corner radius: the steps read from `--control-radius-*`, and `pill`, which rounds the ends fully.' } } },
   render: () => (
     <Box style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
       {RADII.map((radius) => (

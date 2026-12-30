@@ -30,10 +30,10 @@
     --group-field-bg-active: var(--bg-active);
 
     /* The frame: the group's own border and fill, and the ring it draws for a field inside. Invalid wins over focus. */
-    width: var(--field-width, 100%);
+    width: var(--control-width, 100%);
     min-width: 0;
     color: var(--fg-muted);
-    border: var(--field-border-width) solid var(--group-invalid-border, var(--input-group-border));
+    border: var(--control-border-width) solid var(--group-invalid-border, var(--input-group-border));
     background: var(--input-group-bg);
     box-shadow: var(--group-invalid-shadow, var(--group-focus-shadow, none));
     outline: var(--group-focus-outline, none);

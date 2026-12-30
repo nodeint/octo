@@ -64,8 +64,8 @@
     gap: var(--group-item-gap, var(--control-gap-xs));
     width: fit-content;
     height: var(--group-item-height, var(--control-h-xs));
-    padding-inline: var(--group-item-px, var(--action-inset-xs));
-    border-radius: var(--group-item-radius, var(--action-radius-xs));
+    padding-inline: var(--group-item-px, var(--control-inset-xs));
+    border-radius: var(--group-item-radius, var(--control-radius-xs));
     background-color: var(--base-bg-secondary);
     color: var(--fg);
     font-size: var(--role-body-sm-size);

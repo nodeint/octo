@@ -63,11 +63,11 @@
   --box-border-width-default: var(--surface-border-width);
 
   &[data-box-scale='action'] {
-    --box-pad-xxs: var(--action-inset-xxs);
-    --box-pad-xs: var(--action-inset-xs);
-    --box-pad-sm: var(--action-inset-sm);
-    --box-pad-md: var(--action-inset-md);
-    --box-pad-lg: var(--action-inset-lg);
+    --box-pad-xxs: var(--control-inset-xxs);
+    --box-pad-xs: var(--control-inset-xs);
+    --box-pad-sm: var(--control-inset-sm);
+    --box-pad-md: var(--control-inset-md);
+    --box-pad-lg: var(--control-inset-lg);
 
     --box-gap-xs: var(--control-gap-xs);
     --box-gap-sm: var(--control-gap-sm);
@@ -79,12 +79,12 @@
     --box-h-md: var(--control-h-md);
     --box-h-lg: var(--control-h-lg);
 
-    --box-radius-xs: var(--action-radius-xs);
-    --box-radius-sm: var(--action-radius-sm);
-    --box-radius-md: var(--action-radius-md);
-    --box-radius-lg: var(--action-radius-lg);
+    --box-radius-xs: var(--control-radius-xs);
+    --box-radius-sm: var(--control-radius-sm);
+    --box-radius-md: var(--control-radius-md);
+    --box-radius-lg: var(--control-radius-lg);
 
-    --box-border-width-default: var(--action-border-width);
+    --box-border-width-default: var(--control-border-width);
   }
 }
 

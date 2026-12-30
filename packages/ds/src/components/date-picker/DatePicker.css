@@ -47,7 +47,7 @@
     caret-color: transparent;
 
     &:first-child {
-      margin-inline-start: calc(var(--action-inset-start) * -1);
+      margin-inline-start: calc(var(--control-inset-start) * -1);
     }
     &[data-placeholder] {
       color: var(--placeholder);

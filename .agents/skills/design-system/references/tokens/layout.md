@@ -29,8 +29,7 @@ Each scale is separate, so a modal or popup can be tuned without moving fields o
 
 - `--control-h-xs` to `--control-h-lg`: control height. One step owns height, inline padding, and gap.
 - `--control-target-min`: touch target. `1rem` for a fine pointer, `2.75rem` for a coarse pointer (`pointer: coarse`).
-- `--action-inset-xxs` to `--action-inset-lg`: inline padding of a button or link.
-- `--field-inset-xs` to `--field-inset-lg`: inline padding of a field.
+- `--control-inset-xxs` to `--control-inset-lg`: inline padding of a control: a button, link, tab, or field.
 - `--control-gap-xs` to `--control-gap-lg`: gap between parts of a control.
 
 ## Icon size

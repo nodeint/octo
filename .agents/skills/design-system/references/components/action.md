@@ -23,8 +23,8 @@ Source: `packages/ds/src/components/action/Action.tsx`.
 | `Box` | `box` | Not pressable; the default `variant` is `ghost` |
 
 - Both parts add `data-box="root"` and `data-box-scale="action"`, so the box props read the action scales:
-  padding from `--action-inset-*`, gap from `--control-gap-*`, height from `--control-h-*`, and radius from
-  `--action-radius-*`.
+  padding from `--control-inset-*`, gap from `--control-gap-*`, height from `--control-h-*`, and radius from
+  `--control-radius-*`.
 - `Root` adds `data-action-interactive`.
 - The paint, `size`, `shape`, `justify`, `underline`, `flush`, and the `adaptive` and `pill` radius become `data-*`
   attributes. They win over the same attributes in the props you pass.
@@ -112,7 +112,7 @@ A pressable row with its own padding and a pill radius. A `div` needs the role a
 | `width` | See [`Box`](box.md) `width` | A step of the `--surface-w-*` scale, or `full` |
 | `height` | `xs`, `sm`, `md`, `lg`, `full`, `auto` | A step of `--control-h-*`, 100%, or the height of the content |
 | `gap` | `0`, `xs`, `sm`, `md`, `lg` | A step of `--control-gap-*` |
-| `p`, `px`, `py`, `pt`, `pb`, `ps`, `pe` | `xxs`, `xs`, `sm`, `md`, `lg` | A step of `--action-inset-*` |
+| `p`, `px`, `py`, `pt`, `pb`, `ps`, `pe` | `xxs`, `xs`, `sm`, `md`, `lg` | A step of `--control-inset-*` |
 | `m`, `mx`, `my`, `mt`, `mb`, `ms`, `me` | See [`Box`](box.md) margin | A step of `--space-*`, `0`, or `auto`; a margin prop on a side wins over `flush` on that side |
 
 The remaining [`Box`](box.md) props apply, except `divided`.

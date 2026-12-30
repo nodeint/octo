@@ -53,7 +53,7 @@
   --scrollbar-thumb-radius: var(--radius-full);
   --scrollbar-thumb: var(--base-border);
   --tooltip-pad-y: var(--control-gap-sm);
-  --tooltip-pad-x: var(--action-inset-xs);
+  --tooltip-pad-x: var(--control-inset-xs);
   --tooltip-gap: var(--control-gap-sm);
   --tooltip-arrow-size: 0.625rem;
   --tooltip-arrow-reach: 0.25rem;

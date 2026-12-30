@@ -24,7 +24,7 @@
     --group-field-border-disabled: var(--border-disabled);
 
     /* The strip draws its border and invalid line at the width of a field's, and its separators in its own color. */
-    --control-group-border-width: var(--field-border-width);
+    --control-group-border-width: var(--control-border-width);
     --control-group-separator: var(--border);
 
     &[data-disabled] {
@@ -67,7 +67,7 @@
   :is([data-toolbar='root'], [data-toolbar='group']) > [data-input-group='root']:has([aria-invalid='true']) {
     position: relative;
     z-index: var(--z-raised);
-    box-shadow: inset 0 0 0 var(--field-border-width) var(--state-invalid-border), var(--state-invalid-shadow);
+    box-shadow: inset 0 0 0 var(--control-border-width) var(--state-invalid-border), var(--state-invalid-shadow);
     outline-color: var(--state-invalid-border);
   }
 

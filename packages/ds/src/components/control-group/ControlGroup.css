@@ -63,81 +63,81 @@
     align-items: stretch;
     width: fit-content;
     gap: var(--group-gap);
-    border-radius: var(--group-radius, var(--action-radius-md));
+    border-radius: var(--group-radius, var(--control-radius-md));
   }
 
   :where([data-control-group='root'][data-control-group-size='xs']) {
     --group-height: var(--control-h-xs);
-    --group-radius: var(--field-radius-xs);
+    --group-radius: var(--control-radius-xs);
 
     --group-field-height: var(--control-h-xs);
-    --group-field-px: var(--field-inset-xs);
+    --group-field-px: var(--control-inset-xs);
     --group-field-gap: var(--control-gap-xs);
-    --group-field-radius: var(--field-radius-xs);
+    --group-field-radius: var(--control-radius-xs);
     --group-action-height: var(--control-h-xs);
-    --group-action-px: var(--action-inset-xs);
+    --group-action-px: var(--control-inset-xs);
     --group-action-gap: var(--control-gap-xs);
     --group-action-icon: var(--icon-xs);
-    --group-action-radius: var(--action-radius-xs);
+    --group-action-radius: var(--control-radius-xs);
     --group-item-height: var(--control-h-xs);
-    --group-item-px: var(--action-inset-xs);
+    --group-item-px: var(--control-inset-xs);
     --group-item-gap: var(--control-gap-xs);
     --group-item-icon: var(--icon-xs);
   }
 
   :where([data-control-group='root'][data-control-group-size='sm']) {
     --group-height: var(--control-h-sm);
-    --group-radius: var(--field-radius-sm);
+    --group-radius: var(--control-radius-sm);
 
     --group-field-height: var(--control-h-sm);
-    --group-field-px: var(--field-inset-sm);
+    --group-field-px: var(--control-inset-sm);
     --group-field-gap: var(--control-gap-sm);
-    --group-field-radius: var(--field-radius-sm);
+    --group-field-radius: var(--control-radius-sm);
     --group-action-height: var(--control-h-sm);
-    --group-action-px: var(--action-inset-sm);
+    --group-action-px: var(--control-inset-sm);
     --group-action-gap: var(--control-gap-sm);
     --group-action-icon: var(--icon-sm);
-    --group-action-radius: var(--action-radius-sm);
+    --group-action-radius: var(--control-radius-sm);
     --group-item-height: var(--control-h-xs);
-    --group-item-px: var(--action-inset-xs);
+    --group-item-px: var(--control-inset-xs);
     --group-item-gap: var(--control-gap-xs);
     --group-item-icon: var(--icon-xs);
   }
 
   :where([data-control-group='root'][data-control-group-size='md']) {
     --group-height: var(--control-h-md);
-    --group-radius: var(--field-radius-md);
+    --group-radius: var(--control-radius-md);
 
     --group-field-height: var(--control-h-md);
-    --group-field-px: var(--field-inset-md);
+    --group-field-px: var(--control-inset-md);
     --group-field-gap: var(--control-gap-md);
-    --group-field-radius: var(--field-radius-md);
+    --group-field-radius: var(--control-radius-md);
     --group-action-height: var(--control-h-md);
-    --group-action-px: var(--action-inset-md);
+    --group-action-px: var(--control-inset-md);
     --group-action-gap: var(--control-gap-md);
     --group-action-icon: var(--icon-md);
-    --group-action-radius: var(--action-radius-md);
+    --group-action-radius: var(--control-radius-md);
     --group-item-height: var(--control-h-sm);
-    --group-item-px: var(--action-inset-xs);
+    --group-item-px: var(--control-inset-xs);
     --group-item-gap: var(--control-gap-xs);
     --group-item-icon: var(--icon-sm);
   }
 
   :where([data-control-group='root'][data-control-group-size='lg']) {
     --group-height: var(--control-h-lg);
-    --group-radius: var(--field-radius-lg);
+    --group-radius: var(--control-radius-lg);
 
     --group-field-height: var(--control-h-lg);
-    --group-field-px: var(--field-inset-lg);
+    --group-field-px: var(--control-inset-lg);
     --group-field-gap: var(--control-gap-lg);
-    --group-field-radius: var(--field-radius-lg);
+    --group-field-radius: var(--control-radius-lg);
     --group-action-height: var(--control-h-lg);
-    --group-action-px: var(--action-inset-lg);
+    --group-action-px: var(--control-inset-lg);
     --group-action-gap: var(--control-gap-lg);
     --group-action-icon: var(--icon-md);
-    --group-action-radius: var(--action-radius-lg);
+    --group-action-radius: var(--control-radius-lg);
     --group-item-height: var(--control-h-md);
-    --group-item-px: var(--action-inset-sm);
+    --group-item-px: var(--control-inset-sm);
     --group-item-gap: var(--control-gap-sm);
     --group-item-icon: var(--icon-md);
   }
@@ -181,7 +181,7 @@
 
   /* The frame's paint and its overlay border are a Box's (bordered="overlay"), at the group's border width. */
   :where([data-control-group='root']) {
-    --box-border-width: var(--control-group-border-width, var(--action-border-width));
+    --box-border-width: var(--control-group-border-width, var(--control-border-width));
   }
 
   /*
@@ -258,7 +258,7 @@
       position: relative;
       z-index: var(--z-raised);
       box-shadow:
-        inset 0 0 0 var(--control-group-border-width, var(--action-border-width)) var(--state-invalid-border),
+        inset 0 0 0 var(--control-group-border-width, var(--control-border-width)) var(--state-invalid-border),
         var(--state-invalid-shadow);
       outline-color: var(--state-invalid-border);
     }
@@ -269,7 +269,7 @@
       position: relative;
       z-index: var(--z-raised);
       box-shadow:
-        inset 0 0 0 var(--control-group-border-width, var(--action-border-width)) var(--state-invalid-border),
+        inset 0 0 0 var(--control-group-border-width, var(--control-border-width)) var(--state-invalid-border),
         var(--state-invalid-shadow);
     }
 
@@ -324,12 +324,12 @@
    */
   [data-control-group='root'][data-divided]:not([data-control-group-layout='separated']) {
     & > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']):has(+ :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root'])) {
-      border-inline-end: var(--control-group-border-width, var(--action-border-width)) solid var(--control-group-separator, var(--base-border));
+      border-inline-end: var(--control-group-border-width, var(--control-border-width)) solid var(--control-group-separator, var(--base-border));
     }
 
     &[data-orientation='vertical'] > :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root']):has(+ :is([data-action='root'], [data-action='box'], [data-field-control='root'], [data-control-group='root'])) {
       border-inline-end: 0;
-      border-bottom: var(--control-group-border-width, var(--action-border-width)) solid var(--control-group-separator, var(--base-border));
+      border-bottom: var(--control-group-border-width, var(--control-border-width)) solid var(--control-group-separator, var(--base-border));
     }
   }
 
@@ -341,7 +341,7 @@
     display: inline-flex;
     align-items: center;
     height: var(--group-action-height, var(--control-h-md));
-    padding-inline: var(--group-action-px, var(--action-inset-md));
+    padding-inline: var(--group-action-px, var(--control-inset-md));
     gap: var(--group-action-gap, var(--control-gap-md));
     white-space: nowrap;
     color: inherit;

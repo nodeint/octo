@@ -11,7 +11,7 @@
   /* A row that folds a list (aria-expanded without a popup) opens in place, so it does not hold the pressed paint. */
   [data-list='item'][aria-expanded='true']:not([aria-haspopup], :hover, :active) {
     background: var(--bg, transparent);
-    border-color: var(--action-border-color, transparent);
+    border-color: var(--control-border-color, transparent);
     color: var(--fg);
   }
 
@@ -53,13 +53,13 @@
   :is([data-action='root'], [data-action='box'])[data-action-size]:not([data-shape='icon'], [data-shape='text']) {
     &:not([data-box-p], [data-box-px], [data-box-ps]):has(> :is([data-list='item-addon'], [data-list='group-header-actions'])[data-align='start']),
     &:not([data-box-p], [data-box-px], [data-box-ps]):has(> :is([data-list='item-addon'], [data-list='group-header-actions']):not([data-align]):first-child) {
-      --action-inset-start: calc(var(--list-addon-padding) + var(--action-border-width));
+      --control-inset-start: calc(var(--list-addon-padding) + var(--control-border-width));
       padding-inline-start: var(--list-addon-padding);
     }
 
     &:not([data-box-p], [data-box-px], [data-box-pe]):has(> :is([data-list='item-addon'], [data-list='group-header-actions'])[data-align='end']),
     &:not([data-box-p], [data-box-px], [data-box-pe]):has(> :not([data-list='item-addon'], [data-list='group-header-actions']) ~ :is([data-list='item-addon'], [data-list='group-header-actions']):not([data-align])) {
-      --action-inset-end: calc(var(--list-addon-padding) + var(--action-border-width));
+      --control-inset-end: calc(var(--list-addon-padding) + var(--control-border-width));
       padding-inline-end: var(--list-addon-padding);
     }
   }
@@ -72,19 +72,19 @@
     &[data-action-size='sm'] {
       --list-addon-height: var(--control-h-xs);
       --list-addon-icon: var(--icon-xs);
-      --list-addon-padding: calc((var(--control-h-sm) - var(--control-h-xs)) / 2 - var(--action-border-width));
+      --list-addon-padding: calc((var(--control-h-sm) - var(--control-h-xs)) / 2 - var(--control-border-width));
     }
 
     &[data-action-size='md'] {
       --list-addon-height: var(--control-h-sm);
       --list-addon-icon: var(--icon-sm);
-      --list-addon-padding: calc((var(--control-h-md) - var(--control-h-sm)) / 2 - var(--action-border-width));
+      --list-addon-padding: calc((var(--control-h-md) - var(--control-h-sm)) / 2 - var(--control-border-width));
     }
 
     &[data-action-size='lg'] {
       --list-addon-height: var(--control-h-md);
       --list-addon-icon: var(--icon-md);
-      --list-addon-padding: calc((var(--control-h-lg) - var(--control-h-md)) / 2 - var(--action-border-width));
+      --list-addon-padding: calc((var(--control-h-lg) - var(--control-h-md)) / 2 - var(--control-border-width));
     }
   }
 
