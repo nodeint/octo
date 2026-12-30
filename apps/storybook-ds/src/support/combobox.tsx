@@ -1,6 +1,5 @@
 import { Combobox } from '@workspace/ds/combobox';
 import { Icon } from '@workspace/ds/icon';
-import { InputGroup } from '@workspace/ds/input-group';
 import { List } from '@workspace/ds/list';
 
 type ComboboxFieldProps = Combobox.Input.Props & {
@@ -15,12 +14,10 @@ export function ComboboxField(
   return (
     <Combobox.InputGroup disabled={disabled} width={width}>
       <Combobox.Input disabled={disabled} {...props} />
-      <InputGroup.Addon align="inline-end">
         <Combobox.InputTrigger disabled={disabled}>
           <Combobox.Icon />
         </Combobox.InputTrigger>
         {showClear ? <Combobox.Clear disabled={disabled}><Icon name="x" /></Combobox.Clear> : null}
-      </InputGroup.Addon>
       {children}
     </Combobox.InputGroup>
   );

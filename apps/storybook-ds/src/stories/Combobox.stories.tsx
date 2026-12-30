@@ -4,7 +4,6 @@ import { Box } from '@workspace/ds/box';
 import { Combobox } from '@workspace/ds/combobox';
 import { Field } from '@workspace/ds/field';
 import { Icon } from '@workspace/ds/icon';
-import { InputGroup } from '@workspace/ds/input-group';
 import { Text } from '@workspace/ds/text';
 import { TextHighlight } from '@workspace/ds/text-highlight';
 import * as React from 'react';
@@ -349,9 +348,7 @@ export const Popup: Story = {
       </Combobox.Trigger>
       <ComboboxSurface>
         <Combobox.InputGroup variant="ghost">
-          <InputGroup.Addon>
-            <Combobox.Icon render={<Icon name="search" />} />
-          </InputGroup.Addon>
+          <Combobox.Icon render={<Icon name="search" />} />
           <Combobox.Input placeholder="Search" aria-label="Search countries" />
         </Combobox.InputGroup>
         <Combobox.Empty>No items found.</Combobox.Empty>
@@ -371,7 +368,7 @@ export const WithInputGroup: Story = {
   parameters: {
     // The popup renders in a portal, so the story opens it in `play` and captures the trigger with its popup.
     screenshot: 'popup',
-    docs: { description: { story: 'An `InputGroup.Addon` in `Combobox.InputGroup` adds to the field, such as a leading icon; the popup lines up with the whole group.' } },
+    docs: { description: { story: 'An icon beside the input in `Combobox.InputGroup` adds to the field; the popup lines up with the whole group.' } },
   },
   play: async ({ canvasElement }) => {
     await userEvent.click(within(canvasElement).getByRole('combobox', { name: 'Timezone' }));
@@ -381,9 +378,7 @@ export const WithInputGroup: Story = {
   render: () => (
     <Combobox.Root items={TIMEZONES}>
       <ComboboxField placeholder="Select a timezone" aria-label="Timezone">
-        <InputGroup.Addon>
-          <Icon name="globe" />
-        </InputGroup.Addon>
+        <Icon name="globe" />
       </ComboboxField>
       <ComboboxSurface>
         <Combobox.Empty>No timezones found.</Combobox.Empty>

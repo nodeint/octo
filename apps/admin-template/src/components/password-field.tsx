@@ -1,7 +1,6 @@
 import { Field } from '@workspace/ds/field';
 import { Flex } from '@workspace/ds/flex';
 import { Icon } from '@workspace/ds/icon';
-import { InputGroup } from '@workspace/ds/input-group';
 import { SensitiveInput } from '@workspace/ds/sensitive-input';
 
 type PasswordFieldProps = {
@@ -31,11 +30,9 @@ export function PasswordField({
       </Flex>
       <SensitiveInput.Root>
         <SensitiveInput.Input id={id} name={name} autoComplete={autoComplete} required />
-        <InputGroup.Addon align="inline-end">
           <SensitiveInput.Toggle aria-label="Show password">
             {({ isRevealed }) => <Icon name={isRevealed ? 'eye-off' : 'eye'} />}
           </SensitiveInput.Toggle>
-        </InputGroup.Addon>
       </SensitiveInput.Root>
       {description && <Field.Description>{description}</Field.Description>}
     </Field.Root>

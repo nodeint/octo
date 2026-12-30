@@ -53,14 +53,10 @@ export default function Login(): React.ReactElement {
         <Stack gap="lg">
           <Field.Root>
             <Field.Label htmlFor="login-email">Work email</Field.Label>
-            <InputGroup.Root variant="glass" px="0">
-              <InputGroup.Addon ps="sm">
-                <Icon name="mail" />
-              </InputGroup.Addon>
+            <InputGroup.Root variant="glass">
+              <Icon name="mail" />
               <Input id="login-email" name="email" type="email" autoComplete="email" placeholder="name@company.com" required />
-              <InputGroup.Addon align="inline-end">
-                <Icon name="check" />
-              </InputGroup.Addon>
+              <Icon name="check" />
             </InputGroup.Root>
           </Field.Root>
 
@@ -70,15 +66,11 @@ export default function Login(): React.ReactElement {
               <LinkButton render={<Link to="/auth/forgot-password" />}>Forgot password?</LinkButton>
             </Flex>
             <SensitiveInput.Root variant="glass">
-              <InputGroup.Addon>
-                <Icon name="lock" />
-              </InputGroup.Addon>
+              <Icon name="lock" />
               <SensitiveInput.Input id="login-password" name="password" autoComplete="current-password" placeholder="Password" required />
-              <InputGroup.Addon align="inline-end">
-                <SensitiveInput.Toggle aria-label="Show password">
-                  <Icon name="eye" />
-                </SensitiveInput.Toggle>
-              </InputGroup.Addon>
+              <SensitiveInput.Toggle aria-label="Show password">
+                <Icon name="eye" />
+              </SensitiveInput.Toggle>
             </SensitiveInput.Root>
           </Field.Root>
 

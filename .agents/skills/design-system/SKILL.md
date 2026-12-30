@@ -114,7 +114,7 @@ In the **Shape** column, `Single` is one component and `Compound` is a namespace
 | [DatePicker](references/components/date-picker.md) | `date-picker` | Compound | A typed date field with a calendar popup, for one date or a span of dates |
 | [Field](references/components/field.md) | `field` | Compound | A form control with its label, description, and error |
 | [Input](references/components/input.md) | `input` | Single | A single-line text field |
-| [InputGroup](references/components/input-group.md) | `input-group` | Compound | A field with icon, text, or button addons |
+| [InputGroup](references/components/input-group.md) | `input-group` | Root | A field with icon, text, or button items beside it |
 | [OtpField](references/components/otp-field.md) | `otp-field` | Compound | A one-time code entered one character per box |
 | [RadioGroup](references/components/radio-group.md) | `radio-group` | Compound | One choice among a few visible options |
 | [Select](references/components/select.md) | `select` | Compound | A single choice from a known list |

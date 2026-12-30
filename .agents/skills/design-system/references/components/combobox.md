@@ -23,10 +23,10 @@ Source: `packages/ds/src/components/combobox/Combobox.tsx`.
 | Part | Renders | Notes |
 | --- | --- | --- |
 | `Root` | No element | Holds the value, the open state, and the typed text |
-| `InputGroup` | [`InputGroup.Root`](input-group.md) | The box of the input and its addons; the popup lines up with it |
+| `InputGroup` | [`InputGroup.Root`](input-group.md) | The box of the input and its items; the popup lines up with it |
 | `Input` | [`Input`](input.md) | The search input |
-| `InputTrigger` | [`InputGroup.Button`](input-group.md) | The icon button that opens the popup |
-| `Clear` | [`InputGroup.Button`](input-group.md) | Clears the value; hides `InputTrigger` beside it |
+| `InputTrigger` | [`Button`](button.md) | The icon button that opens the popup |
+| `Clear` | [`Button`](button.md) | Clears the value; hides `InputTrigger` beside it |
 | `Trigger` | [`Action`](action.md) as a `<button>` | A bordered field that opens the popup |
 | `Value` | No element | The chosen value, or a `placeholder` |
 | `Icon` | [`Icon`](icon.md) | A small chevron unless `render` replaces it |
@@ -79,10 +79,8 @@ const FRAMEWORKS = ['Next.js', 'SvelteKit', 'Nuxt.js', 'Remix', 'Astro'];
 <Combobox.Root items={FRAMEWORKS}>
   <Combobox.InputGroup width="md">
     <Combobox.Input placeholder="Select a framework" aria-label="Framework" />
-    <InputGroup.Addon align="inline-end">
-      <Combobox.InputTrigger><Combobox.Icon /></Combobox.InputTrigger>
-      <Combobox.Clear><Icon name="x" /></Combobox.Clear>
-    </InputGroup.Addon>
+    <Combobox.InputTrigger><Combobox.Icon /></Combobox.InputTrigger>
+    <Combobox.Clear><Icon name="x" /></Combobox.Clear>
   </Combobox.InputGroup>
   <Combobox.Portal>
     <Combobox.Positioner>
@@ -215,8 +213,8 @@ yours and `size`, `shape`, and the paint props do not apply.
 | --- | --- |
 | `Combobox.Value`, `Combobox.Collection`, `Combobox.Portal`, `Combobox.Popup`, `Combobox.Chip`, `Combobox.ChipsInput`, `Combobox.Empty` | Base UI props of the part |
 | `Combobox.Input` | Base UI input props; `render` defaults to an `Input` |
-| `Combobox.InputTrigger` | Base UI trigger props; `render` defaults to a ghost icon `InputGroup.Button` |
-| `Combobox.Clear` | Base UI clear props; `render` defaults to a subtle icon `InputGroup.Button` |
+| `Combobox.InputTrigger` | Base UI trigger props; `render` defaults to a ghost icon `Button` |
+| `Combobox.Clear` | Base UI clear props; `render` defaults to a subtle icon `Button` |
 | `Combobox.ChipRemove` | Base UI props; `render` defaults to a subtle icon `Button` |
 | `Combobox.Icon` | Base UI icon props; `render` defaults to a small `chevron-down` icon |
 | `Combobox.List`, `Combobox.Item`, `Combobox.Group`, `Combobox.GroupLabel` | Base UI props; `render` defaults to the list part in the table above |

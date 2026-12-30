@@ -122,9 +122,7 @@ export const InInputGroup: Story = {
   render: () => (
     <InputGroup.Root>
       <Input aria-label="Message" placeholder="Send a message..." disabled />
-      <InputGroup.Addon align="inline-end">
-        <Spinner />
-      </InputGroup.Addon>
+      <Spinner />
     </InputGroup.Root>
   ),
 };

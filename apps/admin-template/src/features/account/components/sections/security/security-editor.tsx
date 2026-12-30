@@ -1,7 +1,6 @@
 import { Field } from '@workspace/ds/field';
 import { Icon } from '@workspace/ds/icon';
 import { Input } from '@workspace/ds/input';
-import { InputGroup } from '@workspace/ds/input-group';
 import { SensitiveInput } from '@workspace/ds/sensitive-input';
 import { Text } from '@workspace/ds/text';
 
@@ -117,11 +116,9 @@ function PasswordField({ label, name, autoComplete, error, autoFocus }: Password
       <Field.Label>{label}</Field.Label>
       <SensitiveInput.Root>
         <SensitiveInput.Input name={name} autoComplete={autoComplete} autoFocus={autoFocus} />
-        <InputGroup.Addon align="inline-end">
           <SensitiveInput.Toggle aria-label="Show password">
             {({ isRevealed }) => <Icon name={isRevealed ? 'eye-off' : 'eye'} />}
           </SensitiveInput.Toggle>
-        </InputGroup.Addon>
       </SensitiveInput.Root>
       <Field.Error>{error}</Field.Error>
     </Field.Root>

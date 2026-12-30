@@ -21,7 +21,6 @@ import {
 } from '../model/conversation';
 import type { Proposal } from '../model/proposal';
 import { type ScriptId, suggestScripts } from '../model/scripts';
-import { Composer } from './composer';
 import { type ConversationDialog,ConversationDialogs } from './conversation-dialogs';
 import { ConversationList } from './conversation-list';
 import { ConversationNotFound } from './conversation-not-found';
@@ -102,17 +101,15 @@ function Alert({ notice, canRetry, onRetry }: AlertProps): React.JSX.Element {
 
 /**
  * A frame of its own in the main area, which the route asks to fill: the conversation sidebar beside the thread, a
- * drawer below `lg` that the trigger opens. Only the thread scrolls; the sidebar and the composer stay in place.
+ * drawer below `lg` that the trigger opens. Only the thread scrolls; the sidebar stays in place.
  * The thread's area is a region, not a second `main`.
  */
 type ChatLayoutProps = Readonly<{
   list: React.ReactNode
-  /** The field under the thread; `null` where there is no conversation to write in. */
-  composer: React.ReactNode
   children: React.ReactNode
 }>;
 
-function ChatLayout({ list, composer, children }: ChatLayoutProps): React.JSX.Element {
+function ChatLayout({ list, children }: ChatLayoutProps): React.JSX.Element {
   return (
     <Sidebar.Provider mobileBelow="lg" collapsedMode="hidden" defaultWidth={280}>
       <AppShell.Root fit="parent">
@@ -130,11 +127,6 @@ function ChatLayout({ list, composer, children }: ChatLayoutProps): React.JSX.El
             >
               {children}
             </AppShell.Main>
-            {composer === null ? null : (
-              <Flex direction="column" width="full" maxWidth="4xl" alignSelf="center" px="lg" pb="lg">
-                {composer}
-              </Flex>
-            )}
           </Flex>
         </AppShell.Body>
       </AppShell.Root>
@@ -142,11 +134,11 @@ function ChatLayout({ list, composer, children }: ChatLayoutProps): React.JSX.El
   );
 }
 
-/** The conversation list, the thread with its steps, the suggestions and the composer. */
+/** The conversation list, the thread with its steps and the suggestions. */
 export function ChatView(props: ChatViewProps): React.JSX.Element {
   const { conversations, now, currentId, conversation, isDemoError } = props;
   const saved = readSaved(conversation);
-  const { live, notice, canSend, send, stop } = useAnswerStream({
+  const { live, notice, canSend, send } = useAnswerStream({
     conversationId: currentId,
     savedTurns: saved.turns.length,
     isSavedAnswering: saved.isAnswering,
@@ -191,21 +183,10 @@ export function ChatView(props: ChatViewProps): React.JSX.Element {
   );
 
   if (conversation === null) {
-    return <ChatLayout list={list} composer={null}><ConversationNotFound />{dialogs}</ChatLayout>;
+    return <ChatLayout list={list}><ConversationNotFound />{dialogs}</ChatLayout>;
   }
   return (
-    <ChatLayout
-      list={list}
-      composer={(
-        <Composer
-          fieldRef={fieldRef}
-          isAnswering={live !== null && !live.isSettling}
-          canSend={canSend}
-          onSend={(message) => isSubmitted(message, null)}
-          onStop={stop}
-        />
-      )}
-    >
+    <ChatLayout list={list}>
       <Stack gap="xl" flex="1">
         {turns.length === 0
           ? <EmptyChat />

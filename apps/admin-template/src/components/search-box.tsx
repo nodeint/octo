@@ -57,7 +57,7 @@ export function SearchBox({ value, onChange, placeholder, label }: SearchBoxProp
 
   return (
     <InputGroup.Root width="md">
-      <InputGroup.Addon><Icon name="search" /></InputGroup.Addon>
+      <Icon name="search" />
       <Input
         ref={inputRef}
         value={text}
@@ -65,7 +65,7 @@ export function SearchBox({ value, onChange, placeholder, label }: SearchBoxProp
         placeholder={placeholder}
         aria-label={label}
       />
-      <InputGroup.Addon align="inline-end"><Kbd.Root>{SEARCH_SHORTCUT}</Kbd.Root></InputGroup.Addon>
+      <Kbd.Root>{SEARCH_SHORTCUT}</Kbd.Root>
     </InputGroup.Root>
   );
 }

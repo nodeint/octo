@@ -189,13 +189,9 @@ export const InInputGroup: Story = {
       </Empty.Header>
       <Empty.Content>
         <InputGroup.Root>
-          <InputGroup.Addon>
-            <Icon name="search" />
-          </InputGroup.Addon>
+          <Icon name="search" />
           <Input aria-label="Search pages" placeholder="Try searching for pages..." />
-          <InputGroup.Addon align="inline-end">
             <Kbd.Root>/</Kbd.Root>
-          </InputGroup.Addon>
         </InputGroup.Root>
         <Empty.Description>
           Need help? <LinkButton href="#support">Contact support</LinkButton>

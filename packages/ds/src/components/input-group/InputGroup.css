@@ -1,139 +1,13 @@
 /*
- * The root sets the `--group-*` tokens its fields and addon buttons read: the size steps, the reset of the paint of a
- * group around it, and the focus and invalid ring. It builds on no other component. This sheet paints the group's
- * own border and fill.
- * DOM contract:
- * - root data-input-group=root, data-variant=field|outline|ghost, data-disabled
- * - addon data-input-group=addon, data-align=inline-start|inline-end|block-start|block-end
- * - fields: direct children with the field-control class. The group paints the border, fill and focus and hands its
- *   fields tokens (--group-field-*) that turn their own paint off and pass the group's size and addon insets.
- *   The group never names a field's element or class.
- * Single line: fixed control height and centered items.
- * Multi line (textarea or block addon): auto height, a column, stretched items, so the width is
- * definite for field-sizing and for a Collapsible's measured height.
+ * A field with items beside its input, on ControlGroup's inset layout: the layout, size, padding and item step come
+ * from ControlGroup. This sheet paints the group's border and fill, and the ring the group draws for a field inside it.
+ * DOM contract: root data-input-group=root, data-variant=outline|ghost|field|glass, data-field-width, data-disabled
+ * The fields inside are direct children with data-field-control=root: they paint nothing of their own.
  */
 @layer components {
-  /*
-   * A group takes no paint or ring from a group around it. Each token resets to `initial`, so the fields and addon
-   * buttons inside paint from their own tokens. `:where()` keeps the reset at zero specificity, below the rules that
-   * follow.
-   */
-  :where([data-input-group='root']) {
-    --group-action-bg: initial;
-    --group-action-fg: initial;
-    --group-action-border: initial;
-    --group-action-bg-hover: initial;
-    --group-action-fg-hover: initial;
-    --group-action-border-hover: initial;
-    --group-action-fg-active: initial;
-    --group-action-border-active: initial;
-    --group-action-bg-active: initial;
-    --group-action-fg-disabled: initial;
-    --group-action-bg-disabled: initial;
-    --group-action-border-disabled: initial;
-    --group-field-bg: initial;
-    --group-field-fg: initial;
-    --group-field-fg-subtle: initial;
-    --group-field-border: initial;
-    --group-field-bg-hover: initial;
-    --group-field-fg-hover: initial;
-    --group-field-border-hover: initial;
-    --group-field-bg-focus: initial;
-    --group-field-fg-focus: initial;
-    --group-field-border-focus: initial;
-    --group-field-fg-active: initial;
-    --group-field-border-active: initial;
-    --group-field-bg-active: initial;
-    --group-field-bg-disabled: initial;
-    --group-field-border-disabled: initial;
-    --group-field-border-width: initial;
-    --group-field-shadow-focus: initial;
-    --group-field-shadow-invalid: initial;
-    --group-field-outline-focus: initial;
-    --group-focus-shadow: initial;
-    --group-focus-outline: initial;
-    --group-invalid-border: initial;
-    --group-invalid-shadow: initial;
-  }
-
-  /* The size steps: the group's own height and corner, its fields' and its addon buttons' item step. */
-  :where([data-input-group='root'][data-input-group-size='xs']) {
-    --group-height: var(--control-h-xs);
-    --group-radius: var(--field-radius-xs);
-
-    --group-field-height: var(--control-h-xs);
-    --group-field-px: var(--field-inset-xs);
-    --group-field-gap: var(--control-gap-xs);
-    --group-field-radius: var(--field-radius-xs);
-    --group-item-height: var(--control-h-xs);
-    --group-item-px: var(--action-inset-xs);
-    --group-item-gap: var(--control-gap-xs);
-    --group-item-icon: var(--icon-xs);
-  }
-
-  :where([data-input-group='root'][data-input-group-size='sm']) {
-    --group-height: var(--control-h-sm);
-    --group-radius: var(--field-radius-sm);
-
-    --group-field-height: var(--control-h-sm);
-    --group-field-px: var(--field-inset-sm);
-    --group-field-gap: var(--control-gap-sm);
-    --group-field-radius: var(--field-radius-sm);
-    --group-item-height: var(--control-h-xs);
-    --group-item-px: var(--action-inset-xs);
-    --group-item-gap: var(--control-gap-xs);
-    --group-item-icon: var(--icon-xs);
-  }
-
-  :where([data-input-group='root'][data-input-group-size='md']) {
-    --group-height: var(--control-h-md);
-    --group-radius: var(--field-radius-md);
-
-    --group-field-height: var(--control-h-md);
-    --group-field-px: var(--field-inset-md);
-    --group-field-gap: var(--control-gap-md);
-    --group-field-radius: var(--field-radius-md);
-    --group-item-height: var(--control-h-sm);
-    --group-item-px: var(--action-inset-xs);
-    --group-item-gap: var(--control-gap-xs);
-    --group-item-icon: var(--icon-sm);
-  }
-
-  :where([data-input-group='root'][data-input-group-size='lg']) {
-    --group-height: var(--control-h-lg);
-    --group-radius: var(--field-radius-lg);
-
-    --group-field-height: var(--control-h-lg);
-    --group-field-px: var(--field-inset-lg);
-    --group-field-gap: var(--control-gap-lg);
-    --group-field-radius: var(--field-radius-lg);
-    --group-item-height: var(--control-h-md);
-    --group-item-px: var(--action-inset-sm);
-    --group-item-gap: var(--control-gap-sm);
-    --group-item-icon: var(--icon-md);
-  }
-
-  /* The ring of a focused or invalid field is drawn by the group, which reads the field's state through :has(). */
-  :where([data-input-group='root']:has(> :focus-visible)) {
-    --group-focus-shadow: var(--state-focus-shadow);
-    --group-focus-outline: var(--state-focus-outline);
-  }
-
-  :where([data-input-group='root']:has([aria-invalid='true'])) {
-    --group-invalid-border: var(--state-invalid-border);
-    --group-invalid-shadow: var(--state-invalid-shadow);
-  }
-
-  /* A focused field is raised above its addons, so its ring is whole. */
-  [data-input-group='root'] > [data-field-control='root']:focus-visible {
-    position: relative;
-    z-index: var(--z-raised);
-  }
-
   [data-input-group='root'] {
-    /* Tokens for the fields inside: no paint of their own and a flexing width. Size comes from the group's size. */
+    /* The fields inside take no fill, border or ring of their own; the group draws them. */
     --group-field-bg: transparent;
-    /* The group paints hover and focus fill on itself (field variant, below); a field inside never fills on its own. */
     --group-field-bg-hover: transparent;
     --group-field-bg-focus: transparent;
     --group-field-bg-disabled: transparent;
@@ -142,137 +16,70 @@
     --group-field-border-width: 0;
     --group-field-shadow-focus: none;
     --group-field-shadow-invalid: none;
-    /* The group draws the ring. A ghost group draws none, so its field keeps an outline for forced-colors mode. */
     --group-field-outline-focus: var(--ring-outline-width) solid transparent;
     --group-field-flex: 1 1 0%;
-    --group-field-resize: none;
-    --group-field-radius: 0;
-    /*
-     * The group takes field tokens from its size, and its fields draw no corner of their own.
-     * `initial` on the group root makes the inherited paint tokens invalid, so an input group inside another group
-     * keeps its own: addon buttons paint their own variant.
-     * Addon buttons take the group's item step (--group-item-*), one below the group's own, so they fit inside its border.
-     * A button's own size prop no longer changes its height, padding, gap, icon or radius.
-     */
-    --group-action-height: var(--group-item-height);
-    --group-action-px: var(--group-item-px);
-    --group-action-gap: var(--group-item-gap);
-    --group-action-icon: var(--group-item-icon);
-    --group-action-radius: var(--group-item-radius);
-    --group-gap: var(--control-gap-sm);
-    --group-px: calc((var(--group-height) - var(--group-item-height)) / 2);
-    --group-item-radius: max(0px, calc(var(--group-radius) - var(--group-px)));
+    --group-field-fg: var(--fg);
+    --group-field-fg-subtle: var(--fg-subtle);
+    --group-field-fg-hover: var(--fg-hover);
+    --group-field-fg-active: var(--fg-active);
+    --group-field-border-hover: var(--border-hover);
+    --group-field-border-active: var(--border-active);
+    --group-field-bg-active: var(--bg-active);
 
-    /* Fields and addons sit flush: their insets come from the field and addon tokens, not a gap. */
-    position: relative;
-    align-items: center;
+    /* The frame: the group's own border and fill, and the ring it draws for a field inside. Invalid wins over focus. */
     width: var(--field-width, 100%);
     min-width: 0;
-    gap: var(--group-gap);
-    height: var(--group-field-height);
-    /* The ring tokens come from ControlGroup; invalid wins over focus. */
+    color: var(--fg-muted);
     border: var(--field-border-width) solid var(--group-invalid-border, var(--input-group-border));
-    border-radius: var(--group-radius);
     background: var(--input-group-bg);
-    color: var(--group-field-fg);
     box-shadow: var(--group-invalid-shadow, var(--group-focus-shadow, none));
     outline: var(--group-focus-outline, none);
     outline-color: var(--group-invalid-border, var(--ring-color));
     outline-offset: var(--ring-outline-offset);
-    /* Color comes from data-variant (below). Focus and invalid halos come from the group's own data-tone. */
     transition-property: color, background-color, border-color, box-shadow;
     transition-duration: var(--default-transition-duration);
     transition-timing-function: var(--default-transition-timing-function);
 
-    /* The colors its fields read for text and states. Border, fill and disabled paint are zeroed above. */
-    &[data-tone] {
-      --group-field-fg: var(--fg);
-      --group-field-fg-subtle: var(--fg-subtle);
-      --group-field-fg-hover: var(--fg-hover);
-      --group-field-border-hover: var(--border-hover);
-      --group-field-fg-focus: var(--fg-hover);
-      --group-field-border-focus: var(--border-hover);
-      --group-field-fg-active: var(--fg-active);
-      --group-field-border-active: var(--border-active);
-      --group-field-bg-active: var(--bg-active);
-    }
-
-    /*
-     * Group variants: data-variant sets the group's own border and fill (--input-group-*). The colors its fields
-     * read come from the paint (above), except in `field`, which has no paint and keeps its own.
-     */
     &[data-variant='outline'] {
-      --input-group-divider: var(--base-border);
       --input-group-bg: transparent;
       --input-group-border: var(--base-border);
       --input-group-bg-disabled: transparent;
       --input-group-border-disabled: var(--base-border);
     }
 
+    /* No border or fill, so no ring either: the surface around the group frames the field. */
     &[data-variant='ghost'] {
-      --input-group-divider: var(--base-border);
       --input-group-bg: transparent;
       --input-group-border: transparent;
       --input-group-bg-disabled: transparent;
       --input-group-border-disabled: transparent;
-
-      /* No border or fill, so no focus ring either: the surface around the group frames the field. */
       --group-focus-shadow: initial;
       --group-focus-outline: initial;
     }
 
-    /*
-     * glass: the root takes the glass emphasis (data-emphasis='glass' from the preset): its gradient fill is an image, its
-     * edge is the glass border and its blur is the emphasis's backdrop. The group keeps its ring and adds the top highlight.
-     * No floating shadow: a field sits in a form, not above the page.
-     */
-    &[data-variant='glass'] {
-      --input-group-divider: var(--base-border);
-      --input-group-bg: transparent;
-      --input-group-border: var(--border);
-      --input-group-bg-disabled: transparent;
-      --input-group-border-disabled: var(--border-disabled);
-      background: var(--bg);
-      box-shadow: var(--highlight), var(--group-invalid-shadow, var(--group-focus-shadow, 0 0 #0000));
-    }
-
-    /* field: paints like a standalone Input or Select (styles/recipes/field-control.css), so a group sits level with them. */
+    /* A field paints like a bare Input, so a group sits level with one. Hover and focus keep the field fill. */
     &[data-variant='field'] {
-      --input-group-divider: var(--base-border);
       --input-group-bg: var(--bg);
       --input-group-border: var(--base-border);
       --input-group-bg-disabled: var(--bg-disabled);
       --input-group-border-disabled: var(--base-border-muted);
-      --group-field-fg: var(--fg);
-      --group-field-fg-subtle: var(--base-fg-subtle);
-      --group-field-fg-hover: var(--fg-hover);
-      --group-field-border-hover: var(--base-border);
-      --group-field-fg-active: var(--fg-active);
-      --group-field-border-active: var(--base-border);
-      --group-field-bg-active: var(--bg-active);
 
-      /* Hover and focus fill, as a bare Input has them. The focus border and halo come from the group's ring tokens. Focus comes last and wins. */
-      &:hover:not([data-disabled], :has(> [data-field-control='root']:disabled)) {
+      &:hover:not([data-disabled]) {
         background: var(--bg-hover);
       }
 
-      &:has(> [data-field-control='root']:focus):not([data-disabled], :has(> [data-field-control='root']:disabled)) {
+      &:has(> [data-field-control='root']:focus):not([data-disabled]) {
         background: var(--bg);
       }
     }
 
-    /* Multi line (block addon or textarea): auto height and stretched items, with the block corner. */
-    &:has(> [data-align='block-end']),
-    &:has(> [data-align='block-start']),
-    &:has(> [data-textarea='root']) {
-      height: auto;
-      align-items: stretch;
-      border-radius: var(--field-radius-block);
-    }
-
-    &:has(> [data-align='block-end']),
-    &:has(> [data-align='block-start']) {
-      flex-direction: column;
+    /* Glass: the translucent fill of the surface, its top highlight, and no floating shadow: a field sits in a form. */
+    &[data-variant='glass'] {
+      --input-group-bg: var(--bg);
+      --input-group-border: var(--border);
+      --input-group-bg-disabled: transparent;
+      --input-group-border-disabled: var(--border-disabled);
+      box-shadow: var(--highlight), var(--group-invalid-shadow, var(--group-focus-shadow, 0 0 #0000));
     }
 
     &[data-disabled],
@@ -281,81 +88,10 @@
       background: var(--input-group-bg-disabled);
       color: var(--fg-muted);
     }
-
-    /*
-     * A field's own inline padding would double the addon's inset (the addon pads its outer edge), so it is 0 on a side that
-     * has an addon. Only an addon that ends in a button or kbd on the field's side gets an inset back; a text addon reads as
-     * part of the line.
-     */
-
-    &:has(> [data-align='inline-start']) {
-      --group-field-padding-inline-start: 0;
-    }
-
-    &:has(> [data-align='inline-end']) {
-      --group-field-padding-inline-end: 0;
-    }
   }
 
-  /* The flex row (display, align, justify) comes from Flex, which the addon renders. */
-  [data-input-group='addon'] {
-    gap: var(--group-gap);
-    cursor: text;
-    font-size: var(--role-label-size);
-    line-height: var(--role-label-leading);
-    letter-spacing: var(--role-label-tracking);
-    font-weight: var(--role-label-weight);
+  /* Text beside the input reads as a muted label, as an addon did. */
+  [data-input-group='root'] > [data-control-group='text'] {
     color: var(--fg-muted);
-    user-select: none;
-
-    /* a direct-child button or kbd tucks toward the edge */
-    &[data-align='inline-start'] {
-      order: -1;
-      padding-inline-start: calc(var(--group-field-px) / 2);
-      &:has(button:first-child),
-      &:has(kbd:first-child)  {
-        padding-inline-start: var(--group-px);
-      }
-    }
-
-    &[data-align='inline-end'] {
-      order: 1;
-
-      padding-inline-end: calc(var(--group-field-px) / 2);
-      &:has(button:last-child),
-      &:has(kbd:last-child) {
-        padding-inline-end: var(--group-px);
-      }
-    }
-
-    &[data-align='block-start'] {
-      order: -1;
-      width: 100%;
-      padding-inline: var(--group-field-px);
-      padding-block-start: var(--group-field-px);
-    }
-
-    &[data-align='block-end'] {
-      order: 1;
-      width: 100%;
-      padding-inline: var(--group-field-px);
-      padding-block-end: var(--group-field-px);
-    }
-
-  }
-
-  [data-input-group='button'] {
-    display: flex;
-  }
-
-  [data-input-group='text'] {
-    display: flex;
-    align-items: center;
-    gap: var(--group-gap);
-    font-size: var(--role-description-size);
-    line-height: var(--role-description-leading);
-    letter-spacing: var(--role-description-tracking);
-    font-weight: var(--role-description-weight);
-    color: var(--fg-subtle);
   }
 }

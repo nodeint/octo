@@ -1,6 +1,7 @@
 # InputGroup
 
-`InputGroup` is a field with icon, text, or button addons beside its input or textarea.
+`InputGroup` is a field with items beside its input: an icon, text, or a button. It is a `ControlGroup` in its `inset`
+layout, so the items sit inside one frame at the item step.
 
 Source: `packages/ds/src/components/input-group/InputGroup.tsx`.
 
@@ -8,64 +9,55 @@ Source: `packages/ds/src/components/input-group/InputGroup.tsx`.
 
 - Use `InputGroup` for a search box with an icon, a price with a currency, a URL with a prefix, or a field with a
   clear button.
-- Use [`Input`](input.md) or [`Textarea`](textarea.md) alone when the field has no addon.
+- Use [`Input`](input.md) alone when the field has no item beside it.
 - Use [`SensitiveInput`](sensitive-input.md) for a password or an API key; it builds on `InputGroup`.
+- A multi-line field has no `InputGroup`: put the actions under a [`Textarea`](textarea.md) in a `Flex` row.
 
 ## Markup
 
-`InputGroup` is a compound component with four parts.
+`InputGroup.Root` is the only part. The items are plain children of the group, next to the `Input`:
 
-| Part | Renders | Notes |
-| --- | --- | --- |
-| `Root` | `Flex` (`<div role="group">`) | Owns the border, the fill, and the focus ring |
-| `Addon` | `Flex` (`<div role="group">`) | Holds icons, `Text`, or `Button` beside the field |
-| `Button` | [`Button`](button.md) | A button inside an addon; `ghost` unless `variant` is set |
-| `Text` | `<span>` | A short text such as `$` or `https://` |
+| Item | Use |
+| --- | --- |
+| [`Input`](input.md) | The field; it draws no border or fill of its own and takes the group's size |
+| `Icon` | An icon before or after the field |
+| [`ControlGroup.Text`](control-group.md) | A short text such as `$` or `https://` |
+| [`Button`](button.md) | An action; `variant="ghost"` sits inside the frame without a border |
+| `kbd` or [`Kbd`](kbd.md) | A key hint |
 
-- `Root` sets `data-input-group="root"`, `data-input-group-size`, `data-variant`, and `data-field-width`. It sets the
-  `--group-*` tokens its fields and addon buttons read.
-- `Root` and `Addon` are `Flex`, so they take every `Box` prop. `variant` and `width` on `Root` keep the group's
-  meaning, so `Box`'s own `variant` and `width` are not passed through.
-- `Addon`, `Button`, and `Text` set `data-input-group` to `addon`, `button`, or `text`.
-  `Addon` also sets `data-align`.
-- Put an [`Input`](input.md) or [`Textarea`](textarea.md) directly in `Root`. It draws no border of its own and takes
-  the group's size.
-- `inline-start` and `inline-end` addons sit beside the field. `block-start` and `block-end` addons sit above or
-  under it, and make the group a column.
-- Pressing an addon, except a button in it, focuses the input.
-- `Button` takes the group's item step, one below the group's size, so it fits inside the border.
+- `InputGroup.Root` sets `data-input-group="root"`, `data-variant`, and `data-field-width`, and renders
+  `ControlGroup.Root variant="inset"`. It sets the frame's paint and the ring it draws for a field inside.
+- Items keep their own look. A `Button` takes the group's item step (`--group-item-*`); its own `size` does not change its
+  height inside the group.
+- Items are a row: the group has no block layout and no `align` prop.
+- Clicking an item does not focus the input.
 
 ## Examples
 
 A search field with a leading icon and a trailing button:
 
 ```tsx
+import { Button } from '@workspace/ds/button';
 import { Icon } from '@workspace/ds/icon';
 import { Input } from '@workspace/ds/input';
 import { InputGroup } from '@workspace/ds/input-group';
 
 <InputGroup.Root>
-  <InputGroup.Addon>
-    <Icon name="search" />
-  </InputGroup.Addon>
+  <Icon name="search" />
   <Input placeholder="Search" aria-label="Search" />
-  <InputGroup.Addon align="inline-end">
-    <InputGroup.Button>Search</InputGroup.Button>
-  </InputGroup.Addon>
+  <Button variant="ghost" size="xs">Search</Button>
 </InputGroup.Root>
 ```
 
-A price with text addons:
+A price with text items:
 
 ```tsx
+import { ControlGroup } from '@workspace/ds/control-group';
+
 <InputGroup.Root width="md">
-  <InputGroup.Addon>
-    <InputGroup.Text>$</InputGroup.Text>
-  </InputGroup.Addon>
+  <ControlGroup.Text>$</ControlGroup.Text>
   <Input aria-label="Price" placeholder="0.00" />
-  <InputGroup.Addon align="inline-end">
-    <InputGroup.Text>USD</InputGroup.Text>
-  </InputGroup.Addon>
+  <ControlGroup.Text>USD</ControlGroup.Text>
 </InputGroup.Root>
 ```
 
@@ -74,11 +66,9 @@ An icon-only clear button:
 ```tsx
 <InputGroup.Root size="sm">
   <Input aria-label="Filter" />
-  <InputGroup.Addon align="inline-end">
-    <InputGroup.Button shape="icon" aria-label="Clear">
-      <Icon name="x" />
-    </InputGroup.Button>
-  </InputGroup.Addon>
+  <Button variant="ghost" shape="icon" aria-label="Clear">
+    <Icon name="x" />
+  </Button>
 </InputGroup.Root>
 ```
 
@@ -86,24 +76,16 @@ An icon-only clear button:
 
 ### InputGroup.Root
 
-`InputGroup.Root.Props` is every `Box` prop except `variant` and `width`, plus the props below. A `tone` or `emphasis`
-prop replaces the paint that `variant` sets.
+`InputGroup.Root.Props` is every `ControlGroup.Root` prop except the frame and layout props the group sets itself
+(`variant`, `size`, `width`, `tone`, `emphasis`, `bordered`, `orientation`, `divided`, `contrast`), plus the props below.
+`Box` style props such as `px` are not accepted.
 
 | Prop | Values | Default | Notes |
 | --- | --- | --- | --- |
 | `variant` | `outline`, `ghost`, `field`, `glass` | `outline` | The border and fill; `ghost` has no border, fill, or focus ring; `glass` is a translucent fill over the backdrop, for a surface that already floats |
-| `size` | `xs`, `sm`, `md`, `lg` | `md` | One step of the control scale; the field inside takes it |
+| `size` | `xs`, `sm`, `md`, `lg` | `md` | One step of the control scale; the items inside take the item step, one below it |
 | `width` | `hug`, `xs` to `5xl`, `full`, `screen` | unset | `hug` fits the content; unset fills the parent |
 
 The invalid ring stays with every variant.
 
-### Other parts
-
-| Part | Props |
-| --- | --- |
-| `InputGroup.Addon` | Every `Box` prop, plus `align`: `inline-start` (default), `inline-end`, `block-start`, `block-end`. An `onClick` you pass runs before the focus of the input |
-| `InputGroup.Button` | [`Button.Props`](button.md) without `size` and `type`, plus `size` (`xs` default, `sm`, `md`) and `type` (`button` default) |
-| `InputGroup.Text` | Native `<span>` props |
-
-The value types are exported as `InputGroup.Variant`, `InputGroup.Size`, `InputGroup.AddonAlign`, and
-`InputGroup.ButtonSize`.
+The value types are exported as `InputGroup.Variant` and `InputGroup.Size`.

@@ -169,7 +169,7 @@ function InputTrigger({ render, ...props }: InputTrigger.Props): React.JSX.Eleme
     <ComboboxPrimitive.Trigger
       data-combobox="input-trigger"
       data-combobox-pressed-reset=""
-      render={render ?? <InputGroupParts.Button size="xs" shape="icon" variant="ghost" />}
+      render={render ?? <Button size="xs" shape="icon" variant="ghost" />}
       {...props}
     />
   );
@@ -181,7 +181,7 @@ namespace InputTrigger {
 }
 
 function Clear({ render, ...props }: Clear.Props): React.JSX.Element {
-  return <ComboboxPrimitive.Clear data-combobox="clear" render={render ?? <InputGroupParts.Button variant="subtle" size="xs" shape="icon" />} {...props} />;
+  return <ComboboxPrimitive.Clear data-combobox="clear" render={render ?? <Button variant="subtle" size="xs" shape="icon" />} {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Combobox.Clear.Props`

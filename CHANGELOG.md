@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Breaking:** `InputGroup` is a `ControlGroup` in its `inset` layout. `InputGroup.Addon`, `InputGroup.Button` and
+  `InputGroup.Text` are gone: put icons, `ControlGroup.Text` and `Button` directly in `InputGroup.Root` beside the `Input`.
+  The `align` prop and the block layout (`block-start`, `block-end`) are gone; a multi-line field has no `InputGroup`.
+  `Combobox`, `DatePicker` and `SensitiveInput` keep their props.
 - **Breaking:** `variant="contrast"` and `emphasis="contrast"` are gone. Add the `contrast` prop instead, on `Box`,
   `Action`, `Button`, `Toolbar` and `ControlGroup`: it flips the element's color scheme against the page, so
   `emphasis="surface"` with `contrast` paints the inverse of the page. `Button` accepts `tone="base" emphasis="surface"`.

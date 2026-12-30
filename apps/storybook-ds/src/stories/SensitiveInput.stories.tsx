@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Field } from '@workspace/ds/field';
 import { Icon } from '@workspace/ds/icon';
-import { InputGroup } from '@workspace/ds/input-group';
 import { SensitiveInput } from '@workspace/ds/sensitive-input';
 import { expect, fn, spyOn, userEvent } from 'storybook/test';
 
@@ -22,14 +21,12 @@ function Secret({ input, copy, ...props }: SecretProps): React.JSX.Element {
   return (
     <SensitiveInput.Root {...props}>
       <SensitiveInput.Input {...input} />
-      <InputGroup.Addon align="inline-end">
         <SensitiveInput.Toggle aria-label="Show value">
           {({ isRevealed }) => <Icon name={isRevealed ? 'eye-off' : 'eye'} />}
         </SensitiveInput.Toggle>
         <SensitiveInput.Copy aria-label="Copy value" {...copy}>
           {({ isCopied }) => <Icon name={isCopied ? 'check' : 'copy'} />}
         </SensitiveInput.Copy>
-      </InputGroup.Addon>
     </SensitiveInput.Root>
   );
 }
@@ -59,7 +56,7 @@ const meta = {
           '- `SensitiveInput.Root` is an `InputGroup.Root` that holds whether the value is shown.',
           '- `SensitiveInput.Input` asks password managers to leave it alone unless it gets `autoComplete`; pass',
           '  `current-password` or `new-password` for a login.',
-          '- `SensitiveInput.Toggle` and `SensitiveInput.Copy` go in an `InputGroup.Addon`; give each your icon and an',
+          '- `SensitiveInput.Toggle` and `SensitiveInput.Copy` go beside the input; give each your icon and an',
           '  `aria-label`.',
         ].join('\n'),
       },
@@ -121,11 +118,9 @@ export const InField: Story = {
       <Field.Label>Password</Field.Label>
       <SensitiveInput.Root>
         <SensitiveInput.Input autoComplete="new-password" defaultValue="short" />
-        <InputGroup.Addon align="inline-end">
           <SensitiveInput.Toggle aria-label="Show value">
             {({ isRevealed }) => <Icon name={isRevealed ? 'eye-off' : 'eye'} />}
           </SensitiveInput.Toggle>
-        </InputGroup.Addon>
       </SensitiveInput.Root>
       <Field.Error>Use at least 12 characters.</Field.Error>
     </Field.Root>

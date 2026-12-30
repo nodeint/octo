@@ -257,16 +257,14 @@ namespace Separator {
 /** The button that opens the calendar. react-aria names it and wires it to the popup. */
 function Trigger({ className, children, ...props }: Trigger.Props): React.JSX.Element {
   return (
-    <InputGroup.Addon align="inline-end" data-date-picker="addon">
-      <Action.Root<'button'>
-        variant="ghost"
-        size="xs"
-        shape="icon"
-        render={<AriaButton data-date-picker="trigger" {...props} />}
-      >
-        {children ?? <Icon name="calendar" />}
-      </Action.Root>
-    </InputGroup.Addon>
+    <Action.Root<'button'>
+      variant="ghost"
+      size="xs"
+      shape="icon"
+      render={<AriaButton data-date-picker="trigger" {...props} />}
+    >
+      {children ?? <Icon name="calendar" />}
+    </Action.Root>
   );
 }
 

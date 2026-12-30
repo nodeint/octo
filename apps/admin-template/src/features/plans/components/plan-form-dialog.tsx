@@ -1,4 +1,5 @@
 import { Button } from '@workspace/ds/button';
+import { ControlGroup } from '@workspace/ds/control-group';
 import { Dialog } from '@workspace/ds/dialog';
 import { Field } from '@workspace/ds/field';
 import { Input } from '@workspace/ds/input';
@@ -50,7 +51,7 @@ function PriceField(props: Readonly<{
     <Field.Root invalid={error !== undefined}>
       <Field.Label htmlFor={id}>{label}</Field.Label>
       <InputGroup.Root>
-        <InputGroup.Addon><InputGroup.Text>$</InputGroup.Text></InputGroup.Addon>
+        <ControlGroup.Text>$</ControlGroup.Text>
         <Input id={id} inputMode="decimal" value={value} onValueChange={onValueChange} placeholder="0.00" autoComplete="off" />
       </InputGroup.Root>
       <Field.Error>{error}</Field.Error>

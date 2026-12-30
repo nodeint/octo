@@ -6,7 +6,9 @@ import { useMergedRefs } from '@base-ui/utils/useMergedRefs';
 import { visuallyHidden } from '@base-ui/utils/visuallyHidden';
 import * as React from 'react';
 
+import { withDefaultVariant } from '../../lib/action';
 import type { OmitFromUnion } from '../../lib/paint';
+import { Button } from '../button';
 import { Input as InputBase } from '../input';
 import { InputGroup } from '../input-group';
 import { useCopyValue } from './useCopyValue';
@@ -37,7 +39,7 @@ function useSensitiveInput(): SensitiveInputContextValue {
 
 /**
  * The box of a password or API key field: an `InputGroup.Root` that holds whether the value is shown. Put a
- * `SensitiveInput.Input` in it, and the buttons in an `InputGroup.Addon`.
+ * `SensitiveInput.Input` in it, and the buttons beside it.
  */
 function Root({
   variant = 'field',
@@ -114,7 +116,7 @@ namespace Input {
   export type Props = Omit<InputBase.Props, 'type' | 'size' | 'width' | 'render'>;
 }
 
-type ButtonProps<State> = OmitFromUnion<InputGroup.Button.Props, 'children'> & {
+type ButtonProps<State> = OmitFromUnion<Button.Props, 'children'> & {
   /** The icon of the button, or a function of its state that returns one. */
   children?: React.ReactNode | ((state: State) => React.ReactNode);
 };
@@ -124,11 +126,12 @@ function Toggle({ children, disabled, onClick, onMouseDown, ...props }: Toggle.P
   const { isRevealed, toggleRevealed, isDisabled } = useSensitiveInput();
 
   return (
-    <InputGroup.Button
+    <Button
+      size="xs"
       shape="icon"
       aria-pressed={isRevealed}
       data-sensitive-input="toggle"
-      {...props}
+      {...withDefaultVariant(props, 'ghost')}
       disabled={isDisabled || disabled}
       onMouseDown={(event) => {
         // Keeps focus and the caret in the input.
@@ -141,7 +144,7 @@ function Toggle({ children, disabled, onClick, onMouseDown, ...props }: Toggle.P
       }}
     >
       {typeof children === 'function' ? children({ isRevealed }) : children}
-    </InputGroup.Button>
+    </Button>
   );
 }
 
@@ -167,12 +170,12 @@ function Copy({
 
   return (
     <>
-      {/* Before the button, so the addon still sees the button as its last child. */}
       <span role="status" style={visuallyHidden}>{isCopied ? copiedMessage : ''}</span>
-      <InputGroup.Button
+      <Button
+        size="xs"
         shape="icon"
         data-sensitive-input="copy"
-        {...props}
+        {...withDefaultVariant(props, 'ghost')}
         disabled={isDisabled || disabled}
         onMouseDown={(event) => {
           event.preventDefault();
@@ -184,7 +187,7 @@ function Copy({
         }}
       >
         {typeof children === 'function' ? children({ isCopied }) : children}
-      </InputGroup.Button>
+      </Button>
     </>
   );
 }

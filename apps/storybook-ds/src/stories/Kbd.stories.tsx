@@ -21,7 +21,7 @@ const meta = {
       description: {
         component:
           'A key cap that names a key or a shortcut. Use `Kbd.Group` to line several keys up. '
-          + 'Place it in a `Button`, an `InputGroup.Addon` or a `Tooltip.Content` to show the shortcut of that control.',
+          + 'Place it in a `Button`, beside an `InputGroup` field or in a `Tooltip.Content` to show the shortcut of that control.',
       },
     },
   },
@@ -67,17 +67,13 @@ export const InButton: Story = {
 export const InInputGroup: Story = {
   parameters: {
     storyWidth: 'md',
-    docs: { description: { story: 'A key cap in an `InputGroup.Addon` shows the shortcut that focuses the input.' } },
+    docs: { description: { story: 'A key cap beside the input of an `InputGroup` shows the shortcut that focuses it.' } },
   },
   render: () => (
     <InputGroup.Root>
       <Input placeholder="Search..." aria-label="Search" />
-      <InputGroup.Addon>
-        <Icon name="search" />
-      </InputGroup.Addon>
-      <InputGroup.Addon align="inline-end">
+      <Icon name="search" />
         <Kbd.Root>⌘ K</Kbd.Root>
-      </InputGroup.Addon>
     </InputGroup.Root>
   ),
 };

@@ -8,7 +8,7 @@ Source: `packages/ds/src/components/textarea/Textarea.tsx`.
 
 - Use `Textarea` for text of several lines, such as a message or a note.
 - Use [`Input`](input.md) for one line.
-- Use [`InputGroup`](input-group.md) with a `block-start` or `block-end` addon for a message box with actions.
+- For a message box with actions, put the actions in a `Flex` row under the `Textarea`: `InputGroup` has no block layout.
 - Use [`Field`](field.md) to give it a label, a description, and an error.
 
 ## Markup
@@ -19,7 +19,6 @@ Source: `packages/ds/src/components/textarea/Textarea.tsx`.
 - `width` becomes `data-field-width`. Without it, the field fills its parent.
 - The height grows with the content (`field-sizing: content`) from a minimum height; the user can resize it
   unless a group holds it.
-- Inside an [`InputGroup.Root`](input-group.md), the group draws the border and the fill, and turns resizing off.
 - It is a native `<textarea>` and does not read the state of a [`Field.Root`](field.md). Pass `disabled` and
   `aria-invalid` on the textarea itself; the label and the error still come from the field.
 

@@ -8,7 +8,7 @@ Source: `packages/ds/src/components/sensitive-input/SensitiveInput.tsx`.
 
 - Use `SensitiveInput` for a password, a token, or an API key that the user may need to reveal or copy.
 - Use [`Input`](input.md) for text that is not secret.
-- Use [`InputGroup`](input-group.md) for any other field with addons; `SensitiveInput` builds on it.
+- Use [`InputGroup`](input-group.md) for any other field with items beside it; `SensitiveInput` builds on it.
 - Wrap it in a [`Field.Root`](field.md) to give it a label and an error. A disabled field disables both buttons.
 
 ## Markup
@@ -19,12 +19,11 @@ Source: `packages/ds/src/components/sensitive-input/SensitiveInput.tsx`.
 | --- | --- | --- |
 | `Root` | [`InputGroup.Root`](input-group.md) | Holds whether the value is shown |
 | `Input` | [`Input`](input.md) | Masked until revealed |
-| `Toggle` | [`InputGroup.Button`](input-group.md) | Shows and hides the value; sets `aria-pressed` |
-| `Copy` | [`InputGroup.Button`](input-group.md) | Writes the value to the clipboard |
+| `Toggle` | [`Button`](button.md) | Shows and hides the value; sets `aria-pressed` |
+| `Copy` | [`Button`](button.md) | Writes the value to the clipboard |
 
 - `Root` sets `data-sensitive-input="root"`; the other parts set `input`, `toggle`, or `copy`.
-- Put `Input` in `Root`, and `Toggle` and `Copy` in an [`InputGroup.Addon`](input-group.md) with
-  `align="inline-end"`.
+- Put `Input` in `Root`, and `Toggle` and `Copy` after it, as items of the group.
 - `Input` is `type="password"` until revealed, then `type="text"`. You cannot set `type`.
 - Without `autoComplete`, `Input` sets `autoComplete="off"` and asks 1Password, LastPass, and Bitwarden to leave it
   alone, which suits an API key. For a login, pass `current-password` or `new-password`.
@@ -39,19 +38,16 @@ An API key with both buttons:
 
 ```tsx
 import { Icon } from '@workspace/ds/icon';
-import { InputGroup } from '@workspace/ds/input-group';
 import { SensitiveInput } from '@workspace/ds/sensitive-input';
 
 <SensitiveInput.Root>
   <SensitiveInput.Input aria-label="API key" defaultValue="sk-test-4f9a2c71d8" />
-  <InputGroup.Addon align="inline-end">
-    <SensitiveInput.Toggle aria-label="Show value">
-      {({ isRevealed }) => <Icon name={isRevealed ? 'eye-off' : 'eye'} />}
-    </SensitiveInput.Toggle>
-    <SensitiveInput.Copy aria-label="Copy value">
-      {({ isCopied }) => <Icon name={isCopied ? 'check' : 'copy'} />}
-    </SensitiveInput.Copy>
-  </InputGroup.Addon>
+  <SensitiveInput.Toggle aria-label="Show value">
+    {({ isRevealed }) => <Icon name={isRevealed ? 'eye-off' : 'eye'} />}
+  </SensitiveInput.Toggle>
+  <SensitiveInput.Copy aria-label="Copy value">
+    {({ isCopied }) => <Icon name={isCopied ? 'check' : 'copy'} />}
+  </SensitiveInput.Copy>
 </SensitiveInput.Root>
 ```
 
@@ -62,11 +58,9 @@ A new password in a field with an error:
   <Field.Label>Password</Field.Label>
   <SensitiveInput.Root>
     <SensitiveInput.Input autoComplete="new-password" />
-    <InputGroup.Addon align="inline-end">
-      <SensitiveInput.Toggle aria-label="Show value">
-        {({ isRevealed }) => <Icon name={isRevealed ? 'eye-off' : 'eye'} />}
-      </SensitiveInput.Toggle>
-    </InputGroup.Addon>
+    <SensitiveInput.Toggle aria-label="Show value">
+      {({ isRevealed }) => <Icon name={isRevealed ? 'eye-off' : 'eye'} />}
+    </SensitiveInput.Toggle>
   </SensitiveInput.Root>
   <Field.Error>Use at least 12 characters.</Field.Error>
 </Field.Root>
@@ -90,7 +84,7 @@ A new password in a field with an error:
 | Part | Props |
 | --- | --- |
 | `SensitiveInput.Input` | [`Input.Props`](input.md) without `type`, `size`, `width`, and `render` |
-| `SensitiveInput.Toggle` | [`InputGroup.Button.Props`](input-group.md); `children` may be a function of `{ isRevealed }` |
+| `SensitiveInput.Toggle` | [`Button.Props`](button.md); `children` may be a function of `{ isRevealed }` |
 | `SensitiveInput.Copy` | As `Toggle`, with `children` a function of `{ isCopied }`, plus the props below |
 
 | `Copy` prop | Values | Default | Notes |
