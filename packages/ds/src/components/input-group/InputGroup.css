@@ -18,6 +18,9 @@
     --group-field-shadow-invalid: none;
     --group-field-outline-focus: var(--ring-outline-width) solid transparent;
     --group-field-flex: 1 1 0%;
+    /* The group's frame gives the inset; the input inside sits flush against the items beside it. */
+    --group-field-padding-inline-start: 0;
+    --group-field-padding-inline-end: 0;
     --group-field-fg: var(--fg);
     --group-field-fg-subtle: var(--fg-subtle);
     --group-field-fg-hover: var(--fg-hover);

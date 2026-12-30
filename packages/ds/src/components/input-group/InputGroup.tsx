@@ -21,7 +21,6 @@ const EMPHASIS: Record<Variant, SurfaceEmphasis> = {
  * The `Input` inside takes the group's size and draws no border or fill of its own.
  */
 function Root({
-  className,
   variant = 'outline',
   size = 'md',
   width,
@@ -30,13 +29,13 @@ function Root({
   return (
     <ControlGroup.Root
       layout="inset"
+      gap="sm"
       size={size}
       tone="base"
       emphasis={EMPHASIS[variant]}
       data-input-group="root"
       data-variant={variant}
       data-field-width={width}
-      className={className}
       {...props}
     />
   );

@@ -65,7 +65,7 @@ export default function Login(): React.ReactElement {
               <Field.Label htmlFor="login-password">Password</Field.Label>
               <LinkButton render={<Link to="/auth/forgot-password" />}>Forgot password?</LinkButton>
             </Flex>
-            <SensitiveInput.Root variant="glass">
+            <SensitiveInput.Root variant="glass" ps="md">
               <Icon name="lock" />
               <SensitiveInput.Input id="login-password" name="password" autoComplete="current-password" placeholder="Password" required />
               <SensitiveInput.Toggle aria-label="Show password">
