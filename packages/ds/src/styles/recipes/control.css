@@ -1,5 +1,16 @@
 @layer recipes {
   /*
+   * bordered: the border of a control (Control.Action, Control.Box, Control.Field) is always laid out, transparent when
+   * off, so size never changes. `data-bordered` only gives it the paint's color. The rest, hover and disabled edges
+   * read the --control-border-color* slots, so each part reads them from its own rule below.
+   */
+  :is([data-control='action'], [data-control='box'], [data-control='field'])[data-bordered] {
+    --control-border-color: var(--border);
+    --control-border-color-hover: var(--border-hover);
+    --control-border-color-disabled: var(--border-disabled);
+  }
+
+  /*
    * Control: the layout and paint shared by the action controls (Control.Action, Control.Box, Button, Toggle); `[data-action-interactive]` adds what makes one pressable.
    * Each sets `data-control="action"` beside its own hook, so no selector here names a specific control. The border, the default-shape
    * row size (height, inline padding, gap; the `text` shape has none of them) and the label font live here: the font reads
@@ -31,13 +42,6 @@
     font-weight: var(--action-font-weight);
     gap: var(--group-action-gap, var(--control-gap, var(--control-gap-md)));
     height: var(--group-action-height, var(--control-height));
-
-    /* bordered: the border is always laid out (transparent) so size never changes; this only gives it the paint's color. */
-    &[data-bordered] {
-      --control-border-color: var(--border);
-      --control-border-color-hover: var(--border-hover);
-      --control-border-color-disabled: var(--border-disabled);
-    }
 
     /* The box recipe's border shorthand resets the color; a Control keeps the group's and the paint's. */
     &[data-box-bordered] {
@@ -476,7 +480,11 @@
    * `--group-field-*` lets a group override the size set, and `--group-field-flex`, `--group-field-padding-inline-*`
    * are set by the input group.
    *
-   * Color is painted from the field emphasis (`data-tone="base" data-emphasis="field"`, theme/emphasis.css). Each field
+   * The border is drawn only with `data-bordered` (the shared rule at the top of this file); without it the border is
+   * transparent and still laid out, as on an action. An invalid field keeps its border.
+   *
+   * Color is painted from the control paint: the `field` variant, or the tone and emphasis a field is given, both as
+   * `data-tone` and `data-emphasis` (theme/emphasis.css). Each field
    * element carries both attributes, so it reads its own emphasis slots, and a field inside a group still reads its
    * group's --group-field-* first. The field reads these slots:
    *   bg / fg / border                 at rest
@@ -499,7 +507,7 @@
     border-radius: var(--group-field-radius, var(--control-radius));
     border-style: solid;
     border-width: var(--group-field-border-width, var(--control-border-width));
-    border-color: var(--group-field-border, var(--border));
+    border-color: var(--group-field-border, var(--control-border-color, transparent));
     background-color: var(--group-field-bg, var(--bg));
     color: var(--group-field-fg, var(--fg));
     font-size: var(--role-field-size);
@@ -587,7 +595,7 @@
     &[data-disabled] {
       background-color: var(--group-field-bg-disabled, var(--bg-disabled));
       pointer-events: none;
-      border-color: var(--group-field-border-disabled, var(--border-disabled));
+      border-color: var(--group-field-border-disabled, var(--control-border-color-disabled, transparent));
       color: var(--fg-muted);
     }
 

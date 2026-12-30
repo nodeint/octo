@@ -1,4 +1,4 @@
-import type { ActionPaint, ActionVariant } from './action';
+import type { ActionPaint, ActionVariant } from './control';
 
 /** A menu item takes every action variant: it is painted as the action of that variant. */
 type MenuItemVariant = ActionVariant

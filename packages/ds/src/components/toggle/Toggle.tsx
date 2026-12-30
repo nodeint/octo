@@ -2,7 +2,7 @@
 
 import { Toggle as TogglePrimitive } from '@base-ui/react/toggle';
 
-import type { ActionVariant, TogglePaint } from '../../lib/action';
+import type { ActionVariant, TogglePaint } from '../../lib/control';
 import { Control } from '../control';
 
 type ToggleSize = 'xs' | 'sm' | 'md' | 'lg'

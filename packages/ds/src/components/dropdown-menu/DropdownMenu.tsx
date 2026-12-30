@@ -3,7 +3,7 @@
 import { Menu as MenuPrimitive } from '@base-ui/react/menu';
 import * as React from 'react';
 
-import type { ActionPaint, ApprovedActionPaint } from '../../lib/action';
+import type { ActionPaint, ApprovedActionPaint } from '../../lib/control';
 import type { MenuItemPaint } from '../../lib/menu-item';
 import { Button } from '../button';
 import { Control } from '../control';

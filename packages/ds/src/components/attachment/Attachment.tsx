@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-import { withDefaultVariant } from '../../lib/action';
+import { withDefaultVariant } from '../../lib/control';
 import { Box } from '../box';
 import { Button } from '../button';
 import { Float } from '../float';

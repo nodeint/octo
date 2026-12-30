@@ -1,6 +1,6 @@
 import { Button as ButtonPrimitive } from '@base-ui/react/button';
 
-import { type ActionEmphasis, type ActionTone } from '../../lib/action';
+import { type ActionEmphasis, type ActionTone } from '../../lib/control';
 import type { SurfaceTone } from '../../lib/paint';
 import type { Box } from '../box';
 import type { Button } from '../button';

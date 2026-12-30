@@ -26,6 +26,10 @@
 
 - Add the `glass` variant to `InputGroup`, which paints the root with the glass emphasis.
 - Add the `field` variant to `Box`: a bordered surface painted with the field emphasis, as a text field is.
+- `Control.Field` takes `variant`, `tone`, `emphasis` and `bordered`, as `Control.Action` does, so `Input`, `Textarea`,
+  `Select.Trigger` and the other text fields can drop their border or change their paint. The field paint is the
+  default. `Control.Action`, `Control.Box` and `Control.Field` resolve their paint and border in one mechanism
+  (`lib/paint.ts`).
 - `InputGroup.Root` and `InputGroup.Addon` are now `Flex`, so they take every `Box` prop. `variant` and `width` on
   `Root` keep the group's meaning. An `onClick` passed to `Addon` runs before the input is focused, so it no longer
   replaces that.

@@ -6,7 +6,7 @@ import { useMergedRefs } from '@base-ui/utils/useMergedRefs';
 import { visuallyHidden } from '@base-ui/utils/visuallyHidden';
 import * as React from 'react';
 
-import { withDefaultVariant } from '../../lib/action';
+import { withDefaultVariant } from '../../lib/control';
 import type { OmitFromUnion } from '../../lib/paint';
 import { Button } from '../button';
 import { Input as InputBase } from '../input';

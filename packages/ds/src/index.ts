@@ -80,7 +80,7 @@ export * from './components/toolbar';
 export * from './components/tooltip';
 export * from './components/trace';
 export * from './components/tree';
-export * from './lib/action';
+export * from './lib/control';
 export * from './lib/field-width';
 export * from './lib/flex';
 export * from './lib/group-paint';

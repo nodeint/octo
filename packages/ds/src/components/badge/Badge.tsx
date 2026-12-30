@@ -1,4 +1,4 @@
-import type { ActionEmphasis, ActionTone } from '../../lib/action';
+import type { ActionEmphasis, ActionTone } from '../../lib/control';
 import { type Preset, resolvePreset } from '../../lib/paint';
 import { Control } from '../control';
 

@@ -4,12 +4,11 @@ import * as React from 'react';
 import {
   type ActionVariant,
   type ApprovedActionPaint,
-  resolveActionPaint,
   type TogglePaint,
   withDefaultVariant,
-} from '../../lib/action';
+} from '../../lib/control';
 import type { MenuItemPaint } from '../../lib/menu-item';
-import type { SurfaceEmphasis, SurfaceTone } from '../../lib/paint';
+import { type SurfaceEmphasis, type SurfaceTone } from '../../lib/paint';
 import { Box } from '../box';
 import { Button as ButtonBase } from '../button';
 import type { ButtonGroup } from '../button-group';
@@ -63,9 +62,6 @@ function Root({
   render,
   ...props
 }: Root.Props): React.JSX.Element {
-  const paint = variant === undefined
-    ? { tone, emphasis }
-    : resolveActionPaint({ variant }, 'ghost');
   const isContrast = contrast === true;
   const value = React.useMemo<ToolbarPaint>(() => ({ variant, isContrast }), [variant, isContrast]);
 
@@ -79,8 +75,8 @@ function Root({
             {...props}
             layout="grouped"
             size={size}
-            tone={paint.tone}
-            emphasis={paint.emphasis}
+            tone={tone}
+            emphasis={emphasis}
             contrast={contrast}
             bordered
             render={withPartState(render, state)}

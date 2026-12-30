@@ -1,7 +1,7 @@
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 
-import { withDefaultVariant } from '../../lib/action';
+import { withDefaultVariant } from '../../lib/control';
 import type { MenuItemPaint, MenuItemVariant } from '../../lib/menu-item';
 import type { PopupWidth } from '../../lib/popup-width';
 import { Control } from '../control';

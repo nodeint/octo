@@ -3,7 +3,7 @@
 import { Combobox as ComboboxPrimitive } from '@base-ui/react/combobox';
 import * as React from 'react';
 
-import type { ActionPaint, ApprovedActionPaint } from '../../lib/action';
+import type { ActionPaint, ApprovedActionPaint } from '../../lib/control';
 import type { FieldWidth } from '../../lib/field-width';
 import { Button } from '../button';
 import { Control } from '../control';

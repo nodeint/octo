@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 
-import { withDefaultVariant } from '../../lib/action';
+import { withDefaultVariant } from '../../lib/control';
 import { useControllableState } from '../../lib/controllable-state';
 import { clampWidth } from '../../lib/resize-width';
 import { type Breakpoint, useResponsive, widerBreakpoint } from '../../lib/responsive';

@@ -1,8 +1,14 @@
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 
-import { type ActionPaint, resolveActionPaint, withDefaultVariant } from '../../lib/action';
 import { toBoxState } from '../../lib/box-state';
+import {
+  type ActionPaint,
+  type ControlPaint,
+  type ControlVariant,
+  resolveControlPaint,
+  withDefaultVariant,
+} from '../../lib/control';
 import type { FieldWidth } from '../../lib/field-width';
 import type { SurfaceEmphasis, SurfaceTone } from '../../lib/paint';
 import type { BoxMarginProps, BoxPaddingProps, BoxStyleProps } from '../../types';
@@ -86,16 +92,20 @@ type ActionBoxProps<Element extends React.ElementType = 'div'> = ActionBoxBasePr
 /** An `Control` takes the props of an `ActionBox`: it differs by behavior, not by input. */
 type ActionProps<Element extends React.ElementType = 'div'> = ActionBoxProps<Element>;
 
-/** The tone, emphasis and border edge an action draws. Without `variant`, `tone` and `emphasis` it is `primary`. */
-function resolveActionBoxPaint(
-  input: ActionPaint,
-  bordered: BoxStyles.Bordered | undefined
+/**
+ * The tone, emphasis and border edge of a control part (Action, Box, Field), from the shared control paint. `bordered`
+ * wins over the preset's border, so a tone and emphasis pair draws none unless `bordered` asks for it.
+ */
+function resolveControlBoxPaint(
+  input: ControlPaint,
+  bordered: BoxStyles.Bordered | undefined,
+  fallback: ControlVariant
 ): {
   paint: { tone: SurfaceTone, emphasis: SurfaceEmphasis }
   edge: BoxStyles.Bordered | undefined
   shadow: BoxStyles.Shadow | undefined
 } {
-  const resolved = resolveActionPaint(input, 'primary');
+  const resolved = resolveControlPaint(input, fallback);
   return {
     paint: { tone: resolved.tone, emphasis: resolved.emphasis },
     edge: bordered ?? (resolved.bordered ? true : undefined),
@@ -159,7 +169,7 @@ function renderAction({
   className, render,
   ...props
 }: ActionProps & { interactive: boolean }): React.JSX.Element {
-  const resolved = resolveActionBoxPaint({ variant, tone, emphasis }, bordered);
+  const resolved = resolveControlBoxPaint({ variant, tone, emphasis }, bordered, 'primary');
   const { paint, edge } = resolved;
   return useRender({
     defaultTagName: 'div',
@@ -254,10 +264,15 @@ namespace Action {
  * A text field: an input, a textarea, a select trigger or a combobox input. It paints the `field` emphasis and takes
  * its height, inset, gap and radius from the same size set as an action (`--control-*` in Control.css). `render` names
  * the element it becomes, such as `<input />` or a Base UI primitive; the field's attributes merge into it.
- * Without `size` it takes the size of its parent.
+ * Without `size` it takes the size of its parent. Its paint is the `field` variant unless it takes a `variant`, or a
+ * `tone` with an `emphasis`, as an action does. It draws the border its paint draws; `bordered` overrides it, and
+ * `bordered={false}` keeps the border's space without its color.
  */
 function Field<Element extends React.ElementType = 'div'>(props: Field.Props<Element>): React.JSX.Element;
-function Field({ size, width, className, ref, render, ...props }: Field.Props): React.JSX.Element {
+function Field({
+  size, width, variant, tone, emphasis, bordered, className, ref, render, ...props
+}: Field.Props): React.JSX.Element {
+  const resolved = resolveControlBoxPaint({ variant, tone, emphasis }, bordered, 'field');
   return useRender({
     defaultTagName: 'div',
     ref,
@@ -265,8 +280,9 @@ function Field({ size, width, className, ref, render, ...props }: Field.Props): 
     props: {
       ...mergeProps<'div'>({ className } as React.ComponentProps<'div'>, props),
       'data-control': 'field',
-      'data-tone': 'base',
-      'data-emphasis': 'field',
+      'data-tone': resolved.paint.tone,
+      'data-emphasis': resolved.paint.emphasis,
+      'data-bordered': resolved.edge ? true : undefined,
       'data-control-size': size,
       'data-box-width': width,
     },
@@ -275,11 +291,13 @@ function Field({ size, width, className, ref, render, ...props }: Field.Props): 
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Control.Field.Props`
 namespace Field {
-  export type Props<Element extends React.ElementType = 'div'> = Omit<useRender.ComponentProps<Element>, 'size' | 'width'> & {
+  export type Props<Element extends React.ElementType = 'div'> = Omit<useRender.ComponentProps<Element>, 'size' | 'width'> & ControlPaint & {
     /** The size of the field, a step of the control scale. Omitted, the field takes the size of its parent. */
     size?: ActionSize;
     /** `hug` fits the content; a step of the box size scale fixes the width. Omitted, the field fills its parent. */
     width?: FieldWidth;
+    /** Draws the border, or not, in the paint's border color. Omitted, the paint decides. */
+    bordered?: boolean;
   };
 }
 

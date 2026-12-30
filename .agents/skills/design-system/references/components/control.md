@@ -22,7 +22,7 @@ Source: `packages/ds/src/components/control/Control.tsx`.
 | --- | --- | --- |
 | `Action` | `action` | Pressable: pointer, touch target, and hover, pressed, focus, and disabled paint |
 | `Box` | `box` | Not pressable; the default `variant` is `ghost` |
-| `Field` | `field` | A text field: input, textarea, select trigger, combobox input. Paints the `field` emphasis; not pressable |
+| `Field` | `field` | A text field: input, textarea, select trigger, combobox input. Paints the `field` variant by default; not pressable |
 
 - Both parts add `data-box="root"` and `data-box-scale="action"`, so the box props read the action scales:
   padding from `--control-inset-*`, gap from `--control-gap-*`, height from `--control-h-*`, and radius from
@@ -125,6 +125,9 @@ The remaining [`Box`](box.md) props apply, except `divided`.
 
 | Prop | Values | Notes |
 | --- | --- | --- |
+| `variant` | `field`, or any `Control.Action` variant | A preset; default `field` |
+| `tone`, `emphasis` | As `Control.Action` `tone` and `emphasis` | Replace `variant`; set both |
+| `bordered` | `boolean` | Overrides the border the paint draws. `false` keeps its space without the color, as on an action |
 | `size` | `xs`, `sm`, `md`, `lg` | The size of the field; the same scale as `Control.Action` `size`. Omitted, it takes the parent's |
 | `width` | `hug`, `xs` to `4xl`, `full` | `hug` fits the content; a step fixes the width; omitted, it fills the parent |
 
