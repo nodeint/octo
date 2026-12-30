@@ -146,9 +146,13 @@
 [data-emphasis='glass'] {
   --bg: var(--tone-glass-bg);
   --bg-hover: var(--tone-glass-bg);
+  --bg-active: var(--tone-glass-bg);
+  --bg-disabled: var(--tone-bg-disabled);
+  --fg-disabled: var(--tone-fg-muted);
   --border: var(--tone-glass-border);
   --border-hover: var(--tone-glass-border);
   --border-active: var(--tone-glass-border);
+  --border-disabled: var(--tone-border-muted);
 
   --fill-alpha: var(--glass-alpha);
   --highlight: inset 0 1px 0 0 var(--glass-highlight);
