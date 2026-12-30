@@ -24,7 +24,7 @@ export default function Login(): React.ReactElement {
   return (
     <Box tone="base" emphasis="surface-elevate" shadow="floating" bordered radius="lg" py="lg" px="xl" width="full" maxWidth="xl" glass>
       <Stack gap="xl">
-        <Stack gap="xs">
+        <Stack gap="0">
           <Text render={<h1 />} variant="title-lg">Welcome back.</Text>
           <Text variant="body" emphasis="subtle">Sign in to pick up where you left off.</Text>
         </Stack>
@@ -33,7 +33,7 @@ export default function Login(): React.ReactElement {
           <Button variant="outline" glass>
             <Icon name="key-round" />
             Continue with passkey
-            <Badge variant="secondary" size="sm" ms="auto">Last used</Badge>
+            <Badge variant="secondary" size="xs" ms="auto">Last used</Badge>
           </Button>
           <Button variant="outline" glass>
             <Icon name="shield-check" />

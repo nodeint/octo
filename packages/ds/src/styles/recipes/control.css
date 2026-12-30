@@ -11,6 +11,16 @@
   }
 
   /*
+   * A control without `bordered` resets the border slots, so it never inherits the border of a bordered control around it
+   * (custom properties inherit; a Badge inside an outline Button would otherwise draw the Button's border).
+   */
+  :is([data-control='action'], [data-control='box'], [data-control='field']):not([data-bordered]) {
+    --control-border-color: transparent;
+    --control-border-color-hover: transparent;
+    --control-border-color-disabled: transparent;
+  }
+
+  /*
    * Control: the layout and paint shared by the action controls (Control.Action, Control.Box, Button, Toggle); `[data-action-interactive]` adds what makes one pressable.
    * Each sets `data-control="action"` beside its own hook, so no selector here names a specific control. The border, the default-shape
    * row size (height, inline padding, gap; the `text` shape has none of them) and the label font live here: the font reads

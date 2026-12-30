@@ -78,8 +78,11 @@ type BoxBaseProps<Element extends React.ElementType = 'div'> = useRender.Compone
     hideBelow?: Breakpoint;
     /** Hides the box on a viewport as wide as the breakpoint or wider. CSS only, so it holds before hydration. */
     hideFrom?: Breakpoint;
-    /** Paints the box as glass: a blurred, translucent fill with a light stroke, from the `surface` glass tokens. */
-    glass?: boolean;
+    /**
+     * Paints the box as glass: a blurred, translucent fill with a light stroke. `true` takes the `surface` glass
+     * tokens; `action` and `field` take the tokens of those variants.
+     */
+    glass?: boolean | 'action' | 'field';
   };
 
 /**
@@ -112,6 +115,14 @@ function resolveBoxPaint(
     edge: bordered ?? (resolved.bordered ? true : undefined),
     shadow: shadow ?? resolved.shadow,
   };
+}
+
+/** The `data-glass` of a box: `true` is the `surface` variant, a named variant is itself, no glass is none. */
+function resolveBoxGlass(glass: boolean | 'action' | 'field' | undefined): string | undefined {
+  if (glass === undefined || glass === false) {
+    return undefined;
+  }
+  return glass === true ? 'surface' : glass;
 }
 
 /**
@@ -165,7 +176,7 @@ function Box({
 }: Box.Props): React.JSX.Element {
   return useRender({
     defaultTagName: 'div',
-    props: mergeProps<'div'>({ 'data-box-scale': 'surface', 'data-glass': glass ? 'surface' : undefined, className } as React.ComponentProps<'div'>, splitMargin(props).rest),
+    props: mergeProps<'div'>({ 'data-box-scale': 'surface', 'data-glass': resolveBoxGlass(glass), className } as React.ComponentProps<'div'>, splitMargin(props).rest),
     state: toBoxState({
       ...resolveBoxPaint({ variant, tone, emphasis }, { bordered, shadow }),
       contrast,

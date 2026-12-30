@@ -45,6 +45,7 @@
     --glass-fill-from: light-dark(#ffffffb3, #1c1d25c2);
     --glass-fill-to: light-dark(#ffffff80, #1c1d2591);
     --glass-stroke: linear-gradient(105deg, light-dark(#fff, #ffffff29) 0%, light-dark(#ffffff73, #ffffff12) 50%, light-dark(#ffffffe6, #ffffff24) 100%);
+    transition: --glass-fill-from 0.3s, --glass-fill-to 0.3s, filter 0.3s;
     &:hover {
         --glass-fill-from: light-dark(#ffffffd9, #2a2c36d9);
         --glass-fill-to: light-dark(#ffffffb3, #2a2c36b3);
@@ -56,6 +57,8 @@
     --glass-inset-top: inset 0px 1px 1px 0px light-dark(#ffffffe6, #ffffff1c);
     --glass-inset-bottom: inset 0px -1px 4px 0px light-dark(#ffffff59, #ffffff0a);
     --glass-fill: linear-gradient(101deg, var(--glass-fill-from) 0%, var(--glass-fill-to) 100%);
+    /* The glass fill replaces the tone's fill: an opaque background would show through the translucent glass. */
+    background: transparent;
     border: none;
     isolation: isolate;
     backdrop-filter: blur(var(--glass-blur)) saturate(1.4);

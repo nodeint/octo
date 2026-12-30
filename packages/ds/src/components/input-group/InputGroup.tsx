@@ -20,8 +20,9 @@ const EMPHASIS: Record<Variant, SurfaceEmphasis> = {
  * The `Input` inside takes the group's size and draws no border or fill of its own.
  */
 function Root({
-  variant = 'outline',
+  variant = 'field',
   size = 'md',
+  glass,
   width,
   ...props
 }: Root.Props): React.JSX.Element {
@@ -32,6 +33,7 @@ function Root({
       size={size}
       tone="base"
       emphasis={EMPHASIS[variant]}
+      glass={glass === true ? 'field' : glass}
       data-input-group="root"
       data-variant={variant}
       data-box-width={width}

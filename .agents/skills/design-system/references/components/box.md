@@ -78,7 +78,7 @@ Every prop is optional. Value types are exported as `Box.<Name>`, such as `Box.P
 | `variant` | `primary`, `contrast`, `secondary`, `destructive`, `outline`, `plain`, `subtle`, `success`, `warning`, `info`, `field` | A preset tone and emphasis; `field` paints a bordered text field surface |
 | `tone` | `base`, `primary`, `destructive`, `success`, `warning`, `info`, or a swatch color such as `blue` | Pass with `emphasis` |
 | `emphasis` | `solid`, `solid-subtle`, `ghost`, `ghost-subtle`, `surface`, `surface-elevate`, `surface-secondary`, `contrast` | Pass with `tone` |
-| `glass` | `boolean` | Paints the box as glass, from the `surface` glass tokens in `styles/utilities/glass.css`; the glass fill replaces the tone's fill |
+| `glass` | `boolean`, `action`, `field` | Paints the box as glass, from the glass tokens in `styles/utilities/glass.css`; `true` is `surface`, and `action` and `field` take those variants' tokens |
 
 ### Border, radius, and shadow
 
