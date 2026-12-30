@@ -1,22 +1,20 @@
 /*
  * Shared paint emphasis. A theme (primary, destructive, ...) maps its roles onto the --tone-* slots for
  * [data-tone='<theme>'] in its own file; the element's data-emphasis='<emphasis>' then reads only --tone-* here.
- * Emphasis: solid, solid-subtle, ghost, ghost-subtle, surface, surface-elevate, surface-secondary, glass, field.
+ * Emphasis: solid, solid-subtle, ghost, ghost-subtle, surface, surface-elevate, surface-secondary, field.
  *
  * Contract: every emphasis declares the full state set, bg, fg and border, each for rest, -hover, -active and -disabled
  * (12 tokens), the way solid does. The rule below maps only the shared tokens that have no state.
  */
 /*
- * Every painted element resets the fill: a translucent emphasis sets these, and a child of a glass surface must not take
- * its parent's alpha, highlight or backdrop, since custom properties inherit.
+ * Every painted element resets its text and border colors, so a child does not take its parent's, since custom properties
+ * inherit.
  */
 [data-tone] {
   --fg: var(--tone-fg);
   --fg-subtle: var(--tone-fg-subtle);
   --fg-muted: var(--tone-fg-muted);
   --border: var(--tone-border);
-  --fill-alpha: 100%;
-  --highlight: 0 0 #0000;
 }
 
 /*
@@ -108,7 +106,6 @@
  *   surface            a panel or card that sits on the page
  *   surface-elevate    a popup or modal above the page
  *   surface-secondary  a band inside a surface, such as a header or footer
- *   glass              the surface fill, translucent over the backdrop (see below)
  * A tone without its own elevate slot falls back to its background fill.
  */
 [data-emphasis='surface'],
@@ -137,27 +134,6 @@
 
 [data-emphasis='surface-secondary'] {
   --bg: var(--tone-bg-secondary);
-}
-
-/*
- * glass: the surface fill with a translucent alpha, a top highlight and a backdrop blur, for a floating surface. The
- * values come from ../glass.css, and data-appearance-glass steps them.
- */
-[data-emphasis='glass'] {
-  --bg: var(--tone-glass-bg);
-  --bg-hover: var(--tone-glass-bg);
-  --bg-active: var(--tone-glass-bg);
-  --bg-disabled: var(--tone-bg-disabled);
-  --fg-disabled: var(--tone-fg-muted);
-  --border: var(--tone-glass-border);
-  --border-hover: var(--tone-glass-border);
-  --border-active: var(--tone-glass-border);
-  --border-disabled: var(--tone-border-muted);
-
-  --fill-alpha: var(--glass-alpha);
-  --highlight: inset 0 1px 0 0 var(--glass-highlight);
-  -webkit-backdrop-filter: var(--glass-filter);
-  backdrop-filter: var(--glass-filter);
 }
 
 /*

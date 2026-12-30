@@ -14,7 +14,7 @@ export default function AuthLayout(): React.ReactElement {
   return (
     <AppShell.Root>
       <AppShell.Header emphasis='ghost' bordered={false}>
-        <Media tone="primary" emphasis="glass">
+        <Media tone="primary" emphasis="solid-subtle">
           <Icon name="sparkles" />
         </Media>
         <Text variant="title-sm">Octo UI</Text>

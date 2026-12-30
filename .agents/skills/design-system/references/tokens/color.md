@@ -45,7 +45,7 @@ Set two attributes on an element:
 - `data-tone="<theme>"`: one of `primary`, `base`, `destructive`, `info`, `success`, `warning`.
   Each theme file maps its roles onto the `--tone-*` slots for its own `data-tone`.
 - `data-emphasis="<emphasis>"`: one of `contrast`, `solid`, `solid-subtle`, `ghost`, `ghost-subtle`,
-  `surface`, `surface-elevate`, `surface-secondary`, `glass`, `field`. `glass` is a translucent surface, see [glass.md](glass.md).
+  `surface`, `surface-elevate`, `surface-secondary`, `field`.
   `field` is the paint of a text field (input, textarea, select trigger, toolbar input, OTP box, input group): it reads
   `data-tone="base"` and sets the field slots, so a field element carries both attributes.
 

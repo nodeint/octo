@@ -11,8 +11,7 @@ type BadgeVariant =
   | 'subtle'
   | 'success'
   | 'warning'
-  | 'info'
-  | 'glass';
+  | 'info';
 
 /** The tone and emphasis pairs a badge paints; each is one an `Control.Box` paints. */
 const BADGE_PRESETS: Record<BadgeVariant, Preset<ActionTone, ActionEmphasis>> = {
@@ -25,7 +24,6 @@ const BADGE_PRESETS: Record<BadgeVariant, Preset<ActionTone, ActionEmphasis>> = 
   success: { tone: 'success', emphasis: 'solid-subtle' },
   warning: { tone: 'warning', emphasis: 'solid-subtle' },
   info: { tone: 'info', emphasis: 'solid-subtle' },
-  glass: { tone: 'base', emphasis: 'glass', bordered: true },
 };
 
 type BadgePaint =

@@ -48,11 +48,6 @@
       border-color: var(--group-action-border, var(--control-border-color, transparent));
     }
 
-    /* The glass emphasis draws its top highlight (styles/theme/emphasis.css) over the elevation of the preset or shape; a focus ring takes the shadow while focused. */
-    &[data-emphasis='glass'] {
-      box-shadow: var(--highlight, 0 0 #0000), var(--box-elevation, 0 0 #0000);
-    }
-
     /* The row shape. A group's --group-action-* values resize it. */
     &[data-shape='default'][data-control-size]:not([data-box-p], [data-box-px], [data-box-ps], [data-box-pe]) {
       padding-inline-start: calc(var(--group-action-px, var(--control-inset-start)) - var(--control-border-width));

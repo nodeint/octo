@@ -38,19 +38,6 @@ against the page, card and elevated surfaces in light and dark. The hues are fix
 not `data-appearance-primary`. The palette has five colors and does not repeat; group the rest as "Other" or split the
 chart.
 
-## Glass
-
-The glass fill is `emphasis="glass"`, a surface fill that is translucent over the backdrop. `styles/glass.css` declares
-its tokens (`--glass-*`); `styles/appearance/glass.css` steps them through `data-appearance-glass`;
-`styles/theme/emphasis.css` paints `data-emphasis='glass'` on any tone.
-
-- `variant="glass"` is the standard look: `emphasis="glass"`, base tone, edge, and floating shadow.
-- To tint the glass, pass `tone` with `emphasis="glass"`.
-- Use `glass` on a floating surface, not on a panel at rest, and do not nest one in another.
-- An ancestor with `opacity` below 1 stops the blur, so a popup around a glass panel does not fade (`recipes/popup.css`
-  selects `data-emphasis='glass'`).
-- Write `-webkit-backdrop-filter` before `backdrop-filter`: the build keeps only the last one when the value is a `var()`.
-
 ## Ring
 
 The focus and invalid ring has two layers: an `outline` stroke and a `box-shadow` halo. `styles/state.css` declares its

@@ -11,7 +11,7 @@ import { Captioned, Matrix } from '../support/matrix';
 
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
 const WIDTHS = ['hug', 'xs', 'sm', 'md', 'full'] as const satisfies readonly FieldWidth[];
-const VARIANTS = ['field', 'outline', 'ghost', 'glass'] as const;
+const VARIANTS = ['field', 'outline', 'ghost'] as const;
 
 const stack = { display: 'grid', gap: '1rem' } as const;
 

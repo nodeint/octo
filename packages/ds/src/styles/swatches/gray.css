@@ -33,12 +33,6 @@
 }
 
 :root {
-  --gray-glass-bg: linear-gradient(101deg, 
-    light-dark(#ffffffaf, #00000006) 0%, 
-    light-dark(#ffffff55, #0000001f) 100%
-  );
-  --gray-glass-border: light-dark(#fff, var(--gray-border));
-
   --gray-strong-bg: var(--gray-a9);
   --gray-strong-bg-hover: var(--gray-a10);
   --gray-strong-bg-disabled: var(--gray-a6);
@@ -66,8 +60,6 @@
 
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-tone='gray'] {
-  --tone-glass-bg: var(--gray-glass-bg);
-
   --tone-strong-bg: var(--gray-strong-bg);
   --tone-strong-bg-hover: var(--gray-strong-bg-hover);
   --tone-strong-bg-disabled: var(--gray-strong-bg-disabled);

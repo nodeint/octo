@@ -34,7 +34,6 @@ export const AXIS_SETTINGS: Readonly<Record<AppearanceKey, AxisSetting>> = {
   surfaceRadius: { group: 'shape', label: 'Surface radius', defaultAt: 1 },
   controlRadius: { group: 'shape', label: 'Control radius', defaultAt: 1 },
   shadow: { group: 'effects', label: 'Shadow', defaultAt: 1 },
-  glass: { group: 'effects', label: 'Glass' },
   ringOutline: { group: 'focus', label: 'Outline' },
   ringHalo: { group: 'focus', label: 'Halo', defaultAt: 2 },
   ringOffset: { group: 'focus', label: 'Offset' },

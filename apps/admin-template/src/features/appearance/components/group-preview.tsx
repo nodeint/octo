@@ -28,7 +28,7 @@ export function GroupPreview({ group }: Readonly<{ group: GroupId }>): React.JSX
     return (
       <Stack gap="md">
         <Box variant="primary" radius="md" p="md">
-          <Box variant="glass" radius="md" p="md"><Text variant="body">Glass surface</Text></Box>
+          <Box tone="base" emphasis="surface-elevate" shadow="floating" bordered radius="md" p="md"><Text variant="body">Elevated surface</Text></Box>
         </Box>
         <Box variant="outline" bordered radius="md" shadow="raised" p="md">
           <Text variant="body">Raised surface</Text>

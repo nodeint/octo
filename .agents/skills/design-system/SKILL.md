@@ -34,7 +34,6 @@ Start at the group table in [`references/tokens/index.md`](references/tokens/ind
 | Shape | [shape.md](references/tokens/shape.md) | Radius sets and border width sets |
 | Typography | [typography.md](references/tokens/typography.md) | Font, scale, weight, and leading; knobs; text roles |
 | Elevation | [elevation.md](references/tokens/elevation.md) | Shadow roles and the shadow axis |
-| Glass | [glass.md](references/tokens/glass.md) | The glass emphasis and the glass appearance axis |
 | State | [state.md](references/tokens/state.md) | Focus and invalid rings and the ring axes |
 | Motion | [motion.md](references/tokens/motion.md) | Durations, easings, z-index, and dim opacity |
 | Appearance | [appearance.md](references/tokens/appearance.md) | Every `data-appearance-*` axis and the groups it rebinds |

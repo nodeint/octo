@@ -22,7 +22,6 @@ Source: `packages/ds/src/styles/appearance/`. The code list is `@workspace/ds/ap
 | `data-appearance-surface-radius` | `small`, `large` | [Shape](shape.md) |
 | `data-appearance-control-radius` | `small`, `large`, `pill` | [Shape](shape.md) |
 | `data-appearance-shadow` | `flat`, `soft` | [Elevation](elevation.md) |
-| `data-appearance-glass` | `soft`, `strong`, `off` | [Glass](glass.md) |
 | `data-appearance-ring-outline` | `thick` | [State](state.md) |
 | `data-appearance-ring-halo` | `none`, `thin`, `wide` | [State](state.md) |
 | `data-appearance-ring-offset` | `gap` | [State](state.md) |

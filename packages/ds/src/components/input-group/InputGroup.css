@@ -1,7 +1,7 @@
 /*
  * A field with items beside its input, on ControlGroup's inset layout: the layout, size, padding and item step come
  * from ControlGroup. This sheet paints the group's border and fill, and the ring the group draws for a field inside it.
- * DOM contract: root data-input-group=root, data-variant=outline|ghost|field|glass, data-box-width, data-disabled
+ * DOM contract: root data-input-group=root, data-variant=outline|ghost|field, data-box-width, data-disabled
  * The fields inside are direct children with data-control=field: they paint nothing of their own.
  */
 @layer components {
@@ -74,15 +74,6 @@
       &:has(> [data-control='field']:focus):not([data-disabled]) {
         background: var(--bg);
       }
-    }
-
-    /* Glass: the translucent fill of the surface, its top highlight, and no floating shadow: a field sits in a form. */
-    &[data-variant='glass'] {
-      --input-group-bg: var(--bg);
-      --input-group-border: var(--border);
-      --input-group-bg-disabled: transparent;
-      --input-group-border-disabled: var(--border-disabled);
-      box-shadow: var(--highlight), var(--group-invalid-shadow, var(--group-focus-shadow, 0 0 #0000));
     }
 
     &[data-disabled],

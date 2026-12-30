@@ -82,7 +82,7 @@ An icon-only clear button:
 
 | Prop | Values | Default | Notes |
 | --- | --- | --- | --- |
-| `variant` | `outline`, `ghost`, `field`, `glass` | `outline` | The border and fill; `ghost` has no border, fill, or focus ring; `glass` is a translucent fill over the backdrop, for a surface that already floats |
+| `variant` | `outline`, `ghost`, `field` | `outline` | The border and fill; `ghost` has no border, fill, or focus ring |
 | `size` | `xs`, `sm`, `md`, `lg` | `md` | One step of the control scale; the items inside take the item step, one below it |
 | `width` | `hug`, `xs` to `5xl`, `full`, `screen` | unset | `hug` fits the content; unset fills the parent |
 

@@ -24,7 +24,6 @@ const PAINT = new Set([
   '--fg-disabled',
   '--border-active',
   '--backdrop',
-  '--highlight',
 ]);
 
 const rank = (name) => {

@@ -22,7 +22,7 @@ export function meta(): Route.MetaDescriptors {
 
 export default function Login(): React.ReactElement {
   return (
-    <Box variant="glass" radius="lg" py="lg" px="xl" width="full" maxWidth="xl">
+    <Box tone="base" emphasis="surface-elevate" shadow="floating" bordered radius="lg" py="lg" px="xl" width="full" maxWidth="xl">
       <Stack gap="xl">
         <Stack gap="xs">
           <Text render={<h1 />} variant="title-lg">Welcome back.</Text>
@@ -30,12 +30,12 @@ export default function Login(): React.ReactElement {
         </Stack>
 
         <Stack gap="sm">
-          <Button variant="glass">
+          <Button variant="outline">
             <Icon name="key-round" />
             Continue with passkey
             <Badge variant="secondary" size="sm" ms="auto" >Last used</Badge>
           </Button>
-          <Button variant="glass">
+          <Button variant="outline">
             <Icon name="shield-check" />
             Continue with work SSO
             <Box ms="auto">
@@ -53,7 +53,7 @@ export default function Login(): React.ReactElement {
         <Stack gap="lg">
           <Field.Root>
             <Field.Label htmlFor="login-email">Work email</Field.Label>
-            <InputGroup.Root variant="glass" px="md">
+            <InputGroup.Root variant="field" px="md">
               <Icon name="mail" />
               <Input id="login-email" name="email" type="email" autoComplete="email" placeholder="name@company.com" required />
               <Icon name="check" />
@@ -65,7 +65,7 @@ export default function Login(): React.ReactElement {
               <Field.Label htmlFor="login-password">Password</Field.Label>
               <LinkButton render={<Link to="/auth/forgot-password" />}>Forgot password?</LinkButton>
             </Flex>
-            <SensitiveInput.Root variant="glass" ps="md">
+            <SensitiveInput.Root variant="field" ps="md">
               <Icon name="lock" />
               <SensitiveInput.Input id="login-password" name="password" autoComplete="current-password" placeholder="Password" required />
               <SensitiveInput.Toggle aria-label="Show password">

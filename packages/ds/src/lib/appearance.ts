@@ -106,12 +106,6 @@ const APPEARANCE_AXES = [
     values: ['menlo', 'consolas', 'courier'],
   },
   {
-    key: 'glass',
-    attribute: 'data-appearance-glass',
-    label: 'Glass',
-    values: ['soft', 'strong', 'off'],
-  },
-  {
     key: 'space',
     attribute: 'data-appearance-space',
     label: 'Space',

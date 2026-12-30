@@ -38,7 +38,7 @@ type SwatchTone =
   | 'olive'
   | 'sand'
 type SurfaceTone = 'base' | 'primary' | 'destructive' | 'success' | 'warning' | 'info' | SwatchTone
-type SurfaceEmphasis = 'solid' | 'solid-subtle' | 'ghost' | 'ghost-subtle' | 'surface' | 'surface-elevate' | 'surface-secondary' | 'glass' | 'field';
+type SurfaceEmphasis = 'solid' | 'solid-subtle' | 'ghost' | 'ghost-subtle' | 'surface' | 'surface-elevate' | 'surface-secondary' | 'field';
 
 type SurfaceVariant =
   | 'primary'
@@ -50,7 +50,6 @@ type SurfaceVariant =
   | 'success'
   | 'warning'
   | 'info'
-  | 'glass'
   | 'field'
 
 /** The exposed tone and emphasis pairs: every emphasis takes every tone. */
@@ -70,7 +69,6 @@ const SURFACE_PRESETS: Record<SurfaceVariant, Preset<SurfaceTone, SurfaceEmphasi
   success: { tone: 'success', emphasis: 'solid-subtle' },
   warning: { tone: 'warning', emphasis: 'solid-subtle' },
   info: { tone: 'info', emphasis: 'solid-subtle' },
-  glass: { tone: 'base', emphasis: 'glass', bordered: true, shadow: 'floating' },
   field: { tone: 'base', emphasis: 'field', bordered: true },
 };
 

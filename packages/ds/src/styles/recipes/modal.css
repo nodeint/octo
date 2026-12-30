@@ -26,6 +26,26 @@
  * and its footer a data-panel='footer'.
  */
 
+/*
+ * The scrim blur. Write -webkit-backdrop-filter before backdrop-filter: the build keeps only the last one when the value
+ * is a var(). The blur is off where the browser has no backdrop-filter, or the user asks for less transparency.
+ */
+:root {
+  --surface-overlay-filter: blur(8px);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --surface-overlay-filter: none;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --surface-overlay-filter: none;
+  }
+}
+
 /* Scrim paint. */
 [data-modal='overlay'] {
   position: fixed;

@@ -26,7 +26,7 @@ describe('toStored', () => {
 describe('hasChanges', () => {
   test.each([
     { keys: ['font', 'size'], expected: true },
-    { keys: ['glass'], expected: false },
+    { keys: ['shadow'], expected: false },
   ] as const)('tells whether $keys hold a value', ({ keys, expected }) => {
     expect(hasChanges({ size: 'large' }, keys)).toBe(expected);
   });

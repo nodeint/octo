@@ -24,7 +24,6 @@
 - **Breaking:** the `Control` module moves from `@workspace/ds/action` to `@workspace/ds/control`. Import `Control`
   from the new path.
 
-- Add the `glass` variant to `InputGroup`, which paints the root with the glass emphasis.
 - Add the `field` variant to `Box`: a bordered surface painted with the field emphasis, as a text field is.
 - `Control.Field` takes `variant`, `tone`, `emphasis` and `bordered`, as `Control.Action` does, so `Input`, `Textarea`,
   `Select.Trigger` and the other text fields can drop their border or change their paint. The field paint is the
@@ -36,11 +35,8 @@
 - **Breaking:** the `--field-bg`, `--field-bg-hover`, `--field-bg-focus`, `--field-bg-disabled` and `--field-fg` paint
   tokens are gone. A text field paints from the `field` emphasis, `data-tone="base" data-emphasis="field"`, which
   `Input`, `Textarea`, `Select.Trigger`, `Toolbar.Input` and `OtpField.Input` set and `InputGroup` takes as its `field` variant.
-- **Breaking:** the translucent fill is the `glass` emphasis, `emphasis="glass"`, which takes any tone. `Box`, `Action`,
-  `Badge`, `Bubble`, `Media` and `Button` no longer take a `material` prop, and the `frost` level is gone. The `glass`
-  variant of `Action` is new.
-- **Breaking:** the glass tokens are `--glass-*` (were `--surface-glass-*`). The edge and text-color tokens of glass are
-  gone: the glass emphasis sets only the fill alpha, the blur and the highlight.
+- **Breaking:** `Box`, `Action`, `Badge`, `Bubble`, `Media` and `Button` no longer take a `material` prop, and the `frost`
+  level is gone.
 - **Breaking:** `data-paint` is gone. A painted element carries `data-tone` (the color family) and `data-emphasis`
   (how it is painted, such as `solid` or `ghost`) instead, and the swatch and theme stylesheets select `data-tone`.
   `Text` and `Icon` set `data-tone` only; `Text` keeps `data-emphasis` for its color level (`strong`, `subtle`, `muted`).
@@ -79,8 +75,6 @@
   (`none`, `thin`, `wide`), `data-appearance-ring-offset` (`gap`) and `data-appearance-ring-color` (`neutral`).
 - **Breaking:** every control draws its focus ring in one color, primary by default, whatever its tone, and draws the
   stroke as a CSS `outline` instead of recoloring its border.
-- Add the glass surface: `variant="glass"` on a surface component, or `emphasis="surface-glass"` to choose the tone.
-  `Popover.Content` paints it by default.
 - Popups, menus and tooltips fade and slide out while their anchor is scrolled out of view.
 - Fix the scrim behind `Dialog`, `AlertDialog` and `Drawer`: it now blurs the page in Chromium.
 - Add `DescriptionList` for label and value pairs: horizontal or vertical items, dividers, and equal columns.

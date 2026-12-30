@@ -4,7 +4,7 @@ import type { FieldWidth } from '../../lib/field-width';
 import type { OmitFromUnion, SurfaceEmphasis } from '../../lib/paint';
 import { ControlGroup } from '../control-group';
 
-type Variant = 'outline' | 'ghost' | 'field' | 'glass'
+type Variant = 'outline' | 'ghost' | 'field'
 type Size = 'xs' | 'sm' | 'md' | 'lg'
 
 /** The emphasis each variant paints the frame with; the fields and items inside read its tokens. */
@@ -12,7 +12,6 @@ const EMPHASIS: Record<Variant, SurfaceEmphasis> = {
   outline: 'ghost',
   ghost: 'ghost',
   field: 'field',
-  glass: 'glass',
 };
 
 /**
@@ -51,8 +50,6 @@ namespace Root {
     /**
      * Sets the border and fill of the group. Defaults to outline.
      * `ghost` has no border or fill, and draws no focus ring: use it where the surrounding surface frames the field.
-     * `glass` is a translucent fill over the backdrop, with a top highlight and a blur: use it on a surface
-     * that already floats, not on a panel at rest.
      * The invalid ring stays.
      */
     variant?: Variant

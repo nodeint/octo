@@ -5,7 +5,7 @@ import { Text } from '@workspace/ds/text';
 
 import { Captioned, Framed, Matrix } from '../support/matrix';
 
-const VARIANTS = ['primary', 'base', 'outline', 'ghost', 'subtle', 'destructive', 'glass'] as const;
+const VARIANTS = ['primary', 'base', 'outline', 'ghost', 'subtle', 'destructive'] as const;
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
 const PADDINGS = ['xs', 'sm', 'md', 'lg'] as const;
 const GAPS = ['0', ...SIZES] as const;
