@@ -11,6 +11,7 @@
   "dependencies": {
     "@react-router/node": "^8.5.3",
     "@react-router/serve": "^8.5.3",
+    "@workspace/appearance": "workspace:*",
     "@workspace/ds": "workspace:*",
     "isbot": "^5.2.5",
     "lucide-react": "^1.86.0",

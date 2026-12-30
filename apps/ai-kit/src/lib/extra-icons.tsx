@@ -7,6 +7,7 @@ import {
   LanguagesIcon,
   LockIcon,
   MailIcon,
+  PaletteIcon,
   ShieldCheckIcon,
   SparklesIcon,
 } from 'lucide-react';
@@ -20,6 +21,7 @@ declare module '@workspace/ds/icon/names' {
     languages: true;
     lock: true;
     mail: true;
+    palette: true;
     'shield-check': true;
     sparkles: true;
   }
@@ -34,6 +36,7 @@ export const extraIcons = {
   languages: LanguagesIcon,
   lock: LockIcon,
   mail: MailIcon,
+  palette: PaletteIcon,
   'shield-check': ShieldCheckIcon,
   sparkles: SparklesIcon,
 } as const satisfies Icon.Extra;

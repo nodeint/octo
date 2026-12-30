@@ -1,8 +1,12 @@
 import '@workspace/ds/styles.css';
 import './app.css';
 
+import { AppearanceSidebar } from '@workspace/appearance';
+import { AppShell } from '@workspace/ds/app-shell';
+import { Flex } from '@workspace/ds/flex';
 import { Icon } from '@workspace/ds/icon';
 import { lucideIconPack } from '@workspace/ds/icons/lucide';
+import { Sidebar } from '@workspace/ds/sidebar';
 import { ThemeProvider, ThemeScript } from '@workspace/ds/theme-provider';
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router';
 
@@ -31,7 +35,16 @@ export default function App(): React.ReactElement {
   return (
     <ThemeProvider>
       <Icon.Provider pack={lucideIconPack} extra={extraIcons}>
-        <Outlet />
+        <Sidebar.Provider defaultWidth={320} minWidth={256} defaultMode="hidden" collapsedMode="hidden" mobileBelow="lg">
+          <AppShell.Root>
+            <AppShell.Body>
+              <Flex direction="column" grow="1" basis="0" overflow="hidden">
+                <Outlet />
+              </Flex>
+              <AppearanceSidebar />
+            </AppShell.Body>
+          </AppShell.Root>
+        </Sidebar.Provider>
       </Icon.Provider>
     </ThemeProvider>
   );
