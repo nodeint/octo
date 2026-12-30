@@ -149,7 +149,6 @@ function mergeActionProps(own: ActionOwn, props: React.ComponentProps<'div'>): R
         'className': own.className,
         'data-control': own.interactive ? 'action' : 'box',
         'data-action-interactive': own.interactive ? '' : undefined,
-        'data-box': 'root',
         'data-box-scale': 'action',
       } as React.ComponentProps<'div'>,
       props

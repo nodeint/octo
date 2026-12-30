@@ -22,10 +22,10 @@
 
 /*
  * The scales the rules below read, one set per kind, so a component can give the box its own steps.
- * A Box reads the surface scales. Control (data-box-scale='action') reads the control and action scales;
+ * A Box (data-box-scale='surface') reads the surface scales. Control (data-box-scale='action') reads the control and action scales;
  * its padding, radius, gap and height scales stop at lg.
  */
-[data-box='root'] {
+[data-box-scale] {
   --box-pad-xxs: var(--space-xxs);
   --box-pad-xs: var(--space-xs);
   --box-pad-sm: var(--space-sm);
@@ -89,7 +89,7 @@
 }
 
 
-[data-box='root'] {
+[data-box-scale='surface'] {
   &[data-tone] {
     color: var(--fg);
     background: var(--bg);

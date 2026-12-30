@@ -117,7 +117,7 @@
     }
   }
 
-  /* Beats the Box paint ([data-box='root'][data-tone]); a media that sets neither token keeps the paint. */
+  /* Beats the Box paint ([data-box-scale='surface'][data-tone]); a media that sets neither token keeps the paint. */
   [data-media='root'] {
     &[data-media-kind='image'] {
       border-color: transparent;
