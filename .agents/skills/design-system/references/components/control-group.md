@@ -8,7 +8,7 @@ Source: `packages/ds/src/components/control-group/ControlGroup.tsx`.
 
 - Use `ControlGroup` to give buttons, toggles and fields one row height and one join.
 - `ControlGroup` sets no color on its items. Each keeps its own paint.
-- `layout` sets the layout here. On `Action` and [`ButtonGroup`](button-group.md) it sets the color.
+- `layout` sets the layout here. On `Control` and [`ButtonGroup`](button-group.md) it sets the color.
 - `ControlGroup` holds no selection. Use [`ToggleGroup`](toggle-group.md) or [`Tabs`](tabs.md) for that.
 
 ## Markup

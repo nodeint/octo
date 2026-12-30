@@ -2,7 +2,7 @@ import { Button as ButtonPrimitive } from '@base-ui/react/button';
 
 import { type ActionEmphasis, type ActionTone } from '../../lib/action';
 import type { SurfaceTone } from '../../lib/paint';
-import { Action } from '../action';
+import { Control } from '../action';
 import type { Box } from '../box';
 import type { Button } from '../button';
 import type { Flex } from '../flex';
@@ -72,7 +72,7 @@ function TextButton({
     ? TEXT_BUTTON_PRESETS[variant]
     : { tone: tone ?? 'primary', emphasis: emphasis ?? 'ghost' };
   return (
-    <Action.Root<'button'>
+    <Control.Root<'button'>
       data-text-button="root"
       tone={paint.tone}
       emphasis={paint.emphasis}

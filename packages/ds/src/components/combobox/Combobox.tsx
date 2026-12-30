@@ -5,7 +5,7 @@ import * as React from 'react';
 
 import type { ActionPaint, ApprovedActionPaint } from '../../lib/action';
 import type { FieldWidth } from '../../lib/field-width';
-import { Action } from '../action';
+import { Control } from '../action';
 import { Button } from '../button';
 import { Icon as IconBase } from '../icon';
 import { Input as InputBase } from '../input';
@@ -89,7 +89,7 @@ function Trigger({
   return (
     <ComboboxPrimitive.Trigger
       data-combobox="trigger"
-      render={render ?? <Action.Root<'button'> render={<button />} size={size} shape={shape} {...paint} />}
+      render={render ?? <Control.Root<'button'> render={<button />} size={size} shape={shape} {...paint} />}
       {...props}
       // The painted button needs its own default; Base UI keeps the one it adds to a custom `render`.
       {...(render === undefined && { type: props.type ?? 'button' })}

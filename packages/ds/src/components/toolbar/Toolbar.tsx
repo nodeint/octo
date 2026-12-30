@@ -11,7 +11,7 @@ import {
 import { fieldControlProps } from '../../lib/field';
 import type { MenuItemPaint } from '../../lib/menu-item';
 import type { SurfaceEmphasis, SurfaceTone } from '../../lib/paint';
-import { Action } from '../action';
+import { Control } from '../action';
 import { Box } from '../box';
 import { Button as ButtonBase } from '../button';
 import type { ButtonGroup } from '../button-group';
@@ -142,7 +142,7 @@ function ButtonAction({
   const { variant: stripVariant = 'ghost' } = React.use(ToolbarPaintContext);
 
   return (
-    <Action.Root<'button'>
+    <Control.Root<'button'>
       data-toolbar="button"
       size={size}
       shape={shape}
@@ -308,7 +308,7 @@ function Toggle({
   ...props
 }: Toggle.Props): React.JSX.Element {
   return (
-    <Action.Root<'button'>
+    <Control.Root<'button'>
       type="button"
       data-toolbar="toggle"
       data-toggle="root"

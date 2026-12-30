@@ -27,7 +27,7 @@ Source: `packages/ds/src/components/combobox/Combobox.tsx`.
 | `Input` | [`Input`](input.md) | The search input |
 | `InputTrigger` | [`Button`](button.md) | The icon button that opens the popup |
 | `Clear` | [`Button`](button.md) | Clears the value; hides `InputTrigger` beside it |
-| `Trigger` | [`Action`](action.md) as a `<button>` | A bordered field that opens the popup |
+| `Trigger` | [`Control`](control.md) as a `<button>` | A bordered field that opens the popup |
 | `Value` | No element | The chosen value, or a `placeholder` |
 | `Icon` | [`Icon`](icon.md) | A small chevron unless `render` replaces it |
 | `Chips` | [`InputGroup.Root`](input-group.md) | The row of chips and their input |

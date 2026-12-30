@@ -6,7 +6,7 @@ import { withDefaultVariant } from '../../lib/action';
 import { useControllableState } from '../../lib/controllable-state';
 import { clampWidth } from '../../lib/resize-width';
 import { type Breakpoint, useResponsive, widerBreakpoint } from '../../lib/responsive';
-import type { Action } from '../action';
+import type { Control } from '../action';
 import { Button as ButtonBase } from '../button';
 import { Drawer } from '../drawer';
 import { List } from '../list';
@@ -240,7 +240,7 @@ namespace Root {
      * The control size the icon rail is one control wide for. A menu row of this size or smaller stays centered in
      * the rail while the sidebar is collapsed to `icon`; a row sets its own `size`. Default `md`.
      */
-    collapsedSize?: Action.Size;
+    collapsedSize?: Control.Size;
     /** The edge the sidebar sits on. It sets the border edge and the rail edge. */
     side?: SidebarSide;
     /** The accessible name of the sidebar. */

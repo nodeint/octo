@@ -18,7 +18,7 @@ Source: `packages/ds/src/components/color-swatch-picker/ColorSwatchPicker.tsx`.
 | Part | Renders | Notes |
 | --- | --- | --- |
 | `Root` | `<div role="listbox">` | Holds the value; named "Color swatches" without an `aria-label` |
-| `Item` | `<div role="option">` | One swatch, an [`Action.Root`](action.md) |
+| `Item` | `<div role="option">` | One swatch, an [`Control.Root`](control.md) |
 
 - Each element has `data-color-swatch-picker` set to `root`, `item`, `swatch` (the fill) or `mark` (the check).
 - `Root` sets `data-layout`. `Item` gets `data-selected`, `data-disabled` and `data-focus-visible`.
@@ -73,8 +73,8 @@ const [color, setColor] = React.useState('#0090ff');
 | `value` | `string \| Color` | unset | Controlled value; pair with `onChange` |
 | `defaultValue` | `string \| Color` | unset | Uncontrolled value |
 | `onChange` | `(color: Color) => void` | unset | Runs when another swatch is picked |
-| `size` | `sm`, `md`, `lg` | `md` | The `Action` height and side of every swatch |
-| `radius` | `Action` radius | from `size` | `pill` makes circles |
+| `size` | `sm`, `md`, `lg` | `md` | The `Control` height and side of every swatch |
+| `radius` | `Control` radius | from `size` | `pill` makes circles |
 | `layout` | `grid`, `stack` | `grid` | A wrapping row or a column |
 
 ### ColorSwatchPicker.Item

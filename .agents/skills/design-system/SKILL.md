@@ -90,7 +90,7 @@ In the **Shape** column, `Single` is one component and `Compound` is a namespace
 
 | Component | Folder | Shape | Use for |
 | --- | --- | --- | --- |
-| [Action](references/components/action.md) | `action` | Compound | A custom row or card that acts as a control |
+| [Control](references/components/control.md) | `action` | Compound | A custom row or card that acts as a control |
 | [Button](references/components/button.md) | `button` | Single | A command |
 | [ButtonGroup](references/components/button-group.md) | `button-group` | Compound | Related actions joined edge to edge |
 | [ControlGroup](references/components/control-group.md) | `control-group` | Compound | Size, corners and separators for related controls |

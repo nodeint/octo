@@ -21,8 +21,8 @@ Source: `packages/ds/src/components/toolbar/Toolbar.tsx`.
 | --- | --- | --- |
 | `Root` | [`ControlGroup.Root`](control-group.md), `grouped` | The strip; `render` replaces the element |
 | `Group` | [`ControlGroup.Section`](control-group.md) | A set of items |
-| `Button` | [`Action.Root`](action.md) as `button` | A command; also the trigger of a [`Tooltip`](tooltip.md) or menu through `render` |
-| `Toggle` | [`Action.Root`](action.md) as `button` | A two-state item with `aria-pressed` |
+| `Button` | [`Control.Root`](control.md) as `button` | A command; also the trigger of a [`Tooltip`](tooltip.md) or menu through `render` |
+| `Toggle` | [`Control.Root`](control.md) as `button` | A two-state item with `aria-pressed` |
 | `Text` | [`Text`](text.md) as `span` | Static text, such as a selection count |
 | `Link` | Base UI toolbar link | A link in the strip's focus order |
 | `Input` | Base UI toolbar input | A text field in the strip's focus order |

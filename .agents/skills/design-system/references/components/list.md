@@ -9,7 +9,7 @@ Source: `packages/ds/src/components/list/List.tsx`.
 - Use `List` for rows of commands or links in a panel, a sidebar, or the popup of a menu, select, or combobox.
 - Use `List.ItemButton` for a row that is one button or link, and `List.Item` for a row with its own trailing
   buttons.
-- Use [`Action`](action.md) for one custom control, and [`Item`](item.md) for a row about an
+- Use [`Control`](control.md) for one custom control, and [`Item`](item.md) for a row about an
   entity with media and text.
 - [`DropdownMenu`](dropdown-menu.md), [`ContextMenu`](context-menu.md), [`Select`](select.md), and
   [`Combobox`](combobox.md) build their rows from `List` parts.
@@ -23,15 +23,15 @@ Source: `packages/ds/src/components/list/List.tsx`.
 | `Root` | [`Stack`](stack.md) | A column of rows; it sets no `role` |
 | `PopupContent` | [`Stack`](stack.md) | The elevated surface of a popup of rows |
 | `Group` | [`Stack`](stack.md) with `role="group"` | A set of rows |
-| `GroupHeader` | [`Action.Box`](action.md) | The row above a group; holds a `GroupLabel` |
+| `GroupHeader` | [`Control.Box`](control.md) | The row above a group; holds a `GroupLabel` |
 | `GroupLabel` | [`Text`](text.md) | The title of a group |
 | `GroupHeaderActions` | `div` addon | A trailing slot of the header for a button or an icon |
-| `Item` | [`Action.Root`](action.md) as `div` | A row with its own trailing buttons |
-| `ItemButton` | [`Action.Root`](action.md) as `button` | A row that is one button or link |
+| `Item` | [`Control.Root`](control.md) as `div` | A row with its own trailing buttons |
+| `ItemButton` | [`Control.Root`](control.md) as `button` | A row that is one button or link |
 | `ItemAddon` | `span` | A leading or trailing element: an icon, a badge, or a button |
 | `Icon` | [`Icon`](icon.md) | The leading glyph; takes the props of `Icon` |
 | `ItemContent` | [`Stack`](stack.md) as `span` | The text column between the addons |
-| `ItemTrigger` | [`Action.Root`](action.md) as `button` | The primary action of an `Item`, stretched over the row |
+| `ItemTrigger` | [`Control.Root`](control.md) as `button` | The primary action of an `Item`, stretched over the row |
 | `ItemTitle` | [`Text`](text.md) | The label; truncates on one line |
 | `ItemDescription` | [`Text`](text.md) | A quieter line under the title; clamps to one line |
 
@@ -100,7 +100,7 @@ A named group:
 
 ### Item and ItemButton
 
-`List.Item.Props` is `Action.Root.Props<'div'>`, and `List.ItemButton.Props` is `Action.Root.Props<'button'>`, both
+`List.Item.Props` is `Control.Root.Props<'div'>`, and `List.ItemButton.Props` is `Control.Root.Props<'button'>`, both
 without `variant`, `tone`, `emphasis`, `size`, and `shape`, plus the props below.
 
 | Prop | Values | Default | Notes |
@@ -116,12 +116,12 @@ without `variant`, `tone`, `emphasis`, `size`, and `shape`, plus the props below
 | --- | --- |
 | `List.Root`, `List.Group`, `List.ItemContent` | `Stack.Props` |
 | `List.PopupContent` | `Stack.Props` without `width`, plus `width` |
-| `List.GroupHeader` | `Action.Box.Props` |
+| `List.GroupHeader` | `Control.Box.Props` |
 | `List.GroupHeaderActions` | `List.ItemAddon.Props` |
 | `List.GroupLabel` | `Text.Props` |
 | `List.ItemAddon` | `useRender.ComponentProps<'span'>`, plus `align` and `revealOnHover` |
 | `List.Icon` | `Icon.Props` |
-| `List.ItemTrigger` | `Action.Root.Props<'button'>` without `variant`, `tone`, `emphasis`, `size`, `shape` |
+| `List.ItemTrigger` | `Control.Root.Props<'button'>` without `variant`, `tone`, `emphasis`, `size`, `shape` |
 | `List.ItemTitle`, `List.ItemDescription` | `React.ComponentProps<'span'>` |
 
 | Prop | Values | Default | Notes |

@@ -19,7 +19,7 @@ Source: `packages/ds/src/components/dropdown-menu/DropdownMenu.tsx`.
 | Part | Renders | Notes |
 | --- | --- | --- |
 | `Root` | No element | Holds the open state |
-| `Trigger` | [`Action.Root`](action.md) as `button` | A button with the action paint |
+| `Trigger` | [`Control.Root`](control.md) as `button` | A button with the action paint |
 | `Portal` | Base UI portal | Moves the popup to the end of the page |
 | `Positioner` | Base UI positioner | Places the popup against the trigger |
 | `Popup` | Base UI popup | The floating element |
@@ -174,8 +174,8 @@ and the rest.
 
 | Prop | Values | Default | Notes |
 | --- | --- | --- | --- |
-| `variant` | See [`Action`](action.md) | `ghost` | An action preset, such as `destructive` |
-| `tone`, `emphasis` | Any tone and emphasis of [`Action`](action.md) | unset | Replace `variant` |
+| `variant` | See [`Control`](control.md) | `ghost` | An action preset, such as `destructive` |
+| `tone`, `emphasis` | Any tone and emphasis of [`Control`](control.md) | unset | Replace `variant` |
 | `size` | `sm`, `md`, `lg` | `md` | The row size (`List.ItemSize`) |
 | `render` | Element | `List.ItemButton` | Replaces the row; the paint props then do not apply |
 

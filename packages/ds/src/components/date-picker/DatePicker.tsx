@@ -20,7 +20,7 @@ import {
 
 import type { FieldWidth } from '../../lib/field-width';
 import type { GroupFieldVariant } from '../../lib/group-paint';
-import { Action } from '../action';
+import { Control } from '../action';
 import { Calendar } from '../calendar';
 import { Icon } from '../icon';
 import { InputGroup } from '../input-group';
@@ -230,7 +230,7 @@ function Segment({ ...props }: Segment.Props): React.JSX.Element {
     return <SegmentPrimitive data-date-picker="segment" {...props} />;
   }
   return (
-    <Action.Box
+    <Control.Box
       variant="ghost"
       size="sm"
       px="xxs"
@@ -257,14 +257,14 @@ namespace Separator {
 /** The button that opens the calendar. react-aria names it and wires it to the popup. */
 function Trigger({ className, children, ...props }: Trigger.Props): React.JSX.Element {
   return (
-    <Action.Root<'button'>
+    <Control.Root<'button'>
       variant="ghost"
       size="xs"
       shape="icon"
       render={<AriaButton data-date-picker="trigger" {...props} />}
     >
       {children ?? <Icon name="calendar" />}
-    </Action.Root>
+    </Control.Root>
   );
 }
 
@@ -403,7 +403,7 @@ function Preset(
   const preset = usePreset(value, { isDisabled, closeOnSelect, onSelect });
   // A plain button: react-aria's own Button would take the context of the trigger and open the popup again.
   return (
-    <Action.Root<'button'>
+    <Control.Root<'button'>
       data-date-picker="preset"
       variant={preset.isActive ? 'base' : 'ghost'}
       size="sm"
@@ -417,7 +417,7 @@ function Preset(
       {...props}
     >
       {typeof children === 'function' ? children(preset) : children}
-    </Action.Root>
+    </Control.Root>
   );
 }
 

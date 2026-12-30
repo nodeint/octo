@@ -3,7 +3,7 @@
 import { useContext } from 'react';
 import { Button as AriaButton, CalendarCell as CellPrimitive, CalendarGrid as GridPrimitive, CalendarGridBody as GridBodyPrimitive, CalendarGridHeader as GridHeaderPrimitive, CalendarHeaderCell as HeaderCellPrimitive, Heading as HeadingPrimitive, RangeCalendarStateContext } from 'react-aria-components';
 
-import { Action } from '../action';
+import { Control } from '../action';
 import { Flex } from '../flex';
 import { Icon } from '../icon';
 import { Text } from '../text';
@@ -68,7 +68,7 @@ namespace NextButton {
 /** A ghost icon button that react-aria wires to the calendar: it moves the visible months and labels itself. */
 function NavButton({ className, style, ...props }: NavButton.Props): React.JSX.Element {
   return (
-    <Action.Root<'button'>
+    <Control.Root<'button'>
       data-calendar="nav-button"
       variant="ghost"
       size="sm"
@@ -116,9 +116,9 @@ namespace GridHeader {
 function HeaderCell({ className, children, ...props }: HeaderCell.Props): React.JSX.Element {
   return (
     <HeaderCellPrimitive data-calendar="header-cell" className={className} {...props}>
-      <Action.Box size="md" shape="icon" variant="ghost">
+      <Control.Box size="md" shape="icon" variant="ghost">
         <Text variant="label-sm" emphasis="muted">{children}</Text>
-      </Action.Box>
+      </Control.Box>
     </HeaderCellPrimitive>
   );
 }
@@ -158,11 +158,11 @@ const DAY_PAINT = {
   plain: { variant: 'ghost' },
 } as const;
 
-/** The paint of one day, drawn by an `Action` that fills its cell. The cell keeps the focus and the press. */
+/** The paint of one day, drawn by an `Control` that fills its cell. The cell keeps the focus and the press. */
 function Day({ children, kind, edge, isPressed }: DayProps): React.JSX.Element {
   const isSquared = kind === 'band';
   return (
-    <Action.Root<'span'>
+    <Control.Root<'span'>
       {...DAY_PAINT[kind]}
       render={<span data-pressed={isPressed ? '' : undefined} />}
       size="md"
@@ -172,7 +172,7 @@ function Day({ children, kind, edge, isPressed }: DayProps): React.JSX.Element {
       radiusStart={edge === 'end' ? '0' : undefined}
     >
       {children}
-    </Action.Root>
+    </Control.Root>
   );
 }
 

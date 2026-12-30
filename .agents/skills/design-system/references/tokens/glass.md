@@ -21,7 +21,7 @@ When `prefers-reduced-transparency` is set, or the browser has no `backdrop-filt
 ## Usage
 
 - `variant="glass"` is the standard look: `emphasis="glass"`, base tone, edge, and floating shadow.
-- `emphasis="glass"` with a `tone` tints the fill; it works on `Box`, `Action`, `Badge`, `Bubble` and `Panel`.
+- `emphasis="glass"` with a `tone` tints the fill; it works on `Box`, `Control`, `Badge`, `Bubble` and `Panel`.
 - Do not nest a translucent surface in another.
 - An ancestor with `opacity` below 1 stops the blur.
 - Write `-webkit-backdrop-filter` before `backdrop-filter`. The build keeps only the last one when the value is `var()`.

@@ -3,15 +3,15 @@
 import { Toggle as TogglePrimitive } from '@base-ui/react/toggle';
 
 import type { ActionVariant, TogglePaint } from '../../lib/action';
-import { Action } from '../action';
+import { Control } from '../action';
 
 type ToggleSize = 'xs' | 'sm' | 'md' | 'lg'
 /** `icon` is a square toggle that holds only a glyph. */
 type ToggleShape = 'default' | 'icon'
 
-/** The layout props of `Action`, except the ones a toggle owns: its paint, size, shape and render. */
+/** The layout props of `Control`, except the ones a toggle owns: its paint, size, shape and render. */
 type ToggleActionProps = Omit<
-  Action.Root.Props<'button'>,
+  Control.Root.Props<'button'>,
   'variant' | 'tone' | 'emphasis' | 'size' | 'shape' | 'render' | 'className' | 'style'
 >;
 
@@ -37,7 +37,7 @@ function Toggle({
   shape = 'default',
   fillIcon = false,
   render,
-  // The state and behavior that Base UI owns; everything else is an `Action` prop.
+  // The state and behavior that Base UI owns; everything else is an `Control` prop.
   pressed,
   defaultPressed,
   onPressedChange,
@@ -56,9 +56,9 @@ function Toggle({
       nativeButton={nativeButton}
       className={className}
       style={style}
-      // Only Base UI knows whether the toggle is pressed (uncontrolled or group value), so it renders the Action.
+      // Only Base UI knows whether the toggle is pressed (uncontrolled or group value), so it renders the Control.
       render={(toggleProps, state) => (
-        <Action.Root<'button'>
+        <Control.Root<'button'>
           {...actionProps}
           data-toggle="root"
           variant={(state.pressed ? pressedVariant : undefined) ?? variant ?? emphasis ?? 'subtle'}
@@ -66,7 +66,7 @@ function Toggle({
           shape={shape}
           data-fill-icon={fillIcon ? '' : undefined}
           {...toggleProps}
-          // `Action` renders a `div` without one.
+          // `Control` renders a `div` without one.
           render={typeof render === 'function' ? (actionProps) => render(actionProps, state) : render ?? <button />}
         />
       )}

@@ -1,7 +1,7 @@
 import { Button as ButtonPrimitive } from '@base-ui/react/button';
 
 import type { ApprovedActionPaint } from '../../lib/action';
-import { Action } from '../action';
+import { Control } from '../action';
 
 type ButtonSize = 'xs' | 'sm' | 'md' | 'lg';
 type ButtonShape = 'default' | 'icon';
@@ -11,9 +11,9 @@ type ButtonShape = 'default' | 'icon';
  */
 type ButtonRadius = 'adaptive' | 'pill';
 
-/** The layout props of `Action`, except the ones a button owns: its paint, size, shape, radius and border. */
+/** The layout props of `Control`, except the ones a button owns: its paint, size, shape, radius and border. */
 type ButtonActionProps = Omit<
-  Action.Root.Props<'button'>,
+  Control.Root.Props<'button'>,
   'variant' | 'tone' | 'emphasis' | 'size' | 'shape' | 'radius' | 'bordered' | 'render' | 'className' | 'style'
 >;
 
@@ -34,7 +34,7 @@ type ButtonProps = ButtonPrimitive.Props & ApprovedActionPaint & ButtonActionPro
 };
 
 /**
- * A native `<button type="button">` rendered by `Action`, so it takes the `action` recipe.
+ * A native `<button type="button">` rendered by `Control`, so it takes the `action` recipe.
  *
  * Accessibility contract:
  * - content is phrasing content (text, an inline svg) with no interactive descendants;
@@ -54,7 +54,7 @@ function Button({
   ...props
 }: Button.Props): React.JSX.Element {
   return (
-    <Action.Root<'button'>
+    <Control.Root<'button'>
       data-button="root"
       size={size}
       shape={shape}
@@ -71,7 +71,7 @@ namespace Button {
   export type Size = ButtonSize;
   export type Shape = ButtonShape;
   export type Radius = ButtonRadius;
-  export type Flush = Action.Flush;
+  export type Flush = Control.Flush;
 }
 
 export { Button };

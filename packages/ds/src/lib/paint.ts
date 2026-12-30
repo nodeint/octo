@@ -90,7 +90,7 @@ interface ResolvedPaint<T = SurfaceTone, E = SurfaceEmphasis> {
   emphasis: E
   /** Whether the preset draws its border; the paint always carries the border color. */
   bordered: boolean
-  /** The elevation of the preset, if it casts one; Box and Action draw it. */
+  /** The elevation of the preset, if it casts one; Box and Control draw it. */
   shadow?: BoxShadow
 }
 

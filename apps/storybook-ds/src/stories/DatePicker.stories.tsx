@@ -1,6 +1,6 @@
 import { type CalendarDate, parseDate } from '@internationalized/date';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Action } from '@workspace/ds/action';
+import { Control } from '@workspace/ds/action';
 import { Box } from '@workspace/ds/box';
 import { Calendar } from '@workspace/ds/calendar';
 import { DatePicker } from '@workspace/ds/date-picker';
@@ -43,7 +43,7 @@ type Span = (today: CalendarDate) => { start: CalendarDate; end: CalendarDate };
 function Chip({ label, value }: { label: string; value: Span }): React.JSX.Element {
   const { isActive, isDisabled, select } = DatePicker.usePreset(value, { closeOnSelect: false });
   return (
-    <Action.Root<'button'>
+    <Control.Root<'button'>
       variant={isActive ? 'base' : 'outline'}
       size="sm"
       render={<button type="button" />}
@@ -52,7 +52,7 @@ function Chip({ label, value }: { label: string; value: Span }): React.JSX.Eleme
       onClick={select}
     >
       {label}
-    </Action.Root>
+    </Control.Root>
   );
 }
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const;

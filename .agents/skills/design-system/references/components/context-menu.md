@@ -141,8 +141,8 @@ A submenu, with the same parts as the menu:
 
 | Prop | Values | Default | Notes |
 | --- | --- | --- | --- |
-| `variant` | See [`Action`](action.md) | `ghost` | An action preset, such as `destructive` |
-| `tone`, `emphasis` | Any tone and emphasis of [`Action`](action.md) | unset | Replace `variant` |
+| `variant` | See [`Control`](control.md) | `ghost` | An action preset, such as `destructive` |
+| `tone`, `emphasis` | Any tone and emphasis of [`Control`](control.md) | unset | Replace `variant` |
 | `size` | `sm`, `md`, `lg` | `md` | The row size (`List.ItemSize`) |
 | `render` | Element | `List.ItemButton` | Replaces the row; the paint props then do not apply |
 

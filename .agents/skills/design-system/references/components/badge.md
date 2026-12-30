@@ -12,7 +12,7 @@ Source: `packages/ds/src/components/badge/Badge.tsx`.
 
 ## Markup
 
-`Badge` renders one `<span>` through [`Action.Box`](action.md), so it takes the control sizes and paint of the actions beside it.
+`Badge` renders one `<span>` through [`Control.Box`](control.md), so it takes the control sizes and paint of the actions beside it.
 
 - It has `data-badge="root"`, `data-slot="badge"`, `data-action-size`, `data-tone`, and `data-emphasis`.
 - A bordered badge has `data-bordered`.

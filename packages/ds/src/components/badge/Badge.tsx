@@ -1,6 +1,6 @@
 import type { ActionEmphasis, ActionTone } from '../../lib/action';
 import { type Preset, resolvePreset } from '../../lib/paint';
-import { Action } from '../action';
+import { Control } from '../action';
 
 type BadgeVariant =
   | 'primary'
@@ -14,7 +14,7 @@ type BadgeVariant =
   | 'info'
   | 'glass';
 
-/** The tone and emphasis pairs a badge paints; each is one an `Action.Box` paints. */
+/** The tone and emphasis pairs a badge paints; each is one an `Control.Box` paints. */
 const BADGE_PRESETS: Record<BadgeVariant, Preset<ActionTone, ActionEmphasis>> = {
   primary: { tone: 'primary', emphasis: 'solid' },
   secondary: { tone: 'base', emphasis: 'solid-subtle' },
@@ -36,10 +36,10 @@ type BadgePaint =
 type BadgeSize = 'xs' | 'sm' | 'md' | 'lg';
 
 /**
- * Every `Action.Box` prop, typed for a `span`, except the paint and the size, which the badge takes with its own
- * names. `bordered` keeps the `Action.Box` type: a boolean or one side.
+ * Every `Control.Box` prop, typed for a `span`, except the paint and the size, which the badge takes with its own
+ * names. `bordered` keeps the `Control.Box` type: a boolean or one side.
  */
-type BadgeProps = Omit<Action.Box.Props<'span'>, 'variant' | 'tone' | 'emphasis' | 'size'>
+type BadgeProps = Omit<Control.Box.Props<'span'>, 'variant' | 'tone' | 'emphasis' | 'size'>
   & BadgePaint
   & {
     /** Default `sm` (compact status chrome). Use `md` to align with control-md rows. */
@@ -57,7 +57,7 @@ function Badge({
 }: Badge.Props): React.JSX.Element {
   const paint = resolvePreset(BADGE_PRESETS, { variant, tone, emphasis }, 'outline');
   return (
-    <Action.Box<'span'>
+    <Control.Box<'span'>
       overflow="hidden"
       {...props}
       render={render ?? <span />}

@@ -12,7 +12,7 @@ Source: `packages/ds/src/components/button/Button.tsx`.
 
 ## Markup
 
-`Button` renders a native `<button type="button">` through [`Action`](action.md),
+`Button` renders a native `<button type="button">` through [`Control`](control.md),
 so it never submits a form unless `type="submit"`.
 
 - Content is phrasing content with no interactive descendants.
@@ -64,7 +64,7 @@ import { Button } from '@workspace/ds/button';
 | `shape` | `default`, `icon` | `icon` is a square of the control height; default `default` |
 | `radius` | `adaptive` | `adaptive` rounds concentrically with the surrounding `Box`; `pill` rounds the ends fully (an icon button is a circle) |
 | `bordered` | `boolean` | Draws the border in the paint color; `false` removes a preset's border |
-| `flush` | [`Action.Flush`](action.md) | Pulls the button out by its own inline padding |
+| `flush` | [`Control.Flush`](control.md) | Pulls the button out by its own inline padding |
 | `flex` | `FlexItem` | Flex item sizing inside a flex container |
 | `justify` | `Flex.Justify` | Main-axis alignment of the contents; default center |
 | `render` and native props | | Passed to the element |

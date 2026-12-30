@@ -1,6 +1,6 @@
 @layer components {
   /*
-   * Action: the layout and paint shared by the action controls (Action.Root, Action.Box, Button, Toggle); `[data-action-interactive]` adds what makes one pressable.
+   * Control: the layout and paint shared by the action controls (Control.Root, Control.Box, Button, Toggle); `[data-action-interactive]` adds what makes one pressable.
    * Each sets `data-action="root"` beside its own hook, so no selector here names a specific control. The border, the default-shape
    * row size (height, inline padding, gap; the `text` shape has none of them) and the label font live here: the font reads
    * --action-font-* from the size set, and falls back to --role-action-*. Group-only hooks stay in Button.css and Toggle.css.
@@ -59,7 +59,7 @@
       --control-border-color-disabled: var(--border-disabled);
     }
 
-    /* The box recipe's border shorthand resets the color; an Action keeps the group's and the paint's. */
+    /* The box recipe's border shorthand resets the color; a Control keeps the group's and the paint's. */
     &[data-box-bordered] {
       border-color: var(--group-action-border, var(--control-border-color, transparent));
     }
@@ -76,7 +76,7 @@
     }
 
     /*
-     * The Action (a box with data-box-scale='action'): a size gives it the row's inline inset, less the border that
+     * The Control (a box with data-box-scale='action'): a size gives it the row's inline inset, less the border that
      * the action always lays out. The recipes layer loads before this one, so a padding prop (`p`, `px`, `ps`, `pe`) wins only because these rules skip an element that has one.
      * Height, gap and radius need no rule here: the size's --control-* values are read by the rules above, and a box prop wins.
      */
@@ -118,8 +118,8 @@
     }
 
     /*
-     * Interactive: what makes an Action pressable (the pointer, the touch target and the hover, pressed, focus and disabled
-     * paint). An Action.Box has the layout and paint above without it. :where() keeps the specificity of `:is([data-action='root'], [data-action='box'])`.
+     * Interactive: what makes a Control pressable (the pointer, the touch target and the hover, pressed, focus and disabled
+     * paint). A Control.Box has the layout and paint above without it. :where() keeps the specificity of `:is([data-action='root'], [data-action='box'])`.
      */
     &:where([data-action-interactive]) {
       cursor: pointer;

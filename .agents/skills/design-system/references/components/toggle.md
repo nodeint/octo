@@ -14,7 +14,7 @@ Source: `packages/ds/src/components/toggle/Toggle.tsx`.
 
 ## Markup
 
-`Toggle` is a single component that renders a native `<button>` through [`Action`](action.md) and the Base UI toggle.
+`Toggle` is a single component that renders a native `<button>` through [`Control`](control.md) and the Base UI toggle.
 
 - It has `data-toggle="root"` and the Base UI `aria-pressed` and `data-pressed` states.
 - Without a `shape`, the content is a row with the control inset. `shape="icon"` is a square for one glyph.

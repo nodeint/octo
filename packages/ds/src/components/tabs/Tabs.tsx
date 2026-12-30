@@ -3,7 +3,7 @@
 import { Tabs as TabsPrimitive } from '@base-ui/react/tabs';
 import { createContext, use } from 'react';
 
-import { Action } from '../action';
+import { Control } from '../action';
 import { Scrollable } from '../scrollable';
 
 type ListLayout = 'default' | 'line'
@@ -161,7 +161,7 @@ function Tab({ className, style, value, render, ...props }: Tab.Props): React.JS
   const tabValue: unknown = value;
 
   return (
-    <Action.Root<'button'>
+    <Control.Root<'button'>
       data-tabs="tab"
       variant="ghost"
       size={size}

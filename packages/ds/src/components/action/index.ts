@@ -1,3 +1,3 @@
-import './Action.css';
+import './Control.css';
 
-export * as Action from './Action';
+export * as Control from './Control';

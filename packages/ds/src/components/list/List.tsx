@@ -4,7 +4,7 @@ import { useRender } from '@base-ui/react/use-render';
 import { withDefaultVariant } from '../../lib/action';
 import type { MenuItemPaint, MenuItemVariant } from '../../lib/menu-item';
 import type { PopupWidth } from '../../lib/popup-width';
-import { Action } from '../action';
+import { Control } from '../action';
 import { Icon as IconBase } from '../icon';
 import { Stack } from '../stack';
 import { Text } from '../text';
@@ -12,7 +12,7 @@ import { Text } from '../text';
 type ItemVariant = MenuItemVariant;
 
 /** The sizes of a row: the sizes of an action without `xs`. */
-type ItemSize = Exclude<Action.Size, 'xs'>;
+type ItemSize = Exclude<Control.Size, 'xs'>;
 
 /** A column of `List.Item` or `List.ItemButton` rows. It sets no `role`, so a button in it stays a plain button. */
 function Root(props: Root.Props): React.JSX.Element {
@@ -70,12 +70,12 @@ namespace Group {
 
 /** The row above a group's rows. Put a `List.GroupLabel` in it, and an optional trailing button beside it. */
 function GroupHeader(props: GroupHeader.Props): React.JSX.Element {
-  return <Action.Box justify="space-between" size="md" height="auto" pt="sm" data-list="group-header" {...props} />;
+  return <Control.Box justify="space-between" size="md" height="auto" pt="sm" data-list="group-header" {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `List.GroupHeader.Props`
 namespace GroupHeader {
-  export type Props = Action.Box.Props;
+  export type Props = Control.Box.Props;
 }
 
 /** A trailing slot of a `List.GroupHeader` for a button or an icon: a `div` addon, so the header pads its side. */
@@ -108,13 +108,13 @@ type ItemOwnProps = MenuItemPaint & {
 
 /**
  * A row of a list: an optional leading `List.ItemAddon`, a `List.ItemContent`, and an optional trailing addon.
- * It is an `Action` rendered as a `div`, so it takes no click handler of its own. Put a `List.ItemTrigger` in its
+ * It is an `Control` rendered as a `div`, so it takes no click handler of its own. Put a `List.ItemTrigger` in its
  * title to make the whole row act, and place trailing buttons beside the content; they act on their own.
  * For a row that is itself one button or link, use `List.ItemButton`.
  */
 function Item({ active = false, size = 'md', className, ...props }: Item.Props): React.JSX.Element {
   return (
-    <Action.Root
+    <Control.Root
       size={size}
       width="full"
       justify="flex-start"
@@ -129,7 +129,7 @@ function Item({ active = false, size = 'md', className, ...props }: Item.Props):
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `List.Item.Props`
 namespace Item {
-  export type Props = Omit<Action.Root.Props<'div'>, 'variant' | 'tone' | 'emphasis' | 'size' | 'shape'> & ItemOwnProps;
+  export type Props = Omit<Control.Root.Props<'div'>, 'variant' | 'tone' | 'emphasis' | 'size' | 'shape'> & ItemOwnProps;
 }
 
 /**
@@ -144,7 +144,7 @@ namespace Item {
  */
 function ItemButton({ active = false, size = 'md', render, className, ...props }: ItemButton.Props): React.JSX.Element {
   return (
-    <Action.Root<'button'>
+    <Control.Root<'button'>
       size={size}
       width="full"
       justify="flex-start"
@@ -160,7 +160,7 @@ function ItemButton({ active = false, size = 'md', render, className, ...props }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `List.ItemButton.Props`
 namespace ItemButton {
-  export type Props = Omit<Action.Root.Props<'button'>, 'variant' | 'tone' | 'emphasis' | 'size' | 'shape'> & ItemOwnProps;
+  export type Props = Omit<Control.Root.Props<'button'>, 'variant' | 'tone' | 'emphasis' | 'size' | 'shape'> & ItemOwnProps;
 }
 
 /** The side of the row an addon sits on. */
@@ -241,7 +241,7 @@ namespace ItemContent {
  */
 function ItemTrigger({ render, className, ...props }: ItemTrigger.Props): React.JSX.Element {
   return (
-    <Action.Root<'button'>
+    <Control.Root<'button'>
       data-list="item-trigger"
       variant="subtle"
       shape="text"
@@ -254,7 +254,7 @@ function ItemTrigger({ render, className, ...props }: ItemTrigger.Props): React.
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `List.ItemTrigger.Props`
 namespace ItemTrigger {
-  export type Props = Omit<Action.Root.Props<'button'>, 'variant' | 'tone' | 'emphasis' | 'size' | 'shape'>;
+  export type Props = Omit<Control.Root.Props<'button'>, 'variant' | 'tone' | 'emphasis' | 'size' | 'shape'>;
 }
 
 /** The row's label. It truncates on one line. */

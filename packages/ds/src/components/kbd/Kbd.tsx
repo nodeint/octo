@@ -1,14 +1,14 @@
-import { Action } from '../action';
+import { Control } from '../action';
 import { Stack } from '../stack';
 
 function Root(props: Root.Props): React.JSX.Element {
-  return <Action.Box<'kbd'> render={<kbd />} data-kbd="root" size="sm" variant='base' {...props} />;
+  return <Control.Box<'kbd'> render={<kbd />} data-kbd="root" size="sm" variant='base' {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Kbd.Root.Props`
 namespace Root {
-  /** Every `Action.Box` prop, typed for a `kbd` element. */
-  export type Props = Action.Box.Props<'kbd'>;
+  /** Every `Control.Box` prop, typed for a `kbd` element. */
+  export type Props = Control.Box.Props<'kbd'>;
 }
 
 /** Wraps several key caps that make one shortcut. */

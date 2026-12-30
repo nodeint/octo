@@ -11,7 +11,7 @@ Source: `packages/ds/src/components/text-button/TextButton.tsx`.
 
 ## Markup
 
-`TextButton` renders a native `<button type="button">` through [`Action`](action.md).
+`TextButton` renders a native `<button type="button">` through [`Control`](control.md).
 
 - Content is phrasing content with no interactive descendants.
 - An icon-only button needs `aria-label`.

@@ -1,6 +1,6 @@
 /*
  * A group of controls: size, layout, item corners, frame, separator and ring tokens. It sets no color on an item.
- * Items read --group-* with their own token as the fallback (action/Action.css, styles/recipes/field-control.css) and
+ * Items read --group-* with their own token as the fallback (action/Control.css, styles/recipes/field-control.css) and
  * never name a group.
  *   --group-action-*   buttons and toggles: height, px, gap, icon, radius
  *   --group-field-*    inputs, select triggers, comboboxes: height, px, gap, radius

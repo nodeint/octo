@@ -4,7 +4,7 @@
  * [data-scrollable='viewport'] from that Scrollable.Viewport.
  * The list and its frame set the item step of their triggers themselves, by `data-tabs-size`, and paint the corner and
  * the default fill. They build on no other component.
- * The trigger is an [data-action='root'] (see components/action/Action.css); this file only lays out the list and
+ * The trigger is an [data-action='root'] (see components/action/Control.css); this file only lays out the list and
  * styles the Base UI indicator, which sits behind the triggers and follows the active one.
  *
  * Nesting: one block per element. Rules that depend on the orientation open with `[data-tabs='root'][data-orientation=...] &`,

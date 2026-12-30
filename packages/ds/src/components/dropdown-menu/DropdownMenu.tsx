@@ -5,7 +5,7 @@ import * as React from 'react';
 
 import type { ActionPaint, ApprovedActionPaint } from '../../lib/action';
 import type { MenuItemPaint } from '../../lib/menu-item';
-import { Action } from '../action';
+import { Control } from '../action';
 import { Button } from '../button';
 import { List } from '../list';
 import { Separator as SeparatorBase } from '../separator';
@@ -43,7 +43,7 @@ function Trigger({
   return (
     <MenuPrimitive.Trigger
       data-dropdown-menu="trigger"
-      render={render ?? <Action.Root<'button'> render={<button />} size={size} shape={shape} flush={flush} {...paint} />}
+      render={render ?? <Control.Root<'button'> render={<button />} size={size} shape={shape} flush={flush} {...paint} />}
       {...props}
       // The painted button needs its own default; Base UI keeps the one it adds to a custom `render`.
       {...(render === undefined && { type: props.type ?? 'button' })}

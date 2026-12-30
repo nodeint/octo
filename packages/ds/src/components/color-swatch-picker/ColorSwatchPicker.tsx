@@ -7,15 +7,15 @@ import {
   ColorSwatchPickerItem as ItemPrimitive,
 } from 'react-aria-components';
 
-import { Action } from '../action';
+import { Control } from '../action';
 import { Icon } from '../icon';
 import { getMarkTone } from './markTone';
 
-type Size = Exclude<Action.Size, 'xs'>;
+type Size = Exclude<Control.Size, 'xs'>;
 
 type ColorSwatchPickerContextValue = {
   readonly size: Size;
-  readonly radius: Action.Radius | undefined;
+  readonly radius: Control.Radius | undefined;
 };
 
 const ColorSwatchPickerContext = createContext<ColorSwatchPickerContextValue | null>(null);
@@ -43,10 +43,10 @@ function Root({ size = 'md', radius, ...props }: Root.Props): React.JSX.Element 
 namespace Root {
   export type Props = Omit<React.ComponentProps<typeof PickerPrimitive>, 'className' | 'render'> & {
     className?: string;
-    /** The height and side of every swatch, as on an `Action`. Defaults to `md`. */
+    /** The height and side of every swatch, as on an `Control`. Defaults to `md`. */
     size?: Size;
     /** The corner radius of every swatch; `pill` makes circles. Without it the radius follows `size`. */
-    radius?: Action.Radius;
+    radius?: Control.Radius;
   };
 }
 
@@ -57,7 +57,7 @@ function Item({ colorName, ...props }: Item.Props): React.JSX.Element {
     <ItemPrimitive
       {...props}
       render={(domProps) => (
-        <Action.Root
+        <Control.Root
           {...domProps}
           data-color-swatch-picker="item"
           variant="outline"

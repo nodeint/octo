@@ -9,7 +9,8 @@ import type { Box as BoxStyles } from '../box';
 import type { Flex } from '../flex';
 
 /**
- * A size is a preset of height, inline inset, gap, radius and text step (`--control-*` in components/action/Action.css).
+ * A size is a preset of height, inline inset, gap, radius and text step (`--control-*` in
+ * components/action/Control.css).
  * A height, padding, gap or radius prop wins over the part of the preset it names.
  */
 type ActionSize = 'xs' | 'sm' | 'md' | 'lg';
@@ -77,11 +78,11 @@ type ActionBoxBaseProps<Element extends React.ElementType = 'div'> = useRender.C
 
 /**
  * `Element` is the tag the action renders (`div` by default). It types the native props of that tag, so
- * `<Action<'a'> render={<a />} href="/">` accepts `href`. `render` still swaps the element at run time.
+ * `<Control<'a'> render={<a />} href="/">` accepts `href`. `render` still swaps the element at run time.
  */
 type ActionBoxProps<Element extends React.ElementType = 'div'> = ActionBoxBaseProps<Element>;
 
-/** An `Action` takes the props of an `ActionBox`: it differs by behavior, not by input. */
+/** An `Control` takes the props of an `ActionBox`: it differs by behavior, not by input. */
 type ActionProps<Element extends React.ElementType = 'div'> = ActionBoxProps<Element>;
 
 /** The tone, emphasis and border edge an action draws. Without `variant`, `tone` and `emphasis` it is `primary`. */
@@ -146,7 +147,7 @@ function mergeActionProps(own: ActionOwn, props: React.ComponentProps<'div'>): R
   };
 }
 
-/** The props, the paint and the layout that `Action` and `ActionBox` share; `interactive` is the only difference. */
+/** The props, the paint and the layout that `Control` and `ActionBox` share; `interactive` is the only difference. */
 function renderAction({
   interactive,
   variant, tone, emphasis, contrast, size, shape, justify, underline, flush, bleed, width, height,
@@ -216,7 +217,7 @@ function renderAction({
 /**
  * A `div` laid out like a `Box` but sized from the control and action scales: padding reads `--control-inset-*`,
  * gap `--control-gap-*`, height `--control-h-*`, radius and border width `--control-*`. It paints like an
- * `Action` but is not pressable: no pointer, touch target, hover, pressed, focus or disabled paint. Use it for a
+ * `Control` but is not pressable: no pointer, touch target, hover, pressed, focus or disabled paint. Use it for a
  * label, a chip or a status that must match the controls beside it. Without `variant` or `tone` it is `ghost`.
  */
 function Box<Element extends React.ElementType = 'div'>(props: Box.Props<Element>): React.JSX.Element;
@@ -224,17 +225,17 @@ function Box(props: Box.Props): React.JSX.Element {
   return renderAction({ ...withDefaultVariant(props, 'ghost'), interactive: false });
 }
 
-// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Action.Box.Props`
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Control.Box.Props`
 namespace Box {
   export type Props<Element extends React.ElementType = 'div'> = ActionBoxProps<Element>;
 }
 
 /**
- * An `Action.Box` that a person can press. It takes the `data-action-interactive` attribute, so it has the pointer, the
- * touch target and the hover, pressed, focus and disabled paint of a button.
+ * A `Control.Root` that a person can press. It takes the `data-action-interactive` attribute, so it has the pointer,
+ * the touch target and the hover, pressed, focus and disabled paint of a button.
  *
  * Accessibility contract: a `div` is neither focusable nor announced as pressable. The caller gives it
- * `role`, `tabIndex` and the key handlers, or swaps the element with `render` (`<Action.Root render={<a href />} />`).
+ * `role`, `tabIndex` and the key handlers, or swaps the element with `render` (`<Control.Root render={<a href />} />`).
  * Disable it with `aria-disabled`.
  */
 function Root<Element extends React.ElementType = 'div'>(props: Root.Props<Element>): React.JSX.Element;
@@ -242,7 +243,7 @@ function Root(props: Root.Props): React.JSX.Element {
   return renderAction({ ...props, interactive: true });
 }
 
-// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Action.Root.Props`
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Control.Root.Props`
 namespace Root {
   export type Props<Element extends React.ElementType = 'div'> = ActionProps<Element>;
 }

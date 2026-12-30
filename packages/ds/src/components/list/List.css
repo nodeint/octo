@@ -1,5 +1,5 @@
 /*
- * The row and its parts are components (`Action`, `Stack`, `Text`); this file holds only what a component cannot
+ * The row and its parts are components (`Control`, `Stack`, `Text`); this file holds only what a component cannot
  * express: the trigger's cover over the row and the row's ring, keyed by `data-list` hooks.
  */
 @layer components {

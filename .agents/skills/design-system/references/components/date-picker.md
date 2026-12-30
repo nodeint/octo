@@ -25,12 +25,12 @@ range) and a `Trigger`, then a `Popup` that holds the calendar.
 | `RangeRoot` | react-aria date range picker | A span; adds `today` for presets |
 | `Group` | [`InputGroup.Root`](input-group.md) | The box of the field; the popup is placed against it |
 | `Input` | react-aria date input | One `Segment` per part of the date |
-| `Segment` | react-aria date segment | A ghost [`Action.Box`](action.md) for a part, plain text for a literal |
+| `Segment` | react-aria date segment | A ghost [`Control.Box`](control.md) for a part, plain text for a literal |
 | `Separator` | `<span>` | The dash between the start and end inputs; hidden from assistive technology |
-| `Trigger` | [`Action.Root`](action.md) | A ghost icon button with a `calendar` icon, at the end of the [`InputGroup.Root`](input-group.md) |
+| `Trigger` | [`Control.Root`](control.md) | A ghost icon button with a `calendar` icon, at the end of the [`InputGroup.Root`](input-group.md) |
 | `Popup` | [`Popover`](popover.md) | Holds a horizontal [`Popover.Content`](popover.md) with the calendar |
 | `Presets` | [`Stack`](stack.md) | A group of quick spans |
-| `Preset` | [`Action.Root`](action.md) | A button for one span |
+| `Preset` | [`Control.Root`](control.md) | A button for one span |
 
 - Each part has `data-date-picker` set to its name: `root`, `group`, `input`, `segment`, `separator`, `addon` (the
   wrapper of the trigger), `trigger`, `popup`, `content`, `presets`, `preset`.

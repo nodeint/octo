@@ -1,21 +1,21 @@
-# Action
+# Control
 
-`Action` is the base of every pressable control: a `div` laid out like a [`Box`](box.md) but sized from the control
+`Control` is the base of every pressable control: a `div` laid out like a [`Box`](box.md) but sized from the control
 scales. Use it for a custom row or card that acts as a control.
 
-Source: `packages/ds/src/components/action/Action.tsx`.
+Source: `packages/ds/src/components/action/Control.tsx`.
 
 ## Role
 
-- Use `Action.Root` for a custom row or card that a person presses and that `Button` cannot lay out.
-- Use `Action.Box` for a label, a chip, or a status that must match the controls beside it but does nothing.
+- Use `Control.Root` for a custom row or card that a person presses and that `Button` cannot lay out.
+- Use `Control.Box` for a label, a chip, or a status that must match the controls beside it but does nothing.
 - Use [`Button`](button.md) for a plain command, [`LinkButton`](link-button.md) for navigation, and
-  [`Toggle`](toggle.md) for a two-state button. They are built on `Action`.
+  [`Toggle`](toggle.md) for a two-state button. They are built on `Control`.
 - Use [`Box`](box.md) for a surface that does not need the control scales.
 
 ## Markup
 
-`Action` is a compound component with two parts. Both render a `div`, and `render` swaps the element.
+`Control` is a compound component with two parts. Both render a `div`, and `render` swaps the element.
 
 | Part | `data-action` | Notes |
 | --- | --- | --- |
@@ -41,9 +41,9 @@ Source: `packages/ds/src/components/action/Action.tsx`.
 A card row that acts like a button:
 
 ```tsx
-import { Action } from '@workspace/ds/action';
+import { Control } from '@workspace/ds/action';
 
-<Action.Root
+<Control.Root
   variant="base"
   size="lg"
   role="button"
@@ -58,22 +58,22 @@ import { Action } from '@workspace/ds/action';
 >
   <Media><Icon name="calendar" /></Media>
   <Text>Open calendar</Text>
-</Action.Root>
+</Control.Root>
 ```
 
 A chip that matches the height of the buttons beside it:
 
 ```tsx
-<Action.Box variant="base" size="sm">
+<Control.Box variant="base" size="sm">
   <Dot tone="success" />
   Active
-</Action.Box>
+</Control.Box>
 ```
 
 A pressable row with its own padding and a pill radius. A `div` needs the role and key handling by hand:
 
 ```tsx
-<Action.Root
+<Control.Root
   variant="outline"
   px="md"
   height="lg"
@@ -91,12 +91,12 @@ A pressable row with its own padding and a pill radius. A `div` needs the role a
 >
   <Text>Filter</Text>
   <Icon name="chevron-down" />
-</Action.Root>
+</Control.Root>
 ```
 
 ## API reference
 
-`Action.Root.Props<Element>` and `Action.Box.Props<Element>` are the same type: the props of `Element` (default
+`Control.Root.Props<Element>` and `Control.Box.Props<Element>` are the same type: the props of `Element` (default
 `div`), the `render` prop, the box props below, and the paint props. Every prop is optional.
 
 | Prop | Values | Notes |
@@ -116,5 +116,5 @@ A pressable row with its own padding and a pill radius. A `div` needs the role a
 | `m`, `mx`, `my`, `mt`, `mb`, `ms`, `me` | See [`Box`](box.md) margin | A step of `--space-*`, `0`, or `auto`; a margin prop on a side wins over `flush` on that side |
 
 The remaining [`Box`](box.md) props apply, except `divided`.
-The value types are exported as `Action.Size`, `Action.Shape`, `Action.Underline`, `Action.Flush`, `Action.Radius`,
-`Action.Height`, `Action.Gap`, and `Action.Padding`.
+The value types are exported as `Control.Size`, `Control.Shape`, `Control.Underline`, `Control.Flush`, `Control.Radius`,
+`Control.Height`, `Control.Gap`, and `Control.Padding`.
