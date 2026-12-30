@@ -7,17 +7,12 @@ body {
    fading into a pink glow bottom-right. */
 :root:not(.dark) body {
   background-color: var(--indigo-3);
-  background-image:
-    radial-gradient(45% 40% at 30% 35%, var(--yellow-3), transparent),
-    radial-gradient(40% 45% at 55% 50%, var(--orange-5), transparent),
-    radial-gradient(45% 45% at 78% 78%, var(--pink-6), transparent);
+  background-image: url(https://mouikit.xyz/demo/mo-ai/assets/atmosphere-light-C23XF1ka.jpg);
   background-attachment: fixed;
 }
 
 /* Dark mode: soft colour wash behind the pages, as in the sign-in mock-up. */
 .dark body {
-  background-image:
-    radial-gradient(60% 50% at 100% 40%, var(--amber-4), transparent),
-    radial-gradient(70% 60% at 0% 100%, var(--amber-3), transparent);
+  background-image:radial-gradient(25% 25% at 95% 95%,#4d99f236 0%,#4d99f200 100%),radial-gradient(35% 30% at 15% 90%,#5966f254 0%,#5966f200 100%),radial-gradient(30% 35% at 72% 60%,#d94d994d 0%,#d94d9900 100%),radial-gradient(35% 30% at 50% 8%,#d98c4054 0%,#d98c4000 100%),linear-gradient(#0b0c11,#0b0c11);
   background-attachment: fixed;
 }

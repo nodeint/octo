@@ -112,6 +112,7 @@ A pressable row with its own padding and a pill radius. A `div` needs the role a
 | `shape` | `default`, `icon`, `text` | A row with its inset, an icon-only square, or the label alone |
 | `underline` | `none`, `hover`, `always` | When the label of a `text` shape is underlined; default `none` |
 | `flush` | `x`, `start`, `end` | Pulls the action out by its own inline padding; `x` is both sides |
+| `glass` | `boolean` | `Control.Action` only: paints the action as glass, from the `action` glass tokens |
 | `justify` | `Flex.Justify` | Main-axis alignment of the contents; default center |
 | `radius` | See [`Box`](box.md) `radius`, plus `adaptive` and `pill` | `adaptive` rounds concentrically with the box around it; `pill` rounds the ends fully |
 | `width` | See [`Box`](box.md) `width` | A step of the `--surface-w-*` scale, or `full` |
@@ -130,6 +131,7 @@ The remaining [`Box`](box.md) props apply, except `divided`.
 | `bordered` | `boolean` | Overrides the border the paint draws. `false` keeps its space without the color, as on an action |
 | `size` | `xs`, `sm`, `md`, `lg` | The size of the field; the same scale as `Control.Action` `size`. Omitted, it takes the parent's |
 | `width` | `hug`, `xs` to `4xl`, `full` | `hug` fits the content; a step fixes the width; omitted, it fills the parent |
+| `glass` | `boolean` | Paints the field as glass, from the `field` glass tokens |
 
 The value types are exported as `Control.Size`, `Control.Shape`, `Control.Underline`, `Control.Flush`, `Control.Radius`,
 `Control.Height`, `Control.Gap`, and `Control.Padding`.

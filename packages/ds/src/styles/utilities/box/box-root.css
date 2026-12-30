@@ -89,7 +89,7 @@
 }
 
 
-[data-box-scale='surface'] {
+[data-box="root"] {
   &[data-tone] {
     color: var(--fg);
     background: var(--bg);

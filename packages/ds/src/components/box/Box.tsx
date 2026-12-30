@@ -78,6 +78,8 @@ type BoxBaseProps<Element extends React.ElementType = 'div'> = useRender.Compone
     hideBelow?: Breakpoint;
     /** Hides the box on a viewport as wide as the breakpoint or wider. CSS only, so it holds before hydration. */
     hideFrom?: Breakpoint;
+    /** Paints the box as glass: a blurred, translucent fill with a light stroke, from the `surface` glass tokens. */
+    glass?: boolean;
   };
 
 /**
@@ -125,7 +127,7 @@ function splitMargin<P extends BoxMarginProps>(
 
 function Box<Element extends React.ElementType = 'div'>(props: Box.Props<Element>): React.JSX.Element;
 function Box({
-  variant, tone, emphasis, contrast,
+  variant, tone, emphasis, contrast, glass,
   bleed,
   width, height, maxWidth, maxHeight, minWidth, minHeight,
   radius,
@@ -163,7 +165,7 @@ function Box({
 }: Box.Props): React.JSX.Element {
   return useRender({
     defaultTagName: 'div',
-    props: mergeProps<'div'>({ 'data-box-scale': 'surface', className } as React.ComponentProps<'div'>, splitMargin(props).rest),
+    props: mergeProps<'div'>({ 'data-box-scale': 'surface', 'data-glass': glass ? 'surface' : undefined, className } as React.ComponentProps<'div'>, splitMargin(props).rest),
     state: toBoxState({
       ...resolveBoxPaint({ variant, tone, emphasis }, { bordered, shadow }),
       contrast,

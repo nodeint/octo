@@ -1,0 +1,87 @@
+/*
+ * light-dark() is a color function: it wraps only a color, never a whole shadow or gradient.
+ * The inset highlights are shared by every glass variant.
+ * A gradient cannot transition, so the fill is built from two registered colors that can.
+ */
+
+@property --glass-fill-from {
+    syntax: '<color>';
+    inherits: false;
+    initial-value: transparent;
+}
+
+@property --glass-fill-to {
+    syntax: '<color>';
+    inherits: false;
+    initial-value: transparent;
+}
+
+[data-glass="surface"] {
+    --glass-blur: 40px;
+    --glass-drop: 0px 10px 30px -8px light-dark(#404d991a, #00000052);
+    --glass-fill-from: light-dark(#fff9, #1c1d25ab);
+    --glass-fill-to: light-dark(#ffffff5c, #1c1d2570);
+    --glass-stroke: linear-gradient(105deg, light-dark(#fff, #ffffff29) 0%, light-dark(#ffffff73, #ffffff12) 50%, light-dark(#ffffffe6, #ffffff24) 100%);
+}
+
+[data-glass="action"] {
+    --glass-blur: 40px;
+    --glass-drop: 0px 4px 14px -4px light-dark(#404d9914, #00000042);
+    --glass-fill-from: light-dark(#ffffffa8, #1c1d25ba);
+    --glass-fill-to: light-dark(#fff6, #1c1d257a);
+    --glass-stroke: linear-gradient(105deg, light-dark(#fff, #ffffff29) 0%, light-dark(#ffffff73, #ffffff12) 50%, light-dark(#ffffffe6, #ffffff24) 100%);
+    transition: --glass-fill-from 0.3s, --glass-fill-to 0.3s, filter 0.3s;
+
+    &:hover {
+        --glass-fill-from: light-dark(#ffffffd9, #2a2c36d9);
+        --glass-fill-to: light-dark(#ffffffb3, #2a2c36b3);
+        filter: drop-shadow(rgba(50, 60, 120, 0.16) 0px 8px 14px);
+    }
+}
+
+[data-glass="field"] {
+    --glass-blur: 40px;
+    --glass-drop: 0px 3px 10px -3px light-dark(#404d990f, #00000030);
+    --glass-fill-from: light-dark(#ffffffb3, #1c1d25c2);
+    --glass-fill-to: light-dark(#ffffff80, #1c1d2591);
+    --glass-stroke: linear-gradient(105deg, light-dark(#fff, #ffffff29) 0%, light-dark(#ffffff73, #ffffff12) 50%, light-dark(#ffffffe6, #ffffff24) 100%);
+    &:hover {
+        --glass-fill-from: light-dark(#ffffffd9, #2a2c36d9);
+        --glass-fill-to: light-dark(#ffffffb3, #2a2c36b3);
+        filter: drop-shadow(rgba(50, 60, 120, 0.16) 0px 8px 14px);
+    }
+}
+
+[data-glass] {
+    --glass-inset-top: inset 0px 1px 1px 0px light-dark(#ffffffe6, #ffffff1c);
+    --glass-inset-bottom: inset 0px -1px 4px 0px light-dark(#ffffff59, #ffffff0a);
+    --glass-fill: linear-gradient(101deg, var(--glass-fill-from) 0%, var(--glass-fill-to) 100%);
+    border: none;
+    background: var(--glass-fill);
+    box-shadow: var(--glass-drop), var(--glass-inset-top), var(--glass-inset-bottom);
+    backdrop-filter: blur(var(--glass-blur)) saturate(1.4);
+    &:before {
+        content: "";
+        border-radius: inherit;
+        background: var(--glass-stroke);
+        -webkit-mask-composite: xor;
+        pointer-events: none;
+        -webkit-mask-composite: xor;
+        -webkit-mask-source-type: auto,auto;
+        -webkit-mask-composite: xor;
+        -webkit-mask-source-type: auto,auto;
+        padding: 1px;
+        position: absolute;
+        inset: 0;
+        -webkit-mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+        -webkit-mask-position: 0 0, 0 0;
+        -webkit-mask-size: auto, auto;
+        -webkit-mask-repeat: repeat, repeat;
+        -webkit-mask-clip: content-box, border-box;
+        -webkit-mask-origin: content-box, border-box;
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        -webkit-mask-source-type: auto,auto;
+        mask-mode: match-source, match-source;
+    }
+}
