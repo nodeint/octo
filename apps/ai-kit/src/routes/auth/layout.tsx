@@ -1,6 +1,5 @@
 import { LightModeToggle, Stack } from '@workspace/ds';
 import { AppShell } from '@workspace/ds/app-shell';
-import { Dot } from '@workspace/ds/dot';
 import { Flex } from '@workspace/ds/flex';
 import { Icon } from '@workspace/ds/icon';
 import { LinkButton } from '@workspace/ds/link-button';
@@ -25,20 +24,14 @@ export default function AuthLayout(): React.ReactElement {
       </AppShell.Header>
       <AppShell.Main align="center" padding="md" gap="xl">
         <Outlet />
-        <Flex align="center" justify="space-between" gap="md" width="full" maxWidth='2xl' wrap="wrap">
-          <Flex align="center" gap="sm">
-            <Dot tone="success" size="sm" />
-            <Text variant="body-sm" emphasis="subtle">All systems normal</Text>
-          </Flex>
-          <Flex align="center" gap="md">
-            <LinkButton render={<Link to="/terms" />}>Terms</LinkButton>
-            <LinkButton render={<Link to="/privacy" />}>Privacy</LinkButton>
-            <LinkButton render={<Link to="/help" />}>Help</LinkButton>
-            <LinkButton>
-              <Icon name="languages" />
-              English
-            </LinkButton>
-          </Flex>
+        <Flex align="center" justify="center" gap="md" width="full" wrap="wrap">
+          <LinkButton render={<Link to="/terms" />}>Terms</LinkButton>
+          <LinkButton render={<Link to="/privacy" />}>Privacy</LinkButton>
+          <LinkButton render={<Link to="/help" />}>Help</LinkButton>
+          <LinkButton>
+            <Icon name="languages" />
+            English
+          </LinkButton>
         </Flex>
       </AppShell.Main>
     </AppShell.Root>
