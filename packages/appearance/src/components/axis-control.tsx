@@ -1,10 +1,10 @@
 import { APPEARANCE_AXES, APPEARANCE_SWATCHES, type AppearanceKey } from '@workspace/ds/appearance';
+import { Select } from '@workspace/ds/select';
 import { Stack } from '@workspace/ds/stack';
 import { Text } from '@workspace/ds/text';
 import { useTheme } from '@workspace/ds/theme-provider';
 
-import { OptionSelect } from '../../users/shared/option-select';
-import { AXIS_SETTINGS, listOptions, toStored, UNSET } from '../model/settings';
+import { AXIS_SETTINGS, listOptions, toStored, UNSET } from '../model';
 import { ChoiceGroup } from './choice-group';
 import { HuePicker } from './hue-picker';
 
@@ -39,7 +39,7 @@ export function AxisControl({ axisKey }: Readonly<{ axisKey: AppearanceKey }>): 
     }
     if (SELECT_KEYS.has(axisKey)) {
       return (
-        <OptionSelect aria-label={setting.label} width="full" options={options} value={value} onValueChange={pick} />
+        <Select aria-label={setting.label} width="full" options={options} value={value} onValueChange={pick} />
       );
     }
     return <ChoiceGroup aria-label={setting.label} options={options} value={value} onValueChange={pick} />;

@@ -2,8 +2,8 @@ import { Stack } from '@workspace/ds/stack';
 import { Text } from '@workspace/ds/text';
 import { useTheme } from '@workspace/ds/theme-provider';
 
-import { findRadius, RADIUS_OPTIONS, toRadiusChange } from '../model/radius';
-import { AXIS_SETTINGS, type GroupId, listGroupKeys } from '../model/settings';
+import { findRadius, RADIUS_OPTIONS, toRadiusChange } from '../model';
+import { AXIS_SETTINGS, type GroupId, listGroupKeys } from '../model';
 import { AxisControl } from './axis-control';
 import { ChoiceGroup } from './choice-group';
 import { GroupPreview } from './group-preview';

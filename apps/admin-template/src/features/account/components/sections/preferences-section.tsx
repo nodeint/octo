@@ -1,3 +1,4 @@
+import { Select } from '@workspace/ds/select';
 import { Separator } from '@workspace/ds/separator';
 import { Stack } from '@workspace/ds/stack';
 import { type ThemeProvider, useTheme } from '@workspace/ds/theme-provider';
@@ -11,7 +12,6 @@ import {
   type User,
   type UserPreferences,
 } from '../../../users/model/user';
-import { OptionSelect } from '../../../users/shared/option-select';
 import { PreferenceLine } from './preferences/preference-line';
 import { SectionRow } from './shared/section-row';
 import { useAccountSubmit } from './shared/use-account-submit';
@@ -47,7 +47,7 @@ export function PreferencesSection({ user }: { user: User }): React.JSX.Element 
     <Stack gap="0">
       <SectionRow label="Language and time zone" isMobile={isMobile}>
         <PreferenceLine label="Language">
-          <OptionSelect
+          <Select
             aria-label="Language"
             width="md"
             options={LANGUAGES}
@@ -56,7 +56,7 @@ export function PreferencesSection({ user }: { user: User }): React.JSX.Element 
           />
         </PreferenceLine>
         <PreferenceLine label="Time zone">
-          <OptionSelect
+          <Select
             aria-label="Time zone"
             width="md"
             options={TIME_ZONES}
@@ -68,7 +68,7 @@ export function PreferencesSection({ user }: { user: User }): React.JSX.Element 
       <Separator orientation="horizontal" />
       <SectionRow label="Appearance" isMobile={isMobile}>
         <PreferenceLine label="Theme">
-          <OptionSelect
+          <Select
             aria-label="Theme"
             width="md"
             options={THEME_OPTIONS}

@@ -26,6 +26,7 @@ export const ICON_NAMES = [
     'more-horizontal',
     'octagon-x',
     'panel-left',
+    'rotate-ccw',
     'sun',
     'triangle-alert',
     'x',

@@ -1,13 +1,13 @@
 import { Button } from '@workspace/ds/button';
 import { Dialog } from '@workspace/ds/dialog';
 import { Field } from '@workspace/ds/field';
+import { Select, type SelectOption } from '@workspace/ds/select';
 import { Spinner } from '@workspace/ds/spinner';
 import * as React from 'react';
 
 import { FormDialogFrame } from '../../../components/form-dialog-frame';
 import type { Plan } from '../../plans/model/plan';
 import { formatMoney } from '../../plans/model/plan-money';
-import { OptionSelect, type SelectOption } from '../../users/shared/option-select';
 import type { SubscriptionTarget } from '../hooks/use-subscription-dialogs';
 import type { BillingField } from '../model/billing-action';
 import { BILLING_INTERVAL_LABELS, type BillingInterval, type Subscription } from '../model/subscription';
@@ -68,7 +68,7 @@ function ChangePlanBody(props: Omit<ChangePlanDialogProps, 'isOpen' | 'onOpenCha
         <Field.Group>
           <Field.Root invalid={errors.planId !== undefined}>
             <Field.Label htmlFor="change-plan-plan">Plan</Field.Label>
-            <OptionSelect
+            <Select
               id="change-plan-plan"
               options={planOptions}
               value={values.planId}
@@ -79,7 +79,7 @@ function ChangePlanBody(props: Omit<ChangePlanDialogProps, 'isOpen' | 'onOpenCha
           </Field.Root>
           <Field.Root invalid={errors.interval !== undefined}>
             <Field.Label htmlFor="change-plan-interval">Billing interval</Field.Label>
-            <OptionSelect
+            <Select
               id="change-plan-interval"
               options={INTERVAL_OPTIONS}
               value={values.interval}

@@ -7,7 +7,7 @@ import { Stack } from '@workspace/ds/stack';
 import { Text } from '@workspace/ds/text';
 import { useTheme } from '@workspace/ds/theme-provider';
 
-import { type GroupId, hasWeakFocusRing } from '../model/settings';
+import { type GroupId, hasWeakFocusRing } from '../model';
 
 /** A sample of what a group changes that the page behind the panel may not show. */
 export function GroupPreview({ group }: Readonly<{ group: GroupId }>): React.JSX.Element | null {

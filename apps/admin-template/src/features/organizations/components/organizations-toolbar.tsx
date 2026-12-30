@@ -1,9 +1,9 @@
 import { Button } from '@workspace/ds/button';
 import { Flex } from '@workspace/ds/flex';
 import { Icon } from '@workspace/ds/icon';
+import { Select, type SelectOption } from '@workspace/ds/select';
 
 import { SearchBox } from '../../../components/search-box';
-import { OptionSelect, type SelectOption } from '../../users/shared/option-select';
 import { ORGANIZATION_STATUS_LABELS, ORGANIZATION_STATUSES, type OrganizationStatus } from '../model/organization';
 import type { OrganizationQuery } from '../model/organization-query';
 
@@ -33,7 +33,7 @@ export function OrganizationsToolbar(props: OrganizationsToolbarProps): React.JS
         placeholder="Search name, slug or owner"
         label="Search organizations"
       />
-      <OptionSelect
+      <Select
         options={STATUS_FILTER_OPTIONS}
         value={query.status ?? 'all'}
         aria-label="Filter by status"

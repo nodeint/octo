@@ -2,11 +2,11 @@ import { Button } from '@workspace/ds/button';
 import { DataTable } from '@workspace/ds/data-table';
 import { Flex } from '@workspace/ds/flex';
 import { Icon } from '@workspace/ds/icon';
+import { Select, type SelectOption } from '@workspace/ds/select';
 import { Stack } from '@workspace/ds/stack';
 
 import { TableContent } from '../../../components/table-content';
 import { usePagedTable } from '../../../lib/use-paged-table';
-import { OptionSelect, type SelectOption } from '../../users/shared/option-select';
 import type { InvoicesDataState } from '../hooks/use-invoices-data';
 import type { InvoicesList } from '../hooks/use-invoices-list';
 import { INVOICE_STATUS_LABELS, INVOICE_STATUSES, type InvoiceStatus } from '../model/invoice';
@@ -45,7 +45,7 @@ export function InvoicesSection({ result, list, onRetry }: InvoicesSectionProps)
     <DataTable.Root table={table} loading={result.status === 'loading' || result.status === 'refreshing'}>
       <Stack gap="lg">
         <Flex gap="sm" align="center" wrap="wrap">
-          <OptionSelect
+          <Select
             options={STATUS_OPTIONS}
             value={query.status ?? 'all'}
             aria-label="Filter by status"

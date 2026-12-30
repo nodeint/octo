@@ -2,12 +2,12 @@ import { Button } from '@workspace/ds/button';
 import { DataTable } from '@workspace/ds/data-table';
 import { Flex } from '@workspace/ds/flex';
 import { Icon } from '@workspace/ds/icon';
+import { Select, type SelectOption } from '@workspace/ds/select';
 import { Stack } from '@workspace/ds/stack';
 
 import { SearchBox } from '../../../components/search-box';
 import { TableContent } from '../../../components/table-content';
 import { usePagedTable } from '../../../lib/use-paged-table';
-import { OptionSelect, type SelectOption } from '../../users/shared/option-select';
 import type { BillingDataState } from '../hooks/use-billing-data';
 import type { BillingList } from '../hooks/use-billing-list';
 import type { SubscriptionDialogs } from '../hooks/use-subscription-dialogs';
@@ -67,14 +67,14 @@ export function SubscriptionsSection({ result, list, dialogs, onRetry }: Subscri
             placeholder="Search organization"
             label="Search subscriptions by organization"
           />
-          <OptionSelect
+          <Select
             options={STATUS_OPTIONS}
             value={query.status ?? 'all'}
             aria-label="Filter by status"
             width="sm"
             onValueChange={(status) => updateQuery({ status: status === 'all' ? null : status })}
           />
-          <OptionSelect
+          <Select
             options={planOptions}
             value={query.planId ?? 'all'}
             aria-label="Filter by plan"

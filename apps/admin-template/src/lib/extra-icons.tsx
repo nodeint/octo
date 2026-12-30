@@ -23,7 +23,6 @@ import {
   PlayIcon,
   PlusIcon,
   RefreshCwIcon,
-  RotateCcwIcon,
   SearchIcon,
   Settings2Icon,
   SettingsIcon,
@@ -65,7 +64,6 @@ declare module '@workspace/ds/icon/names' {
     play: true;
     plus: true;
     'refresh-cw': true;
-    'rotate-ccw': true;
     search: true;
     settings: true;
     settings2: true;
@@ -108,7 +106,6 @@ export const extraIcons = {
   play: PlayIcon,
   plus: PlusIcon,
   'refresh-cw': RefreshCwIcon,
-  'rotate-ccw': RotateCcwIcon,
   search: SearchIcon,
   settings: SettingsIcon,
   settings2: Settings2Icon,

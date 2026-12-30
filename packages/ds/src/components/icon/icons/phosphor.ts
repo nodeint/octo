@@ -1,4 +1,5 @@
 import {
+  ArrowCounterClockwiseIcon,
   ArrowDownIcon,
   ArrowUpIcon,
   CalendarIcon,
@@ -48,6 +49,7 @@ export const phosphorIconPack: CoreIconPack = {
   'more-horizontal': DotsThreeIcon,
   'octagon-x': XCircleIcon,
   'panel-left': SidebarSimpleIcon,
+  'rotate-ccw': ArrowCounterClockwiseIcon,
   sun: SunIcon,
   'triangle-alert': WarningIcon,
   x: XIcon,

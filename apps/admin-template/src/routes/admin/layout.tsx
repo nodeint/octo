@@ -1,3 +1,4 @@
+import { AppearanceSidebar } from '@workspace/appearance';
 import { AppShell } from '@workspace/ds/app-shell';
 import { Button } from '@workspace/ds/button';
 import { Icon } from '@workspace/ds/icon';
@@ -14,7 +15,6 @@ import { useRouteShell } from '../../components/route-shell';
 import { SettingsDialog } from '../../features/account/components/settings-dialog/settings-dialog';
 import { UserMenu } from '../../features/account/components/user-menu';
 import { isSettingsNavigation } from '../../features/account/model/settings-location';
-import { AppearanceSidebar } from '../../features/appearance/components/appearance-sidebar';
 import { isMetricOnlyChange } from '../../features/dashboard/model/metric';
 import { NotificationsPopover } from '../../features/notifications/components/notifications-popover';
 import type { Notification } from '../../features/notifications/model/notification';

@@ -19,6 +19,7 @@ Paths are `packages/<name>`; names are `@workspace/<name>`.
 | example | Placeholder package; replace it |
 | ds | Design system: tokens, recipes, base styles; independent of `ui` |
 | ui | Components; consume `@workspace/ds` styles |
+| appearance | Appearance panel that edits the design system's appearance axes; private, consumed from source |
 | e2e | Private end-to-end tests at `e2e/`; never released, has no version |
 
 - Read each affected package's `README.md`; import cross-package code by package name.

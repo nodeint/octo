@@ -1,0 +1,1 @@
+export { AppearanceSidebar } from './components';

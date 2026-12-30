@@ -233,7 +233,80 @@ namespace ScrollDownArrow {
   export type Props = SelectPrimitive.ScrollDownArrow.Props;
 }
 
-export {
+export type SelectOption<Value extends string> = Readonly<{ label: string, value: Value }>;
+
+export type SelectProps<Value extends string> = Readonly<{
+  /** The choices, one item each, in order. */
+  options: readonly SelectOption<Value>[]
+  value: Value
+  onValueChange: (value: Value) => void
+  'aria-label'?: string
+  id?: string
+  name?: string
+  /** hug = label width (default). full = fill the parent wrapper. */
+  width?: Trigger.Props['width']
+  size?: Control.Size
+  disabled?: boolean
+}>;
+
+/** A select with a trigger, the usual popup and one item per option. The parts below compose a custom one. */
+function SelectField<Value extends string>({
+  options,
+  value,
+  onValueChange,
+  name,
+  id,
+  'aria-label': ariaLabel,
+  width,
+  size,
+  disabled,
+}: SelectProps<Value>): React.JSX.Element {
+  return (
+    <Root
+      items={options}
+      value={value}
+      name={name}
+      disabled={disabled}
+      onValueChange={(next) => {
+        if (next !== null) {
+          onValueChange(next);
+        }
+      }}
+    >
+      <Trigger width={width} size={size} id={id} aria-label={ariaLabel}>
+        <Value />
+        <Icon />
+      </Trigger>
+      <Portal>
+        <Positioner>
+          <Popup>
+            <Content>
+              <List>
+                {options.map((option) => (
+                  <Item key={option.value} value={option.value}>
+                    <ListParts.ItemContent>
+                      <ItemText>{option.label}</ItemText>
+                    </ListParts.ItemContent>
+                    <ListParts.ItemAddon align="end">
+                      <ItemIndicator />
+                    </ListParts.ItemAddon>
+                  </Item>
+                ))}
+              </List>
+              <ScrollDownArrow><IconBase name="chevron-down" /></ScrollDownArrow>
+            </Content>
+          </Popup>
+        </Positioner>
+      </Portal>
+    </Root>
+  );
+}
+
+/**
+ * `<Select options={...} value onValueChange />`, with the parts as properties: `Select.Root`, `Select.Trigger`, …
+ * A custom popup composes the parts; the component above is the common case.
+ */
+export const Select = Object.assign(SelectField, {
   Content,
   Group,
   GroupLabel,
@@ -251,4 +324,4 @@ export {
   Separator,
   Trigger,
   Value,
-};
+});

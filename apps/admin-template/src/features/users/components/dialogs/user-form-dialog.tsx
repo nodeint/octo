@@ -2,6 +2,7 @@ import { Button } from '@workspace/ds/button';
 import { Dialog } from '@workspace/ds/dialog';
 import { Field } from '@workspace/ds/field';
 import { Input } from '@workspace/ds/input';
+import { Select } from '@workspace/ds/select';
 import { Spinner } from '@workspace/ds/spinner';
 import { Switch } from '@workspace/ds/switch';
 import * as React from 'react';
@@ -9,7 +10,6 @@ import * as React from 'react';
 import { FormDialogFrame } from '../../../../components/form-dialog-frame';
 import { ROLE_LABELS, type User, USER_ROLES, type UserRole } from '../../model/user';
 import type { DraftErrors } from '../../model/user-rules';
-import { OptionSelect } from '../../shared/option-select';
 
 const EDIT_HINT = 'Change the name or role of this user.';
 const ADD_HINT = 'They get an invitation and can sign in once they accept it.';
@@ -87,7 +87,7 @@ function UserFormFields({ isEditing, errors, values, onChange, onEnter }: UserFo
       </Field.Root>
       <Field.Root invalid={errors.role !== undefined}>
         <Field.Label htmlFor="user-form-role">Role</Field.Label>
-        <OptionSelect
+        <Select
           id="user-form-role"
           options={ROLE_OPTIONS}
           value={values.role}

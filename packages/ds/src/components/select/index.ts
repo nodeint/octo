@@ -1,3 +1,3 @@
 import './Select.css';
 
-export * as Select from './Select';
+export { Select, type SelectOption, type SelectProps } from './Select';

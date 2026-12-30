@@ -26,7 +26,7 @@ export function SelectSurface({ children, alignItemWithTrigger, dir }: SelectSur
 }
 
 /** A row with its label and the check of the chosen item. */
-export function SelectOption({ children, ...props }: Select.Item.Props): React.JSX.Element {
+export function SelectOption({ children, ...props }: React.ComponentProps<typeof Select.Item>): React.JSX.Element {
   return (
     <Select.Item {...props}>
       <List.ItemContent>

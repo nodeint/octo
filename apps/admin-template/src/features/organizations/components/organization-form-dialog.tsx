@@ -2,12 +2,12 @@ import { Button } from '@workspace/ds/button';
 import { Dialog } from '@workspace/ds/dialog';
 import { Field } from '@workspace/ds/field';
 import { Input } from '@workspace/ds/input';
+import { Select } from '@workspace/ds/select';
 import { Spinner } from '@workspace/ds/spinner';
 import * as React from 'react';
 
 import { FormDialogFrame } from '../../../components/form-dialog-frame';
 import type { Plan } from '../../plans/model/plan';
-import { OptionSelect } from '../../users/shared/option-select';
 import type { Organization } from '../model/organization';
 import type { OrganizationErrors, OrganizationInput } from '../model/organization-rules';
 
@@ -95,7 +95,7 @@ function OrganizationFields({ isEditing, plans, errors, values, onChange }: Fiel
         : (
             <Field.Root invalid={errors.planId !== undefined}>
               <Field.Label htmlFor="organization-form-plan">Starting plan</Field.Label>
-              <OptionSelect
+              <Select
                 id="organization-form-plan"
                 options={planOptions}
                 value={values.planId}

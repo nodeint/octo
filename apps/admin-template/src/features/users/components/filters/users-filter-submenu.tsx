@@ -2,9 +2,8 @@ import { DropdownMenu } from '@workspace/ds/dropdown-menu';
 import { Icon } from '@workspace/ds/icon';
 import { List } from '@workspace/ds/list';
 import { Overflow } from '@workspace/ds/overflow';
+import type { SelectOption } from '@workspace/ds/select';
 import { Text } from '@workspace/ds/text';
-
-import type { SelectOption } from '../../shared/option-select';
 
 type UsersFilterSubmenuProps<Value extends string> = {
   /** The `value` of the `Overflow.Item` this submenu stands for. */

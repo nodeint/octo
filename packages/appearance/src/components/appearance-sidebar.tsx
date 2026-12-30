@@ -1,16 +1,16 @@
-import { Separator } from '@workspace/ds';
 import { Button } from '@workspace/ds/button';
 import { Dot } from '@workspace/ds/dot';
 import { Icon } from '@workspace/ds/icon';
 import { LightModeToggle } from '@workspace/ds/light-mode-toggle';
 import { Scrollable } from '@workspace/ds/scrollable';
+import { Separator } from '@workspace/ds/separator';
 import { Sidebar } from '@workspace/ds/sidebar';
 import { Stack } from '@workspace/ds/stack';
 import { Tabs } from '@workspace/ds/tabs';
 import { useTheme } from '@workspace/ds/theme-provider';
 import * as React from 'react';
 
-import { AXIS_SETTINGS, clearAxes, type GroupId, GROUPS, hasChanges, listGroupKeys } from '../model/settings';
+import { AXIS_SETTINGS, clearAxes, type GroupId, GROUPS, hasChanges, listGroupKeys } from '../model';
 import { GroupPanel } from './group-panel';
 
 /** The right sidebar that changes the look of the app. Its `Sidebar.Provider` owns whether it is open. */

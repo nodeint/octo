@@ -6,13 +6,13 @@ import { DropdownMenu } from '@workspace/ds/dropdown-menu';
 import { Flex } from '@workspace/ds/flex';
 import { Icon } from '@workspace/ds/icon';
 import { Overflow } from '@workspace/ds/overflow';
+import { Select, type SelectOption } from '@workspace/ds/select';
 
 import { SearchBox } from '../../../../components/search-box';
 import type { User } from '../../model/user';
 import { ROLE_LABELS, STATUS_LABELS, USER_ROLES, USER_STATUSES, type UserRole, type UserStatus } from '../../model/user';
 import { hasActiveFilters, type UserQuery } from '../../model/user-query';
 import type { UsersView } from '../../model/user-view';
-import { OptionSelect, type SelectOption } from '../../shared/option-select';
 import { UsersColumnOptions } from './users-column-options';
 import { UsersFilterSubmenu } from './users-filter-submenu';
 import { UsersViewSwitch } from './users-view-switch';
@@ -54,10 +54,10 @@ function UsersFilters({ query, onRoleChange, onStatusChange, onClear }: UsersFil
       <Overflow.Root>
       <Overflow.List render={<Flex gap="sm" align="center" />}>
         <Overflow.Item value="role" collapse={['menu']} render={<Box />}>
-          <OptionSelect options={ROLE_FILTER_OPTIONS} value={role} aria-label="Filter by role" width="sm" onValueChange={changeRole} />
+          <Select options={ROLE_FILTER_OPTIONS} value={role} aria-label="Filter by role" width="sm" onValueChange={changeRole} />
         </Overflow.Item>
         <Overflow.Item value="status" collapse={['menu']} render={<Box />}>
-          <OptionSelect options={STATUS_FILTER_OPTIONS} value={status} aria-label="Filter by status" width="sm" onValueChange={changeStatus} />
+          <Select options={STATUS_FILTER_OPTIONS} value={status} aria-label="Filter by status" width="sm" onValueChange={changeStatus} />
         </Overflow.Item>
         <Overflow.Menu>
           <DropdownMenu.Root>
