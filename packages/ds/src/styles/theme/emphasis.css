@@ -163,7 +163,7 @@
 /*
  * field: the paint of a text field (input, textarea, select trigger, OTP box, toolbar input, input group). The rest, hover
  * and focus fills are the same surface, so a field stays flat on hover and focus; only disabled, a field's border and
- * its text change. Its ring comes from the field recipe (recipes/field-control.css), not from this emphasis.
+ * its text change. Its ring comes from the field recipe (styles/recipes/control.css), not from this emphasis.
  */
 [data-emphasis='field'] {
   --bg: var(--tone-bg);

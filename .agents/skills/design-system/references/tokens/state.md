@@ -24,7 +24,7 @@ A ring is an outline (a solid stroke) and a halo (a soft `box-shadow`).
 ## Usage
 
 - A component draws `--state-focus-outline`, `--ring-outline-offset`, and `--state-focus-shadow` on focus.
-- An invalid field reads `--state-invalid-shadow` and `--state-invalid-border` (see `recipes/field-control.css`).
+- An invalid field reads `--state-invalid-shadow` and `--state-invalid-border` (see `styles/recipes/control.css`).
 - Override a `--ring-*` token on `:root` outside any layer only for a value the axes do not offer.
 
 ## Ring axes

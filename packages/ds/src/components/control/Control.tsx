@@ -11,7 +11,7 @@ import type { Flex } from '../flex';
 
 /**
  * A size is a preset of height, inline inset, gap, radius and text step (`--control-*` in
- * components/control/Control.css).
+ * styles/recipes/control.css).
  * A height, padding, gap or radius prop wins over the part of the preset it names.
  */
 type ActionSize = 'xs' | 'sm' | 'md' | 'lg';
