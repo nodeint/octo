@@ -31,36 +31,6 @@
   --red-a12: light-dark(#55000de8, #ffd1d9);
 }
 
-@supports (color: color(display-p3 1 1 1)) {
-  @media (color-gamut: p3) {
-    :root {
-      --red-1: light-dark(color(display-p3 0.998 0.989 0.988), color(display-p3 0.093 0.068 0.067));
-      --red-2: light-dark(color(display-p3 0.995 0.971 0.971), color(display-p3 0.118 0.077 0.079));
-      --red-3: light-dark(color(display-p3 0.985 0.925 0.925), color(display-p3 0.211 0.081 0.099));
-      --red-4: light-dark(color(display-p3 0.999 0.866 0.866), color(display-p3 0.287 0.079 0.113));
-      --red-5: light-dark(color(display-p3 0.984 0.812 0.811), color(display-p3 0.348 0.11 0.142));
-      --red-6: light-dark(color(display-p3 0.955 0.751 0.749), color(display-p3 0.414 0.16 0.183));
-      --red-7: light-dark(color(display-p3 0.915 0.675 0.672), color(display-p3 0.508 0.224 0.236));
-      --red-8: light-dark(color(display-p3 0.872 0.575 0.572), color(display-p3 0.659 0.298 0.297));
-      --red-9: color(display-p3 0.83 0.329 0.324);
-      --red-10: light-dark(color(display-p3 0.798 0.294 0.285), color(display-p3 0.861 0.403 0.387));
-      --red-11: light-dark(color(display-p3 0.744 0.234 0.222), color(display-p3 1 0.57 0.55));
-      --red-12: light-dark(color(display-p3 0.36 0.115 0.143), color(display-p3 0.971 0.826 0.852));
-      --red-a1: light-dark(color(display-p3 0.675 0.024 0.024 / 0.012), color(display-p3 0.984 0.071 0.071 / 0.03));
-      --red-a2: light-dark(color(display-p3 0.863 0.024 0.024 / 0.028), color(display-p3 0.996 0.282 0.282 / 0.055));
-      --red-a3: light-dark(color(display-p3 0.792 0.008 0.008 / 0.075), color(display-p3 1 0.169 0.271 / 0.156));
-      --red-a4: light-dark(color(display-p3 1 0.008 0.008 / 0.134), color(display-p3 1 0.118 0.267 / 0.236));
-      --red-a5: light-dark(color(display-p3 0.918 0.008 0.008 / 0.189), color(display-p3 1 0.212 0.314 / 0.303));
-      --red-a6: light-dark(color(display-p3 0.831 0.02 0.004 / 0.251), color(display-p3 1 0.318 0.38 / 0.374));
-      --red-a7: light-dark(color(display-p3 0.741 0.016 0.004 / 0.33), color(display-p3 1 0.4 0.424 / 0.475));
-      --red-a8: light-dark(color(display-p3 0.698 0.012 0.004 / 0.428), color(display-p3 1 0.431 0.431 / 0.635));
-      --red-a9: light-dark(color(display-p3 0.749 0.008 0 / 0.675), color(display-p3 1 0.388 0.384 / 0.82));
-      --red-a10: light-dark(color(display-p3 0.714 0.012 0 / 0.714), color(display-p3 1 0.463 0.447 / 0.853));
-      --red-a11: light-dark(color(display-p3 0.744 0.234 0.222), color(display-p3 1 0.57 0.55));
-      --red-a12: light-dark(color(display-p3 0.36 0.115 0.143), color(display-p3 0.971 0.826 0.852));
-    }
-  }
-}
 
 :root {
   --red-contrast: var(--white-a12);
