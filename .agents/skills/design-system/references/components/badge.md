@@ -14,7 +14,7 @@ Source: `packages/ds/src/components/badge/Badge.tsx`.
 
 `Badge` renders one `<span>` through [`Control.Box`](control.md), so it takes the control sizes and paint of the actions beside it.
 
-- It has `data-badge="root"`, `data-slot="badge"`, `data-action-size`, `data-tone`, and `data-emphasis`.
+- It has `data-badge="root"`, `data-slot="badge"`, `data-control-size`, `data-tone`, and `data-emphasis`.
 - A bordered badge has `data-bordered`.
 - An [`Icon`](icon.md) or a [`Spinner`](spinner.md) before or after the text takes the badge size.
 - Pass `render` with a link to make the badge navigable. A link badge is not focusable by its own paint: it has no focus ring.

@@ -1,5 +1,4 @@
 export * from './components/accordion';
-export * from './components/action';
 export * from './components/affix';
 export * from './components/alert-dialog';
 export * from './components/app-shell';
@@ -20,6 +19,7 @@ export * from './components/collapsible';
 export * from './components/color-swatch-picker';
 export * from './components/combobox';
 export * from './components/context-menu';
+export * from './components/control';
 export * from './components/control-group';
 export * from './components/data-grid';
 export * from './components/data-table';

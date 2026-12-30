@@ -165,8 +165,8 @@ export const Sizes: Story = {
   ),
   play: async ({ canvas }) => {
     const buttons = canvas.getAllByRole('button');
-    await expect(buttons[0]).toHaveAttribute('data-action-size', 'xs');
-    await expect(buttons[1]).toHaveAttribute('data-action-size', 'sm');
+    await expect(buttons[0]).toHaveAttribute('data-control-size', 'xs');
+    await expect(buttons[1]).toHaveAttribute('data-control-size', 'sm');
   },
 };
 

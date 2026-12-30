@@ -5,8 +5,8 @@ import * as React from 'react';
 
 import type { ActionPaint, ApprovedActionPaint } from '../../lib/action';
 import type { MenuItemPaint } from '../../lib/menu-item';
-import { Control } from '../action';
 import { Button } from '../button';
+import { Control } from '../control';
 import { List } from '../list';
 import { Separator as SeparatorBase } from '../separator';
 

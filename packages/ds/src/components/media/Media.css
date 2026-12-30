@@ -8,7 +8,7 @@
  * - `default` hugs its content (text, avatar, spinner) and keeps its paint.
  *
  * Sizes: data-media-size on a `data-media='root'` picks a step and declares --media-size, --media-radius and
- * --media-icon-size from the control and radius scales, as data-action-size does for an action. Only a Media root
+ * --media-icon-size from the control and radius scales, as data-control-size does for an action. Only a Media root
  * takes a step; the tokens inherit to its descendants, and a media never names its parent.
  * A component overrides only what differs on its own root: --media-width, --media-height, --media-radius,
  * --media-icon-size, --media-background, --media-fg. Without a step the frame is as big as its content.

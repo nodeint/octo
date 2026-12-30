@@ -1,6 +1,6 @@
 import type { ActionEmphasis, ActionTone } from '../../lib/action';
 import { type Preset, resolvePreset } from '../../lib/paint';
-import { Control } from '../action';
+import { Control } from '../control';
 
 type BadgeVariant =
   | 'primary'

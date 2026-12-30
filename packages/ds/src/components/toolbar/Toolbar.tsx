@@ -8,13 +8,12 @@ import {
   type TogglePaint,
   withDefaultVariant,
 } from '../../lib/action';
-import { fieldControlProps } from '../../lib/field';
 import type { MenuItemPaint } from '../../lib/menu-item';
 import type { SurfaceEmphasis, SurfaceTone } from '../../lib/paint';
-import { Control } from '../action';
 import { Box } from '../box';
 import { Button as ButtonBase } from '../button';
 import type { ButtonGroup } from '../button-group';
+import { Control } from '../control';
 import { ControlGroup } from '../control-group';
 import { DropdownMenu } from '../dropdown-menu';
 import { Icon } from '../icon';
@@ -369,10 +368,10 @@ namespace Link {
   export type Props = ToolbarPrimitive.Link.Props;
 }
 
-function Input({ className, ...props }: Input.Props): React.JSX.Element {
+function Input({ className, render, ...props }: Input.Props): React.JSX.Element {
   return (
-    <ToolbarPrimitive.Input
-      {...fieldControlProps()}
+    <Control.Field<typeof ToolbarPrimitive.Input>
+      render={<ToolbarPrimitive.Input render={render} />}
       className={className}
       {...props}
     />
@@ -381,7 +380,7 @@ function Input({ className, ...props }: Input.Props): React.JSX.Element {
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Toolbar.Input.Props`
 namespace Input {
-  export type Props = ToolbarPrimitive.Input.Props;
+  export type Props = Omit<ToolbarPrimitive.Input.Props, 'size' | 'width'>;
 }
 
 function Separator({ className, bleed = false, render, ...props }: Separator.Props): React.JSX.Element {

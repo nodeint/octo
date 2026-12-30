@@ -4,7 +4,7 @@ import { useRender } from '@base-ui/react/use-render';
 import { withDefaultVariant } from '../../lib/action';
 import type { MenuItemPaint, MenuItemVariant } from '../../lib/menu-item';
 import type { PopupWidth } from '../../lib/popup-width';
-import { Control } from '../action';
+import { Control } from '../control';
 import { Icon as IconBase } from '../icon';
 import { Stack } from '../stack';
 import { Text } from '../text';

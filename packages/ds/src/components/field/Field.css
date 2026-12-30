@@ -24,7 +24,7 @@
   }
 
   /* a text field beside field-content shares the row with it instead of keeping its own width */
-  [data-field='root'][data-orientation='horizontal']:has(:is([data-field='content'], [data-field='header'])) > [data-field-control='root'] {
+  [data-field='root'][data-orientation='horizontal']:has(:is([data-field='content'], [data-field='header'])) > [data-control='field'] {
     flex: 1 1 0%;
     min-width: 0;
   }
@@ -63,7 +63,7 @@
       flex: 1 1 auto;
     }
 
-    [data-field='root'][data-field-orientation='responsive']:has(:is([data-field='content'], [data-field='header'])) > [data-field-control='root'] {
+    [data-field='root'][data-field-orientation='responsive']:has(:is([data-field='content'], [data-field='header'])) > [data-control='field'] {
       flex: 1 1 0%;
       min-width: 0;
     }

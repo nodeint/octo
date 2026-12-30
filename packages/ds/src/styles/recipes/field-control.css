@@ -1,9 +1,8 @@
 /*
  * The skin shared by every field-like control (input, textarea, select trigger, combobox chips, toolbar input): shape
- * and paint. Each component sets `data-field-control="root"` and `data-field-size` (lib/field.ts), so no selector here
- * names a specific field.
- * A single-line field takes its height, inline padding, gap and radius from the size set below, so a field never
- * declares them. A multi-line field (textarea, chips) keeps its own height, padding and radius in its component file,
+ * and paint. `Control.Field` sets `data-control="field"`, so no selector here names a specific field.
+ * A single-line field takes its height, inline padding, gap and radius from the control size set in Control.css
+ * (`data-control-size`), so a field never declares them. A multi-line field (textarea, chips) keeps its own height, padding and radius in its component file,
  * which wins because `components` sits above `recipes`. The class is not `field`: that one is the Field wrapper
  * (Field.css).
  *
@@ -74,14 +73,14 @@
   }
 }
 
-[data-field-control='root'] {
+[data-control='field'] {
   outline: none;
   width: var(--control-width, 100%);
   min-width: 0;
   flex: var(--group-field-flex, initial);
   height: var(--group-field-height, var(--control-height));
-  padding-inline: var(--group-field-padding-inline-start, calc(var(--group-field-px, var(--control-inset)) - var(--control-border-width)))
-    var(--group-field-padding-inline-end, calc(var(--group-field-px, var(--control-inset)) - var(--control-border-width)));
+  padding-inline: var(--group-field-padding-inline-start, calc(var(--group-field-px, var(--control-inset-start)) - var(--control-border-width)))
+    var(--group-field-padding-inline-end, calc(var(--group-field-px, var(--control-inset-end)) - var(--control-border-width)));
   gap: var(--group-field-gap, var(--control-gap));
   border-radius: var(--group-field-radius, var(--control-radius));
   border-style: solid;
@@ -186,7 +185,7 @@
     --file-inset: var(--control-gap-sm);
 
     padding-block: var(--file-inset);
-    padding-inline: var(--group-field-padding-inline-start, calc(var(--group-field-px, var(--control-inset)) - var(--control-border-width)))
+    padding-inline: var(--group-field-padding-inline-start, calc(var(--group-field-px, var(--control-inset-start)) - var(--control-border-width)))
       var(--group-field-padding-inline-end, var(--file-inset));
     line-height: calc(var(--group-field-height, var(--control-height)) - (var(--control-border-width) + var(--file-inset)) * 2);
     color: var(--placeholder);
@@ -226,49 +225,5 @@
       opacity: 0.75;
       cursor: default;
     }
-  }
-}
-
-/*
- * Size sets: the app-wide sizes of the text fields (input, textarea, select trigger, input group, combobox chips).
- * A field never names a step; it reads --control-* and its data-field-size picks the set.
- * Separate from data-action-size (buttons, toggles) so a field can change height or inset without moving a button.
- * Today both read the shared control scale (dimension.css), so a field and an action of one size stand level.
- *   height          row height; a multi-line field uses it as its minimum
- *   px              inline inset, before the border is taken off
- *   gap             space between a glyph and the text
- *   radius          corner of a single-line field (--control-radius-*)
- * A multi-line field takes --control-radius-block instead. The steps and their raw values live in
- * dimension.css.
- * The set is not nested in [data-field-control='root']: a portaled popup that carries data-field-size (the select popup) reads the
- * same --control-* as its trigger.
- */
-[data-field-size] {
-  &[data-field-size='xs'] {
-    --control-height: var(--control-h-xs);
-    --control-inset: var(--control-inset-xs);
-    --control-gap: var(--control-gap-xs);
-    --control-radius: var(--control-radius-xs);
-  }
-
-  &[data-field-size='sm'] {
-    --control-height: var(--control-h-sm);
-    --control-inset: var(--control-inset-sm);
-    --control-gap: var(--control-gap-sm);
-    --control-radius: var(--control-radius-sm);
-  }
-
-  &[data-field-size='md'] {
-    --control-height: var(--control-h-md);
-    --control-inset: var(--control-inset-md);
-    --control-gap: var(--control-gap-md);
-    --control-radius: var(--control-radius-md);
-  }
-
-  &[data-field-size='lg'] {
-    --control-height: var(--control-h-lg);
-    --control-inset: var(--control-inset-lg);
-    --control-gap: var(--control-gap-lg);
-    --control-radius: var(--control-radius-lg);
   }
 }

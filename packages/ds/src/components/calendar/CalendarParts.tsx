@@ -3,7 +3,7 @@
 import { useContext } from 'react';
 import { Button as AriaButton, CalendarCell as CellPrimitive, CalendarGrid as GridPrimitive, CalendarGridBody as GridBodyPrimitive, CalendarGridHeader as GridHeaderPrimitive, CalendarHeaderCell as HeaderCellPrimitive, Heading as HeadingPrimitive, RangeCalendarStateContext } from 'react-aria-components';
 
-import { Control } from '../action';
+import { Control } from '../control';
 import { Flex } from '../flex';
 import { Icon } from '../icon';
 import { Text } from '../text';

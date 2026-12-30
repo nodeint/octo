@@ -3,6 +3,7 @@ import { useRender } from '@base-ui/react/use-render';
 
 import { type ActionPaint, resolveActionPaint, withDefaultVariant } from '../../lib/action';
 import { toBoxState } from '../../lib/box-state';
+import type { FieldWidth } from '../../lib/field-width';
 import type { SurfaceEmphasis, SurfaceTone } from '../../lib/paint';
 import type { BoxMarginProps, BoxPaddingProps, BoxStyleProps } from '../../types';
 import type { Box as BoxStyles } from '../box';
@@ -10,7 +11,7 @@ import type { Flex } from '../flex';
 
 /**
  * A size is a preset of height, inline inset, gap, radius and text step (`--control-*` in
- * components/action/Control.css).
+ * components/control/Control.css).
  * A height, padding, gap or radius prop wins over the part of the preset it names.
  */
 type ActionSize = 'xs' | 'sm' | 'md' | 'lg';
@@ -124,7 +125,7 @@ function mergeActionProps(own: ActionOwn, props: React.ComponentProps<'div'>): R
     'data-tone': own.paint.tone,
     'data-emphasis': own.paint.emphasis,
     'data-bordered': own.edge ? true : undefined,
-    'data-action-size': own.size,
+    'data-control-size': own.size,
     'data-shape': own.shape,
     'data-action-justify': own.justify,
     'data-underline': own.underline,
@@ -249,7 +250,40 @@ namespace Action {
   export type Props<Element extends React.ElementType = 'div'> = ActionProps<Element>;
 }
 
-export { Action, Box };
+/**
+ * A text field: an input, a textarea, a select trigger or a combobox input. It paints the `field` emphasis and takes
+ * its height, inset, gap and radius from the same size set as an action (`--control-*` in Control.css). `render` names
+ * the element it becomes, such as `<input />` or a Base UI primitive; the field's attributes merge into it.
+ * Without `size` it takes the size of its parent.
+ */
+function Field<Element extends React.ElementType = 'div'>(props: Field.Props<Element>): React.JSX.Element;
+function Field({ size, width, className, ref, render, ...props }: Field.Props): React.JSX.Element {
+  return useRender({
+    defaultTagName: 'div',
+    ref,
+    render,
+    props: {
+      ...mergeProps<'div'>({ className } as React.ComponentProps<'div'>, props),
+      'data-control': 'field',
+      'data-tone': 'base',
+      'data-emphasis': 'field',
+      'data-control-size': size,
+      'data-field-width': width,
+    },
+  });
+}
+
+// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Control.Field.Props`
+namespace Field {
+  export type Props<Element extends React.ElementType = 'div'> = Omit<useRender.ComponentProps<Element>, 'size' | 'width'> & {
+    /** The size of the field, a step of the control scale. Omitted, the field takes the size of its parent. */
+    size?: ActionSize;
+    /** `hug` fits the content; a step of the box size scale fixes the width. Omitted, the field fills its parent. */
+    width?: FieldWidth;
+  };
+}
+
+export { Action, Box, Field };
 export type {
   ActionFlush as Flush,
   ActionGap as Gap,

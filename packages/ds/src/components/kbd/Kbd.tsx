@@ -1,4 +1,4 @@
-import { Control } from '../action';
+import { Control } from '../control';
 import { Stack } from '../stack';
 
 function Root(props: Root.Props): React.JSX.Element {

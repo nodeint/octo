@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Control } from '@workspace/ds/action';
 import { Box } from '@workspace/ds/box';
+import { Control } from '@workspace/ds/control';
 import { Text } from '@workspace/ds/text';
 
 import { Captioned, Framed, Matrix } from '../support/matrix';
@@ -80,6 +80,19 @@ export const Sizes: Story = {
       {SIZES.map((size) => (
         <Captioned key={size} caption={size}>
           <Control.Action variant="base" size={size}>Control</Control.Action>
+        </Captioned>
+      ))}
+    </Box>
+  ),
+};
+
+export const Fields: Story = {
+  parameters: { docs: { description: { story: 'A text field of each size, from `Control.Field`: it paints the field emphasis and reads the same size set as an action.' } } },
+  render: () => (
+    <Box style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'flex-end' }}>
+      {SIZES.map((size) => (
+        <Captioned key={size} caption={size}>
+          <Control.Field<'input'> render={<input />} size={size} width="hug" placeholder={size} aria-label={size} />
         </Captioned>
       ))}
     </Box>

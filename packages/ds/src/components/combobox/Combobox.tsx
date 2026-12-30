@@ -5,8 +5,8 @@ import * as React from 'react';
 
 import type { ActionPaint, ApprovedActionPaint } from '../../lib/action';
 import type { FieldWidth } from '../../lib/field-width';
-import { Control } from '../action';
 import { Button } from '../button';
+import { Control } from '../control';
 import { Icon as IconBase } from '../icon';
 import { Input as InputBase } from '../input';
 import { InputGroup as InputGroupParts } from '../input-group';
@@ -273,7 +273,7 @@ namespace Positioner {
 }
 
 function Popup(props: Popup.Props): React.JSX.Element {
-  return <ComboboxPrimitive.Popup data-combobox="popup" data-field-size="md" data-popup="popup" {...props} />;
+  return <ComboboxPrimitive.Popup data-combobox="popup" data-control-size="md" data-popup="popup" {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Combobox.Popup.Props`

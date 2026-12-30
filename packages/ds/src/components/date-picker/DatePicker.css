@@ -26,7 +26,7 @@
     }
   }
 
-  /* The input is a [data-field-control='root'] (styles/recipes/field-control.css): the size, the inset and the font come from it. */
+  /* The input is a [data-control='field'] (styles/recipes/field-control.css): the size, the inset and the font come from it. */
   [data-date-picker='input'] {
     display: flex;
     align-items: center;

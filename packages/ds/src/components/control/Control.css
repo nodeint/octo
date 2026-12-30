@@ -70,7 +70,7 @@
     }
 
     /* The row shape. A group's --group-action-* values resize it. */
-    &[data-shape='default'][data-action-size]:not([data-box-p], [data-box-px], [data-box-ps], [data-box-pe]) {
+    &[data-shape='default'][data-control-size]:not([data-box-p], [data-box-px], [data-box-ps], [data-box-pe]) {
       padding-inline-start: calc(var(--group-action-px, var(--control-inset-start)) - var(--control-border-width));
       padding-inline-end: calc(var(--group-action-px, var(--control-inset-end)) - var(--control-border-width));
     }
@@ -80,7 +80,7 @@
      * the action always lays out. The recipes layer loads before this one, so a padding prop (`p`, `px`, `ps`, `pe`) wins only because these rules skip an element that has one.
      * Height, gap and radius need no rule here: the size's --control-* values are read by the rules above, and a box prop wins.
      */
-    :where(&[data-box-scale='action'][data-action-size]:not([data-shape], [data-box-p], [data-box-px], [data-box-ps], [data-box-pe])) {
+    :where(&[data-box-scale='action'][data-control-size]:not([data-shape], [data-box-p], [data-box-px], [data-box-ps], [data-box-pe])) {
       padding-inline-start: calc(var(--control-inset-start) - var(--control-border-width));
       padding-inline-end: calc(var(--control-inset-end) - var(--control-border-width));
     }
@@ -91,11 +91,11 @@
      * A margin prop on the same side wins over the flush, so the rule skips that side.
      */
     &:not([data-shape='icon'], [data-shape='text']) {
-      &:is([data-action-flush='x'], [data-action-flush='start']):is([data-action-size], [data-box-p], [data-box-px], [data-box-ps]):not(:is([data-box-m], [data-box-mx], [data-box-ms])) {
+      &:is([data-action-flush='x'], [data-action-flush='start']):is([data-control-size], [data-box-p], [data-box-px], [data-box-ps]):not(:is([data-box-m], [data-box-mx], [data-box-ms])) {
         margin-inline-start: calc(var(--control-inset-start) * -1);
       }
 
-      &:is([data-action-flush='x'], [data-action-flush='end']):is([data-action-size], [data-box-p], [data-box-px], [data-box-pe]):not(:is([data-box-m], [data-box-mx], [data-box-me])) {
+      &:is([data-action-flush='x'], [data-action-flush='end']):is([data-control-size], [data-box-p], [data-box-px], [data-box-pe]):not(:is([data-box-m], [data-box-mx], [data-box-me])) {
         margin-inline-end: calc(var(--control-inset-end) * -1);
       }
     }
@@ -175,17 +175,17 @@
     }
 
     /* sizes: read the set below. A `radius` prop (data-box-radius) wins, so the corner props of the box recipe can refine it. */
-    &[data-action-size]:not([data-box-radius]) {
+    &[data-control-size]:not([data-box-radius]) {
       border-radius: var(--group-action-radius, var(--control-radius));
     }
 
-    &[data-action-size] svg {
+    &[data-control-size] svg {
       --icon-size: var(--group-action-icon, var(--control-icon));
       width: var(--icon-size);
       height: var(--icon-size);
     }
 
-    &[data-shape='icon'][data-action-size] {
+    &[data-shape='icon'][data-control-size] {
       width: var(--group-action-height, var(--control-height));
       height: var(--group-action-height, var(--control-height));
     }
@@ -228,22 +228,23 @@
   }
 
   /*
-   * Size sets: the app-wide sizes of the actions (button, toggle, toolbar button).
-   * An action never names a step; it reads --control-* and its data-action-size picks the set.
-   * data-action-size is separate from data-size, which other components use for their own scales
-   * (dialog width, card padding, item rows). Text fields have their own sets in field-control.css. Every step defines every slot.
+   * Size sets: the app-wide sizes of the controls (Control.Action, Control.Box, Control.Field and the parts built on them).
+   * A control never names a step; it reads --control-* and its data-control-size picks the set. A text field reads the
+   * same set as an action of its size, so a field and a button of one size stand level.
+   * data-control-size is separate from data-size, which other components use for their own scales
+   * (dialog width, card padding, item rows). Every step defines every slot.
    *   height          row height, and the side of an icon-only square
    *   inset-start/end inline inset of each side, before the border is taken off
    *   gap             space between a glyph and its label
    *   icon            glyph beside a label
-   *   radius          corner of an action (--control-radius-*)
-   *   font-size       label font (--role-action-sm-* for xs and sm, --role-action-* for md and lg),
+   *   radius          corner of a control (--control-radius-*)
+   *   font-size       label font (--role-action-sm-* for xs and sm, --role-action-* for md and lg); a field sets its own font
    *   leading         its line height
    *   font-weight     and its weight
    * The steps and their raw values live in dimension.css.
    */
-  [data-action-size] {
-    &[data-action-size='xs'] {
+  [data-control-size] {
+    &[data-control-size='xs'] {
       --control-height: var(--control-h-xs);
       --control-inset-start: var(--control-inset-xs);
       --control-inset-end: var(--control-inset-xs);
@@ -256,7 +257,7 @@
       --action-font-weight: var(--role-action-sm-weight);
     }
 
-    &[data-action-size='sm'] {
+    &[data-control-size='sm'] {
       --control-height: var(--control-h-sm);
       --control-inset-start: var(--control-inset-sm);
       --control-inset-end: var(--control-inset-sm);
@@ -269,7 +270,7 @@
       --action-font-weight: var(--role-action-sm-weight);
     }
 
-    &[data-action-size='md'] {
+    &[data-control-size='md'] {
       --control-height: var(--control-h-md);
       --control-inset-start: var(--control-inset-md);
       --control-inset-end: var(--control-inset-md);
@@ -282,7 +283,7 @@
       --action-font-weight: var(--role-action-weight);
     }
 
-    &[data-action-size='lg'] {
+    &[data-control-size='lg'] {
       --control-height: var(--control-h-lg);
       --control-inset-start: var(--control-inset-lg);
       --control-inset-end: var(--control-inset-lg);
@@ -463,7 +464,7 @@
    * itself, not --control-radius, because a custom property cannot read its own value. Without a Box radius it keeps
    * the step's radius. A group's radius still wins over it.
    */
-  :is([data-control='action'], [data-control='box'])[data-action-radius='adaptive'][data-action-size] {
+  :is([data-control='action'], [data-control='box'])[data-action-radius='adaptive'][data-control-size] {
     --control-inset-max: max(var(--inset-block-start), var(--inset-block-end), var(--inset-inline-start), var(--inset-inline-end));
 
     border-radius: var(

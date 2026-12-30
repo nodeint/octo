@@ -3,7 +3,7 @@
 `Control` is the base of every pressable control: a `div` laid out like a [`Box`](box.md) but sized from the control
 scales. Use it for a custom row or card that acts as a control.
 
-Source: `packages/ds/src/components/action/Control.tsx`.
+Source: `packages/ds/src/components/control/Control.tsx`.
 
 ## Role
 
@@ -15,12 +15,14 @@ Source: `packages/ds/src/components/action/Control.tsx`.
 
 ## Markup
 
-`Control` is a compound component with two parts. Both render a `div`, and `render` swaps the element.
+`Control` is a compound component with three parts. `Action` and `Box` render a `div`, and `Field` renders a `div` unless
+`render` names another element. `render` swaps the element.
 
 | Part | `data-control` | Notes |
 | --- | --- | --- |
 | `Action` | `action` | Pressable: pointer, touch target, and hover, pressed, focus, and disabled paint |
 | `Box` | `box` | Not pressable; the default `variant` is `ghost` |
+| `Field` | `field` | A text field: input, textarea, select trigger, combobox input. Paints the `field` emphasis; not pressable |
 
 - Both parts add `data-box="root"` and `data-box-scale="action"`, so the box props read the action scales:
   padding from `--control-inset-*`, gap from `--control-gap-*`, height from `--control-h-*`, and radius from
@@ -30,6 +32,9 @@ Source: `packages/ds/src/components/action/Control.tsx`.
   attributes. They win over the same attributes in the props you pass.
 - Without `variant`, `tone`, and `emphasis`, `Action` is `primary`.
 - Without `size` the action takes no preset: set the padding, height, and gap props yourself.
+- `Field` sets `data-control-size` from `size`, read from the same set as an action of that size. Without `size` it
+  takes the size of its parent, as an OTP slot does inside a sized root.
+- `Field` takes `width`, which becomes `data-field-width`.
 - A `div` is neither focusable nor announced as pressable. Give `Action` a `role`, a `tabIndex`, and key handlers, or
   swap the element with `render`.
 - Disable `Action` with `aria-disabled`.
@@ -41,7 +46,7 @@ Source: `packages/ds/src/components/action/Control.tsx`.
 A card row that acts like a button:
 
 ```tsx
-import { Control } from '@workspace/ds/action';
+import { Control } from '@workspace/ds/control';
 
 <Control.Action
   variant="base"
@@ -116,5 +121,12 @@ A pressable row with its own padding and a pill radius. A `div` needs the role a
 | `m`, `mx`, `my`, `mt`, `mb`, `ms`, `me` | See [`Box`](box.md) margin | A step of `--space-*`, `0`, or `auto`; a margin prop on a side wins over `flush` on that side |
 
 The remaining [`Box`](box.md) props apply, except `divided`.
+`Control.Field.Props` takes the props of its `render` element, plus:
+
+| Prop | Values | Notes |
+| --- | --- | --- |
+| `size` | `xs`, `sm`, `md`, `lg` | The size of the field; the same scale as `Control.Action` `size`. Omitted, it takes the parent's |
+| `width` | `hug`, `xs` to `4xl`, `full` | `hug` fits the content; a step fixes the width; omitted, it fills the parent |
+
 The value types are exported as `Control.Size`, `Control.Shape`, `Control.Underline`, `Control.Flush`, `Control.Radius`,
 `Control.Height`, `Control.Gap`, and `Control.Padding`.

@@ -22,7 +22,7 @@ Source: `packages/ds/src/components/otp-field/OtpField.tsx`.
 | `Separator` | `<div role="separator">` | A short dash between groups |
 
 - Each part has `data-otp-field` set to `root`, `input`, `group`, or `separator`.
-- `Root` also sets `data-field-size`. Each `Input` sets `data-field-control="root"`, so a `Field` can mark it invalid
+- `Root` also sets `data-control-size`. Each `Input` is a `Control.Field` (`data-control="field"`), so a `Field` can mark it invalid
   or disabled.
 - The number of `Input` parts must equal `length`.
 - A slot is square: its side is the field height of the size.

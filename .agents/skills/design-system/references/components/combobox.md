@@ -53,7 +53,7 @@ The hooks `useAnchor` and `useQuery` complete the API.
 - Each part with an element has `data-combobox` set to its name in kebab case, such as `input-group`, `chips-input`,
   or `item-indicator`. `Root`, `Value`, and `Collection` set none.
 - `InputTrigger` also sets `data-combobox-pressed-reset`, which removes the pressed fill of its button.
-- `Positioner` and `Popup` also set `data-popup`. `Popup` sets `data-field-size="md"`, so the popup is always the
+- `Positioner` and `Popup` also set `data-popup`. `Popup` sets `data-control-size="md"`, so the popup is always the
   medium size. `Positioner` sets `data-chips` when it has an `anchor`.
 - `Item` has no layout of its own: put a [`List.ItemContent`](list.md) in it, and a
   [`List.ItemAddon`](list.md) with `align="end"` that holds the `ItemIndicator`.

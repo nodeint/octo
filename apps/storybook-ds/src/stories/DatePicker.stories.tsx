@@ -1,8 +1,8 @@
 import { type CalendarDate, parseDate } from '@internationalized/date';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Control } from '@workspace/ds/action';
 import { Box } from '@workspace/ds/box';
 import { Calendar } from '@workspace/ds/calendar';
+import { Control } from '@workspace/ds/control';
 import { DatePicker } from '@workspace/ds/date-picker';
 import { Field } from '@workspace/ds/field';
 import { Text } from '@workspace/ds/text';

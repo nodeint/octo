@@ -1,7 +1,7 @@
 import { Button as ButtonPrimitive } from '@base-ui/react/button';
 
 import type { ApprovedActionPaint } from '../../lib/action';
-import { Control } from '../action';
+import { Control } from '../control';
 
 type ButtonSize = 'xs' | 'sm' | 'md' | 'lg';
 type ButtonShape = 'default' | 'icon';

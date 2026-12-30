@@ -15,7 +15,8 @@ Source: `packages/ds/src/components/textarea/Textarea.tsx`.
 
 `Textarea` is a single component that renders a native `<textarea>`.
 
-- It sets `data-textarea="root"`, `data-field-size="md"`, and `data-field-control="root"`.
+- It renders a `Control.Field` as a `<textarea>`. It sets `data-textarea="root"`, `data-control="field"`, and
+  `data-control-size`, which is `md` unless `size` says otherwise.
 - `width` becomes `data-field-width`. Without it, the field fills its parent.
 - The height grows with the content (`field-sizing: content`) from a minimum height; the user can resize it
   unless a group holds it.
@@ -55,4 +56,4 @@ A field with a set width:
 
 Pass `rows`, `disabled`, `readOnly`, `aria-invalid`, and the other native attributes as usual. Set `disabled` and
 `aria-invalid` here even inside a `Field.Root`, and associate the label with `htmlFor` and `id`.
-Pass `data-field-size` (`xs`, `sm`, `md`, `lg`) to change the size of a single textarea; it defaults to `md`.
+Pass `size` (`xs`, `sm`, `md`, `lg`) to change the size of a single textarea; it defaults to `md`.

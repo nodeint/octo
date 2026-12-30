@@ -7,7 +7,7 @@ import {
   ColorSwatchPickerItem as ItemPrimitive,
 } from 'react-aria-components';
 
-import { Control } from '../action';
+import { Control } from '../control';
 import { Icon } from '../icon';
 import { getMarkTone } from './markTone';
 

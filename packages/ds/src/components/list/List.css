@@ -37,7 +37,7 @@
     }
   }
 
-  :is([data-control='action'], [data-control='box']):is([data-action-size], [data-box-height]:not([data-box-height='full'])) :is([data-list='item-addon'], [data-list='group-header-actions']) svg {
+  :is([data-control='action'], [data-control='box']):is([data-control-size], [data-box-height]:not([data-box-height='full'])) :is([data-list='item-addon'], [data-list='group-header-actions']) svg {
     --icon-size: var(--list-addon-icon);
     width: var(--icon-size);
     height: var(--icon-size);
@@ -50,7 +50,7 @@
    * `ps`, `pe`) wins, as over the size preset. The side is data-align when the addon has one; else its order: the first
    * child leads, one after a non-addon child trails. The icon-only and text shapes have no inset.
    */
-  :is([data-control='action'], [data-control='box'])[data-action-size]:not([data-shape='icon'], [data-shape='text']) {
+  :is([data-control='action'], [data-control='box'])[data-control-size]:not([data-shape='icon'], [data-shape='text']) {
     &:not([data-box-p], [data-box-px], [data-box-ps]):has(> :is([data-list='item-addon'], [data-list='group-header-actions'])[data-align='start']),
     &:not([data-box-p], [data-box-px], [data-box-ps]):has(> :is([data-list='item-addon'], [data-list='group-header-actions']):not([data-align]):first-child) {
       --control-inset-start: calc(var(--list-addon-padding) + var(--control-border-width));
@@ -68,20 +68,20 @@
    * The addon steps of each action size: its height is the control step one below the size, its glyph
    * follows, and --list-addon-padding is the padding of the side it sits on, (height - addon height) / 2 less the border.
    */
-  [data-action-size] {
-    &[data-action-size='sm'] {
+  [data-control-size] {
+    &[data-control-size='sm'] {
       --list-addon-height: var(--control-h-xs);
       --list-addon-icon: var(--icon-xs);
       --list-addon-padding: calc((var(--control-h-sm) - var(--control-h-xs)) / 2 - var(--control-border-width));
     }
 
-    &[data-action-size='md'] {
+    &[data-control-size='md'] {
       --list-addon-height: var(--control-h-sm);
       --list-addon-icon: var(--icon-sm);
       --list-addon-padding: calc((var(--control-h-md) - var(--control-h-sm)) / 2 - var(--control-border-width));
     }
 
-    &[data-action-size='lg'] {
+    &[data-control-size='lg'] {
       --list-addon-height: var(--control-h-md);
       --list-addon-icon: var(--icon-md);
       --list-addon-padding: calc((var(--control-h-lg) - var(--control-h-md)) / 2 - var(--control-border-width));

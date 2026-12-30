@@ -4,16 +4,14 @@ import { DirectionProvider } from '@base-ui/react/direction-provider';
 import { Select as SelectPrimitive } from '@base-ui/react/select';
 import * as React from 'react';
 
-import { fieldControlProps } from '../../lib/field';
 import type { FieldWidth } from '../../lib/field-width';
+import { Control } from '../control';
 import { Icon as IconBase } from '../icon';
 import { List as ListParts } from '../list';
 import { Separator as SeparatorBase } from '../separator';
 
-type TriggerSize = 'xs' | 'sm' | 'md' | 'lg'
-
 /** The size the trigger and the popup share, so the popup lines up with the trigger (see `Select.css`). */
-const SizeContext = React.createContext<TriggerSize>('md');
+const SizeContext = React.createContext<Control.Size>('md');
 
 function Root<Value, Multiple extends boolean | undefined = false>({
   size = 'md',
@@ -33,7 +31,7 @@ namespace Root {
   export type Props<Value, Multiple extends boolean | undefined = false> =
     SelectPrimitive.Root.Props<Value, Multiple> & {
       /** The field size of the trigger and the popup. One step of the control scale. */
-      size?: TriggerSize
+      size?: Control.Size
       /**
        * The reading direction. Base UI aligns the chosen item with the trigger from this value,
        * not from a `dir` attribute, so set it here as well as on the trigger and popup.
@@ -51,13 +49,13 @@ namespace Value {
   export type Props = SelectPrimitive.Value.Props;
 }
 
-function Trigger({ size, width = 'hug', ...props }: Trigger.Props): React.JSX.Element {
+function Trigger({ size, width = 'hug', render, ...props }: Trigger.Props): React.JSX.Element {
   const rootSize = React.useContext(SizeContext);
   return (
-    <SelectPrimitive.Trigger
-      data-select="trigger"
-      {...fieldControlProps(size ?? rootSize)}
-      data-field-width={width}
+    <Control.Field<typeof SelectPrimitive.Trigger>
+      render={<SelectPrimitive.Trigger data-select="trigger" render={render} />}
+      size={size ?? rootSize}
+      width={width}
       {...props}
     />
   );
@@ -67,7 +65,7 @@ function Trigger({ size, width = 'hug', ...props }: Trigger.Props): React.JSX.El
 namespace Trigger {
   export type Props = SelectPrimitive.Trigger.Props & {
     /** Overrides the size of the `Select.Root`. The popup keeps the size of the root. */
-    size?: TriggerSize
+    size?: Control.Size
     /** hug = label width (default). full = fill the parent wrapper. A step of the box size scale fixes the width. */
     width?: FieldWidth
   };
@@ -126,7 +124,7 @@ namespace Positioner {
 
 function Popup(props: Popup.Props): React.JSX.Element {
   const size = React.useContext(SizeContext);
-  return <SelectPrimitive.Popup data-select="popup" data-field-size={size} data-popup="popup" {...props} />;
+  return <SelectPrimitive.Popup data-select="popup" data-control-size={size} data-popup="popup" {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Select.Popup.Props`
@@ -254,4 +252,3 @@ export {
   Trigger,
   Value,
 };
-export type { TriggerSize };

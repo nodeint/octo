@@ -3,7 +3,7 @@
 import { Toggle as TogglePrimitive } from '@base-ui/react/toggle';
 
 import type { ActionVariant, TogglePaint } from '../../lib/action';
-import { Control } from '../action';
+import { Control } from '../control';
 
 type ToggleSize = 'xs' | 'sm' | 'md' | 'lg'
 /** `icon` is a square toggle that holds only a glyph. */

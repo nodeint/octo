@@ -15,6 +15,14 @@
   17.5 or Firefox 120.
 - **Breaking:** the `--tone-contrast-*` and `--base-contrast-*` slots, and the `--<hue>-contrast-bg|fg|border`
   steps, are gone.
+- **Breaking:** `Control.Field` is the text field primitive. A field sets `data-control="field"` and reads its size from
+  `data-control-size`, the attribute `data-action-size` was. `data-field-size` and `data-field-control` are gone:
+  `Input`, `Textarea`, the select trigger, the combobox input, the toolbar input and the OTP slots take `size`, not the
+  attribute. `Input` and `Textarea` take `size` (`xs` to `lg`, default `md`) in place of the native `size` attribute,
+  `Toolbar.Input` drops the native `size` and `width` attributes, and `Select` exports `Control.Size` in place of
+  `TriggerSize`.
+- **Breaking:** the `Control` module moves from `@workspace/ds/action` to `@workspace/ds/control`. Import `Control`
+  from the new path.
 
 - Add the `glass` variant to `InputGroup`, which paints the root with the glass emphasis.
 - Add the `field` variant to `Box`: a bordered surface painted with the field emphasis, as a text field is.

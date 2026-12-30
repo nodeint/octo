@@ -20,8 +20,8 @@ import {
 
 import type { FieldWidth } from '../../lib/field-width';
 import type { GroupFieldVariant } from '../../lib/group-paint';
-import { Control } from '../action';
 import { Calendar } from '../calendar';
+import { Control } from '../control';
 import { Icon } from '../icon';
 import { InputGroup } from '../input-group';
 import { Popover } from '../popover';

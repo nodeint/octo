@@ -16,7 +16,8 @@ Source: `packages/ds/src/components/input/Input.tsx`.
 
 `Input` is a single component that renders a native `<input>` through the Base UI input.
 
-- It sets `data-input="root"`, `data-field-size="md"`, and `data-field-control="root"`.
+- It renders a `Control.Field` as an `<input>` (see [`Control`](control.md)). It sets `data-input="root"`, `data-control="field"`,
+  and `data-control-size`, which is `md` unless `size` says otherwise.
 - `width` becomes `data-field-width`. Without it, the input fills its parent.
 - Inside a [`Field.Root`](field.md), the input takes the field's `invalid` and `disabled` state.
 - Inside an [`InputGroup.Root`](input-group.md), the group draws the border, the fill, and the focus ring, and the
@@ -62,4 +63,4 @@ const [name, setName] = React.useState('');
 | `render` | Base UI `render` | unset | Replaces the rendered `<input>`; the function form receives the field state |
 
 Pass `type`, `disabled`, `readOnly`, `aria-invalid`, and the other native attributes as usual.
-Pass `data-field-size` (`xs`, `sm`, `md`, `lg`) to change the size of a single input; it defaults to `md`.
+Pass `size` (`xs`, `sm`, `md`, `lg`) to change the size of a single input; it defaults to `md`.

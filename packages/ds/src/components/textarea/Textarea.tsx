@@ -1,19 +1,22 @@
 import * as React from 'react';
 
-import { fieldControlProps } from '../../lib/field';
 import type { FieldWidth } from '../../lib/field-width';
+import { Control } from '../control';
 
 type TextareaProps = React.ComponentProps<'textarea'> & {
+  /** The size of the field, a step of the control scale. Default `md`. */
+  size?: Control.Size;
   /** `hug` fits the content; a step of the box size scale fixes the width. Omitted, the textarea fills its parent. */
   width?: FieldWidth;
 };
 
-function Textarea({ className, width, ...props }: Textarea.Props): React.JSX.Element {
+function Textarea({ className, width, size = 'md', ...props }: Textarea.Props): React.JSX.Element {
   return (
-    <textarea
+    <Control.Field<'textarea'>
+      render={<textarea />}
       data-textarea="root"
-      {...fieldControlProps('md')}
-      data-field-width={width}
+      size={size}
+      width={width}
       className={className}
       {...props}
     />

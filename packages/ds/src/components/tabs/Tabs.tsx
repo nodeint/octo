@@ -3,7 +3,7 @@
 import { Tabs as TabsPrimitive } from '@base-ui/react/tabs';
 import { createContext, use } from 'react';
 
-import { Control } from '../action';
+import { Control } from '../control';
 import { Scrollable } from '../scrollable';
 
 type ListLayout = 'default' | 'line'

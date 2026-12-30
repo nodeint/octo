@@ -34,7 +34,7 @@ Source: `packages/ds/src/components/toolbar/Toolbar.tsx`.
 
 - `Root` has `data-toolbar="root"`, `data-control-group="root"`, `data-control-group-layout="grouped"`,
   `data-control-group-size`, `data-paint`, and `data-bordered`. The other parts have `data-toolbar` set to `group`,
-  `button`, `toggle`, `text`, `link`, or `separator`; `Input` has `data-field-control="root"`. `Group` also has
+  `button`, `toggle`, `text`, `link`, or `separator`; `Input` is a `Control.Field` (`data-control="field"`). `Group` also has
   `data-control-group="section"`, and `Separator` `data-control-group="separator"`.
 - The strip paints only itself: its fill, text color, and the one border, from `data-paint`. It is `base` with
   `surface` emphasis. Set `variant` to paint it as an action preset, or `tone` with `emphasis`, not both.

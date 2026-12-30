@@ -40,8 +40,8 @@ with a `Value` and an `Icon`, and a `Portal` that holds a `Positioner`, a `Popup
 
 - Each part has `data-select` set to its name in kebab case, such as `trigger`, `item-text`, or `scroll-up-arrow`.
   `Root` renders no element and sets none.
-- `Trigger` sets `data-field-size`, `data-field-width`, and `data-field-control="root"`. `Popup` sets
-  `data-field-size` from the root, so the popup lines up with the trigger.
+- `Trigger` is a `Control.Field` (`data-control="field"`) with `data-control-size` from its `size` or the root's, and
+  `data-field-width`. `Popup` sets `data-control-size` from the root, so the popup lines up with the trigger.
 - The scroll arrows also set `data-scroll="button"` and `data-edge` (`top` or `bottom`).
 - `Positioner` and `Popup` also set `data-popup`. `Positioner` sets `data-align-trigger`.
 - `Item` has no layout of its own: put a [`List.ItemContent`](list.md) with a `Select.ItemText` in it, and a

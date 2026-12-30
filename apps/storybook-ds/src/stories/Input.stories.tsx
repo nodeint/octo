@@ -34,6 +34,7 @@ const meta = {
   tags: ['autodocs'],
   argTypes: {
     type: { control: 'select', options: TYPES, description: 'The native input type. Default `text`.' },
+    size: { control: 'inline-radio', options: SIZES, description: 'The size of the field, a step of the control scale. Default `md`.' },
     width: {
       control: 'select',
       options: WIDTHS,
@@ -61,7 +62,7 @@ const meta = {
           'choice; use a textarea for several lines, and a select or combobox to pick from a list.',
           '',
           '- The width is `100%` of its container unless `width` sets `hug` or a box size step.',
-          '- Size comes from the `data-field-size` attribute (`xs`, `sm`, `md`, `lg`), the same scale the other text fields read.',
+          '- `size` sets the height, inset and radius (`xs`, `sm`, `md`, `lg`), the same scale the other controls read.',
           '- Invalid paint follows `aria-invalid`; disabled paint follows `disabled`.',
           '- Inside an input group the group paints the border, fill and focus, and the field only keeps its text.',
         ].join('\n'),
@@ -82,12 +83,12 @@ export const Demo: Story = {
 };
 
 export const Sizes: Story = {
-  parameters: { docs: { description: { story: 'Every `data-field-size`, smallest first; each has its own height, padding and radius. Default `md`.' } } },
+  parameters: { docs: { description: { story: 'Every `size`, smallest first; each has its own height, padding and radius. Default `md`.' } } },
   render: (args) => (
     <Box style={stack}>
       {SIZES.map((size) => (
         <Captioned key={size} caption={size}>
-          <Input {...args} {...{ 'data-field-size': size }} aria-label={size} />
+          <Input {...args} size={size} aria-label={size} />
         </Captioned>
       ))}
     </Box>
