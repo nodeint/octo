@@ -49,12 +49,12 @@ function Flex({
 }: Flex.Props): React.JSX.Element {
   return (
     <Box
-      data-layout="flex"
-      data-flex-direction={direction}
-      data-flex-align={align}
-      data-flex-justify={justify}
-      data-flex-wrap={wrap}
-      data-flex-inline={inline ? '' : undefined}
+      data-flex=""
+      data-box-flex-direction={direction}
+      data-box-flex-align={align}
+      data-box-flex-justify={justify}
+      data-box-flex-wrap={wrap}
+      data-box-flex-inline={inline ? '' : undefined}
       className={className}
       style={{ flexBasis: basis, flexGrow: grow, flexShrink: shrink, ...style }}
       {...props}

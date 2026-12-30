@@ -45,3 +45,88 @@
 [data-box-align-self='baseline'] {
   align-self: baseline;
 }
+
+/*
+ * Flex container: data-flex on any element makes it a flex box; data-box-flex-* set its direction, alignment, justification, wrap and inline.
+ * The `Flex` component sets them; any component can set them too. They sit in the utilities layer, so they beat the
+ * display and alignment a component sets on the same element.
+ */
+[data-flex] {
+  display: flex;
+}
+
+[data-flex][data-box-flex-inline] {
+  display: inline-flex;
+}
+
+[data-box-flex-direction='row'] {
+  flex-direction: row;
+}
+
+[data-box-flex-direction='column'] {
+  flex-direction: column;
+}
+
+[data-box-flex-direction='row-reverse'] {
+  flex-direction: row-reverse;
+}
+
+[data-box-flex-direction='column-reverse'] {
+  flex-direction: column-reverse;
+}
+
+[data-box-flex-align='flex-start'] {
+  align-items: flex-start;
+}
+
+[data-box-flex-align='center'] {
+  align-items: center;
+}
+
+[data-box-flex-align='flex-end'] {
+  align-items: flex-end;
+}
+
+[data-box-flex-align='stretch'] {
+  align-items: stretch;
+}
+
+[data-box-flex-align='baseline'] {
+  align-items: baseline;
+}
+
+[data-box-flex-justify='flex-start'] {
+  justify-content: flex-start;
+}
+
+[data-box-flex-justify='center'] {
+  justify-content: center;
+}
+
+[data-box-flex-justify='flex-end'] {
+  justify-content: flex-end;
+}
+
+[data-box-flex-justify='space-between'] {
+  justify-content: space-between;
+}
+
+[data-box-flex-justify='space-around'] {
+  justify-content: space-around;
+}
+
+[data-box-flex-justify='space-evenly'] {
+  justify-content: space-evenly;
+}
+
+[data-box-flex-wrap='nowrap'] {
+  flex-wrap: nowrap;
+}
+
+[data-box-flex-wrap='wrap'] {
+  flex-wrap: wrap;
+}
+
+[data-box-flex-wrap='wrap-reverse'] {
+  flex-wrap: wrap-reverse;
+}
