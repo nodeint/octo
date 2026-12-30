@@ -1,6 +1,8 @@
 import { OTPField as OtpFieldPrimitive } from '@base-ui/react/otp-field';
 import { useRender } from '@base-ui/react/use-render';
 
+import { fieldControlProps } from '../../lib/field';
+
 type OtpFieldSize = 'xs' | 'sm' | 'md' | 'lg';
 
 function Root({ size = 'md', className, ...props }: Root.Props): React.JSX.Element {
@@ -61,9 +63,7 @@ function Input({ render, ...props }: Input.Props): React.JSX.Element {
     <OtpFieldPrimitive.Input
       {...props}
       data-otp-field="input"
-      data-field-control="root"
-      data-tone="base"
-      data-emphasis="field"
+      {...fieldControlProps()}
       render={renderSlot}
     />
   );

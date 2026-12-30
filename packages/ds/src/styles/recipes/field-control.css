@@ -1,6 +1,7 @@
 /*
  * The skin shared by every field-like control (input, textarea, select trigger, combobox chips, toolbar input): shape
- * and paint. Each component adds `field-control` and `data-field-size`, so no selector here names a specific field.
+ * and paint. Each component sets `data-field-control="root"` and `data-field-size` (lib/field.ts), so no selector here
+ * names a specific field.
  * A single-line field takes its height, inline padding, gap and radius from the size set below, so a field never
  * declares them. A multi-line field (textarea, chips) keeps its own height, padding and radius in its component file,
  * which wins because `components` sits above `recipes`. The class is not `field`: that one is the Field wrapper

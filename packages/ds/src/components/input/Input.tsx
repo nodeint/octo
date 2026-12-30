@@ -3,6 +3,7 @@
 import { Input as InputPrimitive } from '@base-ui/react/input';
 import * as React from 'react';
 
+import { fieldControlProps } from '../../lib/field';
 import type { FieldWidth } from '../../lib/field-width';
 
 type InputProps = Omit<React.ComponentProps<'input'>, 'width'> & {
@@ -26,12 +27,9 @@ function Input({ className, type, width, onChange, ...props }: Input.Props): Rea
     <InputPrimitive
       type={type}
       data-input="root"
-      data-field-size="md"
+      {...fieldControlProps('md')}
       data-field-width={width}
       data-has-value={type === 'file' && hasFiles ? '' : undefined}
-      data-field-control="root"
-      data-tone="base"
-      data-emphasis="field"
       className={className}
       onChange={handleChange}
       {...props}

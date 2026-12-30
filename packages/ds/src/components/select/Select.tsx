@@ -4,6 +4,7 @@ import { DirectionProvider } from '@base-ui/react/direction-provider';
 import { Select as SelectPrimitive } from '@base-ui/react/select';
 import * as React from 'react';
 
+import { fieldControlProps } from '../../lib/field';
 import type { FieldWidth } from '../../lib/field-width';
 import { Icon as IconBase } from '../icon';
 import { List as ListParts } from '../list';
@@ -55,11 +56,8 @@ function Trigger({ size, width = 'hug', ...props }: Trigger.Props): React.JSX.El
   return (
     <SelectPrimitive.Trigger
       data-select="trigger"
-      data-field-size={size ?? rootSize}
+      {...fieldControlProps(size ?? rootSize)}
       data-field-width={width}
-      data-field-control="root"
-      data-tone="base"
-      data-emphasis="field"
       {...props}
     />
   );

@@ -1,5 +1,6 @@
 import * as React from 'react';
 
+import { fieldControlProps } from '../../lib/field';
 import type { FieldWidth } from '../../lib/field-width';
 
 type TextareaProps = React.ComponentProps<'textarea'> & {
@@ -11,11 +12,8 @@ function Textarea({ className, width, ...props }: Textarea.Props): React.JSX.Ele
   return (
     <textarea
       data-textarea="root"
-      data-field-size="md"
+      {...fieldControlProps('md')}
       data-field-width={width}
-      data-field-control="root"
-      data-tone="base"
-      data-emphasis="field"
       className={className}
       {...props}
     />

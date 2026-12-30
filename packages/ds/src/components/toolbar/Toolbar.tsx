@@ -8,6 +8,7 @@ import {
   type TogglePaint,
   withDefaultVariant,
 } from '../../lib/action';
+import { fieldControlProps } from '../../lib/field';
 import type { MenuItemPaint } from '../../lib/menu-item';
 import type { SurfaceEmphasis, SurfaceTone } from '../../lib/paint';
 import { Action } from '../action';
@@ -372,9 +373,7 @@ namespace Link {
 function Input({ className, ...props }: Input.Props): React.JSX.Element {
   return (
     <ToolbarPrimitive.Input
-      data-field-control="root"
-      data-tone="base"
-      data-emphasis="field"
+      {...fieldControlProps()}
       className={className}
       {...props}
     />
