@@ -1,0 +1,105 @@
+/*
+ * Box: token-only decoration. A component adds the `box` class and the data-box-* attributes (the Box component does both),
+ * so Stack and Grid share these rules. Nothing here sets display or layout, except `hideBelow` and `hideFrom` at the end:
+ * they sit in the utilities layer, so they beat the `display` a component sets. `gap` only applies when the element is already flex or grid.
+ */
+
+/* Not inherited: a nested Box would otherwise paint its ancestor's shadow, or draw its border in the ancestor's style. */
+@property --box-elevation {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --box-border-type {
+  syntax: '*';
+  inherits: false;
+}
+
+@property --box-border-width {
+  syntax: '*';
+  inherits: false;
+}
+
+/*
+ * The scales the rules below read, one set per kind, so a component can give the box its own steps.
+ * A Box reads the surface scales. Action (data-box-scale='action') reads the control and action scales;
+ * its padding, radius, gap and height scales stop at lg.
+ */
+[data-box='root'] {
+  --box-pad-xxs: var(--space-xxs);
+  --box-pad-xs: var(--space-xs);
+  --box-pad-sm: var(--space-sm);
+  --box-pad-md: var(--space-md);
+  --box-pad-lg: var(--space-lg);
+  --box-pad-xl: var(--space-xl);
+  --box-pad-2xl: var(--space-2xl);
+
+  --box-gap-xxs: var(--space-xxs);
+  --box-gap-xs: var(--space-xs);
+  --box-gap-sm: var(--space-sm);
+  --box-gap-md: var(--space-md);
+  --box-gap-lg: var(--space-lg);
+  --box-gap-xl: var(--space-xl);
+  --box-gap-2xl: var(--space-2xl);
+  --box-gap-3xl: var(--space-3xl);
+  --box-gap-4xl: var(--space-4xl);
+
+  --box-h-xs: var(--surface-h-xs);
+  --box-h-sm: var(--surface-h-sm);
+  --box-h-md: var(--surface-h-md);
+  --box-h-lg: var(--surface-h-lg);
+  --box-h-xl: var(--surface-h-xl);
+  --box-h-2xl: var(--surface-h-2xl);
+  --box-h-control-xs: var(--control-h-xs);
+  --box-h-control-sm: var(--control-h-sm);
+  --box-h-control-md: var(--control-h-md);
+  --box-h-control-lg: var(--control-h-lg);
+
+  --box-radius-xs: var(--surface-radius-xs);
+  --box-radius-sm: var(--surface-radius-sm);
+  --box-radius-md: var(--surface-radius-md);
+  --box-radius-lg: var(--surface-radius-lg);
+
+  --box-border-width-default: var(--surface-border-width);
+
+  &[data-box-scale='action'] {
+    --box-pad-xxs: var(--action-inset-xxs);
+    --box-pad-xs: var(--action-inset-xs);
+    --box-pad-sm: var(--action-inset-sm);
+    --box-pad-md: var(--action-inset-md);
+    --box-pad-lg: var(--action-inset-lg);
+
+    --box-gap-xs: var(--control-gap-xs);
+    --box-gap-sm: var(--control-gap-sm);
+    --box-gap-md: var(--control-gap-md);
+    --box-gap-lg: var(--control-gap-lg);
+
+    --box-h-xs: var(--control-h-xs);
+    --box-h-sm: var(--control-h-sm);
+    --box-h-md: var(--control-h-md);
+    --box-h-lg: var(--control-h-lg);
+
+    --box-radius-xs: var(--action-radius-xs);
+    --box-radius-sm: var(--action-radius-sm);
+    --box-radius-md: var(--action-radius-md);
+    --box-radius-lg: var(--action-radius-lg);
+
+    --box-border-width-default: var(--action-border-width);
+  }
+}
+
+[data-box='root'] {
+  box-shadow: var(--box-elevation, 0 0 #0000);
+  &[data-tone] {
+    --box-border-color: var(--border);
+  }
+
+  /* An action paints itself (styles of components/action/Action.css), with its hover and group colors. */
+  &[data-tone]:not(:is([data-action='root'], [data-action='box'])) {
+    color: var(--fg);
+    background: var(--bg);
+    border-color: var(--box-border-color);
+    /* The glass emphasis sets --highlight and the backdrop (styles/theme/emphasis.css); other fills keep the reset. */
+    box-shadow: var(--highlight, 0 0 #0000), var(--box-elevation, 0 0 #0000);
+  }
+}

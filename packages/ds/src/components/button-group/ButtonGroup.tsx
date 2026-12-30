@@ -1,4 +1,4 @@
-import type { SurfaceEmphasis, SurfaceTone } from '../../lib/paint';
+import type { OmitFromUnion, SurfaceEmphasis, SurfaceTone } from '../../lib/paint';
 import { ControlGroup } from '../control-group';
 import type { Separator as SeparatorBase } from '../separator';
 
@@ -21,7 +21,7 @@ function Root({
 }: Root.Props): React.JSX.Element {
   return (
     <ControlGroup.Root
-      variant="grouped"
+      layout="grouped"
       orientation={orientation}
       size={size}
       {...VARIANT_PAINT[variant]}
@@ -34,7 +34,8 @@ function Root({
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `ButtonGroup.Root.Props`
 namespace Root {
-  export type Props = React.ComponentProps<'div'> & {
+  /** Every `ControlGroup` root prop (and so every `Box` prop), except the paint and frame the group sets itself. */
+  export type Props = OmitFromUnion<ControlGroup.Root.Props, 'layout' | 'tone' | 'emphasis' | 'bordered'> & {
     orientation?: Orientation
     /**
      * Sets the identity colors (fill, text, border) of the buttons inside, over their own variant.

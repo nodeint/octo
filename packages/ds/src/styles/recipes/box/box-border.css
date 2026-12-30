@@ -1,0 +1,114 @@
+/* borderWidth: the width of the paint's ring and of a `bordered` border. */
+[data-box-border-width] {
+  &[data-box-border-width='0'] {
+    --box-border-width: 0px;
+  }
+
+  &[data-box-border-width='thin'] {
+    --box-border-width: var(--box-border-width-default);
+  }
+
+  &[data-box-border-width='thick'] {
+    --box-border-width: calc(var(--box-border-width-default) * 2);
+  }
+}
+
+/* borderType: the style of a `bordered` border; the paint's ring is always solid. */
+[data-box-border-type] {
+  &[data-box-border-type='solid'] {
+    --box-border-type: solid;
+  }
+
+  &[data-box-border-type='dashed'] {
+    --box-border-type: dashed;
+  }
+
+  &[data-box-border-type='dotted'] {
+    --box-border-type: dotted;
+  }
+}
+
+/*
+ * bordered: the only way a box draws a border. It is a real border, so it takes layout space (box-sizing is border-box,
+ * so the box keeps its size): `all` borders every edge, a side borders that one edge. `start` and `end` are the inline
+ * edges, so they swap in right-to-left; `left` and `right` stay where they are. A paint colors it with its border
+ * color; unpainted, the color falls back to --base-border.
+ */
+[data-box-bordered] {
+  --box-border-color: var(--border, var(--base-border));
+  border: 0 var(--box-border-type, solid) var(--box-border-color);
+
+  &[data-box-bordered='all'] {
+    border-width: var(--box-border-width, var(--box-border-width-default));
+  }
+
+  &[data-box-bordered='top'] {
+    border-top-width: var(--box-border-width, var(--box-border-width-default));
+  }
+
+  &[data-box-bordered='right'] {
+    border-right-width: var(--box-border-width, var(--box-border-width-default));
+  }
+
+  &[data-box-bordered='bottom'] {
+    border-bottom-width: var(--box-border-width, var(--box-border-width-default));
+  }
+
+  &[data-box-bordered='left'] {
+    border-left-width: var(--box-border-width, var(--box-border-width-default));
+  }
+
+  &[data-box-bordered='start'] {
+    border-inline-start-width: var(--box-border-width, var(--box-border-width-default));
+  }
+
+  &[data-box-bordered='end'] {
+    border-inline-end-width: var(--box-border-width, var(--box-border-width-default));
+  }
+}
+
+/*
+ * bordered="overlay": a frame drawn over the box, not inside its layout. The box is positioned to hold it, and the
+ * frame takes no space (border-width 0): it is an ::after on the box's edges, with the box's radius, above its content.
+ * Items inside that need their ring above the frame must raise their own z-index.
+ */
+[data-box-bordered] {
+  &[data-box-bordered='overlay'] {
+    position: relative;
+    border-width: 0;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      border: var(--box-border-width, var(--box-border-width-default)) var(--box-border-type, solid)
+        var(--box-border-color);
+      border-radius: inherit;
+      pointer-events: none;
+    }
+  }
+}
+
+/*
+ * divided: a line between the direct children, none after the last, so a bordered box does not double its own edge.
+ * `y` borders the bottom of each child, `x` its inline end edge. It takes the width, type and color of `bordered`.
+ * The width and type are not inherited, so the box resolves them into --box-divided-* for its children to read.
+ */
+[data-box-divided] {
+  --box-divided-color: var(--border, var(--base-border));
+  --box-divided-type: var(--box-border-type, solid);
+  --box-divided-width: var(--box-border-width, var(--box-border-width-default));
+
+  & > :not(:last-child) {
+    border: 0 var(--box-divided-type) var(--box-divided-color);
+  }
+
+  &[data-box-divided='y'] > :not(:last-child) {
+    border-bottom-width: var(--box-divided-width);
+  }
+
+  &[data-box-divided='x'] > :not(:last-child) {
+    border-inline-end-width: var(--box-divided-width);
+  }
+}

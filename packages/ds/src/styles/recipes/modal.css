@@ -327,7 +327,7 @@
 
 /*
  * Only the edge that faces into the screen keeps its border and rounded corners; the edge on the screen edge is flat,
- * so the panel meets the screen without a seam. The panel is a bordered, rounded Box, and box.css comes later in this
+ * so the panel meets the screen without a seam. The panel is a bordered, rounded Box, and recipes/box/ comes later in this
  * layer with selectors of the same specificity, so [data-side] is added here to outrank them.
  */
 [data-modal='content'][data-modal-placement='side'][data-side] {

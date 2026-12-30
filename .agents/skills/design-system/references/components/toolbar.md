@@ -32,7 +32,7 @@ Source: `packages/ds/src/components/toolbar/Toolbar.tsx`.
 | `MenuContent` | A [`DropdownMenu`](dropdown-menu.md) popup | Holds the `MenuButton`s |
 | `MenuButton` | A [`DropdownMenu`](dropdown-menu.md) item | The row for the `Button` of the same `value` |
 
-- `Root` has `data-toolbar="root"`, `data-control-group="root"`, `data-control-group-variant="grouped"`,
+- `Root` has `data-toolbar="root"`, `data-control-group="root"`, `data-control-group-layout="grouped"`,
   `data-control-group-size`, `data-paint`, and `data-bordered`. The other parts have `data-toolbar` set to `group`,
   `button`, `toggle`, `text`, `link`, or `separator`; `Input` has `data-field-control="root"`. `Group` also has
   `data-control-group="section"`, and `Separator` `data-control-group="separator"`.

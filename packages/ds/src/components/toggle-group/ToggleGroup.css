@@ -25,12 +25,12 @@
   }
 
   /* Without a frame, the group takes the corner of its toggles. */
-  [data-toggle-group='root'][data-control-group-variant='separated'] {
+  [data-toggle-group='root'][data-control-group-layout='separated'] {
     border-radius: var(--group-action-radius, var(--action-radius-md));
   }
 
   /* The border keeps the paint's color at every state, so hover keeps it. */
-  [data-toggle-group='root'][data-control-group-variant='separated'][data-variant='outline'] {
+  [data-toggle-group='root'][data-control-group-layout='separated'][data-variant='outline'] {
     --group-action-border: var(--border);
     --group-action-border-hover: var(--border-hover);
     --group-action-border-active: var(--border-hover);
@@ -47,7 +47,7 @@
    * A framed group wider than its toggles (a wrapped group fills its container) shares the spare width between them.
    * In a fit-content group there is no spare width, so this changes nothing there.
    */
-  [data-toggle-group='root'][data-control-group-variant='grouped'] > [data-action='root'] {
+  [data-toggle-group='root'][data-control-group-layout='grouped'] > [data-action='root'] {
     flex-grow: 1;
   }
 

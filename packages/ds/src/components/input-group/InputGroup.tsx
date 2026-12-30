@@ -29,7 +29,7 @@ function Root({
 }: Root.Props): React.JSX.Element {
   return (
     <ControlGroup.Root
-      variant="inset"
+      layout="inset"
       size={size}
       tone="base"
       emphasis={EMPHASIS[variant]}
@@ -47,7 +47,7 @@ namespace Root {
   /** Every `ControlGroup` root prop, except the frame and layout props the group sets itself. */
   export type Props = OmitFromUnion<
     ControlGroup.Root.Props,
-    'variant' | 'size' | 'width' | 'tone' | 'emphasis' | 'bordered' | 'orientation' | 'divided' | 'contrast'
+    'layout' | 'size' | 'width' | 'tone' | 'emphasis' | 'bordered' | 'orientation' | 'divided' | 'contrast'
   > & {
     /**
      * Sets the border and fill of the group. Defaults to outline.

@@ -1,0 +1,229 @@
+/*
+ * Radius: `radius` rounds every corner. A side (`radiusTop`, `radiusBottom`, `radiusStart`, `radiusEnd`) rounds its two
+ * corners, and a corner (`radiusTopStart`, `radiusTopEnd`, `radiusBottomStart`, `radiusBottomEnd`) rounds one.
+ * Later rules win, so corner beats side beats `radius`. Logical corners follow the writing direction.
+ * `radius` also declares --box-radius for descendants, so a Media with radius="adaptive" can round concentrically.
+ * Sides and corners do not change --box-radius.
+ */
+[data-box-radius] {
+  &[data-box-radius='xs'] {
+    --box-radius: var(--box-radius-xs);
+    border-radius: var(--box-radius);
+  }
+
+  &[data-box-radius='sm'] {
+    --box-radius: var(--box-radius-sm);
+    border-radius: var(--box-radius);
+  }
+
+  &[data-box-radius='md'] {
+    --box-radius: var(--box-radius-md);
+    border-radius: var(--box-radius);
+  }
+
+  &[data-box-radius='lg'] {
+    --box-radius: var(--box-radius-lg);
+    border-radius: var(--box-radius);
+  }
+
+  &[data-box-radius='0'] {
+    --box-radius: 0px;
+    border-radius: var(--box-radius);
+  }
+}
+
+[data-box-radius-top] {
+  &[data-box-radius-top='0'] {
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+  }
+
+  &[data-box-radius-top='xs'] {
+    border-start-start-radius: var(--box-radius-xs);
+    border-start-end-radius: var(--box-radius-xs);
+  }
+
+  &[data-box-radius-top='sm'] {
+    border-start-start-radius: var(--box-radius-sm);
+    border-start-end-radius: var(--box-radius-sm);
+  }
+
+  &[data-box-radius-top='md'] {
+    border-start-start-radius: var(--box-radius-md);
+    border-start-end-radius: var(--box-radius-md);
+  }
+
+  &[data-box-radius-top='lg'] {
+    border-start-start-radius: var(--box-radius-lg);
+    border-start-end-radius: var(--box-radius-lg);
+  }
+}
+
+[data-box-radius-bottom] {
+  &[data-box-radius-bottom='0'] {
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  &[data-box-radius-bottom='xs'] {
+    border-end-start-radius: var(--box-radius-xs);
+    border-end-end-radius: var(--box-radius-xs);
+  }
+
+  &[data-box-radius-bottom='sm'] {
+    border-end-start-radius: var(--box-radius-sm);
+    border-end-end-radius: var(--box-radius-sm);
+  }
+
+  &[data-box-radius-bottom='md'] {
+    border-end-start-radius: var(--box-radius-md);
+    border-end-end-radius: var(--box-radius-md);
+  }
+
+  &[data-box-radius-bottom='lg'] {
+    border-end-start-radius: var(--box-radius-lg);
+    border-end-end-radius: var(--box-radius-lg);
+  }
+}
+
+[data-box-radius-start] {
+  &[data-box-radius-start='0'] {
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+  }
+
+  &[data-box-radius-start='xs'] {
+    border-start-start-radius: var(--box-radius-xs);
+    border-end-start-radius: var(--box-radius-xs);
+  }
+
+  &[data-box-radius-start='sm'] {
+    border-start-start-radius: var(--box-radius-sm);
+    border-end-start-radius: var(--box-radius-sm);
+  }
+
+  &[data-box-radius-start='md'] {
+    border-start-start-radius: var(--box-radius-md);
+    border-end-start-radius: var(--box-radius-md);
+  }
+
+  &[data-box-radius-start='lg'] {
+    border-start-start-radius: var(--box-radius-lg);
+    border-end-start-radius: var(--box-radius-lg);
+  }
+}
+
+[data-box-radius-end] {
+  &[data-box-radius-end='0'] {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  &[data-box-radius-end='xs'] {
+    border-start-end-radius: var(--box-radius-xs);
+    border-end-end-radius: var(--box-radius-xs);
+  }
+
+  &[data-box-radius-end='sm'] {
+    border-start-end-radius: var(--box-radius-sm);
+    border-end-end-radius: var(--box-radius-sm);
+  }
+
+  &[data-box-radius-end='md'] {
+    border-start-end-radius: var(--box-radius-md);
+    border-end-end-radius: var(--box-radius-md);
+  }
+
+  &[data-box-radius-end='lg'] {
+    border-start-end-radius: var(--box-radius-lg);
+    border-end-end-radius: var(--box-radius-lg);
+  }
+}
+
+[data-box-radius-top-start] {
+  &[data-box-radius-top-start='0'] {
+    border-start-start-radius: 0;
+  }
+
+  &[data-box-radius-top-start='xs'] {
+    border-start-start-radius: var(--box-radius-xs);
+  }
+
+  &[data-box-radius-top-start='sm'] {
+    border-start-start-radius: var(--box-radius-sm);
+  }
+
+  &[data-box-radius-top-start='md'] {
+    border-start-start-radius: var(--box-radius-md);
+  }
+
+  &[data-box-radius-top-start='lg'] {
+    border-start-start-radius: var(--box-radius-lg);
+  }
+}
+
+[data-box-radius-top-end] {
+  &[data-box-radius-top-end='0'] {
+    border-start-end-radius: 0;
+  }
+
+  &[data-box-radius-top-end='xs'] {
+    border-start-end-radius: var(--box-radius-xs);
+  }
+
+  &[data-box-radius-top-end='sm'] {
+    border-start-end-radius: var(--box-radius-sm);
+  }
+
+  &[data-box-radius-top-end='md'] {
+    border-start-end-radius: var(--box-radius-md);
+  }
+
+  &[data-box-radius-top-end='lg'] {
+    border-start-end-radius: var(--box-radius-lg);
+  }
+}
+
+[data-box-radius-bottom-start] {
+  &[data-box-radius-bottom-start='0'] {
+    border-end-start-radius: 0;
+  }
+
+  &[data-box-radius-bottom-start='xs'] {
+    border-end-start-radius: var(--box-radius-xs);
+  }
+
+  &[data-box-radius-bottom-start='sm'] {
+    border-end-start-radius: var(--box-radius-sm);
+  }
+
+  &[data-box-radius-bottom-start='md'] {
+    border-end-start-radius: var(--box-radius-md);
+  }
+
+  &[data-box-radius-bottom-start='lg'] {
+    border-end-start-radius: var(--box-radius-lg);
+  }
+}
+
+[data-box-radius-bottom-end] {
+  &[data-box-radius-bottom-end='0'] {
+    border-end-end-radius: 0;
+  }
+
+  &[data-box-radius-bottom-end='xs'] {
+    border-end-end-radius: var(--box-radius-xs);
+  }
+
+  &[data-box-radius-bottom-end='sm'] {
+    border-end-end-radius: var(--box-radius-sm);
+  }
+
+  &[data-box-radius-bottom-end='md'] {
+    border-end-end-radius: var(--box-radius-md);
+  }
+
+  &[data-box-radius-bottom-end='lg'] {
+    border-end-end-radius: var(--box-radius-lg);
+  }
+}

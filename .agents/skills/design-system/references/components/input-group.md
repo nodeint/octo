@@ -26,7 +26,7 @@ Source: `packages/ds/src/components/input-group/InputGroup.tsx`.
 | `kbd` or [`Kbd`](kbd.md) | A key hint |
 
 - `InputGroup.Root` sets `data-input-group="root"`, `data-variant`, and `data-field-width`, and renders
-  `ControlGroup.Root variant="inset"`. It sets the frame's paint and the ring it draws for a field inside.
+  `ControlGroup.Root layout="inset"`. It sets the frame's paint and the ring it draws for a field inside.
 - Items keep their own look. A `Button` takes the group's item step (`--group-item-*`); its own `size` does not change its
   height inside the group.
 - Items are a row: the group has no block layout and no `align` prop.

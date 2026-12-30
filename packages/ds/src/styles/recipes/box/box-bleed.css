@@ -1,0 +1,38 @@
+/*
+ * cancel the padding of the container around the box; the container declares it per side as --inset-block-start,
+ * --inset-block-end, --inset-inline-start and --inset-inline-end (0 when none does).
+ * data-box-bleed holds one side or a space separated list, so each side is matched as a word.
+ */
+[data-box-bleed] {
+  &[data-box-bleed~='x'],
+  &[data-box-bleed~='all'] {
+    margin-inline: calc(var(--inset-inline-start) * -1) calc(var(--inset-inline-end) * -1);
+  }
+
+  &[data-box-bleed~='y'],
+  &[data-box-bleed~='all'] {
+    margin-block: calc(var(--inset-block-start) * -1) calc(var(--inset-block-end) * -1);
+  }
+
+  /* An inline bleed sizes the box by its negative margins, so it wins over `width`. */
+  &[data-box-bleed~='x'],
+  &[data-box-bleed~='all'] {
+    width: auto;
+  }
+
+  &[data-box-bleed~='top'] {
+    margin-block-start: calc(var(--inset-block-start) * -1);
+  }
+
+  &[data-box-bleed~='bottom'] {
+    margin-block-end: calc(var(--inset-block-end) * -1);
+  }
+
+  &[data-box-bleed~='start'] {
+    margin-inline-start: calc(var(--inset-inline-start) * -1);
+  }
+
+  &[data-box-bleed~='end'] {
+    margin-inline-end: calc(var(--inset-inline-end) * -1);
+  }
+}

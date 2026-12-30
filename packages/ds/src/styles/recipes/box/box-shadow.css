@@ -1,0 +1,22 @@
+/* Shadow */
+[data-box-shadow] {
+  &[data-box-shadow='none'] {
+    --box-elevation: 0 0 #0000;
+  }
+
+  &[data-box-shadow='resting'] {
+    --box-elevation: var(--elevation-resting);
+  }
+
+  &[data-box-shadow='raised'] {
+    --box-elevation: var(--elevation-raised);
+  }
+
+  &[data-box-shadow='floating'] {
+    --box-elevation: var(--elevation-floating);
+  }
+
+  &[data-box-shadow='overlay'] {
+    --box-elevation: var(--elevation-overlay);
+  }
+}

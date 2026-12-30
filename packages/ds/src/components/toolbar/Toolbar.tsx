@@ -12,6 +12,7 @@ import { fieldControlProps } from '../../lib/field';
 import type { MenuItemPaint } from '../../lib/menu-item';
 import type { SurfaceEmphasis, SurfaceTone } from '../../lib/paint';
 import { Action } from '../action';
+import { Box } from '../box';
 import { Button as ButtonBase } from '../button';
 import type { ButtonGroup } from '../button-group';
 import { ControlGroup } from '../control-group';
@@ -77,7 +78,7 @@ function Root({
         render={(props, state) => (
           <ControlGroup.Root
             {...props}
-            variant="grouped"
+            layout="grouped"
             size={size}
             tone={paint.tone}
             emphasis={paint.emphasis}
@@ -94,11 +95,9 @@ function Root({
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Toolbar.Root.Props`
 namespace Root {
-  export type Props = Omit<ToolbarPrimitive.Root.Props, 'orientation'> & {
+  export type Props = Omit<ToolbarPrimitive.Root.Props, 'orientation'> & Omit<Box.Props, 'variant' | 'tone' | 'emphasis' | 'bordered' | 'divided'> & {
     /** One step of the control scale. The items inside take it and cannot override it. */
     size?: ButtonGroup.Size;
-    /** Paints the strip, its items and its popups as the inverse of the page. */
-    contrast?: boolean;
   } & (
     | {
       /** An action preset: paints the strip and is the default of the items inside. */

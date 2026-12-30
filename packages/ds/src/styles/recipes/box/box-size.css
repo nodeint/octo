@@ -1,0 +1,302 @@
+/* width: a step of the box size scale on that axis, `full` for 100% or `screen` for the viewport. */
+[data-box-width] {
+  &[data-box-width='xs'] {
+    width: var(--surface-w-xs);
+  }
+
+  &[data-box-width='sm'] {
+    width: var(--surface-w-sm);
+  }
+
+  &[data-box-width='md'] {
+    width: var(--surface-w-md);
+  }
+
+  &[data-box-width='lg'] {
+    width: var(--surface-w-lg);
+  }
+
+  &[data-box-width='xl'] {
+    width: var(--surface-w-xl);
+  }
+
+  &[data-box-width='2xl'] {
+    width: var(--surface-w-2xl);
+  }
+
+  &[data-box-width='3xl'] {
+    width: var(--surface-w-3xl);
+  }
+
+  &[data-box-width='4xl'] {
+    width: var(--surface-w-4xl);
+  }
+
+  &[data-box-width='5xl'] {
+    width: var(--surface-w-5xl);
+  }
+
+  &[data-box-width='full'] {
+    width: 100%;
+  }
+
+  &[data-box-width='screen'] {
+    width: 100vw;
+  }
+}
+
+/* height: a step of the box size scale on that axis, `full` for 100%, or `screen` for the viewport. */
+[data-box-height] {
+  &[data-box-height='xs'] {
+    height: var(--box-h-xs);
+  }
+
+  &[data-box-height='sm'] {
+    height: var(--box-h-sm);
+  }
+
+  &[data-box-height='md'] {
+    height: var(--box-h-md);
+  }
+
+  &[data-box-height='lg'] {
+    height: var(--box-h-lg);
+  }
+
+  &[data-box-height='xl'] {
+    height: var(--box-h-xl);
+  }
+
+  &[data-box-height='2xl'] {
+    height: var(--box-h-2xl);
+  }
+
+  &[data-box-height='control-xs'] {
+    height: var(--box-h-control-xs);
+  }
+
+  &[data-box-height='control-sm'] {
+    height: var(--box-h-control-sm);
+  }
+
+  &[data-box-height='control-md'] {
+    height: var(--box-h-control-md);
+  }
+
+  &[data-box-height='control-lg'] {
+    height: var(--box-h-control-lg);
+  }
+
+  &[data-box-height='full'] {
+    height: 100%;
+  }
+
+  &[data-box-height='screen'] {
+    height: 100dvh;
+  }
+}
+
+/* maxWidth: a step of the box size scale on the inline axis, `full` for 100%, or `screen` for the viewport. */
+[data-box-max-width] {
+  &[data-box-max-width='xs'] {
+    max-width: var(--surface-w-xs);
+  }
+
+  &[data-box-max-width='sm'] {
+    max-width: var(--surface-w-sm);
+  }
+
+  &[data-box-max-width='md'] {
+    max-width: var(--surface-w-md);
+  }
+
+  &[data-box-max-width='lg'] {
+    max-width: var(--surface-w-lg);
+  }
+
+  &[data-box-max-width='xl'] {
+    max-width: var(--surface-w-xl);
+  }
+
+  &[data-box-max-width='2xl'] {
+    max-width: var(--surface-w-2xl);
+  }
+
+  &[data-box-max-width='3xl'] {
+    max-width: var(--surface-w-3xl);
+  }
+
+  &[data-box-max-width='4xl'] {
+    max-width: var(--surface-w-4xl);
+  }
+
+  &[data-box-max-width='5xl'] {
+    max-width: var(--surface-w-5xl);
+  }
+
+  &[data-box-max-width='full'] {
+    max-width: 100%;
+  }
+
+  &[data-box-max-width='screen'] {
+    max-width: 100vw;
+  }
+}
+
+/* maxHeight: a step of the box size scale on the block axis, `full` for 100%, `screen` for the viewport, or `available` for the space a popup has left. */
+[data-box-max-height] {
+  &[data-box-max-height='xs'] {
+    max-height: var(--box-h-xs);
+  }
+
+  &[data-box-max-height='sm'] {
+    max-height: var(--box-h-sm);
+  }
+
+  &[data-box-max-height='md'] {
+    max-height: var(--box-h-md);
+  }
+
+  &[data-box-max-height='lg'] {
+    max-height: var(--box-h-lg);
+  }
+
+  &[data-box-max-height='xl'] {
+    max-height: var(--box-h-xl);
+  }
+
+  &[data-box-max-height='2xl'] {
+    max-height: var(--box-h-2xl);
+  }
+
+  &[data-box-max-height='control-xs'] {
+    max-height: var(--box-h-control-xs);
+  }
+
+  &[data-box-max-height='control-sm'] {
+    max-height: var(--box-h-control-sm);
+  }
+
+  &[data-box-max-height='control-md'] {
+    max-height: var(--box-h-control-md);
+  }
+
+  &[data-box-max-height='control-lg'] {
+    max-height: var(--box-h-control-lg);
+  }
+
+  &[data-box-max-height='full'] {
+    max-height: 100%;
+  }
+
+  &[data-box-max-height='screen'] {
+    max-height: 100dvh;
+  }
+
+  /* --available-height is set by Base UI on a popup. */
+  &[data-box-max-height='available'] {
+    max-height: var(--available-height);
+  }
+}
+
+/* minWidth: a step of the box size scale on the inline axis, `full` for 100%, `screen` for the viewport, or `0`. */
+[data-box-min-width] {
+  &[data-box-min-width='0'] {
+    min-width: 0;
+  }
+
+  &[data-box-min-width='xs'] {
+    min-width: var(--surface-w-xs);
+  }
+
+  &[data-box-min-width='sm'] {
+    min-width: var(--surface-w-sm);
+  }
+
+  &[data-box-min-width='md'] {
+    min-width: var(--surface-w-md);
+  }
+
+  &[data-box-min-width='lg'] {
+    min-width: var(--surface-w-lg);
+  }
+
+  &[data-box-min-width='xl'] {
+    min-width: var(--surface-w-xl);
+  }
+
+  &[data-box-min-width='2xl'] {
+    min-width: var(--surface-w-2xl);
+  }
+
+  &[data-box-min-width='3xl'] {
+    min-width: var(--surface-w-3xl);
+  }
+
+  &[data-box-min-width='4xl'] {
+    min-width: var(--surface-w-4xl);
+  }
+
+  &[data-box-min-width='5xl'] {
+    min-width: var(--surface-w-5xl);
+  }
+
+  &[data-box-min-width='full'] {
+    min-width: 100%;
+  }
+
+  &[data-box-min-width='screen'] {
+    min-width: 100vw;
+  }
+}
+
+/* minHeight: a step of the box size scale on the block axis, `full` for 100%, or `screen` for the viewport. */
+[data-box-min-height] {
+  &[data-box-min-height='xs'] {
+    min-height: var(--box-h-xs);
+  }
+
+  &[data-box-min-height='sm'] {
+    min-height: var(--box-h-sm);
+  }
+
+  &[data-box-min-height='md'] {
+    min-height: var(--box-h-md);
+  }
+
+  &[data-box-min-height='lg'] {
+    min-height: var(--box-h-lg);
+  }
+
+  &[data-box-min-height='xl'] {
+    min-height: var(--box-h-xl);
+  }
+
+  &[data-box-min-height='2xl'] {
+    min-height: var(--box-h-2xl);
+  }
+
+  &[data-box-min-height='control-xs'] {
+    min-height: var(--box-h-control-xs);
+  }
+
+  &[data-box-min-height='control-sm'] {
+    min-height: var(--box-h-control-sm);
+  }
+
+  &[data-box-min-height='control-md'] {
+    min-height: var(--box-h-control-md);
+  }
+
+  &[data-box-min-height='control-lg'] {
+    min-height: var(--box-h-control-lg);
+  }
+
+  &[data-box-min-height='full'] {
+    min-height: 100%;
+  }
+
+  &[data-box-min-height='screen'] {
+    min-height: 100dvh;
+  }
+}

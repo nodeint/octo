@@ -15,12 +15,12 @@ import { Matrix } from '../support/matrix';
 import { DropdownMenuSurface } from '../support/menu';
 import { browserPointer } from '../support/pointer';
 
-const VARIANTS = ['grouped', 'separated', 'inset'] as const satisfies readonly ControlGroup.Variant[];
+const VARIANTS = ['grouped', 'separated', 'inset'] as const satisfies readonly ControlGroup.Layout[];
 const ORIENTATIONS = ['horizontal', 'vertical'] as const satisfies readonly ControlGroup.Orientation[];
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const satisfies readonly ControlGroup.Size[];
 const SIZE_COLUMNS = [...SIZES, 'unset'] as const;
 /** A nested `inset` adds its padding to the strip around it, so nesting shows `grouped` and `separated` only. */
-const NESTED_VARIANTS = ['grouped', 'separated'] as const satisfies readonly ControlGroup.Variant[];
+const NESTED_VARIANTS = ['grouped', 'separated'] as const satisfies readonly ControlGroup.Layout[];
 const FRAMES = ['default', 'tone and emphasis', 'bordered', 'all three'] as const;
 /** How many prop sets the type contract rejects. */
 const REJECTED_CASES = 5;
@@ -38,20 +38,20 @@ const FRAME_PROPS: Record<(typeof FRAMES)[number], Pick<ControlGroup.Root.Props,
  * `grouped` strips the border of its items, so their fill is what shows their height and corners.
  * `inset` and `separated` keep their border.
  */
-function itemVariant(variant: ControlGroup.Variant): Button.Props['variant'] {
+function itemVariant(variant: ControlGroup.Layout): Button.Props['variant'] {
   return variant === 'grouped' ? 'base' : 'outline';
 }
 
 /** A group with its frame bordered, in the variants that have a frame. */
 function BorderedGroup({ variant, ...props }: {
-  'variant': ControlGroup.Variant;
+  'variant': ControlGroup.Layout;
   'size'?: ControlGroup.Size;
   'aria-label': string;
   'children': React.ReactNode;
 }): React.JSX.Element {
   return variant === 'separated'
-    ? <ControlGroup.Root variant={variant} {...props} />
-    : <ControlGroup.Root variant={variant} bordered {...props} />;
+    ? <ControlGroup.Root layout={variant} {...props} />
+    : <ControlGroup.Root layout={variant} bordered {...props} />;
 }
 
 /** One row per value, its caption on the left: a list of examples that does not read as captions under groups. */
@@ -85,9 +85,9 @@ const meta = {
   component: ControlGroup.Root,
   subcomponents: { 'ControlGroup.Section': ControlGroup.Section, 'ControlGroup.Separator': ControlGroup.Separator },
   tags: ['autodocs'],
-  args: { variant: 'grouped' },
+  args: { layout: 'grouped' },
   argTypes: {
-    variant: {
+    layout: {
       control: 'inline-radio',
       options: VARIANTS,
       description: 'Lays the items out. It sets no color on them.',
@@ -149,7 +149,7 @@ type Story = StoryObj<typeof meta>;
 export const Demo: Story = {
   args: {
     'aria-label': 'Page navigation',
-    variant: 'grouped',
+    layout: 'grouped',
     size: 'md',
     orientation: 'horizontal',
     bordered: true,
@@ -174,7 +174,7 @@ export const Sizes: Story = {
     <Matrix rows={VARIANTS} columns={SIZE_COLUMNS}>
       {(variant, column) => (
         <ControlGroup.Root
-          variant={variant}
+          layout={variant}
           size={column === 'unset' ? undefined : column}
           aria-label={`${variant} ${column} history`}
         >
@@ -193,7 +193,7 @@ export const Orientations: Story = {
   render: () => (
     <Matrix rows={VARIANTS} columns={ORIENTATIONS}>
       {(variant, orientation) => (
-        <ControlGroup.Root variant={variant} orientation={orientation} aria-label={`${variant} ${orientation} order`}>
+        <ControlGroup.Root layout={variant} orientation={orientation} aria-label={`${variant} ${orientation} order`}>
           <Button variant={itemVariant(variant)}>Move up</Button>
           <Button variant={itemVariant(variant)}>Pin</Button>
           <Button variant={itemVariant(variant)}>Move down</Button>
@@ -210,7 +210,7 @@ export const Frames: Story = {
   render: () => (
     <Matrix rows={['grouped', 'inset'] as const} columns={FRAMES}>
       {(variant, frame) => (
-        <ControlGroup.Root variant={variant} {...FRAME_PROPS[frame]} aria-label={`${variant} ${frame} view`}>
+        <ControlGroup.Root layout={variant} {...FRAME_PROPS[frame]} aria-label={`${variant} ${frame} view`}>
           <Button variant="ghost">List</Button>
           <Button variant="ghost">Board</Button>
         </ControlGroup.Root>
@@ -227,7 +227,7 @@ export const Dividers: Story = {
     <Matrix rows={ORIENTATIONS} columns={['divided off', 'divided on']}>
       {(orientation, divided) => (
         <ControlGroup.Root
-          variant="grouped"
+          layout="grouped"
           bordered
           orientation={orientation}
           divided={divided === 'divided on'}
@@ -249,7 +249,7 @@ export const SeparatorBleed: Story = {
   render: () => (
     <Matrix rows={ORIENTATIONS} columns={['bleed off', 'bleed on']}>
       {(orientation, bleed) => (
-        <ControlGroup.Root variant="grouped" bordered orientation={orientation} aria-label={`${orientation} track, ${bleed}`}>
+        <ControlGroup.Root layout="grouped" bordered orientation={orientation} aria-label={`${orientation} track, ${bleed}`}>
           <Button variant="ghost">Mute</Button>
           <ControlGroup.Separator
             orientation={orientation === 'horizontal' ? 'vertical' : 'horizontal'}
@@ -270,14 +270,14 @@ export const DividedSeparators: Story = {
     <ByVariant variants={['separators between items', 'separator with bleed'] as const}>
       {(caption) => caption === 'separator with bleed'
         ? (
-          <ControlGroup.Root variant="grouped" bordered divided aria-label="divided with bleed separator">
+          <ControlGroup.Root layout="grouped" bordered divided aria-label="divided with bleed separator">
             <Button variant="ghost">Mute</Button>
             <ControlGroup.Separator bleed />
             <Button variant="ghost">Solo</Button>
           </ControlGroup.Root>
         )
         : (
-          <ControlGroup.Root variant="grouped" bordered divided aria-label="divided with separators">
+          <ControlGroup.Root layout="grouped" bordered divided aria-label="divided with separators">
             <Button variant="ghost">Mute</Button>
             <ControlGroup.Separator />
             <Button variant="ghost">Solo</Button>
@@ -293,7 +293,7 @@ export const Disabled: Story = {
     docs: { description: { story: 'Disable an individual item while leaving its neighbor available.' } },
   },
   render: () => (
-    <ControlGroup.Root variant="grouped" bordered aria-label="Edit history">
+    <ControlGroup.Root layout="grouped" bordered aria-label="Edit history">
       <Button variant="base">Undo</Button>
       <Button variant="base" disabled>Redo</Button>
     </ControlGroup.Root>
@@ -362,7 +362,7 @@ export const Sections: Story = {
   render: () => (
     <Matrix rows={['grouped']} columns={ORIENTATIONS}>
       {(variant, orientation) => (
-        <ControlGroup.Root variant={variant} orientation={orientation} bordered aria-label={`${orientation} formatting`}>
+        <ControlGroup.Root layout={variant} orientation={orientation} bordered aria-label={`${orientation} formatting`}>
           <ControlGroup.Section aria-label="Style">
             <Toggle variant="base">Bold</Toggle>
             <Toggle variant="base">Italic</Toggle>
@@ -385,7 +385,7 @@ export const ItemPaint: Story = {
   render: () => (
     <ByVariant variants={VARIANTS}>
       {(variant) => (
-        <ControlGroup.Root variant={variant} aria-label={`${variant} release`}>
+        <ControlGroup.Root layout={variant} aria-label={`${variant} release`}>
           <Button variant="primary">Publish</Button>
           <Button tone="destructive" emphasis="solid-subtle">Discard</Button>
           <Button tone="base" emphasis="ghost">Preview</Button>
@@ -403,7 +403,7 @@ export const ItemRadius: Story = {
   render: () => (
     <ByVariant variants={RADII}>
       {(radius) => (
-        <ControlGroup.Root variant="grouped" size="sm" bordered aria-label={`${radius} zoom`}>
+        <ControlGroup.Root layout="grouped" size="sm" bordered aria-label={`${radius} zoom`}>
           <Button variant="base" radius={radius}>Zoom out</Button>
           <Button variant="base" radius={radius}>Reset</Button>
           <Button variant="base" radius={radius}>Zoom in</Button>
@@ -420,9 +420,9 @@ export const NestedGroups: Story = {
   render: () => (
     <ByVariant variants={NESTED_VARIANTS}>
       {(variant) => (
-        <ControlGroup.Root variant="grouped" bordered aria-label={`Strip with a ${variant} group`}>
+        <ControlGroup.Root layout="grouped" bordered aria-label={`Strip with a ${variant} group`}>
           <Button variant="ghost">Back</Button>
-          <ControlGroup.Root variant={variant} aria-label={`${variant} view`}>
+          <ControlGroup.Root layout={variant} aria-label={`${variant} view`}>
             <Button variant="outline">List</Button>
             <Button variant="outline">Board</Button>
           </ControlGroup.Root>
@@ -438,7 +438,7 @@ export const SelectionBar: Story = {
     docs: { description: { story: 'An `inset` group reads as a floating bar: its items keep their own look and sit inside one frame, as in a selection toolbar.' } },
   },
   render: () => (
-    <ControlGroup.Root variant="inset" size="sm" tone="base" emphasis="surface" bordered aria-label="Selection">
+    <ControlGroup.Root layout="inset" size="sm" tone="base" emphasis="surface" bordered aria-label="Selection">
       <ControlGroup.Text>1 selected</ControlGroup.Text>
       <Button variant="base">Select all</Button>
       <Button variant="ghost">Download</Button>
@@ -474,7 +474,7 @@ export const PopupTrigger: Story = {
     docs: { description: { story: 'An open menu trigger stays the last item of the group and keeps its end corners.' } },
   },
   render: () => (
-    <ControlGroup.Root variant="grouped" bordered aria-label="Publish options">
+    <ControlGroup.Root layout="grouped" bordered aria-label="Publish options">
       <Button variant="primary">Publish now</Button>
       <ControlGroup.Separator bleed />
       <DropdownMenu.Root>
@@ -504,10 +504,10 @@ export const FramePropContract: Story = {
   },
   render: () => (
     <Stack align="start">
-      <ControlGroup.Root variant="grouped" tone="primary" emphasis="surface" bordered aria-label="Grouped frame">
+      <ControlGroup.Root layout="grouped" tone="primary" emphasis="surface" bordered aria-label="Grouped frame">
         <Button>Save</Button>
       </ControlGroup.Root>
-      <ControlGroup.Root variant="separated" aria-label="No frame">
+      <ControlGroup.Root layout="separated" aria-label="No frame">
         <Button>Save</Button>
       </ControlGroup.Root>
     </Stack>

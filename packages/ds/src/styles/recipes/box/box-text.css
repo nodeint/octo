@@ -1,0 +1,11 @@
+[data-box-text-align='start'] {
+  text-align: start;
+}
+
+[data-box-text-align='center'] {
+  text-align: center;
+}
+
+[data-box-text-align='end'] {
+  text-align: end;
+}

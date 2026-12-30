@@ -1,0 +1,41 @@
+[data-box-gap] {
+  &[data-box-gap='0'] {
+    gap: 0;
+  }
+
+  &[data-box-gap='xxs'] {
+    gap: var(--box-gap-xxs);
+  }
+
+  &[data-box-gap='xs'] {
+    gap: var(--box-gap-xs);
+  }
+
+  &[data-box-gap='sm'] {
+    gap: var(--box-gap-sm);
+  }
+
+  &[data-box-gap='md'] {
+    gap: var(--box-gap-md);
+  }
+
+  &[data-box-gap='lg'] {
+    gap: var(--box-gap-lg);
+  }
+
+  &[data-box-gap='xl'] {
+    gap: var(--box-gap-xl);
+  }
+
+  &[data-box-gap='2xl'] {
+    gap: var(--box-gap-2xl);
+  }
+
+  &[data-box-gap='3xl'] {
+    gap: var(--box-gap-3xl);
+  }
+
+  &[data-box-gap='4xl'] {
+    gap: var(--box-gap-4xl);
+  }
+}

@@ -3,12 +3,15 @@
 import { ToggleGroup as ToggleGroupPrimitive } from '@base-ui/react/toggle-group';
 
 import { type GroupVariant, resolveGroupPaint } from '../../lib/group-paint';
+import type { OmitFromUnion } from '../../lib/paint';
 import { ControlGroup } from '../control-group';
 import { Toggle } from '../toggle';
 
 type ToggleGroupVariant = GroupVariant
 
-type ToggleGroupProps<Value extends string = string> = ToggleGroupPrimitive.Props<Value> & {
+type ToggleGroupProps<Value extends string = string> = ToggleGroupPrimitive.Props<Value>
+  & OmitFromUnion<ControlGroup.Root.Props, 'layout' | 'tone' | 'emphasis' | 'bordered' | 'orientation' | 'size' | 'divided'>
+  & {
   /**
    * Sets the identity colors (fill, text, border) of the toggles inside, over their own variant,
    * as ButtonGroup does.
@@ -20,10 +23,10 @@ type ToggleGroupProps<Value extends string = string> = ToggleGroupPrimitive.Prop
    */
   size?: Toggle.Size
   /**
-   * How the toggles are laid out, as `variant` on `ControlGroup.Root`: `separated` stands them apart and `grouped`
+   * How the toggles are laid out, as `layout` on `ControlGroup.Root`: `separated` stands them apart and `grouped`
    * joins them in one frame. Defaults to `separated`.
    */
-  layout?: Extract<ControlGroup.Variant, 'grouped' | 'separated'>
+  layout?: Extract<ControlGroup.Layout, 'grouped' | 'separated'>
   orientation?: 'horizontal' | 'vertical'
   /** Toggles wrap onto the next line, and the group can shrink below its content width. */
   wrap?: boolean
@@ -46,10 +49,12 @@ function ToggleGroup<Value extends string = string>({
   const paint = resolveGroupPaint(variant);
   // Only a group with a frame takes `bordered`. Without a frame, the toggles draw the border (ToggleGroup.css).
   const frame = layout === 'separated'
-    ? { variant: layout }
-    : { variant: layout, bordered: paint.bordered };
+    ? { layout }
+    : { layout, bordered: paint.bordered };
+  // The rest of the props, the toggle's and the Box's, reach the element through the frame's Box.
   return (
     <ControlGroup.Root
+      {...props}
       {...frame}
       size={size}
       orientation={orientation}
@@ -61,7 +66,6 @@ function ToggleGroup<Value extends string = string>({
           data-tone={paint.tone}
           data-emphasis={paint.emphasis}
           data-wrap={wrap ? '' : undefined}
-          {...props}
         />
       )}
     />

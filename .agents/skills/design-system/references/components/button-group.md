@@ -20,7 +20,7 @@ Source: `packages/ds/src/components/button-group/ButtonGroup.tsx`.
 | `Root` | [`ControlGroup.Root`](control-group.md), `grouped`: a `div` with `role="group"` | Owns the paint and the one border |
 | `Separator` | [`ControlGroup.Separator`](control-group.md) | A line between two items |
 
-- `Root` has `data-button-group="root"`, `data-control-group="root"`, and `data-control-group-variant="grouped"`.
+- `Root` has `data-button-group="root"`, `data-control-group="root"`, and `data-control-group-layout="grouped"`.
   `data-orientation`, `data-variant`, `data-paint`, `data-control-group-size`, and, for `outline`, `data-bordered`
   carry the props.
 - The buttons inside take the identity colors of the group over their own variant. Focus and invalid paint stay with

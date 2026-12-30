@@ -28,7 +28,7 @@ function joinBleed(bleed: BoxBleed | readonly BoxBleed[] | undefined): string | 
 }
 
 /**
- * The `data-*` state that the box recipe (styles/recipes/box.css) reads.
+ * The `data-*` state that the box recipe (styles/recipes/box/) reads.
  * Box and Action share it, so a prop means the same attribute on both.
  */
 function toBoxState(input: BoxStateInput): Record<string, string | number | undefined> {

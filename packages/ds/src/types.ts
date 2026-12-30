@@ -11,9 +11,11 @@ type BoxBorderType = 'solid' | 'dashed' | 'dotted';
 
 /**
  * `true` draws every edge; a side draws that one edge; `false` removes the border a preset draws.
- * Without it the box draws no border, except a preset that carries one (`variant="outline"`).
+ * `overlay` draws every edge on top of the content, over its own box: it takes no layout space, so the box keeps its
+ * size and the content can sit flush with the edge. Without it the box draws no border, except a preset that carries
+ * one (`variant="outline"`).
  */
-type BoxBordered = boolean | BoxBorderSide;
+type BoxBordered = boolean | BoxBorderSide | 'overlay';
 /** The axis a box separates its children along: `y` for stacked children, `x` for side by side ones. */
 type BoxDivided = 'x' | 'y';
 type BoxShadow = 'none' | 'resting' | 'raised' | 'floating' | 'overlay';

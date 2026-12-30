@@ -3,10 +3,11 @@ import { useRender } from '@base-ui/react/use-render';
 import type * as React from 'react';
 
 import type { SurfaceEmphasis, SurfaceTone } from '../../lib/paint';
+import { Box } from '../box';
 import { Separator as SeparatorBase } from '../separator';
 
 /** How the items of a group are laid out. */
-type Variant = 'grouped' | 'inset' | 'separated'
+type Layout = 'grouped' | 'inset' | 'separated'
 type Orientation = 'horizontal' | 'vertical'
 type Size = 'xs' | 'sm' | 'md' | 'lg'
 
@@ -17,11 +18,11 @@ type FramePaint =
 
 /**
  * A `separated` group has no frame, so it takes no frame prop. `grouped` and `inset` both have one. Without a frame
- * prop, `variant` takes any layout, so a value typed as `Variant` is accepted.
+ * prop, `layout` takes any value, so a value typed as `Layout` is accepted.
  */
 type Frame =
-  | ({ variant: 'grouped' | 'inset', bordered?: boolean } & FramePaint)
-  | { variant: Variant, tone?: never, emphasis?: never, bordered?: never }
+  | ({ layout: 'grouped' | 'inset', bordered?: boolean } & FramePaint)
+  | { layout: Layout, tone?: never, emphasis?: never, bordered?: never }
 
 /**
  * A group of controls: their layout, size, corners and separators. It sets no color on an item.
@@ -29,7 +30,7 @@ type Frame =
  */
 function Root({
   className,
-  variant,
+  layout,
   size,
   orientation = 'horizontal',
   tone,
@@ -40,31 +41,35 @@ function Root({
   render,
   ...props
 }: Root.Props): React.JSX.Element {
-  return useRender({
-    defaultTagName: 'div',
-    render,
-    props: mergeProps<'div'>(
-      {
-        'role': 'group',
-        'className': className,
-        'data-control-group': 'root',
-        'data-control-group-variant': variant,
-        'data-control-group-size': size,
-        'data-orientation': orientation,
-        'data-tone': tone,
-        'data-emphasis': tone === undefined ? undefined : emphasis,
-        'data-contrast': contrast ? '' : undefined,
-        'data-bordered': bordered ? '' : undefined,
-        'data-divided': divided ? '' : undefined,
-      } as React.ComponentProps<'div'>,
-      props,
-    ),
-  });
+  // The frame is a Box: it paints the tone and emphasis, and draws the frame's border over the items. The group keeps
+  // its own layout, its items' tokens and the dividers, which a Box does not draw.
+  return (
+    <Box
+      role="group"
+      className={className}
+      render={render}
+      tone={tone}
+      emphasis={tone === undefined ? undefined : emphasis}
+      contrast={contrast}
+      bordered={bordered ? 'overlay' : undefined}
+      data-control-group="root"
+      data-control-group-layout={layout}
+      data-control-group-size={size}
+      data-orientation={orientation}
+      data-divided={divided ? '' : undefined}
+      {...props}
+    />
+  );
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `ControlGroup.Root.Props`
 namespace Root {
-  export type Props = useRender.ComponentProps<'div'> & {
+  /**
+   * Every `Box` prop (layout, spacing, size, radius, shadow, gap, paint through `tone` and `emphasis`), except the
+   * three the group draws itself: `variant` (the paint is `tone` and `emphasis`), `bordered` (the frame's overlay
+   * border) and `divided` (the lines between items).
+   */
+  export type Props = Omit<Box.Props, 'variant' | 'bordered' | 'divided'> & {
     /** One step of the control scale. The items inside take it. Without it each keeps its own size. */
     size?: Size
     /** The axis the items run along. Default `horizontal`. */
@@ -74,8 +79,6 @@ namespace Root {
      * is the line, so no second one is drawn. Ignored by `separated`, whose items already stand apart.
      */
     divided?: boolean
-    /** Paints the group as the inverse of the page. Only a framed group has a surface to flip. */
-    contrast?: boolean
   } & Frame;
 }
 
@@ -145,5 +148,5 @@ namespace Text {
   export type Props = useRender.ComponentProps<'span'>;
 }
 
-export type { Orientation, Size, Variant };
+export type { Layout, Orientation, Size };
 export { Root, Section, Separator, Text };

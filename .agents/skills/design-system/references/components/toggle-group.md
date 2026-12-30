@@ -19,7 +19,7 @@ choice.
 
 - It renders a [`ControlGroup.Root`](control-group.md) as a `div`; `render` replaces the element. `layout` is the
   `variant` of that root.
-- It has `data-toggle-group="root"` and `data-control-group="root"`. `data-control-group-variant` carries `layout`.
+- It has `data-toggle-group="root"` and `data-control-group="root"`. `data-control-group-layout` carries `layout`.
   `data-control-group-size`, `data-orientation`, `data-variant`, `data-paint` and `data-wrap` carry the other props.
   `data-bordered` is set when `outline` draws its border on the frame.
 - The toggles inside take the identity colors of the group over their own variant, as in

@@ -8,7 +8,7 @@ Source: `packages/ds/src/components/control-group/ControlGroup.tsx`.
 
 - Use `ControlGroup` to give buttons, toggles and fields one row height and one join.
 - `ControlGroup` sets no color on its items. Each keeps its own paint.
-- `variant` sets the layout here. On `Action` and [`ButtonGroup`](button-group.md) it sets the color.
+- `layout` sets the layout here. On `Action` and [`ButtonGroup`](button-group.md) it sets the color.
 - `ControlGroup` holds no selection. Use [`ToggleGroup`](toggle-group.md) or [`Tabs`](tabs.md) for that.
 
 ## Markup
@@ -22,7 +22,7 @@ Source: `packages/ds/src/components/control-group/ControlGroup.tsx`.
 | `Separator` | [`Separator`](separator.md) | A line between two items |
 | `Text` | `span` | A label beside the items, at their height and inset |
 
-- `Root` has `data-control-group="root"` and `data-control-group-variant`. `data-control-group-size`,
+- `Root` has `data-control-group="root"` and `data-control-group-layout`. `data-control-group-size`,
   `data-orientation`, `data-paint` and `data-bordered` carry the other props.
 - A `size` on the group sizes every item. Without `size`, each item keeps its own.
 - An item of a `grouped` root is a button, a toggle, a field, or a nested `separated` group. A nested
@@ -46,7 +46,7 @@ Two buttons in one bordered frame:
 ```tsx
 import { ControlGroup } from '@workspace/ds/control-group';
 
-<ControlGroup.Root variant="grouped" size="sm" bordered aria-label="Pages">
+<ControlGroup.Root layout="grouped" size="sm" bordered aria-label="Pages">
   <Button variant="ghost">Previous</Button>
   <ControlGroup.Separator />
   <Button variant="ghost">Next</Button>
@@ -56,7 +56,7 @@ import { ControlGroup } from '@workspace/ds/control-group';
 A floating bar whose items keep their own look and sit inside one frame:
 
 ```tsx
-<ControlGroup.Root variant="inset" size="sm" tone="base" emphasis="surface" bordered aria-label="Selection">
+<ControlGroup.Root layout="inset" size="sm" tone="base" emphasis="surface" bordered aria-label="Selection">
   <ControlGroup.Text>1 selected</ControlGroup.Text>
   <Button variant="base">Select all</Button>
   <Button variant="ghost">Download</Button>
@@ -67,7 +67,7 @@ A floating bar whose items keep their own look and sit inside one frame:
 Two sets of controls in one strip:
 
 ```tsx
-<ControlGroup.Root variant="grouped" bordered aria-label="Editing">
+<ControlGroup.Root layout="grouped" bordered aria-label="Editing">
   <ControlGroup.Section aria-label="Style">
     <Toggle>Bold</Toggle>
     <Toggle>Italic</Toggle>
@@ -85,7 +85,7 @@ Two sets of controls in one strip:
 
 | Prop | Values | Default | Notes |
 | --- | --- | --- | --- |
-| `variant` | `grouped`, `inset`, `separated` | required | The layout |
+| `layout` | `grouped`, `inset`, `separated` | required | The layout |
 | `size` | `xs`, `sm`, `md`, `lg` | unset | One step of the control scale; sets the height of the row |
 | `orientation` | `horizontal`, `vertical` | `horizontal` | The axis the items run along |
 | `tone` | a surface tone | unset | The paint of the frame; give it together with `emphasis`; not on `separated` |
@@ -110,4 +110,4 @@ Two sets of controls in one strip:
 | --- | --- | --- | --- |
 | `bleed` | `boolean` | `false` | Runs the line the full length of the group; off, it stops short of the group's edge |
 
-The value types are exported as `ControlGroup.Orientation`, `ControlGroup.Variant`, and `ControlGroup.Size`.
+The value types are exported as `ControlGroup.Orientation`, `ControlGroup.Layout`, and `ControlGroup.Size`.
