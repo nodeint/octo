@@ -32,7 +32,7 @@
     /* The frame: the group's own border and fill, and the ring it draws for a field inside. Invalid wins over focus. */
     width: 100%;
     min-width: 0;
-    color: var(--fg-muted);
+    color: var(--fg);
     border: var(--control-border-width) solid var(--group-invalid-border, var(--input-group-border));
     background: var(--input-group-bg);
     box-shadow: var(--group-invalid-shadow, var(--group-focus-shadow, none));
