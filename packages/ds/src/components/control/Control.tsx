@@ -127,7 +127,7 @@ function mergeActionProps(own: ActionOwn, props: React.ComponentProps<'div'>): R
     'data-bordered': own.edge ? true : undefined,
     'data-control-size': own.size,
     'data-shape': own.shape,
-    'data-action-justify': own.justify,
+    'data-box-flex-justify': own.justify,
     'data-underline': own.underline,
     'data-action-flush': own.flush,
     'data-action-radius': own.radius === 'adaptive' || own.radius === 'pill' ? own.radius : undefined,

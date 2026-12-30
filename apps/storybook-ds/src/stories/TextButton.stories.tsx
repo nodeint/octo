@@ -188,7 +188,7 @@ export const Justifications: Story = {
   ),
   play: async ({ canvas }) => {
     const [first] = canvas.getAllByRole('button');
-    await expect(first).toHaveAttribute('data-action-justify', 'flex-start');
+    await expect(first).toHaveAttribute('data-box-flex-justify', 'flex-start');
   },
 };
 

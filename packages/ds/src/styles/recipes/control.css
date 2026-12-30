@@ -4,7 +4,7 @@
    * Each sets `data-control="action"` beside its own hook, so no selector here names a specific control. The border, the default-shape
    * row size (height, inline padding, gap; the `text` shape has none of them) and the label font live here: the font reads
    * --action-font-* from the size set, and falls back to --role-action-*. Group-only hooks stay in Button.css and Toggle.css.
-   * data-action-justify aligns the contents along the main axis. The default is center.
+   * The main-axis alignment is data-box-flex-justify (utilities/box/box-flex.css); the default is center.
    *
    * Color comes only from the variant (styles/variants/),
    * or from the --group-action-* colors of a group around it, which win for the identity slots.
@@ -31,26 +31,6 @@
     font-weight: var(--action-font-weight);
     gap: var(--group-action-gap, var(--control-gap, var(--control-gap-md)));
     height: var(--group-action-height, var(--control-height));
-
-    &[data-action-justify='flex-start'] {
-      justify-content: flex-start;
-    }
-
-    &[data-action-justify='flex-end'] {
-      justify-content: flex-end;
-    }
-
-    &[data-action-justify='space-between'] {
-      justify-content: space-between;
-    }
-
-    &[data-action-justify='space-around'] {
-      justify-content: space-around;
-    }
-
-    &[data-action-justify='space-evenly'] {
-      justify-content: space-evenly;
-    }
 
     /* bordered: the border is always laid out (transparent) so size never changes; this only gives it the paint's color. */
     &[data-bordered] {
