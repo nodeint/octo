@@ -7,7 +7,7 @@
  *   recipes    class skins shared by several components (recipes/); choice-control.css first in it
  *   components per-part tokens (components.css) and every component, so a component rule beats a recipe rule whatever the specificity
  *   appearance data-appearance-* maps; they rebind tokens, so they beat every token a lower layer declares
- *   utilities  override classes (utilities.css), after every component
+ *   utilities  box recipes (utilities/box/), then override classes (utilities.css), after every component
  * A component imports its own stylesheet from its `index.ts`; a consumer imports its own into the components layer.
  * Nothing in this package is unlayered, so a consumer's own CSS always wins.
  */
@@ -41,4 +41,5 @@
 @import "./appearance/index.css" layer(appearance);
 
 /* Utilities */
+@import "./utilities/box/index.css" layer(utilities);
 @import "./utilities.css" layer(utilities);
