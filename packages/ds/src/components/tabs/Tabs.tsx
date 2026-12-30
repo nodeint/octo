@@ -4,30 +4,23 @@ import { Tabs as TabsPrimitive } from '@base-ui/react/tabs';
 import { createContext, use } from 'react';
 
 import { Control } from '../control';
-import { Scrollable } from '../scrollable';
 
 type ListLayout = 'default' | 'line'
 type LineSide = 'start' | 'end'
 type ListSize = 'sm' | 'md'
-type Orientation = 'horizontal' | 'vertical'
 
 /** Lets a trigger pick the action size, and with it the label font, that matches its list. */
 const ListSizeContext = createContext<ListSize>('md');
 
-/** Lets a list frame know which way its tabs run, so a scrollable list scrolls along that axis. */
-const OrientationContext = createContext<Orientation>('horizontal');
-
 function Root({ className, orientation = 'horizontal', render, ...props }: Root.Props): React.JSX.Element {
   return (
-    <OrientationContext value={orientation}>
-      <TabsPrimitive.Root
-        data-tabs="root"
-        data-orientation={orientation}
-        className={className}
-        render={render ?? <div />}
-        {...props}
-      />
-    </OrientationContext>
+    <TabsPrimitive.Root
+      data-tabs="root"
+      data-orientation={orientation}
+      className={className}
+      render={render ?? <div />}
+      {...props}
+    />
   );
 }
 
@@ -38,9 +31,10 @@ namespace Root {
 
 /**
  * The row or column of tabs. Put a `Tabs.Indicator` first in it, so it sits behind the triggers.
- * To scroll a list that overflows, render it as the viewport of a `Tabs.ListFrame`:
- * `<Tabs.ListFrame><Scrollable.Viewport render={<Tabs.List />} /></Tabs.ListFrame>`, with the same `layout`, `size`,
- * `track` and `lineSide` on both.
+ * To scroll a list that overflows, render it as the viewport of a `Scrollable.Root`, with the same `orientation` on the
+ * frame and `revealAttribute="aria-selected"`, so the selected tab stays in view:
+ * `<Scrollable.Root revealAttribute="aria-selected"><Scrollable.Viewport render={<Tabs.List />} /></Scrollable.Root>`.
+ * The list draws its own track and fill; the frame draws only the arrows and the fade.
  */
 function List({
   className,
@@ -84,53 +78,6 @@ namespace List {
     lineSide?: LineSide
     /** Stretch the list to its container and share the width evenly between triggers. Default `false`. */
     fullWidth?: boolean
-  };
-}
-
-/**
- * The frame of a list that scrolls when its triggers overflow: a `Scrollable.Root` that fades each hidden end. Put a
- * `Scrollable.Viewport` in it that renders a `Tabs.List`, and a `Scrollable.Arrow` with a glyph for each end that
- * should have an arrow. The frame keeps the fill, the corner and the track, which must not fade with the list.
- * A vertical list scrolls only inside a parent with a definite height.
- */
-function ListFrame({
-  className,
-  layout = 'default',
-  size = 'md',
-  track = true,
-  lineSide = 'end',
-  orientation,
-  ...props
-}: ListFrame.Props): React.JSX.Element {
-  const rootOrientation = use(OrientationContext);
-  const frameOrientation = orientation ?? rootOrientation;
-
-  return (
-    <Scrollable.Root
-      orientation={frameOrientation}
-      revealAttribute="aria-selected"
-      data-tabs="list-frame"
-      data-tabs-size={size}
-      data-layout={layout}
-      data-track={track}
-      data-line-side={lineSide}
-      className={className}
-      {...props}
-    />
-  );
-}
-
-// eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Tabs.ListFrame.Props`
-namespace ListFrame {
-  export type Props = Scrollable.Root.Props & {
-    /** The same `layout` as the list inside. */
-    layout?: ListLayout
-    /** The same `size` as the list inside. */
-    size?: ListSize
-    /** The same `track` as the list inside. */
-    track?: boolean
-    /** The same `lineSide` as the list inside. */
-    lineSide?: LineSide
   };
 }
 
@@ -194,4 +141,4 @@ namespace Panel {
 }
 
 export type { LineSide, ListLayout, ListSize };
-export { Indicator, List, ListFrame, Panel, Root, Tab };
+export { Indicator, List, Panel, Root, Tab };

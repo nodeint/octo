@@ -1,0 +1,12 @@
+@layer components {
+  /*
+  * Box paint: the fill, text and border of a painted Box. The tokens it reads come from styles/utilities/box/box-scale.css.
+  */
+  [data-box="root"] {
+    &[data-emphasis] {
+      color: var(--fg);
+      background: var(--bg);
+      border-color: var(--border);
+    }
+  }
+}

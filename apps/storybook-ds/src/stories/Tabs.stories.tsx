@@ -194,7 +194,7 @@ export const Scrollable: Story = {
       {(['default', 'line'] as const).map((layout) => (
         <Box key={layout} style={{ width: 280 }}>
           <Tabs.Root defaultValue="t1" {...args}>
-            <Tabs.ListFrame layout={layout}>
+            <ScrollableFrame.Root revealAttribute="aria-selected">
               <ScrollableFrame.Arrow edge="start"><Icon name="chevron-left" size="sm" /></ScrollableFrame.Arrow>
               <ScrollableFrame.Viewport
                 render={(
@@ -207,7 +207,7 @@ export const Scrollable: Story = {
                 )}
               />
               <ScrollableFrame.Arrow edge="end"><Icon name="chevron-right" size="sm" /></ScrollableFrame.Arrow>
-            </Tabs.ListFrame>
+            </ScrollableFrame.Root>
           </Tabs.Root>
         </Box>
       ))}
@@ -221,7 +221,7 @@ export const ScrollableVertical: Story = {
     <Stack orientation="horizontal" gap="2xl" align="start">
       {(['default', 'line'] as const).map((layout) => (
         <Tabs.Root key={layout} defaultValue="t1" orientation="vertical" style={{ height: 160 }} {...args}>
-          <Tabs.ListFrame layout={layout}>
+          <ScrollableFrame.Root orientation="vertical" revealAttribute="aria-selected">
             <ScrollableFrame.Arrow edge="start"><Icon name="chevron-up" size="sm" /></ScrollableFrame.Arrow>
             <ScrollableFrame.Viewport
               render={(
@@ -234,7 +234,7 @@ export const ScrollableVertical: Story = {
               )}
             />
             <ScrollableFrame.Arrow edge="end"><Icon name="chevron-down" size="sm" /></ScrollableFrame.Arrow>
-          </Tabs.ListFrame>
+          </ScrollableFrame.Root>
         </Tabs.Root>
       ))}
     </Stack>

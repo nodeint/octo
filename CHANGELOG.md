@@ -40,15 +40,18 @@
 - **Breaking:** `data-paint` is gone. A painted element carries `data-tone` (the color family) and `data-emphasis`
   (how it is painted, such as `solid` or `ghost`) instead, and the swatch and theme stylesheets select `data-tone`.
   `Text` and `Icon` set `data-tone` only; `Text` keeps `data-emphasis` for its color level (`strong`, `subtle`, `muted`).
-- **Breaking:** `Tabs.List` and `Tabs.ListFrame` take `layout` instead of `variant`, and the `ListVariant` type is now
-  `ListLayout`. The list and frame set `data-layout` instead of `data-variant`.
+- **Breaking:** `Tabs.List` takes `layout` instead of `variant`, and the `ListVariant` type is now `ListLayout`. The list
+  sets `data-layout` instead of `data-variant`.
+- **Breaking:** `Tabs.ListFrame` is gone. A scrollable list is the viewport of a `Scrollable.Root`, with
+  `revealAttribute="aria-selected"` and, for a vertical list, `orientation="vertical"`. The list draws its own fill and
+  line track, so both fade at the ends of an overflowing list.
 - Add `ControlGroup` to lay out related controls as `grouped`, `inset` or `separated`, with `Section` and
   `Separator`. It sizes its items and leaves their colors to them.
 - **Breaking:** build `ButtonGroup` and `Toolbar` on `ControlGroup`. On them, `data-group` and `data-group-size` are
   now `data-control-group` and `data-control-group-size`, `data-group-variant` is now `data-variant`, and `Toolbar`
   no longer renders a `Stack`, so it has no `data-stack` attributes. The items between the two ends are always square;
   before, their corners depended on the order the stylesheets loaded in.
-- `InputGroup`, `Tabs.List` and `Tabs.ListFrame` do not build on `ControlGroup`. They set their own `--group-*` tokens
+- `InputGroup` and `Tabs.List` do not build on `ControlGroup`. They set their own `--group-*` tokens
   and their own `data-*` attributes. A `Kbd` inside a tab is one step smaller.
 - **Breaking:** build `ToggleGroup` on `ControlGroup`, with the same attribute renames as `ButtonGroup`. It no longer
   renders a `Stack`, so it has no `data-stack` attributes, and it sets `data-bordered` only when `outline` draws on the

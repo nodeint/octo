@@ -1,7 +1,6 @@
 /*
- * Box: token-only decoration. A component adds the `box` class and the data-box-* attributes (the Box component does both),
- * so Stack and Grid share these rules. Nothing here sets display or layout, except `hideBelow` and `hideFrom` at the end:
- * they sit in the utilities layer, so they beat the `display` a component sets. `gap` only applies when the element is already flex or grid.
+ * Box scales: the tokens every box utility reads, one set per kind, so a component can give the box its own steps.
+ * Loaded with the utilities, not with the Box component, so Control (data-box-scale='action') gets them too.
  */
 
 /* Not inherited: a nested Box would otherwise paint its ancestor's shadow, or draw its border in the ancestor's style. */
@@ -21,7 +20,6 @@
 }
 
 /*
- * The scales the rules below read, one set per kind, so a component can give the box its own steps.
  * A Box (data-box-scale='surface') reads the surface scales. Control (data-box-scale='action') reads the control and action scales;
  * its padding, radius, gap and height scales stop at lg.
  */
@@ -85,14 +83,5 @@
     --box-radius-lg: var(--control-radius-lg);
 
     --box-border-width-default: var(--control-border-width);
-  }
-}
-
-
-[data-box="root"] {
-  &[data-tone] {
-    color: var(--fg);
-    background: var(--bg);
-    border-color: var(--border);
   }
 }

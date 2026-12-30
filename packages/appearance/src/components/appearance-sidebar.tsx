@@ -1,10 +1,10 @@
+import { ControlGroup } from '@workspace/ds';
 import { Button } from '@workspace/ds/button';
 import { Dot } from '@workspace/ds/dot';
 import { Flex } from '@workspace/ds/flex';
 import { Icon } from '@workspace/ds/icon';
 import { LightModeToggle } from '@workspace/ds/light-mode-toggle';
 import { Scrollable } from '@workspace/ds/scrollable';
-import { Separator } from '@workspace/ds/separator';
 import { Sidebar } from '@workspace/ds/sidebar';
 import { Tabs } from '@workspace/ds/tabs';
 import { useTheme } from '@workspace/ds/theme-provider';
@@ -12,7 +12,6 @@ import * as React from 'react';
 
 import { AXIS_SETTINGS, clearAxes, type GroupId, GROUPS, hasChanges, listGroupKeys } from '../model';
 import { GroupPanel } from './group-panel';
-import { ControlGroup } from '@workspace/ds';
 
 /** The right sidebar that changes the look of the app. Its `Sidebar.Provider` owns whether it is open. */
 export function AppearanceSidebar(): React.JSX.Element {
@@ -47,11 +46,11 @@ export function AppearanceSidebar(): React.JSX.Element {
         onValueChange={setGroupId}
         render={<Flex direction="column" align="stretch" grow="1" basis="0" overflow="hidden" />}
       >
-        <Tabs.ListFrame layout="line" size="sm">
+        <Scrollable.Root revealAttribute="aria-selected">
           <Scrollable.Arrow edge="start"><Icon name="chevron-left" size="sm" /></Scrollable.Arrow>
           <Scrollable.Viewport
             render={(
-              <Tabs.List layout="line" size="sm">
+              <Tabs.List layout="line">
                 <Tabs.Indicator />
                 {GROUPS.map((group) => (
                   <Tabs.Tab key={group.id} value={group.id}>
@@ -65,7 +64,7 @@ export function AppearanceSidebar(): React.JSX.Element {
             )}
           />
           <Scrollable.Arrow edge="end"><Icon name="chevron-right" size="sm" /></Scrollable.Arrow>
-        </Tabs.ListFrame>
+        </Scrollable.Root>
         <Sidebar.Content>
           {GROUPS.map((group) => (
             <Tabs.Panel key={group.id} value={group.id}>
@@ -74,12 +73,13 @@ export function AppearanceSidebar(): React.JSX.Element {
           ))}
         </Sidebar.Content>
       </Tabs.Root>
-      <Sidebar.Footer>
+      <Sidebar.Footer bordered>
         <Button
           variant="outline"
           flex="1"
           disabled={!hasChanges(appearance, activeKeys)}
           onClick={() => setAppearance(clearAxes(activeKeys))}
+          glass
         >
           {`Reset ${activeGroup.label.toLowerCase()}`}
         </Button>

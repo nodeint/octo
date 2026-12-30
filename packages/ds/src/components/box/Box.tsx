@@ -176,7 +176,7 @@ function Box({
 }: Box.Props): React.JSX.Element {
   return useRender({
     defaultTagName: 'div',
-    props: mergeProps<'div'>({ 'data-box-scale': 'surface', 'data-glass': resolveBoxGlass(glass), className } as React.ComponentProps<'div'>, splitMargin(props).rest),
+    props: mergeProps<'div'>({ 'data-box': 'root', 'data-box-scale': 'surface', 'data-glass': resolveBoxGlass(glass), className } as React.ComponentProps<'div'>, splitMargin(props).rest),
     state: toBoxState({
       ...resolveBoxPaint({ variant, tone, emphasis }, { bordered, shadow }),
       contrast,

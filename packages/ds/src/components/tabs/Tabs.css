@@ -1,9 +1,8 @@
 /*
  * Contract: [data-tabs='root'][data-orientation], [data-tabs='list'][data-layout], [data-tabs='tab'][data-active]; a scrollable list is
- * the viewport of a Scrollable ([data-tabs='list-frame']), which owns the fade and the arrows. The list takes
- * [data-scrollable='viewport'] from that Scrollable.Viewport.
- * The list and its frame set the item step of their triggers themselves, by `data-tabs-size`, and paint the corner and
- * the default fill. They build on no other component.
+ * the viewport of a Scrollable.Root, which owns the fade and the arrows: the list takes [data-scrollable='viewport'] from
+ * Scrollable.Viewport, on the same element. The list sets the item step of its triggers by `data-tabs-size`, paints the
+ * corner, the default fill and the line track, and sets the arrow size of a Scrollable.Root that holds it (`:has`).
  * The trigger is an [data-control='action'] (see styles/recipes/control.css); this file only lays out the list and
  * styles the Base UI indicator, which sits behind the triggers and follows the active one.
  *
@@ -21,11 +20,11 @@
   }
 
   /*
-   * A list and its frame: the corner, the default fill, and the `--group-*` tokens their triggers read. Triggers take
-   * no action color from a group around the list, so the list resets them, and sets its own below.
+   * The corner, the default fill, and the `--group-*` tokens the triggers read. Triggers take no action color from a
+   * group around the list, so the list resets them, and sets its own below.
    * `:where()` keeps the base at zero specificity, so the rules that follow win.
    */
-  :where([data-tabs='list'], [data-tabs='list-frame']) {
+  :where([data-tabs='list']) {
     --group-action-bg: initial;
     --group-action-fg: initial;
     --group-action-border: initial;
@@ -49,7 +48,7 @@
   }
 
   /* The item step by `data-tabs-size`: the height and corner of the list, and the height, inset, gap, icon and corner of each trigger. */
-  :where([data-tabs='list'], [data-tabs='list-frame'])[data-tabs-size='sm'] {
+  :where([data-tabs='list'])[data-tabs-size='sm'] {
     --group-height: var(--control-h-sm);
     --group-radius: var(--control-radius-sm);
     --group-action-height: var(--control-h-sm);
@@ -59,7 +58,7 @@
     --group-action-radius: var(--group-radius);
   }
 
-  :where([data-tabs='list'], [data-tabs='list-frame'])[data-tabs-size='md'] {
+  :where([data-tabs='list'])[data-tabs-size='md'] {
     --group-height: var(--control-h-md);
     --group-radius: var(--control-radius-md);
     --group-action-height: var(--control-h-md);
@@ -67,14 +66,6 @@
     --group-action-gap: var(--control-gap-sm);
     --group-action-icon: var(--icon-md);
     --group-action-radius: var(--group-radius);
-  }
-
-  /* Only the default list keeps the fill of its frame: the other variants paint none. */
-  [data-tabs='list'],
-  [data-tabs='list-frame'] {
-    &:not([data-layout='default']) {
-      background-color: transparent;
-    }
   }
 
   /*
@@ -109,6 +100,11 @@
       align-items: stretch;
     }
 
+    /* Only the default list keeps the fill: the other variants paint none. */
+    &:not([data-layout='default']) {
+      background-color: transparent;
+    }
+
     /* default: the filled track. The trigger only colors its text, so every fill slot stays clear. */
     &[data-layout='default'] {
       --group-action-bg: transparent;
@@ -125,10 +121,17 @@
      * line: underline. A track runs under the list and the indicator lies on it, a gap below the trigger.
      * The trigger takes no fill on hover, like the other variants.
      * The track is drawn only when data-track is not "false"; the indicator stays either way.
+     *
+     * The indicator sits `--tabs-indicator-edge` from the track's side of the list. The track is a background line one
+     * border wide, centered on the indicator: it sits at that edge plus half the difference of the two thicknesses.
+     * Both are measured inward from the padding edge, so a scrolling list, which clips at its padding edge, keeps the
+     * indicator and the track inside it.
      */
     &[data-layout='line'] {
       /* The active tab has no fill: the indicator is the underline alone. */
       --group-action-bg-active: transparent;
+      --tabs-indicator-edge: calc((var(--surface-border-width) - var(--tab-indicator-thickness)) / 2);
+      --tabs-track-offset: calc(var(--tabs-indicator-edge) + (var(--tab-indicator-thickness) - var(--surface-border-width)) / 2);
 
       border-radius: 0;
 
@@ -136,24 +139,26 @@
         background-color: var(--primary-9);
       }
 
-      /* Horizontal: the track is an inset shadow along the bottom edge, drawn by the frame when the list scrolls. */
+      /* Horizontal: the track runs along the bottom edge; the indicator is a bar on it. */
       [data-tabs='root'][data-orientation='horizontal'] & {
         height: auto;
         padding-block-end: calc(var(--control-gap-sm) + var(--tabs-halo));
 
-        &:not([data-track='false'], [data-scrollable='viewport']) {
-          box-shadow: inset 0 calc(var(--surface-border-width) * -1) 0 var(--base-border);
+        &:not([data-track='false']) {
+          background-image: linear-gradient(var(--base-border), var(--base-border));
+          background-repeat: no-repeat;
+          background-size: calc(100% - 2 * var(--tabs-halo)) var(--surface-border-width);
+          background-position: left var(--tabs-halo) bottom var(--tabs-track-offset);
         }
 
-        /* Centered on the track: the track is one border width tall at the bottom edge. */
         [data-tabs='indicator'] {
           top: auto;
-          bottom: calc((var(--surface-border-width) - var(--tab-indicator-thickness)) / 2);
+          bottom: var(--tabs-indicator-edge);
           height: var(--tab-indicator-thickness);
         }
       }
 
-      /* Vertical: the track is a border on the chosen side, kept (transparent) when off so the layout does not shift. */
+      /* Vertical: the track runs along the chosen side; the indicator is a bar on it. */
       [data-tabs='root'][data-orientation='vertical'] & {
         --tabs-track-color: var(--base-border);
 
@@ -166,22 +171,65 @@
           width: var(--tab-indicator-thickness);
         }
 
-        /* The indicator is centered on the track, which is a border just outside the padding box. */
+        /* A list that does not scroll draws the track as a border just outside its padding box, and centers the indicator on it. */
         &[data-line-side='end'] {
           padding-inline-end: calc(var(--control-gap-sm) + var(--tabs-halo));
-          border-inline-end: var(--surface-border-width) solid var(--tabs-track-color);
 
           [data-tabs='indicator'] {
             inset-inline: auto calc((var(--surface-border-width) + var(--tab-indicator-thickness)) / -2);
+          }
+
+          &:not([data-scrollable='viewport']) {
+            border-inline-end: var(--surface-border-width) solid var(--tabs-track-color);
           }
         }
 
         &[data-line-side='start'] {
           padding-inline-start: calc(var(--control-gap-sm) + var(--tabs-halo));
-          border-inline-start: var(--surface-border-width) solid var(--tabs-track-color);
 
           [data-tabs='indicator'] {
             inset-inline: calc((var(--surface-border-width) + var(--tab-indicator-thickness)) / -2) auto;
+          }
+
+          &:not([data-scrollable='viewport']) {
+            border-inline-start: var(--surface-border-width) solid var(--tabs-track-color);
+          }
+        }
+
+        /* A scrolling list clips at its padding edge, so its track is a background inside that edge, under the indicator. */
+        &[data-scrollable='viewport'] {
+          &[data-line-side='end'] {
+            [data-tabs='indicator'] {
+              inset-inline: auto var(--tabs-indicator-edge);
+            }
+
+            &:not([data-track='false']) {
+              background-image: linear-gradient(var(--base-border), var(--base-border));
+              background-repeat: no-repeat;
+              background-size: var(--surface-border-width) calc(100% - 2 * var(--tabs-halo));
+              background-position: right var(--tabs-track-offset) top var(--tabs-halo);
+
+              &:dir(rtl) {
+                background-position: left var(--tabs-track-offset) top var(--tabs-halo);
+              }
+            }
+          }
+
+          &[data-line-side='start'] {
+            [data-tabs='indicator'] {
+              inset-inline: var(--tabs-indicator-edge) auto;
+            }
+
+            &:not([data-track='false']) {
+              background-image: linear-gradient(var(--base-border), var(--base-border));
+              background-repeat: no-repeat;
+              background-size: var(--surface-border-width) calc(100% - 2 * var(--tabs-halo));
+              background-position: left var(--tabs-track-offset) top var(--tabs-halo);
+
+              &:dir(rtl) {
+                background-position: right var(--tabs-track-offset) top var(--tabs-halo);
+              }
+            }
           }
         }
       }
@@ -199,21 +247,25 @@
     }
 
     /*
-     * scrollable: the list is the viewport of a Scrollable frame ([data-tabs='list-frame'], below), which fades its ends and
-     * draws the arrows. A scroll container clips the indicator at its edge, so a line list keeps the indicator inside
-     * it and the frame draws the track; the frame also keeps the corner and the default fill.
+     * scrollable: the list is the viewport of a Scrollable.Root ([data-scrollable='viewport'] on the same element), which
+     * fades its ends and draws the arrows. A scroll container clips at its padding edge, so the indicator and the track
+     * stay inside the list, at --tabs-halo from its edge.
      */
     &[data-scrollable='viewport'] {
-      background-color: transparent;
-
       /*
        * A scroll container clips at its padding edge, which would cut the focus halo a trigger draws outside itself.
        * Every variant adds --tabs-halo to its own padding so the halo has room, and a negative margin of the same
        * width keeps the list's footprint and the triggers' position as they were.
        */
       --tabs-halo: var(--ring-extent);
+      --tabs-indicator-edge: var(--tabs-halo);
 
       margin: calc(-1 * var(--tabs-halo));
+
+      /* The default fill covers the triggers, not the halo room around them. */
+      &[data-layout='default'] {
+        background-clip: content-box;
+      }
 
       [data-tabs='tab'] {
         flex-shrink: 0;
@@ -221,27 +273,9 @@
       }
     }
 
-    /* The indicator lies on the list's edge as it was before the halo room, so it moves in by that room. */
-    [data-tabs='root'][data-orientation='horizontal'] &[data-scrollable='viewport'][data-layout='line'] [data-tabs='indicator'] {
-      bottom: var(--tabs-halo);
-    }
-
     /* A tall list clips its content to its own corner, which would cut the indicator. */
     [data-tabs='root'][data-orientation='vertical'] &[data-scrollable='viewport'] {
       border-radius: 0;
-    }
-
-    /* Vertical line: the track moves to the frame; the indicator lies on the list's own edge. */
-    [data-tabs='root'][data-orientation='vertical'] &[data-scrollable='viewport'][data-layout='line'] {
-      border-inline-width: 0;
-
-      &[data-line-side='end'] [data-tabs='indicator'] {
-        inset-inline: auto var(--tabs-halo);
-      }
-
-      &[data-line-side='start'] [data-tabs='indicator'] {
-        inset-inline: var(--tabs-halo) auto;
-      }
     }
   }
 
@@ -255,9 +289,8 @@
     }
   }
 
-  /* A focused trigger, and a list that holds one, are raised above their neighbors so the focus ring is whole. */
-  [data-tabs='list'] > [data-tabs='tab']:focus-visible,
-  [data-tabs='list-frame'] > [data-tabs='list']:has(:focus-visible) {
+  /* A focused trigger is raised above its neighbors so the focus ring is whole. */
+  [data-tabs='list'] > [data-tabs='tab']:focus-visible {
     position: relative;
     z-index: var(--z-raised);
   }
@@ -278,54 +311,21 @@
   }
 
   /*
-   * Frame of a scrollable list: a Scrollable (components/scrollable) that keeps what must not fade (the default
-   * fill, the corner, the line track) while the list inside it scrolls and fades. Its size and arrows are Scrollable's;
-   * this sets the arrow step to the height of a trigger and paints what is Tabs'.
+   * The arrows of a Scrollable.Root whose viewport is a list: they are one trigger high, and in a horizontal line list
+   * they center on the trigger row above the track. Scrollable sets the rest.
    */
-  [data-tabs='list-frame'] {
-    --scroll-button-size: var(--group-height);
+  [data-scrollable='root']:has(> [data-scrollable='viewport'][data-tabs-size='sm']) {
+    --scroll-button-size: var(--control-h-sm);
     --scroll-button-inset: var(--control-gap-sm);
+  }
 
-    /*
-     * line: the track belongs to the frame, so the list's fade does not thin it out at the ends. It is a line one
-     * border wide, centered where the indicator is centered: the scroll container clips the indicator at the list's
-     * edge, half an indicator thickness from the frame's edge.
-     * It comes before the list in the tree, so the indicator paints over it.
-     */
-    &[data-layout='line'] {
-      border-radius: 0;
+  [data-scrollable='root']:has(> [data-scrollable='viewport'][data-tabs-size='md']) {
+    --scroll-button-size: var(--control-h-md);
+    --scroll-button-inset: var(--control-gap-sm);
+  }
 
-      &:not([data-track='false'])::before {
-        content: '';
-        position: absolute;
-        background-color: var(--base-border);
-        pointer-events: none;
-      }
-
-      [data-tabs='root'][data-orientation='horizontal'] &:not([data-track='false'])::before {
-        inset-inline: 0;
-        bottom: calc((var(--tab-indicator-thickness) - var(--surface-border-width)) / 2);
-        height: var(--surface-border-width);
-      }
-
-      [data-tabs='root'][data-orientation='vertical'] &:not([data-track='false'])::before {
-        inset-block: 0;
-        width: var(--surface-border-width);
-      }
-
-      [data-tabs='root'][data-orientation='vertical'] &[data-line-side='end']:not([data-track='false'])::before {
-        inset-inline-end: calc((var(--tab-indicator-thickness) - var(--surface-border-width)) / 2);
-      }
-
-      [data-tabs='root'][data-orientation='vertical'] &[data-line-side='start']:not([data-track='false'])::before {
-        inset-inline-start: calc((var(--tab-indicator-thickness) - var(--surface-border-width)) / 2);
-      }
-
-      /* The list keeps room under the triggers for the track; the arrows center on the trigger row above it. */
-      [data-tabs='root'][data-orientation='horizontal'] & [data-scrollable='arrow'] {
-        padding-block-end: var(--control-gap-sm);
-      }
-    }
+  [data-scrollable='root'][data-orientation='horizontal']:has(> [data-scrollable='viewport'][data-layout='line']) > [data-scrollable='arrow'] {
+    padding-block-end: var(--control-gap-sm);
   }
 
   [data-tabs='panel'] {

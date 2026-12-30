@@ -12,18 +12,6 @@ import { type GroupId, hasWeakFocusRing } from '../model';
 /** A sample of what a group changes that the page behind the panel may not show. */
 export function GroupPreview({ group }: Readonly<{ group: GroupId }>): React.JSX.Element | null {
   const { appearance } = useTheme();
-
-  if (group === 'type') {
-    return (
-      <Box bordered radius="md" p="md">
-        <Stack gap="xs">
-          <Text variant="title-sm">Heading sample</Text>
-          <Text variant="body">Content sample 0123</Text>
-          <Text variant="code">const total = 0;</Text>
-        </Stack>
-      </Box>
-    );
-  }
   if (group === 'effects') {
     return (
       <Stack gap="md">

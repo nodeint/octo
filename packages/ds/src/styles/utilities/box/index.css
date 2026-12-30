@@ -1,5 +1,5 @@
 /* Box recipes, in cascade order: later files win on the same property, so keep this order. */
-@import "./box-root.css";
+@import "./box-scale.css";
 @import "./box-bleed.css";
 @import "./box-margin.css";
 @import "./box-size.css";
