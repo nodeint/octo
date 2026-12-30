@@ -35,11 +35,11 @@
   }
 
   /* A control with a set width keeps it; the label takes the rest of the row and wraps inside it. */
-  [data-field='root'] > [data-field-width] {
+  [data-field='root'] > [data-box-width] {
     flex: none;
   }
 
-  [data-field='root'][data-orientation='horizontal']:has(> [data-field-width]) > :is([data-field='label'], [data-field='title']) {
+  [data-field='root'][data-orientation='horizontal']:has(> [data-box-width]) > :is([data-field='label'], [data-field='title']) {
     flex: 1 1 0%;
     min-width: 0;
   }
@@ -50,7 +50,7 @@
       align-items: center;
     }
 
-    [data-field='root'][data-field-orientation='responsive']:has(> [data-field-width]) > :is([data-field='label'], [data-field='title']) {
+    [data-field='root'][data-field-orientation='responsive']:has(> [data-box-width]) > :is([data-field='label'], [data-field='title']) {
       flex: 1 1 0%;
       min-width: 0;
     }

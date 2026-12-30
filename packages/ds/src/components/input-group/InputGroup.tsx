@@ -35,7 +35,7 @@ function Root({
       emphasis={EMPHASIS[variant]}
       data-input-group="root"
       data-variant={variant}
-      data-field-width={width}
+      data-box-width={width}
       {...props}
     />
   );

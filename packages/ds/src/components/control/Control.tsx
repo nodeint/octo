@@ -268,7 +268,7 @@ function Field({ size, width, className, ref, render, ...props }: Field.Props): 
       'data-tone': 'base',
       'data-emphasis': 'field',
       'data-control-size': size,
-      'data-field-width': width,
+      'data-box-width': width,
     },
   });
 }

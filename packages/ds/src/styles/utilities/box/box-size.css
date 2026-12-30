@@ -1,4 +1,4 @@
-/* width: a step of the box size scale on that axis, `full` for 100% or `screen` for the viewport. */
+/* width: a step of the box size scale on that axis, `full` for 100%, `screen` for the viewport, or `hug` for the content. */
 [data-box-width] {
   &[data-box-width='xs'] {
     width: var(--surface-w-xs);
@@ -42,6 +42,10 @@
 
   &[data-box-width='screen'] {
     width: 100vw;
+  }
+
+  &[data-box-width='hug'] {
+    width: fit-content;
   }
 }
 
@@ -140,6 +144,10 @@
 
   &[data-box-max-width='screen'] {
     max-width: 100vw;
+  }
+
+  &[data-box-max-width='hug'] {
+    max-width: fit-content;
   }
 }
 
@@ -243,6 +251,10 @@
 
   &[data-box-min-width='full'] {
     min-width: 100%;
+  }
+
+  &[data-box-min-width='hug'] {
+    min-width: fit-content;
   }
 
   &[data-box-min-width='screen'] {

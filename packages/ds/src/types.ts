@@ -59,10 +59,10 @@ type BoxPaddingSide<Step extends string = BoxPadding> = Step | '0' | 'inset';
 type BoxBleed = 'x' | 'y' | 'all' | 'top' | 'bottom' | 'start' | 'end';
 
 /**
- * A box width, shared by `width`, `maxWidth` and `minWidth`: a step of the `--surface-w-*` scale, `full` for 100%, or
- * `screen` for the width of the viewport.
+ * A box width, shared by `width`, `maxWidth` and `minWidth`: a step of the `--surface-w-*` scale, `full` for 100%,
+ * `screen` for the width of the viewport, or `hug` for the width of the content.
  */
-type BoxWidth = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | '5xl' | 'full' | 'screen';
+type BoxWidth = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl' | '5xl' | 'full' | 'screen' | 'hug';
 
 /**
  * A box height, shared by `height`, `maxHeight` and `minHeight`: a step of the `--surface-h-*` scale, a `control-*`
