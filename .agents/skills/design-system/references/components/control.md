@@ -20,7 +20,7 @@ Source: `packages/ds/src/components/control/Control.tsx`.
 
 | Part | `data-control` | Notes |
 | --- | --- | --- |
-| `Action` | `action` | Pressable: pointer, touch target, and hover, pressed, focus, and disabled paint |
+| `Action` | `action` | Pressable: pointer, and hover, pressed, focus, and disabled paint |
 | `Box` | `box` | Not pressable; the default `variant` is `ghost` |
 | `Field` | `field` | A text field: input, textarea, select trigger, combobox input. Paints the `field` variant by default; not pressable |
 

@@ -235,7 +235,7 @@ function renderAction({
 /**
  * A `div` laid out like a `Box` but sized from the control and action scales: padding reads `--control-inset-*`,
  * gap `--control-gap-*`, height `--control-h-*`, radius and border width `--control-*`. It paints like an
- * `Control` but is not pressable: no pointer, touch target, hover, pressed, focus or disabled paint. Use it for a
+ * `Control` but is not pressable: no pointer, hover, pressed, focus or disabled paint. Use it for a
  * label, a chip or a status that must match the controls beside it. Without `variant` or `tone` it is `ghost`.
  */
 function Box<Element extends React.ElementType = 'div'>(props: Box.Props<Element>): React.JSX.Element;
@@ -250,7 +250,7 @@ namespace Box {
 
 /**
  * A `Control.Action` that a person can press. It takes the `data-action-interactive` attribute, so it has the pointer,
- * the touch target and the hover, pressed, focus and disabled paint of a button.
+ * the hover, pressed, focus and disabled paint of a button.
  *
  * Accessibility contract: a `div` is neither focusable nor announced as pressable. The caller gives it
  * `role`, `tabIndex` and the key handlers, or swaps the element with `render`

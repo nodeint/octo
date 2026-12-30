@@ -57,11 +57,11 @@
     --glass-inset-bottom: inset 0px -1px 4px 0px light-dark(#ffffff59, #ffffff0a);
     --glass-fill: linear-gradient(101deg, var(--glass-fill-from) 0%, var(--glass-fill-to) 100%);
     border: none;
-    background: var(--glass-fill);
-    box-shadow: var(--glass-drop), var(--glass-inset-top), var(--glass-inset-bottom);
+    isolation: isolate;
     backdrop-filter: blur(var(--glass-blur)) saturate(1.4);
     &:before {
         content: "";
+        z-index: -1;
         border-radius: inherit;
         background: var(--glass-stroke);
         -webkit-mask-composite: xor;
@@ -83,5 +83,16 @@
         mask-composite: exclude;
         -webkit-mask-source-type: auto,auto;
         mask-mode: match-source, match-source;
+    }
+    /* The fill and shadows sit behind the content, above the component's own background, border and focus ring. */
+    &:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        border-radius: inherit;
+        background: var(--glass-fill);
+        box-shadow: var(--glass-drop), var(--glass-inset-top), var(--glass-inset-bottom);
+        pointer-events: none;
     }
 }

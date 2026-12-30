@@ -89,29 +89,19 @@
     }
 
     /*
-     * Touch target: --control-target-min is 44px for a coarse pointer and 16px for a fine one. The pseudo-element
-     * grows the hit area without changing the control's size. :where() keeps the position easy to override.
+     * The containing block for the control's absolute pseudo-elements, such as the glass layers. :where() keeps the
+     * position easy to override.
      */
     :where(&) {
       position: relative;
     }
 
     /*
-     * Interactive: what makes a Control pressable (the pointer, the touch target and the hover, pressed, focus and disabled
-     * paint). A Control.Box has the layout and paint above without it. :where() keeps the specificity of `:is([data-control='action'], [data-control='box'])`.
+     * Interactive: what makes a Control pressable (the pointer, the hover, pressed, focus and disabled paint). A Control.Box
+     * has the layout and paint above without it. :where() keeps the specificity of `:is([data-control='action'], [data-control='box'])`.
      */
     &:where([data-action-interactive]) {
       cursor: pointer;
-
-      &::after {
-        content: '';
-        position: absolute;
-        inset-inline: 0;
-        top: 50%;
-        height: 100%;
-        min-height: var(--control-target-min);
-        transform: translateY(-50%);
-      }
 
       &:active:not([aria-haspopup]) {
         transform: translateY(1px);
