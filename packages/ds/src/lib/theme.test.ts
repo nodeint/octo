@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
+import { APPEARANCE_AXES } from './appearance';
 import {
   applyAppearance,
   applyStoredAppearance,
@@ -136,5 +137,45 @@ describe('isAppearanceApplied', () => {
     { name: 'a missing attribute', initial: {}, expected: false },
   ])('tells $name', ({ initial, expected }) => {
     expect(isAppearanceApplied(createRoot(initial), { primary: 'blue' }, RULES)).toBe(expected);
+  });
+});
+
+/** The real base axis, whose values carry `data-tone` and `data-theme-extension` companions. */
+const BASE_RULES = APPEARANCE_AXES.filter(({ key }) => key === 'base');
+
+describe('base color companions', () => {
+  test('glass sets its tone and its theme extension', () => {
+    const root = createRoot();
+    applyAppearance(root, { base: 'glass' }, BASE_RULES);
+    expect(Object.fromEntries(root.attributes)).toEqual({
+      'data-appearance-base': 'glass',
+      'data-tone': 'glass',
+      'data-theme-extension': 'glass',
+    });
+  });
+
+  test('gray sets its tone and removes a leftover extension', () => {
+    const root = createRoot({ 'data-theme-extension': 'glass' });
+    applyAppearance(root, { base: 'gray' }, BASE_RULES);
+    expect(Object.fromEntries(root.attributes)).toEqual({ 'data-appearance-base': 'gray', 'data-tone': 'gray' });
+  });
+
+  test('leaving the base unset clears the tone and the extension', () => {
+    const root = createRoot({ 'data-appearance-base': 'glass', 'data-tone': 'glass', 'data-theme-extension': 'glass' });
+    applyAppearance(root, {}, BASE_RULES);
+    expect(root.attributes.size).toBe(0);
+  });
+
+  test('a leftover extension makes the appearance not applied', () => {
+    const root = createRoot({ 'data-appearance-base': 'gray', 'data-tone': 'gray', 'data-theme-extension': 'glass' });
+    expect(isAppearanceApplied(root, { base: 'gray' }, BASE_RULES)).toBe(false);
+  });
+
+  test('the stored appearance of glass sets the same attributes as applying it', () => {
+    const applied = createRoot();
+    applyAppearance(applied, { base: 'glass' }, BASE_RULES);
+    const stored = createRoot();
+    applyStoredAppearance('k', BASE_RULES, { storage: { getItem: () => '{"base":"glass"}' }, root: stored });
+    expect(Object.fromEntries(stored.attributes)).toEqual(Object.fromEntries(applied.attributes));
   });
 });

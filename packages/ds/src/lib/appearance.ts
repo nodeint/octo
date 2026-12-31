@@ -41,7 +41,33 @@ type AxisDefinition = Readonly<{
   values: readonly string[]
   /** The value that looks the same as no attribute, where the list holds one. */
   defaultValue?: string
+  /**
+   * Other root attributes a value sets with it: `value → attribute → string` sets it, `null` removes it. An attribute
+   * of the axis that a value leaves out is removed.
+   */
+  companions?: Readonly<Record<string, Readonly<Record<string, string | null>>>>
 }>
+
+/** What a base color turns on: its tone (`data-tone`), and the theme extension of the same name, or none. */
+type BaseColorTone = Readonly<{ tone: string, extension: string | null }>
+
+const BASE_COLOR_TONES = {
+  gray: { tone: 'gray', extension: null },
+  mauve: { tone: 'mauve', extension: null },
+  slate: { tone: 'slate', extension: null },
+  sage: { tone: 'sage', extension: null },
+  olive: { tone: 'olive', extension: null },
+  sand: { tone: 'sand', extension: null },
+  glass: { tone: 'glass', extension: 'glass' },
+} as const satisfies Readonly<Record<string, BaseColorTone>>;
+
+/** The companions of the base axis: each base color's `data-tone` and `data-theme-extension`. */
+const BASE_COLOR_COMPANIONS = Object.fromEntries(
+  Object.entries<BaseColorTone>(BASE_COLOR_TONES).map(([base, { tone, extension }]) => [
+    base,
+    { 'data-tone': tone, 'data-theme-extension': extension },
+  ]),
+);
 
 /** The appearance axes of the design system, one entry for each `data-appearance-*` attribute. */
 const APPEARANCE_AXES = [
@@ -60,8 +86,9 @@ const APPEARANCE_AXES = [
     key: 'base',
     attribute: 'data-appearance-base',
     label: 'Base',
-    values: ['gray', 'mauve', 'slate', 'sage', 'olive', 'sand', 'glass'],
+    values: Object.keys(BASE_COLOR_TONES),
     defaultValue: 'gray',
+    companions: BASE_COLOR_COMPANIONS,
   },
   {
     key: 'font',
@@ -200,5 +227,5 @@ const APPEARANCE_SWATCHES = {
   },
 } as const;
 
-export { APPEARANCE_AXES, APPEARANCE_SWATCHES };
+export { APPEARANCE_AXES, APPEARANCE_SWATCHES, BASE_COLOR_TONES };
 export type { Appearance, AppearanceAxis, AppearanceKey };

@@ -5,7 +5,13 @@ const THEME_STORAGE_KEY = 'theme';
 const APPEARANCE_STORAGE_KEY = 'appearance';
 
 /** What applying and validating needs of an appearance axis. */
-type AppearanceRule = Readonly<{ key: string, attribute: string, values: readonly string[] }>
+/** `companions` maps each value to the other root attributes it sets (`null` removes one); see `AxisDefinition`. */
+type AppearanceRule = Readonly<{
+  key: string
+  attribute: string
+  values: readonly string[]
+  companions?: Readonly<Record<string, Readonly<Record<string, string | null>>>>
+}>
 
 type AppearanceRoot = {
   getAttribute: (name: string) => string | null
@@ -81,27 +87,46 @@ function parseAppearance(stored: string | null, rules: readonly AppearanceRule[]
   return appearance;
 }
 
+/**
+ * The root attributes `appearance` calls for: each axis's own attribute, then its companions. `null` means removed.
+ * An axis that is not picked clears its attribute and every companion it has.
+ */
+function rootAttributes(
+  appearance: Readonly<Partial<Record<string, string>>>,
+  rules: readonly AppearanceRule[],
+): Map<string, string | null> {
+  const attributes = new Map<string, string | null>();
+  for (const { key, attribute, companions } of rules) {
+    const value = appearance[key];
+    attributes.set(attribute, value ?? null);
+    const names = Object.values(companions ?? {}).flatMap((companion) => Object.keys(companion));
+    for (const name of names) {
+      attributes.set(name, value === undefined ? null : (companions?.[value]?.[name] ?? null));
+    }
+  }
+  return attributes;
+}
+
 /** Whether the root element carries exactly the attributes of `appearance`. */
 function isAppearanceApplied(
   root: AppearanceRoot,
   appearance: Readonly<Partial<Record<string, string>>>,
   rules: readonly AppearanceRule[],
 ): boolean {
-  return rules.every(({ key, attribute }) => root.getAttribute(attribute) === (appearance[key] ?? null));
+  return [...rootAttributes(appearance, rules)].every(([name, value]) => root.getAttribute(name) === value);
 }
 
-/** Sets the attribute of every picked axis on the root element and removes the others. */
+/** Sets the attributes of every picked axis and its companions on the root element, and removes the others. */
 function applyAppearance(
   root: AppearanceRoot,
   appearance: Readonly<Partial<Record<string, string>>>,
   rules: readonly AppearanceRule[],
 ): void {
-  for (const { key, attribute } of rules) {
-    const value = appearance[key];
-    if (value === undefined) {
-      root.removeAttribute(attribute);
+  for (const [name, value] of rootAttributes(appearance, rules)) {
+    if (value === null) {
+      root.removeAttribute(name);
     } else {
-      root.setAttribute(attribute, value);
+      root.setAttribute(name, value);
     }
   }
 }
@@ -122,15 +147,22 @@ function applyStoredAppearance(storageKey: string, rules: readonly AppearanceRul
   }
   for (const rule of rules) {
     const value: unknown = Reflect.get(parsed, rule.key);
-    if (typeof value === 'string' && rule.values.includes(value)) {
-      env.root.setAttribute(rule.attribute, value);
+    if (typeof value !== 'string' || !rule.values.includes(value)) {
+      continue;
+    }
+    env.root.setAttribute(rule.attribute, value);
+    // A fresh page has no companion attribute yet, so a `null` (removal) is skipped.
+    for (const [name, companion] of Object.entries(rule.companions?.[value] ?? {})) {
+      if (companion !== null) {
+        env.root.setAttribute(name, companion);
+      }
     }
   }
 }
 
 /** The source of an inline script that applies the stored appearance before the first paint. */
 function appearanceInitScript(storageKey: string, rules: readonly AppearanceRule[]): string {
-  const plain = rules.map(({ key, attribute, values }) => ({ key, attribute, values }));
+  const plain = rules.map(({ key, attribute, values, companions }) => ({ key, attribute, values, companions }));
   const args = `${JSON.stringify(storageKey)},${JSON.stringify(plain)},`
     + '{storage:localStorage,root:document.documentElement}';
   return `try{(${applyStoredAppearance.toString()})(${args})}catch(e){}`;
