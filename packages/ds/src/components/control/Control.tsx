@@ -92,10 +92,7 @@ type ActionBoxBaseProps<Element extends React.ElementType = 'div'> = useRender.C
 type ActionBoxProps<Element extends React.ElementType = 'div'> = ActionBoxBaseProps<Element>;
 
 /** An `Control` takes the props of an `ActionBox`: it differs by behavior, not by input. */
-type ActionProps<Element extends React.ElementType = 'div'> = ActionBoxProps<Element> & {
-  /** Paints the action as glass: a blurred, translucent fill with a light stroke, from the `action` glass tokens. */
-  glass?: boolean;
-};
+type ActionProps<Element extends React.ElementType = 'div'> = ActionBoxProps<Element>;
 
 /**
  * The tone, emphasis and border edge of a control part (Action, Box, Field), from the shared control paint. `bordered`
@@ -121,7 +118,6 @@ type ActionOwn = {
   className: string | undefined
   paint: { tone: SurfaceTone, emphasis: SurfaceEmphasis }
   edge: BoxStyles.Bordered | undefined
-  glass: 'action' | undefined
   shadow: boolean | undefined
   size: ActionSize | undefined
   shape: ActionShape | undefined
@@ -140,7 +136,6 @@ function mergeActionProps(own: ActionOwn, props: React.ComponentProps<'div'>): R
     'data-tone': own.paint.tone,
     'data-emphasis': own.paint.emphasis,
     'data-bordered': own.edge ? true : undefined,
-    'data-glass': own.glass,
     'data-box-shadow': own.shadow === false ? 'off' : 'on',
     'data-control-size': own.size,
     'data-shape': own.shape,
@@ -172,7 +167,7 @@ function renderAction({
   radiusTopStart, radiusTopEnd, radiusBottomStart, radiusBottomEnd,
   z, position, top, bottom, overflow, overflowX, overflowY, flex, alignSelf, gap,
   p, px, py, pt, pb, ps, pe, m, mx, my, mt, mb, ms, me, bordered, borderWidth, borderType,
-  className, render, glass, shadow,
+  className, render, shadow,
   ...props
 }: ActionProps & { interactive: boolean }): React.JSX.Element {
   const resolved = resolveControlBoxPaint({ variant, tone, emphasis }, bordered, 'primary');
@@ -182,7 +177,6 @@ function renderAction({
     props: mergeActionProps(
       {
         interactive, className, paint, edge, size, shape, justify, underline, radius, flush,
-        glass: glass ? 'action' : undefined,
         shadow,
       },
       props
@@ -280,7 +274,7 @@ namespace Action {
  */
 function Field<Element extends React.ElementType = 'div'>(props: Field.Props<Element>): React.JSX.Element;
 function Field({
-  size, width, variant, tone, emphasis, bordered, glass, className, ref, render, ...props
+  size, width, variant, tone, emphasis, bordered, className, ref, render, ...props
 }: Field.Props): React.JSX.Element {
   const resolved = resolveControlBoxPaint({ variant, tone, emphasis }, bordered, 'field');
   return useRender({
@@ -290,7 +284,6 @@ function Field({
     props: {
       ...mergeProps<'div'>({ className } as React.ComponentProps<'div'>, props),
       'data-control': 'field',
-      'data-glass': glass ? 'field' : undefined,
       'data-tone': resolved.paint.tone,
       'data-emphasis': resolved.paint.emphasis,
       'data-bordered': resolved.edge ? true : undefined,
@@ -309,8 +302,6 @@ namespace Field {
     width?: FieldWidth;
     /** Draws the border, or not, in the paint's border color. Omitted, the paint decides. */
     bordered?: boolean;
-    /** Paints the field as glass: a blurred, translucent fill with a light stroke, from the `field` glass tokens. */
-    glass?: boolean;
   };
 }
 

@@ -104,7 +104,6 @@
   --border-hover: var(--tone-border-hover);
   --border-active: var(--tone-border-active);
   --border-disabled: var(--tone-border-disabled);
-  --shadow: var(--tone-shadow-control);
 }
 
 /*
@@ -127,8 +126,6 @@
   --border-hover: var(--tone-border-hover);
   --border-active: var(--tone-border-active);
   --border-disabled: var(--tone-border-disabled);
-
-  --shadow: var(--tone-shadow-control);
 }
 
 /*
@@ -144,7 +141,6 @@
   --fg-hover: var(--tone-fg);
   --fg-active: var(--tone-fg);
   --fg-disabled: var(--tone-fg-muted);
-  --shadow: var(--tone-shadow-control);
 }
 
 /*
@@ -171,7 +167,6 @@
   --border-hover: var(--tone-border-hover);
   --border-active: var(--tone-border-active);
   --border-disabled: var(--tone-border-disabled);
-  --shadow: var(--tone-shadow-surface);
 }
 
 [data-emphasis='surface'] {

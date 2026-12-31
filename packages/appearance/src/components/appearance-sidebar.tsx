@@ -79,7 +79,6 @@ export function AppearanceSidebar(): React.JSX.Element {
           flex="1"
           disabled={!hasChanges(appearance, activeKeys)}
           onClick={() => setAppearance(clearAxes(activeKeys))}
-          glass
         >
           {`Reset ${activeGroup.label.toLowerCase()}`}
         </Button>

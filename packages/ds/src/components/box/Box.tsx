@@ -81,11 +81,6 @@ type BoxBaseProps<Element extends React.ElementType = 'div'> = useRender.Compone
     hideBelow?: Breakpoint;
     /** Hides the box on a viewport as wide as the breakpoint or wider. CSS only, so it holds before hydration. */
     hideFrom?: Breakpoint;
-    /**
-     * Paints the box as glass: a blurred, translucent fill with a light stroke. `true` takes the `surface` glass
-     * tokens; `action` and `field` take the tokens of those variants.
-     */
-    glass?: boolean | 'action' | 'field';
   };
 
 /**
@@ -118,14 +113,6 @@ function resolveBoxPaint(
   };
 }
 
-/** The `data-glass` of a box: `true` is the `surface` variant, a named variant is itself, no glass is none. */
-function resolveBoxGlass(glass: boolean | 'action' | 'field' | undefined): string | undefined {
-  if (glass === undefined || glass === false) {
-    return undefined;
-  }
-  return glass === true ? 'surface' : glass;
-}
-
 /**
  * Takes the margin props out of the rest of the props, so they never reach the element as attributes.
  * `margin` is the state the recipe reads; `rest` is what the element gets.
@@ -139,7 +126,7 @@ function splitMargin<P extends BoxMarginProps>(
 
 function Box<Element extends React.ElementType = 'div'>(props: Box.Props<Element>): React.JSX.Element;
 function Box({
-  variant, tone, emphasis, contrast, glass,
+  variant, tone, emphasis, contrast,
   bleed,
   width, height, maxWidth, maxHeight, minWidth, minHeight,
   radius,
@@ -177,7 +164,7 @@ function Box({
 }: Box.Props): React.JSX.Element {
   return useRender({
     defaultTagName: 'div',
-    props: mergeProps<'div'>({ 'data-box': 'root', 'data-box-scale': 'surface', 'data-glass': resolveBoxGlass(glass), 'data-box-shadow': shadow === false ? 'off' : 'on', className } as React.ComponentProps<'div'>, splitMargin(props).rest),
+    props: mergeProps<'div'>({ 'data-box': 'root', 'data-box-scale': 'surface', 'data-box-shadow': shadow === false ? 'off' : 'on', className } as React.ComponentProps<'div'>, splitMargin(props).rest),
     state: toBoxState({
       ...resolveBoxPaint({ variant, tone, emphasis }, { bordered }),
       contrast,

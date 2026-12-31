@@ -99,7 +99,7 @@
     }
 
     /*
-     * The containing block for the control's absolute pseudo-elements, such as the glass layers. :where() keeps the
+     * The containing block for the control's absolute pseudo-elements. :where() keeps the
      * position easy to override.
      */
     :where(&) {

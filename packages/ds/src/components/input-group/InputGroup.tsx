@@ -22,7 +22,6 @@ const EMPHASIS: Record<Variant, SurfaceEmphasis> = {
 function Root({
   variant = 'field',
   size = 'md',
-  glass,
   width,
   ...props
 }: Root.Props): React.JSX.Element {
@@ -33,7 +32,6 @@ function Root({
       size={size}
       tone="base"
       emphasis={EMPHASIS[variant]}
-      glass={glass === true ? 'field' : glass}
       data-input-group="root"
       data-variant={variant}
       data-box-width={width}

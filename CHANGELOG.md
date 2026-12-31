@@ -7,6 +7,8 @@
 - **Breaking:** `Box`, `Control` and the components built on them no longer take a `shadow` prop, and the `BoxShadow`
   type is gone. The prop never drew an elevation on `Box` or `Control`, and the `Toast` focus halo was its only reader.
   A component that needs an elevation sets it in its own stylesheet from `--elevation-*`.
+- **Breaking:** `Box`, `Control`, `InputGroup` and the components built on them no longer take a `glass` prop, and the
+  `data-glass` attribute is gone. The prop had no stylesheet in the build, so it drew nothing. The glass tone stays.
 - **Breaking:** `InputGroup` is a `ControlGroup` in its `inset` layout. `InputGroup.Addon`, `InputGroup.Button` and
   `InputGroup.Text` are gone: put icons, `ControlGroup.Text` and `Button` directly in `InputGroup.Root` beside the `Input`.
   The `align` prop and the block layout (`block-start`, `block-end`) are gone; a multi-line field has no `InputGroup`.
