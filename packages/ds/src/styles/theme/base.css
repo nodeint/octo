@@ -40,6 +40,7 @@
   --base-bg-page: var(--gray-bg-page);
   --base-bg-secondary: var(--gray-bg-secondary);
   --base-bg-elevate: var(--gray-bg-elevate);
+  --base-bg-field: var(--base-bg);
   --base-bg-hover: var(--gray-bg-hover);
   --base-bg-active: var(--gray-bg-active);
   --base-bg-disabled: var(--gray-bg-disabled);
@@ -82,6 +83,7 @@
   --tone-bg-outline: var(--base-bg-outline);
   --tone-bg-secondary: var(--base-bg-secondary);
   --tone-bg-elevate: var(--base-bg-elevate);
+  --tone-bg-field: var(--base-bg-field);
   --tone-bg-hover: var(--base-bg-hover);
   --tone-bg-active: var(--base-bg-active);
   --tone-bg-disabled: var(--base-bg-disabled);

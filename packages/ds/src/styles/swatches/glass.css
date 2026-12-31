@@ -25,8 +25,10 @@
   --glass-bg: light-dark(#ffffffcc, #ffffff1a);
   --glass-bg-secondary: light-dark(#ffffff80, #ffffff0f);
   --glass-bg-elevate: linear-gradient(101deg, light-dark(#ffffffb3, #ffffff14) 0%, light-dark(#ffffff4d, #ffffff05) 100%);
+  
   --glass-bg-ghost: transparent;
   --glass-bg-outline: var(--glass-bg-elevate);
+  --glass-bg-field: var(--glass-bg-elevate);
 
   --glass-bg-hover: linear-gradient(101deg, light-dark(#ffffffd9, #2a2c36d9) 0%, light-dark(#ffffffb3, #2a2c36b3) 100%);
   --glass-bg-active: linear-gradient(101deg, light-dark(#ffffffd9, #2a2c36d9) 0%, light-dark(#ffffffb3, #2a2c36b3) 100%);
@@ -72,6 +74,7 @@
   --tone-bg-outline: var(--glass-bg-outline);
   --tone-bg-secondary: var(--glass-bg-secondary);
   --tone-bg-elevate: var(--glass-bg-elevate);
+  --tone-bg-field: var(--glass-bg-field);
 
   --tone-bg-hover: var(--glass-bg-hover);
   --tone-bg-active: var(--glass-bg-active);

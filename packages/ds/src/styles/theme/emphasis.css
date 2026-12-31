@@ -108,6 +108,46 @@
 }
 
 /*
+ * control-field: the paint of a text field (input, textarea, select trigger, OTP box, toolbar input, input group). The rest, hover
+ * and focus fills are the same surface, so a field stays flat on hover and focus; only disabled, a field's border and
+ * its text change. Its ring comes from the field recipe (styles/recipes/control.css), not from this emphasis.
+ */
+[data-emphasis='control-field'] {
+  --bg: var(--tone-bg-field, var(--tone-bg));
+  --bg-hover: var(--tone-bg-hover);
+  --bg-active: var(--tone-bg-active);
+  --bg-disabled: var(--tone-bg-disabled);
+
+  --fg: var(--tone-fg);
+  --fg-hover: var(--tone-fg);
+  --fg-active: var(--tone-fg);
+  --fg-disabled: var(--tone-fg-muted);
+
+  --border: var(--tone-border);
+  --border-hover: var(--tone-border-hover);
+  --border-active: var(--tone-border-active);
+  --border-disabled: var(--tone-border-disabled);
+
+  --shadow: var(--tone-shadow-control);
+}
+
+/*
+ * control-inset: a tinted fill whose rest, hover and active states step toward the lighter active fill, as in a segmented control.
+ * A tone without its own inset slots falls back to its secondary band and its elevated surface.
+ */
+[data-emphasis='control-inset'] {
+  --bg: var(--tone-inset-bg, var(--tone-bg-secondary));
+  --bg-hover: var(--tone-inset-bg-hover, var(--tone-bg-hover));
+  --bg-active: var(--tone-inset-bg-active, var(--tone-bg-elevate, var(--tone-bg)));
+  --bg-disabled: var(--tone-bg-disabled);
+  --fg: var(--tone-fg-subtle);
+  --fg-hover: var(--tone-fg);
+  --fg-active: var(--tone-fg);
+  --fg-disabled: var(--tone-fg-muted);
+  --shadow: var(--tone-shadow-control);
+}
+
+/*
  * surface family: an opaque fill named for where it is used, so each theme picks the color that reads right there.
  *   surface            a panel or card that sits on the page
  *   surface-elevate    a popup or modal above the page
@@ -142,44 +182,4 @@
 
 [data-emphasis='surface-secondary'] {
   --bg: var(--tone-bg-secondary);
-}
-
-/*
- * control-field: the paint of a text field (input, textarea, select trigger, OTP box, toolbar input, input group). The rest, hover
- * and focus fills are the same surface, so a field stays flat on hover and focus; only disabled, a field's border and
- * its text change. Its ring comes from the field recipe (styles/recipes/control.css), not from this emphasis.
- */
-[data-emphasis='control-field'] {
-  --bg: var(--tone-bg);
-  --bg-hover: var(--tone-bg-hover);
-  --bg-active: var(--tone-bg-active);
-  --bg-disabled: var(--tone-bg-disabled);
-
-  --fg: var(--tone-fg);
-  --fg-hover: var(--tone-fg);
-  --fg-active: var(--tone-fg);
-  --fg-disabled: var(--tone-fg-muted);
-
-  --border: var(--tone-border);
-  --border-hover: var(--tone-border-hover);
-  --border-active: var(--tone-border-active);
-  --border-disabled: var(--tone-border-disabled);
-
-  --shadow: var(--tone-shadow-control);
-}
-
-/*
- * control-inset: a tinted fill whose rest, hover and active states step toward the lighter active fill, as in a segmented control.
- * A tone without its own inset slots falls back to its secondary band and its elevated surface.
- */
-[data-emphasis='control-inset'] {
-  --bg: var(--tone-inset-bg, var(--tone-bg-secondary));
-  --bg-hover: var(--tone-inset-bg-hover, var(--tone-bg-hover));
-  --bg-active: var(--tone-inset-bg-active, var(--tone-bg-elevate, var(--tone-bg)));
-  --bg-disabled: var(--tone-bg-disabled);
-  --fg: var(--tone-fg-subtle);
-  --fg-hover: var(--tone-fg);
-  --fg-active: var(--tone-fg);
-  --fg-disabled: var(--tone-fg-muted);
-  --shadow: var(--tone-shadow-control);
 }

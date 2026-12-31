@@ -281,6 +281,7 @@
   --base-shadow-surface-subtle: var(--glass-shadow-surface-subtle);
   --base-bg-secondary: var(--glass-bg-secondary);
   --base-bg-elevate: var(--glass-bg-elevate);
+  --base-bg-field: var(--glass-bg-field);
   --base-bg-hover: var(--glass-bg-hover);
   --base-bg-active: var(--glass-bg-active);
   --base-bg-disabled: var(--glass-bg-disabled);
@@ -290,4 +291,8 @@
   --base-border-disabled: var(--glass-border-disabled);
   --base-border-surface: var(--glass-border-surface);
   --base-border-separator: var(--glass-border-separator);
+
+  --base-inset-bg: var(--glass-inset-bg);
+  --base-inset-bg-hover: var(--glass-inset-bg-hover);
+  --base-inset-bg-active: var(--glass-inset-bg-active);
 }
