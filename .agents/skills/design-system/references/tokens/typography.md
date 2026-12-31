@@ -12,7 +12,7 @@ Read a scale only through a role, unless a component needs one step.
 | :--- | :--- | :--- |
 | Content size | `--font-size-xs`, `--font-size-sm`, `--font-size-md` | Content roles only |
 | Heading size | `--heading-size-sm`, `--heading-size-md`, `--heading-size-lg`, `--heading-size-xl` | Title roles only |
-| Weight | `--font-weight-regular`, `--font-weight-medium` | Content |
+| Weight | `--content-weight-regular`, `--content-weight-medium` | Content |
 | Heading weight | `--heading-weight-regular`, `--heading-weight-medium` | Titles |
 | Leading | `--leading-none`, `--leading-tight`, `--leading-snug`, `--leading-normal`, `--leading-relaxed` | Line height |
 | Family | `--font-content`, `--font-heading`, `--font-mono` | Font stacks |

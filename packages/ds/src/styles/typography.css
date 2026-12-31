@@ -1,28 +1,18 @@
 :root {
-  /**
-   * Scales: the only place a type value is a number. A role (further down in this file) is the way to get a full
-   * text style, and it reads a step of these.
-   * Content and titles have separate size and weight scales, so each is tuned without moving the other.
-   *   font-size-xs · sm · md: 12 · 14 · 16, read by the content roles only
-   *   heading-size-sm · md · lg · xl: 16 · 20 · 32 · 40, read by the title roles only
-   *   font-weight-regular · medium, and heading-weight-regular · medium for titles
-   *   leading-none … relaxed: also the line height steps of Text
-   *   font-mono: the monospace stack. The content family defaults to Inter.
-   */
-  --font-size-xs: 0.75rem;
-  --font-size-sm: 0.875rem;
-  --font-size-md: 1rem;
+  --font-size-xs: 11px;
+  --font-size-sm: 13px;
+  --font-size-md: 15px;
 
-  --heading-size-sm: 1rem;
-  --heading-size-md: 1.25rem;
-  --heading-size-lg: 2rem;
-  --heading-size-xl: 2.5rem;
+  --heading-size-sm: 16px;
+  --heading-size-md: 20px;
+  --heading-size-lg: 32px;
+  --heading-size-xl: 40px;
 
-  --font-weight-regular: 400;
-  --font-weight-medium: 500;
+  --content-weight-regular: 300;
+  --content-weight-medium: 400;
 
-  --heading-weight-regular: 400;
-  --heading-weight-medium: 500;
+  --heading-weight-regular: 300;
+  --heading-weight-medium: 400;
 
   --leading-none: 1;
   --leading-tight: 1.25;
@@ -50,7 +40,7 @@
    * A --role-*-tracking reads its group; a theme may still set a role alone.
    */
   --weight-heading: var(--heading-weight-medium);
-  --weight-label: var(--font-weight-regular);
+  --weight-label: var(--content-weight-medium);
 
   --tracking-display: 0em;
   --tracking-title: 0em;
@@ -100,17 +90,17 @@
   --role-subtitle-family: var(--font-heading);
   
   --role-body-lg-size: var(--font-size-md);
-  --role-body-lg-weight: var(--font-weight-regular);
+  --role-body-lg-weight: var(--content-weight-regular);
   --role-body-lg-leading: var(--leading-normal);
   --role-body-lg-tracking: var(--tracking-body);
   
   --role-body-size: var(--font-size-sm);
-  --role-body-weight: var(--font-weight-regular);
+  --role-body-weight: var(--content-weight-regular);
   --role-body-leading: var(--leading-normal);
   --role-body-tracking: var(--tracking-body);
   
   --role-body-sm-size: var(--font-size-xs);
-  --role-body-sm-weight: var(--font-weight-regular);
+  --role-body-sm-weight: var(--content-weight-regular);
   --role-body-sm-leading: var(--leading-normal);
   --role-body-sm-tracking: var(--tracking-body);
   
@@ -125,12 +115,12 @@
   --role-label-sm-tracking: var(--tracking-label);
 
   --role-description-size: var(--font-size-sm);
-  --role-description-weight: var(--font-weight-regular);
+  --role-description-weight: var(--content-weight-regular);
   --role-description-leading: var(--leading-normal);
   --role-description-tracking: var(--tracking-body);
   
   --role-caption-size: var(--font-size-xs);
-  --role-caption-weight: var(--font-weight-regular);
+  --role-caption-weight: var(--content-weight-regular);
   --role-caption-leading: var(--leading-tight);
   --role-caption-tracking: var(--tracking-body);
   
@@ -146,12 +136,12 @@
   
   --role-field-size: var(--role-body-size);
   --role-field-size-coarse: var(--role-body-lg-size);
-  --role-field-weight: var(--font-weight-regular);
+  --role-field-weight: var(--content-weight-regular);
   --role-field-leading: var(--leading-normal);
   --role-field-tracking: var(--tracking-body);
   
   --role-code-size: var(--font-size-xs);
-  --role-code-weight: var(--font-weight-regular);
+  --role-code-weight: var(--content-weight-regular);
   --role-code-leading: var(--leading-normal);
   --role-code-tracking: 0em;
   --role-code-family: var(--font-mono);

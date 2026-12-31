@@ -11,30 +11,30 @@
  */
 
 :root[data-appearance-size='small'] {
-  --font-size-xs: 0.75rem;
-  --font-size-sm: 0.8125rem;
-  --font-size-md: 0.875rem;
+  --font-size-xs: 10px;
+  --font-size-sm: 12px;
+  --font-size-md: 14px;
 
   /* iOS Safari zooms into a focused field whose text is under 16px. */
-  --role-field-size-coarse: 1rem;
+  --role-field-size-coarse: 16px;
 }
 
 :root[data-appearance-size='large'] {
-  --font-size-xs: 0.875rem;
-  --font-size-sm: 1rem;
-  --font-size-md: 1.125rem;
+  --font-size-xs: 13px;
+  --font-size-sm: 15px;
+  --font-size-md: 16px;
 }
 
 :root[data-appearance-heading-size='small'] {
-  --heading-size-sm: 0.875rem;
-  --heading-size-md: 1.125rem;
-  --heading-size-lg: 1.75rem;
-  --heading-size-xl: 2.25rem;
+  --heading-size-sm: 14px;
+  --heading-size-md: 18px;
+  --heading-size-lg: 28px;
+  --heading-size-xl: 36px;
 }
 
 :root[data-appearance-heading-size='large'] {
-  --heading-size-sm: 1.125rem;
-  --heading-size-md: 1.375rem;
-  --heading-size-lg: 2.25rem;
-  --heading-size-xl: 2.75rem;
+  --heading-size-sm: 18px;
+  --heading-size-md: 22px;
+  --heading-size-lg: 36px;
+  --heading-size-xl: 44px;
 }

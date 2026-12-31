@@ -10,13 +10,13 @@
  */
 
 :root[data-appearance-weight='light'] {
-  --font-weight-regular: 200;
-  --font-weight-medium: 300;
+  --content-weight-regular: 200;
+  --content-weight-medium: 300;
 }
 
 :root[data-appearance-weight='regular'] {
-  --font-weight-regular: 400;
-  --font-weight-medium: 500;
+  --content-weight-regular: 400;
+  --content-weight-medium: 500;
 }
 
 :root[data-appearance-heading-weight='light'] {
