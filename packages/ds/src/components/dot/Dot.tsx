@@ -36,7 +36,7 @@ function Dot({ className, tone = 'primary', size = 'md', render, ...props }: Dot
     state: {
       slot: 'dot',
       tone,
-      emphasis: 'solid',
+      emphasis: 'control-solid',
     },
   });
 }

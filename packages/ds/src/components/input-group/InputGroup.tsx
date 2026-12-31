@@ -9,9 +9,9 @@ type Size = 'xs' | 'sm' | 'md' | 'lg'
 
 /** The emphasis each variant paints the frame with; the fields and items inside read its tokens. */
 const EMPHASIS: Record<Variant, SurfaceEmphasis> = {
-  outline: 'ghost',
-  ghost: 'ghost',
-  field: 'field',
+  outline: 'control-ghost',
+  ghost: 'control-ghost',
+  field: 'control-field',
 };
 
 /**

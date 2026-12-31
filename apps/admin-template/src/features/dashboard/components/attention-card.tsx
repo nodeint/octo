@@ -58,7 +58,7 @@ function AttentionRow({ row }: { row: Attention['rows'][number] }): React.JSX.El
       <Table.Cell>
         <Flex gap="xs" wrap="wrap">
           {row.reasons.map((reason) => (
-            <Badge key={reason} tone={REASONS[reason].tone} emphasis="solid-subtle">{REASONS[reason].label}</Badge>
+            <Badge key={reason} tone={REASONS[reason].tone} emphasis="control-soft">{REASONS[reason].label}</Badge>
           ))}
         </Flex>
       </Table.Cell>

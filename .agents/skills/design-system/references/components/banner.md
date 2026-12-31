@@ -85,7 +85,7 @@ A custom callout in a swatch hue, without a border:
 | `variant` | `base`, `primary`, `info`, `success`, `warning`, `destructive` | `base` | Picks the tone and the `role` |
 | `tone` | `SwatchTone` | The variant's tone | A swatch hue for a custom callout |
 | `size` | `sm`, `md` | `md` | The type set, the padding, and the radius |
-| `emphasis` | `SurfaceEmphasis` | `solid-subtle` | How the banner paints in its tone |
+| `emphasis` | `SurfaceEmphasis` | `control-soft` | How the banner paints in its tone |
 | `bordered` | `boolean` | `true` | Draws the border |
 
 ### Banner.Media
@@ -94,7 +94,7 @@ A custom callout in a swatch hue, without a border:
 
 | Prop | Values | Default | Notes |
 | --- | --- | --- | --- |
-| `emphasis` | `SurfaceEmphasis` | `solid` | How the media paints in the banner's tone |
+| `emphasis` | `SurfaceEmphasis` | `control-solid` | How the media paints in the banner's tone |
 | `radius` | `adaptive`, `none` | `adaptive` | See [`Media`](media.md) |
 
 ### Other parts

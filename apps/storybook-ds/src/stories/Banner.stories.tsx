@@ -20,9 +20,9 @@ const SIZES = ['sm', 'md'] as const;
 type Emphasis = NonNullable<Banner.Root.Props['emphasis']>;
 
 const EMPHASES = [
-  { emphasis: 'solid', bordered: false, mediaEmphasis: 'surface', mediaBordered: false },
-  { emphasis: 'solid-subtle', bordered: false, mediaEmphasis: 'solid', mediaBordered: false },
-  { emphasis: 'ghost', bordered: true, mediaEmphasis: 'solid-subtle', mediaBordered: false },
+  { emphasis: 'control-solid', bordered: false, mediaEmphasis: 'surface', mediaBordered: false },
+  { emphasis: 'control-soft', bordered: false, mediaEmphasis: 'control-solid', mediaBordered: false },
+  { emphasis: 'control-ghost', bordered: true, mediaEmphasis: 'control-soft', mediaBordered: false },
 ] as const satisfies readonly {
   emphasis: Emphasis;
   bordered: boolean;
@@ -48,7 +48,7 @@ const meta = {
     size: { control: 'inline-radio', options: ['sm', 'md'], description: 'The type set of the title and description.' },
     emphasis: {
       control: 'select',
-      options: ['solid', 'solid-subtle', 'ghost'],
+      options: ['control-solid', 'control-soft', 'control-ghost'],
       description: 'How the banner paints in its tone.',
     },
     bordered: { control: 'boolean', description: 'Draws the border around the banner.' },

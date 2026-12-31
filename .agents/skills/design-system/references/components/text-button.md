@@ -27,15 +27,15 @@ Source: `packages/ds/src/components/text-button/TextButton.tsx`.
 
 | `variant` | Tone | Emphasis |
 | --- | --- | --- |
-| `primary` | `primary` | `ghost` |
-| `ghost` | `base` | `ghost` |
-| `subtle` | `base` | `ghost-subtle` |
-| `destructive` | `destructive` | `ghost` |
-| `info` | `info` | `ghost` |
-| `success` | `success` | `ghost` |
-| `warning` | `warning` | `ghost` |
+| `primary` | `primary` | `control-ghost` |
+| `ghost` | `base` | `control-ghost` |
+| `subtle` | `base` | `control-subtle` |
+| `destructive` | `destructive` | `control-ghost` |
+| `info` | `info` | `control-ghost` |
+| `success` | `success` | `control-ghost` |
+| `warning` | `warning` | `control-ghost` |
 
-`tone` and `emphasis` replace `variant`. A missing `tone` defaults to `primary`, a missing `emphasis` to `ghost`.
+`tone` and `emphasis` replace `variant`. A missing `tone` defaults to `primary`, a missing `emphasis` to `control-ghost`.
 
 ## Examples
 
@@ -55,7 +55,7 @@ import { TextButton } from '@workspace/ds/text-button';
 | --- | --- | --- |
 | `variant` | See Variants | Default `primary` |
 | `tone` | `SurfaceTone` | Replaces `variant` |
-| `emphasis` | `ghost`, `ghost-subtle` | Replaces `variant` |
+| `emphasis` | `control-ghost`, `control-subtle` | Replaces `variant` |
 | `underline` | `none`, `hover`, `always` | Default `none` |
 | `size` | `xs`, `sm`, `md`, `lg` | Gap, icon size, radius, and text step only; default `md` |
 | `justify` | `Flex.Justify` | Main-axis alignment; default `flex-start` |

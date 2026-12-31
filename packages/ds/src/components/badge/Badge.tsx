@@ -15,15 +15,15 @@ type BadgeVariant =
 
 /** The tone and emphasis pairs a badge paints; each is one an `Control.Box` paints. */
 const BADGE_PRESETS: Record<BadgeVariant, Preset<ActionTone, ActionEmphasis>> = {
-  primary: { tone: 'primary', emphasis: 'solid' },
-  secondary: { tone: 'base', emphasis: 'solid-subtle' },
-  destructive: { tone: 'destructive', emphasis: 'solid-subtle' },
-  outline: { tone: 'base', emphasis: 'ghost', bordered: true },
-  plain: { tone: 'base', emphasis: 'ghost' },
-  subtle: { tone: 'base', emphasis: 'ghost-subtle' },
-  success: { tone: 'success', emphasis: 'solid-subtle' },
-  warning: { tone: 'warning', emphasis: 'solid-subtle' },
-  info: { tone: 'info', emphasis: 'solid-subtle' },
+  primary: { tone: 'primary', emphasis: 'control-solid' },
+  secondary: { tone: 'base', emphasis: 'control-soft' },
+  destructive: { tone: 'destructive', emphasis: 'control-soft' },
+  outline: { tone: 'base', emphasis: 'control-ghost', bordered: true },
+  plain: { tone: 'base', emphasis: 'control-ghost' },
+  subtle: { tone: 'base', emphasis: 'control-subtle' },
+  success: { tone: 'success', emphasis: 'control-soft' },
+  warning: { tone: 'warning', emphasis: 'control-soft' },
+  info: { tone: 'info', emphasis: 'control-soft' },
 };
 
 type BadgePaint =

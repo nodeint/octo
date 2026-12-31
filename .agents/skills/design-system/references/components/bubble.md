@@ -83,13 +83,13 @@ The align type is exported as `Bubble.Align`.
 
 | `variant` | Tone | Emphasis |
 | --- | --- | --- |
-| `primary` | `primary` | `solid` |
+| `primary` | `primary` | `control-solid` |
 | `contrast` | `base` | `contrast` |
 | `secondary` | `base` | `surface-secondary` |
-| `outline` | `base` | `ghost`, bordered |
-| `plain` | `base` | `ghost` |
-| `subtle` | `base` | `ghost-subtle` |
-| `destructive`, `success`, `warning`, `info` | Its own name | `solid-subtle` |
+| `outline` | `base` | `control-ghost`, bordered |
+| `plain` | `base` | `control-ghost` |
+| `subtle` | `base` | `control-subtle` |
+| `destructive`, `success`, `warning`, `info` | Its own name | `control-soft` |
 
 ### Other parts
 

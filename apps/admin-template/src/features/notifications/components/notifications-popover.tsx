@@ -40,7 +40,7 @@ function NotificationRow({ notification, now, onOpen }: NotificationRowProps): R
   const emphasis = notification.read ? 'muted' : undefined;
   return (
     <Item.Root>
-      <Item.Media tone={notification.tone} emphasis="solid-subtle" opacity={notification.read ? 'dim' : undefined}>
+      <Item.Media tone={notification.tone} emphasis="control-soft" opacity={notification.read ? 'dim' : undefined}>
         <Icon name={notification.icon} />
       </Item.Media>
       <Item.Content>

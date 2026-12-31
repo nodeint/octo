@@ -38,7 +38,7 @@ import { DescriptionList } from '@workspace/ds/description-list';
 <DescriptionList.Root divided>
   <DescriptionList.Item>
     <DescriptionList.Label>Status</DescriptionList.Label>
-    <DescriptionList.Value><Badge tone="success" emphasis="solid-subtle">Active</Badge></DescriptionList.Value>
+    <DescriptionList.Value><Badge tone="success" emphasis="control-soft">Active</Badge></DescriptionList.Value>
   </DescriptionList.Item>
 </DescriptionList.Root>
 ```

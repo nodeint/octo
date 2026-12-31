@@ -9,7 +9,7 @@ import { Captioned, Matrix } from '../support/matrix';
 import { SEMANTIC_TONES, SWATCH_TONES } from '../support/tones';
 
 const TONES = [...SEMANTIC_TONES, ...SWATCH_TONES] as const;
-const EMPHASES = ['ghost', 'ghost-subtle'] as const;
+const EMPHASES = ['control-ghost', 'control-subtle'] as const;
 const VARIANTS = ['primary', 'ghost', 'subtle', 'destructive', 'info', 'success', 'warning'] as const;
 const UNDERLINES = ['none', 'hover', 'always'] as const;
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
@@ -36,7 +36,7 @@ const meta = {
       control: 'inline-radio',
       options: EMPHASES,
       description: '`ghost` keeps the full text color; `ghost-subtle` rests subtle.',
-      table: { defaultValue: { summary: 'ghost' } },
+      table: { defaultValue: { summary: 'control-ghost' } },
     },
     underline: {
       control: 'inline-radio',
@@ -84,7 +84,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Demo: Story = {
   parameters: {
-    docs: { description: { story: 'The default button: primary tone, `ghost` emphasis, underlined on hover.' } },
+    docs: { description: { story: 'The default button: primary tone, `control-ghost` emphasis, underlined on hover.' } },
   },
   args: { children: 'Undo', onClick: fn() },
   play: async ({ canvas, args }) => {
@@ -93,7 +93,7 @@ export const Demo: Story = {
     await expect(button).toHaveAttribute('type', 'button');
     await expect(button).toHaveAttribute('data-control', 'action');
     await expect(button).toHaveAttribute('data-tone', 'primary');
-    await expect(button).toHaveAttribute('data-emphasis', 'ghost');
+    await expect(button).toHaveAttribute('data-emphasis', 'control-ghost');
     await userEvent.click(button);
     await expect(args.onClick).toHaveBeenCalledTimes(1);
   },
@@ -112,19 +112,19 @@ export const Variants: Story = {
   ),
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: 'primary' })).toHaveAttribute('data-tone', 'primary');
-    await expect(canvas.getByRole('button', { name: 'primary' })).toHaveAttribute('data-emphasis', 'ghost');
+    await expect(canvas.getByRole('button', { name: 'primary' })).toHaveAttribute('data-emphasis', 'control-ghost');
     await expect(canvas.getByRole('button', { name: 'ghost' })).toHaveAttribute('data-tone', 'base');
-    await expect(canvas.getByRole('button', { name: 'ghost' })).toHaveAttribute('data-emphasis', 'ghost');
+    await expect(canvas.getByRole('button', { name: 'ghost' })).toHaveAttribute('data-emphasis', 'control-ghost');
     await expect(canvas.getByRole('button', { name: 'subtle' })).toHaveAttribute('data-tone', 'base');
-    await expect(canvas.getByRole('button', { name: 'subtle' })).toHaveAttribute('data-emphasis', 'ghost-subtle');
+    await expect(canvas.getByRole('button', { name: 'subtle' })).toHaveAttribute('data-emphasis', 'control-subtle');
     await expect(canvas.getByRole('button', { name: 'destructive' })).toHaveAttribute('data-tone', 'destructive');
-    await expect(canvas.getByRole('button', { name: 'destructive' })).toHaveAttribute('data-emphasis', 'ghost');
+    await expect(canvas.getByRole('button', { name: 'destructive' })).toHaveAttribute('data-emphasis', 'control-ghost');
     await expect(canvas.getByRole('button', { name: 'info' })).toHaveAttribute('data-tone', 'info');
-    await expect(canvas.getByRole('button', { name: 'info' })).toHaveAttribute('data-emphasis', 'ghost');
+    await expect(canvas.getByRole('button', { name: 'info' })).toHaveAttribute('data-emphasis', 'control-ghost');
     await expect(canvas.getByRole('button', { name: 'success' })).toHaveAttribute('data-tone', 'success');
-    await expect(canvas.getByRole('button', { name: 'success' })).toHaveAttribute('data-emphasis', 'ghost');
+    await expect(canvas.getByRole('button', { name: 'success' })).toHaveAttribute('data-emphasis', 'control-ghost');
     await expect(canvas.getByRole('button', { name: 'warning' })).toHaveAttribute('data-tone', 'warning');
-    await expect(canvas.getByRole('button', { name: 'warning' })).toHaveAttribute('data-emphasis', 'ghost');
+    await expect(canvas.getByRole('button', { name: 'warning' })).toHaveAttribute('data-emphasis', 'control-ghost');
   },
 };
 

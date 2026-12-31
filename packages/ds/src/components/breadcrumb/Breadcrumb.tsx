@@ -58,7 +58,7 @@ function Link(props: Link.Props): React.JSX.Element {
   return (
     <LinkButton
       tone="base"
-      emphasis="ghost-subtle"
+      emphasis="control-subtle"
       data-breadcrumb="link"
       {...props}
     />
@@ -116,7 +116,7 @@ function Separator({ className, children = <Icon name="chevron-right" />, ...pro
   return (
     <li
       data-tone="base"
-      data-emphasis="ghost-subtle"
+      data-emphasis="control-subtle"
       role="presentation"
       aria-hidden="true"
       data-breadcrumb="separator"

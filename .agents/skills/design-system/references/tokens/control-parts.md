@@ -110,8 +110,8 @@ The expanded width is not a token. `Sidebar.tsx` sets `--sidebar-width` inline, 
 
 ### Field
 
-Paint of a text field: input, textarea, select trigger, and combobox trigger. Its paint comes from the `field` emphasis
-(`data-tone="base" data-emphasis="field"`, `theme/emphasis.css`), which `styles/recipes/control.css` reads through the
+Paint of a text field: input, textarea, select trigger, and combobox trigger. Its paint comes from the `control-field` emphasis
+(`data-tone="base" data-emphasis="control-field"`, `theme/emphasis.css`), which `styles/recipes/control.css` reads through the
 emphasis slots (`--bg`, `--bg-hover`, `--bg-disabled`, `--fg`, `--border`). The field sizes are not paint: a field reads the same `--control-*` set as an action, picked by `data-control-size`.
 
 ### Popover

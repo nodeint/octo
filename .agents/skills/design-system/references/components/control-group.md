@@ -60,7 +60,7 @@ A floating bar whose items keep their own look and sit inside one frame:
   <ControlGroup.Text>1 selected</ControlGroup.Text>
   <Button variant="base">Select all</Button>
   <Button variant="ghost">Download</Button>
-  <Button tone="destructive" emphasis="ghost">Delete</Button>
+  <Button tone="destructive" emphasis="control-ghost">Delete</Button>
 </ControlGroup.Root>
 ```
 

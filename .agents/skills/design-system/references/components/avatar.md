@@ -29,7 +29,7 @@ At `sm` the badge shrinks and hides its glyph, so keep the badge a plain mark th
 ## Paint
 
 - `Avatar.Fallback` paints `secondary` by default.
-- `tone` picks a color; `emphasis` (default `solid-subtle`) sets how it paints and applies only with `tone`.
+- `tone` picks a color; `emphasis` (default `control-soft`) sets how it paints and applies only with `tone`.
 - Both are ignored when `render` is passed.
 - `Avatar.Badge` paints `primary`; `Avatar.GroupCount` paints `secondary`.
 
@@ -59,7 +59,7 @@ Every prop is optional unless noted.
 | Part | Props beyond the Base UI part's |
 | --- | --- |
 | `Avatar.Root` | `size`: `sm`, `md`, `lg` |
-| `Avatar.Fallback` | `tone`: `SurfaceTone`; `emphasis`: `SurfaceEmphasis`, default `solid-subtle` |
+| `Avatar.Fallback` | `tone`: `SurfaceTone`; `emphasis`: `SurfaceEmphasis`, default `control-soft` |
 | `Avatar.Group` | `size`: `sm`, `md`, `lg`; `render` |
 | `Avatar.Badge`, `Avatar.GroupCount` | `render`, plus `span` and `div` props |
 

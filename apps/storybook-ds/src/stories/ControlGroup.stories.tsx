@@ -27,11 +27,11 @@ const REJECTED_CASES = 5;
 const RADII = ['adaptive', 'pill'] as const satisfies readonly Button.Radius[];
 
 const FRAME_PROPS: Record<(typeof FRAMES)[number], Pick<ControlGroup.Root.Props, 'bordered'>
-  & ({ tone: 'primary', emphasis: 'solid-subtle' } | { tone?: never, emphasis?: never })> = {
+  & ({ tone: 'primary', emphasis: 'control-soft' } | { tone?: never, emphasis?: never })> = {
   'default': {},
-  'tone and emphasis': { tone: 'primary', emphasis: 'solid-subtle' },
+  'tone and emphasis': { tone: 'primary', emphasis: 'control-soft' },
   'bordered': { bordered: true },
-  'all three': { bordered: true, tone: 'primary', emphasis: 'solid-subtle' },
+  'all three': { bordered: true, tone: 'primary', emphasis: 'control-soft' },
 };
 
 /**
@@ -109,7 +109,7 @@ const meta = {
     },
     emphasis: {
       control: 'select',
-      options: ['solid-subtle', 'surface', 'surface-secondary'],
+      options: ['control-soft', 'surface', 'surface-secondary'],
       description: 'The emphasis of the frame, given together with `tone`. Not for `separated`.',
     },
     bordered: {
@@ -387,8 +387,8 @@ export const ItemPaint: Story = {
       {(variant) => (
         <ControlGroup.Root layout={variant} aria-label={`${variant} release`}>
           <Button variant="primary">Publish</Button>
-          <Button tone="destructive" emphasis="solid-subtle">Discard</Button>
-          <Button tone="base" emphasis="ghost">Preview</Button>
+          <Button tone="destructive" emphasis="control-soft">Discard</Button>
+          <Button tone="base" emphasis="control-ghost">Preview</Button>
           <Toggle pressedVariant="primary" defaultPressed>Watch</Toggle>
         </ControlGroup.Root>
       )}
@@ -443,7 +443,7 @@ export const SelectionBar: Story = {
       <Button variant="base">Select all</Button>
       <Button variant="ghost">Download</Button>
       <Button variant="ghost">Move to</Button>
-      <Button tone="destructive" emphasis="ghost">Delete</Button>
+      <Button tone="destructive" emphasis="control-ghost">Delete</Button>
       <Button variant="ghost" shape="icon" aria-label="Clear selection">
         <Icon name="x" />
       </Button>
@@ -516,7 +516,7 @@ export const FramePropContract: Story = {
     // Checked by `typecheck`: each line below has to stay a type error.
     const rejected: ControlGroup.Root.Props[] = [
       // @ts-expect-error -- `separated` has no frame to paint
-      { variant: 'separated', tone: 'primary', emphasis: 'solid-subtle' },
+      { variant: 'separated', tone: 'primary', emphasis: 'control-soft' },
       // @ts-expect-error -- `separated` has no frame to border
       { variant: 'separated', bordered: true },
       // @ts-expect-error -- `tone` needs `emphasis`

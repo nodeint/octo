@@ -10,7 +10,7 @@ import { Matrix } from '../support/matrix';
 import { SEMANTIC_TONES, SWATCH_TONES } from '../support/tones';
 
 const TONES = [...SEMANTIC_TONES, ...SWATCH_TONES] as const;
-const EMPHASES = ['ghost', 'ghost-subtle'] as const;
+const EMPHASES = ['control-ghost', 'control-subtle'] as const;
 const UNDERLINES = ['none', 'hover', 'always'] as const;
 
 /** Stands in for a router link (`<Link to>`): a component that receives the props and renders the anchor itself. */
@@ -34,7 +34,7 @@ const meta = {
       control: 'inline-radio',
       options: EMPHASES,
       description: '`ghost` keeps the full text color; `ghost-subtle` rests subtle.',
-      table: { defaultValue: { summary: 'ghost' } },
+      table: { defaultValue: { summary: 'control-ghost' } },
     },
     underline: {
       control: 'inline-radio',
@@ -72,7 +72,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Demo: Story = {
   parameters: {
-    docs: { description: { story: 'The default link: primary tone, `ghost` emphasis, underlined on hover.' } },
+    docs: { description: { story: 'The default link: primary tone, `control-ghost` emphasis, underlined on hover.' } },
   },
   args: { children: 'Docs', href: '/docs' },
   play: async ({ canvas }) => {

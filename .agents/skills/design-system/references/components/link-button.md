@@ -27,7 +27,7 @@ Source: `packages/ds/src/components/link-button/LinkButton.tsx`.
 import { LinkButton } from '@workspace/ds/link-button';
 
 <LinkButton href="/settings">Settings</LinkButton>
-<LinkButton href="/docs" underline="always" emphasis="ghost-subtle">Docs</LinkButton>
+<LinkButton href="/docs" underline="always" emphasis="control-subtle">Docs</LinkButton>
 <LinkButton href="/docs" render={<RouterLink to="/docs" />}>Docs</LinkButton>
 ```
 
@@ -39,7 +39,7 @@ Every prop is optional.
 | Prop | Values | Notes |
 | --- | --- | --- |
 | `tone` | `SurfaceTone` | Default `primary` |
-| `emphasis` | `ghost`, `ghost-subtle` | `ghost` keeps the full text color, `ghost-subtle` rests subtle; default `ghost` |
+| `emphasis` | `control-ghost`, `control-subtle` | `control-ghost` keeps the full text color, `control-subtle` rests subtle; default `control-ghost` |
 | `underline` | `none`, `hover`, `always` | Default `hover` |
 | `variant` and other `Text` props | | See `Text` |
 | `render` | An element, or a render callback | Default `<a />` |

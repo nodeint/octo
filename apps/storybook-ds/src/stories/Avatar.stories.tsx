@@ -12,7 +12,7 @@ const SIZES = ['sm', 'md', 'lg'] as const satisfies readonly Avatar.Size[];
 const TONES = [...SEMANTIC_TONES, ...SWATCH_TONES];
 
 const EMPHASES = [
-  'solid', 'solid-subtle', 'ghost', 'ghost-subtle', 'surface', 'surface-elevate', 'surface-secondary',
+  'control-solid', 'control-soft', 'control-ghost', 'control-subtle', 'surface', 'surface-elevate', 'surface-secondary',
 ] as const satisfies readonly NonNullable<Avatar.Fallback.Props['emphasis']>[];
 
 function portrait(letter: string, color: string): string {
@@ -96,7 +96,7 @@ export const Sizes: Story = {
 };
 
 export const Tones: Story = {
-  parameters: { docs: { description: { story: '`tone` colors the fallback, painted `solid-subtle` unless `emphasis` says otherwise.' } } },
+  parameters: { docs: { description: { story: '`tone` colors the fallback, painted `control-soft` unless `emphasis` says otherwise.' } } },
   render: () => (
     <Matrix rows={TONES} columns={['fallback']} parts={4}>
       {(tone) => (

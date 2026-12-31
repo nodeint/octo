@@ -11,7 +11,7 @@ import { browserPointer } from '../support/pointer';
 
 const VARIANTS = ['primary', 'base', 'outline', 'ghost', 'subtle', 'destructive'] as const;
 const TONES = ['base', 'primary', 'destructive'] as const;
-const EMPHASES = ['solid', 'solid-subtle', 'surface', 'ghost', 'ghost-subtle'] as const;
+const EMPHASES = ['control-solid', 'control-soft', 'surface', 'control-ghost', 'control-subtle'] as const;
 const SIZES = ['xs', 'sm', 'md', 'lg'] as const;
 const JUSTIFICATIONS = ['flex-start', 'center', 'flex-end', 'space-between', 'space-around', 'space-evenly'] as const;
 
@@ -27,9 +27,9 @@ const PRESET_AXES = {
 
 /** The tone and emphasis pairs `Button` accepts (`ActionAxes` in the design system). */
 const AXES_ALLOWED: Record<(typeof TONES)[number], readonly (typeof EMPHASES)[number][]> = {
-  base: ['solid-subtle', 'surface', 'ghost', 'ghost-subtle'],
-  primary: ['solid'],
-  destructive: ['solid-subtle'],
+  base: ['control-soft', 'surface', 'control-ghost', 'control-subtle'],
+  primary: ['control-solid'],
+  destructive: ['control-soft'],
 };
 
 const meta = {
@@ -143,9 +143,9 @@ function ToneButton({ tone, emphasis }: {
   emphasis: (typeof EMPHASES)[number];
 }): React.JSX.Element {
   if (!AXES_ALLOWED[tone].includes(emphasis)) return <Text aria-hidden="true">–</Text>;
-  if (tone === 'primary') return <Button tone="primary" emphasis="solid">Button</Button>;
-  if (tone === 'destructive') return <Button tone="destructive" emphasis="solid-subtle">Button</Button>;
-  return <Button tone="base" emphasis={emphasis === 'solid' ? 'ghost' : emphasis}>Button</Button>;
+  if (tone === 'primary') return <Button tone="primary" emphasis="control-solid">Button</Button>;
+  if (tone === 'destructive') return <Button tone="destructive" emphasis="control-soft">Button</Button>;
+  return <Button tone="base" emphasis={emphasis === 'control-solid' ? 'control-ghost' : emphasis}>Button</Button>;
 }
 
 export const ToneAndEmphasis: Story = {
@@ -302,7 +302,7 @@ export const RenderSwap: Story = {
     await expect(element.tagName).toBe('A');
     await expect(element).toHaveAttribute('data-control', 'action');
     await expect(element).toHaveAttribute('data-tone', 'primary');
-    await expect(element).toHaveAttribute('data-emphasis', 'solid');
+    await expect(element).toHaveAttribute('data-emphasis', 'control-solid');
   },
 };
 

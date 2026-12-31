@@ -48,7 +48,7 @@ function ActivityRow({ item, now }: { item: ActivityItem, now: number }): React.
         </Flex>
       </Table.Cell>
       <Table.Cell>
-        <Badge tone={event.tone} emphasis="solid-subtle">
+        <Badge tone={event.tone} emphasis="control-soft">
           <Icon name={event.icon} /> {event.text}
         </Badge>
       </Table.Cell>

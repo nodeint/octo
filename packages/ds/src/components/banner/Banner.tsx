@@ -40,7 +40,7 @@ function Root({
   variant = 'base',
   tone,
   size = 'md',
-  emphasis = 'solid-subtle',
+  emphasis = 'control-soft',
   bordered = true,
   ...props
 }: Root.Props): React.JSX.Element {
@@ -80,7 +80,7 @@ namespace Root {
   };
 }
 
-function Media({ className, emphasis = 'solid', radius = 'adaptive', ...props }: Media.Props): React.JSX.Element {
+function Media({ className, emphasis = 'control-solid', radius = 'adaptive', ...props }: Media.Props): React.JSX.Element {
   const tone = React.use(ToneContext);
   return (
     <Header.Media

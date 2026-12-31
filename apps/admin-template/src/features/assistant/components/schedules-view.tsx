@@ -44,7 +44,7 @@ export function SchedulesView({ schedules }: SchedulesViewProps): React.JSX.Elem
                 <Table.Cell>{schedule.frequency}</Table.Cell>
                 <Table.Cell>{nextRunFormat.format(new Date(schedule.nextRunAt))} UTC</Table.Cell>
                 <Table.Cell>
-                  <Badge tone={schedule.status === 'active' ? 'success' : 'base'} emphasis="solid-subtle">
+                  <Badge tone={schedule.status === 'active' ? 'success' : 'base'} emphasis="control-soft">
                     {SCHEDULE_STATUS_LABELS[schedule.status]}
                   </Badge>
                 </Table.Cell>

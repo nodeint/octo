@@ -1,10 +1,11 @@
 /*
  * Shared paint emphasis. A theme (primary, destructive, ...) maps its roles onto the --tone-* slots for
  * [data-tone='<theme>'] in its own file; the element's data-emphasis='<emphasis>' then reads only --tone-* here.
- * Emphasis: solid, solid-subtle, ghost, ghost-subtle, outline, outline-subtle, surface, surface-elevate, surface-secondary, field.
+ * Emphasis: control-solid, control-soft, control-ghost, control-subtle, control-outline, control-inset, control-field,
+ * surface, surface-elevate, surface-secondary.
  *
  * Contract: every emphasis declares the full state set, bg, fg and border, each for rest, -hover, -active and -disabled
- * (12 tokens), the way solid does. The rule below maps only the shared tokens that have no state.
+ * (12 tokens), the way control-solid does. The rule below maps only the shared tokens that have no state.
  */
 
 /*
@@ -20,14 +21,14 @@
  * Every painted element resets its text and border colors, so a child does not take its parent's, since custom properties
  * inherit.
  */
-[data-tone] {
+[data-emphasis] {
   --fg: var(--tone-fg);
   --fg-subtle: var(--tone-fg-subtle);
   --fg-muted: var(--tone-fg-muted);
   --border: var(--tone-border);
 }
 
-[data-emphasis='solid'] {
+[data-emphasis='control-solid'] {
   --bg: var(--tone-strong-bg);
   --bg-hover: var(--tone-strong-bg-hover);
   --bg-active: var(--tone-strong-bg);
@@ -42,7 +43,7 @@
   --border-disabled: var(--tone-border-disabled);
 }
 
-[data-emphasis='solid-subtle'] {
+[data-emphasis='control-soft'] {
   --bg: var(--tone-subtle-bg);
   --bg-hover: var(--tone-subtle-bg-hover);
   --bg-active: var(--tone-subtle-bg-active);
@@ -57,8 +58,8 @@
   --border-disabled: var(--tone-border-disabled);
 }
 
-/* ghost: plain at rest (the tone's ghost fill, transparent when it has none), with a background on hover and active. */
-[data-emphasis='ghost'] {
+/* control-ghost: plain at rest (the tone's ghost fill, transparent when it has none), with a background on hover and active. */
+[data-emphasis='control-ghost'] {
   --bg: var(--tone-bg-ghost, transparent);
   --bg-hover: var(--tone-bg-hover);
   --bg-active: var(--tone-bg-active);
@@ -73,8 +74,8 @@
   --border-disabled: var(--tone-border-disabled);
 }
 
-/* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
-[data-emphasis='ghost-subtle'] {
+/* control-subtle: control-ghost with subtle text at rest; hover and active read as control-ghost. */
+[data-emphasis='control-subtle'] {
   --bg: var(--tone-bg-ghost, transparent);
   --bg-hover: var(--tone-bg-hover);
   --bg-active: var(--tone-bg-active);
@@ -89,8 +90,8 @@
   --border-disabled: var(--tone-border-disabled);
 }
 
-/* outline: ghost with the tone's outline fill at rest, so a bordered control reads as an outline; hover and active as ghost. */
-[data-emphasis='outline'] {
+/* control-outline: control-ghost with the tone's outline fill at rest, so a bordered control reads as an outline; hover and active as control-ghost. */
+[data-emphasis='control-outline'] {
   --bg: var(--tone-bg-outline, transparent);
   --bg-hover: var(--tone-bg-hover);
   --bg-active: var(--tone-bg-active);
@@ -104,22 +105,6 @@
   --border-active: var(--tone-border-active);
   --border-disabled: var(--tone-border-disabled);
   --shadow: var(--tone-shadow-control);
-}
-
-/* outline-subtle: outline with subtle text at rest; hover and active read as outline. */
-[data-emphasis='outline-subtle'] {
-  --bg: var(--tone-bg-outline, transparent);
-  --bg-hover: var(--tone-bg-hover);
-  --bg-active: var(--tone-bg-active);
-  --bg-disabled: var(--tone-bg-disabled);
-  --fg: var(--tone-fg-subtle);
-  --fg-hover: var(--tone-fg);
-  --fg-active: var(--tone-fg);
-  --fg-disabled: var(--tone-fg-muted);
-  --border: var(--tone-border);
-  --border-hover: var(--tone-border-hover);
-  --border-active: var(--tone-border-active);
-  --border-disabled: var(--tone-border-disabled);
 }
 
 /*
@@ -160,11 +145,11 @@
 }
 
 /*
- * field: the paint of a text field (input, textarea, select trigger, OTP box, toolbar input, input group). The rest, hover
+ * control-field: the paint of a text field (input, textarea, select trigger, OTP box, toolbar input, input group). The rest, hover
  * and focus fills are the same surface, so a field stays flat on hover and focus; only disabled, a field's border and
  * its text change. Its ring comes from the field recipe (styles/recipes/control.css), not from this emphasis.
  */
-[data-emphasis='field'] {
+[data-emphasis='control-field'] {
   --bg: var(--tone-bg);
   --bg-hover: var(--tone-bg-hover);
   --bg-active: var(--tone-bg-active);
@@ -184,10 +169,10 @@
 }
 
 /*
- * inset: a tinted fill whose rest, hover and active states step toward the lighter active fill, as in a segmented control.
+ * control-inset: a tinted fill whose rest, hover and active states step toward the lighter active fill, as in a segmented control.
  * A tone without its own inset slots falls back to its secondary band and its elevated surface.
  */
-[data-emphasis='inset'] {
+[data-emphasis='control-inset'] {
   --bg: var(--tone-inset-bg, var(--tone-bg-secondary));
   --bg-hover: var(--tone-inset-bg-hover, var(--tone-bg-hover));
   --bg-active: var(--tone-inset-bg-active, var(--tone-bg-elevate, var(--tone-bg)));

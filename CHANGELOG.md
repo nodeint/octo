@@ -2,8 +2,8 @@
 
 ## Unreleased
 
-- `Box` takes a `shadow` boolean: `shadow={false}` turns off the shadow its emphasis sets (`surface-elevate`, `ghost`,
-  `field`). Unset keeps the default.
+- `Box` takes a `shadow` boolean: `shadow={false}` turns off the shadow its emphasis sets (`surface-elevate`, `control-ghost`,
+  `control-field`). Unset keeps the default.
 - **Breaking:** `Box`, `Control` and the components built on them no longer take a `shadow` prop, and the `BoxShadow`
   type is gone. The prop never drew an elevation on `Box` or `Control`, and the `Toast` focus halo was its only reader.
   A component that needs an elevation sets it in its own stylesheet from `--elevation-*`.
@@ -20,6 +20,11 @@
   17.5 or Firefox 120.
 - **Breaking:** the `--tone-contrast-*` and `--base-contrast-*` slots, and the `--<hue>-contrast-bg|fg|border`
   steps, are gone.
+- **Breaking:** the emphasis names are prefixed with `control-` and renamed: `solid` is `control-solid`,
+  `solid-subtle` is `control-soft`, `ghost` is `control-ghost`, `ghost-subtle` is `control-subtle`, `outline` is
+  `control-outline`, `inset` is `control-inset` and `field` is `control-field`. `surface`, `surface-elevate` and
+  `surface-secondary` keep their names.
+  `outline-subtle` is gone. Pass the new names to `emphasis`, `data-emphasis` and the emphasis props of every component.
 - **Breaking:** `Control.Field` is the text field primitive. A field sets `data-control="field"` and reads its size from
   `data-control-size`, the attribute `data-action-size` was. `data-field-size` and `data-field-control` are gone:
   `Input`, `Textarea`, the select trigger, the combobox input, the toolbar input and the OTP slots take `size`, not the
@@ -29,7 +34,7 @@
 - **Breaking:** the `Control` module moves from `@workspace/ds/action` to `@workspace/ds/control`. Import `Control`
   from the new path.
 
-- Add the `field` variant to `Box`: a bordered surface painted with the field emphasis, as a text field is.
+- Add the `field` variant to `Box`: a bordered surface painted with the `control-field` emphasis, as a text field is.
 - `Control.Field` takes `variant`, `tone`, `emphasis` and `bordered`, as `Control.Action` does, so `Input`, `Textarea`,
   `Select.Trigger` and the other text fields can drop their border or change their paint. The field paint is the
   default. `Control.Action`, `Control.Box` and `Control.Field` resolve their paint and border in one mechanism
@@ -38,12 +43,13 @@
   `Root` keep the group's meaning. An `onClick` passed to `Addon` runs before the input is focused, so it no longer
   replaces that.
 - **Breaking:** the `--field-bg`, `--field-bg-hover`, `--field-bg-focus`, `--field-bg-disabled` and `--field-fg` paint
-  tokens are gone. A text field paints from the `field` emphasis, `data-tone="base" data-emphasis="field"`, which
-  `Input`, `Textarea`, `Select.Trigger`, `Toolbar.Input` and `OtpField.Input` set and `InputGroup` takes as its `field` variant.
+  tokens are gone. A text field paints from the `control-field` emphasis,
+  `data-tone="base" data-emphasis="control-field"`, which `Input`, `Textarea`, `Select.Trigger`, `Toolbar.Input` and
+  `OtpField.Input` set and `InputGroup` takes as its `field` variant.
 - **Breaking:** `Box`, `Action`, `Badge`, `Bubble`, `Media` and `Button` no longer take a `material` prop, and the `frost`
   level is gone.
 - **Breaking:** `data-paint` is gone. A painted element carries `data-tone` (the color family) and `data-emphasis`
-  (how it is painted, such as `solid` or `ghost`) instead, and the swatch and theme stylesheets select `data-tone`.
+  (how it is painted, such as `control-solid` or `control-ghost`) instead, and the swatch and theme stylesheets select `data-tone`.
   `Text` and `Icon` set `data-tone` only; `Text` keeps `data-emphasis` for its color level (`strong`, `subtle`, `muted`).
 - **Breaking:** `Tabs.List` takes `layout` instead of `variant`, and the `ListVariant` type is now `ListLayout`. The list
   sets `data-layout` instead of `data-variant`.

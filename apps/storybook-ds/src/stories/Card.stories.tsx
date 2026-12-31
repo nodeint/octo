@@ -38,7 +38,7 @@ function FavoriteAction(): React.JSX.Element {
 
   return (
     <Button
-      tone="base" emphasis="ghost"
+      tone="base" emphasis="control-ghost"
       shape="icon"
       aria-label="Favorite"
       aria-pressed={pressed}

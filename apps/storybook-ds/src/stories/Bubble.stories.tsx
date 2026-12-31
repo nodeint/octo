@@ -82,7 +82,7 @@ export const Variants: Story = {
       <Bubble.Root variant="subtle">
         <Bubble.Content>This one is muted. It uses a lower emphasis color for the chat bubble.</Bubble.Content>
       </Bubble.Root>
-      <Bubble.Root tone="primary" emphasis="solid-subtle" align="end">
+      <Bubble.Root tone="primary" emphasis="control-soft" align="end">
         <Bubble.Content>
           This one pairs the primary tone with a subtle emphasis.
         </Bubble.Content>

@@ -38,7 +38,7 @@ import { Text } from '@workspace/ds/text';
 A swatch color with no border:
 
 ```tsx
-<Badge tone="blue" emphasis="solid-subtle">Beta</Badge>
+<Badge tone="blue" emphasis="control-soft">Beta</Badge>
 ```
 
 A count beside its label:

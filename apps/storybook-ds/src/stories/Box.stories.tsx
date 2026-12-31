@@ -24,7 +24,7 @@ const HEIGHTS = ['xs', 'sm', 'md', 'lg', 'xl', '2xl'] as const;
 const BREAKPOINTS = ['sm', 'md', 'lg'] as const;
 const VISIBILITY_PROPS = ['hideBelow', 'hideFrom'] as const;
 const ALIGN_SELVES = ['start', 'center', 'end', 'stretch', 'baseline'] as const;
-const EMPHASES = ['solid', 'solid-subtle', 'ghost', 'ghost-subtle'] as const;
+const EMPHASES = ['control-solid', 'control-soft', 'control-ghost', 'control-subtle'] as const;
 const VARIANTS = [
   'primary',
   'secondary',
@@ -276,7 +276,7 @@ export const Borders: Story = {
       <Sample bordered borderWidth="0" radius="md" label='bordered borderWidth="0"' />
       <Sample variant="outline" bordered={false} radius="md" label="outline, bordered={false}: border removed" />
       <Sample variant="outline" radius="md" label="outline: border from the preset" />
-      <Sample tone="blue" emphasis="ghost" bordered radius="md" label="blue ghost bordered: paint border color" />
+      <Sample tone="blue" emphasis="control-ghost" bordered radius="md" label="blue ghost bordered: paint border color" />
       <Sample variant="primary" bordered borderWidth="thick" radius="md" label="primary bordered thick" />
     </Stack>
   ),

@@ -122,7 +122,7 @@ function OperationRow(props: OperationRowProps): React.JSX.Element {
       <Stack gap="xxs" flex="1" minWidth="0">
         <Flex align="center" justify="space-between" gap="sm">
           <LinkButton tone="base" render={<Link to={plan.target.to} />}>{plan.target.label}</LinkButton>
-          {state === undefined ? null : <Badge tone={TONES[status]} emphasis="solid-subtle">{OPERATION_STATUS_LABELS[status]}</Badge>}
+          {state === undefined ? null : <Badge tone={TONES[status]} emphasis="control-soft">{OPERATION_STATUS_LABELS[status]}</Badge>}
         </Flex>
         {isValuesShared ? null : <Transition values={values} />}
         {error === null ? null : <Text variant="body-sm" tone="destructive">{error}</Text>}

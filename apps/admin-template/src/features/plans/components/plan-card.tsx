@@ -55,7 +55,7 @@ export function PlanCard(props: PlanCardProps): React.JSX.Element {
           <Card.Description>{plan.description}</Card.Description>
         </Card.HeaderContent>
         <Card.HeaderAction>
-          <Badge tone={plan.status === 'active' ? 'success' : 'base'} emphasis="solid-subtle">
+          <Badge tone={plan.status === 'active' ? 'success' : 'base'} emphasis="control-soft">
             {PLAN_STATUS_LABELS[plan.status]}
           </Badge>
           <PlanActionsMenu {...props} />

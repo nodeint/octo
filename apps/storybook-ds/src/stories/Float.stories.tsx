@@ -69,7 +69,7 @@ export const Demo: Story = {
   render: (args) => (
     <Frame>
       <Float {...args}>
-        <Badge tone="destructive" emphasis="solid">3</Badge>
+        <Badge tone="destructive" emphasis="control-solid">3</Badge>
       </Float>
     </Frame>
   ),
@@ -82,7 +82,7 @@ export const Placements: Story = {
       {(row, column) => (
         <Frame>
           <Float placement={`${row}-${column}`}>
-            <Badge tone="destructive" emphasis="solid">3</Badge>
+            <Badge tone="destructive" emphasis="control-solid">3</Badge>
           </Float>
         </Frame>
       )}
@@ -107,7 +107,7 @@ export const Offsets: Story = {
             offsetY={column === 'offsetY="-8px"' ? '-8px' : undefined}
             offset={column === 'offset="8px"' ? '8px' : undefined}
           >
-            <Badge tone="destructive" emphasis="solid">3</Badge>
+            <Badge tone="destructive" emphasis="control-solid">3</Badge>
           </Float>
         </Frame>
       )}
@@ -122,7 +122,7 @@ export const Inside: Story = {
       {(_row, column) => (
         <Frame>
           <Float placement="top-end" offset="8px" inside={column === 'true'}>
-            <Badge tone="destructive" emphasis="solid">3</Badge>
+            <Badge tone="destructive" emphasis="control-solid">3</Badge>
           </Float>
         </Frame>
       )}
@@ -136,7 +136,7 @@ export const RightToLeft: Story = {
     <Box dir="rtl">
       <Frame>
         <Float placement="top-end">
-          <Badge tone="destructive" emphasis="solid">3</Badge>
+          <Badge tone="destructive" emphasis="control-solid">3</Badge>
         </Float>
       </Frame>
     </Box>

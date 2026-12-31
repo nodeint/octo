@@ -8,18 +8,18 @@ import { Control } from '../control';
 import type { Flex } from '../flex';
 
 type TextButtonUnderline = 'none' | 'hover' | 'always';
-type TextButtonEmphasis = 'ghost' | 'ghost-subtle';
+type TextButtonEmphasis = 'control-ghost' | 'control-subtle';
 /** The presets that stay distinct with no fill and no border; `Button`'s `outline` and `base` read as `ghost`. */
 type TextButtonVariant = 'primary' | 'ghost' | 'subtle' | 'destructive' | 'info' | 'success' | 'warning';
 
 const TEXT_BUTTON_PRESETS: Record<TextButtonVariant, { tone: SurfaceTone, emphasis: TextButtonEmphasis }> = {
-  primary: { tone: 'primary', emphasis: 'ghost' },
-  ghost: { tone: 'base', emphasis: 'ghost' },
-  subtle: { tone: 'base', emphasis: 'ghost-subtle' },
-  destructive: { tone: 'destructive', emphasis: 'ghost' },
-  info: { tone: 'info', emphasis: 'ghost' },
-  success: { tone: 'success', emphasis: 'ghost' },
-  warning: { tone: 'warning', emphasis: 'ghost' },
+  primary: { tone: 'primary', emphasis: 'control-ghost' },
+  ghost: { tone: 'base', emphasis: 'control-ghost' },
+  subtle: { tone: 'base', emphasis: 'control-subtle' },
+  destructive: { tone: 'destructive', emphasis: 'control-ghost' },
+  info: { tone: 'info', emphasis: 'control-ghost' },
+  success: { tone: 'success', emphasis: 'control-ghost' },
+  warning: { tone: 'warning', emphasis: 'control-ghost' },
 };
 
 type TextButtonPaint = {
@@ -70,7 +70,7 @@ function TextButton({
 }: TextButton.Props): React.JSX.Element {
   const paint = tone === undefined && emphasis === undefined
     ? TEXT_BUTTON_PRESETS[variant]
-    : { tone: tone ?? 'primary', emphasis: emphasis ?? 'ghost' };
+    : { tone: tone ?? 'primary', emphasis: emphasis ?? 'control-ghost' };
   return (
     <Control.Action<'button'>
       data-text-button="root"

@@ -6,9 +6,9 @@ export function AuthTerms(): React.ReactElement {
   return (
     <Text variant="body-sm" emphasis="subtle" align="center">
       {'By clicking continue, you agree to our '}
-      <LinkButton href="#" tone="base" emphasis="ghost-subtle" underline="always">Terms of Service</LinkButton>
+      <LinkButton href="#" tone="base" emphasis="control-subtle" underline="always">Terms of Service</LinkButton>
       {' and '}
-      <LinkButton href="#" tone="base" emphasis="ghost-subtle" underline="always">Privacy Policy</LinkButton>
+      <LinkButton href="#" tone="base" emphasis="control-subtle" underline="always">Privacy Policy</LinkButton>
       .
     </Text>
   );

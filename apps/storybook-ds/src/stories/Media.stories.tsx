@@ -21,7 +21,7 @@ const VARIANTS = [
   'subtle',
 ] as const;
 const TONES = [...SEMANTIC_TONES, ...SWATCH_TONES] as const;
-const EMPHASES = ['solid', 'solid-subtle', 'ghost', 'ghost-subtle'] as const;
+const EMPHASES = ['control-solid', 'control-soft', 'control-ghost', 'control-subtle'] as const;
 
 function picture(color: string): string {
   const svg =

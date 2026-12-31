@@ -36,7 +36,7 @@ type SwatchTone =
   | 'olive'
   | 'sand'
 type SurfaceTone = 'base' | 'primary' | 'destructive' | 'success' | 'warning' | 'info' | SwatchTone
-type SurfaceEmphasis = 'solid' | 'solid-subtle' | 'ghost' | 'ghost-subtle' | 'outline' | 'outline-subtle' | 'surface' | 'surface-elevate' | 'surface-secondary' | 'field' | 'inset';
+type SurfaceEmphasis = 'control-solid' | 'control-soft' | 'control-ghost' | 'control-subtle' | 'control-outline' | 'surface' | 'surface-elevate' | 'surface-secondary' | 'control-field' | 'control-inset';
 
 type SurfaceVariant =
   | 'primary'
@@ -58,16 +58,16 @@ type SurfacePaint =
   | ({ variant?: SurfaceVariant } & SurfaceAxes)
 
 const SURFACE_PRESETS: Record<SurfaceVariant, Preset<SurfaceTone, SurfaceEmphasis>> = {
-  primary: { tone: 'primary', emphasis: 'solid' },
+  primary: { tone: 'primary', emphasis: 'control-solid' },
   secondary: { tone: 'base', emphasis: 'surface-secondary' },
-  destructive: { tone: 'destructive', emphasis: 'solid-subtle' },
-  outline: { tone: 'base', emphasis: 'ghost', bordered: true },
-  plain: { tone: 'base', emphasis: 'ghost' },
-  subtle: { tone: 'base', emphasis: 'ghost-subtle' },
-  success: { tone: 'success', emphasis: 'solid-subtle' },
-  warning: { tone: 'warning', emphasis: 'solid-subtle' },
-  info: { tone: 'info', emphasis: 'solid-subtle' },
-  field: { tone: 'base', emphasis: 'field', bordered: true },
+  destructive: { tone: 'destructive', emphasis: 'control-soft' },
+  outline: { tone: 'base', emphasis: 'control-ghost', bordered: true },
+  plain: { tone: 'base', emphasis: 'control-ghost' },
+  subtle: { tone: 'base', emphasis: 'control-subtle' },
+  success: { tone: 'success', emphasis: 'control-soft' },
+  warning: { tone: 'warning', emphasis: 'control-soft' },
+  info: { tone: 'info', emphasis: 'control-soft' },
+  field: { tone: 'base', emphasis: 'control-field', bordered: true },
 };
 
 /** Resolve a surface preset or axis pair; `fallback` is the component's default preset. */

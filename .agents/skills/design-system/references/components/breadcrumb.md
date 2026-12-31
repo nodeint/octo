@@ -19,7 +19,7 @@ Source: `packages/ds/src/components/breadcrumb/Breadcrumb.tsx`.
 | `Root` | `<nav>` | Has `aria-label="breadcrumb"`; pass your own to replace it |
 | `List` | `<ol>` | A horizontal [`Stack`](stack.md) with `gap="sm"` |
 | `Item` | `<li>` | A horizontal [`Stack`](stack.md) with `gap="sm"` |
-| `Link` | `<a>` | A [`LinkButton`](link-button.md) with `tone="base"` and `emphasis="ghost-subtle"` |
+| `Link` | `<a>` | A [`LinkButton`](link-button.md) with `tone="base"` and `emphasis="control-subtle"` |
 | `Button` | `<button>` | A [`TextButton`](text-button.md) with `variant="subtle"` |
 | `Page` | `<span>` | The current page: `role="link"`, `aria-disabled="true"`, and `aria-current="page"` |
 | `Separator` | `<li>` | Hidden from assistive technology; shows a `chevron-right` [`Icon`](icon.md) by default |

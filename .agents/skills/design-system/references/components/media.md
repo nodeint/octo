@@ -44,12 +44,12 @@ Default `md`. A `ratio` other than `1:1` keeps the step as the width and lets th
 | `variant` | Tone | Emphasis |
 | --- | --- | --- |
 | `secondary` | `base` | `surface-secondary` |
-| `primary` | `primary` | `solid` |
+| `primary` | `primary` | `control-solid` |
 | `contrast` | `base` | `contrast` |
-| `outline` | `base` | `ghost`, bordered |
-| `plain` | `base` | `ghost` |
-| `subtle` | `base` | `ghost-subtle` |
-| `destructive`, `success`, `warning`, `info` | Its own name | `solid-subtle` |
+| `outline` | `base` | `control-ghost`, bordered |
+| `plain` | `base` | `control-ghost` |
+| `subtle` | `base` | `control-subtle` |
+| `destructive`, `success`, `warning`, `info` | Its own name | `control-soft` |
 
 ## Examples
 

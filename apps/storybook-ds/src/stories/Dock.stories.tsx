@@ -76,7 +76,7 @@ function AnchoredBar({ width, ...props }: BarProps & { width: number }): React.J
         radius="md"
         p="lg"
         tone="primary"
-        emphasis="solid-subtle"
+        emphasis="control-soft"
         style={{ width, height: 240 }}
       >
         <Stack gap="xs">

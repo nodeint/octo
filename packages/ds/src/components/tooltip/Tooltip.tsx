@@ -113,7 +113,7 @@ function Popup({ className, ...props }: Popup.Props): React.JSX.Element {
       data-tooltip="popup"
       data-popup="popup"
       data-tone="base"
-      data-emphasis="ghost"
+      data-emphasis="control-ghost"
       className={className}
       {...props}
     />

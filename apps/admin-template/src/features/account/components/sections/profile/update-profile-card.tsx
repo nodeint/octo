@@ -74,7 +74,7 @@ function PictureField({ user, picture, error }: {
               Upload
             </Button>
             {picture.avatarUrl === null ? null : (
-              <Button tone="destructive" emphasis="ghost" size="sm" disabled={picture.isReading} onClick={picture.remove}>
+              <Button tone="destructive" emphasis="control-ghost" size="sm" disabled={picture.isReading} onClick={picture.remove}>
                 Remove
               </Button>
             )}

@@ -44,9 +44,9 @@ Set two attributes on an element:
 
 - `data-tone="<theme>"`: one of `primary`, `base`, `destructive`, `info`, `success`, `warning`.
   Each theme file maps its roles onto the `--tone-*` slots for its own `data-tone`.
-- `data-emphasis="<emphasis>"`: one of `contrast`, `solid`, `solid-subtle`, `ghost`, `ghost-subtle`,
-  `surface`, `surface-elevate`, `surface-secondary`, `field`.
-  `field` is the paint of a text field (input, textarea, select trigger, toolbar input, OTP box, input group): it reads
+- `data-emphasis="<emphasis>"`: one of `contrast`, `control-solid`, `control-soft`, `control-ghost`, `control-subtle`,
+  `surface`, `surface-elevate`, `surface-secondary`, `control-field`.
+  `control-field` is the paint of a text field (input, textarea, select trigger, toolbar input, OTP box, input group): it reads
   `data-tone="base"` and sets the field slots, so a field element carries both attributes.
 
 `theme/emphasis.css` reads only `--tone-*` slots. Each emphasis declares a bg, fg, and border token for

@@ -10,7 +10,7 @@ const ROLE_VARIANTS: Readonly<Record<UserRole, Badge.Variant>> = {
 };
 
 export function StatusBadge({ status }: { status: UserStatus }): React.JSX.Element {
-  return <Badge tone={STATUS_TONES[status]} emphasis="solid-subtle">{STATUS_LABELS[status]}</Badge>;
+  return <Badge tone={STATUS_TONES[status]} emphasis="control-soft">{STATUS_LABELS[status]}</Badge>;
 }
 
 export function RoleBadge({ role }: { role: UserRole }): React.JSX.Element {

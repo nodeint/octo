@@ -53,7 +53,7 @@ function Fallback({
   className,
   render,
   tone,
-  emphasis = 'solid-subtle',
+  emphasis = 'control-soft',
   ...props
 }: Fallback.Props): React.JSX.Element {
   const paint = tone === undefined ? <Box variant="secondary" /> : <Box tone={tone} emphasis={emphasis} />;

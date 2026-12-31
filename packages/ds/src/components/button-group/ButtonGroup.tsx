@@ -7,9 +7,9 @@ type Variant = 'outline' | 'secondary' | 'primary'
 type Size = 'xs' | 'sm' | 'md' | 'lg'
 
 const VARIANT_PAINT: Record<Variant, { tone: SurfaceTone, emphasis: SurfaceEmphasis, bordered: boolean }> = {
-  outline: { tone: 'base', emphasis: 'ghost', bordered: true },
-  secondary: { tone: 'base', emphasis: 'solid-subtle', bordered: false },
-  primary: { tone: 'primary', emphasis: 'solid', bordered: false },
+  outline: { tone: 'base', emphasis: 'control-ghost', bordered: true },
+  secondary: { tone: 'base', emphasis: 'control-soft', bordered: false },
+  primary: { tone: 'primary', emphasis: 'control-solid', bordered: false },
 };
 
 /** A strip of buttons joined edge to edge. The group owns the paint and the one border. */

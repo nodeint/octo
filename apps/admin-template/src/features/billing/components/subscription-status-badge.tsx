@@ -11,5 +11,5 @@ const TONES: Readonly<Record<SubscriptionStatus, Dot.Tone>> = {
 };
 
 export function SubscriptionStatusBadge({ status }: { status: SubscriptionStatus }): React.JSX.Element {
-  return <Badge tone={TONES[status]} emphasis="solid-subtle">{SUBSCRIPTION_STATUS_LABELS[status]}</Badge>;
+  return <Badge tone={TONES[status]} emphasis="control-soft">{SUBSCRIPTION_STATUS_LABELS[status]}</Badge>;
 }

@@ -27,19 +27,19 @@ so it never submits a form unless `type="submit"`.
 
 | `variant` | Tone | Emphasis | Use for |
 | --- | --- | --- | --- |
-| `primary` | `primary` | `solid` | The main action of a view |
+| `primary` | `primary` | `control-solid` | The main action of a view |
 | `contrast` | `base` | `contrast` | A high-contrast alternative to primary |
-| `base` | `base` | `solid-subtle` | A supporting action |
-| `outline` | `base` | `ghost`, bordered | A bordered supporting action |
-| `ghost` | `base` | `ghost` | A low-emphasis action with no border |
-| `subtle` | `base` | `ghost-subtle` | The quietest action |
-| `destructive` | `destructive` | `solid-subtle` | A destructive action |
+| `base` | `base` | `control-soft` | A supporting action |
+| `outline` | `base` | `control-ghost`, bordered | A bordered supporting action |
+| `ghost` | `base` | `control-ghost` | A low-emphasis action with no border |
+| `subtle` | `base` | `control-subtle` | The quietest action |
+| `destructive` | `destructive` | `control-soft` | A destructive action |
 
 Approved `tone` and `emphasis` pairs:
 
-- `primary` with `solid`.
-- `base` with `solid-subtle`, `ghost`, `ghost-subtle`, or `contrast`.
-- `destructive` with `solid-subtle` or `ghost`.
+- `primary` with `control-solid`.
+- `base` with `control-soft`, `control-ghost`, `control-subtle`, or `contrast`.
+- `destructive` with `control-soft` or `control-ghost`.
 
 ## Examples
 

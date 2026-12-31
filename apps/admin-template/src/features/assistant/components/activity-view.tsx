@@ -24,7 +24,7 @@ const TONES: Readonly<Record<ActivityState, Dot.Tone>> = {
 function StateCell({ entry }: { entry: ActivityEntry }): React.JSX.Element {
   return (
     <Stack gap="xxs" align="start">
-      <Badge tone={TONES[entry.state]} emphasis="solid-subtle">{ACTIVITY_STATE_LABELS[entry.state]}</Badge>
+      <Badge tone={TONES[entry.state]} emphasis="control-soft">{ACTIVITY_STATE_LABELS[entry.state]}</Badge>
       {entry.error === null ? null : <Text variant="caption" emphasis="muted">{entry.error}</Text>}
     </Stack>
   );

@@ -26,7 +26,7 @@ const meta = {
   component: Toolbar.Root,
   tags: ['autodocs'],
   argTypes: {
-    emphasis: { control: 'inline-radio', options: ['surface', 'solid-subtle', 'ghost'] },
+    emphasis: { control: 'inline-radio', options: ['surface', 'control-soft', 'control-ghost'] },
     size: { control: 'inline-radio', options: ['xs', 'sm', 'md', 'lg'] },
   },
 } satisfies Meta<typeof Toolbar.Root>;
@@ -111,11 +111,11 @@ export const WithMenu: Story = {
         <Toolbar.Text>3 selected</Toolbar.Text>
         <Toolbar.Menu>
           <Toolbar.Button value="disable"><Icon name="octagon-x" />Disable</Toolbar.Button>
-          <Toolbar.Button value="delete" tone="destructive" emphasis="ghost"><Icon name="trash-2" />Delete</Toolbar.Button>
+          <Toolbar.Button value="delete" tone="destructive" emphasis="control-ghost"><Icon name="trash-2" />Delete</Toolbar.Button>
           <Toolbar.MenuTrigger aria-label="More actions" />
           <Toolbar.MenuContent>
             <Toolbar.MenuButton value="disable"><Icon name="octagon-x" />Disable</Toolbar.MenuButton>
-            <Toolbar.MenuButton value="delete" tone="destructive" emphasis="ghost"><Icon name="trash-2" />Delete</Toolbar.MenuButton>
+            <Toolbar.MenuButton value="delete" tone="destructive" emphasis="control-ghost"><Icon name="trash-2" />Delete</Toolbar.MenuButton>
           </Toolbar.MenuContent>
         </Toolbar.Menu>
       </Toolbar.Root>

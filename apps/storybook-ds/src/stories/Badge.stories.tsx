@@ -58,10 +58,10 @@ export const Sizes: Story = {
 };
 
 export const Tones: Story = {
-  parameters: { docs: { description: { story: 'A `tone` with `emphasis="solid-subtle"` paints any swatch and draws no border.' } } },
+  parameters: { docs: { description: { story: 'A `tone` with `emphasis="control-soft"` paints any swatch and draws no border.' } } },
   render: () => (
     <Matrix rows={TONES} columns={['badge']}>
-      {(tone) => <Badge tone={tone} emphasis="solid-subtle">{tone}</Badge>}
+      {(tone) => <Badge tone={tone} emphasis="control-soft">{tone}</Badge>}
     </Matrix>
   ),
 };
@@ -74,7 +74,7 @@ export const Bordered: Story = {
         const bordered = column === 'unset' ? undefined : column === 'true';
         return row === 'outline'
           ? <Badge variant="outline" bordered={bordered}>Badge</Badge>
-          : <Badge tone="blue" emphasis="solid-subtle" bordered={bordered}>Badge</Badge>;
+          : <Badge tone="blue" emphasis="control-soft" bordered={bordered}>Badge</Badge>;
       }}
     </Matrix>
   ),

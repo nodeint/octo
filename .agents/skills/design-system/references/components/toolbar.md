@@ -81,11 +81,11 @@ A selection strip that folds its actions when the space runs out:
   <Toolbar.Separator bleed />
   <Toolbar.Menu>
     <Toolbar.Button value="disable">Disable</Toolbar.Button>
-    <Toolbar.Button value="delete" tone="destructive" emphasis="ghost">Delete</Toolbar.Button>
+    <Toolbar.Button value="delete" tone="destructive" emphasis="control-ghost">Delete</Toolbar.Button>
     <Toolbar.MenuTrigger aria-label="More actions" />
     <Toolbar.MenuContent>
       <Toolbar.MenuButton value="disable">Disable</Toolbar.MenuButton>
-      <Toolbar.MenuButton value="delete" tone="destructive" emphasis="ghost">Delete</Toolbar.MenuButton>
+      <Toolbar.MenuButton value="delete" tone="destructive" emphasis="control-ghost">Delete</Toolbar.MenuButton>
     </Toolbar.MenuContent>
   </Toolbar.Menu>
 </Toolbar.Root>

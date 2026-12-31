@@ -270,9 +270,10 @@ namespace Action {
 }
 
 /**
- * A text field: an input, a textarea, a select trigger or a combobox input. It paints the `field` emphasis and takes
- * its height, inset, gap and radius from the same size set as an action (`--control-*` in Control.css). `render` names
- * the element it becomes, such as `<input />` or a Base UI primitive; the field's attributes merge into it.
+ * A text field: an input, a textarea, a select trigger or a combobox input. It paints the `control-field` emphasis
+ * and takes its height, inset, gap and radius from the same size set as an action (`--control-*` in Control.css).
+ * `render` names the element it becomes, such as `<input />` or a Base UI primitive; the field's attributes merge into
+ * it.
  * Without `size` it takes the size of its parent. Its paint is the `field` variant unless it takes a `variant`, or a
  * `tone` with an `emphasis`, as an action does. It draws the border its paint draws; `bordered` overrides it, and
  * `bordered={false}` keeps the border's space without its color.

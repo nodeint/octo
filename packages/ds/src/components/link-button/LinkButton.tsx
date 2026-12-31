@@ -2,10 +2,10 @@ import type { SurfaceTone } from '../../lib/paint';
 import { Text } from '../text';
 
 type LinkButtonUnderline = 'none' | 'hover' | 'always';
-type LinkButtonEmphasis = 'ghost' | 'ghost-subtle';
+type LinkButtonEmphasis = 'control-ghost' | 'control-subtle';
 
 /** The `Text` emphasis each link emphasis rests at. */
-const TEXT_EMPHASIS = { 'ghost': 'strong', 'ghost-subtle': 'subtle' } as const;
+const TEXT_EMPHASIS = { 'control-ghost': 'strong', 'control-subtle': 'subtle' } as const;
 
 type LinkButtonProps = Omit<Text.Props<'a'>, 'tone' | 'emphasis'> & {
   /** The paint tone. Default `primary`. */
@@ -30,7 +30,7 @@ type LinkButtonProps = Omit<Text.Props<'a'>, 'tone' | 'emphasis'> & {
  */
 function LinkButton({
   tone = 'primary',
-  emphasis = 'ghost',
+  emphasis = 'control-ghost',
   underline = 'hover',
   render,
   ...props

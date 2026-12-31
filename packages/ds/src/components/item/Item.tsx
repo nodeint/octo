@@ -105,7 +105,7 @@ function Root({
         align="center"
         wrap
         tone="base"
-        emphasis="ghost"
+        emphasis="control-ghost"
         bordered={groupSize === null ? true : undefined}
         width="full"
         radius={groupSize === null ? box.radius : '0'}

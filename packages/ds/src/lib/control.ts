@@ -10,17 +10,17 @@ import { type Preset, type ResolvedPaint, resolvePreset, type SurfaceTone } from
  * tone and an emphasis. `field` is the paint of a text field, the default of Control.Field.
  */
 type ControlVariant = 'primary' | 'outline' | 'base' | 'ghost' | 'subtle' | 'destructive' | 'field';
-type ControlEmphasis = 'solid' | 'solid-subtle' | 'surface' | 'ghost' | 'ghost-subtle' | 'outline' | 'outline-subtle' | 'field';
+type ControlEmphasis = 'control-solid' | 'control-soft' | 'surface' | 'control-ghost' | 'control-subtle' | 'control-outline' | 'control-field';
 type ControlPaint = { variant?: ControlVariant, tone?: SurfaceTone, emphasis?: ControlEmphasis };
 
 const CONTROL_PRESETS: Record<ControlVariant, Preset<SurfaceTone, ControlEmphasis>> = {
-  primary: { tone: 'primary', emphasis: 'solid' },
-  base: { tone: 'base', emphasis: 'solid-subtle' },
-  outline: { tone: 'base', emphasis: 'outline', bordered: true },
-  ghost: { tone: 'base', emphasis: 'ghost' },
-  subtle: { tone: 'base', emphasis: 'outline-subtle', bordered: true },
-  destructive: { tone: 'destructive', emphasis: 'solid-subtle' },
-  field: { tone: 'base', emphasis: 'field', bordered: true },
+  primary: { tone: 'primary', emphasis: 'control-solid' },
+  base: { tone: 'base', emphasis: 'control-soft' },
+  outline: { tone: 'base', emphasis: 'control-outline', bordered: true },
+  ghost: { tone: 'base', emphasis: 'control-ghost' },
+  subtle: { tone: 'base', emphasis: 'control-subtle', bordered: true },
+  destructive: { tone: 'destructive', emphasis: 'control-soft' },
+  field: { tone: 'base', emphasis: 'control-field', bordered: true },
 };
 
 /** Resolve a control preset or tone and emphasis pair; `fallback` is the component's default preset. */
@@ -33,16 +33,16 @@ function resolveControlPaint(
 
 /** Every tone an action can be painted with; the curated components narrow it (see `ActionAxes`). */
 type ActionTone = SurfaceTone
-type ActionEmphasis = Exclude<ControlEmphasis, 'field'>
+type ActionEmphasis = Exclude<ControlEmphasis, 'control-field'>
 
 type ActionVariant = Exclude<ControlVariant, 'field'>
 type ToggleEmphasis = 'ghost'
 
 /** The tone and emphasis pairs that `Button` and the controls built on it expose. */
 type ActionAxes =
-  | { tone: 'primary', emphasis: 'solid' }
-  | { tone: 'base', emphasis: 'solid-subtle' | 'surface' | 'ghost' | 'ghost-subtle' | 'outline' | 'outline-subtle' }
-  | { tone: 'destructive', emphasis: 'solid-subtle' | 'ghost' }
+  | { tone: 'primary', emphasis: 'control-solid' }
+  | { tone: 'base', emphasis: 'control-soft' | 'surface' | 'control-ghost' | 'control-subtle' | 'control-outline' }
+  | { tone: 'destructive', emphasis: 'control-soft' | 'control-ghost' }
 
 /** What `Action` accepts: a preset, or any tone with any emphasis. */
 type ActionPaint = { variant?: ActionVariant, tone?: ActionTone, emphasis?: ActionEmphasis }

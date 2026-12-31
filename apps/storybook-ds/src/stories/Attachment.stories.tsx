@@ -302,7 +302,7 @@ export const Playground: Story = {
         <Attachment.Description>PDF · 2.4 MB</Attachment.Description>
       </Attachment.Content>
       <Attachment.Actions>
-        <Button tone="base" emphasis="ghost" size="xs">
+        <Button tone="base" emphasis="control-ghost" size="xs">
           Open
         </Button>
       </Attachment.Actions>
