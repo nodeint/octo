@@ -23,7 +23,6 @@ import type {
   BoxPaddingSide,
   BoxPosition,
   BoxRadius,
-  BoxShadow,
   BoxStyleProps,
   BoxWidth,
   BoxZ,
@@ -91,19 +90,18 @@ type BoxBaseProps<Element extends React.ElementType = 'div'> = useRender.Compone
  */
 type BoxProps<Element extends React.ElementType = 'div'> = BoxBaseProps<Element>;
 
-/** The tone, emphasis, edge and shadow a box draws: its own `bordered` and `shadow`, else its paint. */
+/** The tone, emphasis and edge a box draws: its own `bordered`, else its paint. */
 function resolveBoxPaint(
   input: BoxPaint,
-  { bordered, shadow }: { bordered: BoxBordered | undefined, shadow: BoxShadow | undefined }
+  { bordered }: { bordered: BoxBordered | undefined }
 ): {
   tone: SurfaceTone | undefined
   emphasis: SurfaceEmphasis | undefined
   edge: BoxBordered | undefined
-  shadow: BoxShadow | undefined
 } {
   const isUnpainted = input.variant === undefined && input.tone === undefined && input.emphasis === undefined;
   if (isUnpainted) {
-    return { tone: undefined, emphasis: undefined, edge: bordered, shadow };
+    return { tone: undefined, emphasis: undefined, edge: bordered };
   }
   const axes = input.variant === undefined
     ? { tone: input.tone ?? 'base', emphasis: input.emphasis ?? 'surface' } as const
@@ -113,7 +111,6 @@ function resolveBoxPaint(
     tone: resolved.tone,
     emphasis: resolved.emphasis,
     edge: bordered ?? (resolved.bordered ? true : undefined),
-    shadow: shadow ?? resolved.shadow,
   };
 }
 
@@ -150,7 +147,6 @@ function Box({
   radiusTopEnd,
   radiusBottomStart,
   radiusBottomEnd,
-  shadow,
   z,
   position, top, bottom,
   overflow,
@@ -178,7 +174,7 @@ function Box({
     defaultTagName: 'div',
     props: mergeProps<'div'>({ 'data-box': 'root', 'data-box-scale': 'surface', 'data-glass': resolveBoxGlass(glass), className } as React.ComponentProps<'div'>, splitMargin(props).rest),
     state: toBoxState({
-      ...resolveBoxPaint({ variant, tone, emphasis }, { bordered, shadow }),
+      ...resolveBoxPaint({ variant, tone, emphasis }, { bordered }),
       contrast,
       ...splitMargin(props).margin,
       bleed,
@@ -236,7 +232,6 @@ namespace Box {
   export type Paint = BoxPaint;
   export type Position = BoxPosition;
   export type Radius = BoxRadius;
-  export type Shadow = BoxShadow;
   export type TextAlign = TextAlignment;
   export type Height = BoxHeight;
   export type Width = BoxWidth;

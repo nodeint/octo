@@ -29,7 +29,6 @@ function Root({ open = true, children, ...props }: Root.Props): React.JSX.Elemen
       inert={!open}
       position="fixed"
       z="floating"
-      shadow="floating"
       radius="md"
       {...props}
     >

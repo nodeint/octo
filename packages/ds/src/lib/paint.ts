@@ -4,8 +4,6 @@
  * An element carries them as `data-tone` and `data-emphasis`; the CSS sets live in styles/theme/.
  */
 
-import type { BoxShadow } from '../types';
-
 /** Omit that keeps each member of a union, so the preset or axes choice survives. */
 type OmitFromUnion<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never
 
@@ -80,16 +78,14 @@ function resolveSurfacePaint(
   return resolvePreset(SURFACE_PRESETS, paint, fallback);
 }
 
-/** A preset: an approved tone and emphasis pair, whether it draws a border, and the shadow it casts. */
-type Preset<T, E> = { tone: T, emphasis: E, bordered?: true, shadow?: BoxShadow }
+/** A preset: an approved tone and emphasis pair, and whether it draws a border. */
+type Preset<T, E> = { tone: T, emphasis: E, bordered?: true }
 
 interface ResolvedPaint<T = SurfaceTone, E = SurfaceEmphasis> {
   tone: T
   emphasis: E
   /** Whether the preset draws its border; the paint always carries the border color. */
   bordered: boolean
-  /** The elevation of the preset, if it casts one; Box and Control draw it. */
-  shadow?: BoxShadow
 }
 
 /** Resolve a preset name or a tone and emphasis pair; `fallback` is the component's default preset. */

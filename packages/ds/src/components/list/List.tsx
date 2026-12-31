@@ -41,7 +41,6 @@ function PopupContent({ width = 'sm', ...props }: PopupContent.Props): React.JSX
       p="xs"
       gap="xs"
       radius="md"
-      shadow="floating"
       bordered={true}
       maxHeight="available"
       overflowY="auto"

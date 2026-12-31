@@ -78,7 +78,6 @@ const meta = {
     minHeight: { control: 'select', options: [undefined, ...HEIGHTS, 'full', 'screen'] , description: 'The shortest the box shrinks: a step of the `--surface-h-*` scale, `full`, or `screen` for the viewport height.' },
     borderWidth: { control: 'inline-radio', options: [undefined, '0', 'thin', 'thick'] , description: 'The border width; applies only to `bordered`.' },
     borderType: { control: 'inline-radio', options: [undefined, 'solid', 'dashed', 'dotted'] , description: 'The border line style; applies only to `bordered`.' },
-    shadow: { control: 'inline-radio', options: [undefined, 'none', 'resting', 'raised', 'floating', 'overlay'] , description: 'The elevation role.' },
     z: { control: 'inline-radio', options: [undefined, ...ZS], description: 'The stacking step. Takes effect on a positioned box or a flex or grid item.' },
     position: { control: 'inline-radio', options: [undefined, ...POSITIONS], description: 'The positioning scheme. `relative` anchors a `Float` inside the box.' },
     top: { control: 'inline-radio', options: [undefined, '0'], description: 'The offset from the top edge of a positioned box. A `sticky` box needs one to stick.' },
@@ -116,7 +115,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'The base surface and spacing primitive: paint, border, radius, shadow, padding and size on one element. '
+          'The base surface and spacing primitive: paint, border, radius, padding and size on one element. '
           + 'Use Stack, Flex or Grid to lay out children. `gap` applies only to a flex or grid box, so a plain Box ignores it.',
       },
     },
@@ -130,10 +129,10 @@ type Story = StoryObj<typeof meta>;
 export const Demo: Story = {
   parameters: {
     storyWidth: 'md',
-    docs: { description: { story: 'A painted, bordered box, with controls for its paint, radius, shadow and padding.' } },
+    docs: { description: { story: 'A painted, bordered box, with controls for its paint, radius and padding.' } },
   },
-  args: { variant: 'outline', bordered: true, radius: 'md', shadow: 'resting', p: 'lg' },
-  render: (args) => <Sample {...args} label="A box with paint, radius and shadow." />,
+  args: { variant: 'outline', bordered: true, radius: 'md', p: 'lg' },
+  render: (args) => <Sample {...args} label="A box with paint, radius and padding." />,
 };
 
 export const Variants: Story = {
@@ -329,24 +328,6 @@ export const InlineBorders: Story = {
           <Sample bordered="end" label='bordered="end"' />
           <Sample bordered="left" label='bordered="left"' />
         </Stack>
-      ))}
-    </Stack>
-  ),
-};
-
-export const Shadows: Story = {
-  parameters: {
-    storyWidth: 'md',
-    docs: {
-      description: {
-        story: '`shadow` sets the elevation role, and `none` clears an elevation inherited from a parent.',
-      },
-    },
-  },
-  render: () => (
-    <Stack gap="xl">
-      {(['none', 'resting', 'raised', 'floating', 'overlay'] as const).map((shadow) => (
-        <Sample key={shadow} shadow={shadow} radius="md" label={`shadow="${shadow}"`} />
       ))}
     </Stack>
   ),
@@ -818,7 +799,7 @@ export const Composition: Story = {
     },
   },
   render: () => (
-    <Box bordered radius="md" shadow="raised" p="xl" style={{ overflow: 'hidden' }}>
+    <Box bordered radius="md" p="xl" style={{ overflow: 'hidden' }}>
       <Stack>
         <Box bleed="top" variant="secondary" px="inset" py="md">
           <Text render={<strong />}>Panel title</Text>

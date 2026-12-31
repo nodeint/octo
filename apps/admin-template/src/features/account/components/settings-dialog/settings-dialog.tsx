@@ -56,7 +56,7 @@ function DesktopSettings({ user, section, onSelect }: SettingsViewProps): React.
   return (
     <Flex flex="fill" align="stretch" overflow="hidden">
       <Sidebar.Provider>
-        <Sidebar.Root label="Account settings" shadow="none" width='md' p="lg" gap="sm">
+        <Sidebar.Root label="Account settings" width='md' p="lg" gap="sm">
           <Sidebar.Header>
             <Sidebar.HeaderContent>
               <Dialog.Title
@@ -84,7 +84,7 @@ function DesktopSettings({ user, section, onSelect }: SettingsViewProps): React.
           </Sidebar.Content>
         </Sidebar.Root>
       </Sidebar.Provider>
-      <Panel.Root flex="fill" radius="0" bordered={false} shadow="none" tone="base" emphasis="surface-elevate" p="lg" gap="md">
+      <Panel.Root flex="fill" radius="0" bordered={false} tone="base" emphasis="surface-elevate" p="lg" gap="md">
         <Panel.Header>
           <Panel.HeaderContent>
             <Panel.HeaderTitle>{label}</Panel.HeaderTitle>

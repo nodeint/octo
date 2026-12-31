@@ -106,13 +106,11 @@ function resolveControlBoxPaint(
 ): {
   paint: { tone: SurfaceTone, emphasis: SurfaceEmphasis }
   edge: BoxStyles.Bordered | undefined
-  shadow: BoxStyles.Shadow | undefined
 } {
   const resolved = resolveControlPaint(input, fallback);
   return {
     paint: { tone: resolved.tone, emphasis: resolved.emphasis },
     edge: bordered ?? (resolved.bordered ? true : undefined),
-    shadow: resolved.shadow,
   };
 }
 
@@ -168,7 +166,7 @@ function renderAction({
   variant, tone, emphasis, contrast, size, shape, justify, underline, flush, bleed, width, height,
   radius, radiusTop, radiusBottom, radiusStart, radiusEnd,
   radiusTopStart, radiusTopEnd, radiusBottomStart, radiusBottomEnd,
-  shadow, z, position, top, bottom, overflow, overflowX, overflowY, flex, alignSelf, gap,
+  z, position, top, bottom, overflow, overflowX, overflowY, flex, alignSelf, gap,
   p, px, py, pt, pb, ps, pe, m, mx, my, mt, mb, ms, me, bordered, borderWidth, borderType,
   className, render, glass,
   ...props
@@ -201,7 +199,6 @@ function renderAction({
       radiusTopEnd,
       radiusBottomStart,
       radiusBottomEnd,
-      shadow: shadow ?? resolved.shadow,
       z,
       position,
       top, bottom,

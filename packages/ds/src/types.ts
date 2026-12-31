@@ -18,7 +18,6 @@ type BoxBorderType = 'solid' | 'dashed' | 'dotted';
 type BoxBordered = boolean | BoxBorderSide | 'overlay';
 /** The axis a box separates its children along: `y` for stacked children, `x` for side by side ones. */
 type BoxDivided = 'x' | 'y';
-type BoxShadow = 'none' | 'resting' | 'raised' | 'floating' | 'overlay';
 /** A step of the gap scale; `0` removes the gap. */
 type BoxGap = 0 | '0' | 'xxs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl';
 
@@ -106,8 +105,6 @@ type BoxStyleProps = {
   radiusBottomStart?: BoxRadius;
   /** The block end, inline end corner. Wins over a side and `radius`. */
   radiusBottomEnd?: BoxRadius;
-  /** The elevation role; `none` clears an inherited elevation. */
-  shadow?: BoxShadow;
   /** The stacking step. Takes effect on a positioned box or a flex or grid item; see `BoxZ`. */
   z?: BoxZ;
   /** The positioning scheme. `relative` makes the box the anchor of a `Float` inside it. */
@@ -212,7 +209,6 @@ export type {
   BoxPaddingSide,
   BoxPosition,
   BoxRadius,
-  BoxShadow,
   BoxStyleProps,
   BoxWidth,
   BoxZ,

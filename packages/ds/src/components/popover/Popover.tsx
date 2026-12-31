@@ -95,7 +95,6 @@ function Content({ className, width, ...props }: Content.Props): React.JSX.Eleme
       size="md"
       tone="base"
       emphasis="surface-elevate"
-      shadow="floating"
       className={className}
       {...props}
     />

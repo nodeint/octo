@@ -52,7 +52,6 @@ function toBoxState(input: BoxStateInput): Record<string, string | number | unde
     'box-radius-top-end': input.radiusTopEnd,
     'box-radius-bottom-start': input.radiusBottomStart,
     'box-radius-bottom-end': input.radiusBottomEnd,
-    'box-shadow': input.shadow,
     'box-z': input.z,
     'box-position': input.position,
     'box-top': input.top,

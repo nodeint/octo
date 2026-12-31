@@ -16,7 +16,7 @@ const MARGINS = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
 const HIDDEN = [
   'tone', 'emphasis', 'px', 'py', 'pt', 'pb', 'ps', 'pe', 'm', 'mx', 'my', 'mt', 'mb', 'ms', 'me', 'bleed', 'borderWidth', 'borderType', 'radiusTop',
   'radiusBottom', 'radiusStart', 'radiusEnd', 'radiusTopStart', 'radiusTopEnd', 'radiusBottomStart',
-  'radiusBottomEnd', 'shadow', 'z', 'position', 'overflow', 'overflowX', 'overflowY', 'flex', 'className', 'style',
+  'radiusBottomEnd', 'z', 'position', 'overflow', 'overflowX', 'overflowY', 'flex', 'className', 'style',
   'render',
 ] as const;
 

@@ -3,12 +3,7 @@
  * Loaded with the utilities, not with the Box component, so Control (data-box-scale='action') gets them too.
  */
 
-/* Not inherited: a nested Box would otherwise paint its ancestor's shadow, or draw its border in the ancestor's style. */
-@property --box-elevation {
-  syntax: '*';
-  inherits: false;
-}
-
+/* Not inherited: a nested Box would otherwise draw its border in the ancestor's style. */
 @property --box-border-type {
   syntax: '*';
   inherits: false;

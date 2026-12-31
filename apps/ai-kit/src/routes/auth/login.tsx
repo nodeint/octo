@@ -22,7 +22,7 @@ export function meta(): Route.MetaDescriptors {
 
 export default function Login(): React.ReactElement {
   return (
-    <Box tone="base" emphasis="surface" shadow="floating" bordered radius="lg" py="lg" px="xl" width="full" maxWidth="xl" glass>
+    <Box tone="base" emphasis="surface" bordered radius="lg" py="lg" px="xl" width="full" maxWidth="xl" glass>
       <Stack gap="xl">
         <Stack gap="0">
           <Text render={<h1 />} variant="title-lg">Welcome back.</Text>

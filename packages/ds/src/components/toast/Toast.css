@@ -48,7 +48,7 @@
 
     /* Focus: the outline plus a soft halo over the elevation. */
     &:focus-visible {
-      box-shadow: var(--box-elevation, 0 0 #0000), var(--state-focus-shadow);
+      box-shadow: var(--elevation-floating), var(--state-focus-shadow);
       outline: var(--state-focus-outline);
       outline-offset: var(--ring-outline-offset);
     }

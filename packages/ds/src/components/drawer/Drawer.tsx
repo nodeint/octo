@@ -168,7 +168,6 @@ function Content({ className, children, width = 'sm', ...props }: Content.Props)
         <Panel.Root
           tone="base"
           emphasis="surface-elevate"
-          shadow="overlay"
           className={className}
           {...props}
         />
