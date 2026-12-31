@@ -22,10 +22,11 @@
   --glass-inset-bg-hover: light-dark(#ffffffb3, #ffffff1f);
   --glass-inset-bg-active: light-dark(#ffffffe6, #ffffff29);
 
-  --glass-bg: linear-gradient(101deg, light-dark(#ffffffb3, #ffffff14) 0%, light-dark(#ffffff4d, #ffffff05) 100%);
-  --glass-bg-ghost: var(--glass-bg);
+  --glass-bg: light-dark(#ffffffcc, #ffffff1a);
   --glass-bg-secondary: light-dark(#ffffff80, #ffffff0f);
-  --glass-bg-elevate: light-dark(#ffffffcc, #ffffff1a);
+  --glass-bg-elevate: linear-gradient(101deg, light-dark(#ffffffb3, #ffffff14) 0%, light-dark(#ffffff4d, #ffffff05) 100%);
+  --glass-bg-ghost: var(--glass-bg-elevate);
+
   --glass-bg-hover: linear-gradient(101deg, light-dark(#ffffffd9, #2a2c36d9) 0%, light-dark(#ffffffb3, #2a2c36b3) 100%);
   --glass-bg-active: linear-gradient(101deg, light-dark(#ffffffd9, #2a2c36d9) 0%, light-dark(#ffffffb3, #2a2c36b3) 100%);
   --glass-bg-disabled: linear-gradient(101deg, light-dark(#ffffff66, #ffffff0a) 0%, light-dark(#ffffff33, #ffffff03) 100%);
