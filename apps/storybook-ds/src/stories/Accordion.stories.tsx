@@ -19,7 +19,7 @@ const meta = {
     disabled: { control: 'boolean', description: 'Disables every trigger.' },
     defaultValue: { control: false, description: 'The values of the items open at first.' },
     onValueChange: { control: false, description: 'Receives the values of the open items.' },
-    render: { control: false, description: 'Replaces the default Stack root.' },
+    gap: { control: false, description: 'The gap between items of the default Stack root. Defaults to `sm`.' },
     children: { control: false, description: 'The items, each with a trigger and a panel.' },
     className: { table: { disable: true } },
     style: { table: { disable: true } },

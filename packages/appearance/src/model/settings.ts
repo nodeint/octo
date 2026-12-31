@@ -10,8 +10,19 @@ export const GROUPS = [
 
 export type GroupId = (typeof GROUPS)[number]['id'];
 
+/** The sections of the Type group, in the order they show. */
+export const TYPE_SECTIONS = [
+  { id: 'heading', label: 'Heading' },
+  { id: 'content', label: 'Content' },
+  { id: 'mono', label: 'Mono' },
+] as const;
+
+export type TypeSectionId = (typeof TYPE_SECTIONS)[number]['id'];
+
 export type AxisSetting = Readonly<{
   group: GroupId
+  /** The section of the Type group that holds the axis. */
+  section?: TypeSectionId
   label: string
   /** Names the option that leaves the axis unset. Default `Default`. */
   defaultLabel?: string
@@ -23,13 +34,13 @@ export type AxisSetting = Readonly<{
 export const AXIS_SETTINGS: Readonly<Record<AppearanceKey, AxisSetting>> = {
   primary: { group: 'color', label: 'Primary color' },
   base: { group: 'color', label: 'Base color' },
-  font: { group: 'type', label: 'Content font', defaultLabel: 'Inter' },
-  weight: { group: 'type', label: 'Content weight', defaultAt: 1 },
-  size: { group: 'type', label: 'Content size', defaultAt: 1 },
-  headingFont: { group: 'type', label: 'Heading font', defaultLabel: 'Same as content' },
-  headingWeight: { group: 'type', label: 'Heading weight', defaultAt: 1 },
-  headingSize: { group: 'type', label: 'Heading size', defaultAt: 1 },
-  monoFont: { group: 'type', label: 'Mono font' },
+  font: { group: 'type', section: 'content', label: 'Content font', defaultLabel: 'Inter' },
+  weight: { group: 'type', section: 'content', label: 'Content weight', defaultAt: 1 },
+  size: { group: 'type', section: 'content', label: 'Content size', defaultAt: 1 },
+  headingFont: { group: 'type', section: 'heading', label: 'Heading font', defaultLabel: 'Same as content' },
+  headingWeight: { group: 'type', section: 'heading', label: 'Heading weight', defaultAt: 1 },
+  headingSize: { group: 'type', section: 'heading', label: 'Heading size', defaultAt: 1 },
+  monoFont: { group: 'type', section: 'mono', label: 'Mono font' },
   space: { group: 'shape', label: 'Density', defaultAt: 1 },
   surfaceRadius: { group: 'shape', label: 'Surface radius', defaultAt: 1 },
   controlRadius: { group: 'shape', label: 'Control radius', defaultAt: 1 },
@@ -77,6 +88,15 @@ export function listGroupKeys(
   const isInGroup = (key: string): key is AppearanceKey => Object.entries(settings)
     .some(([axisKey, setting]) => axisKey === key && setting.group === group);
   return Object.keys(settings).filter(isInGroup);
+}
+
+export function listSectionKeys(
+  section: TypeSectionId,
+  settings: Readonly<Partial<Record<AppearanceKey, AxisSetting>>>,
+): readonly AppearanceKey[] {
+  const isInSection = (key: string): key is AppearanceKey => Object.entries(settings)
+    .some(([axisKey, setting]) => axisKey === key && setting.section === section);
+  return Object.keys(settings).filter(isInSection);
 }
 
 export function hasChanges(appearance: Appearance, keys: readonly AppearanceKey[]): boolean {

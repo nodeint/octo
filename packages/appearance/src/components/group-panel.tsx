@@ -7,6 +7,7 @@ import { AXIS_SETTINGS, type GroupId, listGroupKeys } from '../model';
 import { AxisControl } from './axis-control';
 import { ChoiceGroup } from './choice-group';
 import { GroupPreview } from './group-preview';
+import { TypeSections } from './type-sections';
 
 /** The controls of one group of axes, with its preview. */
 export function GroupPanel({ group }: Readonly<{ group: GroupId }>): React.JSX.Element {
@@ -27,7 +28,7 @@ export function GroupPanel({ group }: Readonly<{ group: GroupId }>): React.JSX.E
           />
         </Stack>
       )}
-      {keys.map((key) => <AxisControl key={key} axisKey={key} />)}
+      {group === 'type' ? <TypeSections /> : keys.map((key) => <AxisControl key={key} axisKey={key} />)}
     </Stack>
   );
 }

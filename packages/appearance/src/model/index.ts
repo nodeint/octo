@@ -8,6 +8,9 @@ export {
   hasWeakFocusRing,
   listGroupKeys,
   listOptions,
+  listSectionKeys,
   toStored,
+  TYPE_SECTIONS,
+  type TypeSectionId,
   UNSET,
 } from './settings';

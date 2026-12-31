@@ -1,6 +1,13 @@
 import { describe, expect, test } from 'vitest';
 
-import { clearAxes, hasChanges, hasWeakFocusRing, listOptions, toStored } from './settings';
+import {
+  clearAxes,
+  hasChanges,
+  hasWeakFocusRing,
+  listOptions,
+  listSectionKeys,
+  toStored,
+} from './settings';
 
 describe('listOptions', () => {
   test('puts the unset option at its position in the scale', () => {
@@ -20,6 +27,17 @@ describe('toStored', () => {
     { option: 'blue', defaultValue: 'teal', expected: 'blue' },
   ])('stores $option as $expected', ({ option, defaultValue, expected }) => {
     expect(toStored(option, defaultValue)).toBe(expected);
+  });
+});
+
+describe('listSectionKeys', () => {
+  test('lists only the axes of the given section', () => {
+    const settings = {
+      font: { group: 'type', section: 'content', label: 'Content font' },
+      headingFont: { group: 'type', section: 'heading', label: 'Heading font' },
+      size: { group: 'type', section: 'content', label: 'Content size' },
+    } as const;
+    expect(listSectionKeys('content', settings)).toEqual(['font', 'size']);
   });
 });
 
