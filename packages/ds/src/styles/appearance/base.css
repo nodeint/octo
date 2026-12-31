@@ -225,3 +225,43 @@
   --base-border-subtle: var(--sand-border-subtle);
   --base-border-muted: var(--sand-border-muted);
 }
+
+/* glass has roles only, no 1-12 ladder: its steps stay on gray, and its roles come from the glass swatch. */
+:root[data-appearance-base='glass'],
+:root[data-appearance-base='glass'] .dark {
+  --base-1: var(--gray-1);
+  --base-2: var(--gray-2);
+  --base-3: var(--gray-3);
+  --base-4: var(--gray-4);
+  --base-5: var(--gray-5);
+  --base-6: var(--gray-6);
+  --base-7: var(--gray-7);
+  --base-8: var(--gray-8);
+  --base-9: var(--gray-9);
+  --base-10: var(--gray-10);
+  --base-11: var(--gray-11);
+  --base-12: var(--gray-12);
+
+  --base-strong-bg: var(--glass-strong-bg);
+  --base-strong-bg-hover: var(--glass-strong-bg-hover);
+  --base-strong-bg-disabled: var(--glass-strong-bg-disabled);
+  --base-strong-fg: var(--glass-strong-fg);
+  --base-strong-fg-muted: var(--glass-strong-fg-muted);
+  --base-subtle-bg: var(--glass-subtle-bg);
+  --base-subtle-bg-hover: var(--glass-subtle-bg-hover);
+  --base-subtle-bg-active: var(--glass-subtle-bg-active);
+  --base-subtle-bg-disabled: var(--glass-subtle-bg-disabled);
+  --base-fg: var(--glass-fg);
+  --base-fg-subtle: var(--glass-fg-subtle);
+  --base-fg-muted: var(--glass-fg-muted);
+  --base-bg: var(--glass-bg);
+  --base-bg-ghost: var(--glass-bg-ghost);
+  --base-bg-secondary: var(--glass-bg-secondary);
+  --base-bg-elevate: var(--glass-bg-elevate);
+  --base-bg-hover: var(--glass-bg-hover);
+  --base-bg-active: var(--glass-bg-active);
+  --base-bg-disabled: var(--glass-bg-disabled);
+  --base-border: var(--glass-border);
+  --base-border-subtle: var(--glass-border-subtle);
+  --base-border-muted: var(--glass-border-muted);
+}

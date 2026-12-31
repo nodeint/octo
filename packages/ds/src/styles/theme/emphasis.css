@@ -69,12 +69,12 @@
   --border-disabled: var(--tone-border-muted);
 }
 
-/* ghost: plain with a background on hover and active. */
+/* ghost: plain at rest (the tone's ghost fill, transparent when it has none), with a background on hover and active. */
 [data-emphasis='ghost'] {
-  --bg: transparent;
+  --bg: var(--tone-bg-ghost, transparent);
   --bg-hover: var(--tone-bg-hover);
   --bg-active: var(--tone-bg-active);
-  --bg-disabled: transparent;
+  --bg-disabled: var(--tone-bg-disabled);
   --fg: var(--tone-fg);
   --fg-hover: var(--tone-fg);
   --fg-active: var(--tone-fg);
@@ -87,10 +87,10 @@
 
 /* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
 [data-emphasis='ghost-subtle'] {
-  --bg: transparent;
+  --bg: var(--tone-bg-ghost, transparent);
   --bg-hover: var(--tone-bg-hover);
   --bg-active: var(--tone-bg-active);
-  --bg-disabled: transparent;
+  --bg-disabled: var(--tone-bg-disabled);
   --fg: var(--tone-fg-subtle);
   --fg-hover: var(--tone-fg);
   --fg-active: var(--tone-fg);

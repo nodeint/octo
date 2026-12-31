@@ -41,5 +41,4 @@
 
 /* Utilities */
 @import "./utilities/box/index.css" layer(utilities);
-@import "./utilities/glass.css" layer(utilities);
 @import "./utilities.css" layer(utilities);

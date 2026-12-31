@@ -60,7 +60,7 @@ const APPEARANCE_AXES = [
     key: 'base',
     attribute: 'data-appearance-base',
     label: 'Base',
-    values: ['gray', 'mauve', 'slate', 'sage', 'olive', 'sand'],
+    values: ['gray', 'mauve', 'slate', 'sage', 'olive', 'sand', 'glass'],
     defaultValue: 'gray',
   },
   {
@@ -196,6 +196,7 @@ const APPEARANCE_SWATCHES = {
     sage: sage.sage9,
     olive: olive.olive9,
     sand: sand.sand9,
+    glass: '#d6dcea',
   },
 } as const;
 
