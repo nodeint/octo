@@ -54,9 +54,12 @@
   --indigo-bg-hover: light-dark(var(--indigo-a2), var(--indigo-a3));
   --indigo-bg-active: light-dark(var(--indigo-a3), var(--indigo-a4));
   --indigo-bg-disabled: var(--indigo-a1);
-  --indigo-border: var(--indigo-5);
-  --indigo-border-subtle: var(--indigo-a5);
-  --indigo-border-muted: var(--indigo-a3);
+  --indigo-border: light-dark(var(--indigo-5), var(--indigo-6));
+  --indigo-border-hover: light-dark(var(--indigo-6), var(--indigo-7));
+  --indigo-border-active: light-dark(var(--indigo-7), var(--indigo-8));
+  --indigo-border-disabled: light-dark(var(--indigo-4), var(--indigo-5));
+  --indigo-border-surface: light-dark(var(--indigo-4), var(--indigo-5));
+  --indigo-border-separator: light-dark(var(--indigo-3), var(--indigo-4));
 }
 
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -86,6 +89,9 @@
   --tone-bg-disabled: var(--indigo-bg-disabled);
 
   --tone-border: var(--indigo-border);
-  --tone-border-subtle: var(--indigo-border-subtle);
-  --tone-border-muted: var(--indigo-border-muted);
+  --tone-border-hover: var(--indigo-border-hover);
+  --tone-border-active: var(--indigo-border-active);
+  --tone-border-disabled: var(--indigo-border-disabled);
+  --tone-border-surface: var(--indigo-border-surface);
+  --tone-border-separator: var(--indigo-border-separator);
 }

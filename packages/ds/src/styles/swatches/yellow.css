@@ -54,9 +54,12 @@
   --yellow-bg-hover: light-dark(var(--yellow-a2), var(--yellow-a3));
   --yellow-bg-active: light-dark(var(--yellow-a3), var(--yellow-a4));
   --yellow-bg-disabled: var(--yellow-a1);
-  --yellow-border: var(--yellow-5);
-  --yellow-border-subtle: var(--yellow-a5);
-  --yellow-border-muted: var(--yellow-a3);
+  --yellow-border: light-dark(var(--yellow-5), var(--yellow-6));
+  --yellow-border-hover: light-dark(var(--yellow-6), var(--yellow-7));
+  --yellow-border-active: light-dark(var(--yellow-7), var(--yellow-8));
+  --yellow-border-disabled: light-dark(var(--yellow-4), var(--yellow-5));
+  --yellow-border-surface: light-dark(var(--yellow-4), var(--yellow-5));
+  --yellow-border-separator: light-dark(var(--yellow-3), var(--yellow-4));
 }
 
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -86,6 +89,9 @@
   --tone-bg-disabled: var(--yellow-bg-disabled);
 
   --tone-border: var(--yellow-border);
-  --tone-border-subtle: var(--yellow-border-subtle);
-  --tone-border-muted: var(--yellow-border-muted);
+  --tone-border-hover: var(--yellow-border-hover);
+  --tone-border-active: var(--yellow-border-active);
+  --tone-border-disabled: var(--yellow-border-disabled);
+  --tone-border-surface: var(--yellow-border-surface);
+  --tone-border-separator: var(--yellow-border-separator);
 }

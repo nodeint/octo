@@ -54,9 +54,12 @@
   --tomato-bg-hover: light-dark(var(--tomato-a2), var(--tomato-a3));
   --tomato-bg-active: light-dark(var(--tomato-a3), var(--tomato-a4));
   --tomato-bg-disabled: var(--tomato-a1);
-  --tomato-border: var(--tomato-5);
-  --tomato-border-subtle: var(--tomato-a5);
-  --tomato-border-muted: var(--tomato-a3);
+  --tomato-border: light-dark(var(--tomato-5), var(--tomato-6));
+  --tomato-border-hover: light-dark(var(--tomato-6), var(--tomato-7));
+  --tomato-border-active: light-dark(var(--tomato-7), var(--tomato-8));
+  --tomato-border-disabled: light-dark(var(--tomato-4), var(--tomato-5));
+  --tomato-border-surface: light-dark(var(--tomato-4), var(--tomato-5));
+  --tomato-border-separator: light-dark(var(--tomato-3), var(--tomato-4));
 }
 
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -86,6 +89,9 @@
   --tone-bg-disabled: var(--tomato-bg-disabled);
 
   --tone-border: var(--tomato-border);
-  --tone-border-subtle: var(--tomato-border-subtle);
-  --tone-border-muted: var(--tomato-border-muted);
+  --tone-border-hover: var(--tomato-border-hover);
+  --tone-border-active: var(--tomato-border-active);
+  --tone-border-disabled: var(--tomato-border-disabled);
+  --tone-border-surface: var(--tomato-border-surface);
+  --tone-border-separator: var(--tomato-border-separator);
 }

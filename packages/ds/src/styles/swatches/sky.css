@@ -54,9 +54,12 @@
   --sky-bg-hover: light-dark(var(--sky-a2), var(--sky-a3));
   --sky-bg-active: light-dark(var(--sky-a3), var(--sky-a4));
   --sky-bg-disabled: var(--sky-a1);
-  --sky-border: var(--sky-5);
-  --sky-border-subtle: var(--sky-a5);
-  --sky-border-muted: var(--sky-a3);
+  --sky-border: light-dark(var(--sky-5), var(--sky-6));
+  --sky-border-hover: light-dark(var(--sky-6), var(--sky-7));
+  --sky-border-active: light-dark(var(--sky-7), var(--sky-8));
+  --sky-border-disabled: light-dark(var(--sky-4), var(--sky-5));
+  --sky-border-surface: light-dark(var(--sky-4), var(--sky-5));
+  --sky-border-separator: light-dark(var(--sky-3), var(--sky-4));
 }
 
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -86,6 +89,9 @@
   --tone-bg-disabled: var(--sky-bg-disabled);
 
   --tone-border: var(--sky-border);
-  --tone-border-subtle: var(--sky-border-subtle);
-  --tone-border-muted: var(--sky-border-muted);
+  --tone-border-hover: var(--sky-border-hover);
+  --tone-border-active: var(--sky-border-active);
+  --tone-border-disabled: var(--sky-border-disabled);
+  --tone-border-surface: var(--sky-border-surface);
+  --tone-border-separator: var(--sky-border-separator);
 }

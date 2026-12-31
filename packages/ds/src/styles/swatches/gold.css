@@ -54,9 +54,12 @@
   --gold-bg-hover: light-dark(var(--gold-a2), var(--gold-a3));
   --gold-bg-active: light-dark(var(--gold-a3), var(--gold-a4));
   --gold-bg-disabled: var(--gold-a1);
-  --gold-border: var(--gold-5);
-  --gold-border-subtle: var(--gold-a5);
-  --gold-border-muted: var(--gold-a3);
+  --gold-border: light-dark(var(--gold-5), var(--gold-6));
+  --gold-border-hover: light-dark(var(--gold-6), var(--gold-7));
+  --gold-border-active: light-dark(var(--gold-7), var(--gold-8));
+  --gold-border-disabled: light-dark(var(--gold-4), var(--gold-5));
+  --gold-border-surface: light-dark(var(--gold-4), var(--gold-5));
+  --gold-border-separator: light-dark(var(--gold-3), var(--gold-4));
 }
 
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -86,6 +89,9 @@
   --tone-bg-disabled: var(--gold-bg-disabled);
 
   --tone-border: var(--gold-border);
-  --tone-border-subtle: var(--gold-border-subtle);
-  --tone-border-muted: var(--gold-border-muted);
+  --tone-border-hover: var(--gold-border-hover);
+  --tone-border-active: var(--gold-border-active);
+  --tone-border-disabled: var(--gold-border-disabled);
+  --tone-border-surface: var(--gold-border-surface);
+  --tone-border-separator: var(--gold-border-separator);
 }

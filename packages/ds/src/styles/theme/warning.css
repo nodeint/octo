@@ -21,8 +21,11 @@
   --warning-bg-active: var(--amber-bg-active);
   --warning-bg-disabled: var(--amber-bg-disabled);
   --warning-border: var(--amber-border);
-  --warning-border-subtle: var(--amber-border-subtle);
-  --warning-border-muted: var(--amber-border-muted);
+  --warning-border-hover: var(--amber-border-hover);
+  --warning-border-active: var(--amber-border-active);
+  --warning-border-disabled: var(--amber-border-disabled);
+  --warning-border-surface: var(--amber-border-surface);
+  --warning-border-separator: var(--amber-border-separator);
 }
 
 /* Tone: the shared paint emphasis (emphasis.css) reads these slots, so a theme only maps its own roles onto them. */
@@ -48,6 +51,9 @@
   --tone-bg-disabled: var(--warning-bg-disabled);
 
   --tone-border: var(--warning-border);
-  --tone-border-subtle: var(--warning-border-subtle);
-  --tone-border-muted: var(--warning-border-muted);
+  --tone-border-hover: var(--warning-border-hover);
+  --tone-border-active: var(--warning-border-active);
+  --tone-border-disabled: var(--warning-border-disabled);
+  --tone-border-surface: var(--warning-border-surface);
+  --tone-border-separator: var(--warning-border-separator);
 }

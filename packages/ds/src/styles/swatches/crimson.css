@@ -54,9 +54,12 @@
   --crimson-bg-hover: light-dark(var(--crimson-a2), var(--crimson-a3));
   --crimson-bg-active: light-dark(var(--crimson-a3), var(--crimson-a4));
   --crimson-bg-disabled: var(--crimson-a1);
-  --crimson-border: var(--crimson-5);
-  --crimson-border-subtle: var(--crimson-a5);
-  --crimson-border-muted: var(--crimson-a3);
+  --crimson-border: light-dark(var(--crimson-5), var(--crimson-6));
+  --crimson-border-hover: light-dark(var(--crimson-6), var(--crimson-7));
+  --crimson-border-active: light-dark(var(--crimson-7), var(--crimson-8));
+  --crimson-border-disabled: light-dark(var(--crimson-4), var(--crimson-5));
+  --crimson-border-surface: light-dark(var(--crimson-4), var(--crimson-5));
+  --crimson-border-separator: light-dark(var(--crimson-3), var(--crimson-4));
 }
 
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -86,6 +89,9 @@
   --tone-bg-disabled: var(--crimson-bg-disabled);
 
   --tone-border: var(--crimson-border);
-  --tone-border-subtle: var(--crimson-border-subtle);
-  --tone-border-muted: var(--crimson-border-muted);
+  --tone-border-hover: var(--crimson-border-hover);
+  --tone-border-active: var(--crimson-border-active);
+  --tone-border-disabled: var(--crimson-border-disabled);
+  --tone-border-surface: var(--crimson-border-surface);
+  --tone-border-separator: var(--crimson-border-separator);
 }

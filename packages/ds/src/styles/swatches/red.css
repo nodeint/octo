@@ -54,9 +54,12 @@
   --red-bg-hover: light-dark(var(--red-a2), var(--red-a3));
   --red-bg-active: light-dark(var(--red-a3), var(--red-a4));
   --red-bg-disabled: var(--red-a1);
-  --red-border: var(--red-5);
-  --red-border-subtle: var(--red-a5);
-  --red-border-muted: var(--red-a3);
+  --red-border: light-dark(var(--red-5), var(--red-6));
+  --red-border-hover: light-dark(var(--red-6), var(--red-7));
+  --red-border-active: light-dark(var(--red-7), var(--red-8));
+  --red-border-disabled: light-dark(var(--red-4), var(--red-5));
+  --red-border-surface: light-dark(var(--red-4), var(--red-5));
+  --red-border-separator: light-dark(var(--red-3), var(--red-4));
 }
 
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -86,6 +89,9 @@
   --tone-bg-disabled: var(--red-bg-disabled);
 
   --tone-border: var(--red-border);
-  --tone-border-subtle: var(--red-border-subtle);
-  --tone-border-muted: var(--red-border-muted);
+  --tone-border-hover: var(--red-border-hover);
+  --tone-border-active: var(--red-border-active);
+  --tone-border-disabled: var(--red-border-disabled);
+  --tone-border-surface: var(--red-border-surface);
+  --tone-border-separator: var(--red-border-separator);
 }

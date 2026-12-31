@@ -54,9 +54,12 @@
   --ruby-bg-hover: light-dark(var(--ruby-a2), var(--ruby-a3));
   --ruby-bg-active: light-dark(var(--ruby-a3), var(--ruby-a4));
   --ruby-bg-disabled: var(--ruby-a1);
-  --ruby-border: var(--ruby-5);
-  --ruby-border-subtle: var(--ruby-a5);
-  --ruby-border-muted: var(--ruby-a3);
+  --ruby-border: light-dark(var(--ruby-5), var(--ruby-6));
+  --ruby-border-hover: light-dark(var(--ruby-6), var(--ruby-7));
+  --ruby-border-active: light-dark(var(--ruby-7), var(--ruby-8));
+  --ruby-border-disabled: light-dark(var(--ruby-4), var(--ruby-5));
+  --ruby-border-surface: light-dark(var(--ruby-4), var(--ruby-5));
+  --ruby-border-separator: light-dark(var(--ruby-3), var(--ruby-4));
 }
 
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -86,6 +89,9 @@
   --tone-bg-disabled: var(--ruby-bg-disabled);
 
   --tone-border: var(--ruby-border);
-  --tone-border-subtle: var(--ruby-border-subtle);
-  --tone-border-muted: var(--ruby-border-muted);
+  --tone-border-hover: var(--ruby-border-hover);
+  --tone-border-active: var(--ruby-border-active);
+  --tone-border-disabled: var(--ruby-border-disabled);
+  --tone-border-surface: var(--ruby-border-surface);
+  --tone-border-separator: var(--ruby-border-separator);
 }

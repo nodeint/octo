@@ -34,8 +34,11 @@
   --glass-fg-muted: var(--gray-10);
 
   --glass-border: light-dark(#ffffff, #ffffff33);
-  --glass-border-subtle: light-dark(#ffffffb3, #ffffff1f);
-  --glass-border-muted: light-dark(#ffffff80, #ffffff14);
+  --glass-border-hover: light-dark(#ffffffcc, #ffffff4d);
+  --glass-border-active: light-dark(#ffffff, #ffffff66);
+  --glass-border-disabled: light-dark(#ffffff80, #ffffff1a);
+  --glass-border-surface: light-dark(#ffffffb3, #ffffff26);
+  --glass-border-separator: light-dark(#ffffff66, #ffffff1a);
 }
 
 [data-tone='glass'] {
@@ -65,8 +68,11 @@
   --tone-bg-disabled: var(--glass-bg-disabled);
 
   --tone-border: var(--glass-border);
-  --tone-border-subtle: var(--glass-border-subtle);
-  --tone-border-muted: var(--glass-border-muted);
+  --tone-border-hover: var(--glass-border-hover);
+  --tone-border-active: var(--glass-border-active);
+  --tone-border-disabled: var(--glass-border-disabled);
+  --tone-border-surface: var(--glass-border-surface);
+  --tone-border-separator: var(--glass-border-separator);
 
   --tone-inset-bg: var(--glass-inset-bg);
   --tone-inset-bg-hover: var(--glass-inset-bg-hover);

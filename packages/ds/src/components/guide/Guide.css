@@ -32,7 +32,7 @@
     inset-inline-start: var(--guide-x, 0px);
     inline-size: var(--guide-width, 1px);
     margin-inline-start: calc(var(--guide-width, 1px) / -2);
-    background: var(--base-border-subtle);
+    background: var(--base-border-separator);
     pointer-events: none;
   }
 }

@@ -54,9 +54,12 @@
   --lime-bg-hover: light-dark(var(--lime-a2), var(--lime-a3));
   --lime-bg-active: light-dark(var(--lime-a3), var(--lime-a4));
   --lime-bg-disabled: var(--lime-a1);
-  --lime-border: var(--lime-5);
-  --lime-border-subtle: var(--lime-a5);
-  --lime-border-muted: var(--lime-a3);
+  --lime-border: light-dark(var(--lime-5), var(--lime-6));
+  --lime-border-hover: light-dark(var(--lime-6), var(--lime-7));
+  --lime-border-active: light-dark(var(--lime-7), var(--lime-8));
+  --lime-border-disabled: light-dark(var(--lime-4), var(--lime-5));
+  --lime-border-surface: light-dark(var(--lime-4), var(--lime-5));
+  --lime-border-separator: light-dark(var(--lime-3), var(--lime-4));
 }
 
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -86,6 +89,9 @@
   --tone-bg-disabled: var(--lime-bg-disabled);
 
   --tone-border: var(--lime-border);
-  --tone-border-subtle: var(--lime-border-subtle);
-  --tone-border-muted: var(--lime-border-muted);
+  --tone-border-hover: var(--lime-border-hover);
+  --tone-border-active: var(--lime-border-active);
+  --tone-border-disabled: var(--lime-border-disabled);
+  --tone-border-surface: var(--lime-border-surface);
+  --tone-border-separator: var(--lime-border-separator);
 }

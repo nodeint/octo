@@ -54,9 +54,12 @@
   --pink-bg-hover: light-dark(var(--pink-a2), var(--pink-a3));
   --pink-bg-active: light-dark(var(--pink-a3), var(--pink-a4));
   --pink-bg-disabled: var(--pink-a1);
-  --pink-border: var(--pink-5);
-  --pink-border-subtle: var(--pink-a5);
-  --pink-border-muted: var(--pink-a3);
+  --pink-border: light-dark(var(--pink-5), var(--pink-6));
+  --pink-border-hover: light-dark(var(--pink-6), var(--pink-7));
+  --pink-border-active: light-dark(var(--pink-7), var(--pink-8));
+  --pink-border-disabled: light-dark(var(--pink-4), var(--pink-5));
+  --pink-border-surface: light-dark(var(--pink-4), var(--pink-5));
+  --pink-border-separator: light-dark(var(--pink-3), var(--pink-4));
 }
 
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -86,6 +89,9 @@
   --tone-bg-disabled: var(--pink-bg-disabled);
 
   --tone-border: var(--pink-border);
-  --tone-border-subtle: var(--pink-border-subtle);
-  --tone-border-muted: var(--pink-border-muted);
+  --tone-border-hover: var(--pink-border-hover);
+  --tone-border-active: var(--pink-border-active);
+  --tone-border-disabled: var(--pink-border-disabled);
+  --tone-border-surface: var(--pink-border-surface);
+  --tone-border-separator: var(--pink-border-separator);
 }

@@ -54,9 +54,12 @@
   --mint-bg-hover: light-dark(var(--mint-a2), var(--mint-a3));
   --mint-bg-active: light-dark(var(--mint-a3), var(--mint-a4));
   --mint-bg-disabled: var(--mint-a1);
-  --mint-border: var(--mint-5);
-  --mint-border-subtle: var(--mint-a5);
-  --mint-border-muted: var(--mint-a3);
+  --mint-border: light-dark(var(--mint-5), var(--mint-6));
+  --mint-border-hover: light-dark(var(--mint-6), var(--mint-7));
+  --mint-border-active: light-dark(var(--mint-7), var(--mint-8));
+  --mint-border-disabled: light-dark(var(--mint-4), var(--mint-5));
+  --mint-border-surface: light-dark(var(--mint-4), var(--mint-5));
+  --mint-border-separator: light-dark(var(--mint-3), var(--mint-4));
 }
 
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -86,6 +89,9 @@
   --tone-bg-disabled: var(--mint-bg-disabled);
 
   --tone-border: var(--mint-border);
-  --tone-border-subtle: var(--mint-border-subtle);
-  --tone-border-muted: var(--mint-border-muted);
+  --tone-border-hover: var(--mint-border-hover);
+  --tone-border-active: var(--mint-border-active);
+  --tone-border-disabled: var(--mint-border-disabled);
+  --tone-border-surface: var(--mint-border-surface);
+  --tone-border-separator: var(--mint-border-separator);
 }

@@ -54,9 +54,12 @@
   --iris-bg-hover: light-dark(var(--iris-a2), var(--iris-a3));
   --iris-bg-active: light-dark(var(--iris-a3), var(--iris-a4));
   --iris-bg-disabled: var(--iris-a1);
-  --iris-border: var(--iris-5);
-  --iris-border-subtle: var(--iris-a5);
-  --iris-border-muted: var(--iris-a3);
+  --iris-border: light-dark(var(--iris-5), var(--iris-6));
+  --iris-border-hover: light-dark(var(--iris-6), var(--iris-7));
+  --iris-border-active: light-dark(var(--iris-7), var(--iris-8));
+  --iris-border-disabled: light-dark(var(--iris-4), var(--iris-5));
+  --iris-border-surface: light-dark(var(--iris-4), var(--iris-5));
+  --iris-border-separator: light-dark(var(--iris-3), var(--iris-4));
 }
 
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -86,6 +89,9 @@
   --tone-bg-disabled: var(--iris-bg-disabled);
 
   --tone-border: var(--iris-border);
-  --tone-border-subtle: var(--iris-border-subtle);
-  --tone-border-muted: var(--iris-border-muted);
+  --tone-border-hover: var(--iris-border-hover);
+  --tone-border-active: var(--iris-border-active);
+  --tone-border-disabled: var(--iris-border-disabled);
+  --tone-border-surface: var(--iris-border-surface);
+  --tone-border-separator: var(--iris-border-separator);
 }

@@ -21,8 +21,11 @@
   --destructive-bg-active: var(--red-bg-active);
   --destructive-bg-disabled: var(--red-bg-disabled);
   --destructive-border: var(--red-border);
-  --destructive-border-subtle: var(--red-border-subtle);
-  --destructive-border-muted: var(--red-border-muted);
+  --destructive-border-hover: var(--red-border-hover);
+  --destructive-border-active: var(--red-border-active);
+  --destructive-border-disabled: var(--red-border-disabled);
+  --destructive-border-surface: var(--red-border-surface);
+  --destructive-border-separator: var(--red-border-separator);
 }
 
 /* Tone: the shared paint emphasis (emphasis.css) reads these slots, so a theme only maps its own roles onto them. */
@@ -48,6 +51,9 @@
   --tone-bg-disabled: var(--destructive-bg-disabled);
 
   --tone-border: var(--destructive-border);
-  --tone-border-subtle: var(--destructive-border-subtle);
-  --tone-border-muted: var(--destructive-border-muted);
+  --tone-border-hover: var(--destructive-border-hover);
+  --tone-border-active: var(--destructive-border-active);
+  --tone-border-disabled: var(--destructive-border-disabled);
+  --tone-border-surface: var(--destructive-border-surface);
+  --tone-border-separator: var(--destructive-border-separator);
 }

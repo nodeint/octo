@@ -54,9 +54,12 @@
   --mauve-bg-hover: light-dark(var(--mauve-a2), var(--mauve-a3));
   --mauve-bg-active: light-dark(var(--mauve-a3), var(--mauve-a4));
   --mauve-bg-disabled: var(--mauve-a1);
-  --mauve-border: #fff;
-  --mauve-border-subtle: #fff;
-  --mauve-border-muted: var(--mauve-a3);
+  --mauve-border: light-dark(var(--mauve-5), var(--mauve-6));
+  --mauve-border-hover: light-dark(var(--mauve-6), var(--mauve-7));
+  --mauve-border-active: light-dark(var(--mauve-7), var(--mauve-8));
+  --mauve-border-disabled: light-dark(var(--mauve-4), var(--mauve-5));
+  --mauve-border-surface: light-dark(var(--mauve-4), var(--mauve-5));
+  --mauve-border-separator: light-dark(var(--mauve-3), var(--mauve-4));
 }
 
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -86,6 +89,9 @@
   --tone-bg-disabled: var(--mauve-bg-disabled);
 
   --tone-border: var(--mauve-border);
-  --tone-border-subtle: var(--mauve-border-subtle);
-  --tone-border-muted: var(--mauve-border-muted);
+  --tone-border-hover: var(--mauve-border-hover);
+  --tone-border-active: var(--mauve-border-active);
+  --tone-border-disabled: var(--mauve-border-disabled);
+  --tone-border-surface: var(--mauve-border-surface);
+  --tone-border-separator: var(--mauve-border-separator);
 }

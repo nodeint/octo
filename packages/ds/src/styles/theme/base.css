@@ -43,8 +43,11 @@
   --base-bg-active: var(--gray-bg-active);
   --base-bg-disabled: var(--gray-bg-disabled);
   --base-border: var(--gray-border);
-  --base-border-subtle: var(--gray-border-subtle);
-  --base-border-muted: var(--gray-border-muted);
+  --base-border-hover: var(--gray-border-hover);
+  --base-border-active: var(--gray-border-active);
+  --base-border-disabled: var(--gray-border-disabled);
+  --base-border-surface: var(--gray-border-surface);
+  --base-border-separator: var(--gray-border-separator);
 
   --base-inset-bg: var(--gray-inset-bg);
   --base-inset-bg-hover: var(--gray-inset-bg-hover);
@@ -76,8 +79,11 @@
   --tone-bg-disabled: var(--base-bg-disabled);
 
   --tone-border: var(--base-border);
-  --tone-border-subtle: var(--base-border-subtle);
-  --tone-border-muted: var(--base-border-muted);
+  --tone-border-hover: var(--base-border-hover);
+  --tone-border-active: var(--base-border-active);
+  --tone-border-disabled: var(--base-border-disabled);
+  --tone-border-surface: var(--base-border-surface);
+  --tone-border-separator: var(--base-border-separator);
 
   --tone-inset-bg: var(--base-inset-bg);
   --tone-inset-bg-hover: var(--base-inset-bg-hover);

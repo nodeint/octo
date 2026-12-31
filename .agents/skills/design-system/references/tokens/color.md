@@ -52,6 +52,24 @@ Set two attributes on an element:
 `theme/emphasis.css` reads only `--tone-*` slots. Each emphasis declares a bg, fg, and border token for
 rest, `-hover`, `-active`, and `-disabled`.
 
+### Border tokens
+
+Each tone has two border groups, and each group has the same suffixes under `--base-border*` and `--tone-border*`:
+
+| Group | Token | Use |
+| :--- | :--- | :--- |
+| Interactive | `tone-border` | Control edge at rest |
+| Interactive | `tone-border-hover` | Control edge on hover |
+| Interactive | `tone-border-active` | Control edge when pressed or selected |
+| Interactive | `tone-border-disabled` | Control edge when disabled |
+| Layout | `tone-border-surface` | Edge of a panel, card or popup |
+| Layout | `tone-border-separator` | Divider inside a surface |
+
+- `--tone-border*` is set in each hue's swatch, then mapped by its role file (`theme/*.css`).
+- A component reads the `base-border-*` slot for a neutral edge, such as a separator or chart grid.
+- Emphasis reads the interactive group for its rest, hover, active and disabled border. `surface` reads
+  `tone-border-surface` at rest.
+
 Approved tone and emphasis pairs for each component are in that component's reference, such as
 [button.md](../components/button.md).
 

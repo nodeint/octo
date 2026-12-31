@@ -54,9 +54,12 @@
   --bronze-bg-hover: light-dark(var(--bronze-a2), var(--bronze-a3));
   --bronze-bg-active: light-dark(var(--bronze-a3), var(--bronze-a4));
   --bronze-bg-disabled: var(--bronze-a1);
-  --bronze-border: var(--bronze-5);
-  --bronze-border-subtle: var(--bronze-a5);
-  --bronze-border-muted: var(--bronze-a3);
+  --bronze-border: light-dark(var(--bronze-5), var(--bronze-6));
+  --bronze-border-hover: light-dark(var(--bronze-6), var(--bronze-7));
+  --bronze-border-active: light-dark(var(--bronze-7), var(--bronze-8));
+  --bronze-border-disabled: light-dark(var(--bronze-4), var(--bronze-5));
+  --bronze-border-surface: light-dark(var(--bronze-4), var(--bronze-5));
+  --bronze-border-separator: light-dark(var(--bronze-3), var(--bronze-4));
 }
 
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -86,6 +89,9 @@
   --tone-bg-disabled: var(--bronze-bg-disabled);
 
   --tone-border: var(--bronze-border);
-  --tone-border-subtle: var(--bronze-border-subtle);
-  --tone-border-muted: var(--bronze-border-muted);
+  --tone-border-hover: var(--bronze-border-hover);
+  --tone-border-active: var(--bronze-border-active);
+  --tone-border-disabled: var(--bronze-border-disabled);
+  --tone-border-surface: var(--bronze-border-surface);
+  --tone-border-separator: var(--bronze-border-separator);
 }

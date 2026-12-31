@@ -21,8 +21,11 @@
   --info-bg-active: var(--sky-bg-active);
   --info-bg-disabled: var(--sky-bg-disabled);
   --info-border: var(--sky-border);
-  --info-border-subtle: var(--sky-border-subtle);
-  --info-border-muted: var(--sky-border-muted);
+  --info-border-hover: var(--sky-border-hover);
+  --info-border-active: var(--sky-border-active);
+  --info-border-disabled: var(--sky-border-disabled);
+  --info-border-surface: var(--sky-border-surface);
+  --info-border-separator: var(--sky-border-separator);
 }
 
 /* Tone: the shared paint emphasis (emphasis.css) reads these slots, so a theme only maps its own roles onto them. */
@@ -48,6 +51,9 @@
   --tone-bg-disabled: var(--info-bg-disabled);
 
   --tone-border: var(--info-border);
-  --tone-border-subtle: var(--info-border-subtle);
-  --tone-border-muted: var(--info-border-muted);
+  --tone-border-hover: var(--info-border-hover);
+  --tone-border-active: var(--info-border-active);
+  --tone-border-disabled: var(--info-border-disabled);
+  --tone-border-surface: var(--info-border-surface);
+  --tone-border-separator: var(--info-border-separator);
 }

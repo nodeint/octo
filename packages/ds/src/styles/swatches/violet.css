@@ -54,9 +54,12 @@
   --violet-bg-hover: light-dark(var(--violet-a2), var(--violet-a3));
   --violet-bg-active: light-dark(var(--violet-a3), var(--violet-a4));
   --violet-bg-disabled: var(--violet-a1);
-  --violet-border: var(--violet-5);
-  --violet-border-subtle: var(--violet-a5);
-  --violet-border-muted: var(--violet-a3);
+  --violet-border: light-dark(var(--violet-5), var(--violet-6));
+  --violet-border-hover: light-dark(var(--violet-6), var(--violet-7));
+  --violet-border-active: light-dark(var(--violet-7), var(--violet-8));
+  --violet-border-disabled: light-dark(var(--violet-4), var(--violet-5));
+  --violet-border-surface: light-dark(var(--violet-4), var(--violet-5));
+  --violet-border-separator: light-dark(var(--violet-3), var(--violet-4));
 }
 
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -86,6 +89,9 @@
   --tone-bg-disabled: var(--violet-bg-disabled);
 
   --tone-border: var(--violet-border);
-  --tone-border-subtle: var(--violet-border-subtle);
-  --tone-border-muted: var(--violet-border-muted);
+  --tone-border-hover: var(--violet-border-hover);
+  --tone-border-active: var(--violet-border-active);
+  --tone-border-disabled: var(--violet-border-disabled);
+  --tone-border-surface: var(--violet-border-surface);
+  --tone-border-separator: var(--violet-border-separator);
 }

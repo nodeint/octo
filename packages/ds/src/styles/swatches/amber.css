@@ -54,9 +54,12 @@
   --amber-bg-hover: light-dark(var(--amber-a2), var(--amber-a3));
   --amber-bg-active: light-dark(var(--amber-a3), var(--amber-a4));
   --amber-bg-disabled: var(--amber-a1);
-  --amber-border: var(--amber-5);
-  --amber-border-subtle: var(--amber-a5);
-  --amber-border-muted: var(--amber-a3);
+  --amber-border: light-dark(var(--amber-5), var(--amber-6));
+  --amber-border-hover: light-dark(var(--amber-6), var(--amber-7));
+  --amber-border-active: light-dark(var(--amber-7), var(--amber-8));
+  --amber-border-disabled: light-dark(var(--amber-4), var(--amber-5));
+  --amber-border-surface: light-dark(var(--amber-4), var(--amber-5));
+  --amber-border-separator: light-dark(var(--amber-3), var(--amber-4));
 }
 
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -86,6 +89,9 @@
   --tone-bg-disabled: var(--amber-bg-disabled);
 
   --tone-border: var(--amber-border);
-  --tone-border-subtle: var(--amber-border-subtle);
-  --tone-border-muted: var(--amber-border-muted);
+  --tone-border-hover: var(--amber-border-hover);
+  --tone-border-active: var(--amber-border-active);
+  --tone-border-disabled: var(--amber-border-disabled);
+  --tone-border-surface: var(--amber-border-surface);
+  --tone-border-separator: var(--amber-border-separator);
 }

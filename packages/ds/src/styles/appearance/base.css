@@ -37,8 +37,11 @@
   --base-bg-active: var(--gray-bg-active);
   --base-bg-disabled: var(--gray-bg-disabled);
   --base-border: var(--gray-border);
-  --base-border-subtle: var(--gray-border-subtle);
-  --base-border-muted: var(--gray-border-muted);
+  --base-border-hover: var(--gray-border-hover);
+  --base-border-active: var(--gray-border-active);
+  --base-border-disabled: var(--gray-border-disabled);
+  --base-border-surface: var(--gray-border-surface);
+  --base-border-separator: var(--gray-border-separator);
 }
 
 :root[data-appearance-base='mauve'],
@@ -74,8 +77,11 @@
   --base-bg-active: var(--mauve-bg-active);
   --base-bg-disabled: var(--mauve-bg-disabled);
   --base-border: var(--mauve-border);
-  --base-border-subtle: var(--mauve-border-subtle);
-  --base-border-muted: var(--mauve-border-muted);
+  --base-border-hover: var(--mauve-border-hover);
+  --base-border-active: var(--mauve-border-active);
+  --base-border-disabled: var(--mauve-border-disabled);
+  --base-border-surface: var(--mauve-border-surface);
+  --base-border-separator: var(--mauve-border-separator);
 }
 
 :root[data-appearance-base='slate'],
@@ -111,8 +117,11 @@
   --base-bg-active: var(--slate-bg-active);
   --base-bg-disabled: var(--slate-bg-disabled);
   --base-border: var(--slate-border);
-  --base-border-subtle: var(--slate-border-subtle);
-  --base-border-muted: var(--slate-border-muted);
+  --base-border-hover: var(--slate-border-hover);
+  --base-border-active: var(--slate-border-active);
+  --base-border-disabled: var(--slate-border-disabled);
+  --base-border-surface: var(--slate-border-surface);
+  --base-border-separator: var(--slate-border-separator);
 }
 
 :root[data-appearance-base='sage'],
@@ -148,8 +157,11 @@
   --base-bg-active: var(--sage-bg-active);
   --base-bg-disabled: var(--sage-bg-disabled);
   --base-border: var(--sage-border);
-  --base-border-subtle: var(--sage-border-subtle);
-  --base-border-muted: var(--sage-border-muted);
+  --base-border-hover: var(--sage-border-hover);
+  --base-border-active: var(--sage-border-active);
+  --base-border-disabled: var(--sage-border-disabled);
+  --base-border-surface: var(--sage-border-surface);
+  --base-border-separator: var(--sage-border-separator);
 }
 
 :root[data-appearance-base='olive'],
@@ -185,8 +197,11 @@
   --base-bg-active: var(--olive-bg-active);
   --base-bg-disabled: var(--olive-bg-disabled);
   --base-border: var(--olive-border);
-  --base-border-subtle: var(--olive-border-subtle);
-  --base-border-muted: var(--olive-border-muted);
+  --base-border-hover: var(--olive-border-hover);
+  --base-border-active: var(--olive-border-active);
+  --base-border-disabled: var(--olive-border-disabled);
+  --base-border-surface: var(--olive-border-surface);
+  --base-border-separator: var(--olive-border-separator);
 }
 
 :root[data-appearance-base='sand'],
@@ -222,8 +237,11 @@
   --base-bg-active: var(--sand-bg-active);
   --base-bg-disabled: var(--sand-bg-disabled);
   --base-border: var(--sand-border);
-  --base-border-subtle: var(--sand-border-subtle);
-  --base-border-muted: var(--sand-border-muted);
+  --base-border-hover: var(--sand-border-hover);
+  --base-border-active: var(--sand-border-active);
+  --base-border-disabled: var(--sand-border-disabled);
+  --base-border-surface: var(--sand-border-surface);
+  --base-border-separator: var(--sand-border-separator);
 }
 
 /* glass has roles only, no 1-12 ladder: its steps stay on gray, and its roles come from the glass swatch. */
@@ -262,6 +280,9 @@
   --base-bg-active: var(--glass-bg-active);
   --base-bg-disabled: var(--glass-bg-disabled);
   --base-border: var(--glass-border);
-  --base-border-subtle: var(--glass-border-subtle);
-  --base-border-muted: var(--glass-border-muted);
+  --base-border-hover: var(--glass-border-hover);
+  --base-border-active: var(--glass-border-active);
+  --base-border-disabled: var(--glass-border-disabled);
+  --base-border-surface: var(--glass-border-surface);
+  --base-border-separator: var(--glass-border-separator);
 }

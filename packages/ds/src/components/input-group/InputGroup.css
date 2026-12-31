@@ -47,7 +47,7 @@
       --input-group-bg: transparent;
       --input-group-border: var(--base-border);
       --input-group-bg-disabled: transparent;
-      --input-group-border-disabled: var(--base-border);
+      --input-group-border-disabled: var(--base-border-disabled);
     }
 
     /* No border or fill, so no ring either: the surface around the group frames the field. */
@@ -65,7 +65,7 @@
       --input-group-bg: var(--bg);
       --input-group-border: var(--base-border);
       --input-group-bg-disabled: var(--bg-disabled);
-      --input-group-border-disabled: var(--base-border-muted);
+      --input-group-border-disabled: var(--base-border-disabled);
 
       &:hover:not([data-disabled]) {
         background: var(--bg-hover);

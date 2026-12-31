@@ -54,9 +54,12 @@
   --plum-bg-hover: light-dark(var(--plum-a2), var(--plum-a3));
   --plum-bg-active: light-dark(var(--plum-a3), var(--plum-a4));
   --plum-bg-disabled: var(--plum-a1);
-  --plum-border: var(--plum-5);
-  --plum-border-subtle: var(--plum-a5);
-  --plum-border-muted: var(--plum-a3);
+  --plum-border: light-dark(var(--plum-5), var(--plum-6));
+  --plum-border-hover: light-dark(var(--plum-6), var(--plum-7));
+  --plum-border-active: light-dark(var(--plum-7), var(--plum-8));
+  --plum-border-disabled: light-dark(var(--plum-4), var(--plum-5));
+  --plum-border-surface: light-dark(var(--plum-4), var(--plum-5));
+  --plum-border-separator: light-dark(var(--plum-3), var(--plum-4));
 }
 
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -86,6 +89,9 @@
   --tone-bg-disabled: var(--plum-bg-disabled);
 
   --tone-border: var(--plum-border);
-  --tone-border-subtle: var(--plum-border-subtle);
-  --tone-border-muted: var(--plum-border-muted);
+  --tone-border-hover: var(--plum-border-hover);
+  --tone-border-active: var(--plum-border-active);
+  --tone-border-disabled: var(--plum-border-disabled);
+  --tone-border-surface: var(--plum-border-surface);
+  --tone-border-separator: var(--plum-border-separator);
 }

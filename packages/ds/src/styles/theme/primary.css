@@ -38,8 +38,11 @@
   --primary-bg-active: var(--teal-bg-active);
   --primary-bg-disabled: var(--teal-bg-disabled);
   --primary-border: var(--teal-border);
-  --primary-border-subtle: var(--teal-border-subtle);
-  --primary-border-muted: var(--teal-border-muted);
+  --primary-border-hover: var(--teal-border-hover);
+  --primary-border-active: var(--teal-border-active);
+  --primary-border-disabled: var(--teal-border-disabled);
+  --primary-border-surface: var(--teal-border-surface);
+  --primary-border-separator: var(--teal-border-separator);
 }
 
 /* Tone: the shared paint emphasis (emphasis.css) reads these slots, so a theme only maps its own roles onto them. */
@@ -66,6 +69,9 @@
   --tone-bg-disabled: var(--primary-bg-disabled);
 
   --tone-border: var(--primary-border);
-  --tone-border-subtle: var(--primary-border-subtle);
-  --tone-border-muted: var(--primary-border-muted);
+  --tone-border-hover: var(--primary-border-hover);
+  --tone-border-active: var(--primary-border-active);
+  --tone-border-disabled: var(--primary-border-disabled);
+  --tone-border-surface: var(--primary-border-surface);
+  --tone-border-separator: var(--primary-border-separator);
 }

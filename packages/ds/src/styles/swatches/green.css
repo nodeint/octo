@@ -54,9 +54,12 @@
   --green-bg-hover: light-dark(var(--green-a2), var(--green-a3));
   --green-bg-active: light-dark(var(--green-a3), var(--green-a4));
   --green-bg-disabled: var(--green-a1);
-  --green-border: var(--green-5);
-  --green-border-subtle: var(--green-a5);
-  --green-border-muted: var(--green-a3);
+  --green-border: light-dark(var(--green-5), var(--green-6));
+  --green-border-hover: light-dark(var(--green-6), var(--green-7));
+  --green-border-active: light-dark(var(--green-7), var(--green-8));
+  --green-border-disabled: light-dark(var(--green-4), var(--green-5));
+  --green-border-surface: light-dark(var(--green-4), var(--green-5));
+  --green-border-separator: light-dark(var(--green-3), var(--green-4));
 }
 
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -86,6 +89,9 @@
   --tone-bg-disabled: var(--green-bg-disabled);
 
   --tone-border: var(--green-border);
-  --tone-border-subtle: var(--green-border-subtle);
-  --tone-border-muted: var(--green-border-muted);
+  --tone-border-hover: var(--green-border-hover);
+  --tone-border-active: var(--green-border-active);
+  --tone-border-disabled: var(--green-border-disabled);
+  --tone-border-surface: var(--green-border-surface);
+  --tone-border-separator: var(--green-border-separator);
 }

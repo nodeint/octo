@@ -21,8 +21,11 @@
   --success-bg-active: var(--green-bg-active);
   --success-bg-disabled: var(--green-bg-disabled);
   --success-border: var(--green-border);
-  --success-border-subtle: var(--green-border-subtle);
-  --success-border-muted: var(--green-border-muted);
+  --success-border-hover: var(--green-border-hover);
+  --success-border-active: var(--green-border-active);
+  --success-border-disabled: var(--green-border-disabled);
+  --success-border-surface: var(--green-border-surface);
+  --success-border-separator: var(--green-border-separator);
 }
 
 /* Tone: the shared paint emphasis (emphasis.css) reads these slots, so a theme only maps its own roles onto them. */
@@ -48,6 +51,9 @@
   --tone-bg-disabled: var(--success-bg-disabled);
 
   --tone-border: var(--success-border);
-  --tone-border-subtle: var(--success-border-subtle);
-  --tone-border-muted: var(--success-border-muted);
+  --tone-border-hover: var(--success-border-hover);
+  --tone-border-active: var(--success-border-active);
+  --tone-border-disabled: var(--success-border-disabled);
+  --tone-border-surface: var(--success-border-surface);
+  --tone-border-separator: var(--success-border-separator);
 }

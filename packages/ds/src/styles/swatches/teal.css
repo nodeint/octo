@@ -54,9 +54,12 @@
   --teal-bg-hover: light-dark(var(--teal-a2), var(--teal-a3));
   --teal-bg-active: light-dark(var(--teal-a3), var(--teal-a4));
   --teal-bg-disabled: var(--teal-a1);
-  --teal-border: var(--teal-5);
-  --teal-border-subtle: var(--teal-a5);
-  --teal-border-muted: var(--teal-a3);
+  --teal-border: light-dark(var(--teal-5), var(--teal-6));
+  --teal-border-hover: light-dark(var(--teal-6), var(--teal-7));
+  --teal-border-active: light-dark(var(--teal-7), var(--teal-8));
+  --teal-border-disabled: light-dark(var(--teal-4), var(--teal-5));
+  --teal-border-surface: light-dark(var(--teal-4), var(--teal-5));
+  --teal-border-separator: light-dark(var(--teal-3), var(--teal-4));
 }
 
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -86,6 +89,9 @@
   --tone-bg-disabled: var(--teal-bg-disabled);
 
   --tone-border: var(--teal-border);
-  --tone-border-subtle: var(--teal-border-subtle);
-  --tone-border-muted: var(--teal-border-muted);
+  --tone-border-hover: var(--teal-border-hover);
+  --tone-border-active: var(--teal-border-active);
+  --tone-border-disabled: var(--teal-border-disabled);
+  --tone-border-surface: var(--teal-border-surface);
+  --tone-border-separator: var(--teal-border-separator);
 }

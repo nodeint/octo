@@ -54,9 +54,12 @@
   --slate-bg-hover: light-dark(var(--slate-a2), var(--slate-a3));
   --slate-bg-active: light-dark(var(--slate-a3), var(--slate-a4));
   --slate-bg-disabled: var(--slate-a1);
-  --slate-border: var(--slate-5);
-  --slate-border-subtle: var(--slate-a5);
-  --slate-border-muted: var(--slate-a3);
+  --slate-border: light-dark(var(--slate-5), var(--slate-6));
+  --slate-border-hover: light-dark(var(--slate-6), var(--slate-7));
+  --slate-border-active: light-dark(var(--slate-7), var(--slate-8));
+  --slate-border-disabled: light-dark(var(--slate-4), var(--slate-5));
+  --slate-border-surface: light-dark(var(--slate-4), var(--slate-5));
+  --slate-border-separator: light-dark(var(--slate-3), var(--slate-4));
 }
 
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -86,6 +89,9 @@
   --tone-bg-disabled: var(--slate-bg-disabled);
 
   --tone-border: var(--slate-border);
-  --tone-border-subtle: var(--slate-border-subtle);
-  --tone-border-muted: var(--slate-border-muted);
+  --tone-border-hover: var(--slate-border-hover);
+  --tone-border-active: var(--slate-border-active);
+  --tone-border-disabled: var(--slate-border-disabled);
+  --tone-border-surface: var(--slate-border-surface);
+  --tone-border-separator: var(--slate-border-separator);
 }

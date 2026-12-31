@@ -54,9 +54,12 @@
   --olive-bg-hover: light-dark(var(--olive-a2), var(--olive-a3));
   --olive-bg-active: light-dark(var(--olive-a3), var(--olive-a4));
   --olive-bg-disabled: var(--olive-a1);
-  --olive-border: var(--olive-5);
-  --olive-border-subtle: var(--olive-a5);
-  --olive-border-muted: var(--olive-a3);
+  --olive-border: light-dark(var(--olive-5), var(--olive-6));
+  --olive-border-hover: light-dark(var(--olive-6), var(--olive-7));
+  --olive-border-active: light-dark(var(--olive-7), var(--olive-8));
+  --olive-border-disabled: light-dark(var(--olive-4), var(--olive-5));
+  --olive-border-surface: light-dark(var(--olive-4), var(--olive-5));
+  --olive-border-separator: light-dark(var(--olive-3), var(--olive-4));
 }
 
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -86,6 +89,9 @@
   --tone-bg-disabled: var(--olive-bg-disabled);
 
   --tone-border: var(--olive-border);
-  --tone-border-subtle: var(--olive-border-subtle);
-  --tone-border-muted: var(--olive-border-muted);
+  --tone-border-hover: var(--olive-border-hover);
+  --tone-border-active: var(--olive-border-active);
+  --tone-border-disabled: var(--olive-border-disabled);
+  --tone-border-surface: var(--olive-border-surface);
+  --tone-border-separator: var(--olive-border-separator);
 }

@@ -54,9 +54,12 @@
   --grass-bg-hover: light-dark(var(--grass-a2), var(--grass-a3));
   --grass-bg-active: light-dark(var(--grass-a3), var(--grass-a4));
   --grass-bg-disabled: var(--grass-a1);
-  --grass-border: var(--grass-5);
-  --grass-border-subtle: var(--grass-a5);
-  --grass-border-muted: var(--grass-a3);
+  --grass-border: light-dark(var(--grass-5), var(--grass-6));
+  --grass-border-hover: light-dark(var(--grass-6), var(--grass-7));
+  --grass-border-active: light-dark(var(--grass-7), var(--grass-8));
+  --grass-border-disabled: light-dark(var(--grass-4), var(--grass-5));
+  --grass-border-surface: light-dark(var(--grass-4), var(--grass-5));
+  --grass-border-separator: light-dark(var(--grass-3), var(--grass-4));
 }
 
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -86,6 +89,9 @@
   --tone-bg-disabled: var(--grass-bg-disabled);
 
   --tone-border: var(--grass-border);
-  --tone-border-subtle: var(--grass-border-subtle);
-  --tone-border-muted: var(--grass-border-muted);
+  --tone-border-hover: var(--grass-border-hover);
+  --tone-border-active: var(--grass-border-active);
+  --tone-border-disabled: var(--grass-border-disabled);
+  --tone-border-surface: var(--grass-border-surface);
+  --tone-border-separator: var(--grass-border-separator);
 }

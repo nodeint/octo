@@ -54,9 +54,12 @@
   --orange-bg-hover: light-dark(var(--orange-a2), var(--orange-a3));
   --orange-bg-active: light-dark(var(--orange-a3), var(--orange-a4));
   --orange-bg-disabled: var(--orange-a1);
-  --orange-border: var(--orange-5);
-  --orange-border-subtle: var(--orange-a5);
-  --orange-border-muted: var(--orange-a3);
+  --orange-border: light-dark(var(--orange-5), var(--orange-6));
+  --orange-border-hover: light-dark(var(--orange-6), var(--orange-7));
+  --orange-border-active: light-dark(var(--orange-7), var(--orange-8));
+  --orange-border-disabled: light-dark(var(--orange-4), var(--orange-5));
+  --orange-border-surface: light-dark(var(--orange-4), var(--orange-5));
+  --orange-border-separator: light-dark(var(--orange-3), var(--orange-4));
 }
 
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -86,6 +89,9 @@
   --tone-bg-disabled: var(--orange-bg-disabled);
 
   --tone-border: var(--orange-border);
-  --tone-border-subtle: var(--orange-border-subtle);
-  --tone-border-muted: var(--orange-border-muted);
+  --tone-border-hover: var(--orange-border-hover);
+  --tone-border-active: var(--orange-border-active);
+  --tone-border-disabled: var(--orange-border-disabled);
+  --tone-border-surface: var(--orange-border-surface);
+  --tone-border-separator: var(--orange-border-separator);
 }

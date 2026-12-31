@@ -54,9 +54,12 @@
   --sand-bg-hover: light-dark(var(--sand-a2), var(--sand-a3));
   --sand-bg-active: light-dark(var(--sand-a3), var(--sand-a4));
   --sand-bg-disabled: var(--sand-a1);
-  --sand-border: var(--sand-5);
-  --sand-border-subtle: var(--sand-a5);
-  --sand-border-muted: var(--sand-a3);
+  --sand-border: light-dark(var(--sand-5), var(--sand-6));
+  --sand-border-hover: light-dark(var(--sand-6), var(--sand-7));
+  --sand-border-active: light-dark(var(--sand-7), var(--sand-8));
+  --sand-border-disabled: light-dark(var(--sand-4), var(--sand-5));
+  --sand-border-surface: light-dark(var(--sand-4), var(--sand-5));
+  --sand-border-separator: light-dark(var(--sand-3), var(--sand-4));
 }
 
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -86,6 +89,9 @@
   --tone-bg-disabled: var(--sand-bg-disabled);
 
   --tone-border: var(--sand-border);
-  --tone-border-subtle: var(--sand-border-subtle);
-  --tone-border-muted: var(--sand-border-muted);
+  --tone-border-hover: var(--sand-border-hover);
+  --tone-border-active: var(--sand-border-active);
+  --tone-border-disabled: var(--sand-border-disabled);
+  --tone-border-surface: var(--sand-border-surface);
+  --tone-border-separator: var(--sand-border-separator);
 }

@@ -49,9 +49,9 @@
   --fg-active: var(--tone-strong-fg);
   --fg-disabled: var(--tone-strong-fg-muted);
   --border: var(--tone-border);
-  --border-hover: var(--tone-border);
-  --border-active: var(--tone-border);
-  --border-disabled: var(--tone-border-muted);
+  --border-hover: var(--tone-border-hover);
+  --border-active: var(--tone-border-active);
+  --border-disabled: var(--tone-border-disabled);
 }
 
 [data-emphasis='solid-subtle'] {
@@ -64,9 +64,9 @@
   --fg-active: var(--tone-fg);
   --fg-disabled: var(--tone-fg-muted);
   --border: var(--tone-border);
-  --border-hover: var(--tone-border);
-  --border-active: var(--tone-border);
-  --border-disabled: var(--tone-border-muted);
+  --border-hover: var(--tone-border-hover);
+  --border-active: var(--tone-border-active);
+  --border-disabled: var(--tone-border-disabled);
 }
 
 /* ghost: plain at rest (the tone's ghost fill, transparent when it has none), with a background on hover and active. */
@@ -80,9 +80,9 @@
   --fg-active: var(--tone-fg);
   --fg-disabled: var(--tone-fg-muted);
   --border: var(--tone-border);
-  --border-hover: var(--tone-border);
-  --border-active: var(--tone-border);
-  --border-disabled: var(--tone-border-muted);
+  --border-hover: var(--tone-border-hover);
+  --border-active: var(--tone-border-active);
+  --border-disabled: var(--tone-border-disabled);
 }
 
 /* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
@@ -96,9 +96,9 @@
   --fg-active: var(--tone-fg);
   --fg-disabled: var(--tone-fg-muted);
   --border: var(--tone-border);
-  --border-hover: var(--tone-border);
-  --border-active: var(--tone-border);
-  --border-disabled: var(--tone-border-muted);
+  --border-hover: var(--tone-border-hover);
+  --border-active: var(--tone-border-active);
+  --border-disabled: var(--tone-border-disabled);
 }
 
 /*
@@ -118,10 +118,10 @@
   --fg-hover: var(--tone-fg);
   --fg-active: var(--tone-fg);
   --fg-disabled: var(--tone-fg-muted);
-  --border: var(--tone-border-subtle);
-  --border-hover: var(--tone-border-subtle);
-  --border-active: var(--tone-border-subtle);
-  --border-disabled: var(--tone-border-muted);
+  --border: var(--tone-border-surface);
+  --border-hover: var(--tone-border-hover);
+  --border-active: var(--tone-border-active);
+  --border-disabled: var(--tone-border-disabled);
 }
 
 [data-emphasis='surface'] {
@@ -151,9 +151,9 @@
   --fg-active: var(--tone-fg);
   --fg-disabled: var(--tone-fg-muted);
   --border: var(--tone-border);
-  --border-hover: var(--tone-border);
-  --border-active: var(--tone-border);
-  --border-disabled: var(--tone-border-muted);
+  --border-hover: var(--tone-border-hover);
+  --border-active: var(--tone-border-active);
+  --border-disabled: var(--tone-border-disabled);
 }
 
 /*

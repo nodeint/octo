@@ -53,9 +53,13 @@
   --gray-bg-hover: light-dark(var(--gray-a2), var(--gray-a3));
   --gray-bg-active: light-dark(var(--gray-a3), var(--gray-a4));
   --gray-bg-disabled: var(--gray-a1);
-  --gray-border: var(--gray-5);
-  --gray-border-subtle: var(--gray-a5);
-  --gray-border-muted: var(--gray-a3);
+  /* Dark mode takes the next step up, so the neutral edges read stronger on dark surfaces. */
+  --gray-border: light-dark(var(--gray-5), var(--gray-6));
+  --gray-border-hover: light-dark(var(--gray-6), var(--gray-7));
+  --gray-border-active: light-dark(var(--gray-7), var(--gray-8));
+  --gray-border-disabled: light-dark(var(--gray-4), var(--gray-5));
+  --gray-border-surface: light-dark(var(--gray-4), var(--gray-5));
+  --gray-border-separator: light-dark(var(--gray-3), var(--gray-4));
 
   /* inset: a tinted fill with a lighter active fill, as in a segmented control. */
   --gray-inset-bg: light-dark(var(--gray-a3), var(--gray-2));
@@ -88,8 +92,11 @@
   --tone-bg-disabled: var(--gray-bg-disabled);
 
   --tone-border: var(--gray-border);
-  --tone-border-subtle: var(--gray-border-subtle);
-  --tone-border-muted: var(--gray-border-muted);
+  --tone-border-hover: var(--gray-border-hover);
+  --tone-border-active: var(--gray-border-active);
+  --tone-border-disabled: var(--gray-border-disabled);
+  --tone-border-surface: var(--gray-border-surface);
+  --tone-border-separator: var(--gray-border-separator);
 
   --tone-inset-bg: var(--gray-inset-bg);
   --tone-inset-bg-hover: var(--gray-inset-bg-hover);

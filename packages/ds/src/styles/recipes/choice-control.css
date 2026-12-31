@@ -59,12 +59,12 @@
   /* Base UI renders these controls as a span, so `data-disabled` is what matches; `:disabled` covers a native one. */
   &:is(:disabled, [data-disabled]) {
     pointer-events: none;
-    border-color: var(--base-border-muted);
+    border-color: var(--base-border-disabled);
     background-color: var(--base-bg-disabled);
     color: var(--base-fg-muted);
 
     &:is([data-checked], [data-indeterminate]) {
-      border-color: var(--primary-border-muted);
+      border-color: var(--primary-border);
       background-color: var(--primary-strong-bg-disabled);
       color: var(--primary-strong-fg-muted);
     }

@@ -54,9 +54,12 @@
   --sage-bg-hover: light-dark(var(--sage-a2), var(--sage-a3));
   --sage-bg-active: light-dark(var(--sage-a3), var(--sage-a4));
   --sage-bg-disabled: var(--sage-a1);
-  --sage-border: var(--sage-5);
-  --sage-border-subtle: var(--sage-a5);
-  --sage-border-muted: var(--sage-a3);
+  --sage-border: light-dark(var(--sage-5), var(--sage-6));
+  --sage-border-hover: light-dark(var(--sage-6), var(--sage-7));
+  --sage-border-active: light-dark(var(--sage-7), var(--sage-8));
+  --sage-border-disabled: light-dark(var(--sage-4), var(--sage-5));
+  --sage-border-surface: light-dark(var(--sage-4), var(--sage-5));
+  --sage-border-separator: light-dark(var(--sage-3), var(--sage-4));
 }
 
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -86,6 +89,9 @@
   --tone-bg-disabled: var(--sage-bg-disabled);
 
   --tone-border: var(--sage-border);
-  --tone-border-subtle: var(--sage-border-subtle);
-  --tone-border-muted: var(--sage-border-muted);
+  --tone-border-hover: var(--sage-border-hover);
+  --tone-border-active: var(--sage-border-active);
+  --tone-border-disabled: var(--sage-border-disabled);
+  --tone-border-surface: var(--sage-border-surface);
+  --tone-border-separator: var(--sage-border-separator);
 }

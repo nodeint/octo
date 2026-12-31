@@ -1,7 +1,7 @@
 *,
 ::before,
 ::after {
-  border-color: var(--base-border-subtle);
+  border-color: var(--base-border);
   outline-color: color-mix(in oklab, var(--ring-color) 50%, transparent);
 }
 

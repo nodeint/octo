@@ -16,7 +16,7 @@ const chartTheme = {
     stroke: 'var(--base-fg-muted)',
   },
   grid: {
-    stroke: 'var(--base-border-subtle)',
+    stroke: 'var(--base-border-separator)',
   },
   reference: {
     stroke: 'var(--base-border)',
