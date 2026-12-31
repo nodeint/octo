@@ -29,13 +29,11 @@ type Frame =
  * It holds no selection; take that from `ToggleGroup` or `Tabs`.
  */
 function Root({
-  className,
   layout,
   size,
   orientation = 'horizontal',
   tone,
   emphasis,
-  contrast,
   bordered = false,
   divided = false,
   render,
@@ -46,11 +44,9 @@ function Root({
   return (
     <Box
       role="group"
-      className={className}
       render={render}
       tone={tone}
       emphasis={tone === undefined ? undefined : emphasis}
-      contrast={contrast}
       bordered={bordered ? 'overlay' : undefined}
       data-control-group="root"
       data-control-group-layout={layout}
