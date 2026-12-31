@@ -60,7 +60,8 @@ function Item({ colorName, ...props }: Item.Props): React.JSX.Element {
         <Control.Action
           {...domProps}
           data-color-swatch-picker="item"
-          variant="outline"
+          variant="base"
+          bordered={false}
           shape="icon"
           size={size}
           radius={radius}
