@@ -4,6 +4,7 @@ import { Tabs as TabsPrimitive } from '@base-ui/react/tabs';
 import { createContext, use } from 'react';
 
 import { Control } from '../control';
+import { Flex } from '../flex';
 
 type ListLayout = 'default' | 'line'
 type LineSide = 'start' | 'end'
@@ -12,21 +13,23 @@ type ListSize = 'sm' | 'md'
 /** Lets a trigger pick the action size, and with it the label font, that matches its list. */
 const ListSizeContext = createContext<ListSize>('md');
 
-function Root({ className, orientation = 'horizontal', render, ...props }: Root.Props): React.JSX.Element {
+function Root({ orientation = 'horizontal', render, ...props }: Root.Props): React.JSX.Element {
   return (
     <TabsPrimitive.Root
+      orientation={orientation}
       data-tabs="root"
       data-orientation={orientation}
-      className={className}
-      render={render ?? <div />}
       {...props}
+      render={render ?? <Flex gap="0" />}
     />
   );
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Tabs.Root.Props`
 namespace Root {
-  export type Props = TabsPrimitive.Root.Props;
+  /** The root takes the flex props of `Flex`, so a consumer lays it out directly. */
+  export type Props = Omit<TabsPrimitive.Root.Props, 'className' | 'style'>
+    & Omit<Flex.Props, keyof Omit<TabsPrimitive.Root.Props, 'style'>>;
 }
 
 /**
@@ -124,20 +127,24 @@ namespace Tab {
   export type Props = TabsPrimitive.Tab.Props;
 }
 
-function Panel({ className, render, ...props }: Panel.Props): React.JSX.Element {
+function Panel({ value, render, ...props }: Panel.Props): React.JSX.Element {
+  const panelValue: unknown = value;
+
   return (
     <TabsPrimitive.Panel
       data-tabs="panel"
-      className={className}
-      render={render ?? <div />}
+      value={panelValue}
       {...props}
+      render={render ?? <Flex direction='column' />}
     />
   );
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Tabs.Panel.Props`
 namespace Panel {
-  export type Props = TabsPrimitive.Panel.Props;
+  /** The panel takes the flex props of `Flex`, so a consumer lays it out directly. */
+  export type Props = Omit<TabsPrimitive.Panel.Props, 'className' | 'style'>
+    & Omit<Flex.Props, keyof Omit<TabsPrimitive.Panel.Props, 'style'>>;
 }
 
 export type { LineSide, ListLayout, ListSize };

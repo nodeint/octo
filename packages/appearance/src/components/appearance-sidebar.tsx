@@ -1,7 +1,6 @@
 import { ControlGroup } from '@workspace/ds';
 import { Button } from '@workspace/ds/button';
 import { Dot } from '@workspace/ds/dot';
-import { Flex } from '@workspace/ds/flex';
 import { Icon } from '@workspace/ds/icon';
 import { LightModeToggle } from '@workspace/ds/light-mode-toggle';
 import { Scrollable } from '@workspace/ds/scrollable';
@@ -37,16 +36,21 @@ export function AppearanceSidebar(): React.JSX.Element {
             <Button variant="ghost" shape="icon" aria-label="Reset all" onClick={resetAppearance}>
               <Icon name="rotate-ccw" />
             </Button>
-            <Sidebar.Trigger variant="subtle" aria-label="Close customize panel"><Icon name="x" /></Sidebar.Trigger>
+            <Sidebar.Trigger aria-label="Close customize panel"><Icon name="x" /></Sidebar.Trigger>
           </ControlGroup.Root>
         </Sidebar.HeaderAction>
       </Sidebar.Header>
       <Tabs.Root
         value={groupId}
         onValueChange={setGroupId}
-        render={<Flex direction="column" align="stretch" grow="1" basis="0" overflow="hidden" />}
+        direction="column"
+        align="stretch"
+        grow="1"
+        basis="0"
+        overflowY="hidden"
+        mt="md"
       >
-        <Scrollable.Root revealAttribute="aria-selected">
+        <Scrollable.Root revealAttribute="aria-selected" width="full">
           <Scrollable.Arrow edge="start"><Icon name="chevron-left" size="sm" /></Scrollable.Arrow>
           <Scrollable.Viewport
             render={(
@@ -67,7 +71,7 @@ export function AppearanceSidebar(): React.JSX.Element {
         </Scrollable.Root>
         <Sidebar.Content>
           {GROUPS.map((group) => (
-            <Tabs.Panel key={group.id} value={group.id}>
+            <Tabs.Panel key={group.id} value={group.id} pt="md">
               <GroupPanel group={group.id} />
             </Tabs.Panel>
           ))}

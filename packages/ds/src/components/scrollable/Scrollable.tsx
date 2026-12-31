@@ -4,6 +4,8 @@ import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
 import { createContext, use, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
+import { Box } from '../box';
+
 type Orientation = 'horizontal' | 'vertical'
 type Edge = 'start' | 'end' | 'top' | 'bottom'
 /** The end an arrow sits at. On a vertical frame `start` is the top and `end` the bottom. */
@@ -141,7 +143,8 @@ function Root({
 
   return (
     <Context value={context}>
-      <div
+      <Box
+        render={<div />}
         data-scrollable="root"
         data-orientation={orientation}
         data-scroll="frame"
@@ -149,14 +152,14 @@ function Root({
         {...props}
       >
         {children}
-      </div>
+      </Box>
     </Context>
   );
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Scrollable.Root.Props`
 namespace Root {
-  export type Props = Omit<React.ComponentProps<'div'>, 'children'> & {
+  export type Props = Omit<Box.Props, 'children'> & {
     /** The axis that scrolls. Default `horizontal`. */
     orientation?: Orientation
     /**
