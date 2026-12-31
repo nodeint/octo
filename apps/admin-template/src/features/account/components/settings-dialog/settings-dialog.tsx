@@ -84,7 +84,7 @@ function DesktopSettings({ user, section, onSelect }: SettingsViewProps): React.
           </Sidebar.Content>
         </Sidebar.Root>
       </Sidebar.Provider>
-      <Panel.Root flex="fill" radius="0" bordered={false} tone="base" emphasis="surface-elevate" p="lg" gap="md">
+      <Panel.Root flex="fill" radius="0" bordered={false} tone="base" emphasis="surface-card" p="lg" gap="md">
         <Panel.Header>
           <Panel.HeaderContent>
             <Panel.HeaderTitle>{label}</Panel.HeaderTitle>

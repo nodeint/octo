@@ -83,7 +83,9 @@
   --tone-fg-muted: var(--indigo-fg-muted);
   --tone-bg: var(--indigo-bg);
   --tone-bg-secondary: var(--indigo-bg-secondary);
-  --tone-bg-elevate: var(--indigo-bg-elevate);
+  --tone-bg-card: var(--indigo-bg-elevate);
+  --tone-bg-popover: var(--indigo-bg-elevate);
+  --tone-bg-modal: var(--indigo-bg-elevate);
   --tone-bg-hover: var(--indigo-bg-hover);
   --tone-bg-active: var(--indigo-bg-active);
   --tone-bg-disabled: var(--indigo-bg-disabled);

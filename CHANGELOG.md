@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- `Box` takes a `shadow` boolean: `shadow={false}` turns off the shadow its emphasis sets (`surface-elevate`, `control-ghost`,
+- `Box` takes a `shadow` boolean: `shadow={false}` turns off the shadow its emphasis sets (`surface-popover`, `surface-modal`, `control-ghost`,
   `control-field`). Unset keeps the default.
 - **Breaking:** `Box`, `Control` and the components built on them no longer take a `shadow` prop, and the `BoxShadow`
   type is gone. The prop never drew an elevation on `Box` or `Control`, and the `Toast` focus halo was its only reader.
@@ -22,8 +22,7 @@
   steps, are gone.
 - **Breaking:** the emphasis names are prefixed with `control-` and renamed: `solid` is `control-solid`,
   `solid-subtle` is `control-soft`, `ghost` is `control-ghost`, `ghost-subtle` is `control-subtle`, `outline` is
-  `control-outline`, `inset` is `control-inset` and `field` is `control-field`. `surface`, `surface-elevate` and
-  `surface-secondary` keep their names.
+  `control-outline`, `inset` is `control-inset` and `field` is `control-field`. `surface` and `surface-secondary` keep their names.
   `outline-subtle` is gone. Pass the new names to `emphasis`, `data-emphasis` and the emphasis props of every component.
 - **Breaking:** `Control.Field` is the text field primitive. A field sets `data-control="field"` and reads its size from
   `data-control-size`, the attribute `data-action-size` was. `data-field-size` and `data-field-control` are gone:
@@ -33,6 +32,11 @@
   `TriggerSize`.
 - **Breaking:** the `Control` module moves from `@workspace/ds/action` to `@workspace/ds/control`. Import `Control`
   from the new path.
+- **Breaking:** the `surface-elevate` emphasis is split into `surface-card`, `surface-popover` and `surface-modal`. Each
+  reads its own tone slot (`--tone-bg-card`, `--tone-bg-popover`, `--tone-bg-modal`) in place of `--tone-bg-elevate`, and
+  `--base-bg-elevate` is split the same way. `Popover`, `Toast` and `ChartTooltip` use `surface-popover`; `Dialog`,
+  `AlertDialog` and `Drawer` use `surface-modal`; `List` and the cards use `surface-card`. The glass swatch drops
+  `--glass-bg-elevate` for `--glass-bg-card`, with solid `--glass-bg-popover` and `--glass-bg-modal` from the gray ladder.
 
 - Add the `field` variant to `Box`: a bordered surface painted with the `control-field` emphasis, as a text field is.
 - `Control.Field` takes `variant`, `tone`, `emphasis` and `bordered`, as `Control.Action` does, so `Input`, `Textarea`,

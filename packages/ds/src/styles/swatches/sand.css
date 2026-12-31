@@ -83,7 +83,9 @@
   --tone-fg-muted: var(--sand-fg-muted);
   --tone-bg: var(--sand-bg);
   --tone-bg-secondary: var(--sand-bg-secondary);
-  --tone-bg-elevate: var(--sand-bg-elevate);
+  --tone-bg-card: var(--sand-bg-elevate);
+  --tone-bg-popover: var(--sand-bg-elevate);
+  --tone-bg-modal: var(--sand-bg-elevate);
   --tone-bg-hover: var(--sand-bg-hover);
   --tone-bg-active: var(--sand-bg-active);
   --tone-bg-disabled: var(--sand-bg-disabled);

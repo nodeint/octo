@@ -287,14 +287,14 @@ export const Shadows: Story = {
     storyWidth: 'md',
     docs: {
       description: {
-        story: 'An elevated surface draws its emphasis shadow by default; `shadow={false}` turns it off on that box.',
+        story: 'A popover surface draws its emphasis shadow by default; `shadow={false}` turns it off on that box.',
       },
     },
   },
   render: () => (
     <Stack gap="xl">
-      <Sample tone="base" emphasis="surface-elevate" radius="md" label="shadow: default" />
-      <Sample tone="base" emphasis="surface-elevate" radius="md" shadow={false} label="shadow={false}" />
+      <Sample tone="base" emphasis="surface-popover" radius="md" label="shadow: default" />
+      <Sample tone="base" emphasis="surface-popover" radius="md" shadow={false} label="shadow={false}" />
     </Stack>
   ),
 };

@@ -57,7 +57,7 @@ function TooltipContent({
       data-chart="tooltip"
       size="sm"
       tone="base"
-      emphasis="surface-elevate"
+      emphasis="surface-popover"
     >
       {hasHeading ? <div data-chart="tooltip-label">{heading}</div> : null}
       <DescriptionList.Root size="sm" data-chart="tooltip-items">

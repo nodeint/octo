@@ -24,7 +24,7 @@ export function AppearanceSidebar(): React.JSX.Element {
     <Sidebar.Root
       side="right"
       label="Customize appearance"
-      emphasis='surface-elevate'
+      emphasis='surface-card'
     >
       <Sidebar.Header>
         <Sidebar.HeaderContent>

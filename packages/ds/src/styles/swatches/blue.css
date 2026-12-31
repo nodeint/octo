@@ -83,7 +83,9 @@
   --tone-fg-muted: var(--blue-fg-muted);
   --tone-bg: var(--blue-bg);
   --tone-bg-secondary: var(--blue-bg-secondary);
-  --tone-bg-elevate: var(--blue-bg-elevate);
+  --tone-bg-card: var(--blue-bg-elevate);
+  --tone-bg-popover: var(--blue-bg-elevate);
+  --tone-bg-modal: var(--blue-bg-elevate);
   --tone-bg-hover: var(--blue-bg-hover);
   --tone-bg-active: var(--blue-bg-active);
   --tone-bg-disabled: var(--blue-bg-disabled);

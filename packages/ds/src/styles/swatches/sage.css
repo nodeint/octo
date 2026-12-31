@@ -83,7 +83,9 @@
   --tone-fg-muted: var(--sage-fg-muted);
   --tone-bg: var(--sage-bg);
   --tone-bg-secondary: var(--sage-bg-secondary);
-  --tone-bg-elevate: var(--sage-bg-elevate);
+  --tone-bg-card: var(--sage-bg-elevate);
+  --tone-bg-popover: var(--sage-bg-elevate);
+  --tone-bg-modal: var(--sage-bg-elevate);
   --tone-bg-hover: var(--sage-bg-hover);
   --tone-bg-active: var(--sage-bg-active);
   --tone-bg-disabled: var(--sage-bg-disabled);

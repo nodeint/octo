@@ -127,7 +127,7 @@ function Content({ width = 'md', ...props }: Content.Props): React.JSX.Element {
       data-modal-width={width}
       data-modal-placement="centered"
       tone="base"
-      emphasis="surface-elevate"
+      emphasis="surface-modal"
       {...props}
     />
   );

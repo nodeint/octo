@@ -83,7 +83,9 @@
   --tone-fg-muted: var(--lime-fg-muted);
   --tone-bg: var(--lime-bg);
   --tone-bg-secondary: var(--lime-bg-secondary);
-  --tone-bg-elevate: var(--lime-bg-elevate);
+  --tone-bg-card: var(--lime-bg-elevate);
+  --tone-bg-popover: var(--lime-bg-elevate);
+  --tone-bg-modal: var(--lime-bg-elevate);
   --tone-bg-hover: var(--lime-bg-hover);
   --tone-bg-active: var(--lime-bg-active);
   --tone-bg-disabled: var(--lime-bg-disabled);

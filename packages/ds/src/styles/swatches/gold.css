@@ -83,7 +83,9 @@
   --tone-fg-muted: var(--gold-fg-muted);
   --tone-bg: var(--gold-bg);
   --tone-bg-secondary: var(--gold-bg-secondary);
-  --tone-bg-elevate: var(--gold-bg-elevate);
+  --tone-bg-card: var(--gold-bg-elevate);
+  --tone-bg-popover: var(--gold-bg-elevate);
+  --tone-bg-modal: var(--gold-bg-elevate);
   --tone-bg-hover: var(--gold-bg-hover);
   --tone-bg-active: var(--gold-bg-active);
   --tone-bg-disabled: var(--gold-bg-disabled);

@@ -83,7 +83,9 @@
   --tone-fg-muted: var(--olive-fg-muted);
   --tone-bg: var(--olive-bg);
   --tone-bg-secondary: var(--olive-bg-secondary);
-  --tone-bg-elevate: var(--olive-bg-elevate);
+  --tone-bg-card: var(--olive-bg-elevate);
+  --tone-bg-popover: var(--olive-bg-elevate);
+  --tone-bg-modal: var(--olive-bg-elevate);
   --tone-bg-hover: var(--olive-bg-hover);
   --tone-bg-active: var(--olive-bg-active);
   --tone-bg-disabled: var(--olive-bg-disabled);

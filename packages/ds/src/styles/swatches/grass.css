@@ -83,7 +83,9 @@
   --tone-fg-muted: var(--grass-fg-muted);
   --tone-bg: var(--grass-bg);
   --tone-bg-secondary: var(--grass-bg-secondary);
-  --tone-bg-elevate: var(--grass-bg-elevate);
+  --tone-bg-card: var(--grass-bg-elevate);
+  --tone-bg-popover: var(--grass-bg-elevate);
+  --tone-bg-modal: var(--grass-bg-elevate);
   --tone-bg-hover: var(--grass-bg-hover);
   --tone-bg-active: var(--grass-bg-active);
   --tone-bg-disabled: var(--grass-bg-disabled);

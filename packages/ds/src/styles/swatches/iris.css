@@ -83,7 +83,9 @@
   --tone-fg-muted: var(--iris-fg-muted);
   --tone-bg: var(--iris-bg);
   --tone-bg-secondary: var(--iris-bg-secondary);
-  --tone-bg-elevate: var(--iris-bg-elevate);
+  --tone-bg-card: var(--iris-bg-elevate);
+  --tone-bg-popover: var(--iris-bg-elevate);
+  --tone-bg-modal: var(--iris-bg-elevate);
   --tone-bg-hover: var(--iris-bg-hover);
   --tone-bg-active: var(--iris-bg-active);
   --tone-bg-disabled: var(--iris-bg-disabled);

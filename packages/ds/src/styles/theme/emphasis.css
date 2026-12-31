@@ -2,7 +2,7 @@
  * Shared paint emphasis. A theme (primary, destructive, ...) maps its roles onto the --tone-* slots for
  * [data-tone='<theme>'] in its own file; the element's data-emphasis='<emphasis>' then reads only --tone-* here.
  * Emphasis: control-solid, control-soft, control-ghost, control-subtle, control-outline, control-inset, control-field,
- * surface, surface-elevate, surface-secondary.
+ * surface, surface-card, surface-popover, surface-modal, surface-secondary.
  *
  * Contract: every emphasis declares the full state set, bg, fg and border, each for rest, -hover, -active and -disabled
  * (12 tokens), the way control-solid does. The rule below maps only the shared tokens that have no state.
@@ -133,12 +133,12 @@
 
 /*
  * control-inset: a tinted fill whose rest, hover and active states step toward the lighter active fill, as in a segmented control.
- * A tone without its own inset slots falls back to its secondary band and its elevated surface.
+ * A tone without its own inset slots falls back to its secondary band and its card surface.
  */
 [data-emphasis='control-inset'] {
   --bg: var(--tone-inset-bg, var(--tone-bg-secondary));
   --bg-hover: var(--tone-inset-bg-hover, var(--tone-bg-hover));
-  --bg-active: var(--tone-inset-bg-active, var(--tone-bg-elevate, var(--tone-bg)));
+  --bg-active: var(--tone-inset-bg-active, var(--tone-bg-card, var(--tone-bg)));
   --bg-disabled: var(--tone-bg-disabled);
   --fg: var(--tone-fg-subtle);
   --fg-hover: var(--tone-fg);
@@ -149,13 +149,16 @@
 
 /*
  * surface family: an opaque fill named for where it is used, so each theme picks the color that reads right there.
- *   surface            a panel or card that sits on the page
- *   surface-elevate    a popup or modal above the page
+ *   surface            a panel that sits on the page
+ *   surface-card       a card on the page: the tone's card fill
+ *   surface-popover    a popover, menu or tooltip above the page
+ *   surface-modal      a dialog, drawer or alert above the page
  *   surface-secondary  a band inside a surface, such as a header or footer
- * A tone without its own elevate slot falls back to its background fill.
  */
 [data-emphasis='surface'],
-[data-emphasis='surface-elevate'],
+[data-emphasis='surface-card'],
+[data-emphasis='surface-popover'],
+[data-emphasis='surface-modal'],
 [data-emphasis='surface-secondary'] {
   --bg-hover: var(--tone-bg-hover);
   --bg-active: var(--tone-bg-active);
@@ -175,9 +178,16 @@
   --bg: var(--tone-bg);
 }
 
-/* Experimental: a surface-elevate element sets the paint shadow to the floating elevation from styles/shadow.css. */
-[data-emphasis='surface-elevate'] {
-  --bg: var(--tone-bg-elevate, var(--tone-bg));
+[data-emphasis='surface-card'] {
+  --bg: var(--tone-bg-card);
+}
+
+[data-emphasis='surface-popover'] {
+  --bg: var(--tone-bg-popover);
+}
+
+[data-emphasis='surface-modal'] {
+  --bg: var(--tone-bg-modal);
 }
 
 [data-emphasis='surface-secondary'] {

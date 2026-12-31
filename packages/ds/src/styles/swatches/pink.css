@@ -83,7 +83,9 @@
   --tone-fg-muted: var(--pink-fg-muted);
   --tone-bg: var(--pink-bg);
   --tone-bg-secondary: var(--pink-bg-secondary);
-  --tone-bg-elevate: var(--pink-bg-elevate);
+  --tone-bg-card: var(--pink-bg-elevate);
+  --tone-bg-popover: var(--pink-bg-elevate);
+  --tone-bg-modal: var(--pink-bg-elevate);
   --tone-bg-hover: var(--pink-bg-hover);
   --tone-bg-active: var(--pink-bg-active);
   --tone-bg-disabled: var(--pink-bg-disabled);

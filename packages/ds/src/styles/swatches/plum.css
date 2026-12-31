@@ -83,7 +83,9 @@
   --tone-fg-muted: var(--plum-fg-muted);
   --tone-bg: var(--plum-bg);
   --tone-bg-secondary: var(--plum-bg-secondary);
-  --tone-bg-elevate: var(--plum-bg-elevate);
+  --tone-bg-card: var(--plum-bg-elevate);
+  --tone-bg-popover: var(--plum-bg-elevate);
+  --tone-bg-modal: var(--plum-bg-elevate);
   --tone-bg-hover: var(--plum-bg-hover);
   --tone-bg-active: var(--plum-bg-active);
   --tone-bg-disabled: var(--plum-bg-disabled);

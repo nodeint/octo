@@ -83,7 +83,9 @@
   --tone-fg-muted: var(--mint-fg-muted);
   --tone-bg: var(--mint-bg);
   --tone-bg-secondary: var(--mint-bg-secondary);
-  --tone-bg-elevate: var(--mint-bg-elevate);
+  --tone-bg-card: var(--mint-bg-elevate);
+  --tone-bg-popover: var(--mint-bg-elevate);
+  --tone-bg-modal: var(--mint-bg-elevate);
   --tone-bg-hover: var(--mint-bg-hover);
   --tone-bg-active: var(--mint-bg-active);
   --tone-bg-disabled: var(--mint-bg-disabled);

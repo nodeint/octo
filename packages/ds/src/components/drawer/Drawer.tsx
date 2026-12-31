@@ -167,7 +167,7 @@ function Content({ className, children, width = 'sm', ...props }: Content.Props)
       render={(
         <Panel.Root
           tone="base"
-          emphasis="surface-elevate"
+          emphasis="surface-modal"
           className={className}
           {...props}
         />

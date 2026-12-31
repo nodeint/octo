@@ -83,7 +83,9 @@
   --tone-fg-muted: var(--crimson-fg-muted);
   --tone-bg: var(--crimson-bg);
   --tone-bg-secondary: var(--crimson-bg-secondary);
-  --tone-bg-elevate: var(--crimson-bg-elevate);
+  --tone-bg-card: var(--crimson-bg-elevate);
+  --tone-bg-popover: var(--crimson-bg-elevate);
+  --tone-bg-modal: var(--crimson-bg-elevate);
   --tone-bg-hover: var(--crimson-bg-hover);
   --tone-bg-active: var(--crimson-bg-active);
   --tone-bg-disabled: var(--crimson-bg-disabled);

@@ -83,7 +83,9 @@
   --tone-fg-muted: var(--ruby-fg-muted);
   --tone-bg: var(--ruby-bg);
   --tone-bg-secondary: var(--ruby-bg-secondary);
-  --tone-bg-elevate: var(--ruby-bg-elevate);
+  --tone-bg-card: var(--ruby-bg-elevate);
+  --tone-bg-popover: var(--ruby-bg-elevate);
+  --tone-bg-modal: var(--ruby-bg-elevate);
   --tone-bg-hover: var(--ruby-bg-hover);
   --tone-bg-active: var(--ruby-bg-active);
   --tone-bg-disabled: var(--ruby-bg-disabled);

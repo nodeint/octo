@@ -83,7 +83,9 @@
   --tone-fg-muted: var(--sky-fg-muted);
   --tone-bg: var(--sky-bg);
   --tone-bg-secondary: var(--sky-bg-secondary);
-  --tone-bg-elevate: var(--sky-bg-elevate);
+  --tone-bg-card: var(--sky-bg-elevate);
+  --tone-bg-popover: var(--sky-bg-elevate);
+  --tone-bg-modal: var(--sky-bg-elevate);
   --tone-bg-hover: var(--sky-bg-hover);
   --tone-bg-active: var(--sky-bg-active);
   --tone-bg-disabled: var(--sky-bg-disabled);

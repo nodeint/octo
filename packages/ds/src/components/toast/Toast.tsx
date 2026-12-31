@@ -76,7 +76,7 @@ function Root({ className, toast, ...props }: Root.Props): React.JSX.Element {
         data-toast="root"
         toast={toast}
         className={className}
-        render={<Box tone="base" emphasis="surface-elevate" bordered radius="md" />}
+        render={<Box tone="base" emphasis="surface-popover" bordered radius="md" />}
         {...props}
       />
     </TypeContext>

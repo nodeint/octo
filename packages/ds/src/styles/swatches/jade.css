@@ -83,7 +83,9 @@
   --tone-fg-muted: var(--jade-fg-muted);
   --tone-bg: var(--jade-bg);
   --tone-bg-secondary: var(--jade-bg-secondary);
-  --tone-bg-elevate: var(--jade-bg-elevate);
+  --tone-bg-card: var(--jade-bg-elevate);
+  --tone-bg-popover: var(--jade-bg-elevate);
+  --tone-bg-modal: var(--jade-bg-elevate);
   --tone-bg-hover: var(--jade-bg-hover);
   --tone-bg-active: var(--jade-bg-active);
   --tone-bg-disabled: var(--jade-bg-disabled);

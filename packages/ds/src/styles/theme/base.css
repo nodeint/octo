@@ -39,7 +39,9 @@
   --base-bg-outline: transparent;
   --base-bg-page: var(--gray-bg-page);
   --base-bg-secondary: var(--gray-bg-secondary);
-  --base-bg-elevate: var(--gray-bg-elevate);
+  --base-bg-card: var(--gray-bg-elevate);
+  --base-bg-popover: var(--gray-bg-elevate);
+  --base-bg-modal: var(--gray-bg-elevate);
   --base-bg-field: var(--base-bg);
   --base-bg-hover: var(--gray-bg-hover);
   --base-bg-active: var(--gray-bg-active);
@@ -82,7 +84,9 @@
   --tone-bg-ghost: var(--base-bg-ghost);
   --tone-bg-outline: var(--base-bg-outline);
   --tone-bg-secondary: var(--base-bg-secondary);
-  --tone-bg-elevate: var(--base-bg-elevate);
+  --tone-bg-card: var(--base-bg-card);
+  --tone-bg-popover: var(--base-bg-popover);
+  --tone-bg-modal: var(--base-bg-modal);
   --tone-bg-field: var(--base-bg-field);
   --tone-bg-hover: var(--base-bg-hover);
   --tone-bg-active: var(--base-bg-active);

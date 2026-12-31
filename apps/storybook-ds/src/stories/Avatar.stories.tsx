@@ -12,7 +12,7 @@ const SIZES = ['sm', 'md', 'lg'] as const satisfies readonly Avatar.Size[];
 const TONES = [...SEMANTIC_TONES, ...SWATCH_TONES];
 
 const EMPHASES = [
-  'control-solid', 'control-soft', 'control-ghost', 'control-subtle', 'surface', 'surface-elevate', 'surface-secondary',
+  'control-solid', 'control-soft', 'control-ghost', 'control-subtle', 'surface', 'surface-card', 'surface-popover', 'surface-modal', 'surface-secondary',
 ] as const satisfies readonly NonNullable<Avatar.Fallback.Props['emphasis']>[];
 
 function portrait(letter: string, color: string): string {

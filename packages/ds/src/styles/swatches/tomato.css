@@ -83,7 +83,9 @@
   --tone-fg-muted: var(--tomato-fg-muted);
   --tone-bg: var(--tomato-bg);
   --tone-bg-secondary: var(--tomato-bg-secondary);
-  --tone-bg-elevate: var(--tomato-bg-elevate);
+  --tone-bg-card: var(--tomato-bg-elevate);
+  --tone-bg-popover: var(--tomato-bg-elevate);
+  --tone-bg-modal: var(--tomato-bg-elevate);
   --tone-bg-hover: var(--tomato-bg-hover);
   --tone-bg-active: var(--tomato-bg-active);
   --tone-bg-disabled: var(--tomato-bg-disabled);
