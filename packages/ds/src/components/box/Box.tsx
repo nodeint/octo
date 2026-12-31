@@ -45,6 +45,10 @@ type BoxBaseProps<Element extends React.ElementType = 'div'> = useRender.Compone
   & BoxMarginProps
   & {
     /**
+     * Whether the box draws the shadow its emphasis sets. `false` turns it off; unset keeps the emphasis default.
+     */
+    shadow?: boolean;
+    /**
      * The width, a step of the `--surface-w-*` scale, `full`, or `screen` for the width of the viewport. Ignored while
      * `bleed` covers the inline axis.
      */
@@ -167,12 +171,13 @@ function Box({
   bordered,
   borderWidth,
   borderType, divided,
+  shadow,
   className, render,
   ...props
 }: Box.Props): React.JSX.Element {
   return useRender({
     defaultTagName: 'div',
-    props: mergeProps<'div'>({ 'data-box': 'root', 'data-box-scale': 'surface', 'data-glass': resolveBoxGlass(glass), className } as React.ComponentProps<'div'>, splitMargin(props).rest),
+    props: mergeProps<'div'>({ 'data-box': 'root', 'data-box-scale': 'surface', 'data-glass': resolveBoxGlass(glass), 'data-box-shadow': shadow === false ? 'off' : 'on', className } as React.ComponentProps<'div'>, splitMargin(props).rest),
     state: toBoxState({
       ...resolveBoxPaint({ variant, tone, emphasis }, { bordered }),
       contrast,

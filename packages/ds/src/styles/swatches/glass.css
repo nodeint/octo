@@ -1,7 +1,8 @@
 /*
  * glass semantic roles. Same role set as gray.css, so glass is a full swatch: each role holds a glass value, and
  * [data-tone='glass'] maps every role onto the --tone-* slots that theme/emphasis.css reads.
- * Surfaces are translucent alpha gradients and borders are white. Blur and shadow are not handled yet.
+ * Surfaces are translucent alpha gradients and borders are white. The shadow slots take the drop shadows of the glass
+ * utility (utilities/glass.css). Blur is not handled yet.
  */
 
 :root {
@@ -77,4 +78,10 @@
   --tone-inset-bg: var(--glass-inset-bg);
   --tone-inset-bg-hover: var(--glass-inset-bg-hover);
   --tone-inset-bg-active: var(--glass-inset-bg-active);
+
+  /* Shadow: the action drop for controls, the surface drop for surfaces, and the field drop for subtle surfaces. */
+  --tone-shadow-control: 0px 4px 14px -4px light-dark(#404d9914, #00000042);
+  --tone-shadow-control-hover: 0px 8px 14px rgb(50 60 120 / 0.16);
+  --tone-shadow-surface: 0px 10px 30px -8px light-dark(#404d991a, #00000052);
+  --tone-shadow-surface-subtle: 0px 3px 10px -3px light-dark(#404d990f, #00000030);
 }

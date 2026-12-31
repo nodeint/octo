@@ -54,6 +54,8 @@ type ActionBoxBaseProps<Element extends React.ElementType = 'div'> = useRender.C
   & {
     /** Paints the action as the inverse of the page: a surface fill or text flips to the opposite color-scheme. */
     contrast?: boolean;
+    /** Whether the action draws the shadow its emphasis sets. `false` turns it off; unset keeps the default. */
+    shadow?: boolean;
   }
   & Omit<BoxStyleProps, 'radius' | 'divided'>
   & BoxPaddingProps<ActionPadding>
@@ -120,6 +122,7 @@ type ActionOwn = {
   paint: { tone: SurfaceTone, emphasis: SurfaceEmphasis }
   edge: BoxStyles.Bordered | undefined
   glass: 'action' | undefined
+  shadow: boolean | undefined
   size: ActionSize | undefined
   shape: ActionShape | undefined
   justify: Flex.Justify | undefined
@@ -138,6 +141,7 @@ function mergeActionProps(own: ActionOwn, props: React.ComponentProps<'div'>): R
     'data-emphasis': own.paint.emphasis,
     'data-bordered': own.edge ? true : undefined,
     'data-glass': own.glass,
+    'data-box-shadow': own.shadow === false ? 'off' : 'on',
     'data-control-size': own.size,
     'data-shape': own.shape,
     'data-box-flex-justify': own.justify,
@@ -168,7 +172,7 @@ function renderAction({
   radiusTopStart, radiusTopEnd, radiusBottomStart, radiusBottomEnd,
   z, position, top, bottom, overflow, overflowX, overflowY, flex, alignSelf, gap,
   p, px, py, pt, pb, ps, pe, m, mx, my, mt, mb, ms, me, bordered, borderWidth, borderType,
-  className, render, glass,
+  className, render, glass, shadow,
   ...props
 }: ActionProps & { interactive: boolean }): React.JSX.Element {
   const resolved = resolveControlBoxPaint({ variant, tone, emphasis }, bordered, 'primary');
@@ -179,6 +183,7 @@ function renderAction({
       {
         interactive, className, paint, edge, size, shape, justify, underline, radius, flush,
         glass: glass ? 'action' : undefined,
+        shadow,
       },
       props
     ),

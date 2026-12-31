@@ -78,6 +78,7 @@ const meta = {
     minHeight: { control: 'select', options: [undefined, ...HEIGHTS, 'full', 'screen'] , description: 'The shortest the box shrinks: a step of the `--surface-h-*` scale, `full`, or `screen` for the viewport height.' },
     borderWidth: { control: 'inline-radio', options: [undefined, '0', 'thin', 'thick'] , description: 'The border width; applies only to `bordered`.' },
     borderType: { control: 'inline-radio', options: [undefined, 'solid', 'dashed', 'dotted'] , description: 'The border line style; applies only to `bordered`.' },
+    shadow: { control: 'boolean', description: 'Whether the box draws the shadow its emphasis sets. `false` turns it off; unset keeps the default.' },
     z: { control: 'inline-radio', options: [undefined, ...ZS], description: 'The stacking step. Takes effect on a positioned box or a flex or grid item.' },
     position: { control: 'inline-radio', options: [undefined, ...POSITIONS], description: 'The positioning scheme. `relative` anchors a `Float` inside the box.' },
     top: { control: 'inline-radio', options: [undefined, '0'], description: 'The offset from the top edge of a positioned box. A `sticky` box needs one to stick.' },
@@ -277,6 +278,23 @@ export const Borders: Story = {
       <Sample variant="outline" radius="md" label="outline: border from the preset" />
       <Sample tone="blue" emphasis="ghost" bordered radius="md" label="blue ghost bordered: paint border color" />
       <Sample variant="primary" bordered borderWidth="thick" radius="md" label="primary bordered thick" />
+    </Stack>
+  ),
+};
+
+export const Shadows: Story = {
+  parameters: {
+    storyWidth: 'md',
+    docs: {
+      description: {
+        story: 'An elevated surface draws its emphasis shadow by default; `shadow={false}` turns it off on that box.',
+      },
+    },
+  },
+  render: () => (
+    <Stack gap="xl">
+      <Sample tone="base" emphasis="surface-elevate" radius="md" label="shadow: default" />
+      <Sample tone="base" emphasis="surface-elevate" radius="md" shadow={false} label="shadow={false}" />
     </Stack>
   ),
 };

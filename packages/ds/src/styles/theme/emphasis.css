@@ -6,6 +6,16 @@
  * Contract: every emphasis declares the full state set, bg, fg and border, each for rest, -hover, -active and -disabled
  * (12 tokens), the way solid does. The rule below maps only the shared tokens that have no state.
  */
+
+/*
+ * The paint shadow: an emphasis sets it, and the box that carries the emphasis draws it (utilities/box/box-shadow.css).
+ * Not inherited, so a child box sets its own.
+ */
+@property --paint-shadow {
+  syntax: '*';
+  inherits: false;
+}
+
 /*
  * Every painted element resets its text and border colors, so a child does not take its parent's, since custom properties
  * inherit.
@@ -83,6 +93,7 @@
   --border-hover: var(--tone-border-hover);
   --border-active: var(--tone-border-active);
   --border-disabled: var(--tone-border-disabled);
+  --paint-shadow: var(--elevation-floating);
 }
 
 /* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
@@ -128,8 +139,10 @@
   --bg: var(--tone-bg);
 }
 
+/* Experimental: a surface-elevate element sets the paint shadow to the floating elevation from styles/shadow.css. */
 [data-emphasis='surface-elevate'] {
   --bg: var(--tone-bg-elevate, var(--tone-bg));
+  --paint-shadow: var(--elevation-floating);
 }
 
 [data-emphasis='surface-secondary'] {
@@ -154,6 +167,7 @@
   --border-hover: var(--tone-border-hover);
   --border-active: var(--tone-border-active);
   --border-disabled: var(--tone-border-disabled);
+  --paint-shadow: var(--elevation-floating);
 }
 
 /*

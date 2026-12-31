@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `Box` takes a `shadow` boolean: `shadow={false}` turns off the shadow its emphasis sets (`surface-elevate`, `ghost`,
+  `field`). Unset keeps the default.
 - **Breaking:** `Box`, `Control` and the components built on them no longer take a `shadow` prop, and the `BoxShadow`
   type is gone. The prop never drew an elevation on `Box` or `Control`, and the `Toast` focus halo was its only reader.
   A component that needs an elevation sets it in its own stylesheet from `--elevation-*`.
