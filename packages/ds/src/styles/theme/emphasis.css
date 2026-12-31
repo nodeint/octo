@@ -143,8 +143,8 @@
  */
 [data-emphasis='field'] {
   --bg: var(--tone-bg);
-  --bg-hover: var(--tone-bg);
-  --bg-active: var(--tone-bg);
+  --bg-hover: var(--tone-bg-hover);
+  --bg-active: var(--tone-bg-active);
   --bg-disabled: var(--tone-bg-disabled);
   --fg: var(--tone-fg);
   --fg-hover: var(--tone-fg);
@@ -154,4 +154,19 @@
   --border-hover: var(--tone-border);
   --border-active: var(--tone-border);
   --border-disabled: var(--tone-border-muted);
+}
+
+/*
+ * inset: a tinted fill whose rest, hover and active states step toward the lighter active fill, as in a segmented control.
+ * A tone without its own inset slots falls back to its secondary band and its elevated surface.
+ */
+[data-emphasis='inset'] {
+  --bg: var(--tone-inset-bg, var(--tone-bg-secondary));
+  --bg-hover: var(--tone-inset-bg-hover, var(--tone-bg-hover));
+  --bg-active: var(--tone-inset-bg-active, var(--tone-bg-elevate, var(--tone-bg)));
+  --bg-disabled: var(--tone-bg-disabled);
+  --fg: var(--tone-fg-subtle);
+  --fg-hover: var(--tone-fg);
+  --fg-active: var(--tone-fg);
+  --fg-disabled: var(--tone-fg-muted);
 }

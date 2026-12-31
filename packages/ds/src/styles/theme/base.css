@@ -44,6 +44,10 @@
   --base-border: var(--gray-border);
   --base-border-subtle: var(--gray-border-subtle);
   --base-border-muted: var(--gray-border-muted);
+
+  --base-inset-bg: var(--gray-inset-bg);
+  --base-inset-bg-hover: var(--gray-inset-bg-hover);
+  --base-inset-bg-active: var(--gray-inset-bg-active);
 }
 
 /* Tone: the shared paint emphasis (emphasis.css) reads these slots, so a theme only maps its own roles onto them. */
@@ -72,4 +76,8 @@
   --tone-border: var(--base-border);
   --tone-border-subtle: var(--base-border-subtle);
   --tone-border-muted: var(--base-border-muted);
+
+  --tone-inset-bg: var(--base-inset-bg);
+  --tone-inset-bg-hover: var(--base-inset-bg-hover);
+  --tone-inset-bg-active: var(--base-inset-bg-active);
 }

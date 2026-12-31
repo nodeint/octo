@@ -19,9 +19,6 @@
     --group-action-border-hover: transparent;
     --group-action-border-active: transparent;
     --group-action-border-disabled: transparent;
-
-    /* The paint is for the toggles. The group fills nothing itself. */
-    background-color: transparent;
   }
 
   /* Without a frame, the group takes the corner of its toggles. */
@@ -54,5 +51,23 @@
   /* A vertical group is a list of rows. */
   [data-toggle-group='root'][data-orientation='vertical'] {
     width: 100%;
+  }
+
+  
+  /* inset: the frame is the track; the toggles sit on it, and the pressed one takes the lighter fill. */
+  [data-toggle-group='root'][data-variant='inset'] {
+    background-color: var(--bg);
+    --group-action-bg: transparent;
+    --group-action-bg-hover: var(--bg-hover);
+    --group-action-bg-active: var(--bg-active);
+    --group-action-bg-disabled: transparent;
+    --group-action-fg: var(--fg-subtle);
+    --group-action-fg-hover: var(--fg-hover);
+    --group-action-fg-active: var(--fg-active);
+  }
+
+  [data-toggle-group='root'][data-variant='field'] {
+    --group-action-bg-active: var(--bg-active);
+    --group-action-fg-active: var(--fg-active);
   }
 }

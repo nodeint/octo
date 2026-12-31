@@ -29,7 +29,7 @@ import { Stack } from '../stack';
 import { isActivePreset, isPresetDisabled, type PresetLimits, type PresetValue, resolvePreset } from './presets';
 
 type Mode = 'single' | 'range';
-type Variant = Exclude<GroupFieldVariant, 'secondary'>;
+type Variant = Exclude<GroupFieldVariant, 'secondary' | 'inset'>;
 type Size = 'xs' | 'sm' | 'md' | 'lg';
 
 type DatePickerContextValue = {

@@ -38,12 +38,12 @@ type ToggleGroupProps<Value extends string = string> = ToggleGroupPrimitive.Prop
 }
 
 function ToggleGroup<Value extends string = string>({
-  variant = 'ghost',
+  variant = 'field',
   size,
   layout = 'separated',
   orientation = 'horizontal',
   wrap = false,
-  divided = variant === 'outline',
+  divided,
   ...props
 }: ToggleGroup.Props<Value>): React.JSX.Element {
   const paint = resolveGroupPaint(variant);

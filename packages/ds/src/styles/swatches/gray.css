@@ -56,6 +56,11 @@
   --gray-border: var(--gray-5);
   --gray-border-subtle: var(--gray-a5);
   --gray-border-muted: var(--gray-a3);
+
+  /* inset: a tinted fill with a lighter active fill, as in a segmented control. */
+  --gray-inset-bg: light-dark(var(--gray-a3), var(--gray-2));
+  --gray-inset-bg-hover: light-dark(var(--gray-2), var(--gray-3));
+  --gray-inset-bg-active: light-dark(var(--gray-1), var(--gray-5));
 }
 
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -85,4 +90,8 @@
   --tone-border: var(--gray-border);
   --tone-border-subtle: var(--gray-border-subtle);
   --tone-border-muted: var(--gray-border-muted);
+
+  --tone-inset-bg: var(--gray-inset-bg);
+  --tone-inset-bg-hover: var(--gray-inset-bg-hover);
+  --tone-inset-bg-active: var(--gray-inset-bg-active);
 }
