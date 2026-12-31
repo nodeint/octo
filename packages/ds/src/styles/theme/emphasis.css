@@ -1,7 +1,7 @@
 /*
  * Shared paint emphasis. A theme (primary, destructive, ...) maps its roles onto the --tone-* slots for
  * [data-tone='<theme>'] in its own file; the element's data-emphasis='<emphasis>' then reads only --tone-* here.
- * Emphasis: solid, solid-subtle, ghost, ghost-subtle, surface, surface-elevate, surface-secondary, field.
+ * Emphasis: solid, solid-subtle, ghost, ghost-subtle, outline, outline-subtle, surface, surface-elevate, surface-secondary, field.
  *
  * Contract: every emphasis declares the full state set, bg, fg and border, each for rest, -hover, -active and -disabled
  * (12 tokens), the way solid does. The rule below maps only the shared tokens that have no state.
@@ -11,7 +11,7 @@
  * The paint shadow: an emphasis sets it, and the box that carries the emphasis draws it (utilities/box/box-shadow.css).
  * Not inherited, so a child box sets its own.
  */
-@property --paint-shadow {
+@property --shadow {
   syntax: '*';
   inherits: false;
 }
@@ -25,28 +25,6 @@
   --fg-subtle: var(--tone-fg-subtle);
   --fg-muted: var(--tone-fg-muted);
   --border: var(--tone-border);
-}
-
-/*
- * contrast (data-contrast, set by the `contrast` prop): the subtree flips its color-scheme against the page, so every
- * light-dark() token reads the opposite scheme there, and the surface and text of the subtree invert. One nested contrast
- * flips back; a deeper nest is not handled. The page scheme is the `.dark` class on the root, which theme.ts also
- * sets with its color-scheme.
- */
-:root:not(.dark) [data-contrast] {
-  color-scheme: dark;
-}
-
-.dark [data-contrast] {
-  color-scheme: light;
-}
-
-:root:not(.dark) [data-contrast] [data-contrast] {
-  color-scheme: light;
-}
-
-.dark [data-contrast] [data-contrast] {
-  color-scheme: dark;
 }
 
 [data-emphasis='solid'] {
@@ -93,12 +71,44 @@
   --border-hover: var(--tone-border-hover);
   --border-active: var(--tone-border-active);
   --border-disabled: var(--tone-border-disabled);
-  --paint-shadow: var(--elevation-floating);
 }
 
 /* ghost-subtle: ghost with subtle text at rest; hover and active read as ghost. */
 [data-emphasis='ghost-subtle'] {
   --bg: var(--tone-bg-ghost, transparent);
+  --bg-hover: var(--tone-bg-hover);
+  --bg-active: var(--tone-bg-active);
+  --bg-disabled: var(--tone-bg-disabled);
+  --fg: var(--tone-fg-subtle);
+  --fg-hover: var(--tone-fg);
+  --fg-active: var(--tone-fg);
+  --fg-disabled: var(--tone-fg-muted);
+  --border: var(--tone-border);
+  --border-hover: var(--tone-border-hover);
+  --border-active: var(--tone-border-active);
+  --border-disabled: var(--tone-border-disabled);
+}
+
+/* outline: ghost with the tone's outline fill at rest, so a bordered control reads as an outline; hover and active as ghost. */
+[data-emphasis='outline'] {
+  --bg: var(--tone-bg-outline, transparent);
+  --bg-hover: var(--tone-bg-hover);
+  --bg-active: var(--tone-bg-active);
+  --bg-disabled: var(--tone-bg-disabled);
+  --fg: var(--tone-fg);
+  --fg-hover: var(--tone-fg);
+  --fg-active: var(--tone-fg);
+  --fg-disabled: var(--tone-fg-muted);
+  --border: var(--tone-border);
+  --border-hover: var(--tone-border-hover);
+  --border-active: var(--tone-border-active);
+  --border-disabled: var(--tone-border-disabled);
+  --shadow: var(--tone-shadow-control);
+}
+
+/* outline-subtle: outline with subtle text at rest; hover and active read as outline. */
+[data-emphasis='outline-subtle'] {
+  --bg: var(--tone-bg-outline, transparent);
   --bg-hover: var(--tone-bg-hover);
   --bg-active: var(--tone-bg-active);
   --bg-disabled: var(--tone-bg-disabled);
@@ -133,6 +143,7 @@
   --border-hover: var(--tone-border-hover);
   --border-active: var(--tone-border-active);
   --border-disabled: var(--tone-border-disabled);
+  --shadow: var(--tone-shadow-surface);
 }
 
 [data-emphasis='surface'] {
@@ -142,7 +153,6 @@
 /* Experimental: a surface-elevate element sets the paint shadow to the floating elevation from styles/shadow.css. */
 [data-emphasis='surface-elevate'] {
   --bg: var(--tone-bg-elevate, var(--tone-bg));
-  --paint-shadow: var(--elevation-floating);
 }
 
 [data-emphasis='surface-secondary'] {
@@ -159,15 +169,18 @@
   --bg-hover: var(--tone-bg-hover);
   --bg-active: var(--tone-bg-active);
   --bg-disabled: var(--tone-bg-disabled);
+
   --fg: var(--tone-fg);
   --fg-hover: var(--tone-fg);
   --fg-active: var(--tone-fg);
   --fg-disabled: var(--tone-fg-muted);
+
   --border: var(--tone-border);
   --border-hover: var(--tone-border-hover);
   --border-active: var(--tone-border-active);
   --border-disabled: var(--tone-border-disabled);
-  --paint-shadow: var(--elevation-floating);
+
+  --shadow: var(--tone-shadow-control);
 }
 
 /*
@@ -183,4 +196,5 @@
   --fg-hover: var(--tone-fg);
   --fg-active: var(--tone-fg);
   --fg-disabled: var(--tone-fg-muted);
+  --shadow: var(--tone-shadow-control);
 }

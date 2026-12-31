@@ -22,3 +22,24 @@ button {
   cursor: pointer;
 }
 
+/*
+ * contrast (data-contrast, set by the `contrast` prop): the subtree flips its color-scheme against the page, so every
+ * light-dark() token reads the opposite scheme there, and the surface and text of the subtree invert. One nested contrast
+ * flips back; a deeper nest is not handled. The page scheme is the `.dark` class on the root, which theme.ts also
+ * sets with its color-scheme.
+ */
+:root:not(.dark) [data-contrast] {
+  color-scheme: dark;
+}
+
+.dark [data-contrast] {
+  color-scheme: light;
+}
+
+:root:not(.dark) [data-contrast] [data-contrast] {
+  color-scheme: light;
+}
+
+.dark [data-contrast] [data-contrast] {
+  color-scheme: dark;
+}

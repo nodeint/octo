@@ -36,7 +36,7 @@ type SwatchTone =
   | 'olive'
   | 'sand'
 type SurfaceTone = 'base' | 'primary' | 'destructive' | 'success' | 'warning' | 'info' | SwatchTone
-type SurfaceEmphasis = 'solid' | 'solid-subtle' | 'ghost' | 'ghost-subtle' | 'surface' | 'surface-elevate' | 'surface-secondary' | 'field' | 'inset';
+type SurfaceEmphasis = 'solid' | 'solid-subtle' | 'ghost' | 'ghost-subtle' | 'outline' | 'outline-subtle' | 'surface' | 'surface-elevate' | 'surface-secondary' | 'field' | 'inset';
 
 type SurfaceVariant =
   | 'primary'

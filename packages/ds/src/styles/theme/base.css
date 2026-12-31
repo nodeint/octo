@@ -36,6 +36,7 @@
   --base-fg-muted: var(--gray-fg-muted);
   --base-bg: var(--gray-bg);
   --base-bg-ghost: transparent;
+  --base-bg-outline: transparent;
   --base-bg-page: var(--gray-bg-page);
   --base-bg-secondary: var(--gray-bg-secondary);
   --base-bg-elevate: var(--gray-bg-elevate);
@@ -52,6 +53,12 @@
   --base-inset-bg: var(--gray-inset-bg);
   --base-inset-bg-hover: var(--gray-inset-bg-hover);
   --base-inset-bg-active: var(--gray-inset-bg-active);
+
+  /* Shadow: the elevation roles from styles/shadow.css, one per paint role. */
+  --base-shadow-control: var(--elevation-resting);
+  --base-shadow-control-hover: var(--elevation-raised);
+  --base-shadow-surface: var(--elevation-floating);
+  --base-shadow-surface-subtle: var(--elevation-resting);
 }
 
 /* Tone: the shared paint emphasis (emphasis.css) reads these slots, so a theme only maps its own roles onto them. */
@@ -72,6 +79,7 @@
   --tone-fg-muted: var(--base-fg-muted);
   --tone-bg: var(--base-bg);
   --tone-bg-ghost: var(--base-bg-ghost);
+  --tone-bg-outline: var(--base-bg-outline);
   --tone-bg-secondary: var(--base-bg-secondary);
   --tone-bg-elevate: var(--base-bg-elevate);
   --tone-bg-hover: var(--base-bg-hover);
@@ -88,4 +96,9 @@
   --tone-inset-bg: var(--base-inset-bg);
   --tone-inset-bg-hover: var(--base-inset-bg-hover);
   --tone-inset-bg-active: var(--base-inset-bg-active);
+
+  --tone-shadow-control: var(--base-shadow-control);
+  --tone-shadow-control-hover: var(--base-shadow-control-hover);
+  --tone-shadow-surface: var(--base-shadow-surface);
+  --tone-shadow-surface-subtle: var(--base-shadow-surface-subtle);
 }

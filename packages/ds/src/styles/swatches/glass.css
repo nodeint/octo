@@ -25,7 +25,8 @@
   --glass-bg: light-dark(#ffffffcc, #ffffff1a);
   --glass-bg-secondary: light-dark(#ffffff80, #ffffff0f);
   --glass-bg-elevate: linear-gradient(101deg, light-dark(#ffffffb3, #ffffff14) 0%, light-dark(#ffffff4d, #ffffff05) 100%);
-  --glass-bg-ghost: var(--glass-bg-elevate);
+  --glass-bg-ghost: transparent;
+  --glass-bg-outline: var(--glass-bg-elevate);
 
   --glass-bg-hover: linear-gradient(101deg, light-dark(#ffffffd9, #2a2c36d9) 0%, light-dark(#ffffffb3, #2a2c36b3) 100%);
   --glass-bg-active: linear-gradient(101deg, light-dark(#ffffffd9, #2a2c36d9) 0%, light-dark(#ffffffb3, #2a2c36b3) 100%);
@@ -41,6 +42,12 @@
   --glass-border-disabled: light-dark(#ffffff80, #ffffff1a);
   --glass-border-surface: light-dark(#ffffffb3, #ffffff26);
   --glass-border-separator: light-dark(#ffffff66, #ffffff1a);
+
+  /* Shadow: the action drop for controls, the surface drop for surfaces, and the field drop for subtle surfaces. */
+  --glass-shadow-control: var(--elevation-raised);
+  --glass-shadow-control-hover: 0px 8px 14px rgb(50 60 120 / 0.16);
+  --glass-shadow-surface: var(--elevation-floating);
+  --glass-shadow-surface-subtle: 0px 3px 10px -3px light-dark(#404d990f, #00000030);
 }
 
 [data-tone='glass'] {
@@ -62,6 +69,7 @@
 
   --tone-bg: var(--glass-bg);
   --tone-bg-ghost: var(--glass-bg);
+  --tone-bg-outline: var(--glass-bg-outline);
   --tone-bg-secondary: var(--glass-bg-secondary);
   --tone-bg-elevate: var(--glass-bg-elevate);
 
@@ -80,9 +88,8 @@
   --tone-inset-bg-hover: var(--glass-inset-bg-hover);
   --tone-inset-bg-active: var(--glass-inset-bg-active);
 
-  /* Shadow: the action drop for controls, the surface drop for surfaces, and the field drop for subtle surfaces. */
-  --tone-shadow-control: 0px 4px 14px -4px light-dark(#404d9914, #00000042);
-  --tone-shadow-control-hover: 0px 8px 14px rgb(50 60 120 / 0.16);
-  --tone-shadow-surface: 0px 10px 30px -8px light-dark(#404d991a, #00000052);
-  --tone-shadow-surface-subtle: 0px 3px 10px -3px light-dark(#404d990f, #00000030);
+  --tone-shadow-control: var(--glass-shadow-control);
+  --tone-shadow-control-hover: var(--glass-shadow-control-hover);
+  --tone-shadow-surface: var(--glass-shadow-surface);
+  --tone-shadow-surface-subtle: var(--glass-shadow-surface-subtle);
 }

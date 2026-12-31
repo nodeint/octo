@@ -10,15 +10,15 @@ import { type Preset, type ResolvedPaint, resolvePreset, type SurfaceTone } from
  * tone and an emphasis. `field` is the paint of a text field, the default of Control.Field.
  */
 type ControlVariant = 'primary' | 'outline' | 'base' | 'ghost' | 'subtle' | 'destructive' | 'field';
-type ControlEmphasis = 'solid' | 'solid-subtle' | 'surface' | 'ghost' | 'ghost-subtle' | 'field';
+type ControlEmphasis = 'solid' | 'solid-subtle' | 'surface' | 'ghost' | 'ghost-subtle' | 'outline' | 'outline-subtle' | 'field';
 type ControlPaint = { variant?: ControlVariant, tone?: SurfaceTone, emphasis?: ControlEmphasis };
 
 const CONTROL_PRESETS: Record<ControlVariant, Preset<SurfaceTone, ControlEmphasis>> = {
   primary: { tone: 'primary', emphasis: 'solid' },
   base: { tone: 'base', emphasis: 'solid-subtle' },
-  outline: { tone: 'base', emphasis: 'ghost', bordered: true },
+  outline: { tone: 'base', emphasis: 'outline', bordered: true },
   ghost: { tone: 'base', emphasis: 'ghost' },
-  subtle: { tone: 'base', emphasis: 'ghost-subtle' },
+  subtle: { tone: 'base', emphasis: 'outline-subtle', bordered: true },
   destructive: { tone: 'destructive', emphasis: 'solid-subtle' },
   field: { tone: 'base', emphasis: 'field', bordered: true },
 };
@@ -41,7 +41,7 @@ type ToggleEmphasis = 'ghost'
 /** The tone and emphasis pairs that `Button` and the controls built on it expose. */
 type ActionAxes =
   | { tone: 'primary', emphasis: 'solid' }
-  | { tone: 'base', emphasis: 'solid-subtle' | 'surface' | 'ghost' | 'ghost-subtle' }
+  | { tone: 'base', emphasis: 'solid-subtle' | 'surface' | 'ghost' | 'ghost-subtle' | 'outline' | 'outline-subtle' }
   | { tone: 'destructive', emphasis: 'solid-subtle' | 'ghost' }
 
 /** What `Action` accepts: a preset, or any tone with any emphasis. */

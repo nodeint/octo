@@ -274,6 +274,11 @@
   --base-fg-muted: var(--glass-fg-muted);
   --base-bg: var(--glass-bg);
   --base-bg-ghost: var(--glass-bg-ghost);
+  --base-bg-outline: var(--glass-bg-outline);
+  --base-shadow-control: var(--glass-shadow-control);
+  --base-shadow-control-hover: var(--glass-shadow-control-hover);
+  --base-shadow-surface: var(--glass-shadow-surface);
+  --base-shadow-surface-subtle: var(--glass-shadow-surface-subtle);
   --base-bg-secondary: var(--glass-bg-secondary);
   --base-bg-elevate: var(--glass-bg-elevate);
   --base-bg-hover: var(--glass-bg-hover);
