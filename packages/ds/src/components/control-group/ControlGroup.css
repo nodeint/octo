@@ -47,10 +47,9 @@
     --group-field-shadow-focus: initial;
     --group-field-shadow-invalid: initial;
     --group-field-outline-focus: initial;
-    --group-focus-shadow: initial;
+    --group-focus-halo: initial;
     --group-focus-outline: initial;
     --group-invalid-border: initial;
-    --group-invalid-shadow: initial;
     --control-group-separator: initial;
     --control-group-border-width: initial;
 
@@ -185,17 +184,18 @@
   }
 
   /*
-   * Ring tokens: a group that paints a box draws one ring for the field it holds, on itself. Invalid is read before
-   * focus, so there is one ring while a field is both.
+   * Ring tokens: a group that paints a box draws one ring for the field it holds, on itself, as its --focus-halo (the
+   * halo layer of utilities/box/box-shadow.css). --group-focus-halo lets a variant turn the halo off. Invalid is set
+   * after focus, so there is one ring while a field is both.
    */
   :where([data-control-group='root']:has(> :focus-visible)) {
-    --group-focus-shadow: var(--state-focus-shadow);
+    --focus-halo: var(--group-focus-halo, var(--state-focus-shadow));
     --group-focus-outline: var(--state-focus-outline);
   }
 
   :where([data-control-group='root']:has([aria-invalid='true'])) {
     --group-invalid-border: var(--state-invalid-border);
-    --group-invalid-shadow: var(--state-invalid-shadow);
+    --focus-halo: var(--state-invalid-shadow);
   }
 
   :where([data-control-group='section']) {

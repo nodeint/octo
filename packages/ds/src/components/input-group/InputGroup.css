@@ -35,7 +35,6 @@
     color: var(--fg);
     border: var(--control-border-width) solid var(--group-invalid-border, var(--input-group-border));
     background: var(--input-group-bg);
-    box-shadow: var(--group-invalid-shadow, var(--group-focus-shadow, none));
     outline: var(--group-focus-outline, none);
     outline-color: var(--group-invalid-border, var(--ring-color));
     outline-offset: var(--ring-outline-offset);
@@ -56,7 +55,7 @@
       --input-group-border: transparent;
       --input-group-bg-disabled: transparent;
       --input-group-border-disabled: transparent;
-      --group-focus-shadow: initial;
+      --group-focus-halo: 0 0 #0000;
       --group-focus-outline: initial;
     }
 

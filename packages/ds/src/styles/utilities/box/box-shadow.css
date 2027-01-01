@@ -1,20 +1,27 @@
 /*
  * The paint shadow, set explicitly by each component: `on` draws the shadow its emphasis sets (--shadow, from
- * theme/emphasis.css), `off` draws none (`shadow={false}`). Focus adds the halo over whatever shadow is drawn. The
- * utilities layer is last, so these rules win over the recipes' own focus shadow.
+ * theme/emphasis.css), `off` draws none (`shadow={false}`). The focus halo is a second layer, --focus-halo: a box draws
+ * the halo a component sets on it, so a group or a field turns its own ring on by setting the value, never by overriding
+ * box-shadow. A box that is itself focused sets it here. The utilities layer is last, so these rules win over the
+ * recipes' and components' box-shadow; the halo is the only way in.
  */
+@property --focus-halo {
+  syntax: '*';
+  inherits: false;
+}
+
 [data-box-shadow='on'] {
-  box-shadow: var(--shadow, none);
+  box-shadow: var(--shadow, 0 0 #0000), var(--focus-halo, 0 0 #0000);
 
   &:focus-visible {
-    box-shadow: var(--shadow, none), var(--state-focus-shadow);
+    --focus-halo: var(--state-focus-shadow);
   }
 }
 
 [data-box-shadow='off'] {
-  box-shadow: none;
+  box-shadow: var(--focus-halo, 0 0 #0000);
 
   &:focus-visible {
-    box-shadow: var(--state-focus-shadow);
+    --focus-halo: var(--state-focus-shadow);
   }
 }
