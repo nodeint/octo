@@ -11,6 +11,8 @@
   keeps `pill`.
 - `Box` takes a `shadow` boolean: `shadow={false}` turns off the shadow its emphasis sets (`surface-popover`, `surface-modal`, `control-ghost`,
   `control-field`). Unset keeps the default.
+- `Control.Field` takes the same `shadow` boolean, so the `control-field` shadow (glass theme) reaches text fields, the
+  select trigger and the combobox.
 - **Breaking:** `Box`, `Control` and the components built on them no longer take a `shadow` prop, and the `BoxShadow`
   type is gone. The prop never drew an elevation on `Box` or `Control`, and the `Toast` focus halo was its only reader.
   A component that needs an elevation sets it in its own stylesheet from `--elevation-*`.

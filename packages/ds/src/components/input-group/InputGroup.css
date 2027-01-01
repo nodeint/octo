@@ -87,4 +87,10 @@
   [data-input-group='root'] > [data-control-group='text'] {
     color: var(--fg-muted);
   }
+
+  
+  input {
+    --shadow: none;
+    backdrop-filter: none;
+  }
 }

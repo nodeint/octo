@@ -274,7 +274,7 @@ namespace Action {
  */
 function Field<Element extends React.ElementType = 'div'>(props: Field.Props<Element>): React.JSX.Element;
 function Field({
-  size, width, variant, tone, emphasis, bordered, className, ref, render, ...props
+  size, width, variant, tone, emphasis, bordered, shadow, className, ref, render, ...props
 }: Field.Props): React.JSX.Element {
   const resolved = resolveControlBoxPaint({ variant, tone, emphasis }, bordered, 'field');
   return useRender({
@@ -287,6 +287,7 @@ function Field({
       'data-tone': resolved.paint.tone,
       'data-emphasis': resolved.paint.emphasis,
       'data-bordered': resolved.edge ? true : undefined,
+      'data-box-shadow': shadow === false ? 'off' : 'on',
       'data-control-size': size,
       'data-box-width': width,
     },
@@ -302,6 +303,8 @@ namespace Field {
     width?: FieldWidth;
     /** Draws the border, or not, in the paint's border color. Omitted, the paint decides. */
     bordered?: boolean;
+    /** Whether the field draws the shadow its emphasis sets. `false` turns it off; unset keeps the default. */
+    shadow?: boolean;
   };
 }
 
