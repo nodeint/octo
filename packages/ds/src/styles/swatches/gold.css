@@ -54,9 +54,9 @@
   --gold-bg-hover: light-dark(var(--gold-a2), var(--gold-a3));
   --gold-bg-active: light-dark(var(--gold-a3), var(--gold-a4));
   --gold-bg-disabled: var(--gold-a1);
-  --gold-border: light-dark(var(--gold-5), var(--gold-6));
-  --gold-border-hover: light-dark(var(--gold-6), var(--gold-7));
-  --gold-border-active: light-dark(var(--gold-7), var(--gold-8));
+  --gold-border: light-dark(var(--gold-a9), var(--gold-a9));
+  --gold-border-hover: light-dark(var(--gold-a10), var(--gold-a10));
+  --gold-border-active: light-dark(var(--gold-a11), var(--gold-a11));
   --gold-border-disabled: light-dark(var(--gold-4), var(--gold-5));
   --gold-border-surface: light-dark(var(--gold-4), var(--gold-5));
   --gold-border-separator: light-dark(var(--gold-3), var(--gold-4));

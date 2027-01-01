@@ -54,9 +54,9 @@
   --iris-bg-hover: light-dark(var(--iris-a2), var(--iris-a3));
   --iris-bg-active: light-dark(var(--iris-a3), var(--iris-a4));
   --iris-bg-disabled: var(--iris-a1);
-  --iris-border: light-dark(var(--iris-5), var(--iris-6));
-  --iris-border-hover: light-dark(var(--iris-6), var(--iris-7));
-  --iris-border-active: light-dark(var(--iris-7), var(--iris-8));
+  --iris-border: light-dark(var(--iris-a9), var(--iris-a9));
+  --iris-border-hover: light-dark(var(--iris-a10), var(--iris-a10));
+  --iris-border-active: light-dark(var(--iris-a11), var(--iris-a11));
   --iris-border-disabled: light-dark(var(--iris-4), var(--iris-5));
   --iris-border-surface: light-dark(var(--iris-4), var(--iris-5));
   --iris-border-separator: light-dark(var(--iris-3), var(--iris-4));

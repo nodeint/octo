@@ -54,9 +54,9 @@
   --crimson-bg-hover: light-dark(var(--crimson-a2), var(--crimson-a3));
   --crimson-bg-active: light-dark(var(--crimson-a3), var(--crimson-a4));
   --crimson-bg-disabled: var(--crimson-a1);
-  --crimson-border: light-dark(var(--crimson-5), var(--crimson-6));
-  --crimson-border-hover: light-dark(var(--crimson-6), var(--crimson-7));
-  --crimson-border-active: light-dark(var(--crimson-7), var(--crimson-8));
+  --crimson-border: light-dark(var(--crimson-a9), var(--crimson-a9));
+  --crimson-border-hover: light-dark(var(--crimson-a10), var(--crimson-a10));
+  --crimson-border-active: light-dark(var(--crimson-a11), var(--crimson-a11));
   --crimson-border-disabled: light-dark(var(--crimson-4), var(--crimson-5));
   --crimson-border-surface: light-dark(var(--crimson-4), var(--crimson-5));
   --crimson-border-separator: light-dark(var(--crimson-3), var(--crimson-4));

@@ -54,9 +54,9 @@
   --tomato-bg-hover: light-dark(var(--tomato-a2), var(--tomato-a3));
   --tomato-bg-active: light-dark(var(--tomato-a3), var(--tomato-a4));
   --tomato-bg-disabled: var(--tomato-a1);
-  --tomato-border: light-dark(var(--tomato-5), var(--tomato-6));
-  --tomato-border-hover: light-dark(var(--tomato-6), var(--tomato-7));
-  --tomato-border-active: light-dark(var(--tomato-7), var(--tomato-8));
+  --tomato-border: light-dark(var(--tomato-a9), var(--tomato-a9));
+  --tomato-border-hover: light-dark(var(--tomato-a10), var(--tomato-a10));
+  --tomato-border-active: light-dark(var(--tomato-a11), var(--tomato-a11));
   --tomato-border-disabled: light-dark(var(--tomato-4), var(--tomato-5));
   --tomato-border-surface: light-dark(var(--tomato-4), var(--tomato-5));
   --tomato-border-separator: light-dark(var(--tomato-3), var(--tomato-4));

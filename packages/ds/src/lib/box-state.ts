@@ -9,8 +9,8 @@ type BoxStateInput = Omit<BoxStyleProps, 'bordered'> & BoxPaddingProps<string> &
   emphasis: SurfaceEmphasis | undefined;
   /** Paints the box as the inverse of the page: its color-scheme flips (theme/emphasis.css). */
   contrast?: boolean;
-  /** The border edge the box draws, already resolved against its paint. */
-  edge: BoxBordered | undefined;
+  /** The border edge the box draws, resolved against its paint. Omit it when the component draws its own border. */
+  edge?: BoxBordered | undefined;
   width?: string;
   height?: string;
   maxWidth?: string;

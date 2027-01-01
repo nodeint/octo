@@ -54,9 +54,9 @@
   --violet-bg-hover: light-dark(var(--violet-a2), var(--violet-a3));
   --violet-bg-active: light-dark(var(--violet-a3), var(--violet-a4));
   --violet-bg-disabled: var(--violet-a1);
-  --violet-border: light-dark(var(--violet-5), var(--violet-6));
-  --violet-border-hover: light-dark(var(--violet-6), var(--violet-7));
-  --violet-border-active: light-dark(var(--violet-7), var(--violet-8));
+  --violet-border: light-dark(var(--violet-a9), var(--violet-a9));
+  --violet-border-hover: light-dark(var(--violet-a10), var(--violet-a10));
+  --violet-border-active: light-dark(var(--violet-a11), var(--violet-a11));
   --violet-border-disabled: light-dark(var(--violet-4), var(--violet-5));
   --violet-border-surface: light-dark(var(--violet-4), var(--violet-5));
   --violet-border-separator: light-dark(var(--violet-3), var(--violet-4));

@@ -21,6 +21,16 @@
   }
 
   /*
+   * Without `bordered` the border is transparent. The fill must cover it: the origin and the clip both take the border box,
+   * else the repeated gradient tile shows its opposite edge under the border as a strip. The border keeps its width, so the
+   * size does not change.
+   */
+  :is([data-control='action'], [data-control='box']):not([data-bordered]) {
+    background-origin: border-box;
+    background-clip: border-box;
+  }
+
+  /*
    * Control: the layout and paint shared by the action controls (Control.Action, Control.Box, Button, Toggle); `[data-action-interactive]` adds what makes one pressable.
    * Each sets `data-control="action"` beside its own hook, so no selector here names a specific control. The border, the default-shape
    * row size (height, inline padding, gap; the `text` shape has none of them) and the label font live here: the font reads
@@ -36,8 +46,8 @@
     align-items: center;
     justify-content: center;
     background-clip: padding-box;
-    border-width: var(--control-border-width);
-    border-style: solid;
+    border-width: var(--box-border-width, var(--control-border-width));
+    border-style: var(--box-border-type, solid);
     white-space: nowrap;
     outline: none;
     transition-property: color, background-color, border-color, box-shadow, transform, translate, opacity;
@@ -52,11 +62,6 @@
     font-weight: var(--action-font-weight);
     gap: var(--group-action-gap, var(--control-gap, var(--control-gap-md)));
     height: var(--group-action-height, var(--control-height));
-
-    /* The box recipe's border shorthand resets the color; a Control keeps the group's and the paint's. */
-    &[data-box-bordered] {
-      border-color: var(--group-action-border, var(--control-border-color, transparent));
-    }
 
     /* The row shape. A group's --group-action-* values resize it. */
     &[data-shape='default'][data-control-size]:not([data-box-p], [data-box-px], [data-box-ps], [data-box-pe]) {

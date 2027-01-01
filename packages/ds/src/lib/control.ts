@@ -15,7 +15,7 @@ type ControlPaint = { variant?: ControlVariant, tone?: SurfaceTone, emphasis?: C
 
 const CONTROL_PRESETS: Record<ControlVariant, Preset<SurfaceTone, ControlEmphasis>> = {
   primary: { tone: 'primary', emphasis: 'control-solid' },
-  gradient: { tone: 'primary', emphasis: 'control-gradient' },
+  gradient: { tone: 'primary', emphasis: 'control-gradient', bordered: true },
   base: { tone: 'base', emphasis: 'control-soft' },
   outline: { tone: 'base', emphasis: 'control-outline', bordered: true },
   ghost: { tone: 'base', emphasis: 'control-ghost' },

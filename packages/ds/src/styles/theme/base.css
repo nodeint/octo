@@ -58,8 +58,6 @@
   --base-inset-bg-active: var(--gray-inset-bg-active);
 
   /* Shadow: the elevation roles from styles/shadow.css, one per paint role. */
-  --base-shadow-control: var(--elevation-resting);
-  --base-shadow-control-hover: var(--elevation-raised);
   --base-shadow-surface: var(--elevation-floating);
   --base-shadow-surface-subtle: var(--elevation-resting);
 }
@@ -103,8 +101,6 @@
   --tone-inset-bg-hover: var(--base-inset-bg-hover);
   --tone-inset-bg-active: var(--base-inset-bg-active);
 
-  --tone-shadow-control: var(--base-shadow-control);
-  --tone-shadow-control-hover: var(--base-shadow-control-hover);
   --tone-shadow-surface: var(--base-shadow-surface);
   --tone-shadow-surface-subtle: var(--base-shadow-surface-subtle);
 }

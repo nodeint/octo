@@ -26,7 +26,6 @@
 
   [data-bubble='content'] {
     padding: var(--space-md) var(--space-lg);
-    border: 0 solid var(--border);
     border-radius: var(--surface-radius-md);
     color: var(--fg);
     background: var(--bg);
@@ -36,10 +35,6 @@
     min-width: 0;
     overflow: hidden;
     overflow-wrap: anywhere;
-  }
-
-  [data-bubble='content'][data-bordered='true'] {
-    border-width: var(--surface-border-width);
   }
 
   [data-bubble='content']:is(button, a) {

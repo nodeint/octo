@@ -54,9 +54,9 @@
   --purple-bg-hover: light-dark(var(--purple-a2), var(--purple-a3));
   --purple-bg-active: light-dark(var(--purple-a3), var(--purple-a4));
   --purple-bg-disabled: var(--purple-a1);
-  --purple-border: light-dark(var(--purple-5), var(--purple-6));
-  --purple-border-hover: light-dark(var(--purple-6), var(--purple-7));
-  --purple-border-active: light-dark(var(--purple-7), var(--purple-8));
+  --purple-border: light-dark(var(--purple-a9), var(--purple-a9));
+  --purple-border-hover: light-dark(var(--purple-a10), var(--purple-a10));
+  --purple-border-active: light-dark(var(--purple-a11), var(--purple-a11));
   --purple-border-disabled: light-dark(var(--purple-4), var(--purple-5));
   --purple-border-surface: light-dark(var(--purple-4), var(--purple-5));
   --purple-border-separator: light-dark(var(--purple-3), var(--purple-4));

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Breaking:** the `--tone-shadow-control`, `--tone-shadow-control-hover`, `--base-shadow-control` and
+  `--base-shadow-control-hover` slots, and the `--glass-shadow-control` and `--glass-shadow-control-hover` tokens, are
+  gone. No component read them. Set a control's shadow from `--elevation-*` in its own stylesheet. The `--tone-shadow-surface*`
+  slots stay.
 - **Breaking:** `data-appearance-space` is replaced by six axes: `data-appearance-control-height` (also sizes the
   checkbox, radio and switch), `data-appearance-control-padding`, `data-appearance-control-gap`,
   `data-appearance-layout-spacing`, `data-appearance-surface-width` and `data-appearance-overlay-width`. Each takes

@@ -47,11 +47,6 @@
   --glass-border-disabled: light-dark(#ffffff80, #ffffff1a);
   --glass-border-surface: light-dark(#ffffffb3, #ffffff26);
   --glass-border-separator: light-dark(#ffffff66, #ffffff1a);
-
-  --glass-shadow-control: var(--elevation-raised);
-  --glass-shadow-control-hover: 0px 8px 14px rgb(50 60 120 / 0.16);
-  --glass-shadow-surface: var(--elevation-floating);
-  --glass-shadow-surface-subtle: 0px 3px 10px -3px light-dark(#404d990f, #00000030);
 }
 
 [data-tone='glass'] {
@@ -95,22 +90,20 @@
   --tone-inset-bg: var(--glass-inset-bg);
   --tone-inset-bg-hover: var(--glass-inset-bg-hover);
   --tone-inset-bg-active: var(--glass-inset-bg-active);
-
-  --tone-shadow-control: var(--glass-shadow-control);
-  --tone-shadow-control-hover: var(--glass-shadow-control-hover);
-  --tone-shadow-surface: var(--glass-shadow-surface);
-  --tone-shadow-surface-subtle: var(--glass-shadow-surface-subtle);
 }
 
 /* Glass enabled */
 [data-theme-extension='glass'] {
+
+  [data-emphasis='control-gradient'],
+  [data-emphasis='control-solid'],
   [data-emphasis='control-outline'],
   [data-emphasis='control-field'],
   [data-emphasis='control-inset'] {
     --shadow: var(--elevation-raised);
     backdrop-filter: blur(40px);
   }
-
+ư
   /*
   * surface family: an opaque fill named for where it is used, so each theme picks the color that reads right there.
   *   surface            a panel that sits on the page

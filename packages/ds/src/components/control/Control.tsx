@@ -185,7 +185,6 @@ function renderAction({
       tone: paint.tone,
       emphasis: paint.emphasis,
       contrast,
-      edge,
       bleed,
       width,
       height,

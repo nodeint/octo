@@ -54,9 +54,9 @@
   --orange-bg-hover: light-dark(var(--orange-a2), var(--orange-a3));
   --orange-bg-active: light-dark(var(--orange-a3), var(--orange-a4));
   --orange-bg-disabled: var(--orange-a1);
-  --orange-border: light-dark(var(--orange-5), var(--orange-6));
-  --orange-border-hover: light-dark(var(--orange-6), var(--orange-7));
-  --orange-border-active: light-dark(var(--orange-7), var(--orange-8));
+  --orange-border: light-dark(var(--orange-a9), var(--orange-a9));
+  --orange-border-hover: light-dark(var(--orange-a10), var(--orange-a10));
+  --orange-border-active: light-dark(var(--orange-a11), var(--orange-a11));
   --orange-border-disabled: light-dark(var(--orange-4), var(--orange-5));
   --orange-border-surface: light-dark(var(--orange-4), var(--orange-5));
   --orange-border-separator: light-dark(var(--orange-3), var(--orange-4));

@@ -54,9 +54,9 @@
   --teal-bg-hover: light-dark(var(--teal-a2), var(--teal-a3));
   --teal-bg-active: light-dark(var(--teal-a3), var(--teal-a4));
   --teal-bg-disabled: var(--teal-a1);
-  --teal-border: light-dark(var(--teal-5), var(--teal-6));
-  --teal-border-hover: light-dark(var(--teal-6), var(--teal-7));
-  --teal-border-active: light-dark(var(--teal-7), var(--teal-8));
+  --teal-border: light-dark(var(--teal-a9), var(--teal-a9));
+  --teal-border-hover: light-dark(var(--teal-a10), var(--teal-a10));
+  --teal-border-active: light-dark(var(--teal-a11), var(--teal-a11));
   --teal-border-disabled: light-dark(var(--teal-4), var(--teal-5));
   --teal-border-surface: light-dark(var(--teal-4), var(--teal-5));
   --teal-border-separator: light-dark(var(--teal-3), var(--teal-4));

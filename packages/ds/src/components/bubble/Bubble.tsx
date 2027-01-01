@@ -50,7 +50,15 @@ function Content({ className, render, ...props }: Content.Props): React.JSX.Elem
 
   return useRender({
     defaultTagName: 'div',
-    props: mergeProps<'div'>({ 'data-bubble': 'content', className } as React.ComponentProps<'div'>, props),
+    props: mergeProps<'div'>(
+      {
+        'data-bubble': 'content',
+        'data-box-scale': 'surface',
+        'data-box-bordered': paint.bordered ? 'all' : undefined,
+        className,
+      } as React.ComponentProps<'div'>,
+      props
+    ),
     render,
     state: { tone: paint.tone, emphasis: paint.emphasis, bordered: paint.bordered ? 'true' : undefined },
   });

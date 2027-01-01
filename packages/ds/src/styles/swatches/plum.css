@@ -54,9 +54,9 @@
   --plum-bg-hover: light-dark(var(--plum-a2), var(--plum-a3));
   --plum-bg-active: light-dark(var(--plum-a3), var(--plum-a4));
   --plum-bg-disabled: var(--plum-a1);
-  --plum-border: light-dark(var(--plum-5), var(--plum-6));
-  --plum-border-hover: light-dark(var(--plum-6), var(--plum-7));
-  --plum-border-active: light-dark(var(--plum-7), var(--plum-8));
+  --plum-border: light-dark(var(--plum-a9), var(--plum-a9));
+  --plum-border-hover: light-dark(var(--plum-a10), var(--plum-a10));
+  --plum-border-active: light-dark(var(--plum-a11), var(--plum-a11));
   --plum-border-disabled: light-dark(var(--plum-4), var(--plum-5));
   --plum-border-surface: light-dark(var(--plum-4), var(--plum-5));
   --plum-border-separator: light-dark(var(--plum-3), var(--plum-4));

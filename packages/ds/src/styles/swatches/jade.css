@@ -54,9 +54,9 @@
   --jade-bg-hover: light-dark(var(--jade-a2), var(--jade-a3));
   --jade-bg-active: light-dark(var(--jade-a3), var(--jade-a4));
   --jade-bg-disabled: var(--jade-a1);
-  --jade-border: light-dark(var(--jade-5), var(--jade-6));
-  --jade-border-hover: light-dark(var(--jade-6), var(--jade-7));
-  --jade-border-active: light-dark(var(--jade-7), var(--jade-8));
+  --jade-border: light-dark(var(--jade-a9), var(--jade-a9));
+  --jade-border-hover: light-dark(var(--jade-a10), var(--jade-a10));
+  --jade-border-active: light-dark(var(--jade-a11), var(--jade-a11));
   --jade-border-disabled: light-dark(var(--jade-4), var(--jade-5));
   --jade-border-surface: light-dark(var(--jade-4), var(--jade-5));
   --jade-border-separator: light-dark(var(--jade-3), var(--jade-4));
