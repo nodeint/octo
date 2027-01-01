@@ -5,27 +5,41 @@
  */
 
 :root {
+  /*
+   * Density: each axis multiplies its tokens by its `--<axis>-scale`, which is 1 by default. One step is
+   * `--density-step` times the one before, so the four steps either side of the default stay in proportion.
+   */
+  --density-step: 1.125;
+  --layout-spacing-scale: 1;
+  --surface-width-scale: 1;
+  --overlay-width-scale: 1;
+  --control-height-scale: 1;
+  --control-padding-scale: 1;
+  --control-gap-scale: 1;
+  --surface-radius-scale: 1;
+  --control-radius-scale: 1;
+
   /* Space: one scale for padding and for the gap between children. Outside the design system, spacing reads a step of it. */
-  --space-xxs: 0.125rem;
-  --space-xs: 0.25rem;
-  --space-sm: 0.5rem;
-  --space-md: 0.75rem;
-  --space-lg: 1rem;
-  --space-xl: 1.5rem;
-  --space-2xl: 2.5rem;
-  --space-3xl: 4rem;
-  --space-4xl: 6rem;
+  --space-xxs: calc(0.125rem * var(--layout-spacing-scale));
+  --space-xs: calc(0.25rem * var(--layout-spacing-scale));
+  --space-sm: calc(0.5rem * var(--layout-spacing-scale));
+  --space-md: calc(0.75rem * var(--layout-spacing-scale));
+  --space-lg: calc(1rem * var(--layout-spacing-scale));
+  --space-xl: calc(1.5rem * var(--layout-spacing-scale));
+  --space-2xl: calc(2.5rem * var(--layout-spacing-scale));
+  --space-3xl: calc(4rem * var(--layout-spacing-scale));
+  --space-4xl: calc(6rem * var(--layout-spacing-scale));
 
   /* Box size: fixed and capped block sizes, one scale on each axis. Each step is about a third wider than the one before. Smaller than xs is a control size. */
-  --surface-w-xs: 8rem;
-  --surface-w-sm: 10.5rem;
-  --surface-w-md: 14rem;
-  --surface-w-lg: 19rem;
-  --surface-w-xl: 25rem;
-  --surface-w-2xl: 33rem;
-  --surface-w-3xl: 45rem;
-  --surface-w-4xl: 60rem;
-  --surface-w-5xl: 80rem;
+  --surface-w-xs: calc(8rem * var(--surface-width-scale));
+  --surface-w-sm: calc(10.5rem * var(--surface-width-scale));
+  --surface-w-md: calc(14rem * var(--surface-width-scale));
+  --surface-w-lg: calc(19rem * var(--surface-width-scale));
+  --surface-w-xl: calc(25rem * var(--surface-width-scale));
+  --surface-w-2xl: calc(33rem * var(--surface-width-scale));
+  --surface-w-3xl: calc(45rem * var(--surface-width-scale));
+  --surface-w-4xl: calc(60rem * var(--surface-width-scale));
+  --surface-w-5xl: calc(80rem * var(--surface-width-scale));
 
   /* Height stops at 2xl: a taller fixed block outgrows a laptop viewport. Use `full` or `available` beyond it. */
   --surface-h-xs: 8rem;
@@ -39,19 +53,19 @@
    * Modal width: one step per `size` of a dialog or alert dialog, and `sm` is also the width of a side drawer.
    * Own scale, so a modal can be tuned without moving tooltips, toasts or fields.
    */
-  --modal-w-sm: 24rem;
-  --modal-w-md: 32rem;
-  --modal-w-lg: 44rem;
-  --modal-w-xl: 60rem;
+  --modal-w-sm: calc(24rem * var(--overlay-width-scale));
+  --modal-w-md: calc(32rem * var(--overlay-width-scale));
+  --modal-w-lg: calc(44rem * var(--overlay-width-scale));
+  --modal-w-xl: calc(60rem * var(--overlay-width-scale));
 
   /*
    * Popup width: one step per `width` of the content of a popover, menu, select or combobox.
    * Own scale, so a popup can be tuned without moving fields or boxes.
    */
-  --popup-w-sm: 10.5rem;
-  --popup-w-md: 14rem;
-  --popup-w-lg: 24rem;
-  --popup-w-xl: 33rem;
+  --popup-w-sm: calc(10.5rem * var(--overlay-width-scale));
+  --popup-w-md: calc(14rem * var(--overlay-width-scale));
+  --popup-w-lg: calc(24rem * var(--overlay-width-scale));
+  --popup-w-xl: calc(33rem * var(--overlay-width-scale));
 
   /*
    * Control size: one step (xs … lg) owns height, inline padding, and gap.
@@ -59,21 +73,21 @@
    */
   --control-target-min: 1rem;
 
-  --control-h-xs: 1.25rem;
-  --control-h-sm: 1.75rem;
-  --control-h-md: 2.25rem;
-  --control-h-lg: 3rem;
+  --control-h-xs: calc(1.25rem * var(--control-height-scale));
+  --control-h-sm: calc(1.75rem * var(--control-height-scale));
+  --control-h-md: calc(2.25rem * var(--control-height-scale));
+  --control-h-lg: calc(3rem * var(--control-height-scale));
 
-  --control-inset-xxs: var(--space-xxs);
-  --control-inset-xs: var(--space-sm);
-  --control-inset-sm: var(--space-sm);
-  --control-inset-md: var(--space-md);
-  --control-inset-lg: var(--space-lg);
+  --control-inset-xxs: calc(0.125rem * var(--control-padding-scale));
+  --control-inset-xs: calc(0.5rem * var(--control-padding-scale));
+  --control-inset-sm: calc(0.5rem * var(--control-padding-scale));
+  --control-inset-md: calc(0.75rem * var(--control-padding-scale));
+  --control-inset-lg: calc(1rem * var(--control-padding-scale));
 
-  --control-gap-xs: 0.25rem;
-  --control-gap-sm: 0.25rem;
-  --control-gap-md: 0.5rem;
-  --control-gap-lg: 0.5rem;
+  --control-gap-xs: calc(0.25rem * var(--control-gap-scale));
+  --control-gap-sm: calc(0.25rem * var(--control-gap-scale));
+  --control-gap-md: calc(0.5rem * var(--control-gap-scale));
+  --control-gap-lg: calc(0.5rem * var(--control-gap-scale));
 
   @media (pointer: coarse) {
     --control-target-min: 2.75rem;
@@ -105,16 +119,16 @@
   --control-radius-pill-md: calc(var(--control-h-md) / 2);
   --control-radius-pill-lg: calc(var(--control-h-lg) / 2);
 
-  --surface-radius-xs: var(--radius-xs);
-  --surface-radius-sm: var(--radius-sm);
-  --surface-radius-md: var(--radius-md);
-  --surface-radius-lg: var(--radius-lg);
+  --surface-radius-xs: calc(var(--radius-xs) * var(--surface-radius-scale));
+  --surface-radius-sm: calc(var(--radius-sm) * var(--surface-radius-scale));
+  --surface-radius-md: calc(var(--radius-md) * var(--surface-radius-scale));
+  --surface-radius-lg: calc(var(--radius-lg) * var(--surface-radius-scale));
 
-  --control-radius-xs: var(--radius-xs);
-  --control-radius-sm: var(--radius-sm);
-  --control-radius-md: var(--radius-md);
-  --control-radius-lg: var(--radius-lg);
-  --control-radius-block: var(--radius-lg);
+  --control-radius-xs: calc(var(--radius-xs) * var(--control-radius-scale));
+  --control-radius-sm: calc(var(--radius-sm) * var(--control-radius-scale));
+  --control-radius-md: calc(var(--radius-md) * var(--control-radius-scale));
+  --control-radius-lg: calc(var(--radius-lg) * var(--control-radius-scale));
+  --control-radius-block: calc(var(--radius-lg) * var(--control-radius-scale));
 
   /*
    * Border width: two sets. Components read a set, never a step.

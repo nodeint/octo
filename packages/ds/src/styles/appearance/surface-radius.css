@@ -1,0 +1,21 @@
+/*
+ * Surface radius axis: data-appearance-surface-radius = smallest|smaller|larger|largest | omit (default).
+ * Multiplies the surface radius tokens, and the tooltip arrow, by `--surface-radius-scale`: one step is
+ * `--density-step` times the one before, as on the density axes.
+ */
+
+:root[data-appearance-surface-radius='smallest'] {
+  --surface-radius-scale: calc(1 / (var(--density-step) * var(--density-step)));
+}
+
+:root[data-appearance-surface-radius='smaller'] {
+  --surface-radius-scale: calc(1 / var(--density-step));
+}
+
+:root[data-appearance-surface-radius='larger'] {
+  --surface-radius-scale: var(--density-step);
+}
+
+:root[data-appearance-surface-radius='largest'] {
+  --surface-radius-scale: calc(var(--density-step) * var(--density-step));
+}

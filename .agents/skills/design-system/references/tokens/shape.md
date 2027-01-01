@@ -33,7 +33,7 @@ Sets read the base scale:
 
 | Attribute | Values | Rebinds |
 | :--- | :--- | :--- |
-| `data-appearance-surface-radius` | `small`, `large`, omitted | `--surface-radius-*` |
-| `data-appearance-control-radius` | `small`, `large`, `pill`, omitted | `--control-radius-*` and `--checkbox-radius` |
+| `data-appearance-surface-radius` | `smallest`, `smaller`, `larger`, `largest`, omitted | `--surface-radius-*`, tooltip arrow |
+| `data-appearance-control-radius` | `smallest`, `smaller`, `larger`, `largest`, `pill`, omitted | `--control-radius-*` and `--checkbox-radius` |
 
 - The checkbox keeps its `large` radius, because a round one reads as a radio.

@@ -20,22 +20,22 @@
  */
 :root {
   --popover: light-dark(var(--base-1), var(--base-3));
-  --switch-track-height-md: 1.25rem;
-  --switch-track-width-md: 2rem;
-  --switch-thumb-size-md: 1rem;
-  --switch-track-height-sm: 0.875rem;
-  --switch-track-width-sm: 1.5rem;
-  --switch-thumb-size-sm: 0.625rem;
+  --switch-track-height-md: calc(1.25rem * var(--control-height-scale));
+  --switch-track-width-md: calc(2rem * var(--control-height-scale));
+  --switch-thumb-size-md: calc(1rem * var(--control-height-scale));
+  --switch-track-height-sm: calc(0.875rem * var(--control-height-scale));
+  --switch-track-width-sm: calc(1.5rem * var(--control-height-scale));
+  --switch-thumb-size-sm: calc(0.625rem * var(--control-height-scale));
   --switch-thumb-inset: 0.125rem;
   --switch-thumb-shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 0 0 0.5px rgb(0 0 0 / 0.08);
   --switch-radius: var(--radius-full);
   --switch-thumb-radius: var(--radius-full);
   --switch-thumb-checked-background: light-dark(var(--base-bg), var(--primary-strong-fg));
   --switch-thumb-unchecked-background: light-dark(var(--base-bg), var(--fg));
-  --radio-size: 1rem;
+  --radio-size: calc(1rem * var(--control-height-scale));
   --radio-dot-size: calc(var(--radio-size) / 2);
-  --checkbox-size: 1.25rem;
-  --checkbox-radius: 0.375rem;
+  --checkbox-size: calc(1.25rem * var(--control-height-scale));
+  --checkbox-radius: calc(0.375rem * var(--control-radius-scale));
   --slider-thumb-size: 1rem;
   --slider-track-height: 0.25rem;
   --slider-track-radius: var(--radius-full);
@@ -43,7 +43,7 @@
   --slider-thumb-radius: var(--radius-full);
   --slider-mark-offset: 0.5rem;
   --slider-mark-tick-height: 0.375rem;
-  --slider-thumb-border: var(--primary-border);
+  --slider-thumb-border: var(--primary-strong-bg);
   --slider-thumb-border-width: 3px;
   --slider-thumb-bg: var(--primary-strong-fg);
   --slider-thumb-shadow: var(--elevation-raised);
@@ -57,7 +57,7 @@
   --tooltip-gap: var(--control-gap-sm);
   --tooltip-arrow-size: 0.625rem;
   --tooltip-arrow-reach: 0.25rem;
-  --tooltip-arrow-radius: 0.1875rem;
+  --tooltip-arrow-radius: calc(0.1875rem * var(--surface-radius-scale));
   --floating-slide-distance: 0.5rem;
   --tab-indicator-thickness: 0.125rem;
   --tab-indicator-radius: var(--radius-full);

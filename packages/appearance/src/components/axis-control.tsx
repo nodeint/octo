@@ -7,6 +7,7 @@ import { useTheme } from '@workspace/ds/theme-provider';
 import { AXIS_SETTINGS, listOptions, toStored, UNSET } from '../model';
 import { ChoiceGroup } from './choice-group';
 import { HuePicker } from './hue-picker';
+import { StepSlider } from './step-slider';
 
 const SELECT_KEYS: ReadonlySet<AppearanceKey> = new Set(['font', 'headingFont', 'monoFont']);
 
@@ -43,6 +44,10 @@ export function AxisControl({ axisKey }: Readonly<{ axisKey: AppearanceKey }>): 
       );
     }
     return <ChoiceGroup aria-label={setting.label} options={options} value={value} onValueChange={pick} />;
+  }
+
+  if (setting.control === 'slider') {
+    return <StepSlider label={setting.label} options={options} value={value} onValueChange={pick} />;
   }
 
   return (

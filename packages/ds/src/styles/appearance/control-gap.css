@@ -1,0 +1,21 @@
+/*
+ * Control gap axis: data-appearance-control-gap = smallest|smaller|larger|largest | omit (default).
+ * Multiplies the tokens it scales by `--control-gap-scale`: one step is `--density-step` times the one before, so the two
+ * steps either side of the default stay in proportion. Each token's default lives in dimension.css or components.css.
+ */
+
+:root[data-appearance-control-gap='smallest'] {
+  --control-gap-scale: calc(1 / (var(--density-step) * var(--density-step)));
+}
+
+:root[data-appearance-control-gap='smaller'] {
+  --control-gap-scale: calc(1 / var(--density-step));
+}
+
+:root[data-appearance-control-gap='larger'] {
+  --control-gap-scale: var(--density-step);
+}
+
+:root[data-appearance-control-gap='largest'] {
+  --control-gap-scale: calc(var(--density-step) * var(--density-step));
+}

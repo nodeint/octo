@@ -12,11 +12,11 @@ Source: `packages/ds/src/components/scroll-area/ScrollArea.tsx`.
 
 ## Markup
 
-`ScrollArea` is a compound component with six parts. Each renders a `div` by default, and `render` replaces it.
+`ScrollArea` is a compound component with six parts. `Root` renders a `Box` and `Root.Props` takes the Box props; the other parts render a `div` by default. `render` replaces the element.
 
 | Part | Renders | Notes |
 | --- | --- | --- |
-| `Root` | `div` | The frame |
+| `Root` | `Box` | The frame; takes the Box props (surface, spacing, size) |
 | `Viewport` | `div` | The element that scrolls; its `ref` is the scrolling element |
 | `Content` | `div` | Wraps what the viewport scrolls |
 | `Scrollbar` | `div` | The track; render none to scroll without a scrollbar |
@@ -75,7 +75,7 @@ A region that scrolls on both axes:
 
 ### ScrollArea.Root
 
-`ScrollArea.Root.Props` is the Base UI `ScrollArea.Root` props plus the props below.
+`ScrollArea.Root.Props` is the `Box` props, the Base UI `ScrollArea.Root` props, and the props below.
 
 | Prop | Values | Default | Notes |
 | --- | --- | --- | --- |

@@ -4,6 +4,8 @@ import { Slider as SliderPrimitive } from '@base-ui/react/slider';
 import { useRender } from '@base-ui/react/use-render';
 import { createContext, use, useMemo } from 'react';
 
+import { Box } from '../box';
+
 const FULL_SCALE = 100;
 
 type Direction = 'ltr' | 'rtl';
@@ -28,7 +30,7 @@ function Root({ dir, min = 0, max = FULL_SCALE, className, render, ...props }: R
         dir={dir}
         data-slider="root"
         className={className}
-        render={render ?? <div />}
+        render={render ?? <Box pe="sm"/>}
       />
     </SliderContext>
   );
@@ -37,7 +39,7 @@ function Root({ dir, min = 0, max = FULL_SCALE, className, render, ...props }: R
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Slider.Root.Props`
 namespace Root {
-  export type Props = SliderPrimitive.Root.Props<number> & {
+  export type Props = Box.Props & SliderPrimitive.Root.Props<number> & {
     /** Reading direction. Base UI places the thumb and reverses the arrow keys from this, not from the DOM. */
     dir?: Direction;
   };

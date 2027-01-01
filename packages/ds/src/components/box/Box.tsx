@@ -40,10 +40,14 @@ type BoxPaint = SurfacePaint & {
 
 type BoxBaseProps<Element extends React.ElementType = 'div'> = useRender.ComponentProps<Element>
   & BoxPaint
-  & BoxStyleProps
+  & Omit<BoxStyleProps, 'bleed'>
   & BoxPaddingProps
   & BoxMarginProps
   & {
+    /**
+     * Which sides cancel the container padding. `false` turns the bleed off, so a conditional bleed can be a prop.
+     */
+    bleed?: BoxBleed | readonly BoxBleed[] | false;
     /**
      * Whether the box draws the shadow its emphasis sets. `false` turns it off; unset keeps the emphasis default.
      */
@@ -169,7 +173,7 @@ function Box({
       ...resolveBoxPaint({ variant, tone, emphasis }, { bordered }),
       contrast,
       ...splitMargin(props).margin,
-      bleed,
+      bleed: bleed === false ? undefined : bleed,
       width, height, maxWidth, maxHeight, minWidth, minHeight,
       radius,
       radiusTop,

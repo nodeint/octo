@@ -18,9 +18,14 @@ Source: `packages/ds/src/styles/appearance/`. The code list is `@workspace/ds/ap
 | `data-appearance-heading-weight` | `light`, `regular` | [Typography](typography.md) |
 | `data-appearance-size` | `small`, `large` | [Typography](typography.md) |
 | `data-appearance-heading-size` | `small`, `large` | [Typography](typography.md) |
-| `data-appearance-space` | `compact`, `airy` | [Layout](layout.md) |
-| `data-appearance-surface-radius` | `small`, `large` | [Shape](shape.md) |
-| `data-appearance-control-radius` | `small`, `large`, `pill` | [Shape](shape.md) |
+| `data-appearance-control-height` | `smallest`, `smaller`, `larger`, `largest` | [Layout](layout.md) |
+| `data-appearance-control-padding` | `smallest`, `smaller`, `larger`, `largest` | [Layout](layout.md) |
+| `data-appearance-control-gap` | `smallest`, `smaller`, `larger`, `largest` | [Layout](layout.md) |
+| `data-appearance-layout-spacing` | `smallest`, `smaller`, `larger`, `largest` | [Layout](layout.md) |
+| `data-appearance-surface-width` | `smallest`, `smaller`, `larger`, `largest` | [Layout](layout.md) |
+| `data-appearance-overlay-width` | `smallest`, `smaller`, `larger`, `largest` | [Layout](layout.md) |
+| `data-appearance-surface-radius` | `smallest`, `smaller`, `larger`, `largest` | [Shape](shape.md) |
+| `data-appearance-control-radius` | `smallest`, `smaller`, `larger`, `largest`, `pill` | [Shape](shape.md) |
 | `data-appearance-shadow` | `flat`, `soft` | [Elevation](elevation.md) |
 | `data-appearance-ring-outline` | `thick` | [State](state.md) |
 | `data-appearance-ring-halo` | `none`, `thin`, `wide` | [State](state.md) |

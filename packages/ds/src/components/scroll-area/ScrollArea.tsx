@@ -1,5 +1,7 @@
 import { ScrollArea as ScrollAreaPrimitive } from '@base-ui/react/scroll-area';
 
+import { Box } from '../box';
+
 /** `none` keeps the scroll offset when content above the viewport changes size. */
 type Anchor = 'auto' | 'none';
 
@@ -14,7 +16,10 @@ type ScrollbarOrientation = Exclude<Orientation, 'both'>;
 
 type MaxHeight = 'sm' | 'md' | 'lg' | 'xl';
 
-/** The frame of a scrollable region. Put a `Viewport` in it, then a `Scrollbar` with its `Thumb`, and a `Corner`. */
+/**
+ * The frame of a scrollable region. It is a `Box`, so it takes the Box props (surface, spacing, size).
+ * Put a `Viewport` in it, then a `Scrollbar` with its `Thumb`, and a `Corner`.
+ */
 function Root({
   className,
   render,
@@ -28,7 +33,7 @@ function Root({
       data-orientation={orientation}
       data-auto-hide={autoHide ? undefined : 'false'}
       className={className}
-      render={render ?? <div />}
+      render={render ?? <Box />}
       {...props}
     />
   );
@@ -36,7 +41,7 @@ function Root({
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `ScrollArea.Root.Props`
 namespace Root {
-  export type Props = ScrollAreaPrimitive.Root.Props & {
+  export type Props = Box.Props & ScrollAreaPrimitive.Root.Props & {
     /** The axis that scrolls. Match it on the `Viewport` and the `Scrollbar`. */
     orientation?: Orientation;
     /**

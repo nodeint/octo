@@ -1,4 +1,3 @@
-export { findRadius, RADIUS_OPTIONS, toRadiusChange } from './radius';
 export {
   AXIS_SETTINGS,
   clearAxes,
@@ -9,6 +8,9 @@ export {
   listGroupKeys,
   listOptions,
   listSectionKeys,
+  type Option,
+  type SectionId,
+  SHAPE_SECTIONS,
   toStored,
   TYPE_SECTIONS,
   type TypeSectionId,

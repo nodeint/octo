@@ -1,0 +1,32 @@
+/*
+ * Control radius axis: data-appearance-control-radius = smallest|smaller|larger|largest|pill | omit (default).
+ * Multiplies the control radius tokens, and the checkbox, by `--control-radius-scale`: one step is `--density-step`
+ * times the one before, as on the other scale axes. `pill` is not a step: it is half the control height, so it
+ * follows the control height axis, and it is the one value that leaves the scale.
+ * Buttons, links, tabs, field controls, and the checkbox read these.
+ */
+
+:root[data-appearance-control-radius='smallest'] {
+  --control-radius-scale: calc(1 / (var(--density-step) * var(--density-step)));
+}
+
+:root[data-appearance-control-radius='smaller'] {
+  --control-radius-scale: calc(1 / var(--density-step));
+}
+
+:root[data-appearance-control-radius='larger'] {
+  --control-radius-scale: var(--density-step);
+}
+
+:root[data-appearance-control-radius='largest'] {
+  --control-radius-scale: calc(var(--density-step) * var(--density-step));
+}
+
+:root[data-appearance-control-radius='pill'] {
+  --control-radius-xs: var(--control-radius-pill-xs);
+  --control-radius-sm: var(--control-radius-pill-sm);
+  --control-radius-md: var(--control-radius-pill-md);
+  --control-radius-lg: var(--control-radius-pill-lg);
+  --control-radius-block: 1.5rem;
+  --checkbox-radius: 0.5rem;
+}

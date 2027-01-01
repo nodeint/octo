@@ -1,0 +1,21 @@
+/*
+ * Overlay width axis: data-appearance-overlay-width = smallest|smaller|larger|largest | omit (default).
+ * Multiplies the tokens it scales by `--overlay-width-scale`: one step is `--density-step` times the one before, so the two
+ * steps either side of the default stay in proportion. Each token's default lives in dimension.css or components.css.
+ */
+
+:root[data-appearance-overlay-width='smallest'] {
+  --overlay-width-scale: calc(1 / (var(--density-step) * var(--density-step)));
+}
+
+:root[data-appearance-overlay-width='smaller'] {
+  --overlay-width-scale: calc(1 / var(--density-step));
+}
+
+:root[data-appearance-overlay-width='larger'] {
+  --overlay-width-scale: var(--density-step);
+}
+
+:root[data-appearance-overlay-width='largest'] {
+  --overlay-width-scale: calc(var(--density-step) * var(--density-step));
+}

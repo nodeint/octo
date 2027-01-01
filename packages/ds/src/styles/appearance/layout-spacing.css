@@ -1,0 +1,21 @@
+/*
+ * Layout spacing axis: data-appearance-layout-spacing = smallest|smaller|larger|largest | omit (default).
+ * Multiplies the tokens it scales by `--layout-spacing-scale`: one step is `--density-step` times the one before, so the two
+ * steps either side of the default stay in proportion. Each token's default lives in dimension.css or components.css.
+ */
+
+:root[data-appearance-layout-spacing='smallest'] {
+  --layout-spacing-scale: calc(1 / (var(--density-step) * var(--density-step)));
+}
+
+:root[data-appearance-layout-spacing='smaller'] {
+  --layout-spacing-scale: calc(1 / var(--density-step));
+}
+
+:root[data-appearance-layout-spacing='larger'] {
+  --layout-spacing-scale: var(--density-step);
+}
+
+:root[data-appearance-layout-spacing='largest'] {
+  --layout-spacing-scale: calc(var(--density-step) * var(--density-step));
+}

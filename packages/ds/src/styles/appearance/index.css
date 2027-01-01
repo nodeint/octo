@@ -8,7 +8,13 @@
 @import "./size.css";
 @import "./primary.css";
 @import "./base.css";
-@import "./space.css";
-@import "./radius.css";
+@import "./control-height.css";
+@import "./control-padding.css";
+@import "./control-gap.css";
+@import "./layout-spacing.css";
+@import "./surface-width.css";
+@import "./overlay-width.css";
+@import "./surface-radius.css";
+@import "./control-radius.css";
 @import "./shadow.css";
 @import "./ring.css";

@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **Breaking:** `data-appearance-space` is replaced by six axes: `data-appearance-control-height` (also sizes the
+  checkbox, radio and switch), `data-appearance-control-padding`, `data-appearance-control-gap`,
+  `data-appearance-layout-spacing`, `data-appearance-surface-width` and `data-appearance-overlay-width`. Each takes
+  `smallest`, `smaller`, `larger` or `largest`, four steps either side of the default, scaled by `--density-step`. The
+  default look is unchanged. `--control-inset-*` no longer follows `--space-*`. `data-appearance-surface-radius` takes
+  the same four steps in place of `small` and `large`. `data-appearance-control-radius` takes the same four steps and
+  keeps `pill`.
 - `Box` takes a `shadow` boolean: `shadow={false}` turns off the shadow its emphasis sets (`surface-popover`, `surface-modal`, `control-ghost`,
   `control-field`). Unset keeps the default.
 - **Breaking:** `Box`, `Control` and the components built on them no longer take a `shadow` prop, and the `BoxShadow`

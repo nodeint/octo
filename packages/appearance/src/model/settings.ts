@@ -19,11 +19,24 @@ export const TYPE_SECTIONS = [
 
 export type TypeSectionId = (typeof TYPE_SECTIONS)[number]['id'];
 
+/** The sections of the Shape group, in the order they show. */
+export const SHAPE_SECTIONS = [
+  { id: 'control', label: 'Control' },
+  { id: 'layout', label: 'Layout' },
+] as const;
+
+export type ShapeSectionId = (typeof SHAPE_SECTIONS)[number]['id'];
+
+/** A section of a group that shows its axes in an accordion. */
+export type SectionId = TypeSectionId | ShapeSectionId;
+
 export type AxisSetting = Readonly<{
   group: GroupId
-  /** The section of the Type group that holds the axis. */
-  section?: TypeSectionId
+  /** The section of the Type or Shape group that holds the axis. */
+  section?: SectionId
   label: string
+  /** The control that edits the axis. Default: a toggle group. `slider` steps through the options in order. */
+  control?: 'slider'
   /** Names the option that leaves the axis unset. Default `Default`. */
   defaultLabel?: string
   /** The position of that option among the values, so a scale stays in order. Default first. */
@@ -41,9 +54,14 @@ export const AXIS_SETTINGS: Readonly<Record<AppearanceKey, AxisSetting>> = {
   headingWeight: { group: 'type', section: 'heading', label: 'Heading weight', defaultAt: 1 },
   headingSize: { group: 'type', section: 'heading', label: 'Heading size', defaultAt: 1 },
   monoFont: { group: 'type', section: 'mono', label: 'Mono font' },
-  space: { group: 'shape', label: 'Density', defaultAt: 1 },
-  surfaceRadius: { group: 'shape', label: 'Surface radius', defaultAt: 1 },
-  controlRadius: { group: 'shape', label: 'Control radius', defaultAt: 1 },
+  controlHeight: { group: 'shape', section: 'control', control: 'slider', label: 'Control height', defaultAt: 2 },
+  controlPadding: { group: 'shape', section: 'control', control: 'slider', label: 'Control padding', defaultAt: 2 },
+  controlGap: { group: 'shape', section: 'control', control: 'slider', label: 'Control gap', defaultAt: 2 },
+  controlRadius: { group: 'shape', section: 'control', control: 'slider', label: 'Control radius', defaultAt: 2 },
+  layoutSpacing: { group: 'shape', section: 'layout', control: 'slider', label: 'Layout spacing', defaultAt: 2 },
+  surfaceWidth: { group: 'shape', section: 'layout', control: 'slider', label: 'Surface width', defaultAt: 2 },
+  overlayWidth: { group: 'shape', section: 'layout', control: 'slider', label: 'Overlay width', defaultAt: 2 },
+  surfaceRadius: { group: 'shape', section: 'layout', control: 'slider', label: 'Surface radius', defaultAt: 2 },
   shadow: { group: 'effects', label: 'Shadow', defaultAt: 1 },
   ringOutline: { group: 'focus', label: 'Outline' },
   ringHalo: { group: 'focus', label: 'Halo', defaultAt: 2 },
@@ -91,7 +109,7 @@ export function listGroupKeys(
 }
 
 export function listSectionKeys(
-  section: TypeSectionId,
+  section: SectionId,
   settings: Readonly<Partial<Record<AppearanceKey, AxisSetting>>>,
 ): readonly AppearanceKey[] {
   const isInSection = (key: string): key is AppearanceKey => Object.entries(settings)

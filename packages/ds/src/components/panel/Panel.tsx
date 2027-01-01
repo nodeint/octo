@@ -170,7 +170,7 @@ namespace Body {
 function ScrollAreaRoot({ children, orientation = 'vertical', ...props }: ScrollAreaRoot.Props): React.JSX.Element {
   return (
     <ScrollArea.Root
-      data-box-bleed="x"
+      bleed="x"
       data-panel="scroll-area"
       orientation={orientation}
       {...props}

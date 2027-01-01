@@ -36,14 +36,22 @@ Each scale is separate, so a modal or popup can be tuned without moving fields o
 
 - `--icon-xs` to `--icon-xl`: the icon inside a control, beside its text.
 
-## Density axis
+## Density axes
 
-`data-appearance-space` on `:root`:
+Six axes on `:root`, each with four steps either side of the default. Omit the attribute for the default:
 
-| Value | Effect |
-| :--- | :--- |
-| `compact` | Smaller space, control heights, insets, gaps, and widths |
-| `airy` | Larger ones |
-| omitted | Default |
+| Attribute | Scale variable | Rebinds |
+| :--- | :--- | :--- |
+| `data-appearance-control-height` | `--control-height-scale` | `--control-h-*`; checkbox, radio and switch sizes |
+| `data-appearance-control-padding` | `--control-padding-scale` | `--control-inset-*` |
+| `data-appearance-control-gap` | `--control-gap-scale` | `--control-gap-*` |
+| `data-appearance-layout-spacing` | `--layout-spacing-scale` | `--space-*`, the padding and gap scale outside a control |
+| `data-appearance-surface-width` | `--surface-width-scale` | `--surface-w-*` |
+| `data-appearance-overlay-width` | `--overlay-width-scale` | `--modal-w-*` and `--popup-w-*` |
 
-Space, control height, inset and gap, checkbox size, and the box, modal, and popup widths move together.
+Values: `smallest`, `smaller`, `larger`, `largest`. Each step is `--density-step` (1.125) times the one before, so
+`smaller` is 1 / 1.125 and `largest` is 1.125². Every scaled token is its default value times its scale variable, which
+is 1 when the attribute is omitted. `--density-step` and the scale variables are declared in `dimension.css`.
+
+Each axis moves only its own tokens. Control padding and layout spacing are separate, so a change to one does not move
+the other.
