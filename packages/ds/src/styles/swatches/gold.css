@@ -60,6 +60,27 @@
   --gold-border-disabled: light-dark(var(--gold-4), var(--gold-5));
   --gold-border-surface: light-dark(var(--gold-4), var(--gold-5));
   --gold-border-separator: light-dark(var(--gold-3), var(--gold-4));
+
+  /*
+   * Gradient fill of a solid control, top to bottom in oklab: the top is the base step mixed 15% toward white, the bottom
+   * is the base step. Hover and active step the base up the ladder.
+   */
+  --gold-gradient-bg: linear-gradient(
+    to bottom in oklab,
+    color-mix(in oklch, var(--gold-10), white 15%) 0%,
+    var(--gold-9) 100%
+  );
+  --gold-gradient-bg-hover: linear-gradient(
+    to bottom in oklab,
+    color-mix(in oklch, var(--gold-10), white 15%) 0%,
+    var(--gold-10) 100%
+  );
+  --gold-gradient-bg-active: linear-gradient(
+    to bottom in oklab,
+    color-mix(in oklch, light-dark(var(--gold-11), var(--gold-10)), white 15%) 0%,
+    light-dark(var(--gold-11), var(--gold-10)) 100%
+  );
+  --gold-gradient-bg-disabled: var(--gold-strong-bg-disabled);
 }
 
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -69,6 +90,10 @@
   --tone-strong-bg: var(--gold-strong-bg);
   --tone-strong-bg-hover: var(--gold-strong-bg-hover);
   --tone-strong-bg-disabled: var(--gold-strong-bg-disabled);
+  --tone-gradient-bg: var(--gold-gradient-bg);
+  --tone-gradient-bg-hover: var(--gold-gradient-bg-hover);
+  --tone-gradient-bg-active: var(--gold-gradient-bg-active);
+  --tone-gradient-bg-disabled: var(--gold-gradient-bg-disabled);
   --tone-strong-fg: var(--gold-strong-fg);
   --tone-strong-fg-subtle: var(--gold-strong-fg-subtle);
   --tone-strong-fg-muted: var(--gold-strong-fg-muted);

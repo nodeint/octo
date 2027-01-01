@@ -9,12 +9,13 @@ import { type Preset, type ResolvedPaint, resolvePreset, type SurfaceTone } from
  * The paint of a control (Control.Action, Control.Box, Control.Field and the components built on them): a preset, or a
  * tone and an emphasis. `field` is the paint of a text field, the default of Control.Field.
  */
-type ControlVariant = 'primary' | 'outline' | 'base' | 'ghost' | 'subtle' | 'destructive' | 'field';
-type ControlEmphasis = 'control-solid' | 'control-soft' | 'surface' | 'control-ghost' | 'control-subtle' | 'control-outline' | 'control-field';
+type ControlVariant = 'primary' | 'gradient' | 'outline' | 'base' | 'ghost' | 'subtle' | 'destructive' | 'field';
+type ControlEmphasis = 'control-solid' | 'control-gradient' | 'control-soft' | 'surface' | 'control-ghost' | 'control-subtle' | 'control-outline' | 'control-field';
 type ControlPaint = { variant?: ControlVariant, tone?: SurfaceTone, emphasis?: ControlEmphasis };
 
 const CONTROL_PRESETS: Record<ControlVariant, Preset<SurfaceTone, ControlEmphasis>> = {
   primary: { tone: 'primary', emphasis: 'control-solid' },
+  gradient: { tone: 'primary', emphasis: 'control-gradient' },
   base: { tone: 'base', emphasis: 'control-soft' },
   outline: { tone: 'base', emphasis: 'control-outline', bordered: true },
   ghost: { tone: 'base', emphasis: 'control-ghost' },

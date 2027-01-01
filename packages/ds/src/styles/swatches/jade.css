@@ -60,6 +60,27 @@
   --jade-border-disabled: light-dark(var(--jade-4), var(--jade-5));
   --jade-border-surface: light-dark(var(--jade-4), var(--jade-5));
   --jade-border-separator: light-dark(var(--jade-3), var(--jade-4));
+
+  /*
+   * Gradient fill of a solid control, top to bottom in oklab: the top is the base step mixed 15% toward white, the bottom
+   * is the base step. Hover and active step the base up the ladder.
+   */
+  --jade-gradient-bg: linear-gradient(
+    to bottom in oklab,
+    color-mix(in oklch, var(--jade-10), white 15%) 0%,
+    var(--jade-9) 100%
+  );
+  --jade-gradient-bg-hover: linear-gradient(
+    to bottom in oklab,
+    color-mix(in oklch, var(--jade-10), white 15%) 0%,
+    var(--jade-10) 100%
+  );
+  --jade-gradient-bg-active: linear-gradient(
+    to bottom in oklab,
+    color-mix(in oklch, light-dark(var(--jade-11), var(--jade-10)), white 15%) 0%,
+    light-dark(var(--jade-11), var(--jade-10)) 100%
+  );
+  --jade-gradient-bg-disabled: var(--jade-strong-bg-disabled);
 }
 
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -69,6 +90,10 @@
   --tone-strong-bg: var(--jade-strong-bg);
   --tone-strong-bg-hover: var(--jade-strong-bg-hover);
   --tone-strong-bg-disabled: var(--jade-strong-bg-disabled);
+  --tone-gradient-bg: var(--jade-gradient-bg);
+  --tone-gradient-bg-hover: var(--jade-gradient-bg-hover);
+  --tone-gradient-bg-active: var(--jade-gradient-bg-active);
+  --tone-gradient-bg-disabled: var(--jade-gradient-bg-disabled);
   --tone-strong-fg: var(--jade-strong-fg);
   --tone-strong-fg-subtle: var(--jade-strong-fg-subtle);
   --tone-strong-fg-muted: var(--jade-strong-fg-muted);

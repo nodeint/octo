@@ -43,6 +43,10 @@
   --primary-border-disabled: var(--teal-border-disabled);
   --primary-border-surface: var(--teal-border-surface);
   --primary-border-separator: var(--teal-border-separator);
+  --primary-gradient-bg: var(--teal-gradient-bg);
+  --primary-gradient-bg-hover: var(--teal-gradient-bg-hover);
+  --primary-gradient-bg-active: var(--teal-gradient-bg-active);
+  --primary-gradient-bg-disabled: var(--teal-gradient-bg-disabled);
 }
 
 /* Tone: the shared paint emphasis (emphasis.css) reads these slots, so a theme only maps its own roles onto them. */
@@ -53,6 +57,11 @@
   --tone-strong-bg-disabled: var(--primary-strong-bg-disabled);
   --tone-strong-fg: var(--primary-strong-fg);
   --tone-strong-fg-muted: var(--primary-strong-fg-muted);
+
+  --tone-gradient-bg: var(--primary-gradient-bg);
+  --tone-gradient-bg-hover: var(--primary-gradient-bg-hover);
+  --tone-gradient-bg-active: var(--primary-gradient-bg-active);
+  --tone-gradient-bg-disabled: var(--primary-gradient-bg-disabled);
 
   --tone-subtle-bg: var(--primary-subtle-bg);
   --tone-subtle-bg-hover: var(--primary-subtle-bg-hover);

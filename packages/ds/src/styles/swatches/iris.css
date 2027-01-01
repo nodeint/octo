@@ -60,6 +60,27 @@
   --iris-border-disabled: light-dark(var(--iris-4), var(--iris-5));
   --iris-border-surface: light-dark(var(--iris-4), var(--iris-5));
   --iris-border-separator: light-dark(var(--iris-3), var(--iris-4));
+
+  /*
+   * Gradient fill of a solid control, top to bottom in oklab: the top is the base step mixed 15% toward white, the bottom
+   * is the base step. Hover and active step the base up the ladder.
+   */
+  --iris-gradient-bg: linear-gradient(
+    to bottom in oklab,
+    color-mix(in oklch, var(--iris-10), white 15%) 0%,
+    var(--iris-9) 100%
+  );
+  --iris-gradient-bg-hover: linear-gradient(
+    to bottom in oklab,
+    color-mix(in oklch, var(--iris-10), white 15%) 0%,
+    var(--iris-10) 100%
+  );
+  --iris-gradient-bg-active: linear-gradient(
+    to bottom in oklab,
+    color-mix(in oklch, light-dark(var(--iris-11), var(--iris-10)), white 15%) 0%,
+    light-dark(var(--iris-11), var(--iris-10)) 100%
+  );
+  --iris-gradient-bg-disabled: var(--iris-strong-bg-disabled);
 }
 
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -69,6 +90,10 @@
   --tone-strong-bg: var(--iris-strong-bg);
   --tone-strong-bg-hover: var(--iris-strong-bg-hover);
   --tone-strong-bg-disabled: var(--iris-strong-bg-disabled);
+  --tone-gradient-bg: var(--iris-gradient-bg);
+  --tone-gradient-bg-hover: var(--iris-gradient-bg-hover);
+  --tone-gradient-bg-active: var(--iris-gradient-bg-active);
+  --tone-gradient-bg-disabled: var(--iris-gradient-bg-disabled);
   --tone-strong-fg: var(--iris-strong-fg);
   --tone-strong-fg-subtle: var(--iris-strong-fg-subtle);
   --tone-strong-fg-muted: var(--iris-strong-fg-muted);

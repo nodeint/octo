@@ -60,6 +60,27 @@
   --ruby-border-disabled: light-dark(var(--ruby-4), var(--ruby-5));
   --ruby-border-surface: light-dark(var(--ruby-4), var(--ruby-5));
   --ruby-border-separator: light-dark(var(--ruby-3), var(--ruby-4));
+
+  /*
+   * Gradient fill of a solid control, top to bottom in oklab: the top is the base step mixed 15% toward white, the bottom
+   * is the base step. Hover and active step the base up the ladder.
+   */
+  --ruby-gradient-bg: linear-gradient(
+    to bottom in oklab,
+    color-mix(in oklch, var(--ruby-10), white 15%) 0%,
+    var(--ruby-9) 100%
+  );
+  --ruby-gradient-bg-hover: linear-gradient(
+    to bottom in oklab,
+    color-mix(in oklch, var(--ruby-10), white 15%) 0%,
+    var(--ruby-10) 100%
+  );
+  --ruby-gradient-bg-active: linear-gradient(
+    to bottom in oklab,
+    color-mix(in oklch, light-dark(var(--ruby-11), var(--ruby-10)), white 15%) 0%,
+    light-dark(var(--ruby-11), var(--ruby-10)) 100%
+  );
+  --ruby-gradient-bg-disabled: var(--ruby-strong-bg-disabled);
 }
 
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -69,6 +90,10 @@
   --tone-strong-bg: var(--ruby-strong-bg);
   --tone-strong-bg-hover: var(--ruby-strong-bg-hover);
   --tone-strong-bg-disabled: var(--ruby-strong-bg-disabled);
+  --tone-gradient-bg: var(--ruby-gradient-bg);
+  --tone-gradient-bg-hover: var(--ruby-gradient-bg-hover);
+  --tone-gradient-bg-active: var(--ruby-gradient-bg-active);
+  --tone-gradient-bg-disabled: var(--ruby-gradient-bg-disabled);
   --tone-strong-fg: var(--ruby-strong-fg);
   --tone-strong-fg-subtle: var(--ruby-strong-fg-subtle);
   --tone-strong-fg-muted: var(--ruby-strong-fg-muted);

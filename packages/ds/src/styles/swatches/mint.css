@@ -60,6 +60,27 @@
   --mint-border-disabled: light-dark(var(--mint-4), var(--mint-5));
   --mint-border-surface: light-dark(var(--mint-4), var(--mint-5));
   --mint-border-separator: light-dark(var(--mint-3), var(--mint-4));
+
+  /*
+   * Gradient fill of a solid control, top to bottom in oklab: the top is the base step mixed 15% toward white, the bottom
+   * is the base step. Hover and active step the base up the ladder.
+   */
+  --mint-gradient-bg: linear-gradient(
+    to bottom in oklab,
+    color-mix(in oklch, var(--mint-10), white 15%) 0%,
+    var(--mint-9) 100%
+  );
+  --mint-gradient-bg-hover: linear-gradient(
+    to bottom in oklab,
+    color-mix(in oklch, var(--mint-10), white 15%) 0%,
+    var(--mint-10) 100%
+  );
+  --mint-gradient-bg-active: linear-gradient(
+    to bottom in oklab,
+    color-mix(in oklch, light-dark(var(--mint-11), var(--mint-10)), white 15%) 0%,
+    light-dark(var(--mint-11), var(--mint-10)) 100%
+  );
+  --mint-gradient-bg-disabled: var(--mint-strong-bg-disabled);
 }
 
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -69,6 +90,10 @@
   --tone-strong-bg: var(--mint-strong-bg);
   --tone-strong-bg-hover: var(--mint-strong-bg-hover);
   --tone-strong-bg-disabled: var(--mint-strong-bg-disabled);
+  --tone-gradient-bg: var(--mint-gradient-bg);
+  --tone-gradient-bg-hover: var(--mint-gradient-bg-hover);
+  --tone-gradient-bg-active: var(--mint-gradient-bg-active);
+  --tone-gradient-bg-disabled: var(--mint-gradient-bg-disabled);
   --tone-strong-fg: var(--mint-strong-fg);
   --tone-strong-fg-subtle: var(--mint-strong-fg-subtle);
   --tone-strong-fg-muted: var(--mint-strong-fg-muted);

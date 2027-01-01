@@ -6,6 +6,10 @@
   --success-strong-bg: var(--green-strong-bg);
   --success-strong-bg-hover: var(--green-strong-bg-hover);
   --success-strong-bg-disabled: var(--green-strong-bg-disabled);
+  --success-gradient-bg: var(--green-gradient-bg);
+  --success-gradient-bg-hover: var(--green-gradient-bg-hover);
+  --success-gradient-bg-active: var(--green-gradient-bg-active);
+  --success-gradient-bg-disabled: var(--green-gradient-bg-disabled);
   --success-strong-fg: var(--green-strong-fg);
   --success-strong-fg-muted: var(--green-strong-fg-muted);
   --success-subtle-bg: var(--green-subtle-bg);
@@ -33,6 +37,10 @@
   --tone-strong-bg: var(--success-strong-bg);
   --tone-strong-bg-hover: var(--success-strong-bg-hover);
   --tone-strong-bg-disabled: var(--success-strong-bg-disabled);
+  --tone-gradient-bg: var(--success-gradient-bg);
+  --tone-gradient-bg-hover: var(--success-gradient-bg-hover);
+  --tone-gradient-bg-active: var(--success-gradient-bg-active);
+  --tone-gradient-bg-disabled: var(--success-gradient-bg-disabled);
   --tone-strong-fg: var(--success-strong-fg);
   --tone-strong-fg-muted: var(--success-strong-fg-muted);
 

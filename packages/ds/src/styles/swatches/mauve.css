@@ -60,6 +60,27 @@
   --mauve-border-disabled: light-dark(var(--mauve-4), var(--mauve-5));
   --mauve-border-surface: light-dark(var(--mauve-4), var(--mauve-5));
   --mauve-border-separator: light-dark(var(--mauve-3), var(--mauve-4));
+
+  /*
+   * Gradient fill of a solid control, top to bottom in oklab: the top is the base step mixed 15% toward white, the bottom
+   * is the base step. Hover and active step the base up the ladder.
+   */
+  --mauve-gradient-bg: linear-gradient(
+    to bottom in oklab,
+    color-mix(in oklch, var(--mauve-10), white 15%) 0%,
+    var(--mauve-9) 100%
+  );
+  --mauve-gradient-bg-hover: linear-gradient(
+    to bottom in oklab,
+    color-mix(in oklch, var(--mauve-10), white 15%) 0%,
+    var(--mauve-10) 100%
+  );
+  --mauve-gradient-bg-active: linear-gradient(
+    to bottom in oklab,
+    color-mix(in oklch, light-dark(var(--mauve-11), var(--mauve-10)), white 15%) 0%,
+    light-dark(var(--mauve-11), var(--mauve-10)) 100%
+  );
+  --mauve-gradient-bg-disabled: var(--mauve-strong-bg-disabled);
 }
 
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -69,6 +90,10 @@
   --tone-strong-bg: var(--mauve-strong-bg);
   --tone-strong-bg-hover: var(--mauve-strong-bg-hover);
   --tone-strong-bg-disabled: var(--mauve-strong-bg-disabled);
+  --tone-gradient-bg: var(--mauve-gradient-bg);
+  --tone-gradient-bg-hover: var(--mauve-gradient-bg-hover);
+  --tone-gradient-bg-active: var(--mauve-gradient-bg-active);
+  --tone-gradient-bg-disabled: var(--mauve-gradient-bg-disabled);
   --tone-strong-fg: var(--mauve-strong-fg);
   --tone-strong-fg-subtle: var(--mauve-strong-fg-subtle);
   --tone-strong-fg-muted: var(--mauve-strong-fg-muted);

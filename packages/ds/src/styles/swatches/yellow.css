@@ -60,6 +60,27 @@
   --yellow-border-disabled: light-dark(var(--yellow-4), var(--yellow-5));
   --yellow-border-surface: light-dark(var(--yellow-4), var(--yellow-5));
   --yellow-border-separator: light-dark(var(--yellow-3), var(--yellow-4));
+
+  /*
+   * Gradient fill of a solid control, top to bottom in oklab: the top is the base step mixed 15% toward white, the bottom
+   * is the base step. Hover and active step the base up the ladder.
+   */
+  --yellow-gradient-bg: linear-gradient(
+    to bottom in oklab,
+    color-mix(in oklch, var(--yellow-10), white 15%) 0%,
+    var(--yellow-9) 100%
+  );
+  --yellow-gradient-bg-hover: linear-gradient(
+    to bottom in oklab,
+    color-mix(in oklch, var(--yellow-10), white 15%) 0%,
+    var(--yellow-10) 100%
+  );
+  --yellow-gradient-bg-active: linear-gradient(
+    to bottom in oklab,
+    color-mix(in oklch, light-dark(var(--yellow-11), var(--yellow-10)), white 15%) 0%,
+    light-dark(var(--yellow-11), var(--yellow-10)) 100%
+  );
+  --yellow-gradient-bg-disabled: var(--yellow-strong-bg-disabled);
 }
 
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -69,6 +90,10 @@
   --tone-strong-bg: var(--yellow-strong-bg);
   --tone-strong-bg-hover: var(--yellow-strong-bg-hover);
   --tone-strong-bg-disabled: var(--yellow-strong-bg-disabled);
+  --tone-gradient-bg: var(--yellow-gradient-bg);
+  --tone-gradient-bg-hover: var(--yellow-gradient-bg-hover);
+  --tone-gradient-bg-active: var(--yellow-gradient-bg-active);
+  --tone-gradient-bg-disabled: var(--yellow-gradient-bg-disabled);
   --tone-strong-fg: var(--yellow-strong-fg);
   --tone-strong-fg-subtle: var(--yellow-strong-fg-subtle);
   --tone-strong-fg-muted: var(--yellow-strong-fg-muted);

@@ -60,15 +60,38 @@
   --teal-border-disabled: light-dark(var(--teal-4), var(--teal-5));
   --teal-border-surface: light-dark(var(--teal-4), var(--teal-5));
   --teal-border-separator: light-dark(var(--teal-3), var(--teal-4));
+
+  /*
+   * Gradient fill of a solid control, top to bottom in oklab: the top is step 10 mixed 15% toward white, the bottom is step 9.
+   * Hover steps both ends up to step 10; active uses step 11 (light) or step 10 (dark) at the top.
+   */
+  --teal-gradient-bg: linear-gradient(
+    to bottom in oklab,
+    color-mix(in oklch, var(--teal-10), white 15%) 0%,
+    var(--teal-9) 100%
+  );
+  --teal-gradient-bg-hover: linear-gradient(
+    to bottom in oklab,
+    color-mix(in oklch, var(--teal-10), white 15%) 0%,
+    var(--teal-10) 100%
+  );
+  --teal-gradient-bg-active: linear-gradient(
+    to bottom in oklab,
+    color-mix(in oklch, light-dark(var(--teal-11), var(--teal-10)), white 15%) 0%,
+    light-dark(var(--teal-11), var(--teal-10)) 100%
+  );
+  --teal-gradient-bg-disabled: var(--teal-strong-bg-disabled);
 }
 
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
 [data-tone='teal'] {
-
-
   --tone-strong-bg: var(--teal-strong-bg);
   --tone-strong-bg-hover: var(--teal-strong-bg-hover);
   --tone-strong-bg-disabled: var(--teal-strong-bg-disabled);
+  --tone-gradient-bg: var(--teal-gradient-bg);
+  --tone-gradient-bg-hover: var(--teal-gradient-bg-hover);
+  --tone-gradient-bg-active: var(--teal-gradient-bg-active);
+  --tone-gradient-bg-disabled: var(--teal-gradient-bg-disabled);
   --tone-strong-fg: var(--teal-strong-fg);
   --tone-strong-fg-subtle: var(--teal-strong-fg-subtle);
   --tone-strong-fg-muted: var(--teal-strong-fg-muted);

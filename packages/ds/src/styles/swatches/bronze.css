@@ -60,6 +60,27 @@
   --bronze-border-disabled: light-dark(var(--bronze-4), var(--bronze-5));
   --bronze-border-surface: light-dark(var(--bronze-4), var(--bronze-5));
   --bronze-border-separator: light-dark(var(--bronze-3), var(--bronze-4));
+
+  /*
+   * Gradient fill of a solid control, top to bottom in oklab: the top is the base step mixed 15% toward white, the bottom
+   * is the base step. Hover and active step the base up the ladder.
+   */
+  --bronze-gradient-bg: linear-gradient(
+    to bottom in oklab,
+    color-mix(in oklch, var(--bronze-10), white 15%) 0%,
+    var(--bronze-9) 100%
+  );
+  --bronze-gradient-bg-hover: linear-gradient(
+    to bottom in oklab,
+    color-mix(in oklch, var(--bronze-10), white 15%) 0%,
+    var(--bronze-10) 100%
+  );
+  --bronze-gradient-bg-active: linear-gradient(
+    to bottom in oklab,
+    color-mix(in oklch, light-dark(var(--bronze-11), var(--bronze-10)), white 15%) 0%,
+    light-dark(var(--bronze-11), var(--bronze-10)) 100%
+  );
+  --bronze-gradient-bg-disabled: var(--bronze-strong-bg-disabled);
 }
 
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -69,6 +90,10 @@
   --tone-strong-bg: var(--bronze-strong-bg);
   --tone-strong-bg-hover: var(--bronze-strong-bg-hover);
   --tone-strong-bg-disabled: var(--bronze-strong-bg-disabled);
+  --tone-gradient-bg: var(--bronze-gradient-bg);
+  --tone-gradient-bg-hover: var(--bronze-gradient-bg-hover);
+  --tone-gradient-bg-active: var(--bronze-gradient-bg-active);
+  --tone-gradient-bg-disabled: var(--bronze-gradient-bg-disabled);
   --tone-strong-fg: var(--bronze-strong-fg);
   --tone-strong-fg-subtle: var(--bronze-strong-fg-subtle);
   --tone-strong-fg-muted: var(--bronze-strong-fg-muted);

@@ -79,7 +79,7 @@ export default function Login(): React.ReactElement {
             <Field.Label htmlFor="keep-signed-in">Keep me signed in on this device for 30 days</Field.Label>
           </Field.Root>
 
-          <Button type="submit" radius="pill" >
+          <Button type="submit" radius="pill" variant="gradient">
             Sign in
             <Icon name="arrow-right" />
           </Button>

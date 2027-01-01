@@ -60,6 +60,27 @@
   --green-border-disabled: light-dark(var(--green-4), var(--green-5));
   --green-border-surface: light-dark(var(--green-4), var(--green-5));
   --green-border-separator: light-dark(var(--green-3), var(--green-4));
+
+  /*
+   * Gradient fill of a solid control, top to bottom in oklab: the top is the base step mixed 15% toward white, the bottom
+   * is the base step. Hover and active step the base up the ladder.
+   */
+  --green-gradient-bg: linear-gradient(
+    to bottom in oklab,
+    color-mix(in oklch, var(--green-10), white 15%) 0%,
+    var(--green-9) 100%
+  );
+  --green-gradient-bg-hover: linear-gradient(
+    to bottom in oklab,
+    color-mix(in oklch, var(--green-10), white 15%) 0%,
+    var(--green-10) 100%
+  );
+  --green-gradient-bg-active: linear-gradient(
+    to bottom in oklab,
+    color-mix(in oklch, light-dark(var(--green-11), var(--green-10)), white 15%) 0%,
+    light-dark(var(--green-11), var(--green-10)) 100%
+  );
+  --green-gradient-bg-disabled: var(--green-strong-bg-disabled);
 }
 
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -69,6 +90,10 @@
   --tone-strong-bg: var(--green-strong-bg);
   --tone-strong-bg-hover: var(--green-strong-bg-hover);
   --tone-strong-bg-disabled: var(--green-strong-bg-disabled);
+  --tone-gradient-bg: var(--green-gradient-bg);
+  --tone-gradient-bg-hover: var(--green-gradient-bg-hover);
+  --tone-gradient-bg-active: var(--green-gradient-bg-active);
+  --tone-gradient-bg-disabled: var(--green-gradient-bg-disabled);
   --tone-strong-fg: var(--green-strong-fg);
   --tone-strong-fg-subtle: var(--green-strong-fg-subtle);
   --tone-strong-fg-muted: var(--green-strong-fg-muted);

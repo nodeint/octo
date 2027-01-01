@@ -106,8 +106,8 @@ A pressable row with its own padding and a pill radius. A `div` needs the role a
 
 | Prop | Values | Notes |
 | --- | --- | --- |
-| `variant` | `primary`, `contrast`, `outline`, `base`, `ghost`, `subtle`, `destructive` | A preset; see [`Button`](button.md) |
-| `tone`, `emphasis` | Any surface tone with `contrast`, `control-solid`, `control-soft`, `surface`, `control-ghost`, or `control-subtle` | Replace `variant`; set both |
+| `variant` | `primary`, `gradient`, `contrast`, `outline`, `base`, `ghost`, `subtle`, `destructive` | A preset; see [`Button`](button.md) |
+| `tone`, `emphasis` | Any surface tone with `contrast`, `control-solid`, `control-gradient`, `control-soft`, `surface`, `control-ghost`, or `control-subtle` | Replace `variant`; set both |
 | `size` | `xs`, `sm`, `md`, `lg` | A preset of height, inset, gap, radius, and text step; a prop below wins over its part |
 | `shape` | `default`, `icon`, `text` | A row with its inset, an icon-only square, or the label alone |
 | `underline` | `none`, `hover`, `always` | When the label of a `text` shape is underlined; default `none` |

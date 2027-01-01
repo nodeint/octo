@@ -60,6 +60,27 @@
   --pink-border-disabled: light-dark(var(--pink-4), var(--pink-5));
   --pink-border-surface: light-dark(var(--pink-4), var(--pink-5));
   --pink-border-separator: light-dark(var(--pink-3), var(--pink-4));
+
+  /*
+   * Gradient fill of a solid control, top to bottom in oklab: the top is the base step mixed 15% toward white, the bottom
+   * is the base step. Hover and active step the base up the ladder.
+   */
+  --pink-gradient-bg: linear-gradient(
+    to bottom in oklab,
+    color-mix(in oklch, var(--pink-10), white 15%) 0%,
+    var(--pink-9) 100%
+  );
+  --pink-gradient-bg-hover: linear-gradient(
+    to bottom in oklab,
+    color-mix(in oklch, var(--pink-10), white 15%) 0%,
+    var(--pink-10) 100%
+  );
+  --pink-gradient-bg-active: linear-gradient(
+    to bottom in oklab,
+    color-mix(in oklch, light-dark(var(--pink-11), var(--pink-10)), white 15%) 0%,
+    light-dark(var(--pink-11), var(--pink-10)) 100%
+  );
+  --pink-gradient-bg-disabled: var(--pink-strong-bg-disabled);
 }
 
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -69,6 +90,10 @@
   --tone-strong-bg: var(--pink-strong-bg);
   --tone-strong-bg-hover: var(--pink-strong-bg-hover);
   --tone-strong-bg-disabled: var(--pink-strong-bg-disabled);
+  --tone-gradient-bg: var(--pink-gradient-bg);
+  --tone-gradient-bg-hover: var(--pink-gradient-bg-hover);
+  --tone-gradient-bg-active: var(--pink-gradient-bg-active);
+  --tone-gradient-bg-disabled: var(--pink-gradient-bg-disabled);
   --tone-strong-fg: var(--pink-strong-fg);
   --tone-strong-fg-subtle: var(--pink-strong-fg-subtle);
   --tone-strong-fg-muted: var(--pink-strong-fg-muted);

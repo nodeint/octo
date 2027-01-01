@@ -60,6 +60,27 @@
   --plum-border-disabled: light-dark(var(--plum-4), var(--plum-5));
   --plum-border-surface: light-dark(var(--plum-4), var(--plum-5));
   --plum-border-separator: light-dark(var(--plum-3), var(--plum-4));
+
+  /*
+   * Gradient fill of a solid control, top to bottom in oklab: the top is the base step mixed 15% toward white, the bottom
+   * is the base step. Hover and active step the base up the ladder.
+   */
+  --plum-gradient-bg: linear-gradient(
+    to bottom in oklab,
+    color-mix(in oklch, var(--plum-10), white 15%) 0%,
+    var(--plum-9) 100%
+  );
+  --plum-gradient-bg-hover: linear-gradient(
+    to bottom in oklab,
+    color-mix(in oklch, var(--plum-10), white 15%) 0%,
+    var(--plum-10) 100%
+  );
+  --plum-gradient-bg-active: linear-gradient(
+    to bottom in oklab,
+    color-mix(in oklch, light-dark(var(--plum-11), var(--plum-10)), white 15%) 0%,
+    light-dark(var(--plum-11), var(--plum-10)) 100%
+  );
+  --plum-gradient-bg-disabled: var(--plum-strong-bg-disabled);
 }
 
 /* Tone: the shared paint emphasis (theme/emphasis.css) reads these slots, so a swatch only maps its own roles onto them. */
@@ -69,6 +90,10 @@
   --tone-strong-bg: var(--plum-strong-bg);
   --tone-strong-bg-hover: var(--plum-strong-bg-hover);
   --tone-strong-bg-disabled: var(--plum-strong-bg-disabled);
+  --tone-gradient-bg: var(--plum-gradient-bg);
+  --tone-gradient-bg-hover: var(--plum-gradient-bg-hover);
+  --tone-gradient-bg-active: var(--plum-gradient-bg-active);
+  --tone-gradient-bg-disabled: var(--plum-gradient-bg-disabled);
   --tone-strong-fg: var(--plum-strong-fg);
   --tone-strong-fg-subtle: var(--plum-strong-fg-subtle);
   --tone-strong-fg-muted: var(--plum-strong-fg-muted);

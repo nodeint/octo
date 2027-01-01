@@ -1,8 +1,8 @@
 /*
  * Shared paint emphasis. A theme (primary, destructive, ...) maps its roles onto the --tone-* slots for
  * [data-tone='<theme>'] in its own file; the element's data-emphasis='<emphasis>' then reads only --tone-* here.
- * Emphasis: control-solid, control-soft, control-ghost, control-subtle, control-outline, control-inset, control-field,
- * surface, surface-card, surface-popover, surface-modal, surface-secondary.
+ * Emphasis: control-solid, control-gradient, control-soft, control-ghost, control-subtle, control-outline, control-inset,
+ * control-field, surface, surface-card, surface-popover, surface-modal, surface-secondary.
  *
  * Contract: every emphasis declares the full state set, bg, fg and border, each for rest, -hover, -active and -disabled
  * (12 tokens), the way control-solid does. The rule below maps only the shared tokens that have no state.
@@ -33,6 +33,25 @@
   --bg-hover: var(--tone-strong-bg-hover);
   --bg-active: var(--tone-strong-bg);
   --bg-disabled: var(--tone-strong-bg-disabled);
+  --fg: var(--tone-strong-fg);
+  --fg-hover: var(--tone-strong-fg);
+  --fg-active: var(--tone-strong-fg);
+  --fg-disabled: var(--tone-strong-fg-muted);
+  --border: var(--tone-border);
+  --border-hover: var(--tone-border-hover);
+  --border-active: var(--tone-border-active);
+  --border-disabled: var(--tone-border-disabled);
+}
+
+/*
+ * control-gradient: control-solid with the tone's gradient fill. A tone without gradient slots (every tone but primary)
+ * falls back to its solid strong fill, so the emphasis stays valid on any tone.
+ */
+[data-emphasis='control-gradient'] {
+  --bg: var(--tone-gradient-bg, var(--tone-strong-bg));
+  --bg-hover: var(--tone-gradient-bg-hover, var(--tone-strong-bg-hover));
+  --bg-active: var(--tone-gradient-bg-active, var(--tone-strong-bg));
+  --bg-disabled: var(--tone-gradient-bg-disabled, var(--tone-strong-bg-disabled));
   --fg: var(--tone-strong-fg);
   --fg-hover: var(--tone-strong-fg);
   --fg-active: var(--tone-strong-fg);
