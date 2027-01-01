@@ -131,11 +131,12 @@
   --control-radius-block: calc(var(--radius-lg) * var(--control-radius-scale));
 
   /*
-   * Border width: two sets. Components read a set, never a step.
-   * surface: boxes, panes, list rows, tables, modal rules, separators. control: buttons, badges, tabs, inputs, choice controls,
-   * sliders, toolbars. A `calc(padding - border)` reads the same set as the border it offsets.
+   * Border width: three sets. Components read a set, never a step.
+   * surface: boxes, panes, list rows, tables, modal rules. control: buttons, badges, tabs, inputs, choice controls,
+   * sliders, toolbars. separator: separator lines. A `calc(padding - border)` reads the same set as the border it offsets.
    * A stronger line (Box `borderWidth="thick"`, a thick Separator) is twice its set.
    */
   --surface-border-width: 1px;
   --control-border-width: 1px;
+  --separator-border-width: 1px;
 }

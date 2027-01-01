@@ -20,7 +20,6 @@ export function ChoiceGroup<Value extends string>({
     <ToggleGroup<Value>
       layout="grouped"
       variant="inset"
-      divided
       wrap
       value={value === null ? [] : [value]}
       onValueChange={(values) => {

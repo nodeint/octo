@@ -16,5 +16,8 @@
 @import "./overlay-width.css";
 @import "./surface-radius.css";
 @import "./control-radius.css";
+@import "./control-border.css";
+@import "./surface-border.css";
+@import "./separator-border.css";
 @import "./shadow.css";
 @import "./ring.css";

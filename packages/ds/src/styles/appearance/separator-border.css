@@ -1,0 +1,8 @@
+/*
+ * Separator border axis: data-appearance-separator-border = thin|thick | omit (default thin).
+ * `thick` doubles the separator border set, so a thick Separator is four times the thin one.
+ */
+
+:root[data-appearance-separator-border='thick'] {
+  --separator-border-width: 2px;
+}

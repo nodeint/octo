@@ -181,6 +181,27 @@ const APPEARANCE_AXES = [
     values: ['smallest', 'smaller', 'larger', 'largest', 'pill'],
   },
   {
+    key: 'controlBorder',
+    attribute: 'data-appearance-control-border',
+    label: 'Control border',
+    values: ['thin', 'thick'],
+    defaultValue: 'thin',
+  },
+  {
+    key: 'surfaceBorder',
+    attribute: 'data-appearance-surface-border',
+    label: 'Surface border',
+    values: ['thin', 'thick'],
+    defaultValue: 'thin',
+  },
+  {
+    key: 'separatorBorder',
+    attribute: 'data-appearance-separator-border',
+    label: 'Separator border',
+    values: ['thin', 'thick'],
+    defaultValue: 'thin',
+  },
+  {
     key: 'shadow',
     attribute: 'data-appearance-shadow',
     label: 'Shadow',

@@ -1,0 +1,8 @@
+/*
+ * Surface border axis: data-appearance-surface-border = thin|thick | omit (default thin).
+ * `thick` doubles the surface border set: boxes, panes, list rows, tables, and modal rules.
+ */
+
+:root[data-appearance-surface-border='thick'] {
+  --surface-border-width: 2px;
+}

@@ -1,0 +1,8 @@
+/*
+ * Control border axis: data-appearance-control-border = thin|thick | omit (default thin).
+ * `thick` doubles the control border set: buttons, inputs, tabs, choice controls, and the invalid ring of a group.
+ */
+
+:root[data-appearance-control-border='thick'] {
+  --control-border-width: 2px;
+}

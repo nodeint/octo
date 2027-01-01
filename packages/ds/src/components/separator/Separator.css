@@ -1,6 +1,6 @@
 @layer components {
   [data-separator='root'] {
-    --separator-thickness: var(--surface-border-width);
+    --separator-thickness: var(--separator-border-width);
     --separator-style: solid;
     --separator-color: var(--base-border-separator);
 
@@ -10,7 +10,7 @@
     background: none;
 
     &[data-thickness='thick'] {
-      --separator-thickness: calc(var(--surface-border-width) * 2);
+      --separator-thickness: calc(var(--separator-border-width) * 2);
     }
 
     &[data-line-style='dashed'] {
