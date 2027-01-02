@@ -114,7 +114,7 @@ Set `variant`, or `tone` with `emphasis`, not both.
 | `emphasis` | Any surface emphasis | `surface` | How the strip is painted; not with `variant` |
 | `size` | `xs`, `sm`, `md`, `lg` | `md` | One step of the control scale for every item |
 | `orientation` | `horizontal`, `vertical` | `horizontal` | The axis the items run along; `vertical` stacks them as a rail. Separators turn across it |
-| `layout` | `grouped`, `inset`, `separated` | `grouped` | How the items join. `grouped` and `inset` draw one frame, which takes `tone`, `emphasis` or `variant`; `separated` draws no frame and takes `variant` only, as the default of the items |
+| `layout` | `grouped`, `inset`, `separated` | `grouped` | How the items join. `grouped` and `inset` draw one frame, painted by `tone` and `emphasis`; `separated` draws no frame, so `tone` and `emphasis` have no effect |
 
 ### Items
 

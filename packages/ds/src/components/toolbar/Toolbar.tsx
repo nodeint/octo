@@ -121,41 +121,19 @@ namespace Root {
   export type Props = Omit<ToolbarPrimitive.Root.Props, 'orientation'>
     & Omit<Box.Props, 'variant' | 'tone' | 'emphasis' | 'bordered' | 'divided' | 'layout'>
     & {
+      /** An action preset: paints the strip and is the default of the items inside. */
+      variant?: ActionVariant
+      /** Paints the frame of a `grouped` or `inset` strip. Ignored by `separated`. */
+      tone?: SurfaceTone
+      /** How the frame is painted. Ignored by `separated`. */
+      emphasis?: SurfaceEmphasis
       /** One step of the control scale. The items inside take it and cannot override it. */
-      size?: ButtonGroup.Size;
+      size?: ButtonGroup.Size
       /** The axis the items run along. `vertical` stacks them, as a rail. Default `horizontal`. */
-      orientation?: Orientation;
+      orientation?: Orientation
+      /** How the items join. `separated` draws no frame. Default `grouped`. */
+      layout?: ControlGroup.Layout
     }
-    & (
-      | {
-        /**
-         * How the items join. `grouped` (default) and `inset` draw one frame around the strip; `separated` draws no
-         * frame and takes no frame paint.
-         */
-        layout?: Exclude<ControlGroup.Layout, 'separated'>
-        /** An action preset: paints the strip and is the default of the items inside. */
-        variant?: ActionVariant
-        tone?: never
-        emphasis?: never
-      }
-      | {
-        layout?: Exclude<ControlGroup.Layout, 'grouped' | 'inset'>
-        /** With `separated` there is no strip paint, only the default of the items inside. */
-        variant?: ActionVariant
-        tone?: never
-        emphasis?: never
-      }
-      | {
-        layout?: Exclude<ControlGroup.Layout, 'separated'>
-        variant?: never
-        /**
-         * Sets the identity colors of the buttons, toggles and inputs inside, over their own paint, like ButtonGroup.
-         */
-        tone?: SurfaceTone
-        /** How the rail is painted. */
-        emphasis?: SurfaceEmphasis
-      }
-    );
 }
 
 function Group({ className, render, ...props }: Group.Props): React.JSX.Element {

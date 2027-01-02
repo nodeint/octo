@@ -22,7 +22,8 @@ Source: `packages/ds/src/components/box/Box.tsx`. Stories: `apps/storybook-ds/sr
   `styles/recipes/box.css` reads them; no class names or inline styles are produced.
 - It adds `data-box="root"` and keeps the `className` and other native props of the element.
 - `render` swaps the element, so the box styles a `section`, an `a`, or a `button` without a wrapper.
-- Without `variant`, `tone`, and `emphasis` the box is not painted.
+- The box is painted only by `variant`, or by `tone` and `emphasis` given together. Nothing is filled in for a missing
+  axis: `tone` alone does not paint the box.
 - Without `bordered` the box has no border, except a preset that carries one (`variant="outline"`).
 - Nested boxes do not inherit the shadow or border style of an ancestor.
 
@@ -76,8 +77,8 @@ Every prop is optional. Value types are exported as `Box.<Name>`, such as `Box.P
 | Prop | Values | Notes |
 | --- | --- | --- |
 | `variant` | `primary`, `contrast`, `secondary`, `destructive`, `outline`, `plain`, `subtle`, `success`, `warning`, `info`, `field` | A preset tone and emphasis; `field` paints a bordered text field surface |
-| `tone` | `base`, `primary`, `destructive`, `success`, `warning`, `info`, or a swatch color such as `blue` | Pass with `emphasis` |
-| `emphasis` | `control-solid`, `control-soft`, `control-ghost`, `control-subtle`, `surface`, `surface-elevate`, `surface-secondary`, `contrast` | Pass with `tone` |
+| `tone` | `base`, `primary`, `destructive`, `success`, `warning`, `info`, or a swatch color such as `blue` | Pass with `emphasis`; no default |
+| `emphasis` | `control-solid`, `control-soft`, `control-ghost`, `control-subtle`, `surface`, `surface-elevate`, `surface-secondary`, `contrast` | Pass with `tone`; no default |
 
 ### Border, radius, and shadow
 

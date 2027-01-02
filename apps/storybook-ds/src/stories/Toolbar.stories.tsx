@@ -284,11 +284,11 @@ export const Vertical: Story = {
 
 export const Layouts: Story = {
   parameters: { docs: { description: { story: '`grouped` and `inset` draw one frame around the strip; `separated` draws no frame and its items stand apart.' } } },
-  render: (args) => (
+  render: () => (
     <Stack gap="lg">
       {(['grouped', 'inset', 'separated'] as const).map((layout) => (
         <Captioned key={layout} caption={layout}>
-          <Toolbar.Root {...args} layout={layout} aria-label={layout}>
+          <Toolbar.Root layout={layout} aria-label={layout}>
             <Toolbar.Button shape="icon" aria-label="Add">
               <Icon name="plus" />
             </Toolbar.Button>

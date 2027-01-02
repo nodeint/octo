@@ -30,8 +30,8 @@ import type {
 } from '../../types';
 
 /**
- * Without `variant`, `tone` and `emphasis` the box is not painted. `variant` takes the paint of one preset pair.
- * Without `variant`, a missing axis takes its default: `tone` is `base`, `emphasis` is `surface`.
+ * The box is painted only by `variant`, one preset pair, or by `tone` and `emphasis` given together. Nothing is filled
+ * in for a missing axis: `tone` alone, or `emphasis` alone, does not paint the box.
  */
 type BoxPaint = SurfacePaint & {
   /** Paints the box as the inverse of the page: a surface fill or text flips to the opposite color-scheme. */
@@ -102,14 +102,11 @@ function resolveBoxPaint(
   emphasis: SurfaceEmphasis | undefined
   edge: BoxBordered | undefined
 } {
-  const isUnpainted = input.variant === undefined && input.tone === undefined && input.emphasis === undefined;
+  const isUnpainted = input.variant === undefined && (input.tone === undefined || input.emphasis === undefined);
   if (isUnpainted) {
     return { tone: undefined, emphasis: undefined, edge: bordered };
   }
-  const axes = input.variant === undefined
-    ? { tone: input.tone ?? 'base', emphasis: input.emphasis ?? 'surface' } as const
-    : input;
-  const resolved = resolveSurfacePaint(axes, 'primary');
+  const resolved = resolveSurfacePaint(input, 'primary');
   return {
     tone: resolved.tone,
     emphasis: resolved.emphasis,
