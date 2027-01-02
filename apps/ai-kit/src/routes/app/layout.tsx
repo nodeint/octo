@@ -1,16 +1,13 @@
-import { AppShell } from '@workspace/ds/app-shell';
 import { Avatar } from '@workspace/ds/avatar';
+import { Flex } from '@workspace/ds/flex';
 import { Icon } from '@workspace/ds/icon';
-import { Sidebar } from '@workspace/ds/sidebar';
 import { Stack } from '@workspace/ds/stack';
 import { Toolbar } from '@workspace/ds/toolbar';
-import { Outlet } from 'react-router';
-
-import { ChatHistorySidebar } from '../../features/chat-history';
+import { Link, Outlet, useLocation } from 'react-router';
 
 function SideColumn(): React.ReactElement {
-  // The chat history sidebar shares this provider, so its History toggle opens and closes it.
-  const history = Sidebar.useSidebar();
+  const { pathname } = useLocation();
+  const isChat = pathname === '/chat';
 
   return (
     <Stack width="hug" height="full" gap="sm" p="md">
@@ -35,15 +32,10 @@ function SideColumn(): React.ReactElement {
         size="lg"
       >
         <Toolbar.Group>
-          <Toolbar.Toggle pressed={!history.isOpen} aria-label="Home">
+          <Toolbar.Toggle pressed={!isChat} aria-label="Home" render={<Link to="/" />}>
             <Icon name="house" />
           </Toolbar.Toggle>
-          <Toolbar.Toggle
-            pressed={history.isOpen}
-            aria-label="History"
-            aria-expanded={history.isOpen}
-            onClick={history.toggle}
-          >
+          <Toolbar.Toggle pressed={isChat} aria-label="History" render={<Link to="/chat" />}>
             <Icon name="history" />
           </Toolbar.Toggle>
           <Toolbar.Toggle aria-label="Images">
@@ -85,47 +77,13 @@ function SideColumn(): React.ReactElement {
   );
 }
 
-function PageHeader(): React.ReactElement {
-  const customizer = Sidebar.useSidebar();
-
-  return (
-    <AppShell.Header bordered={false} justify="flex-end" p="md">
-      <Toolbar.Root aria-label="Account" tone="base" layout="separated">
-        <Toolbar.Group>
-          <Toolbar.Button variant="outline">
-            <Icon name="sparkles" />
-            0 credits
-          </Toolbar.Button>
-          <Toolbar.Button
-            variant="outline"
-            shape="icon"
-            aria-label="Customize appearance"
-            aria-expanded={customizer.isOpen}
-            onClick={customizer.toggle}
-          >
-            <Icon name="palette" />
-          </Toolbar.Button>
-        </Toolbar.Group>
-      </Toolbar.Root>
-    </AppShell.Header>
-  );
-}
-
 export default function AppLayout(): React.ReactElement {
   return (
-    <AppShell.Root fit="parent">
-      <AppShell.Body>
-        <Sidebar.Provider defaultMode="hidden" collapsedMode="hidden" mobileBelow="lg">
-          <SideColumn />
-          <ChatHistorySidebar />
-        </Sidebar.Provider>
-        <AppShell.Page>
-          <PageHeader />
-          <AppShell.Main align="center" padding="lg">
-            <Outlet />
-          </AppShell.Main>
-        </AppShell.Page>
-      </AppShell.Body>
-    </AppShell.Root>
+    <Stack orientation="horizontal" width="full" height="full">
+      <SideColumn />
+      <Flex flex="1" height="full" overflow="hidden">
+        <Outlet />
+      </Flex>
+    </Stack>
   );
 }

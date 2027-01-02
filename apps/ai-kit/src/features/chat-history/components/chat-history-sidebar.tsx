@@ -81,8 +81,8 @@ function ChatHistoryGroupSection({ group, selectedId, onSelect }: GroupSectionPr
 }
 
 /**
- * The chats of the signed-in user, grouped by age, beside the icon rail. It reads the sidebar state of the
- * `Sidebar.Provider` above it, so the rail's History toggle opens and closes it.
+ * The chats of the signed-in user, grouped by age. It reads the sidebar state of the `Sidebar.Provider` above it,
+ * so the page that renders it (the `/chat` route) owns its open and closed state.
  */
 export function ChatHistorySidebar(): React.ReactElement {
   const [selectedId, setSelectedId] = useState(DEFAULT_CHAT_ID);
