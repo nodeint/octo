@@ -1,12 +1,13 @@
 @layer recipes {
   /*
    * bordered: the border of a control (Control.Action, Control.Box, Control.Field) is always laid out, transparent when
-   * off, so size never changes. `data-bordered` only gives it the paint's color. The rest, hover and disabled edges
+   * off, so size never changes. `data-bordered` only gives it the paint's color. The rest, hover, active and disabled edges
    * read the --control-border-color* slots, so each part reads them from its own rule below.
    */
   :is([data-control='action'], [data-control='box'], [data-control='field'])[data-bordered] {
     --control-border-color: var(--border);
     --control-border-color-hover: var(--border-hover);
+    --control-border-color-active: var(--border-active);
     --control-border-color-disabled: var(--border-disabled);
   }
 
@@ -17,6 +18,7 @@
   :is([data-control='action'], [data-control='box'], [data-control='field']):not([data-bordered]) {
     --control-border-color: transparent;
     --control-border-color-hover: transparent;
+    --control-border-color-active: transparent;
     --control-border-color-disabled: transparent;
   }
 
@@ -132,7 +134,7 @@
       &[data-pressed],
       &[data-active] {
         background: var(--group-action-bg-active, var(--bg-active));
-        border-color: var(--group-action-border-active, var(--control-border-color-hover, transparent));
+        border-color: var(--group-action-border-active, var(--control-border-color-active, transparent));
         color: var(--group-action-fg-active, var(--fg-active));
       }
 

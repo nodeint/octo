@@ -121,7 +121,7 @@ function Item({ active = false, size = 'md', className, ...props }: Item.Props):
       data-active={active ? '' : undefined}
       className={className}
       data-list="item"
-      {...withDefaultVariant(props, 'subtle')}
+      {...withDefaultVariant(props, 'list-item')}
     />
   );
 }

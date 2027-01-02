@@ -43,6 +43,9 @@
   --base-border: var(--gray-border);
   --base-border-hover: var(--gray-border-hover);
   --base-border-active: var(--gray-border-active);
+  --base-bg-selected: var(--gray-bg-active);
+  --base-fg-selected: var(--gray-fg-active);
+  --base-border-selected: var(--gray-border-active);
   --base-border-disabled: var(--gray-border-disabled);
   --base-border-surface: var(--gray-border-surface);
   --base-border-separator: var(--gray-border-separator);
@@ -87,6 +90,9 @@
   --base-border: var(--mauve-border);
   --base-border-hover: var(--mauve-border-hover);
   --base-border-active: var(--mauve-border-active);
+  --base-bg-selected: var(--mauve-bg-active);
+  --base-fg-selected: var(--mauve-fg-active);
+  --base-border-selected: var(--mauve-border-active);
   --base-border-disabled: var(--mauve-border-disabled);
   --base-border-surface: var(--mauve-border-surface);
   --base-border-separator: var(--mauve-border-separator);
@@ -131,6 +137,9 @@
   --base-border: var(--slate-border);
   --base-border-hover: var(--slate-border-hover);
   --base-border-active: var(--slate-border-active);
+  --base-bg-selected: var(--slate-bg-active);
+  --base-fg-selected: var(--slate-fg-active);
+  --base-border-selected: var(--slate-border-active);
   --base-border-disabled: var(--slate-border-disabled);
   --base-border-surface: var(--slate-border-surface);
   --base-border-separator: var(--slate-border-separator);
@@ -175,6 +184,9 @@
   --base-border: var(--sage-border);
   --base-border-hover: var(--sage-border-hover);
   --base-border-active: var(--sage-border-active);
+  --base-bg-selected: var(--sage-bg-active);
+  --base-fg-selected: var(--sage-fg-active);
+  --base-border-selected: var(--sage-border-active);
   --base-border-disabled: var(--sage-border-disabled);
   --base-border-surface: var(--sage-border-surface);
   --base-border-separator: var(--sage-border-separator);
@@ -219,6 +231,9 @@
   --base-border: var(--olive-border);
   --base-border-hover: var(--olive-border-hover);
   --base-border-active: var(--olive-border-active);
+  --base-bg-selected: var(--olive-bg-active);
+  --base-fg-selected: var(--olive-fg-active);
+  --base-border-selected: var(--olive-border-active);
   --base-border-disabled: var(--olive-border-disabled);
   --base-border-surface: var(--olive-border-surface);
   --base-border-separator: var(--olive-border-separator);
@@ -263,6 +278,9 @@
   --base-border: var(--sand-border);
   --base-border-hover: var(--sand-border-hover);
   --base-border-active: var(--sand-border-active);
+  --base-bg-selected: var(--sand-bg-active);
+  --base-fg-selected: var(--sand-fg-active);
+  --base-border-selected: var(--sand-border-active);
   --base-border-disabled: var(--sand-border-disabled);
   --base-border-surface: var(--sand-border-surface);
   --base-border-separator: var(--sand-border-separator);
@@ -314,6 +332,9 @@
   --base-border: var(--glass-border);
   --base-border-hover: var(--glass-border-hover);
   --base-border-active: var(--glass-border-active);
+  --base-bg-selected: var(--glass-bg-selected);
+  --base-fg-selected: var(--glass-fg-selected);
+  --base-border-selected: var(--glass-border-selected);
   --base-border-disabled: var(--glass-border-disabled);
   --base-border-surface: var(--glass-border-surface);
   --base-border-separator: var(--glass-border-separator);

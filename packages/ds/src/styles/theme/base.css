@@ -59,6 +59,10 @@
   --base-inset-bg-hover: var(--gray-inset-bg-hover);
   --base-inset-bg-active: var(--gray-inset-bg-active);
 
+  --base-bg-selected: var(--gray-bg-active);
+  --base-fg-selected: var(--gray-fg-active);
+  --base-border-selected: var(--gray-border-active);
+
   /* Shadow: the elevation roles from styles/shadow.css, one per paint role. */
   --base-shadow-surface: var(--elevation-floating);
   --base-shadow-surface-subtle: var(--elevation-resting);
@@ -80,6 +84,7 @@
   --tone-fg: var(--base-fg);
   --tone-fg-hover: var(--base-fg-hover);
   --tone-fg-active: var(--base-fg-active);
+  --tone-fg-selected: var(--base-fg-selected);
   --tone-fg-subtle: var(--base-fg-subtle);
   --tone-fg-muted: var(--base-fg-muted);
   --tone-bg: var(--base-bg);
@@ -92,11 +97,13 @@
   --tone-bg-field: var(--base-bg-field);
   --tone-bg-hover: var(--base-bg-hover);
   --tone-bg-active: var(--base-bg-active);
+  --tone-bg-selected: var(--base-bg-selected);
   --tone-bg-disabled: var(--base-bg-disabled);
 
   --tone-border: var(--base-border);
   --tone-border-hover: var(--base-border-hover);
   --tone-border-active: var(--base-border-active);
+  --tone-border-selected: var(--base-border-selected);
   --tone-border-disabled: var(--base-border-disabled);
   --tone-border-surface: var(--base-border-surface);
   --tone-border-separator: var(--base-border-separator);

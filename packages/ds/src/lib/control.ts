@@ -9,8 +9,8 @@ import { type Preset, type ResolvedPaint, resolvePreset, type SurfaceTone } from
  * The paint of a control (Control.Action, Control.Box, Control.Field and the components built on them): a preset, or a
  * tone and an emphasis. `field` is the paint of a text field, the default of Control.Field.
  */
-type ControlVariant = 'primary' | 'gradient' | 'outline' | 'base' | 'ghost' | 'subtle' | 'destructive' | 'field';
-type ControlEmphasis = 'control-solid' | 'control-gradient' | 'control-soft' | 'surface' | 'control-ghost' | 'control-subtle' | 'control-outline' | 'control-field';
+type ControlVariant = 'primary' | 'gradient' | 'outline' | 'base' | 'ghost' | 'subtle' | 'destructive' | 'field' | 'list-item';
+type ControlEmphasis = 'control-solid' | 'control-gradient' | 'control-soft' | 'surface' | 'control-ghost' | 'control-subtle' | 'control-outline' | 'control-field' | 'control-list-item';
 type ControlPaint = { variant?: ControlVariant, tone?: SurfaceTone, emphasis?: ControlEmphasis };
 
 const CONTROL_PRESETS: Record<ControlVariant, Preset<SurfaceTone, ControlEmphasis>> = {
@@ -22,6 +22,7 @@ const CONTROL_PRESETS: Record<ControlVariant, Preset<SurfaceTone, ControlEmphasi
   subtle: { tone: 'base', emphasis: 'control-subtle' },
   destructive: { tone: 'destructive', emphasis: 'control-soft' },
   field: { tone: 'base', emphasis: 'control-field', bordered: true },
+  'list-item': { tone: 'base', emphasis: 'control-list-item', bordered: true },
 };
 
 /** Resolve a control preset or tone and emphasis pair; `fallback` is the component's default preset. */

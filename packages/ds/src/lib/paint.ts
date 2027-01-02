@@ -36,7 +36,7 @@ type SwatchTone =
   | 'olive'
   | 'sand'
 type SurfaceTone = 'base' | 'primary' | 'destructive' | 'success' | 'warning' | 'info' | SwatchTone
-type SurfaceEmphasis = 'control-solid' | 'control-gradient' | 'control-soft' | 'control-ghost' | 'control-subtle' | 'control-outline' | 'surface' | 'surface-card' | 'surface-popover' | 'surface-modal' | 'surface-secondary' | 'control-field' | 'control-inset';
+type SurfaceEmphasis = 'control-solid' | 'control-gradient' | 'control-soft' | 'control-ghost' | 'control-subtle' | 'control-outline' | 'surface' | 'surface-card' | 'surface-popover' | 'surface-modal' | 'surface-secondary' | 'control-field' | 'control-inset' | 'control-list-item';
 
 type SurfaceVariant =
   | 'primary'

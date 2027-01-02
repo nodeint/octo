@@ -40,6 +40,7 @@
   --fg-hover: var(--tone-strong-fg);
   --fg-active: var(--tone-strong-fg);
   --fg-disabled: var(--tone-strong-fg-muted);
+  --fg-disabled: var(--tone-fg-muted);
 }
 
 /*
@@ -65,7 +66,6 @@
   --fg: var(--tone-fg);
   --fg-hover: var(--tone-fg);
   --fg-active: var(--tone-fg);
-  --fg-disabled: var(--tone-fg-muted);
 }
 
 /* control-ghost: plain at rest (the tone's ghost fill, transparent when it has none), with a background on hover and active. */
@@ -77,7 +77,6 @@
   --fg: var(--tone-fg);
   --fg-hover: var(--tone-fg-hover);
   --fg-active: var(--tone-fg-active);
-  --fg-disabled: var(--tone-fg-muted);
 }
 
 /* control-subtle: control-ghost with subtle text at rest; hover and active read as control-ghost. */
@@ -89,7 +88,6 @@
   --fg: var(--tone-fg-subtle);
   --fg-hover: var(--tone-fg-hover);
   --fg-active: var(--tone-fg-active);
-  --fg-disabled: var(--tone-fg-muted);
 }
 
 /* control-outline: control-ghost with the tone's outline fill at rest, so a bordered control reads as an outline; hover and active as control-ghost. */
@@ -101,7 +99,21 @@
   --fg: var(--tone-fg);
   --fg-hover: var(--tone-fg);
   --fg-active: var(--tone-fg);
-  --fg-disabled: var(--tone-fg-muted);
+}
+
+[data-emphasis='control-list-item'] {
+  --bg: var(--tone-bg-ghost, transparent);
+  --bg-hover: var(--tone-bg-hover);
+  --bg-active: var(--tone-bg-selected);
+  --bg-disabled: var(--tone-bg-disabled);
+
+  --fg: var(--tone-fg-subtle);
+  --fg-hover: var(--tone-fg-hover);
+  --fg-active: var(--tone-fg-selected);
+
+  --border: transparent;
+  --border-hover: transparent;
+  --border-active: var(--tone-border-selected);
 }
 
 /*
