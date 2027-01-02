@@ -54,9 +54,9 @@
   --sky-bg-hover: light-dark(var(--sky-a2), var(--sky-a3));
   --sky-bg-active: light-dark(var(--sky-a3), var(--sky-a4));
   --sky-bg-disabled: var(--sky-a1);
-  --sky-border: light-dark(var(--sky-a9), var(--sky-a9));
-  --sky-border-hover: light-dark(var(--sky-a10), var(--sky-a10));
-  --sky-border-active: light-dark(var(--sky-a11), var(--sky-a11));
+  --sky-border: light-dark(var(--sky-9), var(--sky-9));
+  --sky-border-hover: light-dark(var(--sky-10), var(--sky-10));
+  --sky-border-active: light-dark(var(--sky-11), var(--sky-11));
   --sky-border-disabled: light-dark(var(--sky-4), var(--sky-5));
   --sky-border-surface: light-dark(var(--sky-4), var(--sky-5));
   --sky-border-separator: light-dark(var(--sky-3), var(--sky-4));

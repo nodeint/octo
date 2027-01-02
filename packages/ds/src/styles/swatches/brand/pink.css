@@ -54,9 +54,9 @@
   --pink-bg-hover: light-dark(var(--pink-a2), var(--pink-a3));
   --pink-bg-active: light-dark(var(--pink-a3), var(--pink-a4));
   --pink-bg-disabled: var(--pink-a1);
-  --pink-border: light-dark(var(--pink-a9), var(--pink-a9));
-  --pink-border-hover: light-dark(var(--pink-a10), var(--pink-a10));
-  --pink-border-active: light-dark(var(--pink-a11), var(--pink-a11));
+  --pink-border: light-dark(var(--pink-9), var(--pink-9));
+  --pink-border-hover: light-dark(var(--pink-10), var(--pink-10));
+  --pink-border-active: light-dark(var(--pink-11), var(--pink-11));
   --pink-border-disabled: light-dark(var(--pink-4), var(--pink-5));
   --pink-border-surface: light-dark(var(--pink-4), var(--pink-5));
   --pink-border-separator: light-dark(var(--pink-3), var(--pink-4));

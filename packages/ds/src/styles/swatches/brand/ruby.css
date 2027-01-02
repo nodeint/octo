@@ -54,9 +54,9 @@
   --ruby-bg-hover: light-dark(var(--ruby-a2), var(--ruby-a3));
   --ruby-bg-active: light-dark(var(--ruby-a3), var(--ruby-a4));
   --ruby-bg-disabled: var(--ruby-a1);
-  --ruby-border: light-dark(var(--ruby-a9), var(--ruby-a9));
-  --ruby-border-hover: light-dark(var(--ruby-a10), var(--ruby-a10));
-  --ruby-border-active: light-dark(var(--ruby-a11), var(--ruby-a11));
+  --ruby-border: light-dark(var(--ruby-9), var(--ruby-9));
+  --ruby-border-hover: light-dark(var(--ruby-10), var(--ruby-10));
+  --ruby-border-active: light-dark(var(--ruby-11), var(--ruby-11));
   --ruby-border-disabled: light-dark(var(--ruby-4), var(--ruby-5));
   --ruby-border-surface: light-dark(var(--ruby-4), var(--ruby-5));
   --ruby-border-separator: light-dark(var(--ruby-3), var(--ruby-4));

@@ -54,9 +54,9 @@
   --blue-bg-hover: light-dark(var(--blue-a2), var(--blue-a3));
   --blue-bg-active: light-dark(var(--blue-a3), var(--blue-a4));
   --blue-bg-disabled: var(--blue-a1);
-  --blue-border: light-dark(var(--blue-a9), var(--blue-a9));
-  --blue-border-hover: light-dark(var(--blue-a10), var(--blue-a10));
-  --blue-border-active: light-dark(var(--blue-a11), var(--blue-a11));
+  --blue-border: light-dark(var(--blue-9), var(--blue-9));
+  --blue-border-hover: light-dark(var(--blue-10), var(--blue-10));
+  --blue-border-active: light-dark(var(--blue-11), var(--blue-11));
   --blue-border-disabled: light-dark(var(--blue-4), var(--blue-5));
   --blue-border-surface: light-dark(var(--blue-4), var(--blue-5));
   --blue-border-separator: light-dark(var(--blue-3), var(--blue-4));

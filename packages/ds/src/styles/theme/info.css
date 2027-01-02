@@ -1,5 +1,5 @@
 /*
- * info semantic roles. Aliases the sky swatch (swatches/sky.css) slots directly; the steps and the contrast stay in the swatch.
+ * info semantic roles. Aliases the sky swatch (swatches/brand/sky.css) slots directly; the steps and the contrast stay in the swatch.
  * Its scheme values are light-dark() pairs, so a contrast scope flips them (theme/emphasis.css).
  */
 :root {

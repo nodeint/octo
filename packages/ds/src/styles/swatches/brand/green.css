@@ -54,9 +54,9 @@
   --green-bg-hover: light-dark(var(--green-a2), var(--green-a3));
   --green-bg-active: light-dark(var(--green-a3), var(--green-a4));
   --green-bg-disabled: var(--green-a1);
-  --green-border: light-dark(var(--green-a9), var(--green-a9));
-  --green-border-hover: light-dark(var(--green-a10), var(--green-a10));
-  --green-border-active: light-dark(var(--green-a11), var(--green-a11));
+  --green-border: light-dark(var(--green-9), var(--green-9));
+  --green-border-hover: light-dark(var(--green-10), var(--green-10));
+  --green-border-active: light-dark(var(--green-11), var(--green-11));
   --green-border-disabled: light-dark(var(--green-4), var(--green-5));
   --green-border-surface: light-dark(var(--green-4), var(--green-5));
   --green-border-separator: light-dark(var(--green-3), var(--green-4));

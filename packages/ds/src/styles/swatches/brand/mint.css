@@ -54,9 +54,9 @@
   --mint-bg-hover: light-dark(var(--mint-a2), var(--mint-a3));
   --mint-bg-active: light-dark(var(--mint-a3), var(--mint-a4));
   --mint-bg-disabled: var(--mint-a1);
-  --mint-border: light-dark(var(--mint-a9), var(--mint-a9));
-  --mint-border-hover: light-dark(var(--mint-a10), var(--mint-a10));
-  --mint-border-active: light-dark(var(--mint-a11), var(--mint-a11));
+  --mint-border: light-dark(var(--mint-9), var(--mint-9));
+  --mint-border-hover: light-dark(var(--mint-10), var(--mint-10));
+  --mint-border-active: light-dark(var(--mint-11), var(--mint-11));
   --mint-border-disabled: light-dark(var(--mint-4), var(--mint-5));
   --mint-border-surface: light-dark(var(--mint-4), var(--mint-5));
   --mint-border-separator: light-dark(var(--mint-3), var(--mint-4));

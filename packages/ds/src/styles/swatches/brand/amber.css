@@ -54,9 +54,9 @@
   --amber-bg-hover: light-dark(var(--amber-a2), var(--amber-a3));
   --amber-bg-active: light-dark(var(--amber-a3), var(--amber-a4));
   --amber-bg-disabled: var(--amber-a1);
-  --amber-border: light-dark(var(--amber-a9), var(--amber-a9));
-  --amber-border-hover: light-dark(var(--amber-a10), var(--amber-a10));
-  --amber-border-active: light-dark(var(--amber-a11), var(--amber-a11));
+  --amber-border: light-dark(var(--amber-9), var(--amber-9));
+  --amber-border-hover: light-dark(var(--amber-10), var(--amber-10));
+  --amber-border-active: light-dark(var(--amber-11), var(--amber-11));
   --amber-border-disabled: light-dark(var(--amber-4), var(--amber-5));
   --amber-border-surface: light-dark(var(--amber-4), var(--amber-5));
   --amber-border-separator: light-dark(var(--amber-3), var(--amber-4));

@@ -54,9 +54,9 @@
   --lime-bg-hover: light-dark(var(--lime-a2), var(--lime-a3));
   --lime-bg-active: light-dark(var(--lime-a3), var(--lime-a4));
   --lime-bg-disabled: var(--lime-a1);
-  --lime-border: light-dark(var(--lime-a9), var(--lime-a9));
-  --lime-border-hover: light-dark(var(--lime-a10), var(--lime-a10));
-  --lime-border-active: light-dark(var(--lime-a11), var(--lime-a11));
+  --lime-border: light-dark(var(--lime-9), var(--lime-9));
+  --lime-border-hover: light-dark(var(--lime-10), var(--lime-10));
+  --lime-border-active: light-dark(var(--lime-11), var(--lime-11));
   --lime-border-disabled: light-dark(var(--lime-4), var(--lime-5));
   --lime-border-surface: light-dark(var(--lime-4), var(--lime-5));
   --lime-border-separator: light-dark(var(--lime-3), var(--lime-4));

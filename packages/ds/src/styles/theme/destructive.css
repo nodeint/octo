@@ -1,5 +1,5 @@
 /*
- * destructive semantic roles. Aliases the red swatch (swatches/red.css) slots directly; the steps and the contrast stay in the swatch.
+ * destructive semantic roles. Aliases the red swatch (swatches/brand/red.css) slots directly; the steps and the contrast stay in the swatch.
  * Its scheme values are light-dark() pairs, so a contrast scope flips them (theme/emphasis.css).
  */
 :root {

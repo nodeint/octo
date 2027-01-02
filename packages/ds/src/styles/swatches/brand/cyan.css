@@ -54,9 +54,9 @@
   --cyan-bg-hover: light-dark(var(--cyan-a2), var(--cyan-a3));
   --cyan-bg-active: light-dark(var(--cyan-a3), var(--cyan-a4));
   --cyan-bg-disabled: var(--cyan-a1);
-  --cyan-border: light-dark(var(--cyan-a9), var(--cyan-a9));
-  --cyan-border-hover: light-dark(var(--cyan-a10), var(--cyan-a10));
-  --cyan-border-active: light-dark(var(--cyan-a11), var(--cyan-a11));
+  --cyan-border: light-dark(var(--cyan-9), var(--cyan-9));
+  --cyan-border-hover: light-dark(var(--cyan-10), var(--cyan-10));
+  --cyan-border-active: light-dark(var(--cyan-11), var(--cyan-11));
   --cyan-border-disabled: light-dark(var(--cyan-4), var(--cyan-5));
   --cyan-border-surface: light-dark(var(--cyan-4), var(--cyan-5));
   --cyan-border-separator: light-dark(var(--cyan-3), var(--cyan-4));

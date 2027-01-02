@@ -54,9 +54,9 @@
   --indigo-bg-hover: light-dark(var(--indigo-a2), var(--indigo-a3));
   --indigo-bg-active: light-dark(var(--indigo-a3), var(--indigo-a4));
   --indigo-bg-disabled: var(--indigo-a1);
-  --indigo-border: light-dark(var(--indigo-a9), var(--indigo-a9));
-  --indigo-border-hover: light-dark(var(--indigo-a10), var(--indigo-a10));
-  --indigo-border-active: light-dark(var(--indigo-a11), var(--indigo-a11));
+  --indigo-border: light-dark(var(--indigo-9), var(--indigo-9));
+  --indigo-border-hover: light-dark(var(--indigo-10), var(--indigo-10));
+  --indigo-border-active: light-dark(var(--indigo-11), var(--indigo-11));
   --indigo-border-disabled: light-dark(var(--indigo-4), var(--indigo-5));
   --indigo-border-surface: light-dark(var(--indigo-4), var(--indigo-5));
   --indigo-border-separator: light-dark(var(--indigo-3), var(--indigo-4));

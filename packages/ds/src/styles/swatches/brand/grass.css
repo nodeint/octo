@@ -54,9 +54,9 @@
   --grass-bg-hover: light-dark(var(--grass-a2), var(--grass-a3));
   --grass-bg-active: light-dark(var(--grass-a3), var(--grass-a4));
   --grass-bg-disabled: var(--grass-a1);
-  --grass-border: light-dark(var(--grass-a9), var(--grass-a9));
-  --grass-border-hover: light-dark(var(--grass-a10), var(--grass-a10));
-  --grass-border-active: light-dark(var(--grass-a11), var(--grass-a11));
+  --grass-border: light-dark(var(--grass-9), var(--grass-9));
+  --grass-border-hover: light-dark(var(--grass-10), var(--grass-10));
+  --grass-border-active: light-dark(var(--grass-11), var(--grass-11));
   --grass-border-disabled: light-dark(var(--grass-4), var(--grass-5));
   --grass-border-surface: light-dark(var(--grass-4), var(--grass-5));
   --grass-border-separator: light-dark(var(--grass-3), var(--grass-4));

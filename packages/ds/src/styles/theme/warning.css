@@ -1,5 +1,5 @@
 /*
- * warning semantic roles. Aliases the amber swatch (swatches/amber.css) slots directly; the steps and the contrast stay in the swatch.
+ * warning semantic roles. Aliases the amber swatch (swatches/brand/amber.css) slots directly; the steps and the contrast stay in the swatch.
  * Its scheme values are light-dark() pairs, so a contrast scope flips them (theme/emphasis.css).
  */
 :root {

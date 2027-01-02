@@ -1,5 +1,5 @@
 /*
- * success semantic roles. Aliases the green swatch (swatches/green.css) slots directly; the steps and the contrast stay in the swatch.
+ * success semantic roles. Aliases the green swatch (swatches/brand/green.css) slots directly; the steps and the contrast stay in the swatch.
  * Its scheme values are light-dark() pairs, so a contrast scope flips them (theme/emphasis.css).
  */
 :root {
