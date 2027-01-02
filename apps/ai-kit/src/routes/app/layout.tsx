@@ -6,7 +6,12 @@ import { Stack } from '@workspace/ds/stack';
 import { Toolbar } from '@workspace/ds/toolbar';
 import { Outlet } from 'react-router';
 
+import { ChatHistorySidebar } from '../../features/chat-history';
+
 function SideColumn(): React.ReactElement {
+  // The chat history sidebar shares this provider, so its History toggle opens and closes it.
+  const history = Sidebar.useSidebar();
+
   return (
     <Stack width="hug" height="full" gap="sm" p="md">
       <Toolbar.Root orientation="vertical" layout="separated" gap="lg" aria-label="Brand">
@@ -30,10 +35,15 @@ function SideColumn(): React.ReactElement {
         size="lg"
       >
         <Toolbar.Group>
-          <Toolbar.Toggle pressed aria-label="Home">
+          <Toolbar.Toggle pressed={!history.isOpen} aria-label="Home">
             <Icon name="house" />
           </Toolbar.Toggle>
-          <Toolbar.Toggle aria-label="History">
+          <Toolbar.Toggle
+            pressed={history.isOpen}
+            aria-label="History"
+            aria-expanded={history.isOpen}
+            onClick={history.toggle}
+          >
             <Icon name="history" />
           </Toolbar.Toggle>
           <Toolbar.Toggle aria-label="Images">
@@ -105,7 +115,10 @@ export default function AppLayout(): React.ReactElement {
   return (
     <AppShell.Root fit="parent">
       <AppShell.Body>
-        <SideColumn />
+        <Sidebar.Provider defaultMode="hidden" collapsedMode="hidden" mobileBelow="lg">
+          <SideColumn />
+          <ChatHistorySidebar />
+        </Sidebar.Provider>
         <AppShell.Page>
           <PageHeader />
           <AppShell.Main align="center" padding="lg">

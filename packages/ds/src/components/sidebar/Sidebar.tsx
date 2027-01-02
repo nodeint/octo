@@ -163,6 +163,22 @@ namespace Provider {
 }
 
 /**
+ * The panel props that give a sidebar its shape. `docked` fills its edge and draws a rule on the side of the main area.
+ * `floating` is a card inset from every edge: it keeps its radius and the card surface, and the flex row stretches it
+ * to the body's height between the margins.
+ */
+function shapeProps(
+  layout: Root.Props['layout'],
+  side: SidebarSide,
+  size: Panel.Root.Props['size'],
+): Pick<Panel.Root.Props, 'radius' | 'height' | 'bordered' | 'emphasis' | 'm'> {
+  if (layout === 'floating') {
+    return { radius: size, bordered: false, emphasis: 'surface-card', m: 'sm' };
+  }
+  return { radius: '0', height: 'full', bordered: side === 'left' ? 'end' : 'start' };
+}
+
+/**
  * A column of navigation or tools beside the main area: a `Panel.Root` rendered as `aside`. It fills the height its
  * parent gives it and sets no position, so any layout can hold it. Inside it use `Sidebar.Header`, `Sidebar.Content`
  * and `Sidebar.Footer`. On a narrow viewport (see `Sidebar.Provider`'s `mobileBelow`) it leaves the layout and its
@@ -170,6 +186,8 @@ namespace Provider {
  */
 function Root({
   side = 'left',
+  size = 'sm',
+  layout = 'docked',
   collapsedSize = 'md',
   label = 'Sidebar',
   render,
@@ -189,7 +207,7 @@ function Root({
             <Drawer.Viewport>
               <Drawer.Popup aria-label={label}>
                 <Drawer.Content
-                  size="sm"
+                  size={size}
                   data-sidebar="drawer"
                   data-sidebar-mode={mode}
                   data-sidebar-collapsed-size={collapsedSize}
@@ -210,11 +228,9 @@ function Root({
   return (
     <SidebarSideContext.Provider value={side}>
       <Panel.Root
-        size="sm"
-        radius="0"
-        height="full"
+        size={size}
         position="relative"
-        bordered={side === 'left' ? 'end' : 'start'}
+        {...shapeProps(layout, side, size)}
         aria-label={label}
         render={render ?? <aside />}
         data-sidebar-side={side}
@@ -235,7 +251,17 @@ function Root({
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Sidebar.Root.Props`
 namespace Root {
-  export type Props = Omit<Panel.Root.Props, 'size'> & {
+  export type Props = Panel.Root.Props & {
+    /**
+     * The panel size: its padding, radius and type step. Default `sm`, the size of a sidebar.
+     */
+    size?: Panel.Root.Props['size'];
+    /**
+     * `docked` fills its edge and draws a rule on the side facing the main area. `floating` is a card inset from every
+     * edge with its radius and shadow; its margin is the `m` prop, and a margin prop given here overrides it. The
+     * width does not include the margin. Default `docked`.
+     */
+    layout?: 'docked' | 'floating';
     /**
      * The control size the icon rail is one control wide for. A menu row of this size or smaller stays centered in
      * the rail while the sidebar is collapsed to `icon`; a row sets its own `size`. Default `md`.

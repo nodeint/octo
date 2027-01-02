@@ -92,5 +92,6 @@
   input {
     --shadow: none;
     backdrop-filter: none;
+    border-radius: 0;
   }
 }

@@ -86,6 +86,25 @@ export const Sides: Story = {
   ),
 };
 
+export const Layouts: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story: 'A `floating` sidebar is a card inset from every edge of its frame, with its radius and shadow. A `docked` one '
+          + 'fills its edge and draws a rule on the side of the main area.',
+      },
+    },
+  },
+  render: () => (
+    <Sidebar.Provider>
+      <Frame>
+        <AdminSidebar layout="floating" />
+        <Page />
+      </Frame>
+    </Sidebar.Provider>
+  ),
+};
+
 export const IconOnly: Story = {
   parameters: { docs: { description: { story: 'In `icon` mode only the icons stay, each named by a tooltip and an `aria-label`.' } } },
   render: () => (

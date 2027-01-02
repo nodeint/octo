@@ -1,6 +1,7 @@
 import type { Icon } from '@workspace/ds/icon';
 import {
   ArrowRightIcon,
+  BookmarkIcon,
   EyeIcon,
   FolderIcon,
   GlobeIcon,
@@ -14,6 +15,7 @@ import {
   MailIcon,
   MicIcon,
   PaletteIcon,
+  SearchIcon,
   SettingsIcon,
   ShieldCheckIcon,
   SparklesIcon,
@@ -23,6 +25,7 @@ import {
 declare module '@workspace/ds/icon/names' {
   interface IconRegistry {
     'arrow-right': true;
+    bookmark: true;
     eye: true;
     folder: true;
     globe: true;
@@ -36,6 +39,7 @@ declare module '@workspace/ds/icon/names' {
     mail: true;
     mic: true;
     palette: true;
+    search: true;
     settings: true;
     'shield-check': true;
     sparkles: true;
@@ -46,6 +50,7 @@ declare module '@workspace/ds/icon/names' {
 /** Glyphs of the icons this app registers in `IconRegistry`; the app's `Icon.Provider` draws them. */
 export const extraIcons = {
   'arrow-right': ArrowRightIcon,
+  bookmark: BookmarkIcon,
   eye: EyeIcon,
   folder: FolderIcon,
   globe: GlobeIcon,
@@ -59,6 +64,7 @@ export const extraIcons = {
   mail: MailIcon,
   mic: MicIcon,
   palette: PaletteIcon,
+  search: SearchIcon,
   settings: SettingsIcon,
   'shield-check': ShieldCheckIcon,
   sparkles: SparklesIcon,

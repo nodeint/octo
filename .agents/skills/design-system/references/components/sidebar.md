@@ -189,11 +189,12 @@ The provider keeps every width inside `minWidth` and `maxWidth`.
 
 ### Sidebar.Root
 
-`Sidebar.Root.Props` is [`Panel.Root.Props`](panel.md) without `size`, plus the props below. `render` defaults to
-`<aside />`.
+`Sidebar.Root.Props` is [`Panel.Root.Props`](panel.md), plus the props below. `render` defaults to `<aside />`.
 
 | Prop | Values | Default | Notes |
 | --- | --- | --- | --- |
+| `size` | `xs`, `sm`, `md`, `lg` | `sm` | The panel size: padding, radius and type step, also for the drawer on a narrow viewport |
+| `layout` | `docked`, `floating` | `docked` | `docked` fills its edge and draws a rule on the side facing the main area. `floating` is a card inset from every edge, with its radius and the elevation of the card surface; its margin is `m`, and a margin prop given to `Root` overrides it. The width does not include the margin |
 | `side` | `left`, `right` | `left` | The edge the sidebar sits on; it sets the border edge and the rail edge |
 | `collapsedSize` | `xs`, `sm`, `md`, `lg` | `md` | The control size the icon rail is one control wide for |
 | `label` | `string` | `Sidebar` | The accessible name of the sidebar |

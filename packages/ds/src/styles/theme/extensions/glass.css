@@ -38,9 +38,8 @@
   --glass-bg-disabled: linear-gradient(101deg, light-dark(#ffffff66, #ffffff0a) 0%, light-dark(#ffffff33, #ffffff03) 100%);
 
   --glass-fg: var(--gray-12);
-  --glass-fg-hover: light-dark(var(--gray-1), var(--gray-12));
+  --glass-fg-hover: var(--gray-12);
   --glass-fg-active: light-dark(#fff, #2a2c36d9);
-
   --glass-fg-subtle: var(--gray-11);
   --glass-fg-muted: var(--gray-10);
 
