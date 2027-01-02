@@ -159,6 +159,9 @@
     letter-spacing: inherit;
     text-align: inherit;
     cursor: pointer;
+    /* Grows to the free space of its row, so a trailing addon sits at the row's end; it shrinks to cut a long label. */
+    flex: 1 1 auto;
+    min-width: 0;
 
     &::after {
       content: '';

@@ -1,14 +1,14 @@
 import { Button } from '@workspace/ds/button';
+import { DropdownMenu } from '@workspace/ds/dropdown-menu';
 import { Icon } from '@workspace/ds/icon';
 import { Input } from '@workspace/ds/input';
 import { InputGroup } from '@workspace/ds/input-group';
 import { Kbd } from '@workspace/ds/kbd';
 import { Sidebar } from '@workspace/ds/sidebar';
+import { Stack } from '@workspace/ds/stack';
 import { useState } from 'react';
 
 import { CHAT_HISTORY_GROUPS, type ChatHistoryGroup } from '../model/chat-history-groups';
-import { Flex } from '@workspace/ds/flex';
-import { Stack } from '@workspace/ds/stack';
 
 const DEFAULT_CHAT_ID = 'q4-revenue';
 
@@ -17,6 +17,36 @@ type GroupSectionProps = {
   selectedId: string;
   onSelect: (id: string) => void;
 };
+
+type ChatItemActionsProps = {
+  chatTitle: string;
+  onOpen: () => void;
+};
+
+function ChatItemActions({ chatTitle, onOpen }: ChatItemActionsProps): React.ReactElement {
+  return (
+    <DropdownMenu.Root>
+      <DropdownMenu.Trigger variant="ghost" shape="icon" size="sm" aria-label={`Actions for ${chatTitle}`}>
+        <Icon name="more-horizontal" />
+      </DropdownMenu.Trigger>
+      <DropdownMenu.Portal>
+        <DropdownMenu.Positioner side="right" align="start">
+          <DropdownMenu.Popup>
+            <DropdownMenu.Content>
+              <DropdownMenu.Item onClick={onOpen}>Open</DropdownMenu.Item>
+              <DropdownMenu.Item>Edit</DropdownMenu.Item>
+              <DropdownMenu.Item>Duplicate</DropdownMenu.Item>
+              <DropdownMenu.Item>Copy link</DropdownMenu.Item>
+              <DropdownMenu.Item>Archive</DropdownMenu.Item>
+              <DropdownMenu.Separator />
+              <DropdownMenu.Item variant="destructive">Delete</DropdownMenu.Item>
+            </DropdownMenu.Content>
+          </DropdownMenu.Popup>
+        </DropdownMenu.Positioner>
+      </DropdownMenu.Portal>
+    </DropdownMenu.Root>
+  );
+}
 
 function ChatHistoryGroupSection({ group, selectedId, onSelect }: GroupSectionProps): React.ReactElement {
   const labelId = `chat-history-${group.id}`;
@@ -38,6 +68,9 @@ function ChatHistoryGroupSection({ group, selectedId, onSelect }: GroupSectionPr
                 >
                   <Sidebar.ButtonLabel>{item.title}</Sidebar.ButtonLabel>
                 </Sidebar.ButtonTrigger>
+                <Sidebar.ButtonAddon align="end" revealOnHover>
+                  <ChatItemActions chatTitle={item.title} onOpen={() => onSelect(item.id)} />
+                </Sidebar.ButtonAddon>
               </Sidebar.Button>
             </Sidebar.MenuItem>
           );
