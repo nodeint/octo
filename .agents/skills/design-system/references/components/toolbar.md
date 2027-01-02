@@ -11,7 +11,7 @@ Source: `packages/ds/src/components/toolbar/Toolbar.tsx`.
   buttons that stand apart.
 - Use [`Dock`](dock.md) to pin a toolbar to the bottom of the viewport.
 - Use [`Overflow`](overflow.md) directly to fold the actions of another host. `Toolbar.Menu` composes it for a strip.
-- Vertical toolbars are not supported.
+- Use a vertical `Toolbar` for a rail beside the page: set `orientation="vertical"`. Its items stack and its separators run across it.
 
 ## Markup
 
@@ -27,7 +27,7 @@ Source: `packages/ds/src/components/toolbar/Toolbar.tsx`.
 | `Link` | Base UI toolbar link | A link in the strip's focus order |
 | `Input` | Base UI toolbar input | A text field in the strip's focus order |
 | `Separator` | [`ControlGroup.Separator`](control-group.md) as the Base UI toolbar separator | A vertical line |
-| `Menu` | `Toolbar.Group` | A row that folds the buttons that do not fit into a menu |
+| `Menu` | `Toolbar.Group` | A row that folds the buttons that do not fit into a menu; horizontal strips only |
 | `MenuTrigger` | `Toolbar.Button` as a menu trigger | Shown only while a button is folded |
 | `MenuContent` | A [`DropdownMenu`](dropdown-menu.md) popup | Holds the `MenuButton`s |
 | `MenuButton` | A [`DropdownMenu`](dropdown-menu.md) item | The row for the `Button` of the same `value` |
@@ -104,7 +104,7 @@ A strip with a search input:
 
 ### Toolbar.Root
 
-`Toolbar.Root.Props` is the Base UI toolbar props without `orientation`, plus the props below.
+`Toolbar.Root.Props` is the Base UI toolbar props plus the props below.
 Set `variant`, or `tone` with `emphasis`, not both.
 
 | Prop | Values | Default | Notes |
@@ -113,6 +113,8 @@ Set `variant`, or `tone` with `emphasis`, not both.
 | `tone` | Any surface tone | `base` | The tone that paints the strip; not with `variant` |
 | `emphasis` | Any surface emphasis | `surface` | How the strip is painted; not with `variant` |
 | `size` | `xs`, `sm`, `md`, `lg` | `md` | One step of the control scale for every item |
+| `orientation` | `horizontal`, `vertical` | `horizontal` | The axis the items run along; `vertical` stacks them as a rail. Separators turn across it |
+| `layout` | `grouped`, `inset`, `separated` | `grouped` | How the items join. `grouped` and `inset` draw one frame, which takes `tone`, `emphasis` or `variant`; `separated` draws no frame and takes `variant` only, as the default of the items |
 
 ### Items
 

@@ -28,6 +28,8 @@ const meta = {
   argTypes: {
     emphasis: { control: 'inline-radio', options: ['surface', 'control-soft', 'control-ghost'] },
     size: { control: 'inline-radio', options: ['xs', 'sm', 'md', 'lg'] },
+    orientation: { control: 'inline-radio', options: ['horizontal', 'vertical'] },
+    layout: { control: 'inline-radio', options: ['grouped', 'inset', 'separated'] },
   },
 } satisfies Meta<typeof Toolbar.Root>;
 
@@ -250,6 +252,52 @@ export const Sizes: Story = {
           <Toolbar.Separator />
           <Toolbar.Input placeholder="Search" aria-label="Search" />
         </Toolbar.Root>
+      ))}
+    </Stack>
+  ),
+};
+
+export const Vertical: Story = {
+  parameters: { docs: { description: { story: 'A vertical strip stacks its items, as a rail beside the page. Its separators run across it.' } } },
+  render: (args) => (
+    <Toolbar.Root {...args} orientation="vertical" aria-label="Rail">
+      <Toolbar.Group>
+        <Toolbar.Button shape="icon" aria-label="Search">
+          <Icon name="search" />
+        </Toolbar.Button>
+        <Toolbar.Button shape="icon" aria-label="Settings">
+          <Icon name="settings" />
+        </Toolbar.Button>
+      </Toolbar.Group>
+      <Toolbar.Separator />
+      <Toolbar.Group>
+        <Toolbar.Toggle pressed aria-label="Favorite pressed">
+          <Icon name="star" />
+        </Toolbar.Toggle>
+        <Toolbar.Toggle aria-label="Favorite">
+          <Icon name="star" />
+        </Toolbar.Toggle>
+      </Toolbar.Group>
+    </Toolbar.Root>
+  ),
+};
+
+export const Layouts: Story = {
+  parameters: { docs: { description: { story: '`grouped` and `inset` draw one frame around the strip; `separated` draws no frame and its items stand apart.' } } },
+  render: (args) => (
+    <Stack gap="lg">
+      {(['grouped', 'inset', 'separated'] as const).map((layout) => (
+        <Captioned key={layout} caption={layout}>
+          <Toolbar.Root {...args} layout={layout} aria-label={layout}>
+            <Toolbar.Button shape="icon" aria-label="Add">
+              <Icon name="plus" />
+            </Toolbar.Button>
+            <Toolbar.Separator />
+            <Toolbar.Button shape="icon" aria-label="Edit">
+              <Icon name="edit" />
+            </Toolbar.Button>
+          </Toolbar.Root>
+        </Captioned>
       ))}
     </Stack>
   ),

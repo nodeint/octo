@@ -20,14 +20,24 @@ import { Overflow } from '../overflow';
 import { Text as TextBase } from '../text';
 import { Toggle as ToggleBase } from '../toggle';
 
-/** What the strip hands down to its items: the preset they take by default, and how a popup of the strip is painted. */
+type Orientation = 'horizontal' | 'vertical';
+
+/**
+ * What the strip hands down to its items: the preset they take by default, how a popup of the strip is painted,
+ * and the axis the items run along.
+ */
 type ToolbarPaint = Readonly<{
   variant: ActionVariant | undefined
   /** Whether the strip is `contrast`, so a popup opened from it matches; otherwise the popup keeps its own surface. */
   isContrast: boolean
+  orientation: Orientation
 }>;
 
-const ToolbarPaintContext = React.createContext<ToolbarPaint>({ variant: undefined, isContrast: false });
+const ToolbarPaintContext = React.createContext<ToolbarPaint>({
+  variant: undefined,
+  isContrast: false,
+  orientation: 'horizontal',
+});
 
 /** Set inside `Menu`: a `Button` there takes part in the overflow. */
 const MenuContext = React.createContext(false);
@@ -47,7 +57,8 @@ function withPartState<State>(
 }
 
 /**
- * A horizontal strip; vertical is not supported.
+ * A strip of items along one axis: horizontal by default, or vertical, as a rail beside the page. Its items stack
+ * and its separators turn across the axis.
  * `variant` paints the strip as that action preset and is the default `variant` of the buttons and menu parts inside;
  * an item that sets its own `variant` keeps it. Without `variant`, `tone` and `emphasis` paint the strip and the items
  * keep their own paint.
@@ -59,29 +70,46 @@ function Root({
   emphasis = 'surface',
   contrast,
   size = 'md',
+  orientation = 'horizontal',
+  layout = 'grouped',
   render,
   ...props
 }: Root.Props): React.JSX.Element {
   const isContrast = contrast === true;
-  const value = React.useMemo<ToolbarPaint>(() => ({ variant, isContrast }), [variant, isContrast]);
+  const value = React.useMemo<ToolbarPaint>(
+    () => ({ variant, isContrast, orientation }),
+    [variant, isContrast, orientation],
+  );
 
   return (
     <ToolbarPaintContext value={value}>
       <ToolbarPrimitive.Root
         data-toolbar="root"
         className={className}
-        render={(props, state) => (
+        orientation={orientation}
+        render={(props, state) => (layout === 'separated' ? (
+          // A separated strip has no frame, so it takes no frame paint.
           <ControlGroup.Root
             {...props}
-            layout="grouped"
+            layout="separated"
             size={size}
+            orientation={orientation}
+            contrast={contrast}
+            render={withPartState(render, state)}
+          />
+        ) : (
+          <ControlGroup.Root
+            {...props}
+            layout={layout}
+            size={size}
+            orientation={orientation}
             tone={tone}
             emphasis={emphasis}
             contrast={contrast}
             bordered
             render={withPartState(render, state)}
           />
-        )}
+        ))}
         {...props}
       />
     </ToolbarPaintContext>
@@ -90,24 +118,44 @@ function Root({
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Toolbar.Root.Props`
 namespace Root {
-  export type Props = Omit<ToolbarPrimitive.Root.Props, 'orientation'> & Omit<Box.Props, 'variant' | 'tone' | 'emphasis' | 'bordered' | 'divided'> & {
-    /** One step of the control scale. The items inside take it and cannot override it. */
-    size?: ButtonGroup.Size;
-  } & (
-    | {
-      /** An action preset: paints the strip and is the default of the items inside. */
-      variant?: ActionVariant
-      tone?: never
-      emphasis?: never
+  export type Props = Omit<ToolbarPrimitive.Root.Props, 'orientation'>
+    & Omit<Box.Props, 'variant' | 'tone' | 'emphasis' | 'bordered' | 'divided' | 'layout'>
+    & {
+      /** One step of the control scale. The items inside take it and cannot override it. */
+      size?: ButtonGroup.Size;
+      /** The axis the items run along. `vertical` stacks them, as a rail. Default `horizontal`. */
+      orientation?: Orientation;
     }
-    | {
-      variant?: never
-      /** Sets the identity colors of the buttons, toggles and inputs inside, over their own paint, like ButtonGroup. */
-      tone?: SurfaceTone
-      /** How the rail is painted. */
-      emphasis?: SurfaceEmphasis
-    }
-  );
+    & (
+      | {
+        /**
+         * How the items join. `grouped` (default) and `inset` draw one frame around the strip; `separated` draws no
+         * frame and takes no frame paint.
+         */
+        layout?: Exclude<ControlGroup.Layout, 'separated'>
+        /** An action preset: paints the strip and is the default of the items inside. */
+        variant?: ActionVariant
+        tone?: never
+        emphasis?: never
+      }
+      | {
+        layout?: Exclude<ControlGroup.Layout, 'grouped' | 'inset'>
+        /** With `separated` there is no strip paint, only the default of the items inside. */
+        variant?: ActionVariant
+        tone?: never
+        emphasis?: never
+      }
+      | {
+        layout?: Exclude<ControlGroup.Layout, 'separated'>
+        variant?: never
+        /**
+         * Sets the identity colors of the buttons, toggles and inputs inside, over their own paint, like ButtonGroup.
+         */
+        tone?: SurfaceTone
+        /** How the rail is painted. */
+        emphasis?: SurfaceEmphasis
+      }
+    );
 }
 
 function Group({ className, render, ...props }: Group.Props): React.JSX.Element {
@@ -190,7 +238,8 @@ namespace Button {
 /**
  * A row of buttons that folds the ones that do not fit into a menu. Put `Button`s with a `value`, then `MenuTrigger`,
  * then `MenuContent` with a `MenuButton` of the same `value` for each. The row is a `Toolbar.Group`; `render` replaces
- * it. To compose the parts yourself, use `Overflow` directly.
+ * it. To compose the parts yourself, use `Overflow` directly. It folds along the width, so use it in a horizontal
+ * strip.
  */
 function Menu({ render, ...props }: Menu.Props): React.JSX.Element {
   return (
@@ -380,13 +429,22 @@ namespace Input {
 }
 
 function Separator({ className, bleed = false, render, ...props }: Separator.Props): React.JSX.Element {
+  const { orientation: stripOrientation } = React.use(ToolbarPaintContext);
+  // A line runs across the strip's axis: vertical in a row, horizontal in a column.
+  const orientation: Orientation = stripOrientation === 'vertical' ? 'horizontal' : 'vertical';
+
   return (
     <ToolbarPrimitive.Separator
       data-toolbar="separator"
-      orientation="vertical"
+      orientation={orientation}
       className={className}
       render={(partProps, state) => (
-        <ControlGroup.Separator {...partProps} bleed={bleed} render={withPartState(render, state)} />
+        <ControlGroup.Separator
+          {...partProps}
+          orientation={orientation}
+          bleed={bleed}
+          render={withPartState(render, state)}
+        />
       )}
       {...props}
     />

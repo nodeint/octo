@@ -4,7 +4,7 @@
  *   - data-tone on the root sets the fill and the border color (paint tokens), and the strip hands its colors to the
  *     fields (--group-field-*). An item keeps its own paint.
  *   - An input group in the strip takes the same ring as the other items, drawn on the group.
- * A `ToolbarGroup` only collects items. The strip is horizontal only.
+ * A `ToolbarGroup` only collects items. The strip runs along either axis; ControlGroup sets the frame and dividers for it.
  */
 @layer components {
   [data-toolbar='root'] {
