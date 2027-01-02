@@ -5,6 +5,10 @@
    * content edge. The doubled attribute raises the specificity above Text's emphasis color.
    */
   [data-text='root'][data-link-button='root'] {
+    /* The hover and active colors come from the link's own tone, not from a painted ancestor's --fg-hover. */
+    --fg-hover: var(--tone-fg);
+    --fg-active: var(--tone-fg);
+
     outline: none;
     text-underline-offset: 4px;
     transition: color var(--default-transition-duration) var(--default-transition-timing-function);
@@ -13,14 +17,6 @@
       display: inline-flex;
       align-items: center;
       gap: var(--control-gap-md);
-    }
-
-    &:hover {
-      color: var(--fg-hover);
-    }
-
-    &:active {
-      color: var(--fg-active);
     }
 
     &:focus-visible {
