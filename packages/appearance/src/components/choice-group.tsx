@@ -31,7 +31,7 @@ export function ChoiceGroup<Value extends string>({
       {...props}
     >
       {options.map((option) => (
-        <Toggle key={option.value} value={option.value} variant='subtle' pressedVariant='destructive'>{option.label}</Toggle>
+        <Toggle key={option.value} value={option.value} variant='subtle'>{option.label}</Toggle>
       ))}
     </ToggleGroup>
   );

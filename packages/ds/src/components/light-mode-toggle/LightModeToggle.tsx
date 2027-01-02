@@ -41,7 +41,6 @@ function LightModeToggle({
       pressed={value === undefined ? undefined : value === 'dark'}
       defaultPressed={defaultValue === 'dark'}
       onPressedChange={(pressed) => onValueChange?.(pressed ? 'dark' : 'light')}
-      variant="outline"
     >
       {/* Both glyphs render so a pressed state, controlled or not, picks one with CSS only. */}
       <Icon name="sun" data-light-mode-toggle="light" />

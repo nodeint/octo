@@ -2,7 +2,7 @@
 
 import { Toggle as TogglePrimitive } from '@base-ui/react/toggle';
 
-import type { ActionVariant, TogglePaint } from '../../lib/control';
+import type { ActionVariant } from '../../lib/control';
 import { Control } from '../control';
 
 type ToggleSize = 'xs' | 'sm' | 'md' | 'lg'
@@ -15,12 +15,9 @@ type ToggleActionProps = Omit<
   'variant' | 'tone' | 'emphasis' | 'size' | 'shape' | 'render' | 'className' | 'style'
 >;
 
-type ToggleProps = TogglePrimitive.Props & TogglePaint & ToggleActionProps & {
-  /**
-   * The action preset that paints the toggle while pressed, over `variant` or `emphasis`.
-   * Without it the pressed toggle keeps their preset. A `ToggleGroup` paints over it.
-   */
-  pressedVariant?: ActionVariant
+type ToggleProps = TogglePrimitive.Props & ToggleActionProps & {
+  /** The action preset that paints the toggle. Default `subtle`. */
+  variant?: ActionVariant
   size?: ToggleSize
   shape?: ToggleShape
   /** Fill the glyph while pressed. A stroke icon stays an outline. */
@@ -30,9 +27,7 @@ type ToggleProps = TogglePrimitive.Props & TogglePaint & ToggleActionProps & {
 function Toggle({
   className,
   style,
-  variant,
-  emphasis,
-  pressedVariant,
+  variant = 'subtle',
   size = 'md',
   shape = 'default',
   fillIcon = false,
@@ -61,7 +56,7 @@ function Toggle({
         <Control.Action<'button'>
           {...actionProps}
           data-toggle="root"
-          variant={(state.pressed ? pressedVariant : undefined) ?? variant ?? emphasis ?? 'subtle'}
+          variant={variant}
           size={size}
           shape={shape}
           data-fill-icon={fillIcon ? '' : undefined}

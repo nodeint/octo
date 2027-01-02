@@ -87,8 +87,8 @@
   renders a `Stack`, so it has no `data-stack` attributes, and it sets `data-bordered` only when `outline` draws on the
   frame. The group recipe is gone, so no component sets `data-group`, `data-group-size` or `data-group-variant`.
 - Add `layout` to `ToggleGroup`: `separated` (the default) or `grouped`.
-- `Toggle` and `Toolbar.Toggle` take any action variant as `variant`. `Toggle` also takes `pressedVariant` to paint the
-  pressed toggle differently. The default `variant` of `Toggle` is now `subtle`.
+- `Toggle` and `Toolbar.Toggle` take any action variant as `variant`. `Toggle` no longer takes `emphasis`, and its default `variant` is now `subtle`.
+- The `subtle` variant no longer draws a border, on `Button`, `Toggle` and every other control that uses it.
 - `Header.Action` no longer adds a gap between its actions, and an `Action` with `aria-expanded="true"` is no longer
   painted as active.
 - Add appearance settings to the admin template: a right sidebar that changes the mode, primary and base color,

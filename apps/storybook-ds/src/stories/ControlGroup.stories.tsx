@@ -380,7 +380,7 @@ export const Sections: Story = {
 
 export const ItemPaint: Story = {
   parameters: {
-    docs: { description: { story: 'Items keep their own `variant`, `tone`, `emphasis` and `pressedVariant` in every variant of the group.' } },
+    docs: { description: { story: 'Items keep their own `variant`, `tone` and `emphasis` in every variant of the group.' } },
   },
   render: () => (
     <ByVariant variants={VARIANTS}>
@@ -389,7 +389,7 @@ export const ItemPaint: Story = {
           <Button variant="primary">Publish</Button>
           <Button tone="destructive" emphasis="control-soft">Discard</Button>
           <Button tone="base" emphasis="control-ghost">Preview</Button>
-          <Toggle pressedVariant="primary" defaultPressed>Watch</Toggle>
+          <Toggle defaultPressed>Watch</Toggle>
         </ControlGroup.Root>
       )}
     </ByVariant>

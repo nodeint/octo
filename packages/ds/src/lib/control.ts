@@ -19,7 +19,7 @@ const CONTROL_PRESETS: Record<ControlVariant, Preset<SurfaceTone, ControlEmphasi
   base: { tone: 'base', emphasis: 'control-soft' },
   outline: { tone: 'base', emphasis: 'control-outline', bordered: true },
   ghost: { tone: 'base', emphasis: 'control-ghost' },
-  subtle: { tone: 'base', emphasis: 'control-subtle', bordered: true },
+  subtle: { tone: 'base', emphasis: 'control-subtle' },
   destructive: { tone: 'destructive', emphasis: 'control-soft' },
   field: { tone: 'base', emphasis: 'control-field', bordered: true },
 };
