@@ -141,19 +141,30 @@
   }
 
   /*
-   * The trigger stretches over the whole row, so a click anywhere on the row acts and trailing buttons stay above it.
-   * Keyed by `data-list` and `data-control`, which a render prop that merges props over the trigger does not replace.
+   * The trigger is a plain button that paints nothing: the row paints the fill and the text color, and the trigger
+   * inherits both, so they never disagree. Its cover is the ::after over the row (the row is its containing block),
+   * so a click anywhere on the row acts, and trailing buttons stay above it.
    */
-  [data-list='item-trigger'][data-control='action']:not([data-list='item']) {
-    outline: none;
+  [data-list='item-trigger'] {
+    appearance: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
     box-shadow: none;
+    outline: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: inherit;
+    cursor: pointer;
 
     &::after {
+      content: '';
+      position: absolute;
       inset: 0;
       z-index: var(--z-raised);
-      height: auto;
-      min-height: 0;
-      transform: none;
     }
   }
 

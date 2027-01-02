@@ -31,7 +31,7 @@ Source: `packages/ds/src/components/list/List.tsx`.
 | `ItemAddon` | `span` | A leading or trailing element: an icon, a badge, or a button |
 | `Icon` | [`Icon`](icon.md) | The leading glyph; takes the props of `Icon` |
 | `ItemContent` | [`Stack`](stack.md) as `span` | The text column between the addons |
-| `ItemTrigger` | [`Control.Action`](control.md) as `button` | The primary action of an `Item`, stretched over the row |
+| `ItemTrigger` | `button` | The primary action of an `Item`, stretched over the row; paints nothing and takes its color from the row |
 | `ItemTitle` | [`Text`](text.md) | The label; truncates on one line |
 | `ItemDescription` | [`Text`](text.md) | A quieter line under the title; clamps to one line |
 
@@ -121,7 +121,7 @@ without `variant`, `tone`, `emphasis`, `size`, and `shape`, plus the props below
 | `List.GroupLabel` | `Text.Props` |
 | `List.ItemAddon` | `useRender.ComponentProps<'span'>`, plus `align` and `revealOnHover` |
 | `List.Icon` | `Icon.Props` |
-| `List.ItemTrigger` | `Control.Action.Props<'button'>` without `variant`, `tone`, `emphasis`, `size`, `shape` |
+| `List.ItemTrigger` | `useRender.ComponentProps<'button'>` |
 | `List.ItemTitle`, `List.ItemDescription` | `React.ComponentProps<'span'>` |
 
 | Prop | Values | Default | Notes |

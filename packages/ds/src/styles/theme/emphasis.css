@@ -87,8 +87,8 @@
   --bg-active: var(--tone-bg-active);
   --bg-disabled: var(--tone-bg-disabled);
   --fg: var(--tone-fg-subtle);
-  --fg-hover: var(--tone-fg);
-  --fg-active: var(--tone-fg);
+  --fg-hover: var(--tone-fg-hover);
+  --fg-active: var(--tone-fg-active);
   --fg-disabled: var(--tone-fg-muted);
 }
 

@@ -30,14 +30,6 @@
     rotate: 90deg;
   }
 
-  /*
-   * A Control is position: relative, so the cover of the row's trigger would stop at the trigger's own box. Static lets
-   * the cover take the row (itself relative) as its box, so the icon and the chevron press through to the trigger.
-   */
-  [data-tree='button'] [data-tree='trigger'][data-control='action'] {
-    position: static;
-  }
-
   /* The focus ring is a shadow outside the row: raise the focused row so the rows after it do not paint over it. */
   [data-tree='button']:has([data-tree='trigger']:focus-visible) {
     z-index: var(--z-raised);

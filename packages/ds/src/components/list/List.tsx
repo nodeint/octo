@@ -121,7 +121,7 @@ function Item({ active = false, size = 'md', className, ...props }: Item.Props):
       data-active={active ? '' : undefined}
       className={className}
       data-list="item"
-      {...withDefaultVariant(props, 'ghost')}
+      {...withDefaultVariant(props, 'subtle')}
     />
   );
 }
@@ -219,7 +219,6 @@ namespace Icon {
 function ItemContent({ render, ...props }: ItemContent.Props): React.JSX.Element {
   return (
     <Stack
-      render={render ?? <span />}
       flex="fill"
       gap="0"
       data-list="item-content"
@@ -239,21 +238,16 @@ namespace ItemContent {
  * without stopping propagation, and the row is reachable from the keyboard.
  */
 function ItemTrigger({ render, className, ...props }: ItemTrigger.Props): React.JSX.Element {
-  return (
-    <Control.Action<'button'>
-      data-list="item-trigger"
-      variant="subtle"
-      shape="text"
-      render={render ?? <button type="button" />}
-      className={className}
-      {...props}
-    />
-  );
+  return useRender({
+    defaultTagName: 'button',
+    props: mergeProps<'button'>({ className, 'data-list': 'item-trigger' } as React.ComponentProps<'button'>, props),
+    render: render ?? <button type="button" />,
+  });
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `List.ItemTrigger.Props`
 namespace ItemTrigger {
-  export type Props = Omit<Control.Action.Props<'button'>, 'variant' | 'tone' | 'emphasis' | 'size' | 'shape'>;
+  export type Props = useRender.ComponentProps<'button'>;
 }
 
 /** The row's label. It truncates on one line. */

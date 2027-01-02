@@ -199,7 +199,7 @@
       &[aria-pressed='true'],
       &[data-pressed],
       &[data-active] {
-        background-color: transparent;
+        background: transparent;
         border-width: 0;
       }
     }

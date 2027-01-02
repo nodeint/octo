@@ -432,7 +432,7 @@ namespace Button {
 
 /** The leading icon of a row: a `Tree.ItemIcon`. It stays visible while the sidebar shows only icons. */
 function MenuIcon(props: MenuIcon.Props): React.JSX.Element {
-  return <Tree.ItemIcon data-sidebar="menu-icon" emphasis="subtle" {...props} />;
+  return <Tree.ItemIcon data-sidebar="menu-icon" {...props} />;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-namespace -- types only: gives `Sidebar.MenuIcon.Props`

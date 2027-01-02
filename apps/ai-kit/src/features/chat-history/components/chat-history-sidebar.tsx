@@ -55,10 +55,10 @@ export function ChatHistorySidebar(): React.ReactElement {
   const [selectedId, setSelectedId] = useState(DEFAULT_CHAT_ID);
 
   return (
-    <Sidebar.Root label="Chat history" size="lg" layout="floating" my="lg" bordered>
-      <Sidebar.Header>
-        <Stack orientation="vertical" gap="sm">
-          <Stack orientation="horizontal" gap="sm" justify="space-between" align="center">
+    <Sidebar.Root label="Chat history" size="md" layout="floating" my="lg" bordered>
+      <Sidebar.Header overflow="visible">
+        <Stack orientation="vertical" width="full">
+          <Stack orientation="horizontal" gap="sm" align="center">
             <Sidebar.HeaderContent>
               <Sidebar.HeaderTitle>Chats</Sidebar.HeaderTitle>
             </Sidebar.HeaderContent>
