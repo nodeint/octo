@@ -47,6 +47,8 @@
   --cyan-fg: var(--cyan-a11);
   --cyan-fg-subtle: var(--cyan-a10);
   --cyan-fg-muted: var(--cyan-a9);
+  --cyan-fg-hover: var(--cyan-fg);
+  --cyan-fg-active: var(--cyan-fg);
   --cyan-bg: light-dark(#fff, var(--cyan-2));
   --cyan-bg-page: light-dark(var(--cyan-2), var(--cyan-1));
   --cyan-bg-elevate: light-dark(#fff, var(--cyan-2));

@@ -47,6 +47,8 @@
   --ruby-fg: var(--ruby-a11);
   --ruby-fg-subtle: var(--ruby-a10);
   --ruby-fg-muted: var(--ruby-a9);
+  --ruby-fg-hover: var(--ruby-fg);
+  --ruby-fg-active: var(--ruby-fg);
   --ruby-bg: light-dark(#fff, var(--ruby-2));
   --ruby-bg-page: light-dark(var(--ruby-2), var(--ruby-1));
   --ruby-bg-elevate: light-dark(#fff, var(--ruby-2));

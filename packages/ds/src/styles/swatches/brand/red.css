@@ -47,6 +47,8 @@
   --red-fg: var(--red-a11);
   --red-fg-subtle: var(--red-a10);
   --red-fg-muted: var(--red-a9);
+  --red-fg-hover: var(--red-fg);
+  --red-fg-active: var(--red-fg);
   --red-bg: light-dark(#fff, var(--red-2));
   --red-bg-page: light-dark(var(--red-2), var(--red-1));
   --red-bg-elevate: light-dark(#fff, var(--red-2));

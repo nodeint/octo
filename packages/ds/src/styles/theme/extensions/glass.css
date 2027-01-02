@@ -34,10 +34,13 @@
   --glass-bg-field: var(--glass-bg-card);
 
   --glass-bg-hover: linear-gradient(101deg, light-dark(#ffffffd9, #2a2c36d9) 0%, light-dark(#ffffffb3, #2a2c36b3) 100%);
-  --glass-bg-active: linear-gradient(101deg, light-dark(#ffffffd9, #2a2c36d9) 0%, light-dark(#ffffffb3, #2a2c36b3) 100%);
+  --glass-bg-active: linear-gradient(101deg, light-dark(#000, #fff) 0%, light-dark(#000, #fff) 100%);
   --glass-bg-disabled: linear-gradient(101deg, light-dark(#ffffff66, #ffffff0a) 0%, light-dark(#ffffff33, #ffffff03) 100%);
 
   --glass-fg: var(--gray-12);
+  --glass-fg-hover: light-dark(var(--gray-1), var(--gray-12));
+  --glass-fg-active: light-dark(#fff, #2a2c36d9);
+
   --glass-fg-subtle: var(--gray-11);
   --glass-fg-muted: var(--gray-10);
 
@@ -64,6 +67,8 @@
   --tone-subtle-bg-disabled: var(--glass-subtle-bg-disabled);
 
   --tone-fg: var(--glass-fg);
+  --tone-fg-hover: var(--glass-fg-hover);
+  --tone-fg-active: var(--glass-fg-active);
   --tone-fg-subtle: var(--glass-fg-subtle);
   --tone-fg-muted: var(--glass-fg-muted);
 

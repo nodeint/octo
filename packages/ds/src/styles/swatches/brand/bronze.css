@@ -47,6 +47,8 @@
   --bronze-fg: var(--bronze-a11);
   --bronze-fg-subtle: var(--bronze-a10);
   --bronze-fg-muted: var(--bronze-a9);
+  --bronze-fg-hover: var(--bronze-fg);
+  --bronze-fg-active: var(--bronze-fg);
   --bronze-bg: light-dark(#fff, var(--bronze-2));
   --bronze-bg-page: light-dark(var(--bronze-2), var(--bronze-1));
   --bronze-bg-elevate: light-dark(#fff, var(--bronze-2));

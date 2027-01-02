@@ -47,6 +47,8 @@
   --mauve-fg: var(--mauve-a12);
   --mauve-fg-subtle: var(--mauve-a11);
   --mauve-fg-muted: var(--mauve-a10);
+  --mauve-fg-hover: var(--mauve-fg);
+  --mauve-fg-active: var(--mauve-fg);
   --mauve-bg: light-dark(#fff, var(--mauve-2));
   --mauve-bg-page: light-dark(var(--mauve-2), var(--mauve-1));
   --mauve-bg-elevate: light-dark(#fff, var(--mauve-2));

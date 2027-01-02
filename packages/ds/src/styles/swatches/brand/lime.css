@@ -47,6 +47,8 @@
   --lime-fg: var(--lime-a11);
   --lime-fg-subtle: var(--lime-a10);
   --lime-fg-muted: var(--lime-a9);
+  --lime-fg-hover: var(--lime-fg);
+  --lime-fg-active: var(--lime-fg);
   --lime-bg: light-dark(#fff, var(--lime-2));
   --lime-bg-page: light-dark(var(--lime-2), var(--lime-1));
   --lime-bg-elevate: light-dark(#fff, var(--lime-2));

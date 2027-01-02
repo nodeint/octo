@@ -47,6 +47,8 @@
   --pink-fg: var(--pink-a11);
   --pink-fg-subtle: var(--pink-a10);
   --pink-fg-muted: var(--pink-a9);
+  --pink-fg-hover: var(--pink-fg);
+  --pink-fg-active: var(--pink-fg);
   --pink-bg: light-dark(#fff, var(--pink-2));
   --pink-bg-page: light-dark(var(--pink-2), var(--pink-1));
   --pink-bg-elevate: light-dark(#fff, var(--pink-2));

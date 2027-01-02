@@ -128,12 +128,6 @@
         color: var(--group-action-fg-hover, var(--fg-hover));
       }
 
-      &:active {
-        background: var(--group-action-bg-active, var(--bg-active));
-        border-color: var(--group-action-border-active, var(--control-border-color-hover, transparent));
-        color: var(--group-action-fg-active, var(--fg-active));
-      }
-
       &[aria-pressed='true'],
       &[data-pressed],
       &[data-active] {

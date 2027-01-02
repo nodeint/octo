@@ -47,6 +47,8 @@
   --amber-fg: var(--amber-a11);
   --amber-fg-subtle: var(--amber-a10);
   --amber-fg-muted: var(--amber-a9);
+  --amber-fg-hover: var(--amber-fg);
+  --amber-fg-active: var(--amber-fg);
   --amber-bg: light-dark(#fff, var(--amber-2));
   --amber-bg-page: light-dark(var(--amber-2), var(--amber-1));
   --amber-bg-elevate: light-dark(#fff, var(--amber-2));

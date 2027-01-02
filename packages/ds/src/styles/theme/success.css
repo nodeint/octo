@@ -19,6 +19,8 @@
   --success-fg: var(--green-fg);
   --success-fg-subtle: var(--green-fg-subtle);
   --success-fg-muted: var(--green-fg-muted);
+  --success-fg-hover: var(--green-fg-hover);
+  --success-fg-active: var(--green-fg-active);
   --success-bg: var(--green-bg);
   --success-bg-secondary: var(--green-bg-secondary);
   --success-bg-hover: var(--green-bg-hover);
@@ -52,6 +54,8 @@
   --tone-fg: var(--success-fg);
   --tone-fg-subtle: var(--success-fg-subtle);
   --tone-fg-muted: var(--success-fg-muted);
+  --tone-fg-hover: var(--success-fg-hover);
+  --tone-fg-active: var(--success-fg-active);
   --tone-bg: var(--success-bg);
   --tone-bg-secondary: var(--success-bg-secondary);
   --tone-bg-hover: var(--success-bg-hover);

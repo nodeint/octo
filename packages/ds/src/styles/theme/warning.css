@@ -19,6 +19,8 @@
   --warning-fg: var(--amber-fg);
   --warning-fg-subtle: var(--amber-fg-subtle);
   --warning-fg-muted: var(--amber-fg-muted);
+  --warning-fg-hover: var(--amber-fg-hover);
+  --warning-fg-active: var(--amber-fg-active);
   --warning-bg: var(--amber-bg);
   --warning-bg-secondary: var(--amber-bg-secondary);
   --warning-bg-hover: var(--amber-bg-hover);
@@ -52,6 +54,8 @@
   --tone-fg: var(--warning-fg);
   --tone-fg-subtle: var(--warning-fg-subtle);
   --tone-fg-muted: var(--warning-fg-muted);
+  --tone-fg-hover: var(--warning-fg-hover);
+  --tone-fg-active: var(--warning-fg-active);
   --tone-bg: var(--warning-bg);
   --tone-bg-secondary: var(--warning-bg-secondary);
   --tone-bg-hover: var(--warning-bg-hover);

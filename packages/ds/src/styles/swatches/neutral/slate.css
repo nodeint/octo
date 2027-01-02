@@ -47,6 +47,8 @@
   --slate-fg: var(--slate-a12);
   --slate-fg-subtle: var(--slate-a11);
   --slate-fg-muted: var(--slate-a10);
+  --slate-fg-hover: var(--slate-fg);
+  --slate-fg-active: var(--slate-fg);
   --slate-bg: light-dark(#fff, var(--slate-2));
   --slate-bg-page: light-dark(var(--slate-2), var(--slate-1));
   --slate-bg-elevate: light-dark(#fff, var(--slate-2));

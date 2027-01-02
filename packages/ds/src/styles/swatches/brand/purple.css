@@ -47,6 +47,8 @@
   --purple-fg: var(--purple-a11);
   --purple-fg-subtle: var(--purple-a10);
   --purple-fg-muted: var(--purple-a9);
+  --purple-fg-hover: var(--purple-fg);
+  --purple-fg-active: var(--purple-fg);
   --purple-bg: light-dark(#fff, var(--purple-2));
   --purple-bg-page: light-dark(var(--purple-2), var(--purple-1));
   --purple-bg-elevate: light-dark(#fff, var(--purple-2));

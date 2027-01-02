@@ -47,6 +47,8 @@
   --indigo-fg: var(--indigo-a11);
   --indigo-fg-subtle: var(--indigo-a10);
   --indigo-fg-muted: var(--indigo-a9);
+  --indigo-fg-hover: var(--indigo-fg);
+  --indigo-fg-active: var(--indigo-fg);
   --indigo-bg: light-dark(#fff, var(--indigo-2));
   --indigo-bg-page: light-dark(var(--indigo-2), var(--indigo-1));
   --indigo-bg-elevate: light-dark(#fff, var(--indigo-2));

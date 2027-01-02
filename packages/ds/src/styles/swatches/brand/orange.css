@@ -47,6 +47,8 @@
   --orange-fg: var(--orange-a11);
   --orange-fg-subtle: var(--orange-a10);
   --orange-fg-muted: var(--orange-a9);
+  --orange-fg-hover: var(--orange-fg);
+  --orange-fg-active: var(--orange-fg);
   --orange-bg: light-dark(#fff, var(--orange-2));
   --orange-bg-page: light-dark(var(--orange-2), var(--orange-1));
   --orange-bg-elevate: light-dark(#fff, var(--orange-2));

@@ -47,6 +47,8 @@
   --grass-fg: var(--grass-a11);
   --grass-fg-subtle: var(--grass-a10);
   --grass-fg-muted: var(--grass-a9);
+  --grass-fg-hover: var(--grass-fg);
+  --grass-fg-active: var(--grass-fg);
   --grass-bg: light-dark(#fff, var(--grass-2));
   --grass-bg-page: light-dark(var(--grass-2), var(--grass-1));
   --grass-bg-elevate: light-dark(#fff, var(--grass-2));

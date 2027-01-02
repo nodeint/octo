@@ -47,6 +47,8 @@
   --teal-fg: var(--teal-a11);
   --teal-fg-subtle: var(--teal-a10);
   --teal-fg-muted: var(--teal-a9);
+  --teal-fg-hover: var(--teal-fg);
+  --teal-fg-active: var(--teal-fg);
   --teal-bg: light-dark(#fff, var(--teal-2));
   --teal-bg-page: light-dark(var(--teal-2), var(--teal-1));
   --teal-bg-elevate: light-dark(#fff, var(--teal-2));

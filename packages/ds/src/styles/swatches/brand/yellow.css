@@ -47,6 +47,8 @@
   --yellow-fg: var(--yellow-a11);
   --yellow-fg-subtle: var(--yellow-a10);
   --yellow-fg-muted: var(--yellow-a9);
+  --yellow-fg-hover: var(--yellow-fg);
+  --yellow-fg-active: var(--yellow-fg);
   --yellow-bg: light-dark(#fff, var(--yellow-2));
   --yellow-bg-page: light-dark(var(--yellow-2), var(--yellow-1));
   --yellow-bg-elevate: light-dark(#fff, var(--yellow-2));

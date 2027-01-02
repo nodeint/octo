@@ -47,6 +47,8 @@
   --jade-fg: var(--jade-a11);
   --jade-fg-subtle: var(--jade-a10);
   --jade-fg-muted: var(--jade-a9);
+  --jade-fg-hover: var(--jade-fg);
+  --jade-fg-active: var(--jade-fg);
   --jade-bg: light-dark(#fff, var(--jade-2));
   --jade-bg-page: light-dark(var(--jade-2), var(--jade-1));
   --jade-bg-elevate: light-dark(#fff, var(--jade-2));

@@ -47,6 +47,8 @@
   --green-fg: var(--green-a11);
   --green-fg-subtle: var(--green-a10);
   --green-fg-muted: var(--green-a9);
+  --green-fg-hover: var(--green-fg);
+  --green-fg-active: var(--green-fg);
   --green-bg: light-dark(#fff, var(--green-2));
   --green-bg-page: light-dark(var(--green-2), var(--green-1));
   --green-bg-elevate: light-dark(#fff, var(--green-2));

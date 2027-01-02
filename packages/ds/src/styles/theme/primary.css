@@ -32,6 +32,8 @@
   --primary-fg: var(--teal-fg);
   --primary-fg-subtle: var(--teal-fg-subtle);
   --primary-fg-muted: var(--teal-fg-muted);
+  --primary-fg-hover: var(--teal-fg-hover);
+  --primary-fg-active: var(--teal-fg-active);
   --primary-bg: var(--teal-bg);
   --primary-bg-secondary: var(--teal-bg-secondary);
   --primary-bg-hover: var(--teal-bg-hover);
@@ -71,6 +73,8 @@
   --tone-fg: var(--primary-fg);
   --tone-fg-subtle: var(--primary-fg-subtle);
   --tone-fg-muted: var(--primary-fg-muted);
+  --tone-fg-hover: var(--primary-fg-hover);
+  --tone-fg-active: var(--primary-fg-active);
   --tone-bg: var(--primary-bg);
   --tone-bg-secondary: var(--primary-bg-secondary);
   --tone-bg-hover: var(--primary-bg-hover);

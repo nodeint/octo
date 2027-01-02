@@ -47,6 +47,8 @@
   --gold-fg: var(--gold-a11);
   --gold-fg-subtle: var(--gold-a10);
   --gold-fg-muted: var(--gold-a9);
+  --gold-fg-hover: var(--gold-fg);
+  --gold-fg-active: var(--gold-fg);
   --gold-bg: light-dark(#fff, var(--gold-2));
   --gold-bg-page: light-dark(var(--gold-2), var(--gold-1));
   --gold-bg-elevate: light-dark(#fff, var(--gold-2));

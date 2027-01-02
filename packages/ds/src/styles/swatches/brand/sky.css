@@ -47,6 +47,8 @@
   --sky-fg: var(--sky-a11);
   --sky-fg-subtle: var(--sky-a10);
   --sky-fg-muted: var(--sky-a9);
+  --sky-fg-hover: var(--sky-fg);
+  --sky-fg-active: var(--sky-fg);
   --sky-bg: light-dark(#fff, var(--sky-2));
   --sky-bg-page: light-dark(var(--sky-2), var(--sky-1));
   --sky-bg-elevate: light-dark(#fff, var(--sky-2));

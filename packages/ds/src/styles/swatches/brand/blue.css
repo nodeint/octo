@@ -47,6 +47,8 @@
   --blue-fg: var(--blue-a11);
   --blue-fg-subtle: var(--blue-a10);
   --blue-fg-muted: var(--blue-a9);
+  --blue-fg-hover: var(--blue-fg);
+  --blue-fg-active: var(--blue-fg);
   --blue-bg: light-dark(#fff, var(--blue-2));
   --blue-bg-page: light-dark(var(--blue-2), var(--blue-1));
   --blue-bg-elevate: light-dark(#fff, var(--blue-2));

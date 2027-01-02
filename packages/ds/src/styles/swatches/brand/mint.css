@@ -47,6 +47,8 @@
   --mint-fg: var(--mint-a11);
   --mint-fg-subtle: var(--mint-a10);
   --mint-fg-muted: var(--mint-a9);
+  --mint-fg-hover: var(--mint-fg);
+  --mint-fg-active: var(--mint-fg);
   --mint-bg: light-dark(#fff, var(--mint-2));
   --mint-bg-page: light-dark(var(--mint-2), var(--mint-1));
   --mint-bg-elevate: light-dark(#fff, var(--mint-2));

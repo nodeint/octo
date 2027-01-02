@@ -47,6 +47,8 @@
   --sage-fg: var(--sage-a12);
   --sage-fg-subtle: var(--sage-a11);
   --sage-fg-muted: var(--sage-a10);
+  --sage-fg-hover: var(--sage-fg);
+  --sage-fg-active: var(--sage-fg);
   --sage-bg: light-dark(#fff, var(--sage-2));
   --sage-bg-page: light-dark(var(--sage-2), var(--sage-1));
   --sage-bg-elevate: light-dark(#fff, var(--sage-2));

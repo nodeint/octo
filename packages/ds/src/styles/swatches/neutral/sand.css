@@ -47,6 +47,8 @@
   --sand-fg: var(--sand-a12);
   --sand-fg-subtle: var(--sand-a11);
   --sand-fg-muted: var(--sand-a10);
+  --sand-fg-hover: var(--sand-fg);
+  --sand-fg-active: var(--sand-fg);
   --sand-bg: light-dark(#fff, var(--sand-2));
   --sand-bg-page: light-dark(var(--sand-2), var(--sand-1));
   --sand-bg-elevate: light-dark(#fff, var(--sand-2));

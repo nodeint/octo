@@ -47,6 +47,8 @@
   --violet-fg: var(--violet-a11);
   --violet-fg-subtle: var(--violet-a10);
   --violet-fg-muted: var(--violet-a9);
+  --violet-fg-hover: var(--violet-fg);
+  --violet-fg-active: var(--violet-fg);
   --violet-bg: light-dark(#fff, var(--violet-2));
   --violet-bg-page: light-dark(var(--violet-2), var(--violet-1));
   --violet-bg-elevate: light-dark(#fff, var(--violet-2));

@@ -75,8 +75,8 @@
   --bg-active: var(--tone-bg-active);
   --bg-disabled: var(--tone-bg-disabled);
   --fg: var(--tone-fg);
-  --fg-hover: var(--tone-fg);
-  --fg-active: var(--tone-fg);
+  --fg-hover: var(--tone-fg-hover);
+  --fg-active: var(--tone-fg-active);
   --fg-disabled: var(--tone-fg-muted);
 }
 
@@ -149,13 +149,7 @@
 [data-emphasis='surface-popover'],
 [data-emphasis='surface-modal'],
 [data-emphasis='surface-secondary'] {
-  --bg-hover: var(--tone-bg-hover);
-  --bg-active: var(--tone-bg-active);
-  --bg-disabled: var(--tone-bg-disabled);
   --fg: var(--tone-fg);
-  --fg-hover: var(--tone-fg);
-  --fg-active: var(--tone-fg);
-  --fg-disabled: var(--tone-fg-muted);
   --border: var(--tone-border-surface);
 }
 

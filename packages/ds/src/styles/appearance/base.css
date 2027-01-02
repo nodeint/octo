@@ -28,6 +28,8 @@
   --base-subtle-bg-active: var(--gray-subtle-bg-active);
   --base-subtle-bg-disabled: var(--gray-subtle-bg-disabled);
   --base-fg: var(--gray-fg);
+  --base-fg-hover: var(--gray-fg-hover);
+  --base-fg-active: var(--gray-fg-active);
   --base-fg-subtle: var(--gray-fg-subtle);
   --base-fg-muted: var(--gray-fg-muted);
   --base-bg: var(--gray-bg);
@@ -72,6 +74,8 @@
   --base-fg: var(--mauve-fg);
   --base-fg-subtle: var(--mauve-fg-subtle);
   --base-fg-muted: var(--mauve-fg-muted);
+  --base-fg-hover: var(--mauve-fg-hover);
+  --base-fg-active: var(--mauve-fg-active);
   --base-bg: var(--mauve-bg);
   --base-bg-secondary: var(--mauve-bg-secondary);
   --base-bg-card: var(--mauve-bg-elevate);
@@ -114,6 +118,8 @@
   --base-fg: var(--slate-fg);
   --base-fg-subtle: var(--slate-fg-subtle);
   --base-fg-muted: var(--slate-fg-muted);
+  --base-fg-hover: var(--slate-fg-hover);
+  --base-fg-active: var(--slate-fg-active);
   --base-bg: var(--slate-bg);
   --base-bg-secondary: var(--slate-bg-secondary);
   --base-bg-card: var(--slate-bg-elevate);
@@ -156,6 +162,8 @@
   --base-fg: var(--sage-fg);
   --base-fg-subtle: var(--sage-fg-subtle);
   --base-fg-muted: var(--sage-fg-muted);
+  --base-fg-hover: var(--sage-fg-hover);
+  --base-fg-active: var(--sage-fg-active);
   --base-bg: var(--sage-bg);
   --base-bg-secondary: var(--sage-bg-secondary);
   --base-bg-card: var(--sage-bg-elevate);
@@ -198,6 +206,8 @@
   --base-fg: var(--olive-fg);
   --base-fg-subtle: var(--olive-fg-subtle);
   --base-fg-muted: var(--olive-fg-muted);
+  --base-fg-hover: var(--olive-fg-hover);
+  --base-fg-active: var(--olive-fg-active);
   --base-bg: var(--olive-bg);
   --base-bg-secondary: var(--olive-bg-secondary);
   --base-bg-card: var(--olive-bg-elevate);
@@ -240,6 +250,8 @@
   --base-fg: var(--sand-fg);
   --base-fg-subtle: var(--sand-fg-subtle);
   --base-fg-muted: var(--sand-fg-muted);
+  --base-fg-hover: var(--sand-fg-hover);
+  --base-fg-active: var(--sand-fg-active);
   --base-bg: var(--sand-bg);
   --base-bg-secondary: var(--sand-bg-secondary);
   --base-bg-card: var(--sand-bg-elevate);
@@ -282,6 +294,8 @@
   --base-subtle-bg-active: var(--glass-subtle-bg-active);
   --base-subtle-bg-disabled: var(--glass-subtle-bg-disabled);
   --base-fg: var(--glass-fg);
+  --base-fg-hover: var(--glass-fg-hover);
+  --base-fg-active: var(--glass-fg-active);
   --base-fg-subtle: var(--glass-fg-subtle);
   --base-fg-muted: var(--glass-fg-muted);
   --base-bg: var(--glass-bg);

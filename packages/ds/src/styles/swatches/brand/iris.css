@@ -47,6 +47,8 @@
   --iris-fg: var(--iris-a11);
   --iris-fg-subtle: var(--iris-a10);
   --iris-fg-muted: var(--iris-a9);
+  --iris-fg-hover: var(--iris-fg);
+  --iris-fg-active: var(--iris-fg);
   --iris-bg: light-dark(#fff, var(--iris-2));
   --iris-bg-page: light-dark(var(--iris-2), var(--iris-1));
   --iris-bg-elevate: light-dark(#fff, var(--iris-2));

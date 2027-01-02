@@ -47,6 +47,8 @@
   --plum-fg: var(--plum-a11);
   --plum-fg-subtle: var(--plum-a10);
   --plum-fg-muted: var(--plum-a9);
+  --plum-fg-hover: var(--plum-fg);
+  --plum-fg-active: var(--plum-fg);
   --plum-bg: light-dark(#fff, var(--plum-2));
   --plum-bg-page: light-dark(var(--plum-2), var(--plum-1));
   --plum-bg-elevate: light-dark(#fff, var(--plum-2));

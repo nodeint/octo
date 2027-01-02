@@ -47,6 +47,8 @@
   --olive-fg: var(--olive-a12);
   --olive-fg-subtle: var(--olive-a11);
   --olive-fg-muted: var(--olive-a10);
+  --olive-fg-hover: var(--olive-fg);
+  --olive-fg-active: var(--olive-fg);
   --olive-bg: light-dark(#fff, var(--olive-2));
   --olive-bg-page: light-dark(var(--olive-2), var(--olive-1));
   --olive-bg-elevate: light-dark(#fff, var(--olive-2));

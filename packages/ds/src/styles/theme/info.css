@@ -19,6 +19,8 @@
   --info-fg: var(--sky-fg);
   --info-fg-subtle: var(--sky-fg-subtle);
   --info-fg-muted: var(--sky-fg-muted);
+  --info-fg-hover: var(--sky-fg-hover);
+  --info-fg-active: var(--sky-fg-active);
   --info-bg: var(--sky-bg);
   --info-bg-secondary: var(--sky-bg-secondary);
   --info-bg-hover: var(--sky-bg-hover);
@@ -52,6 +54,8 @@
   --tone-fg: var(--info-fg);
   --tone-fg-subtle: var(--info-fg-subtle);
   --tone-fg-muted: var(--info-fg-muted);
+  --tone-fg-hover: var(--info-fg-hover);
+  --tone-fg-active: var(--info-fg-active);
   --tone-bg: var(--info-bg);
   --tone-bg-secondary: var(--info-bg-secondary);
   --tone-bg-hover: var(--info-bg-hover);

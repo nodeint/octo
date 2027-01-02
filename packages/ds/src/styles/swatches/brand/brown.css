@@ -47,6 +47,8 @@
   --brown-fg: var(--brown-a11);
   --brown-fg-subtle: var(--brown-a10);
   --brown-fg-muted: var(--brown-a9);
+  --brown-fg-hover: var(--brown-fg);
+  --brown-fg-active: var(--brown-fg);
   --brown-bg: light-dark(#fff, var(--brown-2));
   --brown-bg-page: light-dark(var(--brown-2), var(--brown-1));
   --brown-bg-elevate: light-dark(#fff, var(--brown-2));

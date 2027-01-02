@@ -47,6 +47,8 @@
   --crimson-fg: var(--crimson-a11);
   --crimson-fg-subtle: var(--crimson-a10);
   --crimson-fg-muted: var(--crimson-a9);
+  --crimson-fg-hover: var(--crimson-fg);
+  --crimson-fg-active: var(--crimson-fg);
   --crimson-bg: light-dark(#fff, var(--crimson-2));
   --crimson-bg-page: light-dark(var(--crimson-2), var(--crimson-1));
   --crimson-bg-elevate: light-dark(#fff, var(--crimson-2));
